@@ -1,7 +1,7 @@
 /**
  * Shared UI helpers for Sofos 90-minute Exam and Adaptive CAT modes.
- * Provides countdown timer formatting/ticker, question navigator strip
- * (free navigation, skip/flag/return), and MC/PBQ answer rendering.
+ * Provides countdown timer formatting/ticker, collapsible question navigator
+ * grid (free navigation, skip/flag/return), and ICF-styled MC/PBQ question sheet.
  */
 
 import { el } from './setup-ui.mjs';
@@ -33,7 +33,9 @@ export function startCountdown(timerEl, getRemainingMs, onExpire) {
   function tick() {
     const rem = getRemainingMs();
     timerEl.textContent = formatCountdown(rem);
-    timerEl.classList.toggle('sofos-timer-low', rem <= 5 * 60 * 1000);
+    const low = rem <= 5 * 60 * 1000;
+    timerEl.classList.toggle('sofos-timer-low', low);
+    timerEl.classList.toggle('low', low);
     if (rem <= 0 && !expired) {
       expired = true;
       clearInterval(handle);
@@ -50,69 +52,123 @@ export function startCountdown(timerEl, getRemainingMs, onExpire) {
 
 /**
  * Render the free-navigation question strip for Exam mode showing current,
- * answered, and flagged states across all 90 questions.
+ * answered, and flagged states across all 90 questions inside a collapsible
+ * details box on mobile viewports.
  * @param {object} exam Active exam session.
  * @param {function(number): void} onJump Callback invoked with chosen index.
- * @returns {HTMLElement} Navigator strip element.
+ * @returns {HTMLElement} Navigator panel element.
  */
 export function buildExamNavigator(exam, onJump) {
-  const nav = el('nav', 'sofos-exam-nav');
+  const panel = el('section', 'panel ledger exam-ledger');
+  panel.dataset.tone = 'violet';
+  panel.setAttribute('aria-label', 'Question navigator');
+
+  const total = exam.items.length;
+  let answered = 0;
+  let flagged = 0;
+  for (const item of exam.items) {
+    const resp = exam.responses[item.id];
+    const hasResp = resp !== undefined && resp !== null && resp !== ''
+      && (!Array.isArray(resp) || resp.length > 0);
+    if (hasResp) answered += 1;
+    if (exam.flagged[item.id]) flagged += 1;
+  }
+  const blank = total - answered;
+
+  const figs = el('dl', 'track-row ledger-figures');
+  for (const [label, val] of [['Answered', `${answered}/${total}`], ['Blank', blank], ['Flagged', flagged]]) {
+    const cell = document.createElement('div');
+    cell.append(el('dt', '', label), el('dd', '', String(val)));
+    figs.appendChild(cell);
+  }
+  panel.appendChild(figs);
+
+  const timeBar = el('div', 'exam-time');
+  timeBar.setAttribute('aria-hidden', 'true');
+  const fill = document.createElement('i');
+  fill.style.width = `${total > 0 ? Math.round((answered / total) * 100) : 0}%`;
+  timeBar.appendChild(fill);
+  panel.appendChild(timeBar);
+
+  const details = document.createElement('details');
+  details.className = 'exam-nav-box';
+  const isWide = typeof window !== 'undefined' && window.innerWidth > 640;
+  if (isWide) details.open = true;
+  details.appendChild(el('summary', '', `Questions (${answered}/${total} answered)`));
+
+  const nav = el('nav', 'exam-nav sofos-exam-nav');
   nav.setAttribute('aria-label', 'Exam question navigator');
   exam.items.forEach((item, idx) => {
-    const btn = el('button', 'sofos-nav-dot', String(idx + 1));
+    const btn = el('button', 'exam-cell sofos-nav-dot', String(idx + 1));
     btn.type = 'button';
     const resp = exam.responses[item.id];
     const hasResp = resp !== undefined && resp !== null && resp !== ''
       && (!Array.isArray(resp) || resp.length > 0);
     if (idx === exam.index) {
-      btn.classList.add('current');
+      btn.classList.add('current', 'now');
       btn.setAttribute('aria-current', 'step');
     }
-    if (hasResp) {
-      btn.classList.add('answered');
-    }
-    if (exam.flagged[item.id]) {
-      btn.classList.add('flagged');
-    }
+    if (hasResp) btn.classList.add('answered');
+    if (exam.flagged[item.id]) btn.classList.add('flagged');
     btn.addEventListener('click', () => onJump(idx));
     nav.appendChild(btn);
   });
-  return nav;
+  details.appendChild(nav);
+
+  const legend = el('div', 'legend');
+  legend.setAttribute('aria-hidden', 'true');
+  legend.innerHTML = '<span><i class="answered"></i>Answered</span><span><i class="blank"></i>Blank</span><span><i class="flagged"></i>Flagged</span><span><i class="now"></i>Current</span>';
+  details.appendChild(legend);
+
+  panel.appendChild(details);
+  return panel;
 }
 
-// Render shuffled single or choose-n options for Exam or Adaptive mode.
+const EXAM_FLAG_SVG = '<svg class="flag-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18"/><path class="flag-cloth" d="M5 4h13l-2.5 4.5L18 13H5z"/></svg>';
+
+// Render shuffled single or choose-n options for Exam or Adaptive mode using fixed-height .item tiles.
 function renderExamMc(host, item, pres, initialResp, onChange) {
   const isMulti = item.format === 'choose-n';
   const selected = new Set(Array.isArray(initialResp) ? initialResp : (initialResp ? [initialResp] : []));
-  const list = el('div', 'sofos-options');
+  const list = el('div', 'answers sofos-options');
 
   pres.answers.forEach((ans, idx) => {
-    const btn = el('button', 'sofos-option-btn');
+    const isPicked = selected.has(ans.id);
+    const btn = el('button', 'item sofos-option-btn');
     btn.type = 'button';
     btn.dataset.canonicalId = ans.id;
-    btn.classList.toggle('selected', selected.has(ans.id));
-    btn.setAttribute('aria-pressed', String(selected.has(ans.id)));
-    btn.appendChild(el('span', 'sofos-opt-num', String(idx + 1)));
-    btn.appendChild(el('span', 'sofos-opt-text', ans.text));
+    btn.dataset.examAnswer = '';
+    btn.classList.toggle('selected', isPicked);
+    btn.classList.toggle('picked', isPicked);
+    btn.setAttribute('aria-pressed', String(isPicked));
+    btn.appendChild(el('span', 'letter sofos-opt-num', String.fromCharCode(65 + idx)));
+    btn.appendChild(el('span', 'answer-text sofos-opt-text', ans.text));
+    const fb = el('span', 'feedback-label', 'Your answer');
+    if (!isPicked) fb.setAttribute('aria-hidden', 'true');
+    btn.appendChild(fb);
     btn.addEventListener('click', () => {
       if (isMulti) {
-        if (selected.has(ans.id)) {
-          selected.delete(ans.id);
-        } else {
-          selected.add(ans.id);
-        }
-        btn.classList.toggle('selected', selected.has(ans.id));
-        btn.setAttribute('aria-pressed', String(selected.has(ans.id)));
+        if (selected.has(ans.id)) selected.delete(ans.id);
+        else selected.add(ans.id);
+        const nowOn = selected.has(ans.id);
+        btn.classList.toggle('selected', nowOn);
+        btn.classList.toggle('picked', nowOn);
+        btn.setAttribute('aria-pressed', String(nowOn));
+        if (nowOn) fb.removeAttribute('aria-hidden');
+        else fb.setAttribute('aria-hidden', 'true');
         onChange(Array.from(selected));
       } else {
         selected.clear();
         selected.add(ans.id);
         list.querySelectorAll('.sofos-option-btn').forEach((b) => {
-          b.classList.remove('selected');
+          b.classList.remove('selected', 'picked');
           b.setAttribute('aria-pressed', 'false');
+          const fl = b.querySelector('.feedback-label');
+          if (fl) fl.setAttribute('aria-hidden', 'true');
         });
-        btn.classList.add('selected');
+        btn.classList.add('selected', 'picked');
         btn.setAttribute('aria-pressed', 'true');
+        fb.removeAttribute('aria-hidden');
         onChange(ans.id);
       }
     });
@@ -127,25 +183,38 @@ function renderExamMc(host, item, pres, initialResp, onChange) {
 }
 
 /**
- * Render an Exam or Adaptive question card (exhibit + MC or PBQ widget).
+ * Render an Exam or Adaptive question card (question-focus header, exhibit, MC/PBQ, optional flag row).
  * Applies hardness.mjs with live exam/adaptive mode so hardness stays hidden.
  * @param {HTMLElement} container Host container.
  * @param {object} item Public item object.
- * @param {object} opts { mode, seed, initialResponse, onChange }.
+ * @param {object} opts { mode, seed, initialResponse, onChange, number, total, flagControl }.
  * @returns {object} Controller with { getResponse, destroy }.
  */
 export function renderAssessmentCard(container, item, opts = {}) {
-  const card = el('article', 'sofos-card sofos-question-card');
-  const metaRow = el('div', 'sofos-meta-row');
-  metaRow.appendChild(el('span', 'sofos-badge', `Domain ${item.domain}`));
-  metaRow.appendChild(el('span', 'sofos-badge', item.objective || 'SY0-801'));
-  if (item.format !== 'single' && item.format !== 'choose-n') {
-    metaRow.appendChild(el('span', 'sofos-badge sofos-badge-pbq', `PBQ: ${item.format}`));
-  } else if (item.format === 'choose-n') {
-    metaRow.appendChild(el('span', 'sofos-badge', `Choose ${item.n || (item.key?.length || 2)}`));
+  const card = el('article', 'panel q-sheet exam-sheet sofos-card sofos-question-card');
+  const focusHead = el('section', 'question-focus');
+  focusHead.setAttribute('aria-label', 'Current question');
+
+  const heading = el('div', 'question-heading');
+  if (opts.number) {
+    const qnum = el('p', 'qnum', `#${opts.number} `);
+    if (opts.total) qnum.appendChild(el('small', '', `of ${opts.total}`));
+    heading.appendChild(qnum);
   }
-  card.appendChild(metaRow);
-  card.appendChild(el('p', 'sofos-stem', item.stem));
+  const metaRow = el('div', 'sofos-meta-row');
+  metaRow.appendChild(el('span', 'unit-label', `D${item.domain} · ${item.objective || 'SY0-801'}`));
+  if (item.format !== 'single' && item.format !== 'choose-n') {
+    metaRow.appendChild(el('span', 'tag sofos-badge sofos-badge-pbq', `PBQ: ${item.format}`));
+  } else if (item.format === 'choose-n') {
+    metaRow.appendChild(el('span', 'tag sofos-badge', `Choose ${item.n || (item.key?.length || 2)}`));
+  }
+  heading.appendChild(metaRow);
+  focusHead.appendChild(heading);
+
+  const stemEl = el('h2', 'stem sofos-stem', item.stem);
+  stemEl.tabIndex = -1;
+  focusHead.appendChild(stemEl);
+  card.appendChild(focusHead);
 
   if (item.exhibit) {
     const exWrap = el('div', 'sofos-exhibit-wrap');
@@ -157,14 +226,29 @@ export function renderAssessmentCard(container, item, opts = {}) {
 
   const body = el('div', 'sofos-answer-body');
   card.appendChild(body);
-  container.appendChild(card);
 
+  let ctrl;
   if (item.format === 'order' || item.format === 'match' || item.format === 'place') {
-    return renderPbq(body, item, {
+    ctrl = renderPbq(body, item, {
       initialResponse: opts.initialResponse,
       onChange: opts.onChange
     });
+  } else {
+    const pres = presentItem(item, opts.seed || item.id);
+    ctrl = renderExamMc(body, item, pres, opts.initialResponse, opts.onChange || (() => {}));
   }
-  const pres = presentItem(item, opts.seed || item.id);
-  return renderExamMc(body, item, pres, opts.initialResponse, opts.onChange || (() => {}));
+
+  if (opts.flagControl) {
+    const flagRow = el('div', 'exam-flag-row');
+    const flagBtn = el('button', 'small exam-flag sofos-btn');
+    flagBtn.type = 'button';
+    flagBtn.setAttribute('aria-pressed', String(Boolean(opts.flagControl.flagged)));
+    flagBtn.innerHTML = `${EXAM_FLAG_SVG}<span>${opts.flagControl.flagged ? 'Unflag' : 'Flag for Review'}</span>`;
+    flagBtn.addEventListener('click', opts.flagControl.onFlag);
+    flagRow.appendChild(flagBtn);
+    card.appendChild(flagRow);
+  }
+
+  container.appendChild(card);
+  return ctrl;
 }

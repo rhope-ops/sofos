@@ -33,13 +33,20 @@ export function announce(message) {
   if (region) region.textContent = String(message || '');
 }
 
-/** Update the footer version label with the loaded manifest build and bank version. */
+/** Update the footer version label with the app version and release date. */
 function updateVersionFooter(manifest) {
   const el = globalThis.document?.getElementById('app-version');
   if (!el || !manifest) return;
-  const build = manifest.build ?? 1;
-  const bank = manifest.bankVersion ? ` · Bank ${manifest.bankVersion}` : '';
-  el.textContent = `Sofos · Security+ (SY0-801) Companion · Build ${build}${bank}`;
+  const ver = manifest.version || 'v1.0.0';
+  const rawDate = String(manifest.bankVersion || '').slice(0, 10);
+  let dateStr = '30 Nov 2026';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
+    const dt = new Date(`${rawDate}T12:00:00Z`);
+    if (!Number.isNaN(dt.getTime())) {
+      dateStr = dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    }
+  }
+  el.textContent = `SOFOS · ${ver} · ${dateStr}`;
 }
 
 /** Register `./sw.js` and subscribe to offline pack prefetch progress messages. */
@@ -187,6 +194,7 @@ async function dispatchScreen(main, screen, ctx) {
   if (screen === 'adaptive-results') return (await import('./screens-exam.mjs')).renderAdaptiveResultsScreen(main, ctx);
   const screens = await import('./screens.mjs');
   if (screen === 'welcome') return screens.renderWelcomeScreen(main, ctx);
+  if (screen === 'mode') return screens.renderModeScreen(main, ctx);
   if (screen === 'quiz') return screens.renderQuizScreen(main, ctx);
   if (screen === 'results') return screens.renderResultsScreen(main, ctx);
   if (screen === 'settings') return screens.renderSettingsScreen(main, ctx);

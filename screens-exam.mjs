@@ -36,6 +36,14 @@ function clearActiveTimer() {
   }
 }
 
+// Build a key-figure definition item (<dt> + <dd>).
+function figureItem(label, value, tone = '') {
+  const wrap = document.createElement('div');
+  if (tone) wrap.dataset.tone = tone;
+  wrap.append(el('dt', '', label), el('dd', '', String(value)));
+  return wrap;
+}
+
 /**
  * Render the 90-question / 90-minute Exam setup screen (D48: no 100Q/2h toggle).
  * @param {HTMLElement} container Root screen container.
@@ -44,22 +52,50 @@ export function renderExamSetupScreen(container) {
   clearActiveTimer();
   container.innerHTML = '';
   const sec = el('section', 'sofos-screen sofos-exam-setup');
-  sec.appendChild(el('h1', 'sofos-h1', 'SY0-801 Practice Exam'));
-  sec.appendChild(el('p', 'sofos-lead', `${EXAM_COUNT} questions · ${EXAM_MINUTES} minutes · 4–5 PBQs placed first.`));
 
-  const rules = el('ul', 'sofos-list');
+  const head = el('div', 'page-head');
+  const lbl = el('p', 'label', 'Shared Test Bank · Timed Assessment');
+  const tag = el('span', 'tag', 'Exam');
+  tag.dataset.tone = 'violet';
+  lbl.appendChild(tag);
+  head.append(lbl, el('h1', 'sofos-h1', 'SY0-801 Practice Exam'));
+  head.appendChild(el('p', 'lede sofos-lead', `${EXAM_COUNT} questions · ${EXAM_MINUTES} minutes · 4–5 PBQs placed first.`));
+  sec.appendChild(head);
+
+  const panel = el('section', 'panel exam-setup');
+  panel.dataset.tone = 'violet';
+  const step = el('div', 'step-head');
+  step.append(el('span', 'num', 'Official Pacing'), el('h2', '', 'Exam Blueprint'));
+  panel.appendChild(step);
+
+  const figs = el('dl', 'block-figures exam-figures');
+  figs.append(
+    figureItem('Questions', EXAM_COUNT, 'violet'),
+    figureItem('Time limit', `${EXAM_MINUTES}:00`, 'violet'),
+    figureItem('PBQs first', '4–5'),
+    figureItem('Pass mark', '75%')
+  );
+  panel.appendChild(figs);
+
+  const rules = el('ul', 'exam-rules sofos-list');
   [
     'Follows official SY0-801 domain weights (16/24/19/27/14%).',
     'Free navigation: skip, flag, and return to any question before submitting.',
     'Partial credit applies to performance-based questions (PBQs).',
     'No hints or answer feedback during the timed exam.'
   ].forEach((txt) => rules.appendChild(el('li', '', txt)));
-  sec.appendChild(rules);
+  panel.appendChild(rules);
+  sec.appendChild(panel);
 
   const errMsg = el('p', 'sofos-error', '');
-  const startBtn = el('button', 'sofos-btn sofos-btn-primary', 'Start 90-Minute Exam');
-  startBtn.type = 'button';
+  const actions = el('div', 'navrow actions');
+  const backBtn = el('button', 'sofos-btn', 'Back');
+  backBtn.type = 'button';
+  backBtn.addEventListener('click', () => navigate('home'));
 
+  const startBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Start 90-Minute Exam');
+  startBtn.type = 'button';
+  startBtn.dataset.tone = 'violet';
   startBtn.addEventListener('click', async () => {
     startBtn.disabled = true;
     errMsg.textContent = '';
@@ -76,8 +112,8 @@ export function renderExamSetupScreen(container) {
     navigate('exam');
   });
 
-  sec.appendChild(startBtn);
-  sec.appendChild(errMsg);
+  actions.append(backBtn, startBtn);
+  sec.append(errMsg, actions);
   container.appendChild(sec);
 }
 
@@ -101,10 +137,11 @@ function completeExamAndFlush(exam, timedOut) {
   navigate('exam-results');
 }
 
-// Build exam action buttons (Prev, Flag, Next, Submit Exam).
+// Build exam action buttons (← Previous, Next → in .navrow).
 function buildExamActions(exam, item, getResp, rerender) {
-  const row = el('div', 'sofos-action-row');
-  const prevBtn = el('button', 'sofos-btn', 'Previous');
+  const navRow = el('div', 'navrow actions');
+
+  const prevBtn = el('button', 'sofos-btn', '← Previous');
   prevBtn.type = 'button';
   prevBtn.disabled = exam.index === 0;
   prevBtn.addEventListener('click', () => {
@@ -114,16 +151,9 @@ function buildExamActions(exam, item, getResp, rerender) {
     rerender();
   });
 
-  const flagBtn = el('button', 'sofos-btn', exam.flagged[item.id] ? 'Unflag' : 'Flag for Review');
-  flagBtn.type = 'button';
-  flagBtn.addEventListener('click', () => {
-    toggleExamFlag(exam, item.id);
-    saveExam(exam);
-    rerender();
-  });
-
-  const nextBtn = el('button', 'sofos-btn sofos-btn-primary', 'Next');
+  const nextBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Next →');
   nextBtn.type = 'button';
+  nextBtn.dataset.tone = 'violet';
   nextBtn.disabled = exam.index >= exam.items.length - 1;
   nextBtn.addEventListener('click', () => {
     saveExamResponse(exam, item.id, getResp());
@@ -131,20 +161,13 @@ function buildExamActions(exam, item, getResp, rerender) {
     saveExam(exam);
     rerender();
   });
-
-  const finishBtn = el('button', 'sofos-btn sofos-btn-danger', 'Submit Exam');
-  finishBtn.type = 'button';
-  finishBtn.addEventListener('click', () => {
-    saveExamResponse(exam, item.id, getResp());
-    completeExamAndFlush(exam, false);
-  });
-
-  [prevBtn, flagBtn, nextBtn, finishBtn].forEach((b) => row.appendChild(b));
-  return row;
+  navRow.append(prevBtn, nextBtn);
+  return navRow;
 }
 
 /**
- * Render the active 90-minute Exam screen with countdown, navigator, and PBQ/MC host.
+ * Render the active 90-minute Exam screen with sticky violet top bar,
+ * countdown clock, collapsible question navigator, and PBQ/MC question sheet.
  * @param {HTMLElement} container Root screen container.
  */
 export function renderExamScreen(container) {
@@ -157,36 +180,61 @@ export function renderExamScreen(container) {
   }
 
   const item = exam.items[exam.index];
+  const rerender = () => renderExamScreen(container);
   const sec = el('section', 'sofos-screen sofos-exam-screen');
-  const bar = el('div', 'sofos-row-between sofos-exam-bar');
+  sec.appendChild(el('h1', 'sr-only', `Exam Question ${exam.index + 1} of ${exam.items.length}`));
+
+  const bar = el('div', 'exam-top sofos-exam-bar');
+  const timerEl = el('span', 'exam-clock sofos-timer', '90:00');
+  timerEl.setAttribute('role', 'timer');
+  timerEl.setAttribute('aria-label', 'Time remaining');
+
   const counts = examProgressCounts(exam);
-  bar.appendChild(el('span', 'sofos-badge', `Q ${exam.index + 1} / ${exam.items.length} · ${counts.answered} answered`));
-  const timerEl = el('span', 'sofos-timer', '90:00');
-  bar.appendChild(timerEl);
+  const statusBadge = el('span', 'tag sofos-badge', `Q ${exam.index + 1} / ${exam.items.length} · ${counts.answered} answered`);
+  statusBadge.dataset.tone = 'violet';
+
+  const finishBtn = el('button', 'small sofos-btn sofos-btn-danger', 'Submit Exam');
+  finishBtn.type = 'button';
+  bar.append(timerEl, statusBadge, finishBtn);
   sec.appendChild(bar);
 
-  const cardHost = el('div', '');
-  sec.appendChild(cardHost);
-
-  const ctrl = renderAssessmentCard(cardHost, item, {
-    mode: 'exam',
-    seed: `${exam.id}-${item.id}`,
-    initialResponse: exam.responses[item.id],
-    onChange: (resp) => {
-      saveExamResponse(exam, item.id, resp);
-      saveExam(exam);
-    }
-  });
-
-  // Re-render the exam screen after navigation or flag updates.
-  const rerender = () => renderExamScreen(container);
-  sec.appendChild(buildExamActions(exam, item, () => ctrl.getResponse(), rerender));
+  let ctrl = null;
   sec.appendChild(buildExamNavigator(exam, (idx) => {
-    saveExamResponse(exam, item.id, ctrl.getResponse());
+    if (ctrl) saveExamResponse(exam, item.id, ctrl.getResponse());
     navigateExam(exam, idx);
     saveExam(exam);
     rerender();
   }));
+
+  const cardHost = el('div', '');
+  sec.appendChild(cardHost);
+
+  ctrl = renderAssessmentCard(cardHost, item, {
+    mode: 'exam',
+    seed: `${exam.id}-${item.id}`,
+    initialResponse: exam.responses[item.id],
+    number: exam.index + 1,
+    total: exam.items.length,
+    onChange: (resp) => {
+      saveExamResponse(exam, item.id, resp);
+      saveExam(exam);
+    },
+    flagControl: {
+      flagged: Boolean(exam.flagged[item.id]),
+      onFlag: () => {
+        toggleExamFlag(exam, item.id);
+        saveExam(exam);
+        rerender();
+      }
+    }
+  });
+
+  finishBtn.addEventListener('click', () => {
+    saveExamResponse(exam, item.id, ctrl.getResponse());
+    completeExamAndFlush(exam, false);
+  });
+
+  sec.appendChild(buildExamActions(exam, item, () => ctrl.getResponse(), rerender));
 
   container.appendChild(sec);
   activeExamCleanup = startCountdown(
@@ -200,7 +248,7 @@ export function renderExamScreen(container) {
 }
 
 /**
- * Render the Exam Results screen with score, domain breakdown, and missed review.
+ * Render the Exam Results screen with verdict card, score, domain bars, and actions.
  * @param {HTMLElement} container Root screen container.
  */
 export function renderExamResultsScreen(container) {
@@ -213,26 +261,57 @@ export function renderExamResultsScreen(container) {
   }
 
   const sec = el('section', 'sofos-screen sofos-results-screen');
-  sec.appendChild(el('h1', 'sofos-h1', summary.passed ? 'Exam Passed' : 'Exam Complete'));
-  const status = summary.timedOut ? ' (Time expired)' : '';
-  sec.appendChild(el('p', 'sofos-lead', `Score: ${summary.percent}% (${summary.scoreBp} / 10000 bp)${status}`));
+  const head = el('div', 'page-head');
+  const lbl = el('p', 'label', 'SY0-801 Practice Exam');
+  const tag = el('span', 'tag', 'Exam');
+  tag.dataset.tone = 'violet';
+  lbl.appendChild(tag);
+  head.append(lbl, el('h1', 'sofos-h1', summary.passed ? 'Exam Passed' : 'Exam Complete'));
+  sec.appendChild(head);
 
-  const domList = el('ul', 'sofos-list');
+  const verdict = el('section', 'panel exam-verdict');
+  verdict.dataset.tone = 'violet';
+  const vRow = el('div', 'verdict-row');
+  vRow.appendChild(el('strong', summary.percent === 100 ? 'verdict-score perfect' : 'verdict-score', `${summary.percent}%`));
+  const vTag = el('span', 'tag verdict-tag', summary.passed ? 'Pass' : 'Not Passing');
+  vTag.dataset.tone = summary.passed ? 'good' : 'bad';
+  vRow.appendChild(vTag);
+  verdict.appendChild(vRow);
+  const status = summary.timedOut ? ' · Time expired' : '';
+  verdict.appendChild(el('p', 'muted sofos-lead', `Score: ${summary.percent}% (${summary.scoreBp} / 10000 bp)${status}`));
+  sec.appendChild(verdict);
+
+  const domPanel = el('section', 'panel unit-bars');
+  domPanel.dataset.tone = 'violet';
+  domPanel.appendChild(el('h2', '', 'Score by Domain'));
+  const bars = el('div', 'bars');
   for (const d of summary.domains || []) {
     const pct = Math.round(d.scoreBp / 100);
-    domList.appendChild(el('li', '', `D${d.domain} ${DOMAIN_NAMES[d.domain] || ''}: ${pct}% (${d.total} items)`));
+    const row = el('div', 'barrow');
+    const nameWrap = el('span', 'bar-name');
+    nameWrap.append(el('span', 'unit-number', `D${d.domain}`), el('span', 'bar-title', DOMAIN_NAMES[d.domain] || ''));
+    const tagWrap = el('span', 'bar-tag');
+    tagWrap.appendChild(el('span', 'tag', `${d.total} items`));
+    const track = el('span', 'b');
+    track.setAttribute('aria-hidden', 'true');
+    const fill = document.createElement('i');
+    fill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    track.appendChild(fill);
+    row.append(nameWrap, tagWrap, track, el('span', 'mono', `${pct}%`));
+    bars.appendChild(row);
   }
-  sec.appendChild(domList);
+  domPanel.appendChild(bars);
+  sec.appendChild(domPanel);
 
-  const actions = el('div', 'sofos-action-row');
-  const homeBtn = el('button', 'sofos-btn sofos-btn-primary', 'Return Home');
+  const actions = el('div', 'navrow actions sofos-action-row');
+  const homeBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Return Home');
   homeBtn.type = 'button';
   homeBtn.addEventListener('click', () => navigate('home'));
   const retryBtn = el('button', 'sofos-btn', 'New Exam');
   retryBtn.type = 'button';
+  retryBtn.dataset.tone = 'violet';
   retryBtn.addEventListener('click', () => navigate('exam-setup'));
-  actions.appendChild(homeBtn);
-  actions.appendChild(retryBtn);
+  actions.append(homeBtn, retryBtn);
   sec.appendChild(actions);
   container.appendChild(sec);
 }
@@ -245,15 +324,36 @@ export function renderAdaptiveSetupScreen(container) {
   clearActiveTimer();
   container.innerHTML = '';
   const sec = el('section', 'sofos-screen sofos-adaptive-setup');
-  sec.appendChild(el('span', 'sofos-badge sofos-badge-beta', 'Beta'));
-  sec.appendChild(el('h1', 'sofos-h1', 'Adaptive Practice Exam (Beta)'));
-  sec.appendChild(el('p', 'sofos-lead', `${MIN_ITEMS}–${MAX_ITEMS} questions · ${ADAPTIVE_MINUTES} minutes · 100–900 scale.`));
-  sec.appendChild(el('p', 'sofos-disclaimer', R29_DISCLAIMER));
+
+  const head = el('div', 'page-head');
+  const lbl = el('p', 'label', 'Rasch 1PL Computer-Adaptive Test');
+  lbl.appendChild(el('span', 'tag sofos-badge sofos-badge-beta', 'Beta'));
+  head.append(lbl, el('h1', 'sofos-h1', 'Adaptive Practice Exam (Beta)'));
+  head.appendChild(el('p', 'lede sofos-lead', `${MIN_ITEMS}–${MAX_ITEMS} questions · ${ADAPTIVE_MINUTES} minutes · 100–900 scale.`));
+  sec.appendChild(head);
+
+  const panel = el('section', 'panel');
+  panel.dataset.tone = 'gold';
+  const figs = el('dl', 'block-figures exam-figures');
+  figs.append(
+    figureItem('Items', `${MIN_ITEMS}–${MAX_ITEMS}`, 'gold'),
+    figureItem('Time limit', `${ADAPTIVE_MINUTES}:00`, 'gold'),
+    figureItem('Scale', '100–900'),
+    figureItem('Navigation', 'Forward only')
+  );
+  panel.appendChild(figs);
+  panel.appendChild(el('p', 'sofos-disclaimer', R29_DISCLAIMER));
+  sec.appendChild(panel);
 
   const errMsg = el('p', 'sofos-error', '');
-  const startBtn = el('button', 'sofos-btn sofos-btn-primary', 'Start Adaptive Session');
-  startBtn.type = 'button';
+  const actions = el('div', 'navrow actions');
+  const backBtn = el('button', 'sofos-btn', 'Back');
+  backBtn.type = 'button';
+  backBtn.addEventListener('click', () => navigate('home'));
 
+  const startBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Start Adaptive Session');
+  startBtn.type = 'button';
+  startBtn.dataset.tone = 'gold';
   startBtn.addEventListener('click', async () => {
     startBtn.disabled = true;
     errMsg.textContent = '';
@@ -272,8 +372,8 @@ export function renderAdaptiveSetupScreen(container) {
     navigate('adaptive');
   });
 
-  sec.appendChild(startBtn);
-  sec.appendChild(errMsg);
+  actions.append(backBtn, startBtn);
+  sec.append(errMsg, actions);
   container.appendChild(sec);
 }
 
@@ -311,10 +411,13 @@ export function renderAdaptiveScreen(container) {
 
   const item = session.currentItem;
   const sec = el('section', 'sofos-screen sofos-adaptive-screen');
-  const bar = el('div', 'sofos-row-between sofos-exam-bar');
-  bar.appendChild(el('span', 'sofos-badge sofos-badge-beta', `Adaptive Beta · Item ${session.n + 1} (${MIN_ITEMS}–${MAX_ITEMS})`));
-  const timerEl = el('span', 'sofos-timer', '90:00');
+  sec.appendChild(el('h1', 'sr-only', `Adaptive Beta Item ${session.n + 1}`));
+
+  const bar = el('div', 'exam-top sofos-exam-bar');
+  const timerEl = el('span', 'exam-clock sofos-timer', '90:00');
+  timerEl.setAttribute('role', 'timer');
   bar.appendChild(timerEl);
+  bar.appendChild(el('span', 'tag sofos-badge sofos-badge-beta', `Adaptive Beta · Item ${session.n + 1} (${MIN_ITEMS}–${MAX_ITEMS})`));
   sec.appendChild(bar);
 
   const cardHost = el('div', '');
@@ -323,11 +426,13 @@ export function renderAdaptiveScreen(container) {
   const ctrl = renderAssessmentCard(cardHost, item, {
     mode: 'adaptive',
     seed: `${session.id}-${item.id}`,
+    number: session.n + 1,
     onChange: (r) => { latestResp = r; }
   });
 
-  const submitBtn = el('button', 'sofos-btn sofos-btn-primary', 'Submit Answer');
+  const submitBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Submit Answer');
   submitBtn.type = 'button';
+  submitBtn.dataset.tone = 'violet';
   submitBtn.addEventListener('click', () => {
     const resp = ctrl.getResponse() ?? latestResp;
     const result = scoreItem(item, resp);
@@ -374,21 +479,27 @@ export function renderAdaptiveResultsScreen(container) {
   }
 
   const sec = el('section', 'sofos-screen sofos-results-screen');
-  sec.appendChild(el('span', 'sofos-badge sofos-badge-beta', 'Beta'));
-  sec.appendChild(el('h1', 'sofos-h1', summary.notFinished ? 'Adaptive Session Timed Out (Not Finished)' : 'Adaptive Estimate Complete'));
-  sec.appendChild(el('p', 'sofos-score-big', `${summary.scaledScore} / 900`));
-  sec.appendChild(el('p', 'sofos-lead', `95% CI: ${summary.ciLow}–${summary.ciHigh} · ${summary.itemsTaken} items completed`));
-  sec.appendChild(el('p', 'sofos-disclaimer', summary.disclaimer || R29_DISCLAIMER));
+  const head = el('div', 'page-head');
+  const lbl = el('p', 'label', 'Adaptive Practice Result');
+  lbl.appendChild(el('span', 'tag sofos-badge sofos-badge-beta', 'Beta'));
+  head.append(lbl, el('h1', 'sofos-h1', summary.notFinished ? 'Adaptive Session Timed Out (Not Finished)' : 'Adaptive Estimate Complete'));
+  sec.appendChild(head);
 
-  const actions = el('div', 'sofos-action-row');
-  const homeBtn = el('button', 'sofos-btn sofos-btn-primary', 'Return Home');
+  const verdict = el('section', 'panel exam-verdict');
+  verdict.dataset.tone = 'gold';
+  verdict.appendChild(el('p', 'verdict-score sofos-score-big', `${summary.scaledScore} / 900`));
+  verdict.appendChild(el('p', 'lede sofos-lead', `95% CI: ${summary.ciLow}–${summary.ciHigh} · ${summary.itemsTaken} items completed`));
+  verdict.appendChild(el('p', 'sofos-disclaimer', summary.disclaimer || R29_DISCLAIMER));
+  sec.appendChild(verdict);
+
+  const actions = el('div', 'navrow actions sofos-action-row');
+  const homeBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Return Home');
   homeBtn.type = 'button';
   homeBtn.addEventListener('click', () => navigate('home'));
   const againBtn = el('button', 'sofos-btn', 'New Adaptive Session');
   againBtn.type = 'button';
   againBtn.addEventListener('click', () => navigate('adaptive-setup'));
-  actions.appendChild(homeBtn);
-  actions.appendChild(againBtn);
+  actions.append(homeBtn, againBtn);
   sec.appendChild(actions);
   container.appendChild(sec);
 }
