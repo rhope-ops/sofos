@@ -78,5 +78,9 @@ export function applyTheme(theme = 'auto') {
   }
   const meta = globalThis.document.querySelector?.('meta[name="theme-color"]');
   if (meta) meta.content = resolved === 'dark' ? '#121C2B' : '#FFFFFF';
+  const headerSw = globalThis.document.getElementById?.('settings-dark');
+  if (headerSw) headerSw.checked = resolved === 'dark';
+  const screenSw = globalThis.document.getElementById?.('settings-screen-dark');
+  if (screenSw) screenSw.checked = resolved === 'dark';
   return resolved;
 }

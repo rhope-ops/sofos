@@ -1,1 +1,1030 @@
-[]
+[
+  {
+    "id": "SG-1.1-01",
+    "title": "Defense in depth and foundational security principles",
+    "domain": "1",
+    "objective": "1.1",
+    "covers": [
+      "T1.1-001",
+      "T1.1-002",
+      "T1.1-003",
+      "T1.1-004",
+      "T1.1-005"
+    ],
+    "summary": "Foundational security principles protect data and systems from unauthorized use. They work together in layers so that no single failure leaves a system open. Key principles include confidentiality, authentication, non-repudiation, zero trust, and least privilege.",
+    "how_it_works": "Confidentiality keeps information away from unauthorized people and protects personal privacy and proprietary records. Authentication checks the identity of a user, process, or device before granting access to a resource. Non-repudiation uses tools such as digital signatures and digital message receipts so a sender cannot deny an action later. Zero trust evaluates trust in each requester and grants access to each enterprise resource on a per-session basis. Least privilege gives each user or process only the minimum resources and permissions needed for its job.",
+    "on_the_job": "An analyst sets up a payroll portal for a finance team. Every staff member signs in with strong authentication for each session rather than keeping permanent open access. Permissions limit clerks to read-only views while managers approve changes with digital signatures that provide non-repudiation.",
+    "how_the_exam_asks": "Questions describe a security goal or a workplace scenario and ask which principle fits best. Look for clues such as verifying identity for authentication, proving who sent a record for non-repudiation, limiting permissions for least privilege, or checking trust per session for zero trust.",
+    "guided_questions": [
+      {
+        "id": "S10001",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.1",
+        "term_id": "T1.1-003",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A finance office requires digital signatures on every payment approval so a manager cannot later deny signing an order. Which principle does this requirement enforce?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Confidentiality",
+            "rationale": "This principle protects data from unauthorized disclosure rather than proving who performed an action."
+          },
+          {
+            "id": "B",
+            "text": "Non-repudiation",
+            "rationale": "Digital signatures and receipts prevent a party from denying an action or message."
+          },
+          {
+            "id": "C",
+            "text": "Least privilege",
+            "rationale": "This principle restricts permissions to the minimum needed for a role rather than proving origin."
+          },
+          {
+            "id": "D",
+            "text": "Zero trust",
+            "rationale": "This approach evaluates requester trust for each session rather than binding a signature to a sender."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S10002",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.1",
+        "term_id": "T1.1-004",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "An enterprise updates its access model so that every connection to an internal application is evaluated before access is granted for that session. Which concept does this design apply?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Confidentiality",
+            "rationale": "This objective restricts unauthorized disclosure of records rather than evaluating each session."
+          },
+          {
+            "id": "B",
+            "text": "Non-repudiation",
+            "rationale": "This service proves who sent or approved a record rather than granting per-session access."
+          },
+          {
+            "id": "C",
+            "text": "Least privilege",
+            "rationale": "This principle limits an account to minimum permissions rather than re-evaluating requester status per session."
+          },
+          {
+            "id": "D",
+            "text": "Zero trust",
+            "rationale": "This architecture evaluates requester trust and grants access to each resource on a per-session basis."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-1.1-02",
+    "title": "Security control categories",
+    "domain": "1",
+    "objective": "1.1",
+    "covers": [
+      "T1.1-006",
+      "T1.1-007",
+      "T1.1-008",
+      "T1.1-009"
+    ],
+    "summary": "Security controls fall into four categories based on how they are carried out. Those categories are technical, management, physical, and operational controls. Knowing each category helps teams pick the right safeguard for a risk.",
+    "how_it_works": "Technical controls are carried out by the information system through hardware, software, or firmware mechanisms. Management controls focus on managing risk and overseeing information system security, such as risk assessments and security planning. Physical controls limit physical access to systems, equipment, and operating environments to authorized people. Operational controls are carried out primarily by people rather than by systems.",
+    "on_the_job": "A security team protects a new server room using all four categories. Badge readers and locked doors act as physical controls, while firewalls and disk encryption serve as technical controls. Staff follow daily backup checks as operational controls under a risk management plan set by leadership.",
+    "how_the_exam_asks": "Questions name a concrete safeguard and ask which category it belongs to. Focus on who or what performs the control: systems for technical, risk oversight for management, barriers and locks for physical, and human actions for operational.",
+    "guided_questions": [
+      {
+        "id": "S10003",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.1",
+        "term_id": "T1.1-006",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A team deploys endpoint software and router firmware rules to block unauthorized traffic automatically. Which category covers safeguards executed by hardware, software, or firmware?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Technical controls",
+            "rationale": "These safeguards are implemented and executed by hardware, software, or firmware components."
+          },
+          {
+            "id": "B",
+            "text": "Management controls",
+            "rationale": "These safeguards focus on managing risk and overseeing security programs rather than system mechanisms."
+          },
+          {
+            "id": "C",
+            "text": "Operational controls",
+            "rationale": "These safeguards are carried out primarily by people rather than automated system components."
+          },
+          {
+            "id": "D",
+            "text": "Physical controls",
+            "rationale": "These safeguards restrict physical entry to equipment and facilities rather than running in software."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S10004",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.1",
+        "term_id": "T1.1-009",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "Security guards verify visitor sign-in sheets and escort guests through a work area during business hours. Which category describes safeguards carried out primarily by people?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Technical controls",
+            "rationale": "These safeguards run inside hardware, software, or firmware rather than relying on staff."
+          },
+          {
+            "id": "B",
+            "text": "Management controls",
+            "rationale": "These safeguards address risk oversight and security planning rather than daily human execution."
+          },
+          {
+            "id": "C",
+            "text": "Operational controls",
+            "rationale": "These safeguards are primarily implemented and executed by people rather than by systems."
+          },
+          {
+            "id": "D",
+            "text": "Physical controls",
+            "rationale": "These safeguards use barriers and locks to limit facility entry rather than human procedures."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-1.1-03",
+    "title": "Security control types",
+    "domain": "1",
+    "objective": "1.1",
+    "covers": [
+      "T1.1-010",
+      "T1.1-011",
+      "T1.1-013",
+      "T1.1-014"
+    ],
+    "summary": "Security control types describe what a safeguard does in relation to a policy violation. Main types include preventive, deterrent, detective, and compensating controls. Combining types helps an organization discourage, block, spot, and offset threats.",
+    "how_it_works": "Preventive controls inhibit attempts to violate security policy, such as access enforcement, encryption, and authentication. Deterrent controls discourage threat actors from attempting unauthorized access, including warning banners and the threat of prosecution. Detective controls warn of violations or attempted violations through tools such as audit trails, intrusion detection methods, and checksums. Compensating controls are put in place instead of baseline controls when the standard option is not feasible, while still providing equivalent or comparable protection.",
+    "on_the_job": "A legacy server cannot run a required baseline agent, so an engineer places it on an isolated segment with strict firewall rules as a compensating control. A login warning banner acts as a deterrent control, authentication serves as a preventive control, and central audit logs provide detective coverage.",
+    "how_the_exam_asks": "Questions describe a safeguard and ask for its control type, or ask for a replacement when a baseline control cannot be applied. Watch for timing and purpose: discouraging beforehand is deterrent, blocking is preventive, alerting is detective, and substituting equivalent protection is compensating.",
+    "guided_questions": [
+      {
+        "id": "S10005",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.1",
+        "term_id": "T1.1-013",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "An engineer enables file checksums and intrusion sensors to alert staff when a policy violation occurs. Which control type do these tools represent?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Preventive control",
+            "rationale": "This type blocks a policy violation before it succeeds rather than alerting after an attempt."
+          },
+          {
+            "id": "B",
+            "text": "Detective control",
+            "rationale": "Audit trails, intrusion detection methods, and checksums warn of violations or attempted violations."
+          },
+          {
+            "id": "C",
+            "text": "Deterrent control",
+            "rationale": "This type discourages an actor from trying an attack rather than generating violation alerts."
+          },
+          {
+            "id": "D",
+            "text": "Compensating control",
+            "rationale": "This type substitutes for an unavailable baseline safeguard rather than specifically alerting on violations."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S10006",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.1",
+        "term_id": "T1.1-014",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A specialized medical device cannot support a required baseline safeguard, so the security team applies network isolation that delivers equivalent protection. Which control type is the team using?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Preventive control",
+            "rationale": "This type inhibits policy violations directly rather than serving as a substitute for a baseline requirement."
+          },
+          {
+            "id": "B",
+            "text": "Detective control",
+            "rationale": "This type alerts staff to violations rather than replacing an unsupported baseline safeguard."
+          },
+          {
+            "id": "C",
+            "text": "Deterrent control",
+            "rationale": "This type discourages unauthorized attempts rather than providing an alternative to a baseline measure."
+          },
+          {
+            "id": "D",
+            "text": "Compensating control",
+            "rationale": "This type is implemented in place of a baseline safeguard to provide equivalent or comparable protection."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-1.2-01",
+    "title": "Business processes impacting security operations",
+    "domain": "1",
+    "objective": "1.2",
+    "covers": [
+      "T1.2-001",
+      "T1.2-002",
+      "T1.2-003",
+      "T1.2-004",
+      "T1.2-005",
+      "T1.2-006",
+      "T1.2-008",
+      "T1.2-009"
+    ],
+    "summary": "Change management uses structured business processes to keep system updates safe and predictable. Key steps include clear ownership, impact analysis, testing, approval, stakeholder notices, scheduled windows, rollback plans, and written procedures. Following these steps prevents outages and security gaps.",
+    "how_it_works": "An information owner holds authority for specific data and establishes controls across its life cycle. Written procedures explain how policy goals are met through specific actions and results. Before a change goes live, qualified staff perform a security impact analysis to see how it affects the security posture, and teams test the change in a separate test environment. Changes occur during scheduled change windows after approval, while emergency changes made outside normal control still require retroactive analysis, testing, and approval. Stakeholders receive notice when a change interrupts service or alters functions, and previous baseline configurations are kept to support rollback if a problem occurs.",
+    "on_the_job": "An operations team plans a firewall rule update for Saturday night during the approved maintenance window. Before deployment, an analyst tests the rule set in a lab, saves the prior configuration for rollback, and sends a notice to affected business owners.",
+    "how_the_exam_asks": "Questions present a change scenario and ask which step was missed or should happen next. Watch for unapproved emergency changes needing retroactive review, missing rollback baselines, testing directly in production, or failing to notify affected groups before a service interruption.",
+    "guided_questions": [
+      {
+        "id": "S10007",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.2",
+        "term_id": "T1.2-005",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A database update is scheduled for the weekend, and leadership wants to verify that the patch will not break security settings before production rollout. Which step meets this goal?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Analyzing changes in a separate test environment",
+            "rationale": "Testing changes in a separate environment verifies behavior before operational deployment."
+          },
+          {
+            "id": "B",
+            "text": "Notifying stakeholders of a service interruption",
+            "rationale": "Sending advance notices prepares affected groups but does not verify technical security effects."
+          },
+          {
+            "id": "C",
+            "text": "Recording a retroactive approval after deployment",
+            "rationale": "Retroactive review handles emergency updates already applied rather than validating planned work."
+          },
+          {
+            "id": "D",
+            "text": "Assigning an information owner for the database",
+            "rationale": "Designating ownership sets governance authority rather than verifying how a patch behaves."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S10008",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.2",
+        "term_id": "T1.2-006",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "After a router upgrade causes unexpected packet loss, engineers need to restore the device to its last working state quickly. Which preparation directly enables this recovery?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Scheduling a weekly maintenance window",
+            "rationale": "Setting allowed change hours limits disruption but does not restore a failed configuration."
+          },
+          {
+            "id": "B",
+            "text": "Performing a security impact analysis",
+            "rationale": "Assessing security posture before deployment identifies risks but does not hold a prior state."
+          },
+          {
+            "id": "C",
+            "text": "Retaining previous baseline configurations",
+            "rationale": "Keeping prior baseline versions supports rollback when a change causes operational failure."
+          },
+          {
+            "id": "D",
+            "text": "Publishing a standard operating procedure",
+            "rationale": "Documenting routine steps guides staff actions but does not store the earlier device state."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-1.2-02",
+    "title": "Technical implications and version control",
+    "domain": "1",
+    "objective": "1.2",
+    "covers": [
+      "T1.2-010",
+      "T1.2-011",
+      "T1.2-012",
+      "T1.2-014",
+      "T1.2-015",
+      "T1.2-016",
+      "T1.2-019"
+    ],
+    "summary": "System changes carry technical effects that teams must plan for before deployment. Common concerns include allow lists, restricted change access, downtime, restarts, legacy applications, software dependencies, and version control. Planning for these effects keeps services stable and traceable.",
+    "how_it_works": "Allow lists follow a deny-all, permit-by-exception policy so only authorized software can run. Access restrictions permit only qualified and authorized people to initiate system changes. Patching and updates often require scheduled downtime and can cause extra downtime if an error disrupts service, especially when patched software must restart or the host must reboot. Teams must also update dependent software that interacts with the patched component and test legacy applications that may fail under a standard secure configuration. Version control in a repository tracks every code change with accountability tied to an individual account.",
+    "on_the_job": "A developer commits a configuration script to a shared repository so every edit links to an individual account. When the operations team patches a web library, they check dependent plugins, schedule a brief restart window, and verify that an older billing tool still runs under the new baseline.",
+    "how_the_exam_asks": "Questions describe a side effect of a patch or hardening step and ask for the technical cause or safeguard. Connect unexpected outages to restarts, dependencies, or legacy compatibility, and connect change tracking to version control.",
+    "guided_questions": [
+      {
+        "id": "S10009",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.2",
+        "term_id": "T1.2-010",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A workstation policy blocks every executable by default and permits only approved programs to launch. Which control mechanism is in place?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Source code version control",
+            "rationale": "This mechanism tracks code edits by individual account rather than blocking unapproved programs."
+          },
+          {
+            "id": "B",
+            "text": "Application allow listing",
+            "rationale": "A deny-all, permit-by-exception policy allows only authorized software programs to run."
+          },
+          {
+            "id": "C",
+            "text": "Scheduled system downtime",
+            "rationale": "This period plans for maintenance outages rather than filtering which executables may run."
+          },
+          {
+            "id": "D",
+            "text": "Patched software restart",
+            "rationale": "This action reloads patched software rather than enforcing a default-deny execution rule."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S10010",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.2",
+        "term_id": "T1.2-019",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A software team needs a record of every modification made to its deployment scripts, tied to the individual account that made each edit. Which practice provides this tracking?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Application allow listing",
+            "rationale": "This policy restricts which programs may execute rather than logging script revisions."
+          },
+          {
+            "id": "B",
+            "text": "Legacy compatibility testing",
+            "rationale": "This testing checks older software after hardening rather than recording repository edits."
+          },
+          {
+            "id": "C",
+            "text": "Scheduled service restarts",
+            "rationale": "This step reloads updated software rather than attributing script changes to accounts."
+          },
+          {
+            "id": "D",
+            "text": "Repository version control",
+            "rationale": "Version control tracks all code changes with accountability to the individual account."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-1.2-03",
+    "title": "Change management documentation",
+    "domain": "1",
+    "objective": "1.2",
+    "covers": [
+      "T1.2-017",
+      "T1.2-018"
+    ],
+    "summary": "Change management does not end when a technical update finishes. Teams must update baseline configurations, architecture diagrams, and system documentation to match the new state. Accurate records keep future troubleshooting, audits, and security reviews reliable.",
+    "how_it_works": "A baseline configuration records details such as network topology and the logical placement of components in the system architecture. Because systems evolve over time, maintaining baselines requires creating new baselines whenever approved changes take place. Implementing configuration change control also includes updating system documentation so policies, procedures, and operational records reflect the completed change.",
+    "on_the_job": "After adding a new firewall segment and moving two application servers, an engineer updates the network diagram, saves a new baseline configuration, and revises the incident response runbook. The next shift can trace traffic accurately without relying on outdated maps.",
+    "how_the_exam_asks": "Questions describe a completed hardware or software change and ask what final task remains. Look for answers that update network diagrams, create a new baseline, or revise system documentation to match the live environment.",
+    "guided_questions": [
+      {
+        "id": "S10011",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.2",
+        "term_id": "T1.2-017",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "Engineers add a new subnet and move an internal web server to a different network segment during a planned upgrade. Which task keeps architectural records accurate after the move?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Updating the baseline configuration and topology",
+            "rationale": "Maintaining baselines requires recording current network topology and logical component placement."
+          },
+          {
+            "id": "B",
+            "text": "Enabling a login warning banner on the moved server",
+            "rationale": "A warning banner discourages unauthorized entry but does not record architectural changes."
+          },
+          {
+            "id": "C",
+            "text": "Running a file checksum tool on the web server",
+            "rationale": "Checksums detect file modifications rather than documenting updated component placement."
+          },
+          {
+            "id": "D",
+            "text": "Restarting the web service on the new subnet",
+            "rationale": "Reloading the service applies software state but does not record the revised layout."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S10012",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.2",
+        "term_id": "T1.2-018",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "An operations team finishes deploying an approved firewall rule update and confirms that all services work normally. Which closing step completes the transition?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Disabling audit logging on the firewall",
+            "rationale": "Turning off logs removes visibility rather than completing change control records."
+          },
+          {
+            "id": "B",
+            "text": "Removing the previous baseline backup",
+            "rationale": "Deleting earlier baselines removes rollback capability rather than closing out change records."
+          },
+          {
+            "id": "C",
+            "text": "Updating system documentation to reflect the change",
+            "rationale": "Configuration change control requires updating system documentation after a change is implemented."
+          },
+          {
+            "id": "D",
+            "text": "Granting broad administrative access to the firewall",
+            "rationale": "Widening permissions violates change access restrictions rather than completing documentation."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-1.3-01",
+    "title": "Public key infrastructure (PKI)",
+    "domain": "1",
+    "objective": "1.3",
+    "covers": [
+      "T1.3-001",
+      "T1.3-002",
+      "T1.3-003",
+      "T1.3-004",
+      "T1.3-008",
+      "T1.3-014",
+      "T1.3-022-M01",
+      "T1.3-022-M02",
+      "T1.3-022-M03",
+      "T1.3-022-M04",
+      "T1.3-024-M02",
+      "T1.3-024-M03",
+      "T1.3-024-M04"
+    ],
+    "summary": "Public key infrastructure manages asymmetric key pairs and trust between parties. It lets strangers verify identities and establish shared secrets over untrusted networks.",
+    "how_it_works": "An asymmetric algorithm creates a linked public key and private key. The public key is shared openly to encrypt data or verify signatures, while the private key stays secret to decrypt data or create signatures. Finding the private key from the public key is computationally infeasible when key lengths meet at least 112 bits of security strength, such as 2048-bit RSA or 224-bit and larger elliptic curve keys, with 3072-bit RSA or 256-bit and larger elliptic curve keys used for higher strength. A certification authority acts as a trusted third party that binds a public key to an identity. Key escrow stores a copy of an encryption private key so an organization can recover encrypted files if the owner loses access. To agree on session keys over an open network, systems use key establishment methods such as Diffie-Hellman, elliptic curve Diffie-Hellman, RSA-OAEP key transport, or post-quantum ML-KEM.",
+    "on_the_job": "A network engineer configures an enterprise certification authority to issue encryption keys to staff laptops. The organization enables key escrow for encryption keys so the help desk can recover business files after a staff departure, while keeping signing keys out of escrow. For external web traffic, the team selects modern key exchange methods and key sizes that meet current security strength baselines.",
+    "how_the_exam_asks": "Questions present a goal such as verifying identity, recovering lost encrypted files, or agreeing on a session key across an untrusted network. The right answer matches the exact role of the public key, private key, key escrow, or key exchange method. Watch for distractors that confuse encryption key recovery with signing keys or pick weak key lengths below the 112-bit strength baseline.",
+    "guided_questions": [
+      {
+        "id": "S10013",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.3",
+        "term_id": "T1.3-003",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "An organization encrypts staff email with asymmetric certificates and needs a way to read old messages if an employee leaves. Which PKI practice supports recovering that decryption material?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Key escrow",
+            "rationale": "Retaining a copy of the subscriber's encryption private key lets authorized administrators recover protected data when needed."
+          },
+          {
+            "id": "B",
+            "text": "Certificate pinning",
+            "rationale": "Binding an application to a fixed certificate checks server identity and does not store decryption material for recovery."
+          },
+          {
+            "id": "C",
+            "text": "Certificate stapling",
+            "rationale": "Attaching revocation status to a handshake speeds up validation and does not archive subscriber decryption material."
+          },
+          {
+            "id": "D",
+            "text": "Key stretching",
+            "rationale": "Slowing down password derivation makes brute-force guessing harder and does not back up asymmetric decryption material."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S10014",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.3",
+        "term_id": "T1.3-022-M04",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A security architect plans to replace classic key establishment with a standardized post-quantum mechanism for establishing shared secrets. Which algorithm is specified by NIST for this role?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "ML-DSA",
+            "rationale": "This post-quantum standard generates and verifies digital signatures rather than encapsulating shared secrets."
+          },
+          {
+            "id": "B",
+            "text": "ML-KEM",
+            "rationale": "NIST FIPS 203 defines this key-encapsulation mechanism for establishing shared secrets against quantum threats."
+          },
+          {
+            "id": "C",
+            "text": "ECDSA",
+            "rationale": "This elliptic curve algorithm signs messages and relies on classical assumptions rather than post-quantum lattices."
+          },
+          {
+            "id": "D",
+            "text": "HMAC",
+            "rationale": "This keyed hash mechanism authenticates messages with an existing shared secret instead of establishing a new one."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-1.3-02",
+    "title": "Digital certificates and trust chains",
+    "domain": "1",
+    "objective": "1.3",
+    "covers": [
+      "T1.3-005",
+      "T1.3-006",
+      "T1.3-007",
+      "T1.3-009",
+      "T1.3-010",
+      "T1.3-011",
+      "T1.3-012-M01",
+      "T1.3-012-M02",
+      "T1.3-012-M03",
+      "T1.3-012-M04",
+      "T1.3-012-M05",
+      "T1.3-012-M06",
+      "T1.3-012-M07",
+      "T1.3-012-M08",
+      "T1.3-012-M09"
+    ],
+    "summary": "Digital certificates prove the identity of servers, users, and devices by linking a public key to a trusted issuer. Trust chains and secure protocols use those certificates to protect network traffic.",
+    "how_it_works": "An administrator starts by creating a certificate signing request that holds a distinguished name, a public key, and a signature from the requester. A certification authority signs the certificate, which clients trace back to a root trust anchor at the base of the chain of trust. A self-signed certificate is verified only by its own public key, so outside clients do not trust it by default. A wildcard certificate places a single wildcard character as the complete left-most DNS label to cover multiple subdomains at that level. When a key is exposed or retired early, clients check revocation using a signed certificate revocation list or the Online Certificate Status Protocol. Secure protocols build on these identities and keys: TLS 1.2 and TLS 1.3 protect web traffic under HTTPS while TLS 1.0 and TLS 1.1 are deprecated; IPsec protects network packets; SSH secures remote login; S/MIME signs and encrypts email; WPA3 secures Wi-Fi networks; and DNSSEC adds origin authentication and integrity to DNS records.",
+    "on_the_job": "A web administrator generates a certificate signing request for a public portal and submits it to a trusted authority. After a server key is accidentally copied to a test machine, the team revokes the old certificate so browsers reject it through OCSP and CRL checks. During a quarterly audit, the security engineer disables TLS 1.0 and TLS 1.1 on the load balancer and enforces TLS 1.2 and TLS 1.3.",
+    "how_the_exam_asks": "Questions describe a certificate lifecycle step, a browser trust warning, or a network service that needs encryption or origin authentication. The right answer separates revocation checks (CRL and OCSP), issuance requests (CSR), and protocol choices (such as TLS, IPsec, SSH, S/MIME, WPA3, and DNSSEC). A common trap is picking a deprecated TLS version or expecting a wildcard certificate to match multiple subdomain levels.",
+    "guided_questions": [
+      {
+        "id": "S10015",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.3",
+        "term_id": "T1.3-006",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A browser needs to query a responder in real time to learn whether a server certificate has been revoked. Which protocol provides this status check?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "SSH",
+            "rationale": "This protocol secures remote login and network services rather than reporting certificate revocation state."
+          },
+          {
+            "id": "B",
+            "text": "DNSSEC",
+            "rationale": "This extension adds origin authentication and integrity to name lookups rather than querying certificate status."
+          },
+          {
+            "id": "C",
+            "text": "OCSP",
+            "rationale": "RFC 6960 defines this protocol so applications can determine the revocation state of identified certificates."
+          },
+          {
+            "id": "D",
+            "text": "S/MIME",
+            "rationale": "This standard signs and encrypts email messages rather than checking live certificate revocation."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S10016",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.3",
+        "term_id": "T1.3-010",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A system administrator wants a public issuing authority to sign a new web server certificate. Which signed file containing the distinguished name and public key is sent to the authority first?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Certificate revocation list",
+            "rationale": "This authority-signed list names canceled certificates rather than requesting a new one."
+          },
+          {
+            "id": "B",
+            "text": "Trust anchor bundle",
+            "rationale": "This collection holds root certificates that clients already trust rather than a subscriber enrollment request."
+          },
+          {
+            "id": "C",
+            "text": "Self-signed certificate",
+            "rationale": "This artifact is a finished certificate signed by its own key rather than a PKCS #10 enrollment request."
+          },
+          {
+            "id": "D",
+            "text": "Certification request",
+            "rationale": "RFC 2986 specifies this signed structure with a distinguished name and public key for requesting issuance."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-1.3-03",
+    "title": "Encryption, cryptographic tools, and obfuscation",
+    "domain": "1",
+    "objective": "1.3",
+    "covers": [
+      "T1.3-013",
+      "T1.3-015",
+      "T1.3-016",
+      "T1.3-017",
+      "T1.3-018",
+      "T1.3-019",
+      "T1.3-020",
+      "T1.3-021",
+      "T1.3-023-M01",
+      "T1.3-023-M02",
+      "T1.3-023-M03",
+      "T1.3-023-M04",
+      "T1.3-023-M05",
+      "T1.3-024-M01",
+      "T1.3-027-M01",
+      "T1.3-027-M02",
+      "T1.3-027-M03",
+      "T1.3-027-M04",
+      "T1.3-028"
+    ],
+    "summary": "Symmetric encryption protects data at rest and in transit using a single shared secret key. Hardware modules, key management systems, and obfuscation help protect keys and code from theft or tampering.",
+    "how_it_works": "A symmetric-key algorithm uses the same secret key to encrypt and decrypt data. Modern systems use AES with 128-, 192-, or 256-bit keys on 128-bit blocks, or the ChaCha20 stream cipher paired with Poly1305. Legacy ciphers such as 56-bit DES, Triple DES (TDEA), and RC4 in TLS are withdrawn or prohibited because they are too weak. Organizations apply encryption at the right layer: full disk encryption protects the entire boot drive, volume or partition encryption protects a logical volume, file and folder encryption protects individual files, Transparent Data Encryption protects database data and log files on disk, client-side database encryption keeps keys away from the database engine, and transmission encryption protects data moving across a network. Dedicated tools safeguard keys and execution: a Trusted Platform Module is a motherboard chip for local keys, a hardware security module is a dedicated physical device that guards and processes keys, a key management system handles the full key lifecycle, and a trusted execution environment isolates sensitive processing inside the processor. Obfuscation makes code or designs harder and more costly to reverse engineer, though it is not a replacement for strong encryption.",
+    "on_the_job": "An operations team enables full disk encryption backed by a Trusted Platform Module on all field laptops to protect lost hardware. For a central payment database, the team uses a hardware security module to guard master keys and switches an old service from RC4 and Triple DES to AES-256.",
+    "how_the_exam_asks": "Questions present a data protection scope, a legacy cipher finding, or a key storage requirement. The right answer matches the exact storage layer (disk, volume, file, database, or transit), selects an approved cipher such as AES or ChaCha20, or chooses the right hardware tool (TPM, HSM, KMS, or TEE). Watch for traps that treat obfuscation as encryption or confuse a motherboard TPM with a dedicated network HSM.",
+    "guided_questions": [
+      {
+        "id": "S10017",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.3",
+        "term_id": "T1.3-027-M02",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A financial firm needs a dedicated physical appliance to safeguard enterprise root keys and perform high-volume cryptographic processing. Which tool meets this requirement?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "HSM",
+            "rationale": "This physical computing device safeguards and manages cryptographic keys while providing dedicated cryptographic processing."
+          },
+          {
+            "id": "B",
+            "text": "TPM",
+            "rationale": "This integrated circuit is built into an individual computer motherboard rather than serving as a dedicated enterprise appliance."
+          },
+          {
+            "id": "C",
+            "text": "TDE",
+            "rationale": "This database feature performs real-time storage encryption rather than acting as a dedicated physical key appliance."
+          },
+          {
+            "id": "D",
+            "text": "TEE",
+            "rationale": "This processor enclave isolates code inside a host CPU rather than providing a standalone physical appliance."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S10018",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.3",
+        "term_id": "T1.3-020",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A database administrator must not be able to read sensitive salary columns even while managing the database server. Which encryption method keeps keys away from the database engine?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Full disk encryption",
+            "rationale": "Protecting the entire boot drive defends against stolen hardware but leaves data readable to the running database server."
+          },
+          {
+            "id": "B",
+            "text": "Transparent data encryption",
+            "rationale": "Encrypting data and log files at the storage I/O layer still exposes decrypted values to the database engine."
+          },
+          {
+            "id": "C",
+            "text": "Client-side column encryption",
+            "rationale": "Encrypting sensitive fields within client applications ensures that keys are never exposed to the database engine."
+          },
+          {
+            "id": "D",
+            "text": "Volume encryption",
+            "rationale": "Encrypting a logical volume protects data at rest on disk while allowing the mounted database server to read plaintext."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-1.3-04",
+    "title": "Hashing, salting, and digital signatures",
+    "domain": "1",
+    "objective": "1.3",
+    "covers": [
+      "T1.3-023-M06",
+      "T1.3-023-M07",
+      "T1.3-023-M08",
+      "T1.3-025",
+      "T1.3-026",
+      "T1.3-029-M01",
+      "T1.3-029-M02",
+      "T1.3-029-M03",
+      "T1.3-029-M04",
+      "T1.3-029-M05",
+      "T1.3-029-M06"
+    ],
+    "summary": "Cryptographic hashes check data integrity, salts prevent reuse of precomputed password hashes, and digital signatures prove who sent a message. Together, these mechanisms detect tampering and confirm authenticity.",
+    "how_it_works": "A hash function turns input data into a fixed-length digest, such as a 256-bit digest from SHA-256, a 512-bit digest from SHA-512, or a digest from the SHA-3 family. Older hash functions like MD5 and SHA-1 are no longer acceptable for collision-resistant uses such as digital signatures. Adding a unique, non-secret salt to each password before hashing ensures that identical passwords produce different hashes and blocks attackers from reusing precomputed results. An HMAC combines a cryptographic hash function with a shared secret key to authenticate a message. A digital signature uses the signer's private key over a message digest to provide origin authentication, data integrity, and signatory non-repudiation. Approved digital signature algorithms include RSA, ECDSA, and the post-quantum ML-DSA standard.",
+    "on_the_job": "A developer stores user passwords with a fresh random salt per account and replaces legacy MD5 file checks with SHA-256. Before publishing a software update, the release engineer signs the package with a code-signing key so endpoints can verify both the publisher and that no bytes changed.",
+    "how_the_exam_asks": "Questions ask how to detect tampering, stop precomputed password attacks, or prove that a specific sender created a message. The right answer separates plain integrity checks (SHA-256, SHA-512, SHA-3), shared-key authentication (HMAC), password protection (salting), and non-repudiation (digital signatures with RSA, ECDSA, or ML-DSA). Watch for distractors that suggest MD5 or SHA-1 for signatures or claim that a plain hash provides non-repudiation.",
+    "guided_questions": [
+      {
+        "id": "S10019",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.3",
+        "term_id": "T1.3-025",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A contract portal requires proof of who approved a document, assurance that the text did not change, and protection against the signer denying the action later. Which cryptographic control provides all three guarantees?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Symmetric encryption",
+            "rationale": "Sharing one secret key hides data from outsiders but cannot prove which key holder created a record."
+          },
+          {
+            "id": "B",
+            "text": "Digital signature",
+            "rationale": "Signing with an asymmetric private key verifies origin authentication, data integrity, and signatory non-repudiation."
+          },
+          {
+            "id": "C",
+            "text": "Password salting",
+            "rationale": "Mixing a non-secret value into a hash blocks precomputed lookup attacks and does not bind a document to a signer."
+          },
+          {
+            "id": "D",
+            "text": "Keyed hash code",
+            "rationale": "Authenticating with a shared secret checks integrity and origin between peers without providing non-repudiation."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S10020",
+        "bank": "learning",
+        "domain": "1",
+        "objective": "1.3",
+        "term_id": "T1.3-026",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "An analyst notices that two user accounts with the same password produce identical digests in a leaked credential table. Which non-secret value should be combined with each password before hashing to prevent reuse of precomputed results?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Trust anchor",
+            "rationale": "A root certificate sits at the base of a certificate chain and does not randomize password hashes."
+          },
+          {
+            "id": "B",
+            "text": "Public key",
+            "rationale": "The shared half of an asymmetric pair verifies signatures or encrypts data rather than individualizing stored hashes."
+          },
+          {
+            "id": "C",
+            "text": "Session token",
+            "rationale": "A temporary identifier tracks an active login after verification rather than altering stored credential digests."
+          },
+          {
+            "id": "D",
+            "text": "Unique salt",
+            "rationale": "Adding a distinct non-secret value to each cryptographic process prevents an attacker from reusing precomputed results."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  }
+]

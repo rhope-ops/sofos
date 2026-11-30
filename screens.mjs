@@ -1,5 +1,5 @@
 /**
- * Core screens for Sofos: Welcome (tutorial), Home (readiness + domain
+ * Core screens for Sofos: Welcome (intro), Home (readiness + domain
  * breakdown + mode launcher), Study Quiz (MC/PBQ + D17 progressive hints +
  * keyboard shortcuts + telemetry), Quiz Results, and Settings.
  */
@@ -11,6 +11,7 @@ import { toggleFlag, isFlagged } from './flags.mjs';
 import { navigate } from './nav.mjs';
 import { downloadDiagnostics } from './diagnostics.mjs';
 import { computeReadiness } from './readiness.mjs';
+import { computeHint } from './engine.mjs';
 import { presentItem } from './presentation.mjs';
 import { getCurrentQuizItem, advanceQuizHint, submitQuizAnswer, moveQuizIndex, finishQuizSession } from './session.mjs';
 import { installStudyKeys } from './study-ui.mjs';
@@ -31,33 +32,67 @@ function clearStudyKeys() {
   }
 }
 
+// Build a key-figure definition list item (<dt> + <dd>) with optional tone.
+function figureItem(label, value, tone = '') {
+  const wrap = document.createElement('div');
+  if (tone) wrap.dataset.tone = tone;
+  wrap.appendChild(el('dt', '', label));
+  wrap.appendChild(el('dd', '', String(value)));
+  return wrap;
+}
+
+// Count Learning and Test items from manifest.items for the Home hub figures.
+function countBankTotals(manifest) {
+  let learning = 0;
+  let test = 0;
+  const items = manifest?.items || {};
+  for (const meta of Object.values(items)) {
+    if (meta?.bank === 'test') test += 1;
+    else learning += 1;
+  }
+  return { learning, test };
+}
+
 /**
  * Render the Welcome intro screen with optional nickname entry, CompTIA disclaimer,
- * and Start action leading into the 4-card interactive tutorial on first visit.
+ * and Start/Resume actions leading into the 4-card interactive tutorial on first visit.
  * @param {HTMLElement} container Root screen container.
  */
 export function renderWelcomeScreen(container) {
   clearStudyKeys();
   container.innerHTML = '';
   const settings = getSettings();
+  const hasOpenSession = Boolean(state.session && !state.session.summary && state.session.items?.length);
   const sec = el('section', 'sofos-screen sofos-welcome-screen');
-  const card = el('div', 'sofos-card sofos-hero');
-  card.appendChild(el('h1', 'sofos-h1', 'Sofos Security+ (SY0-801) Companion'));
-  card.appendChild(el('p', 'sofos-lead', 'Original offline-capable Security+ practice questions, PBQs, exhibits, glossary, and 90-minute exam simulator.'));
 
-  const field = el('label', 'field', 'Optional nickname (stored only on this device)');
-  field.htmlFor = 'sofos-nickname';
+  const hero = el('div', 'hero welcome-copy');
+  const h1 = document.createElement('h1');
+  h1.className = 'sofos-h1';
+  h1.innerHTML = 'Security+ <em>Companion</em>';
+  hero.appendChild(h1);
+  hero.appendChild(el('p', 'label', 'Learn · Practice · Master'));
+  hero.appendChild(el('p', 'lede sofos-lead', 'You have what it takes. Lock in.'));
+  sec.appendChild(hero);
+
+  const form = el('div', 'panel welcome-form');
+  form.dataset.tone = 'blue';
+  const field = el('div', 'field');
+  const lbl = el('label', '', 'Nickname ');
+  lbl.htmlFor = 'sofos-nickname';
+  lbl.appendChild(el('span', 'muted', '(optional)'));
   const input = document.createElement('input');
   input.id = 'sofos-nickname';
   input.type = 'text';
   input.maxLength = 32;
-  input.placeholder = 'Optional nickname';
+  input.placeholder = 'Your nickname';
+  input.autocomplete = 'nickname';
   input.value = settings.nickname || '';
+  field.appendChild(lbl);
   field.appendChild(input);
-  card.appendChild(field);
+  form.appendChild(field);
 
-  const actions = el('div', 'sofos-action-row');
-  const startBtn = el('button', 'sofos-btn sofos-btn-primary', 'Start');
+  const actions = el('div', 'welcome-actions');
+  const startBtn = el('button', hasOpenSession ? 'sofos-btn' : 'primary sofos-btn sofos-btn-primary', 'Start');
   startBtn.type = 'button';
   startBtn.addEventListener('click', () => {
     const nickname = input.value.trim();
@@ -66,129 +101,390 @@ export function renderWelcomeScreen(container) {
     navigate(updated.tutorialSeen ? 'home' : 'tutorial');
   });
   actions.appendChild(startBtn);
-  card.appendChild(actions);
 
-  card.appendChild(el('p', 'sofos-footer-note', 'Sofos is not affiliated with or endorsed by CompTIA. No CompTIA logo is used. All questions are original practice items.'));
-  sec.appendChild(card);
+  if (hasOpenSession) {
+    const resumeBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Resume');
+    resumeBtn.type = 'button';
+    resumeBtn.addEventListener('click', () => navigate('quiz'));
+    actions.appendChild(resumeBtn);
+  }
+  form.appendChild(actions);
+  form.appendChild(el('p', 'privacy-note', 'Your nickname and progress stay on this device.'));
+  sec.appendChild(form);
   container.appendChild(sec);
 }
 
 /**
- * Render the Home dashboard with domain-weighted readiness, domain breakdown,
- * mode launcher cards, and CompTIA non-affiliation notice.
+ * Render the Hub dashboard with Overall Readiness (Attempts, Standard Bank, Exam Bank,
+ * Domains + bottom-right "Mode →" button) and Domain Readiness Breakdown.
  * @param {HTMLElement} container Root screen container.
  */
 export function renderHomeScreen(container) {
   clearStudyKeys();
   container.innerHTML = '';
   const readiness = computeReadiness(state.stats || {}, state.manifest || {});
+  const counts = countBankTotals(state.manifest);
+  const nickname = state.nickname || getSettings().nickname || '';
+  const hasOpenSession = Boolean(state.session && !state.session.summary && state.session.items?.length);
   const sec = el('section', 'sofos-screen sofos-home-screen');
 
-  const hero = el('div', 'sofos-card sofos-hero');
-  hero.appendChild(el('h1', 'sofos-h1', 'Sofos Security+ (SY0-801) Companion'));
-  hero.appendChild(el('p', 'sofos-lead', `Readiness: ${readiness.score}% — ${readiness.label} (${readiness.totalAttempts} attempts)`));
-  sec.appendChild(hero);
+  const head = el('div', 'page-head');
+  head.appendChild(el('p', 'label', nickname ? `Welcome, ${nickname}` : 'Security+ · SY0-801'));
+  head.appendChild(el('h1', 'sofos-h1', 'Stats'));
+  sec.appendChild(head);
 
-  const modes = [
-    { id: 'quiz-setup', title: 'Study Quiz', desc: 'Domain/level filters, D17 hints, instant rationales.' },
-    { id: 'exam-setup', title: '90-Min Exam', desc: '90 questions, 4–5 PBQs first, 90-minute timer.' },
-    { id: 'adaptive-setup', title: 'Adaptive (Beta)', desc: '30–90 items, 100–900 practice estimate.' },
-    { id: 'cards', title: 'Flashcards', desc: 'Auto-derived acronym, port, and metric drills.' },
-    { id: 'glossary', title: 'Glossary', desc: 'Searchable D1–D5 terms and standalone acronyms.' },
-    { id: 'scholar', title: 'Umbrella Scholar', desc: '6-part topic guides with diagrams and checks.' }
-  ];
-  const grid = el('div', 'sofos-card-grid');
-  for (const m of modes) {
-    const card = el('article', 'sofos-card');
-    card.appendChild(el('h2', 'sofos-h2', m.title));
-    card.appendChild(el('p', 'sofos-muted', m.desc));
-    const btn = el('button', 'sofos-btn sofos-btn-primary', `Open ${m.title}`);
-    btn.type = 'button';
-    btn.addEventListener('click', () => navigate(m.id));
-    card.appendChild(btn);
-    grid.appendChild(card);
+  if (hasOpenSession) {
+    const resumePanel = el('section', 'panel resume-panel');
+    resumePanel.dataset.tone = 'blue';
+    const info = el('div', '');
+    info.appendChild(el('h2', '', 'Continue your session'));
+    info.appendChild(el('p', 'muted', `Question ${(state.session.index || 0) + 1} of ${state.session.items.length} saved on this device.`));
+    const resumeBtn = el('button', 'primary', 'Resume');
+    resumeBtn.type = 'button';
+    resumeBtn.addEventListener('click', () => navigate('quiz'));
+    resumePanel.append(info, resumeBtn);
+    sec.appendChild(resumePanel);
   }
-  sec.appendChild(grid);
 
-  const domBox = el('section', 'sofos-card');
-  domBox.appendChild(el('h2', 'sofos-h2', 'Domain Readiness Breakdown'));
-  const ul = el('ul', 'sofos-list');
+  const summaryPanel = el('section', 'panel');
+  summaryPanel.dataset.tone = 'blue';
+  const sumHead = el('div', 'step-head');
+  sumHead.appendChild(el('span', 'num', 'Overall Readiness'));
+  sumHead.appendChild(el('h2', '', `${readiness.score}% · ${readiness.label}`));
+  summaryPanel.appendChild(sumHead);
+
+  const figures = el('dl', 'block-figures');
+  figures.appendChild(figureItem('Attempts', readiness.totalAttempts));
+  figures.appendChild(figureItem('Standard Bank', counts.learning || '—', 'blue'));
+  figures.appendChild(figureItem('Exam Bank', counts.test || '—', 'violet'));
+  figures.appendChild(figureItem('Domains', '5', 'scholar'));
+  summaryPanel.appendChild(figures);
+
+  const hubActions = el('div', 'block-actions');
+  const modeBtn = el('button', 'primary', 'Mode →');
+  modeBtn.type = 'button';
+  modeBtn.addEventListener('click', () => navigate('mode'));
+  hubActions.appendChild(modeBtn);
+  summaryPanel.appendChild(hubActions);
+  sec.appendChild(summaryPanel);
+
+  const domBox = el('section', 'panel unit-bars');
+  domBox.dataset.tone = 'blue';
+  const domHead = el('div', 'step-head');
+  domHead.appendChild(el('span', 'num', 'SY0-801 Blueprint'));
+  domHead.appendChild(el('h2', 'sofos-h2', 'Domain Readiness Breakdown'));
+  domBox.appendChild(domHead);
+
+  const bars = el('div', 'bars');
   for (const d of readiness.domains) {
     const pct = Math.round(d.weight * 100);
-    ul.appendChild(el('li', '', `${d.code} ${d.name} (${pct}%): ${d.accuracyPct}% (${d.attempts} attempts)`));
+    const row = el('div', 'barrow');
+    const nameWrap = el('span', 'bar-name');
+    nameWrap.appendChild(el('span', 'unit-number', d.code));
+    nameWrap.appendChild(el('span', 'bar-title', d.name));
+    const tagWrap = el('span', 'bar-tag');
+    tagWrap.appendChild(el('span', 'tag', `${pct}%`));
+    const track = el('span', 'b');
+    track.setAttribute('aria-hidden', 'true');
+    const fill = document.createElement('i');
+    fill.style.width = `${Math.min(100, Math.max(0, d.accuracyPct))}%`;
+    track.appendChild(fill);
+    const score = el('span', 'mono', d.attempts > 0 ? `${d.accuracyPct}%` : '—');
+    row.append(nameWrap, tagWrap, track, score);
+    bars.appendChild(row);
   }
-  domBox.appendChild(ul);
+  domBox.appendChild(bars);
   sec.appendChild(domBox);
 
-  sec.appendChild(el('p', 'sofos-footer-note', 'Sofos is not affiliated with or endorsed by CompTIA. All questions are original practice items.'));
   container.appendChild(sec);
 }
 
-// Render MC options for Study Quiz with progressive hint elimination and rationale feedback.
+/**
+ * Render the Mode selection screen matching ICF Companion's Mode Hub:
+ * 3 clickable study tiles (Quiz, Flashcards, Glossary) + full-width Scholar,
+ * Exam, and Adaptive Exam entry panels.
+ * @param {HTMLElement} container Root screen container.
+ */
+export function renderModeScreen(container) {
+  clearStudyKeys();
+  container.innerHTML = '';
+  const sec = el('section', 'sofos-screen sofos-mode-screen');
+
+  const head = el('div', 'page-head');
+  head.appendChild(el('p', 'label', 'Choose How to Study'));
+  head.appendChild(el('h1', 'sofos-h1', 'Mode'));
+  sec.appendChild(head);
+
+  const tiles = [
+    { id: 'quiz-setup', key: 'quiz', title: 'Quiz', tone: 'blue', desc: 'Answer, score and retry.' },
+    { id: 'cards', key: 'cards', title: 'Flashcards', tone: 'blue', desc: 'Terms and their definitions.' },
+    { id: 'glossary', key: 'glossary', title: 'Glossary', tone: 'scholar', desc: 'Terms and their sources.' },
+  ];
+  const grid = el('div', 'type-grid');
+  for (const t of tiles) {
+    const btn = el('button', 'card');
+    btn.type = 'button';
+    btn.dataset.tone = t.tone;
+    btn.dataset.study = t.key;
+    btn.appendChild(el('strong', '', t.title));
+    btn.appendChild(el('span', '', t.desc));
+    btn.addEventListener('click', () => navigate(t.id));
+    grid.appendChild(btn);
+  }
+  sec.appendChild(grid);
+
+  const entries = [
+    { id: 'scholar', title: 'Scholar', tone: 'scholar', desc: 'Go deeper with interactive lessons.', cta: 'Open Scholar →', divider: '' },
+    { id: 'exam-setup', title: 'Exam', tone: 'violet', desc: 'Prove your mastery of the material.', cta: 'Take Exam →', divider: 'Assessment' },
+    { id: 'adaptive-setup', title: 'Adaptive Exam', tone: 'gold', desc: 'For the ultimate challenge.', cta: 'Take Adaptive Exam →', divider: '' },
+  ];
+  for (const entry of entries) {
+    if (entry.divider) {
+      sec.appendChild(el('p', 'exam-divider', entry.divider));
+    }
+    const panel = el('section', 'panel exam-entry');
+    panel.dataset.tone = entry.tone;
+    const textWrap = el('div', 'exam-entry-text');
+    textWrap.appendChild(el('h2', '', entry.title));
+    textWrap.appendChild(el('p', 'exam-entry-sub', entry.desc));
+    const btn = el('button', 'primary', entry.cta);
+    btn.type = 'button';
+    btn.dataset.tone = entry.tone;
+    btn.addEventListener('click', () => navigate(entry.id));
+    panel.append(textWrap, btn);
+    sec.appendChild(panel);
+  }
+
+  container.appendChild(sec);
+}
+
+const FLAG_SVG = '<svg class="flag-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18"/><path class="flag-cloth" d="M5 4h13l-2.5 4.5L18 13H5z"/></svg>';
+
+// Safely highlight matching key terms inline in a stem using <mark> elements.
+function appendHighlightedStem(stemEl, text, terms) {
+  const cleanTerms = (terms || []).filter((t) => typeof t === 'string' && t.trim().length >= 2);
+  if (!cleanTerms.length) {
+    stemEl.textContent = text;
+    return false;
+  }
+  const escaped = cleanTerms
+    .slice()
+    .sort((a, b) => b.length - a.length)
+    .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const re = new RegExp(`(${escaped.join('|')})`, 'gi');
+  let matched = false;
+  let lastIdx = 0;
+  for (const m of text.matchAll(re)) {
+    const idx = m.index ?? 0;
+    if (idx > lastIdx) {
+      stemEl.appendChild(document.createTextNode(text.slice(lastIdx, idx)));
+    }
+    stemEl.appendChild(el('mark', '', m[0]));
+    lastIdx = idx + m[0].length;
+    matched = true;
+  }
+  if (lastIdx < text.length) {
+    stemEl.appendChild(document.createTextNode(text.slice(lastIdx)));
+  }
+  return matched;
+}
+
+// Return human-readable key terms for a question (filtering internal point IDs like T1.1-001.def).
+function getVisibleKeyTerms(item) {
+  const raw = computeHint(item, 1).terms || [];
+  return raw.filter((t) => typeof t === 'string' && t.trim().length >= 2 && !/^(T\d+\.\d+|Objective\s)/i.test(t.trim()));
+}
+
+// Build the bottom answer tools row inside .q-sheet: [Key Terms N ▾] + [Flag pennant].
+function buildAnswerToolsRow(item, onFlag) {
+  const terms = getVisibleKeyTerms(item);
+  const row = el('div', terms.length ? 'source-row' : 'source-row no-terms');
+
+  if (terms.length) {
+    const drop = el('div', 'drop drop-terms');
+    const toggle = el('button', 'drop-toggle');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-expanded', 'false');
+    const lbl = el('span', 'label', 'Key terms');
+    const cnt = el('span', 'drop-count', String(terms.length));
+    toggle.append(lbl, cnt);
+
+    const panel = el('div', 'drop-panel');
+    panel.hidden = true;
+    const ul = el('ul', 'term-list');
+    terms.forEach((term) => {
+      const li = document.createElement('li');
+      const link = el('button', 'term-link', term);
+      link.type = 'button';
+      link.addEventListener('click', () => navigate('glossary', { query: term, returnTo: 'quiz' }));
+      li.appendChild(link);
+      ul.appendChild(li);
+    });
+    panel.appendChild(ul);
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      panel.hidden = open;
+    });
+    drop.append(toggle, panel);
+    row.appendChild(drop);
+  }
+
+  const flagged = isFlagged(item.id);
+  const flagBtn = el('button', 'flag-btn');
+  flagBtn.type = 'button';
+  flagBtn.setAttribute('aria-label', flagged ? 'Unflag question' : 'Flag question');
+  flagBtn.setAttribute('aria-pressed', String(flagged));
+  flagBtn.innerHTML = FLAG_SVG;
+  flagBtn.addEventListener('click', onFlag);
+  row.appendChild(flagBtn);
+  return row;
+}
+
+// Build the quiz pool progress ledger bar (Pool, Cleared, Retries + square cells).
+function buildQuizLedger(session) {
+  const panel = el('section', 'panel ledger');
+  panel.setAttribute('aria-label', 'Pool progress');
+  const total = session.items.length;
+  const answeredCount = Object.keys(session.results || {}).length;
+
+  const figs = el('dl', 'track-row ledger-figures');
+  figs.appendChild(figureItem('Pool', total));
+  const clearedWrap = document.createElement('div');
+  clearedWrap.appendChild(el('dt', '', 'Cleared'));
+  const clearedDd = el('dd', '', String(answeredCount));
+  clearedDd.appendChild(el('small', '', `/${total}`));
+  clearedWrap.appendChild(clearedDd);
+  figs.appendChild(clearedWrap);
+  figs.appendChild(figureItem('Retries', 0));
+  panel.appendChild(figs);
+
+  const cells = el('div', total > 30 ? 'cells dense' : 'cells');
+  cells.setAttribute('aria-hidden', 'true');
+  session.items.forEach((it, idx) => {
+    const res = session.results?.[it.id];
+    const cls = ['cell'];
+    if (res) cls.push(res.correct ? 'ok' : 'miss');
+    if (idx === session.index) cls.push('now');
+    cells.appendChild(el('span', cls.join(' ')));
+  });
+  panel.appendChild(cells);
+
+  const legend = el('div', 'legend');
+  legend.setAttribute('aria-hidden', 'true');
+  legend.innerHTML = '<span><i class="ok"></i>Correct</span><span><i class="miss"></i>Missed</span><span><i class="now"></i>Now</span>';
+  panel.appendChild(legend);
+  return panel;
+}
+
+// Render MC options for Study Quiz with fixed equal-height tiles, A/B/C/D -> ✓/✕, and pending rationales.
 function renderQuizMc(host, item, pres, hint, result, selectedSet, onPick) {
   const isMulti = item.format === 'choose-n';
   const eliminated = new Set(hint?.eliminatedIds || []);
   const keySet = new Set(Array.isArray(item.key) ? item.key.map(String) : [String(item.key || '')]);
-  const list = el('div', 'sofos-options');
+  const list = el('div', 'answers sofos-options');
 
   pres.answers.forEach((ans, idx) => {
-    const btn = el('button', 'sofos-option-btn');
+    const letterChar = String.fromCharCode(65 + idx);
+    const btn = el('button', 'item sofos-option-btn');
     btn.type = 'button';
     btn.disabled = Boolean(result) || eliminated.has(ans.id);
     btn.classList.toggle('eliminated', eliminated.has(ans.id));
-    btn.classList.toggle('selected', selectedSet.has(ans.id));
+    btn.classList.toggle('selected', selectedSet.has(ans.id) && !result);
+    btn.classList.toggle('picked', selectedSet.has(ans.id) && !result);
     btn.setAttribute('aria-pressed', String(selectedSet.has(ans.id)));
     if (result) {
-      btn.classList.toggle('is-correct', keySet.has(ans.id));
-      btn.classList.toggle('is-wrong', selectedSet.has(ans.id) && !keySet.has(ans.id));
+      const isRight = keySet.has(ans.id);
+      const isWrongPick = selectedSet.has(ans.id) && !isRight;
+      btn.classList.toggle('is-correct', isRight);
+      btn.classList.toggle('correct', isRight);
+      btn.classList.toggle('is-wrong', isWrongPick);
+      btn.classList.toggle('wrong', isWrongPick);
     }
-    btn.appendChild(el('span', 'sofos-opt-num', String(idx + 1)));
-    btn.appendChild(el('span', 'sofos-opt-text', ans.text));
-    if (result && ans.rationale) {
-      btn.appendChild(el('div', 'sofos-rationale', ans.rationale));
-    }
+    const marker = result
+      ? (keySet.has(ans.id) ? '✓' : (selectedSet.has(ans.id) ? '✕' : letterChar))
+      : letterChar;
+    btn.appendChild(el('span', 'letter sofos-opt-num', marker));
+    btn.appendChild(el('span', 'answer-text sofos-opt-text', ans.text));
+    const back = el('span', result ? 'back sofos-rationale' : 'back pending sofos-rationale', ans.rationale || '\u00A0');
+    if (!result) back.setAttribute('aria-hidden', 'true');
+    btn.appendChild(back);
     btn.addEventListener('click', () => onPick(ans.id, isMulti));
     list.appendChild(btn);
   });
   host.appendChild(list);
 }
 
-// Render the Quiz action bar (Hint, Submit, Flag, Next/Finish).
+// Render the Quiz bottom navigation row (← Back / Next →, or Submit Answer for multi/PBQ) and tool row (Hint / Show Answer).
 function buildQuizControls(session, item, answered, callbacks) {
-  const row = el('div', 'sofos-action-row');
-  const hintStep = Number(session.hints[item.id]?.step) || 0;
-  const hintBtn = el('button', 'sofos-btn', hintStep >= 4 ? 'Hint (4/4)' : `Hint (${hintStep}/4)`);
-  hintBtn.type = 'button';
-  hintBtn.disabled = answered || hintStep >= 4;
-  hintBtn.addEventListener('click', callbacks.onHint);
+  const frag = document.createDocumentFragment();
+  const isSingleMc = item.format !== 'choose-n' && item.format !== 'order' && item.format !== 'match' && item.format !== 'place';
 
-  const submitBtn = el('button', 'sofos-btn sofos-btn-primary', 'Submit Answer');
-  submitBtn.type = 'button';
-  submitBtn.disabled = answered;
-  submitBtn.addEventListener('click', callbacks.onSubmit);
-
-  const flagBtn = el('button', 'sofos-btn', isFlagged(item.id) ? 'Flagged' : 'Flag');
-  flagBtn.type = 'button';
-  flagBtn.addEventListener('click', callbacks.onFlag);
+  const navRow = el('div', 'navrow actions');
+  if (!isSingleMc && !answered) {
+    const submitBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Submit Answer');
+    submitBtn.type = 'button';
+    submitBtn.addEventListener('click', callbacks.onSubmit);
+    navRow.appendChild(submitBtn);
+  } else {
+    const backBtn = el('button', 'sofos-btn', '← Back');
+    backBtn.type = 'button';
+    backBtn.disabled = session.index === 0;
+    backBtn.addEventListener('click', callbacks.onPrev);
+    navRow.appendChild(backBtn);
+  }
 
   const isLast = session.index >= session.items.length - 1;
-  const nextBtn = el('button', 'sofos-btn sofos-btn-primary', isLast ? 'Finish Quiz' : 'Next Question');
+  const nextBtn = el('button', 'primary sofos-btn sofos-btn-primary', isLast ? 'Finish →' : 'Next →');
   nextBtn.type = 'button';
   nextBtn.disabled = !answered;
   nextBtn.addEventListener('click', callbacks.onNext);
+  navRow.appendChild(nextBtn);
 
-  [hintBtn, submitBtn, flagBtn, nextBtn].forEach((b) => row.appendChild(b));
-  return row;
+  const toolRow = el('div', 'tool-row');
+  const hintStep = Number(session.hints[item.id]?.step) || 0;
+  const hintLabel = hintStep === 0 ? 'Hint' : `Hint (${Math.min(3, hintStep)}/3)`;
+  const hintBtn = el('button', 'small sofos-btn', hintLabel);
+  hintBtn.type = 'button';
+  hintBtn.disabled = answered || hintStep >= 3;
+  hintBtn.addEventListener('click', callbacks.onHint);
+
+  const revealBtn = el('button', 'small sofos-btn', 'Show Answer');
+  revealBtn.type = 'button';
+  revealBtn.disabled = answered;
+  revealBtn.addEventListener('click', callbacks.onReveal);
+  toolRow.append(hintBtn, revealBtn);
+
+  frag.append(navRow, toolRow);
+  return frag;
 }
 
-// Build the Study Quiz question card (stem, exhibit, hardness, MC/PBQ body, hint, feedback).
-function buildQuizCard(session, item, pres, selectedSet, settings, rerender) {
+// Build the Study Quiz question sheet (question-focus header, stem, exhibit, hardness, MC/PBQ body, answer tools).
+function buildQuizCard(session, item, pres, selectedSet, settings, callbacks, rerender) {
   const hint = session.hints[item.id] || null;
   const result = session.results[item.id] || null;
   const isPbq = item.format === 'order' || item.format === 'match' || item.format === 'place';
+  const isMulti = item.format === 'choose-n';
 
-  const card = el('article', 'sofos-card sofos-question-card');
-  card.appendChild(el('p', 'sofos-stem', item.stem));
+  const card = el('article', 'panel q-sheet sofos-card sofos-question-card');
+  const focusHead = el('section', 'question-focus');
+  focusHead.setAttribute('aria-label', 'Current question');
+  const heading = el('div', 'question-heading');
+  const qnum = el('p', 'qnum', `#${session.index + 1} `);
+  qnum.appendChild(el('small', '', `of ${session.items.length}`));
+  const unitLbl = el('span', 'unit-label', `D${item.domain} · ${item.objective || 'SY0-801'}`);
+  heading.append(qnum, unitLbl);
+  focusHead.appendChild(heading);
+
+  const stemEl = el('h2', 'stem sofos-stem');
+  stemEl.tabIndex = -1;
+  const visibleTerms = getVisibleKeyTerms(item);
+  const stemMatched = hint?.step >= 1
+    ? appendHighlightedStem(stemEl, item.stem, visibleTerms)
+    : ((stemEl.textContent = item.stem), false);
+  focusHead.appendChild(stemEl);
+  card.appendChild(focusHead);
+
   if (item.exhibit) {
     const exWrap = el('div', 'sofos-exhibit-wrap');
     renderExhibit(exWrap, item.exhibit, { mode: 'quiz' });
@@ -214,43 +510,75 @@ function buildQuizCard(session, item, pres, selectedSet, settings, rerender) {
     if (hint) { pbqCtrl.applyHint(hint); }
     if (result) { pbqCtrl.setDisabled(true); pbqCtrl.showFeedback(result); }
   } else {
-    renderQuizMc(body, item, pres, hint, result, selectedSet, (cid, isMulti) => {
-      if (isMulti) {
+    renderQuizMc(body, item, pres, hint, result, selectedSet, (cid, multi) => {
+      if (result) return;
+      if (multi) {
         if (selectedSet.has(cid)) { selectedSet.delete(cid); } else { selectedSet.add(cid); }
+        session.responses[item.id] = Array.from(selectedSet);
+        rerender();
       } else {
         selectedSet.clear();
         selectedSet.add(cid);
+        session.responses[item.id] = cid;
+        callbacks.onSubmit(cid);
       }
-      session.responses[item.id] = isMulti ? Array.from(selectedSet) : Array.from(selectedSet)[0];
-      rerender();
     });
   }
 
-  if (hint) {
-    card.appendChild(el('div', 'sofos-hint-box', `Hint ${hint.step}/4: ${hint.text}`));
+  if (hint && (isPbq || (!stemMatched && hint.step === 1 && visibleTerms.length))) {
+    const hintText = isPbq ? hint.text : `Key terms: ${visibleTerms.join(', ')}`;
+    card.appendChild(el('div', 'sofos-hint-box', hintText));
   }
   if (result) {
     const label = result.correct ? 'Correct!' : (result.partial ? `Partial credit: ${Math.round(result.scoreBp / 100)}%` : 'Incorrect.');
-    card.appendChild(el('div', result.correct ? 'sofos-feedback is-correct' : 'sofos-feedback is-wrong', label));
+    if (isPbq || isMulti) {
+      card.appendChild(el('div', result.correct ? 'sofos-feedback is-correct' : 'sofos-feedback is-wrong', label));
+    } else {
+      const sr = el('p', 'sr-only sofos-feedback', label);
+      sr.setAttribute('role', 'status');
+      card.appendChild(sr);
+    }
+    card.appendChild(buildAnswerToolsRow(item, callbacks.onFlag));
   }
   return { card, pbqCtrl };
 }
 
-// Create quiz submit, next, hint, and flag handlers for the active question.
-function createQuizHandlers(session, item, pbqCtrl, selectedSet, rerender) {
+// Create quiz submit, prev, next, hint, reveal, and flag handlers for the active question.
+function createQuizHandlers(session, item, getPbqCtrl, selectedSet, rerender) {
   const isPbq = item.format === 'order' || item.format === 'match' || item.format === 'place';
 
-  // Submit the current answer, record stats/telemetry, and re-render feedback.
-  const onSubmit = () => {
-    if (session.results[item.id]) {
-      return;
-    }
-    const resp = isPbq
-      ? pbqCtrl.getResponse()
-      : (item.format === 'choose-n' ? Array.from(selectedSet) : (Array.from(selectedSet)[0] ?? null));
+  // Submit the current answer (or explicit single-tap choice), record stats/telemetry, and re-render.
+  const onSubmit = (explicitChoice = undefined) => {
+    if (session.results[item.id]) return;
+    const pbqCtrl = getPbqCtrl();
+    const resp = explicitChoice !== undefined
+      ? explicitChoice
+      : (isPbq
+        ? pbqCtrl?.getResponse?.()
+        : (item.format === 'choose-n' ? Array.from(selectedSet) : (Array.from(selectedSet)[0] ?? null)));
     const res = submitQuizAnswer(session, item, resp);
     recordStat(item.id, { scoreBp: res.scoreBp, assisted: res.assisted, mode: 'quiz' });
     activeQuizTelemetry.record(item, res, { assisted: res.assisted, elapsedMs: res.elapsedMs });
+    saveSession(session);
+    rerender();
+  };
+
+  // Reveal the correct answer immediately (D17 step 4) and mark the item as assisted/missed.
+  const onReveal = () => {
+    if (session.results[item.id]) return;
+    session.hints[item.id] = computeHint(item, 4);
+    const res = submitQuizAnswer(session, item, null);
+    res.revealed = true;
+    recordStat(item.id, { scoreBp: 0, assisted: true, mode: 'quiz' });
+    activeQuizTelemetry.record(item, res, { assisted: true, elapsedMs: res.elapsedMs });
+    saveSession(session);
+    rerender();
+  };
+
+  // Move to the previous question in the pool.
+  const onPrev = () => {
+    if (session.index <= 0) return;
+    moveQuizIndex(session, session.index - 1);
     saveSession(session);
     rerender();
   };
@@ -271,8 +599,10 @@ function createQuizHandlers(session, item, pbqCtrl, selectedSet, rerender) {
     rerender();
   };
 
-  // Advance progressive D17 hint step and re-render.
+  // Advance progressive D17 hint step (1..3) and re-render.
   const onHint = () => {
+    const prev = Number(session.hints[item.id]?.step) || 0;
+    if (prev >= 3) return;
     advanceQuizHint(session, item);
     saveSession(session);
     rerender();
@@ -284,12 +614,12 @@ function createQuizHandlers(session, item, pbqCtrl, selectedSet, rerender) {
     rerender();
   };
 
-  return { onSubmit, onNext, onHint, onFlag };
+  return { onSubmit, onReveal, onPrev, onNext, onHint, onFlag };
 }
 
 /**
- * Render the active Study Quiz screen with MC/PBQ support, progressive D17
- * hints (no auto-timer), keyboard shortcuts, and end-of-session telemetry.
+ * Render the active Study Quiz screen with top bar, pool ledger, question sheet,
+ * progressive D17 hints (no auto-timer), keyboard shortcuts, and telemetry.
  * @param {HTMLElement} container Root screen container.
  */
 export function renderQuizScreen(container) {
@@ -314,19 +644,38 @@ export function renderQuizScreen(container) {
   const pres = isPbq ? null : presentItem(item, `${session.id}-${item.id}`);
   const savedResp = session.responses[item.id];
   const selectedSet = new Set(Array.isArray(savedResp) ? savedResp : (savedResp ? [savedResp] : []));
-  // Re-render current quiz screen state.
   const rerender = () => renderQuizScreen(container);
 
   const sec = el('section', 'sofos-screen sofos-quiz-screen');
-  const head = el('div', 'sofos-row-between');
-  head.appendChild(el('span', 'sofos-badge', `Question ${session.index + 1} of ${session.items.length}`));
-  head.appendChild(el('span', 'sofos-badge', `D${item.domain} · ${item.objective || 'SY0-801'} · L${item.level || 2}`));
-  sec.appendChild(head);
+  sec.appendChild(el('h1', 'sr-only', `Question ${session.index + 1} of ${session.items.length}`));
 
-  const { card, pbqCtrl } = buildQuizCard(session, item, pres, selectedSet, settings, rerender);
+  const topBar = el('div', 'study-top');
+  const endBtn = el('button', 'small study-end', 'End Session');
+  endBtn.type = 'button';
+  endBtn.addEventListener('click', () => {
+    const summary = finishQuizSession(session);
+    activeQuizTelemetry?.flush?.();
+    activeQuizTelemetry = null;
+    clearSession();
+    setState({ session: { ...session, summary } });
+    navigate('results');
+  });
+  const tryTag = el('span', 'tag', '1st Try');
+  const metaWrap = el('div', 'meta');
+  const modeTag = el('span', 'tag', isPbq ? `PBQ · ${item.format}` : (item.format === 'choose-n' ? `Choose ${item.n || 2}` : 'Study Quiz'));
+  modeTag.dataset.tone = isPbq ? 'gold' : 'blue';
+  metaWrap.appendChild(modeTag);
+  topBar.append(endBtn, tryTag, metaWrap);
+  sec.appendChild(topBar);
+
+  sec.appendChild(buildQuizLedger(session));
+
+  let pbqCtrlRef = null;
+  const handlers = createQuizHandlers(session, item, () => pbqCtrlRef, selectedSet, rerender);
+  const { card, pbqCtrl } = buildQuizCard(session, item, pres, selectedSet, settings, handlers, rerender);
+  pbqCtrlRef = pbqCtrl;
   sec.appendChild(card);
 
-  const handlers = createQuizHandlers(session, item, pbqCtrl, selectedSet, rerender);
   sec.appendChild(buildQuizControls(session, item, Boolean(session.results[item.id]), handlers));
   container.appendChild(sec);
 
@@ -336,14 +685,16 @@ export function renderQuizScreen(container) {
     isAnswered: () => Boolean(session.results[item.id]),
     onSelectOption: (idx) => {
       const ans = pres?.answers?.[idx];
-      if (ans && !hint?.eliminatedIds?.includes(ans.id)) {
+      if (ans && !hint?.eliminatedIds?.includes(ans.id) && !session.results[item.id]) {
+        selectedSet.clear();
+        selectedSet.add(ans.id);
         session.responses[item.id] = ans.id;
-        rerender();
+        handlers.onSubmit(ans.id);
       }
     },
     onToggleOption: (idx) => {
       const ans = pres?.answers?.[idx];
-      if (ans && !hint?.eliminatedIds?.includes(ans.id)) {
+      if (ans && !hint?.eliminatedIds?.includes(ans.id) && !session.results[item.id]) {
         if (selectedSet.has(ans.id)) { selectedSet.delete(ans.id); } else { selectedSet.add(ans.id); }
         session.responses[item.id] = Array.from(selectedSet);
         rerender();
@@ -353,8 +704,17 @@ export function renderQuizScreen(container) {
   });
 }
 
+// Build one metric tile for the 4-column .stats strip.
+function statTile(label, value, sub, valueClass = '') {
+  const tile = el('div', 'stat');
+  tile.appendChild(el('span', 'label', label));
+  tile.appendChild(el('strong', valueClass, String(value)));
+  tile.appendChild(el('small', '', sub));
+  return tile;
+}
+
 /**
- * Render the Study Quiz Results summary screen.
+ * Render the Study Quiz Results summary screen with 4-tile stats bar and collapsible missed review.
  * @param {HTMLElement} container Root screen container.
  */
 export function renderResultsScreen(container) {
@@ -366,35 +726,60 @@ export function renderResultsScreen(container) {
     return;
   }
 
+  const pct = Math.round(summary.scoreBp / 100);
+  const missedCount = summary.missed?.length || 0;
+  const correctCount = Math.max(0, summary.answered - missedCount);
   const sec = el('section', 'sofos-screen sofos-results-screen');
-  sec.appendChild(el('h1', 'sofos-h1', 'Quiz Results'));
-  sec.appendChild(el('p', 'sofos-lead', `Score: ${Math.round(summary.scoreBp / 100)}% · ${summary.answered} / ${summary.total} answered`));
+
+  const head = el('div', 'page-head');
+  const lbl = el('p', 'label', 'Latest session results');
+  const tag = el('span', 'tag', 'Study Quiz');
+  tag.dataset.tone = 'blue';
+  lbl.appendChild(tag);
+  head.append(lbl, el('h1', 'sofos-h1', 'Quiz Results'));
+  sec.appendChild(head);
+
+  const stats = el('div', 'stats');
+  stats.appendChild(statTile('Score', `${pct}%`, `${summary.answered} of ${summary.total} answered`, pct === 100 ? 'perfect' : ''));
+  stats.appendChild(statTile('Correct', correctCount, 'Full credit', 'correct-label'));
+  stats.appendChild(statTile('Missed', missedCount, 'Needs review', missedCount > 0 ? 'incorrect-label' : ''));
+  stats.appendChild(statTile('Total', summary.total, 'Questions in pool'));
+  sec.appendChild(stats);
 
   if (summary.missed?.length) {
-    sec.appendChild(el('h2', 'sofos-h2', `Review Missed Items (${summary.missed.length})`));
-    const ul = el('ul', 'sofos-list');
-    for (const m of summary.missed) {
-      ul.appendChild(el('li', '', `${m.item.id} (D${m.item.domain}): ${m.item.stem.slice(0, 100)}`));
-    }
-    sec.appendChild(ul);
+    const revSec = el('section', 'answer-review');
+    revSec.appendChild(el('h2', 'sofos-h2', `Review Missed Items (${summary.missed.length})`));
+    summary.missed.forEach((m, idx) => {
+      const det = document.createElement('details');
+      det.className = 'review-item review-compact';
+      const sum = document.createElement('summary');
+      sum.appendChild(el('strong', 'review-number', `#${idx + 1}`));
+      sum.appendChild(el('span', 'incorrect-label', '✕'));
+      sum.appendChild(el('span', 'review-compact-stem', m.item.stem));
+      det.appendChild(sum);
+      det.appendChild(el('p', 'sofos-body', `${m.item.id} · D${m.item.domain} (${m.item.objective || 'SY0-801'})`));
+      det.appendChild(el('p', 'sofos-stem', m.item.stem));
+      revSec.appendChild(det);
+    });
+    sec.appendChild(revSec);
   }
 
-  const actions = el('div', 'sofos-action-row');
-  const homeBtn = el('button', 'sofos-btn sofos-btn-primary', 'Return Home');
+  const actions = el('div', 'navrow actions');
+  const homeBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Return Home');
   homeBtn.type = 'button';
   homeBtn.addEventListener('click', () => navigate('home'));
   const againBtn = el('button', 'sofos-btn', 'New Quiz');
   againBtn.type = 'button';
   againBtn.addEventListener('click', () => navigate('quiz-setup'));
-  actions.appendChild(homeBtn);
-  actions.appendChild(againBtn);
+  actions.append(homeBtn, againBtn);
   sec.appendChild(actions);
   container.appendChild(sec);
 }
 
-// Build a labeled dropdown select control for Settings.
+// Build a labeled dropdown select control wrapped in .selwrap for Settings.
 function buildSelectControl(labelText, values, current, onChange) {
-  const wrap = el('label', 'sofos-select-label', `${labelText} `);
+  const wrap = el('label', 'field sofos-select-label', `${labelText}`);
+  const selWrap = el('span', 'selwrap');
   const sel = document.createElement('select');
   sel.className = 'sofos-select';
   for (const val of values) {
@@ -405,18 +790,20 @@ function buildSelectControl(labelText, values, current, onChange) {
     sel.appendChild(opt);
   }
   sel.addEventListener('change', () => onChange(sel.value));
-  wrap.appendChild(sel);
+  selWrap.appendChild(sel);
+  wrap.appendChild(selWrap);
   return wrap;
 }
 
 // Build diagnostics download and JSON progress export/import controls.
 function buildProgressTransferRow() {
-  const actions = el('div', 'sofos-action-row');
-  const diagBtn = el('button', 'sofos-btn', 'Download Diagnostics');
+  const box = el('div', 'stack');
+  const actions = el('div', 'actions sofos-action-row');
+  const diagBtn = el('button', 'small sofos-btn', 'Download Diagnostics');
   diagBtn.type = 'button';
   diagBtn.addEventListener('click', () => downloadDiagnostics());
 
-  const exportBtn = el('button', 'sofos-btn', 'Export Progress JSON');
+  const exportBtn = el('button', 'small sofos-btn', 'Export Progress JSON');
   exportBtn.type = 'button';
   exportBtn.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(exportAllState(), null, 2)], { type: 'application/json' });
@@ -427,32 +814,29 @@ function buildProgressTransferRow() {
     a.click();
     URL.revokeObjectURL(url);
   });
+  actions.append(diagBtn, exportBtn);
 
-  const importLabel = el('label', 'sofos-select-label', 'Import Progress JSON');
+  const importLabel = el('label', 'field sofos-select-label', 'Import Progress JSON');
   const importInput = document.createElement('input');
   importInput.type = 'file';
   importInput.accept = 'application/json';
   importInput.setAttribute('aria-label', 'Import Progress JSON');
   importInput.addEventListener('change', async () => {
     const file = importInput.files?.[0];
-    if (!file) {
-      return;
-    }
+    if (!file) return;
     const payload = JSON.parse(await file.text());
     importAllState(payload, state.manifest);
     navigate('home');
   });
   importLabel.appendChild(importInput);
 
-  actions.appendChild(diagBtn);
-  actions.appendChild(exportBtn);
-  actions.appendChild(importLabel);
-  return actions;
+  box.append(actions, importLabel);
+  return box;
 }
 
 /**
  * Render the Settings screen (theme, hardness display, telemetry opt-in,
- * state export/import, and diagnostics download).
+ * state export/import, and diagnostics download) in clean ICF panels.
  * @param {HTMLElement} container Root screen container.
  */
 export function renderSettingsScreen(container) {
@@ -460,28 +844,54 @@ export function renderSettingsScreen(container) {
   container.innerHTML = '';
   const settings = getSettings();
   const sec = el('section', 'sofos-screen sofos-settings-screen');
-  sec.appendChild(el('h1', 'sofos-h1', 'Settings'));
 
-  sec.appendChild(buildSelectControl('Theme', ['auto', 'light', 'dark'], settings.theme || 'auto', (val) => {
-    saveSettings({ theme: val });
-    applyTheme(val);
-  }));
-  sec.appendChild(buildSelectControl(
+  const head = el('div', 'page-head');
+  head.appendChild(el('p', 'label', 'Device Preferences'));
+  head.appendChild(el('h1', 'sofos-h1', 'Settings'));
+  sec.appendChild(head);
+
+  const displayPanel = el('section', 'panel');
+  displayPanel.dataset.tone = 'blue';
+  displayPanel.appendChild(el('h2', '', 'Display & Study'));
+
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  const themeToggle = document.createElement('label');
+  themeToggle.className = 'menu-toggle settings-theme-toggle';
+  themeToggle.htmlFor = 'settings-screen-dark';
+  themeToggle.innerHTML = '<span>Theme<span class="sr-only">: dark</span></span><input type="checkbox" id="settings-screen-dark" role="switch" class="sw-input"><span class="track-sw" aria-hidden="true"><span class="knob"><svg class="ico-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></svg><svg class="ico-moon" viewBox="0 0 16 16"><path d="M13 9.5A5.5 5.5 0 1 1 6.5 3a4.5 4.5 0 0 0 6.5 6.5z"/></svg></span></span>';
+  const themeInput = themeToggle.querySelector('#settings-screen-dark');
+  themeInput.checked = isDark;
+  themeInput.addEventListener('change', () => {
+    const nextTheme = themeInput.checked ? 'dark' : 'light';
+    saveSettings({ theme: nextTheme });
+    applyTheme(nextTheme);
+  });
+  displayPanel.appendChild(themeToggle);
+
+  displayPanel.appendChild(buildSelectControl(
     'Hardness badge display',
     ['after', 'always', 'off'],
     settings.hardnessDisplay || 'after',
     (val) => saveSettings({ hardnessDisplay: val })
   ));
+  sec.appendChild(displayPanel);
 
-  const telLabel = el('label', 'sofos-toggle-row');
+  const privacyPanel = el('section', 'panel');
+  privacyPanel.dataset.tone = 'scholar';
+  privacyPanel.appendChild(el('h2', '', 'Privacy & Telemetry'));
+  const telLabel = el('label', 'card row sofos-toggle-row');
   const telCb = document.createElement('input');
   telCb.type = 'checkbox';
   telCb.checked = settings.telemetryOptIn !== false;
   telCb.addEventListener('change', () => saveSettings({ telemetryOptIn: telCb.checked }));
-  telLabel.appendChild(telCb);
-  telLabel.appendChild(el('span', '', 'Share anonymous aggregate question outcomes (zero PII, zero cookies)'));
-  sec.appendChild(telLabel);
+  telLabel.append(telCb, el('span', '', 'Share anonymous aggregate question outcomes (zero PII, zero cookies)'));
+  privacyPanel.appendChild(telLabel);
+  sec.appendChild(privacyPanel);
 
-  sec.appendChild(buildProgressTransferRow());
+  const dataPanel = el('section', 'panel');
+  dataPanel.appendChild(el('h2', '', 'Progress & Diagnostics'));
+  dataPanel.appendChild(buildProgressTransferRow());
+  sec.appendChild(dataPanel);
+
   container.appendChild(sec);
 }

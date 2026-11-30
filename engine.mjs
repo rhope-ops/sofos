@@ -309,9 +309,53 @@ function itemPriorityScore(item, stats) {
   return [lastMissed, avgBp, rec.lastAt || 0];
 }
 
+const SY0801_WEIGHTS = { '1': 0.16, '2': 0.24, '3': 0.19, '4': 0.27, '5': 0.14 };
+
+// Shuffle a shallow copy of an array in place (Fisher-Yates).
+function shuffleCopy(list) {
+  const arr = list.slice();
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// Draw up to limit items proportionally across selected domains by SY0-801 exam weights.
+function drawDomainWeighted(buckets, limit) {
+  const activeDoms = Object.keys(buckets).filter((d) => buckets[d].length > 0);
+  if (!activeDoms.length) return [];
+  const totalAvail = activeDoms.reduce((s, d) => s + buckets[d].length, 0);
+  const target = limit > 0 ? Math.min(limit, totalAvail) : totalAvail;
+  const weightSum = activeDoms.reduce((s, d) => s + (SY0801_WEIGHTS[d] || 0.2), 0);
+
+  const out = [];
+  const cursors = Object.fromEntries(activeDoms.map((d) => [d, 0]));
+  for (const d of activeDoms) {
+    const share = Math.floor((target * (SY0801_WEIGHTS[d] || 0.2)) / weightSum);
+    const take = Math.min(share, buckets[d].length);
+    for (let i = 0; i < take; i += 1) out.push(buckets[d][i]);
+    cursors[d] = take;
+  }
+  while (out.length < target) {
+    let added = false;
+    for (const d of activeDoms) {
+      if (out.length >= target) break;
+      if (cursors[d] < buckets[d].length) {
+        out.push(buckets[d][cursors[d]]);
+        cursors[d] += 1;
+        added = true;
+      }
+    }
+    if (!added) break;
+  }
+  return out;
+}
+
 /**
  * Build a filtered and prioritized study quiz pool supporting domain/objective
- * filters, D16 manual [minLevel, maxLevel], and autoLevel from past stats.
+ * filters, poolKind ('weighted' | 'random' | 'smart'), D16 manual [minLevel, maxLevel],
+ * and autoLevel from past stats.
  * @param {Array<object>} items Available learning items.
  * @param {object} stats Local stats map.
  * @param {object} config Quiz setup options.
@@ -330,15 +374,9 @@ export function buildQuizPool(items, stats = {}, config = {}) {
   const hi = Math.max(minL, maxL);
 
   const base = (items || []).filter((item) => {
-    if (domains && !domains.has(String(item.domain))) {
-      return false;
-    }
-    if (objectives && !objectives.has(String(item.objective))) {
-      return false;
-    }
-    if (flaggedSet && !flaggedSet.has(item.id)) {
-      return false;
-    }
+    if (domains && !domains.has(String(item.domain))) return false;
+    if (objectives && !objectives.has(String(item.objective))) return false;
+    if (flaggedSet && !flaggedSet.has(item.id)) return false;
     return true;
   });
 
@@ -350,18 +388,35 @@ export function buildQuizPool(items, stats = {}, config = {}) {
     filtered = base.slice();
   }
 
-  filtered.sort((a, b) => {
+  const limit = Number(config.poolSize) || 0;
+  const kind = config.poolKind || '';
+
+  if (kind === 'random') {
+    const mixed = shuffleCopy(filtered);
+    return limit > 0 ? mixed.slice(0, limit) : mixed;
+  }
+
+  const byPriority = (a, b) => {
     const pa = itemPriorityScore(a, stats);
     const pb = itemPriorityScore(b, stats);
-    if (pa[0] !== pb[0]) {
-      return pa[0] - pb[0];
-    }
-    if (pa[1] !== pb[1]) {
-      return pa[1] - pb[1];
-    }
+    if (pa[0] !== pb[0]) return pa[0] - pb[0];
+    if (pa[1] !== pb[1]) return pa[1] - pb[1];
     return pa[2] - pb[2];
-  });
+  };
 
-  const limit = Number(config.poolSize);
+  if (kind === 'weighted' || kind === 'smart') {
+    const buckets = {};
+    for (const item of filtered) {
+      const d = String(item.domain || '1');
+      if (!buckets[d]) buckets[d] = [];
+      buckets[d].push(item);
+    }
+    for (const d of Object.keys(buckets)) {
+      buckets[d] = kind === 'weighted' ? shuffleCopy(buckets[d]) : buckets[d].sort(byPriority);
+    }
+    return drawDomainWeighted(buckets, limit);
+  }
+
+  filtered.sort(byPriority);
   return limit > 0 ? filtered.slice(0, limit) : filtered;
 }

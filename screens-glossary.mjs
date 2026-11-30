@@ -25,28 +25,31 @@ export async function renderGlossaryScreen(container, ctx = {}) {
 
   const section = el('section', 'sofos-screen sofos-glossary-screen');
   const header = el('div', 'sofos-row-between');
-  header.appendChild(el('h1', 'sofos-h1', 'SY0-801 Glossary'));
+  const pageHead = el('div', 'page-head');
+  pageHead.appendChild(el('p', 'label', `${entries.length} SY0-801 Terms & Acronyms`));
+  pageHead.appendChild(el('h1', 'sofos-h1', 'SY0-801 Glossary'));
+  header.appendChild(pageHead);
 
-  const headerActions = el('div', 'sofos-action-row');
+  const headerActions = el('div', 'actions sofos-action-row');
   if (ctx?.params?.returnTo) {
-    const backBtn = el('button', 'sofos-btn', 'Return');
+    const backBtn = el('button', 'small sofos-btn', 'Return');
     backBtn.type = 'button';
     backBtn.addEventListener('click', () => goBack());
     headerActions.appendChild(backBtn);
   }
-  const cardsBtn = el('button', 'sofos-btn', 'Flashcards');
+  const cardsBtn = el('button', 'small sofos-btn', 'Flashcards');
   cardsBtn.type = 'button';
+  cardsBtn.dataset.tone = 'blue';
   cardsBtn.addEventListener('click', () => navigate('cards'));
   headerActions.appendChild(cardsBtn);
   header.appendChild(headerActions);
   section.appendChild(header);
 
   const toolbarHost = el('div', 'sofos-toolbar-host');
-  const countLine = el('p', 'sofos-muted', '');
-  const listHost = el('div', 'sofos-glossary-list');
-  section.appendChild(toolbarHost);
-  section.appendChild(countLine);
-  section.appendChild(listHost);
+  const countLine = el('p', 'status count sofos-muted', '');
+  countLine.setAttribute('role', 'status');
+  const listHost = el('div', 'gloss-list sofos-glossary-list');
+  section.append(toolbarHost, countLine, listHost);
   container.appendChild(section);
 
   toolbarHost.appendChild(buildGlossaryToolbar(filterState, (next) => {
@@ -61,7 +64,7 @@ export async function renderGlossaryScreen(container, ctx = {}) {
     listHost.innerHTML = '';
 
     if (!matches.length) {
-      listHost.appendChild(el('p', 'sofos-empty', 'No glossary entries match this filter.'));
+      listHost.appendChild(el('p', 'panel muted sofos-empty', 'No glossary entries match this filter.'));
       return;
     }
     for (const entry of matches) {
