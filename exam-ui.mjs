@@ -124,7 +124,7 @@ export function buildExamNavigator(exam, onJump) {
   return panel;
 }
 
-const EXAM_FLAG_SVG = '<svg class="flag-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18"/><path class="flag-cloth" d="M5 4h13l-2.5 4.5L18 13H5z"/></svg>';
+const EXAM_FLAG_SVG = '<svg class="flag-ico" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="flag-cloth" d="M5 3.5 16 7.75 5 12Z" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 2.5V17.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // Render shuffled single or choose-n options for Exam or Adaptive mode using fixed-height .item tiles.
 function renderExamMc(host, item, pres, initialResp, onChange) {

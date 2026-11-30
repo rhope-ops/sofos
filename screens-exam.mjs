@@ -137,12 +137,17 @@ function completeExamAndFlush(exam, timedOut) {
   navigate('exam-results');
 }
 
-// Build exam action buttons (← Previous, Next → in .navrow).
+const EXAM_ICON_STROKE = 'fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"';
+const EXAM_ICON_BACK = `<svg class="ico" width="14" height="14" viewBox="1 1 14 14" aria-hidden="true" focusable="false"><path d="M14.5 8H2M7.5 2.5 2 8l5.5 5.5" ${EXAM_ICON_STROKE}/></svg>`;
+const EXAM_ICON_NEXT = `<svg class="ico" width="14" height="14" viewBox="1 1 14 14" aria-hidden="true" focusable="false"><path d="M1.5 8H14M8.5 2.5 14 8l-5.5 5.5" ${EXAM_ICON_STROKE}/></svg>`;
+
+// Build exam action buttons (Previous, Next in .navrow).
 function buildExamActions(exam, item, getResp, rerender) {
   const navRow = el('div', 'navrow actions');
 
-  const prevBtn = el('button', 'sofos-btn', '← Previous');
+  const prevBtn = el('button', 'sofos-btn');
   prevBtn.type = 'button';
+  prevBtn.innerHTML = `<span class="lbl">${EXAM_ICON_BACK}Previous</span>`;
   prevBtn.disabled = exam.index === 0;
   prevBtn.addEventListener('click', () => {
     saveExamResponse(exam, item.id, getResp());
@@ -151,8 +156,9 @@ function buildExamActions(exam, item, getResp, rerender) {
     rerender();
   });
 
-  const nextBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Next →');
+  const nextBtn = el('button', 'primary sofos-btn sofos-btn-primary');
   nextBtn.type = 'button';
+  nextBtn.innerHTML = `<span class="lbl">Next${EXAM_ICON_NEXT}</span>`;
   nextBtn.dataset.tone = 'violet';
   nextBtn.disabled = exam.index >= exam.items.length - 1;
   nextBtn.addEventListener('click', () => {

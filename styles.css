@@ -185,9 +185,11 @@ button:disabled,button[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
 button:disabled.primary,button:disabled.sofos-btn-primary,button[aria-disabled="true"].primary{background:var(--sheet);border-color:var(--control);color:var(--ink)}
 .sofos-btn{white-space:normal;text-align:center}
 .link-button{font:600 var(--t3)/1.2 var(--f-display);letter-spacing:0;text-transform:none;background:none;border:0;padding:0;min-height:44px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.lbl{display:inline-flex;align-items:center;justify-content:center;gap:.4em;white-space:nowrap;line-height:1}
+.ico{display:inline-block;width:.95em;height:.95em;flex:none;overflow:visible}
 .actions,.sofos-action-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .navrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.navrow>button{width:100%}
+.navrow>button{width:100%;white-space:nowrap}
 .tool-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .tool-row>button{min-width:calc((100% - 10px)/6);min-height:44px;padding:0 14px;font-size:var(--t3)}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -266,11 +268,11 @@ details>summary::-webkit-details-marker{display:none}
 .source-row>.drop>.drop-toggle{grid-row:1;grid-column:2;min-width:0}
 .source-row>.flag-btn{grid-row:1;grid-column:3}
 .source-row.no-terms{grid-template-columns:48px 1fr 48px}
-.save-btn,.flag-btn{flex:none;width:48px;min-height:48px;height:48px;padding:0;background:transparent;color:var(--muted)}
-.save-btn[aria-pressed="true"]{color:var(--blue);border-color:var(--blue);background:var(--blue-soft)}
-.flag-btn[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
-.save-ico,.flag-ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-[aria-pressed="true"] .flag-cloth,[aria-pressed="true"] .save-ribbon{fill:currentColor}
+.save-btn,.flag-btn{flex:none;width:48px;min-width:48px;max-width:48px;min-height:48px;height:48px;padding:0;background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center}
+.save-btn[aria-pressed="true"],.flag-btn[aria-pressed="true"]{color:var(--ink);border-color:var(--ink);background:transparent}
+.flag-ico{width:20px;height:20px;min-width:20px;max-width:20px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+[aria-pressed="true"] .flag-cloth{fill:currentColor}
+[aria-pressed="true"] .save-slot{stroke:var(--sheet)}
 .save-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:20;width:max-content;max-width:min(var(--col),calc(100vw - 32px));pointer-events:none;animation:reveal .2s ease-out}
 .save-toast .tag{display:block;white-space:normal;text-align:center;font-size:var(--t2);padding:8px 14px;box-shadow:var(--shadow);border-color:var(--ink)}
 .dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
