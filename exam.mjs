@@ -1,0 +1,176 @@
+/**
+ * 90-minute SY0-801 Exam session state machine for Sofos (D48).
+ * Supports free navigation, skip/flag/return, partial PBQ submission (E6),
+ * countdown timing, and end-of-exam scoring and telemetry batch generation.
+ */
+
+import { EXAM_MINUTES } from './exam-draw.mjs';
+import { scoreItem } from './engine.mjs';
+import { timeBucket } from './analytics.mjs';
+
+export const EXAM_PASS_BP = 7000;
+
+/**
+ * Create a new 90-minute exam session from a drawExam() result.
+ * @param {object} drawn Result of drawExam().
+ * @param {object} opts Optional { nowMs }.
+ * @returns {object} Initialized exam session state.
+ */
+export function createExamSession(drawn, opts = {}) {
+  const nowMs = opts.nowMs ?? Date.now();
+  return {
+    id: `exam-${nowMs}`,
+    mode: 'exam',
+    items: Array.isArray(drawn?.items) ? drawn.items.slice() : [],
+    pbqCount: Number(drawn?.pbqCount) || 0,
+    index: 0,
+    responses: {},
+    flagged: {},
+    elapsedByItem: {},
+    results: {},
+    startedAt: nowMs,
+    durationMs: EXAM_MINUTES * 60 * 1000,
+    itemStartedAt: nowMs,
+    finished: false,
+    timedOut: false
+  };
+}
+
+// Compute remaining exam time in milliseconds (>= 0).
+export function remainingExamMs(exam, nowMs = Date.now()) {
+  const elapsed = Math.max(0, nowMs - (exam?.startedAt || nowMs));
+  return Math.max(0, (exam?.durationMs || EXAM_MINUTES * 60 * 1000) - elapsed);
+}
+
+// Return true if the 90-minute exam countdown has expired.
+export function isExamExpired(exam, nowMs = Date.now()) {
+  return remainingExamMs(exam, nowMs) <= 0;
+}
+
+// Accumulate active time spent on the current item before switching or saving.
+function touchCurrentItemTime(exam, nowMs) {
+  const current = exam.items[exam.index];
+  if (!current) {
+    return;
+  }
+  const delta = Math.max(0, nowMs - (exam.itemStartedAt || nowMs));
+  exam.elapsedByItem[current.id] = (exam.elapsedByItem[current.id] || 0) + delta;
+  exam.itemStartedAt = nowMs;
+}
+
+/**
+ * Save or update a response for an exam item (supports partial PBQ states per E6).
+ * @param {object} exam Active exam session.
+ * @param {string} itemId Canonical item ID.
+ * @param {*} response Canonical response (may be partial for PBQs).
+ * @param {number} nowMs Current timestamp in ms.
+ */
+export function saveExamResponse(exam, itemId, response, nowMs = Date.now()) {
+  touchCurrentItemTime(exam, nowMs);
+  exam.responses[itemId] = response;
+}
+
+// Toggle the review flag for an exam item.
+export function toggleExamFlag(exam, itemId) {
+  exam.flagged[itemId] = !exam.flagged[itemId];
+  return exam.flagged[itemId];
+}
+
+// Navigate freely to any question index in the exam (skip/flag/return).
+export function navigateExam(exam, nextIndex, nowMs = Date.now()) {
+  if (!exam || !exam.items.length) {
+    return 0;
+  }
+  touchCurrentItemTime(exam, nowMs);
+  const bounded = Math.max(0, Math.min(exam.items.length - 1, nextIndex));
+  exam.index = bounded;
+  return bounded;
+}
+
+// Return counts of answered, unanswered, and flagged questions in the exam.
+export function examProgressCounts(exam) {
+  let answered = 0;
+  let flagged = 0;
+  for (const item of exam?.items || []) {
+    const resp = exam.responses[item.id];
+    const hasResp = resp !== undefined && resp !== null && resp !== ''
+      && (!Array.isArray(resp) || resp.length > 0)
+      && (typeof resp !== 'object' || Array.isArray(resp) || Object.values(resp).some(Boolean));
+    if (hasResp) {
+      answered += 1;
+    }
+    if (exam.flagged[item.id]) {
+      flagged += 1;
+    }
+  }
+  const total = (exam?.items || []).length;
+  return { total, answered, unanswered: total - answered, flagged };
+}
+
+/**
+ * Finalize an exam session, scoring every item (including partial PBQs per E6)
+ * and producing domain summaries plus telemetry events for batch flush.
+ * @param {object} exam Active exam session.
+ * @param {number} nowMs Completion timestamp in ms.
+ * @param {boolean} timedOut True when finished due to 90-minute timeout.
+ * @returns {object} Final exam summary with scoreBp, passed, domainStats, and events.
+ */
+export function finalizeExam(exam, nowMs = Date.now(), timedOut = false) {
+  touchCurrentItemTime(exam, nowMs);
+  exam.finished = true;
+  exam.timedOut = Boolean(timedOut);
+  exam.finishedAt = nowMs;
+
+  let scoreSumBp = 0;
+  const domainStats = {};
+  const telemetryEvents = [];
+  const missed = [];
+
+  for (const item of exam.items) {
+    const resp = exam.responses[item.id];
+    const res = scoreItem(item, resp);
+    const elapsedMs = exam.elapsedByItem[item.id] || 0;
+    exam.results[item.id] = res;
+    scoreSumBp += res.scoreBp;
+
+    const dom = String(item.domain);
+    if (!domainStats[dom]) {
+      domainStats[dom] = { domain: dom, total: 0, scoreSumBp: 0 };
+    }
+    domainStats[dom].total += 1;
+    domainStats[dom].scoreSumBp += res.scoreBp;
+
+    telemetryEvents.push({
+      id: item.id,
+      score_bp: res.scoreBp,
+      assisted: false,
+      pick: res.pick,
+      miss_mask: item.format === 'single' ? 0 : res.missMask,
+      tb: timeBucket(elapsedMs)
+    });
+
+    if (!res.correct) {
+      missed.push({ item, result: res, response: resp, flagged: Boolean(exam.flagged[item.id]) });
+    }
+  }
+
+  const total = exam.items.length || 1;
+  const scoreBp = Math.round(scoreSumBp / total);
+  const domains = Object.values(domainStats).map((d) => ({
+    domain: d.domain,
+    total: d.total,
+    scoreBp: d.total ? Math.round(d.scoreSumBp / d.total) : 0
+  }));
+
+  return {
+    total: exam.items.length,
+    scoreBp,
+    percent: Math.round(scoreBp / 100),
+    passed: scoreBp >= EXAM_PASS_BP,
+    timedOut: exam.timedOut,
+    elapsedMs: Math.max(0, nowMs - exam.startedAt),
+    domains,
+    missed,
+    telemetryEvents
+  };
+}

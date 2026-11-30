@@ -1,0 +1,3571 @@
+[
+  {
+    "id": "T30001",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.1",
+    "term_id": "T3.1-001",
+    "point": "T3.1-001.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A billing startup deploys short-lived invoice parsers where the cloud provider allocates runtime capacity automatically and eliminates host server administration. Which hosting approach describes this execution model?",
+    "enemies": [
+      "L30001"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Bare-metal colocation",
+        "rationale": "Bare-metal colocation places dedicated physical hardware under customer maintenance rather than delegating server administration to cloud infrastructure."
+      },
+      {
+        "id": "B",
+        "text": "Serverless computing",
+        "rationale": "Serverless computing lets the cloud infrastructure supply up-to-date runtime resources without requiring the customer to deploy or maintain servers."
+      },
+      {
+        "id": "C",
+        "text": "Dedicated virtualization",
+        "rationale": "Dedicated virtualization still leaves guest operating system deployment and ongoing virtual machine maintenance with the customer team."
+      },
+      {
+        "id": "D",
+        "text": "Container orchestration",
+        "rationale": "Container orchestration coordinates clustered workloads across managed nodes rather than removing underlying server infrastructure from the customer."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30002",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.1",
+    "term_id": "T3.1-003",
+    "point": "T3.1-003.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Four municipal transit agencies operate a dedicated cloud environment restricted exclusively to participating rail authorities that share safety mandates. Which deployment model matches this restricted tenant group?",
+    "enemies": [
+      "L30004"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Community cloud",
+        "rationale": "Community cloud infrastructure is provisioned exclusively for a specific group of organizations that share common concerns and requirements."
+      },
+      {
+        "id": "B",
+        "text": "Public cloud",
+        "rationale": "Public cloud infrastructure is provisioned for open use by the general public rather than restricted to a closed organizational group."
+      },
+      {
+        "id": "C",
+        "text": "Private cloud",
+        "rationale": "Private cloud infrastructure is provisioned for exclusive use by a single organization rather than multiple collaborating agencies."
+      },
+      {
+        "id": "D",
+        "text": "Hybrid cloud",
+        "rationale": "Hybrid cloud combines two or more distinct cloud infrastructures bound together rather than defining a single shared-concern tenant group."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30003",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.1",
+    "term_id": "T3.1-007",
+    "point": "T3.1-007.app",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A utility architect inspects a municipal water plant where several pump bays gained remote telemetry links. Using the layout shown, which bay needs stronger safeguards than standalone offline separation?",
+    "enemies": [
+      "L30008"
+    ],
+    "exhibit": {
+      "kind": "topology",
+      "alt": "Water facility topology showing four process bays: Bay 1 links Pump PLC only to a local serial panel; Bay 2 links Chemical PLC only to an offline media kiosk; Bay 3 links Filtration PLC through an OT Gateway and Corporate Firewall via an active TCP/IP path to the Enterprise ERP LAN; Bay 4 sends one-way telemetry from Storage PLC through a unidirectional diode to a read-only monitor.",
+      "scene": {
+        "title": "Municipal Water Facility Process Bay Topology",
+        "viewBox": "0 0 640 320",
+        "nodes": [
+          {
+            "id": "b1",
+            "label": "Bay 1: Pump PLC",
+            "type": "endpoint",
+            "x": 90,
+            "y": 50
+          },
+          {
+            "id": "p1",
+            "label": "Local Serial Panel",
+            "type": "host",
+            "x": 290,
+            "y": 50
+          },
+          {
+            "id": "b2",
+            "label": "Bay 2: Chemical PLC",
+            "type": "endpoint",
+            "x": 90,
+            "y": 125
+          },
+          {
+            "id": "k2",
+            "label": "Offline Media Kiosk",
+            "type": "storage",
+            "x": 290,
+            "y": 125
+          },
+          {
+            "id": "b3",
+            "label": "Bay 3: Filtration PLC",
+            "type": "endpoint",
+            "x": 90,
+            "y": 200
+          },
+          {
+            "id": "gw3",
+            "label": "OT Gateway",
+            "type": "gateway",
+            "x": 260,
+            "y": 200
+          },
+          {
+            "id": "fw3",
+            "label": "Corporate Firewall",
+            "type": "firewall",
+            "x": 420,
+            "y": 200
+          },
+          {
+            "id": "erp",
+            "label": "Enterprise ERP LAN",
+            "type": "subnet",
+            "x": 570,
+            "y": 200
+          },
+          {
+            "id": "b4",
+            "label": "Bay 4: Storage PLC",
+            "type": "endpoint",
+            "x": 90,
+            "y": 275
+          },
+          {
+            "id": "d4",
+            "label": "One-Way Diode",
+            "type": "appliance",
+            "x": 290,
+            "y": 275
+          },
+          {
+            "id": "m4",
+            "label": "Read-Only Monitor",
+            "type": "sensor",
+            "x": 480,
+            "y": 275
+          }
+        ],
+        "edges": [
+          {
+            "from": "b1",
+            "to": "p1",
+            "label": "Local serial",
+            "style": "solid"
+          },
+          {
+            "from": "b2",
+            "to": "k2",
+            "label": "Manual media",
+            "style": "dotted"
+          },
+          {
+            "from": "b3",
+            "to": "gw3",
+            "label": "Ethernet",
+            "style": "alert"
+          },
+          {
+            "from": "gw3",
+            "to": "fw3",
+            "label": "Routed TCP/IP",
+            "style": "alert"
+          },
+          {
+            "from": "fw3",
+            "to": "erp",
+            "label": "Active IT link",
+            "style": "alert"
+          },
+          {
+            "from": "b4",
+            "to": "d4",
+            "label": "Outbound only",
+            "style": "dashed"
+          },
+          {
+            "from": "d4",
+            "to": "m4",
+            "label": "Telemetry",
+            "style": "dashed"
+          }
+        ]
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Bay 1",
+        "rationale": "Bay 1 connects only to a local serial panel and has no active routed path to the enterprise IT network."
+      },
+      {
+        "id": "B",
+        "text": "Bay 2",
+        "rationale": "Bay 2 exchanges updates only through an offline media kiosk without an active network bridge to corporate systems."
+      },
+      {
+        "id": "C",
+        "text": "Bay 3",
+        "rationale": "Bay 3 has an active routed TCP/IP connection to the enterprise ERP LAN, so relying on traditional air-gap measures is no longer enough to protect it."
+      },
+      {
+        "id": "D",
+        "text": "Bay 4",
+        "rationale": "Bay 4 exports one-way telemetry through a hardware diode without exposing a bidirectional IT network connection."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30004",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.1",
+    "term_id": "T3.1-008",
+    "point": "T3.1-008.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "An aviation carrier refactors its single-binary reservation engine into dozens of independent microservices communicating over an internal service mesh. Which security risk directly increases when adopting this distributed design?",
+    "enemies": [
+      "L30011"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Centralized single point of failure",
+        "rationale": "Decomposing a workload into independent services distributes failure domains instead of consolidating them into one single point."
+      },
+      {
+        "id": "B",
+        "text": "Mandatory physical hardware isolation",
+        "rationale": "Microservices typically run on shared container or cloud hosts rather than requiring dedicated physical hardware for every module."
+      },
+      {
+        "id": "C",
+        "text": "Elimination of network-layer encryption",
+        "rationale": "Service-to-service communication increases reliance on transport encryption rather than eliminating it."
+      },
+      {
+        "id": "D",
+        "text": "Expanded application attack surface",
+        "rationale": "Splitting an application into multiple microservices exposes a large attack surface across its distributed interfaces."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30005",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.1",
+    "term_id": "T3.1-010",
+    "point": "T3.1-010.app",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A transit reviewer examines layer-2 racks inside an automated rail yard hosting mission-critical interlocks. Using the map shown, which chassis should isolate its emergency shutoff gear onto dedicated standalone equipment?",
+    "enemies": [
+      "L30013"
+    ],
+    "exhibit": {
+      "kind": "topology",
+      "alt": "Rail depot switch topology showing four switch chassis: Chassis A serves only Station Ticketing (VLAN 12); Chassis B serves only Depot Cameras (VLAN 24); Chassis C serves only Track Safety Interlocks (VLAN 80) on dedicated hardware; Chassis D shares one physical switch between Office Printers (VLAN 18) and Emergency Shutoff PLCs (VLAN 90).",
+      "scene": {
+        "title": "Automated Rail Depot Switch Segmentation",
+        "viewBox": "0 0 600 320",
+        "nodes": [
+          {
+            "id": "ca",
+            "label": "Chassis A",
+            "type": "switch",
+            "x": 120,
+            "y": 50
+          },
+          {
+            "id": "na",
+            "label": "Station Ticketing (VLAN 12)",
+            "type": "endpoint",
+            "x": 420,
+            "y": 50
+          },
+          {
+            "id": "cb",
+            "label": "Chassis B",
+            "type": "switch",
+            "x": 120,
+            "y": 120
+          },
+          {
+            "id": "nb",
+            "label": "Depot Cameras (VLAN 24)",
+            "type": "sensor",
+            "x": 420,
+            "y": 120
+          },
+          {
+            "id": "cc",
+            "label": "Chassis C",
+            "type": "switch",
+            "x": 120,
+            "y": 190
+          },
+          {
+            "id": "nc",
+            "label": "Track Safety Interlocks (VLAN 80)",
+            "type": "appliance",
+            "x": 420,
+            "y": 190
+          },
+          {
+            "id": "cd",
+            "label": "Chassis D",
+            "type": "switch",
+            "x": 120,
+            "y": 265
+          },
+          {
+            "id": "nd1",
+            "label": "Office Printers (VLAN 18)",
+            "type": "host",
+            "x": 420,
+            "y": 245
+          },
+          {
+            "id": "nd2",
+            "label": "Emergency Shutoff PLCs (VLAN 90)",
+            "type": "appliance",
+            "x": 420,
+            "y": 295
+          }
+        ],
+        "edges": [
+          {
+            "from": "ca",
+            "to": "na",
+            "label": "VLAN 12",
+            "style": "solid"
+          },
+          {
+            "from": "cb",
+            "to": "nb",
+            "label": "VLAN 24",
+            "style": "solid"
+          },
+          {
+            "from": "cc",
+            "to": "nc",
+            "label": "Dedicated",
+            "style": "encrypted"
+          },
+          {
+            "from": "cd",
+            "to": "nd1",
+            "label": "VLAN 18",
+            "style": "solid"
+          },
+          {
+            "from": "cd",
+            "to": "nd2",
+            "label": "VLAN 90 (shared)",
+            "style": "alert"
+          }
+        ]
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Chassis A",
+        "rationale": "Chassis A carries only station ticketing traffic and hosts no high-criticality safety controllers."
+      },
+      {
+        "id": "B",
+        "text": "Chassis B",
+        "rationale": "Chassis B serves only surveillance cameras and does not share hardware with safety interlock devices."
+      },
+      {
+        "id": "C",
+        "text": "Chassis C",
+        "rationale": "Chassis C already isolates track safety interlocks on dedicated switching hardware with no lower-criticality tenants."
+      },
+      {
+        "id": "D",
+        "text": "Chassis D",
+        "rationale": "Chassis D combines emergency shutoff PLCs and office printers on one switch using only VLANs, whereas safety systems warrant physically separate switches."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30006",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.1",
+    "term_id": "T3.1-011",
+    "point": "T3.1-011.ana",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A cloud operations lead inspects monthly availability metrics for four regional banking portals against component rollups and service-level goals. From the summary shown, which portal exceeded its combined dependency figure while falling short of its customer objective?",
+    "enemies": [
+      "L30014"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Banking portal reliability dashboard: Portal 1 has Dependency Composite 99.80%, Measured Availability 99.84%, Business Objective 99.95%; Portal 2 has Dependency Composite 99.90%, Measured Availability 99.96%, Business Objective 99.95%; Portal 3 has Dependency Composite 99.85%, Measured Availability 99.92%, Business Objective 99.90%; Portal 4 has Dependency Composite 99.95%, Measured Availability 99.91%, Business Objective 99.95%.",
+      "scene": {
+        "title": "Regional Banking Portal Monthly Availability",
+        "panels": [
+          {
+            "title": "Portal 1",
+            "metrics": [
+              {
+                "label": "Dependency Composite",
+                "value": "99.80%"
+              },
+              {
+                "label": "Measured Availability",
+                "value": "99.84%"
+              },
+              {
+                "label": "Business Objective",
+                "value": "99.95%"
+              }
+            ]
+          },
+          {
+            "title": "Portal 2",
+            "metrics": [
+              {
+                "label": "Dependency Composite",
+                "value": "99.90%"
+              },
+              {
+                "label": "Measured Availability",
+                "value": "99.96%"
+              },
+              {
+                "label": "Business Objective",
+                "value": "99.95%"
+              }
+            ]
+          },
+          {
+            "title": "Portal 3",
+            "metrics": [
+              {
+                "label": "Dependency Composite",
+                "value": "99.85%"
+              },
+              {
+                "label": "Measured Availability",
+                "value": "99.92%"
+              },
+              {
+                "label": "Business Objective",
+                "value": "99.90%"
+              }
+            ]
+          },
+          {
+            "title": "Portal 4",
+            "metrics": [
+              {
+                "label": "Dependency Composite",
+                "value": "99.95%"
+              },
+              {
+                "label": "Measured Availability",
+                "value": "99.91%"
+              },
+              {
+                "label": "Business Objective",
+                "value": "99.95%"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Portal 1",
+        "rationale": "Portal 1 exceeded its 99.80% dependency composite at 99.84% measured uptime but still missed its 99.95% overall business objective."
+      },
+      {
+        "id": "B",
+        "text": "Portal 2",
+        "rationale": "Portal 2 achieved 99.96% availability, exceeding both its 99.90% dependency composite and its 99.95% business objective."
+      },
+      {
+        "id": "C",
+        "text": "Portal 3",
+        "rationale": "Portal 3 reached 99.92% availability, satisfying both its 99.85% dependency composite and its 99.90% business objective."
+      },
+      {
+        "id": "D",
+        "text": "Portal 4",
+        "rationale": "Portal 4 recorded 99.91% availability, falling below both its 99.95% dependency composite and its 99.95% business objective."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30007",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.1",
+    "term_id": "T3.1-013",
+    "point": "T3.1-013.dis",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "An engineering director weighs community-maintained open-source libraries versus closed commercial packages for an internal payment proxy. What key benefit favors the public-license alternative?",
+    "enemies": [
+      "L30203"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Binary signature validation",
+        "rationale": "Validating compiled signatures confirms publisher origin and release integrity for packaged builds rather than supplying open-source reviewability."
+      },
+      {
+        "id": "B",
+        "text": "Runtime sandbox confinement",
+        "rationale": "Isolating executing processes limits blast radius at runtime regardless of whether the software is distributed as open or proprietary."
+      },
+      {
+        "id": "C",
+        "text": "Direct code inspection",
+        "rationale": "Open-source software provides organizations with the ability to examine the source code for flaws or unwanted behavior."
+      },
+      {
+        "id": "D",
+        "text": "Third-party SLA enforcement",
+        "rationale": "Contractual service-level agreements govern vendor response timelines for commercial products rather than defining open-source security."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30008",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.1",
+    "term_id": "T3.1-017",
+    "point": "T3.1-017.pur",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "A facilities manager deploys an uninterruptible power supply in a regional hospital server room to prepare for municipal grid outages. Which operational outcome does this safeguard support when utility electricity fails?",
+    "enemies": [
+      "L30020"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Traffic failover to a remote standby site",
+        "rationale": "Redirecting workloads to a distant recovery facility relies on geographic replication and routing rather than local emergency batteries."
+      },
+      {
+        "id": "B",
+        "text": "Orderly shutdown or generator transfer",
+        "rationale": "An uninterruptible power supply facilitates an orderly system shutdown or transition to long-term alternate power during a primary power loss."
+      },
+      {
+        "id": "C",
+        "text": "Automated fire suppression in server racks",
+        "rationale": "Suppressing flames inside equipment enclosures requires dedicated detection sensors and clean-agent discharge systems rather than battery backup."
+      },
+      {
+        "id": "D",
+        "text": "Thermal regulation via cold-aisle containment",
+        "rationale": "Controlling intake temperatures depends on HVAC airflow management and aisle barriers rather than emergency battery hardware."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30009",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.3",
+    "term_id": "T3.3-003",
+    "point": "T3.3-003.app",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An international auditing firm deploys a centralized console to govern storage encryption across 900 consultant notebooks. Match each operational requirement to the centralized management capability that fulfills it.",
+    "enemies": [
+      "L30078"
+    ],
+    "left": [
+      {
+        "id": "1",
+        "text": "A departing consultant leaves a locked notebook containing client workpapers, and investigators need access to the encrypted drive without the user passphrase."
+      },
+      {
+        "id": "2",
+        "text": "Compliance officers must confirm that branch notebooks use approved cipher settings and automatically remediate noncompliant endpoints."
+      },
+      {
+        "id": "3",
+        "text": "Onboarding teams must push the encryption agent and baseline settings silently to 150 newly imaged notebooks across regional offices."
+      },
+      {
+        "id": "4",
+        "text": "A traveling auditor forgets a pre-boot credential while overseas, and the help desk must issue a one-time challenge-response login reset."
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Policy verification and enforcement"
+      },
+      {
+        "id": "B",
+        "text": "Data recovery"
+      },
+      {
+        "id": "C",
+        "text": "Authenticator management"
+      },
+      {
+        "id": "D",
+        "text": "Automated deployment and configuration"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "B",
+      "2": "A",
+      "3": "D",
+      "4": "C"
+    },
+    "rationales": {
+      "1": "Centralized recovery escrow allows authorized staff to regain access to encrypted storage when the original user is unavailable.",
+      "2": "Central consoles continuously audit endpoint encryption status and enforce organizational configuration rules across managed devices.",
+      "3": "Centralized consoles distribute software packages and baseline settings automatically to newly provisioned endpoints at scale.",
+      "4": "Centralized credential administration handles pre-boot token resets and lockouts when end users lose their login secrets."
+    },
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30010",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.3",
+    "term_id": "T3.3-004",
+    "point": "T3.3-004.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A medical claims portal stores patient records inside a cloud SQL instance operated by third-party staff holding elevated platform rights. Operations must run rich lookups over protected fields while blocking the back-end process from ever accessing decryption secrets. Which design meets both needs?",
+    "enemies": [
+      "L30080"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Client-side encryption with secure enclaves",
+        "rationale": "Encrypting sensitive columns inside client applications with enclave support ensures cryptographic keys are never exposed to the database engine."
+      },
+      {
+        "id": "B",
+        "text": "Transparent disk encryption at the host layer",
+        "rationale": "Storage-layer disk encryption protects physical files at rest while still exposing decrypted pages and keys to the server engine."
+      },
+      {
+        "id": "C",
+        "text": "Transport layer encryption on client connections",
+        "rationale": "Encrypting the network channel protects queries in transit without hiding plaintext records or keys from the server engine."
+      },
+      {
+        "id": "D",
+        "text": "Role-based access control on table schemas",
+        "rationale": "Table-level authorization restricts standard accounts without preventing privileged server administrators or the engine from reading raw records."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30011",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.3",
+    "term_id": "T3.3-013",
+    "point": "T3.3-013.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A hospitality call center configures its reservation screen so support agents view only the trailing four digits of stored payment accounts. Why is masking applied to this display?",
+    "enemies": [
+      "L30089"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "To replace account digits with a random vault token",
+        "rationale": "Replacing an account number with a non-sensitive surrogate stored in a vault describes tokenization rather than display concealment."
+      },
+      {
+        "id": "B",
+        "text": "To scramble stored database columns using a symmetric cipher",
+        "rationale": "Scrambling records with a cryptographic key protects stored values at rest rather than selectively hiding printed or displayed digits."
+      },
+      {
+        "id": "C",
+        "text": "To derive an irreversible fixed-length integrity digest",
+        "rationale": "Producing a one-way digest supports verification rather than showing a partial account segment on screens or receipts."
+      },
+      {
+        "id": "D",
+        "text": "To conceal part of a card number lacking business need",
+        "rationale": "Masking conceals a segment of a payment card number when displayed or printed and staff have no business need to view the entire number."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30012",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.3",
+    "term_id": "T3.3-014",
+    "point": "T3.3-014.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A release architect compares an approved hash function against symmetric encryption when designing artifact verification. Which characteristic sets the hash function apart from encryption?",
+    "enemies": [
+      "L30091"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "It relies on a shared secret key to unlock the original file",
+        "rationale": "Requiring a shared secret key to recover plaintext describes symmetric encryption rather than a keyless digest operation."
+      },
+      {
+        "id": "B",
+        "text": "It is infeasible to find an input matching a target output",
+        "rationale": "An approved hash function is one-way because finding an input that maps to a pre-specified output is computationally infeasible."
+      },
+      {
+        "id": "C",
+        "text": "It requires paired public and private keys to transform each block",
+        "rationale": "Using asymmetric key pairs to transform files describes public-key cryptography rather than a one-way digest."
+      },
+      {
+        "id": "D",
+        "text": "It expands plaintext proportionally to the length of the source file",
+        "rationale": "Producing output proportional to input length characterizes ciphers rather than fixed-length digest functions."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30013",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.3",
+    "term_id": "T3.3-017",
+    "point": "T3.3-017.pla",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A logistics carrier schedules a staged rollout of encrypted tablets for 400 delivery drivers across three distribution hubs. Engineering leaders must establish procedures for key generation, escrow, and retirement. At which project phase should this key-management planning take place?",
+    "enemies": [
+      "L30095"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "During post-deployment annual compliance audits",
+        "rationale": "Waiting until post-deployment audits leaves active endpoints without governed recovery or retirement procedures."
+      },
+      {
+        "id": "B",
+        "text": "Immediately after the first lost-device incident",
+        "rationale": "Reacting after a device loss risks permanent unavailability and ad-hoc recovery handling."
+      },
+      {
+        "id": "C",
+        "text": "Prior to deploying storage encryption tools",
+        "rationale": "NIST guidance directs organizations to complete extensive key-management planning before implementing storage encryption technologies."
+      },
+      {
+        "id": "D",
+        "text": "Concurrently with endpoint hardware decommissioning",
+        "rationale": "Planning only at decommissioning ignores key generation, active operational use, and mid-lifecycle recovery."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30014",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.3",
+    "term_id": "T3.3-025",
+    "point": "T3.3-025.ana",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A compliance officer for a European telecom controller audits four recent personal data breach filings sent to the supervisory authority. Based on the dashboard, which case requires written reasons explaining a filing delay?",
+    "enemies": [
+      "L30102"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "European telecom controller breach-filing dashboard: Case A Aware 2026-06-01 08:00 UTC, Filed 2026-06-02 08:00 UTC, Elapsed 24.0 hours; Case B Aware 2026-06-04 10:00 UTC, Filed 2026-06-06 13:00 UTC, Elapsed 51.0 hours; Case C Aware 2026-06-09 06:00 UTC, Filed 2026-06-12 18:00 UTC, Elapsed 84.0 hours; Case D Aware 2026-06-14 12:00 UTC, Filed 2026-06-17 08:00 UTC, Elapsed 68.0 hours.",
+      "scene": {
+        "title": "Controller Supervisory Authority Filing Log",
+        "panels": [
+          {
+            "title": "Case A",
+            "metrics": [
+              {
+                "label": "Aware (UTC)",
+                "value": "2026-06-01 08:00"
+              },
+              {
+                "label": "Filed (UTC)",
+                "value": "2026-06-02 08:00"
+              },
+              {
+                "label": "Elapsed",
+                "value": "24.0 h"
+              }
+            ]
+          },
+          {
+            "title": "Case B",
+            "metrics": [
+              {
+                "label": "Aware (UTC)",
+                "value": "2026-06-04 10:00"
+              },
+              {
+                "label": "Filed (UTC)",
+                "value": "2026-06-06 13:00"
+              },
+              {
+                "label": "Elapsed",
+                "value": "51.0 h"
+              }
+            ]
+          },
+          {
+            "title": "Case C",
+            "metrics": [
+              {
+                "label": "Aware (UTC)",
+                "value": "2026-06-09 06:00"
+              },
+              {
+                "label": "Filed (UTC)",
+                "value": "2026-06-12 18:00"
+              },
+              {
+                "label": "Elapsed",
+                "value": "84.0 h"
+              }
+            ]
+          },
+          {
+            "title": "Case D",
+            "metrics": [
+              {
+                "label": "Aware (UTC)",
+                "value": "2026-06-14 12:00"
+              },
+              {
+                "label": "Filed (UTC)",
+                "value": "2026-06-17 08:00"
+              },
+              {
+                "label": "Elapsed",
+                "value": "68.0 h"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Case A",
+        "rationale": "Case A was submitted 24.0 hours after awareness, well within the 72-hour statutory reporting window."
+      },
+      {
+        "id": "B",
+        "text": "Case B",
+        "rationale": "Case B was filed 51.0 hours after awareness, meeting the 72-hour notification deadline without needing delay justification."
+      },
+      {
+        "id": "C",
+        "text": "Case C",
+        "rationale": "Case C was submitted 84.0 hours after awareness, exceeding 72 hours so GDPR Article 33(1) requires accompanying reasons for the delay."
+      },
+      {
+        "id": "D",
+        "text": "Case D",
+        "rationale": "Case D was reported 68.0 hours after awareness, remaining inside the 72-hour controller notification window."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30015",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.3",
+    "term_id": "T3.3-026",
+    "point": "T3.3-026.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A European analytics provider processes subscriber records on behalf of retail clients and plans to subcontract encrypted backup storage to a specialist cloud operator. The existing client agreement does not yet cover that subcontractor. What must the provider secure from the client controller first?",
+    "enemies": [
+      "L30104",
+      "L30105"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Prior written authorization",
+        "rationale": "GDPR Article 28 bars a processor from engaging another processor without prior specific or general written authorization of the controller."
+      },
+      {
+        "id": "B",
+        "text": "Data protection impact assessment",
+        "rationale": "Controllers perform impact assessments for high-risk processing operations rather than issuing them as subcontractor onboarding permission."
+      },
+      {
+        "id": "C",
+        "text": "Supervisory authority notification",
+        "rationale": "Notifying the national regulator applies to qualifying personal data breaches rather than routine downstream processor engagement."
+      },
+      {
+        "id": "D",
+        "text": "Standard contractual clauses",
+        "rationale": "Standardized transfer clauses safeguard cross-border data exports to third countries rather than granting permission to add a subprocessor."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30016",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.3",
+    "term_id": "T3.3-028",
+    "point": "T3.3-028.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A records officer prints visible sensitivity headers on physical briefing binders and exported PDF reports so staff can recognize handling rules at a glance. Which NIST SP 800-53 mechanism uses human-readable attributes for this purpose?",
+    "enemies": [
+      "L30106"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Asset tagging",
+        "rationale": "Attaching inventory barcodes tracks physical hardware ownership and lifecycle status rather than conveying human-readable sensitivity rules."
+      },
+      {
+        "id": "B",
+        "text": "Data classification",
+        "rationale": "Determining sensitivity tiers categorizes records by impact level rather than specifying the human-readable banner mechanism applied to outputs."
+      },
+      {
+        "id": "C",
+        "text": "Security labeling",
+        "rationale": "Attaching attributes to internal system data structures supports automated enforcement rather than human-readable visual display."
+      },
+      {
+        "id": "D",
+        "text": "Security marking",
+        "rationale": "Security marking refers to the use of human-readable security attributes on physical media and displayed or printed outputs."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30017",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.3",
+    "term_id": "T3.3-030",
+    "point": "T3.3-030.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "rush",
+    "stem": "MSgt Rush reviews a hosting agreement setting national boundaries for a third-party platform holding squadron logistics files. What primary organizational capability justifies limiting the geographic regions used for handling and keeping those files?",
+    "enemies": [
+      "L30208"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Alignment of incident response escalation paths",
+        "rationale": "Coordinating breach escalation workflows governs operational triage timelines rather than explaining why geographic hosting limits matter."
+      },
+      {
+        "id": "B",
+        "text": "Continuity of cryptographic key escrow rotation",
+        "rationale": "Managing escrowed decryption material governs key recovery lifecycles rather than the overarching impact of provider hosting geography."
+      },
+      {
+        "id": "C",
+        "text": "Execution of mission and business functions",
+        "rationale": "Where an external provider processes and stores data can directly impact an organization's ability to successfully execute its mission and business functions."
+      },
+      {
+        "id": "D",
+        "text": "Consistency of third-party audit log retention",
+        "rationale": "Standardizing telemetry preservation periods addresses forensic availability rather than the core operational impact of processing location."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30018",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.3",
+    "term_id": "T3.3-036",
+    "point": "T3.3-036.pla",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "A regional credit union updates its drive retirement standard for decommissioned servers and leased teller workstations. Prior to which lifecycle event must those storage devices undergo sanitization?",
+    "enemies": [
+      "L30209",
+      "T40010",
+      "T51007"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Initial hardware procurement and intake",
+        "rationale": "Receiving newly purchased drives establishes asset inventory baselines before sensitive operational records have ever been written."
+      },
+      {
+        "id": "B",
+        "text": "Routine production backup archiving",
+        "rationale": "Copying active records onto scheduled archives preserves operational continuity without retiring or transferring the underlying drive."
+      },
+      {
+        "id": "C",
+        "text": "Release outside organizational control",
+        "rationale": "NIST SP 800-53 MP-6 requires sanitizing system media prior to disposal, release out of organizational control, or release for reuse."
+      },
+      {
+        "id": "D",
+        "text": "Scheduled operating system patching",
+        "rationale": "Applying vendor security updates maintains active hosts in service rather than removing storage media from organizational custody."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30019",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.3",
+    "term_id": "T3.3-039-M01",
+    "point": "T3.3-039-M01.ide",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A privacy auditor inspects breach-handling summaries for four contracted processors managing European customer records on behalf of enterprise controllers. Based on the dashboard, which processor violated GDPR breach notification duties?",
+    "enemies": [
+      "L30114"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "GDPR processor breach-notification dashboard: Processor 1 confirmed breach May 02 09:00 and notified controller May 02 12:30 (3.5 hours); Processor 2 confirmed breach May 04 11:00 and notified controller May 15 16:00 (11 days later after internal audit closed); Processor 3 confirmed breach May 07 14:00 and notified controller May 07 19:00 (5.0 hours); Processor 4 confirmed breach May 10 08:00 and notified controller May 10 15:30 (7.5 hours).",
+      "scene": {
+        "title": "Contracted Processor Breach Notification Audit",
+        "panels": [
+          {
+            "title": "Processor 1",
+            "metrics": [
+              {
+                "label": "Breach Confirmed",
+                "value": "May 02 09:00"
+              },
+              {
+                "label": "Controller Notified",
+                "value": "May 02 12:30"
+              },
+              {
+                "label": "Delay",
+                "value": "3.5 hours"
+              }
+            ]
+          },
+          {
+            "title": "Processor 2",
+            "metrics": [
+              {
+                "label": "Breach Confirmed",
+                "value": "May 04 11:00"
+              },
+              {
+                "label": "Controller Notified",
+                "value": "May 15 16:00"
+              },
+              {
+                "label": "Delay",
+                "value": "11 days (post-audit)"
+              }
+            ]
+          },
+          {
+            "title": "Processor 3",
+            "metrics": [
+              {
+                "label": "Breach Confirmed",
+                "value": "May 07 14:00"
+              },
+              {
+                "label": "Controller Notified",
+                "value": "May 07 19:00"
+              },
+              {
+                "label": "Delay",
+                "value": "5.0 hours"
+              }
+            ]
+          },
+          {
+            "title": "Processor 4",
+            "metrics": [
+              {
+                "label": "Breach Confirmed",
+                "value": "May 10 08:00"
+              },
+              {
+                "label": "Controller Notified",
+                "value": "May 10 15:30"
+              },
+              {
+                "label": "Delay",
+                "value": "7.5 hours"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Processor 1",
+        "rationale": "Processor 1 alerted the controller within 3.5 hours of confirming the breach, satisfying prompt notification duties."
+      },
+      {
+        "id": "B",
+        "text": "Processor 2",
+        "rationale": "Processor 2 waited 11 days after becoming aware of the breach to alert the controller, violating GDPR Article 33(2) notification without undue delay."
+      },
+      {
+        "id": "C",
+        "text": "Processor 3",
+        "rationale": "Processor 3 notified the controller 5.0 hours after discovery without withholding notice for a multi-week review."
+      },
+      {
+        "id": "D",
+        "text": "Processor 4",
+        "rationale": "Processor 4 reported the incident to the controller within 7.5 hours on the same day it was confirmed."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30020",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.3",
+    "term_id": "T3.3-039-M02",
+    "point": "T3.3-039-M02.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A streaming platform serving California subscribers builds a self-service account center to satisfy CCPA/CPRA mandates. A subscriber reports that their saved billing address and contact name contain outdated errors while asking to keep their active subscription and analytics preferences unchanged. Which statutory right directly addresses this request?",
+    "enemies": [
+      "L30210"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Right to correct personal information",
+        "rationale": "CCPA/CPRA grants consumers the right to request correction of inaccurate personal information held by a business."
+      },
+      {
+        "id": "B",
+        "text": "Right to delete personal information",
+        "rationale": "Requesting erasure removes stored customer records entirely rather than updating inaccurate billing fields on an active account."
+      },
+      {
+        "id": "C",
+        "text": "Right to opt out of data sale or sharing",
+        "rationale": "Halting third-party data brokerage stops external disclosure rather than fixing outdated contact details kept for billing."
+      },
+      {
+        "id": "D",
+        "text": "Right to obtain a portable data copy",
+        "rationale": "Exporting stored records in a structured format supports transfer to another service rather than amending erroneous profile entries."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30021",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.3",
+    "term_id": "T3.3-041-M01",
+    "point": "T3.3-041-M01.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An educational publisher launches an interactive science website aimed at elementary students under age 13. Registration requests each student home address and email to mail experiment kits. What must the site operator obtain prior to collecting or disclosing those details?",
+    "enemies": [
+      "L30120"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Verifiable parental consent",
+        "rationale": "COPPA requires operators of online services directed to children under 13 to obtain verifiable parental consent before collecting, using, or disclosing personal information."
+      },
+      {
+        "id": "B",
+        "text": "Data protection impact assessment",
+        "rationale": "Evaluating high-risk processing impacts under GDPR does not replace the COPPA authorization required before gathering children's records."
+      },
+      {
+        "id": "C",
+        "text": "Written business associate agreement",
+        "rationale": "Executing a HIPAA vendor contract governs protected health information handling rather than consumer registration on a children's website."
+      },
+      {
+        "id": "D",
+        "text": "Standard contractual transfer clauses",
+        "rationale": "Adopting cross-border transfer agreements addresses international data exports rather than domestic collection from underage users."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30022",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-001",
+    "point": "T3.2-001.app",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A regional hospital plans to place a network intrusion prevention device capable of dropping hostile packets before they enter its clinical subnet. Based on the diagram, which node position meets this goal?",
+    "enemies": [
+      "L30025",
+      "T30023"
+    ],
+    "exhibit": {
+      "kind": "topology",
+      "alt": "Network topology showing ISP Link connected to Border Firewall, then Node 3 on the active forwarding path to Clinical Switch; Node 1 attaches via a Border Firewall fiber tap, Node 2 attaches to a Clinical Switch mirror port, and Node 4 receives NetFlow export from Clinical Switch.",
+      "scene": {
+        "title": "Clinical Subnet Inspection Placement",
+        "viewBox": "0 0 420 220",
+        "nodes": [
+          {
+            "id": "isp",
+            "label": "ISP Link",
+            "type": "cloud",
+            "x": 45,
+            "y": 95
+          },
+          {
+            "id": "fw",
+            "label": "Border Firewall",
+            "type": "firewall",
+            "x": 140,
+            "y": 95
+          },
+          {
+            "id": "n3",
+            "label": "Node 3",
+            "type": "ips",
+            "x": 245,
+            "y": 95
+          },
+          {
+            "id": "dist",
+            "label": "Clinical Switch",
+            "type": "switch",
+            "x": 355,
+            "y": 95
+          },
+          {
+            "id": "n1",
+            "label": "Node 1",
+            "type": "ids",
+            "x": 140,
+            "y": 180
+          },
+          {
+            "id": "n2",
+            "label": "Node 2",
+            "type": "sensor",
+            "x": 245,
+            "y": 180
+          },
+          {
+            "id": "n4",
+            "label": "Node 4",
+            "type": "siem",
+            "x": 355,
+            "y": 180
+          }
+        ],
+        "edges": [
+          {
+            "from": "isp",
+            "to": "fw",
+            "label": "Uplink",
+            "style": "solid"
+          },
+          {
+            "from": "fw",
+            "to": "n3",
+            "label": "Active path",
+            "style": "solid"
+          },
+          {
+            "from": "n3",
+            "to": "dist",
+            "label": "Active path",
+            "style": "solid"
+          },
+          {
+            "from": "fw",
+            "to": "n1",
+            "label": "Fiber tap",
+            "style": "dashed"
+          },
+          {
+            "from": "dist",
+            "to": "n2",
+            "label": "Mirror port",
+            "style": "dashed"
+          },
+          {
+            "from": "dist",
+            "to": "n4",
+            "label": "NetFlow export",
+            "style": "dotted"
+          }
+        ]
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Node 1",
+        "rationale": "This device connects to a passive fiber tap off the border firewall and only observes duplicated frames without blocking live flows."
+      },
+      {
+        "id": "B",
+        "text": "Node 2",
+        "rationale": "This device receives mirrored copies from a switch port rather than sitting in the active forwarding path."
+      },
+      {
+        "id": "C",
+        "text": "Node 3",
+        "rationale": "This device sits inline between the border firewall and clinical switch, allowing it to stop attacks by blocking network traffic."
+      },
+      {
+        "id": "D",
+        "text": "Node 4",
+        "rationale": "This collector ingests exported flow metadata after frames have already traversed the clinical switch."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30023",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-001",
+    "point": "T3.2-001.dis",
+    "format": "place",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A municipal utility is assigning packet-analysis probes across four operational zones with differing wiring and uptime rules. Place the appropriate NIST SP 800-94 probe category into each zone slot.",
+    "enemies": [
+      "L30026",
+      "T30022"
+    ],
+    "slots": [
+      {
+        "id": "1",
+        "text": "Maritime port telemetry link where a hardware tap splits a duplicate frame stream to an analyzer without touching the live wire path"
+      },
+      {
+        "id": "2",
+        "text": "Retail payment gateway where all checkout traffic is wired through a fail-open inspection appliance before entering the cardholder zone"
+      },
+      {
+        "id": "3",
+        "text": "Municipal water historian switch configured with port mirroring so an off-path collector inspects copied traffic with zero added hop delay"
+      },
+      {
+        "id": "4",
+        "text": "University research ingress link where every packet between the external router and campus core must traverse the inspection sensor"
+      }
+    ],
+    "tokens": [
+      {
+        "id": "A",
+        "text": "Inline sensor"
+      },
+      {
+        "id": "B",
+        "text": "Passive sensor"
+      }
+    ],
+    "reusable_targets": true,
+    "key": {
+      "1": "B",
+      "2": "A",
+      "3": "B",
+      "4": "A"
+    },
+    "rationales": {
+      "1": "Splitting a duplicate frame stream via a tap so the analyzer inspects a copy of actual network traffic requires a passive sensor.",
+      "2": "Wiring all checkout traffic through the inspection appliance so monitored packets must pass through it requires an inline sensor.",
+      "3": "Using port mirroring to feed copied traffic to an off-path collector without entering the forwarding path requires a passive sensor.",
+      "4": "Requiring every packet between the external router and campus core to traverse the sensor defines an inline sensor."
+    },
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30024",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-003",
+    "point": "T3.2-003.app",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A retail point-of-sale appliance hosts four background daemons that should accept connections only from local processes. Review the listening socket table and identify which daemon should be restricted to reduce attack exposure.",
+    "enemies": [
+      "L30029",
+      "L30031",
+      "T30042"
+    ],
+    "exhibit": {
+      "kind": "table",
+      "alt": "ss -tlnp socket table showing svc-a on 127.0.0.1:5432, svc-b on wildcard 0.0.0.0:8443, svc-c on 127.0.0.1:6379, and svc-d on 127.0.0.1:9090.",
+      "text": "$ ss -tlnp\nState  Recv-Q Send-Q Local Address:Port Peer Address:Port Process\nLISTEN 0  0  127.0.0.1:5432  0.0.0.0:*  users:((\"svc-a\",pid=3101))\nLISTEN 0  0  0.0.0.0:8443    0.0.0.0:*  users:((\"svc-b\",pid=3102))\nLISTEN 0  0  127.0.0.1:6379  0.0.0.0:*  users:((\"svc-c\",pid=3103))\nLISTEN 0  0  127.0.0.1:9090  0.0.0.0:*  users:((\"svc-d\",pid=3104))"
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "svc-a",
+        "rationale": "This daemon listens strictly on 127.0.0.1:5432 and already rejects connections from remote hosts."
+      },
+      {
+        "id": "B",
+        "text": "svc-b",
+        "rationale": "Restricting this wildcard 0.0.0.0:8443 listener to loopback removes an unneeded external entry point and gives attackers less opportunity to exploit weaknesses."
+      },
+      {
+        "id": "C",
+        "text": "svc-c",
+        "rationale": "This daemon is already bound to loopback 127.0.0.1:6379 and does not expose a network-facing socket."
+      },
+      {
+        "id": "D",
+        "text": "svc-d",
+        "rationale": "This daemon accepts traffic only on 127.0.0.1:9090 and is unreachable from external interfaces."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30025",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-005",
+    "point": "T3.2-005.cho",
+    "format": "choose-n",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A defense contractor is upgrading sign-in hardware for cloud root custodians who handle classified build pipelines and require the highest NIST SP 800-63B-4 assurance tier. Which TWO technical traits must the chosen credential enforce?",
+    "enemies": [
+      "L30033"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Synchronized software one-time code generator",
+        "rationale": "Time-based software codes can be relayed through adversary-in-the-middle proxies and do not satisfy AAL3 verifier impersonation resistance."
+      },
+      {
+        "id": "B",
+        "text": "Cryptographic mechanism that resists phishing",
+        "rationale": "NIST SP 800-63B-4 requires AAL3 authentication to use a phishing-resistant authenticator to defeat verifier impersonation."
+      },
+      {
+        "id": "C",
+        "text": "Short-lived federated bearer session assertion",
+        "rationale": "Federation assertions convey authentication results between parties rather than providing the underlying AAL3 authenticator hardware properties."
+      },
+      {
+        "id": "D",
+        "text": "Long passphrase screened against leaked corpuses",
+        "rationale": "Breach-screened memorized secrets strengthen single-factor verification but cannot meet AAL3 hardware-bound requirements."
+      },
+      {
+        "id": "E",
+        "text": "Authentication key that cannot be exported",
+        "rationale": "NIST SP 800-63B-4 mandates that an AAL3 authenticator protect its cryptographic authentication key so it is non-exportable."
+      }
+    ],
+    "n": 2,
+    "key": [
+      "B",
+      "E"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30026",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-006",
+    "point": "T3.2-006.app",
+    "format": "single",
+    "level": 2,
+    "setting": "rush",
+    "stem": "MSgt Rush investigates why a tablet plugged into an internal headquarters VLAN still undergoes automated inspection before opening a maintenance portal. Under NIST SP 800-207 tenet 5, what must the architecture verify on each request?",
+    "enemies": [
+      "L30035"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Whether the upstream switch port matches a static MAC allowlist",
+        "rationale": "Port-level MAC allowlists treat physical attachment as a trust signal rather than continuously assessing device health."
+      },
+      {
+        "id": "B",
+        "text": "Whether the user's directory account belongs to the maintenance role",
+        "rationale": "Role membership checks user authorization alone and omits the required assessment of the requesting endpoint."
+      },
+      {
+        "id": "C",
+        "text": "Whether the portal web server presents a valid internal certificate",
+        "rationale": "Server certificate validation authenticates the target service rather than assessing the requesting device's state."
+      },
+      {
+        "id": "D",
+        "text": "The current security posture of the requesting asset",
+        "rationale": "NIST SP 800-207 tenet 5 states that no asset is inherently trusted and the enterprise evaluates the asset's security posture when evaluating a resource request."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30027",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-008",
+    "point": "T3.2-008.app",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "An external auditor requests temporary entry to download two compliance spreadsheets from a cloud archive protected by NIST SP 800-207 tenet 3. How should the policy decision point bound the session's authorization?",
+    "enemies": [
+      "L30037"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Limit rights to the minimum required for that specific retrieval",
+        "rationale": "NIST SP 800-207 tenet 3 specifies that access should be granted with the least privileges needed to complete the task."
+      },
+      {
+        "id": "B",
+        "text": "Require hardware-backed multifactor sign-in before issuing a token",
+        "rationale": "Strong authentication verifies caller identity but does not restrict the scope of permissions assigned to the session."
+      },
+      {
+        "id": "C",
+        "text": "Wrap the downloaded archive files using tenant-managed encryption keys",
+        "rationale": "Encrypting stored data protects confidentiality at rest rather than constraining session authorization scope."
+      },
+      {
+        "id": "D",
+        "text": "Stream every archive read event to a centralized immutable log store",
+        "rationale": "Centralized audit logging records activity after the fact instead of limiting granted permissions beforehand."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30028",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-009",
+    "point": "T3.2-009.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A logistics firm finds that traveling dispatchers reach corporate warehouse hosts directly across public internet endpoints, elevating extortion-malware risk. Which NISTIR 8374 basic preventative step directly mitigates this exposure?",
+    "enemies": [
+      "L30039"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Store offline immutable snapshots of warehouse inventory databases",
+        "rationale": "Offline snapshots aid recovery after encryption occurs rather than closing direct external entry paths to internal systems."
+      },
+      {
+        "id": "B",
+        "text": "Deploy strict executable allowlisting on all warehouse floor terminals",
+        "rationale": "Application allowlisting restricts local code execution but leaves direct internet-facing entry points open to external attackers."
+      },
+      {
+        "id": "C",
+        "text": "Require secure virtual private network connections for external access",
+        "rationale": "NISTIR 8374 recommends allowing external access to internal network resources via secure virtual private network connections only."
+      },
+      {
+        "id": "D",
+        "text": "Partition warehouse barcode scanners from corporate finance subnets",
+        "rationale": "Internal segmentation slows lateral spread inside the network rather than restricting how external callers reach internal hosts."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30029",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-010-M03",
+    "point": "T3.2-010-M03.app",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A branch IT specialist scans four regional servers to confirm that legacy unencrypted terminal daemons are shut down. Review the scan results and identify which server still needs remediation.",
+    "enemies": [
+      "L30044"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "Nmap -sT scan of ports 22, 23, and 443 across four hosts: host-a, host-b, and host-c show 22/tcp open ssh, 23/tcp closed telnet, and 443/tcp open https, whereas host-d (198.51.100.14) shows 23/tcp open telnet.",
+      "text": "$ nmap -sT -p 22,23,443 198.51.100.11-14\nNmap scan report for host-a.example.com (198.51.100.11)\n22/tcp open ssh | 23/tcp closed telnet | 443/tcp open https\nNmap scan report for host-b.example.com (198.51.100.12)\n22/tcp open ssh | 23/tcp closed telnet | 443/tcp open https\nNmap scan report for host-c.example.com (198.51.100.13)\n22/tcp open ssh | 23/tcp closed telnet | 443/tcp open https\nNmap scan report for host-d.example.com (198.51.100.14)\n22/tcp open ssh | 23/tcp open   telnet | 443/tcp open https\nNmap done: 4 IP addresses (4 hosts up) scanned in 0.14 seconds"
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Host A",
+        "rationale": "This server already reports port 23 closed and exposes only encrypted SSH and HTTPS listeners."
+      },
+      {
+        "id": "B",
+        "text": "Host B",
+        "rationale": "This server has port 23 closed, leaving only strongly encrypted remote services active."
+      },
+      {
+        "id": "C",
+        "text": "Host C",
+        "rationale": "This server shows port 23 closed and keeps only SSH and HTTPS reachable."
+      },
+      {
+        "id": "D",
+        "text": "Host D",
+        "rationale": "This server still leaves port 23 (telnet) open, violating NIST SP 800-123 guidance to remove or disable remote access programs that do not strongly encrypt communications."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30030",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-010-M04",
+    "point": "T3.2-010-M04.cho",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A cloud platform architect isolates twelve internal analytics databases from an untrusted partner transit link. Budget constraints prohibit dedicating intensive hardening effort across all twelve database nodes, while compliance requires funneling inbound partner sessions through a single externally reachable entry point. Which perimeter design component best meets these competing constraints?",
+    "enemies": [
+      "L30205"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Web application firewall",
+        "rationale": "Filtering HTTP application payloads inspects web requests rather than serving as the single strongly hardened gateway host for general external access."
+      },
+      {
+        "id": "B",
+        "text": "Bastion host",
+        "rationale": "RFC 4949 defines a bastion host as the single exposed perimeter node so only that one host can be directly attacked and needs very strong protection."
+      },
+      {
+        "id": "C",
+        "text": "Network load balancer",
+        "rationale": "Distributing inbound sessions across a pool of servers optimizes availability rather than concentrating external reachability onto one hardened host."
+      },
+      {
+        "id": "D",
+        "text": "Intrusion detection sensor",
+        "rationale": "Passively analyzing copied network traffic generates security alerts rather than acting as the sole externally exposed perimeter gateway."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30031",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-011-M01",
+    "point": "T3.2-011-M01.dis",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A hospital security specialist selects packet-encapsulation settings for four clinical VPN connections with different routing and address-translation layouts. Pair each clinic connection with the suitable Encapsulating Security Payload option.",
+    "enemies": [
+      "L30048"
+    ],
+    "left": [
+      {
+        "id": "1",
+        "text": "Linking two regional clinic firewalls across a public broadband carrier that applies network address translation along the path"
+      },
+      {
+        "id": "2",
+        "text": "Protecting direct telemetry transfers between two storage servers on a flat data-center VLAN with no NAT and tight header overhead budgets"
+      },
+      {
+        "id": "3",
+        "text": "Securing remote-access clinic tablets over hotel Wi-Fi while encrypting both payload data and the original IP header"
+      },
+      {
+        "id": "4",
+        "text": "Encrypting host-to-host traffic between two internal analytics virtual machines on a local subnet where the original IP header is kept"
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "ESP transport mode"
+      },
+      {
+        "id": "B",
+        "text": "ESP tunnel mode"
+      }
+    ],
+    "reusable_targets": true,
+    "key": {
+      "1": "B",
+      "2": "A",
+      "3": "B",
+      "4": "A"
+    },
+    "rationales": {
+      "1": "NIST SP 800-77 Revision 1 specifies ESP tunnel mode for gateway-to-gateway deployments and requires it whenever IPsec traffic traverses a NAT.",
+      "2": "NIST SP 800-77 Revision 1 notes that ESP transport mode suits host-to-host data-center deployments without NAT and has lower header overhead.",
+      "3": "NIST SP 800-77 Revision 1 designates ESP tunnel mode for remote access VPNs and notes that it encrypts and protects both the data and original IP header.",
+      "4": "NIST SP 800-77 Revision 1 states that ESP transport mode fits host-to-host local virtual machine deployments and uses the original IP header."
+    },
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30032",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-011-M02",
+    "point": "T3.2-011-M02.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "Guest scientists carrying partner laptops must reach multiple laboratory applications over an encrypted channel using an ordinary browser. Which NIST SP 800-113 tunneling design meets this goal?",
+    "enemies": [
+      "L30049"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "SSL tunnel VPN",
+        "rationale": "NIST SP 800-113 states that an SSL tunnel VPN allows a user to use a typical web browser to securely access multiple network services through a tunnel running under SSL."
+      },
+      {
+        "id": "B",
+        "text": "IPsec site-to-site gateway",
+        "rationale": "A site-to-site IPsec gateway connects fixed network perimeters rather than providing browser-driven multi-service access from partner laptops."
+      },
+      {
+        "id": "C",
+        "text": "MPLS Layer 3 carrier circuit",
+        "rationale": "An MPLS carrier circuit links static enterprise routers over a service provider backbone rather than tunneling browser sessions."
+      },
+      {
+        "id": "D",
+        "text": "SSH jump-host port forwarder",
+        "rationale": "SSH port forwarding requires a dedicated SSH client and per-port tunnel configuration rather than using a typical web browser for multiple services."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30033",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-011-M05",
+    "point": "T3.2-011-M05.app",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A telecom architect bridges office Ethernet segments over a shared provider WAN with RFC 3931 L2TPv3 and mandates IPsec on every link. Because external transit hops cannot be trusted, the pairing closes a fundamental gap in the tunneling protocol. What protection is absent from the encapsulation plane itself?",
+    "enemies": [
+      "L30206"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Role-based directory authorization",
+        "rationale": "Evaluating group memberships for application access is handled by identity providers rather than being the missing IPsec-supplied property."
+      },
+      {
+        "id": "B",
+        "text": "Application-layer threat inspection",
+        "rationale": "Deep inspection of Layer 7 payloads is performed by firewalls or proxies rather than supplied by pairing IPsec with L2TPv3."
+      },
+      {
+        "id": "C",
+        "text": "Native cryptographic security",
+        "rationale": "RFC 3931 specifies that the L2TP data channel does not provide cryptographic security of any kind, so IPsec is paired to protect traffic."
+      },
+      {
+        "id": "D",
+        "text": "Automated endpoint posture checking",
+        "rationale": "Assessing host patch and antivirus health prior to network admission is a NAC capability rather than what IPsec supplies to L2TPv3."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30034",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-011-M06",
+    "point": "T3.2-011-M06.cho",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "Emergency ambulance gateways move continuously across satellite and cellular carriers while sending patient telemetry to regional trauma centers. Operations requires a lightweight public-key tunnel that roams seamlessly across changing IP addresses without administrators managing persistent connection state. Which remote-access technology best satisfies these competing requirements?",
+    "enemies": [
+      "L30055"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "IPsec IKEv1 VPN",
+        "rationale": "Legacy IKEv1 tunnels require explicit security-association management and drop sessions when a mobile endpoint changes IP addresses."
+      },
+      {
+        "id": "B",
+        "text": "L2TP/IPsec VPN",
+        "rationale": "Layered L2TP/IPsec requires stateful tunnel negotiation and re-establishment whenever the underlying carrier IP address changes."
+      },
+      {
+        "id": "C",
+        "text": "TLS portal VPN",
+        "rationale": "TCP-based browser portals terminate active sessions on network handoffs and rely on stateful server-side connection tracking."
+      },
+      {
+        "id": "D",
+        "text": "WireGuard VPN",
+        "rationale": "WireGuard provides a lightweight public-key tunnel capable of roaming transparently between IP addresses with no need to manage connections."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30035",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-012",
+    "point": "T3.2-012.app",
+    "format": "single",
+    "level": 3,
+    "setting": "rush",
+    "stem": "MSgt Rush receives notice from human resources that an airman has departed on a six-month unpaid sabbatical and will return to the same unit afterward. Under NIST SP 800-53 AC-2 lifecycle actions, which step fits this temporary absence?",
+    "enemies": [
+      "L30057"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Create a fresh account",
+        "rationale": "Creating a new account applies to onboarding personnel who do not yet hold an identity."
+      },
+      {
+        "id": "B",
+        "text": "Enable the existing account",
+        "rationale": "Enabling an account activates access for an active user rather than suspending access during an extended leave."
+      },
+      {
+        "id": "C",
+        "text": "Permanently remove the account",
+        "rationale": "Permanent removal deletes the identity record even though the airman is returning to the same unit after leave."
+      },
+      {
+        "id": "D",
+        "text": "Disable the existing account",
+        "rationale": "NIST SP 800-53 AC-2 includes disabling accounts in accordance with organizational policy when access is temporarily suspended."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30036",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-013",
+    "point": "T3.2-013.app",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A compliance specialist checks four automation entries in a server sudoers file for excessive root elevation. Review the terminal listing and select the identity whose command scope must be tightened.",
+    "enemies": [
+      "L30058",
+      "T30037"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "visudo -c output reporting /etc/sudoers.d/ops: parsed OK, followed by four entries: acct-1 with ALL=(ALL) NOPASSWD: ALL, acct-2 restricted to systemctl reload haproxy, acct-3 restricted to journalctl -u worker.service, and acct-4 restricted to logrotate /etc/logrotate.d/app.",
+      "text": "$ visudo -c -f /etc/sudoers.d/ops && cat /etc/sudoers.d/ops\n/etc/sudoers.d/ops: parsed OK\nacct-1 ALL=(ALL) NOPASSWD: ALL\nacct-2 ALL=(root) /usr/bin/systemctl reload haproxy\nacct-3 ALL=(root) /usr/bin/journalctl -u worker.service\nacct-4 ALL=(root) /usr/sbin/logrotate /etc/logrotate.d/app"
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "acct-1",
+        "rationale": "Granting unrestricted root command execution exceeds the NIST SP 800-12 Revision 1 requirement to allow only authorized access necessary to accomplish assigned tasks."
+      },
+      {
+        "id": "B",
+        "text": "acct-2",
+        "rationale": "This entry is already scoped to reloading a single proxy service binary rather than arbitrary root commands."
+      },
+      {
+        "id": "C",
+        "text": "acct-3",
+        "rationale": "This entry restricts privilege elevation strictly to reading one service's journal logs."
+      },
+      {
+        "id": "D",
+        "text": "acct-4",
+        "rationale": "This entry confines elevated execution solely to rotating one application's log configuration."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30037",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-013",
+    "point": "T3.2-013.dis",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An internal audit team documents four access-control safeguards across procurement, software release, and server administration teams. Match each operational safeguard to the NIST SP 800-12 Revision 1 principle it implements.",
+    "enemies": [
+      "L30058",
+      "L30060",
+      "T30036"
+    ],
+    "left": [
+      {
+        "id": "1",
+        "text": "A code repository requires one developer to submit a pull request and an independent maintainer to merge it so no single insider can push unreviewed code alone"
+      },
+      {
+        "id": "2",
+        "text": "A backup daemon runs under a dedicated service account granted read-only rights on one archive directory and zero shell or configuration permissions"
+      },
+      {
+        "id": "3",
+        "text": "A procurement system splits vendor onboarding and invoice disbursement across two distinct roles to prevent fraudulent payouts without collusion"
+      },
+      {
+        "id": "4",
+        "text": "A help-desk analyst receives password-reset authority strictly for regional workstation accounts while being blocked from domain schema or server admin roles"
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Least privilege"
+      },
+      {
+        "id": "B",
+        "text": "Separation of duties"
+      }
+    ],
+    "reusable_targets": true,
+    "key": {
+      "1": "B",
+      "2": "A",
+      "3": "B",
+      "4": "A"
+    },
+    "rationales": {
+      "1": "Requiring two independent people to submit and merge code reduces malevolent activity without collusion, which defines separation of duties.",
+      "2": "Limiting a backup process strictly to read-only access on one directory needed for its assigned task implements least privilege.",
+      "3": "Splitting vendor onboarding and disbursement across distinct roles prevents single-user fraud without collusion, implementing separation of duties.",
+      "4": "Restricting help-desk rights exclusively to the workstation tasks assigned to that role exemplifies least privilege."
+    },
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30038",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-016-M04",
+    "point": "T3.2-016-M04.ide",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A media studio monitors four overnight archive jobs pushing video assets to off-site storage nodes. Based on the telemetry dashboard, which job transmits login passwords in a form readable by a network sniffer?",
+    "enemies": [
+      "L30067"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Dashboard titled Overnight Archive Job Telemetry listing four transfers: Transfer A on port 22 using SFTP over SSHv2, Transfer B on port 443 using HTTPS TLS 1.3, Transfer C on port 990 using implicit FTPS TLS 1.3, and Transfer D on port 21 showing a plaintext USER/PASS control channel.",
+      "scene": {
+        "title": "Overnight Archive Job Telemetry",
+        "panels": [
+          {
+            "title": "Transfer A: 203.0.113.10 -> 198.51.100.41:22  | SFTP over SSHv2 encrypted stream"
+          },
+          {
+            "title": "Transfer B: 203.0.113.11 -> 198.51.100.42:443 | HTTPS TLS 1.3 PUT upload"
+          },
+          {
+            "title": "Transfer C: 203.0.113.12 -> 198.51.100.43:990 | Implicit FTPS TLS 1.3 channel"
+          },
+          {
+            "title": "Transfer D: 203.0.113.13 -> 198.51.100.44:21  | Plaintext USER/PASS control channel"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "Encrypted jobs",
+            "value": "3"
+          },
+          {
+            "label": "Plaintext PASS observed",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Transfer A",
+        "rationale": "This job uses SFTP inside an encrypted SSHv2 stream on port 22, protecting authentication data from sniffers."
+      },
+      {
+        "id": "B",
+        "text": "Transfer B",
+        "rationale": "This job uploads assets over HTTPS with TLS 1.3 encryption on port 443 rather than sending plaintext credentials."
+      },
+      {
+        "id": "C",
+        "text": "Transfer C",
+        "rationale": "This job encrypts its control and data channels with implicit FTPS TLS 1.3 on port 990."
+      },
+      {
+        "id": "D",
+        "text": "Transfer D",
+        "rationale": "RFC 2577 notes that standard FTP sends passwords in clear text using the PASS command, matching the port 21 control channel observed here."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30039",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-019",
+    "point": "T3.2-019.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A cloud security specialist maintains an elevated root-level IAM role for firewall policy updates while also authoring slide decks and joining video calls on the same workstation. Which habit fulfills NIST SP 800-53 AC-6(2)?",
+    "enemies": [
+      "L30071"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Require hardware security keys before assuming any IAM role",
+        "rationale": "Hardware authentication strengthens sign-in assurance but does not separate daily office activities from privileged identities."
+      },
+      {
+        "id": "B",
+        "text": "Use a standard non-privileged account for everyday nonsecurity work",
+        "rationale": "NIST SP 800-53 AC-6(2) directs users to use non-privileged accounts or roles when accessing nonsecurity functions."
+      },
+      {
+        "id": "C",
+        "text": "Restrict cloud management consoles to a dedicated jump-host subnet",
+        "rationale": "Network-level console restrictions limit where administrative traffic originates rather than separating nonsecurity tasks from elevated roles."
+      },
+      {
+        "id": "D",
+        "text": "Archive all workstation command-line sessions to a SIEM repository",
+        "rationale": "Session logging provides audit visibility after execution rather than preventing privileged use during routine nonsecurity tasks."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30040",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-020",
+    "point": "T3.2-020.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An annual entitlement audit reveals that a project manager who transferred from compensation operations to building management still holds prior disbursement entitlements alongside current duties. Which remediation matches NIST SP 800-53 AC-6(7)?",
+    "enemies": [
+      "L30072"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Remove outdated payroll permissions while retaining facilities access",
+        "rationale": "NIST SP 800-53 AC-6(7) requires organizations to reassign or remove privileges as necessary to reflect current mission and business needs."
+      },
+      {
+        "id": "B",
+        "text": "Force an immediate credential rotation and revoke active browser cookies",
+        "rationale": "Rotating passwords and cookies refreshes authentication tokens without correcting over-retained role assignments."
+      },
+      {
+        "id": "C",
+        "text": "Enable full screen-capture auditing across both business applications",
+        "rationale": "Adding monitoring records user actions without removing privileges that no longer align with current job duties."
+      },
+      {
+        "id": "D",
+        "text": "Lock the employee's directory identity until the next audit cycle",
+        "rationale": "Suspending the entire account disrupts legitimate facilities work instead of selectively trimming obsolete permissions."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30041",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-002",
+    "point": "T3.2-002.pla",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A power-grid operator intends to install data diodes and boundary firewalls in an operational technology environment under NIST SP 800-82 Revision 3. Which foundational step precedes deploying those isolation controls?",
+    "enemies": [
+      "L30028"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Deploying unidirectional security gateways",
+        "rationale": "Installing one-way gateways is an isolation implementation step performed after architectural boundaries have already been defined."
+      },
+      {
+        "id": "B",
+        "text": "Grouping components into levels or zones",
+        "rationale": "NIST SP 800-82 Revision 3 identifies grouping components into levels, tiers, or zones as a precursor activity before applying isolation devices."
+      },
+      {
+        "id": "C",
+        "text": "Enforcing jump-host remote maintenance access",
+        "rationale": "Controlling remote vendor sessions through hardened intermediate hosts enforces boundary policy after zones are already established."
+      },
+      {
+        "id": "D",
+        "text": "Monitoring east-west industrial protocol traffic",
+        "rationale": "Inspecting lateral telemetry across plant segments provides ongoing visibility rather than serving as the precursor architecture grouping step."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30042",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-003",
+    "point": "T3.2-003.pur",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "What primary risk-management benefit does NIST SP 800-53 SA-15(5) ascribe to stripping extraneous packages and disabling idle ports on a system?",
+    "enemies": [
+      "L30029",
+      "L30031",
+      "T30024"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "It ensures continuous uptime when redundant power modules fail",
+        "rationale": "Hardware redundancy sustains availability during component outages rather than limiting exploitable software exposure."
+      },
+      {
+        "id": "B",
+        "text": "It proves packet authenticity across untrusted internet transit hops",
+        "rationale": "Cryptographic authentication protects transit integrity rather than reducing the count of reachable system weaknesses."
+      },
+      {
+        "id": "C",
+        "text": "It gives attackers less opportunity to exploit system weaknesses",
+        "rationale": "NIST SP 800-53 SA-15(5) defines attack surface reduction as reducing organizational risk by giving attackers less opportunity to exploit weaknesses or deficiencies."
+      },
+      {
+        "id": "D",
+        "text": "It accelerates forensic timeline reconstruction after an intrusion",
+        "rationale": "Centralized time-synchronized logging supports incident investigation rather than serving as the core goal of attack surface reduction."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30043",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-004",
+    "point": "T3.2-004.pur",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "A cloud service provider runs two distinct operating systems across paired DNS resolvers following NIST SP 800-53 SC-29. Which resilience objective does this platform diversity primarily serve?",
+    "enemies": [
+      "L30032"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Mitigating common mode failures",
+        "rationale": "NIST SP 800-53 SC-29 explains that technology heterogeneity reduces single-technology exploit impact and protects against common mode failures."
+      },
+      {
+        "id": "B",
+        "text": "Minimizing wide-area latency spikes",
+        "rationale": "Reducing transit delay relies on edge caching or anycast routing rather than running distinct operating systems on paired resolvers."
+      },
+      {
+        "id": "C",
+        "text": "Simplifying golden-image configuration",
+        "rationale": "Maintaining a single uniform baseline reduces administrative variation whereas deploying heterogeneous platforms intentionally increases stack diversity."
+      },
+      {
+        "id": "D",
+        "text": "Balancing concurrent session throughput",
+        "rationale": "Distributing query volume evenly across nodes is a load-balancing function rather than the security rationale for heterogeneous platforms."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30044",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-010-M01",
+    "point": "T3.2-010-M01.pur",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "A systems administrator enables Secure Shell on branch Linux servers to harden administrative console logins over an untrusted LAN. Which core guarantee is delivered by this protocol's lower layer?",
+    "enemies": [
+      "L30042"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Certificate revocation publishing",
+        "rationale": "Distributing revoked certificate lists is a PKI certificate authority service rather than a function of the SSH transport layer."
+      },
+      {
+        "id": "B",
+        "text": "Cryptographic host authentication",
+        "rationale": "RFC 4253 specifies that the SSH transport layer provides strong encryption, cryptographic host authentication, and integrity protection."
+      },
+      {
+        "id": "C",
+        "text": "Endpoint malware signature inspection",
+        "rationale": "Scanning host files against threat indicators is performed by endpoint protection agents rather than the SSH transport protocol."
+      },
+      {
+        "id": "D",
+        "text": "Role-based directory federation",
+        "rationale": "Propagating enterprise identity assertions across domains is an IAM federation service rather than an SSH transport-layer guarantee."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30045",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-014",
+    "point": "T3.2-014.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A distributed developer group adopts a Messaging Layer Security chat platform hosted on external vendor relays. Which confidentiality guarantee does this architecture enforce?",
+    "enemies": [
+      "L30062"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Verifying sender mail domains via published DNS policy records",
+        "rationale": "DNS domain policy verification applies to email anti-spoofing protocols rather than RFC 9420 message confidentiality."
+      },
+      {
+        "id": "B",
+        "text": "Restricting message decryption to communicating endpoints rather than relays",
+        "rationale": "RFC 9420 Abstract states the goal is to ensure messages are only accessible to the communicating endpoints and not to any servers involved in delivering messages."
+      },
+      {
+        "id": "C",
+        "text": "Encrypting links between adjacent relay hops while relays read payloads",
+        "rationale": "Hop-by-hop link encryption still exposes plaintext payloads to intermediate delivery servers."
+      },
+      {
+        "id": "D",
+        "text": "Archiving decrypted chat transcripts automatically for relay audits",
+        "rationale": "Relay-side decryption for archiving directly contradicts the endpoint-only access guarantee of RFC 9420."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30046",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-001",
+    "point": "T3.4-001.app",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A regional freight-rail dispatch center needs an alternate operations facility able to absorb full train-routing traffic instantaneously if the main hub goes offline. Based on the architecture diagram, which candidate facility meets this continuity requirement?",
+    "enemies": [
+      "L30125"
+    ],
+    "exhibit": {
+      "kind": "topology",
+      "alt": "Architecture diagram connecting Main Hub (Active 100%) to four candidates: Site A (Empty Floor) with No Network Link, Site B (Active 100%) with encrypted Real-Time Mirror, Site C (Partial Racks) with Daily Snapshot, and Site D (Offsite Vault) with Monthly Tape.",
+      "scene": {
+        "title": "Freight-Rail Alternate Facility Candidates",
+        "viewBox": "0 0 460 240",
+        "nodes": [
+          {
+            "id": "hub",
+            "label": "Main Hub (Active 100%)",
+            "type": "server",
+            "x": 230,
+            "y": 35
+          },
+          {
+            "id": "a",
+            "label": "Site A (Empty Floor)",
+            "type": "zone",
+            "x": 65,
+            "y": 150
+          },
+          {
+            "id": "b",
+            "label": "Site B (Active 100%)",
+            "type": "server",
+            "x": 175,
+            "y": 150
+          },
+          {
+            "id": "c",
+            "label": "Site C (Partial Racks)",
+            "type": "server",
+            "x": 285,
+            "y": 150
+          },
+          {
+            "id": "d",
+            "label": "Site D (Offsite Vault)",
+            "type": "storage",
+            "x": 395,
+            "y": 150
+          }
+        ],
+        "edges": [
+          {
+            "from": "hub",
+            "to": "a",
+            "label": "No Link",
+            "style": "dashed"
+          },
+          {
+            "from": "hub",
+            "to": "b",
+            "label": "Real-Time Mirror",
+            "style": "encrypted"
+          },
+          {
+            "from": "hub",
+            "to": "c",
+            "label": "Daily Snapshot",
+            "style": "solid"
+          },
+          {
+            "from": "hub",
+            "to": "d",
+            "label": "Monthly Tape",
+            "style": "dotted"
+          }
+        ]
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Site A",
+        "rationale": "An empty floor with no network link functions as a cold shell that requires lengthy hardware procurement before serving traffic."
+      },
+      {
+        "id": "B",
+        "text": "Site B",
+        "rationale": "Running identical full-capacity systems with continuous real-time mirroring satisfies hot-site requirements for immediate full-workload failover."
+      },
+      {
+        "id": "C",
+        "text": "Site C",
+        "rationale": "Partial racks updated by daily snapshots represent a warm standby that lacks immediate full-load readiness and current state."
+      },
+      {
+        "id": "D",
+        "text": "Site D",
+        "rationale": "An offsite vault receiving monthly tapes stores archival media rather than live compute capacity capable of instant cutover."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30047",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-003",
+    "point": "T3.4-003.dis",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A municipal transit authority is selecting alternate recovery facilities for four operational departments with distinct budget, readiness, and deployment constraints. Match each departmental scenario on the left to the alternate site type on the right.",
+    "enemies": [
+      "L30128",
+      "L30130",
+      "T30058"
+    ],
+    "left": [
+      {
+        "id": "1",
+        "text": "Fare-clearing platform requiring fully configured hardware, supporting infrastructure, and onsite support personnel to resume operations rapidly"
+      },
+      {
+        "id": "2",
+        "text": "Fleet scheduling office with a moderate budget needing pre-installed telecom and server hardware while accepting delays to load software and backups"
+      },
+      {
+        "id": "3",
+        "text": "Capital-projects archive prioritizing the lowest recurring lease cost that only needs powered, climate-controlled space and can wait weeks for equipment"
+      },
+      {
+        "id": "4",
+        "text": "Field dispatch unit operating in a storm corridor needing a self-contained, transportable shell custom-fitted with telecom links and system equipment"
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Hot site"
+      },
+      {
+        "id": "B",
+        "text": "Warm site"
+      },
+      {
+        "id": "C",
+        "text": "Cold site"
+      },
+      {
+        "id": "D",
+        "text": "Mobile site"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "A",
+      "2": "B",
+      "3": "C",
+      "4": "D"
+    },
+    "rationales": {
+      "1": "Hot sites are appropriately sized facilities pre-configured with necessary system hardware, supporting infrastructure, and support personnel for rapid takeover.",
+      "2": "Warm sites are partially equipped spaces containing system hardware and telecommunications that cost more than cold shells while still needing software and data restoration.",
+      "3": "Cold sites provide basic space, power, and environmental controls at the lowest maintenance cost while requiring substantial time to acquire and install equipment.",
+      "4": "Mobile sites are self-contained, transportable shells custom-fitted with the specific telecommunications and system equipment needed for field recovery."
+    },
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30048",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-011",
+    "point": "T3.4-011.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A coastal port authority maintains both a public historical tide catalog and a real-time vessel-traffic control platform under strict capital-expense limits. Engineering leadership must decide where to invest in clustered failover infrastructure that carries steep setup and upkeep expenses. Which allocation follows federal contingency guidance?",
+    "enemies": [
+      "L30138"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Deploy clustered failover for vessel-traffic control",
+        "rationale": "High-availability architectures are costly to build and operate, so contingency guidance reserves them for high-impact workloads like vessel-traffic control."
+      },
+      {
+        "id": "B",
+        "text": "Deploy clustered failover across both marine workloads",
+        "rationale": "Applying expensive high-availability infrastructure to a low-impact public tide catalog wastes capital that guidance restricts to high-impact systems."
+      },
+      {
+        "id": "C",
+        "text": "Assign scheduled nightly snapshots to vessel-traffic control",
+        "rationale": "Nightly snapshots leave a real-time high-impact navigation platform exposed to unacceptable downtime and data loss during outages."
+      },
+      {
+        "id": "D",
+        "text": "Provision a shared cold facility for both marine workloads",
+        "rationale": "A cold facility requires lengthy equipment acquisition and cannot meet the continuity needs of a high-impact real-time platform."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30049",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-014",
+    "point": "T3.4-014.dis",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A manufacturing plant equips a telemetry collector with dual hot-swappable PSU modules fed from a shared substation line without battery storage. Operations leads review which fault scenarios allow continuous host operation. Which event will the collector survive without interruption?",
+    "enemies": [
+      "L30143"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Loss of the regional electrical grid",
+        "rationale": "Dual internal supplies cannot sustain the host when utility electricity drops because no external battery backup is present."
+      },
+      {
+        "id": "B",
+        "text": "Trip of the floor distribution panel",
+        "rationale": "Because both modules draw from the same substation feed, a tripped distribution panel cuts all incoming voltage to the collector."
+      },
+      {
+        "id": "C",
+        "text": "Failure of one internal supply unit",
+        "rationale": "A second power supply protects the host against hardware failure of a single module while incoming electrical power remains available."
+      },
+      {
+        "id": "D",
+        "text": "Outage of the primary utility feeder",
+        "rationale": "Utility feeder outages remove external electricity altogether, which requires an uninterruptible power supply rather than duplicate internal modules."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30050",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-015",
+    "point": "T3.4-015.dis",
+    "format": "single",
+    "level": 3,
+    "setting": "rush",
+    "stem": "MSgt Rush audits a remote weather-radar outpost equipped with rack-mounted battery arrays rated for half an hour of runtime. Seasonal blizzards routinely isolate the hilltop station from grid electricity for three consecutive days. Which equipment upgrade directly addresses this extended-duration requirement?",
+    "enemies": [
+      "L30146"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Additional rack-mounted battery modules",
+        "rationale": "Uninterruptible battery supplies are designed for short-term bridge power rather than multi-day off-grid operation."
+      },
+      {
+        "id": "B",
+        "text": "Fuel-powered standby generator",
+        "rationale": "Gasoline- or diesel-powered generators provide the long-term backup power required to sustain operations through multi-day utility outages."
+      },
+      {
+        "id": "C",
+        "text": "Dual internal server power supplies",
+        "rationale": "Redundant internal supplies mitigate individual hardware faults inside a chassis rather than prolonged utility power loss."
+      },
+      {
+        "id": "D",
+        "text": "Automatic line-conditioning surge suppressors",
+        "rationale": "Surge suppressors filter transient voltage spikes on active circuits and provide zero runtime during an electrical blackout."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30051",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-017-M02",
+    "point": "T3.4-017-M02.app",
+    "format": "place",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A maritime logistics fleet configures local drive groups across four vessel-tracking hosts with varying redundancy and throughput needs. Place the matching token into each host slot.",
+    "enemies": [
+      "L30148",
+      "L30150",
+      "L30211",
+      "T30060"
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "text": "Cargo-manifest database on three enterprise drives needing high usable capacity while continuing to serve records if one drive fails"
+      },
+      {
+        "id": "S2",
+        "text": "Long-term sonar-archive node with eight high-capacity drives requiring protection against a second drive failure during lengthy rebuilds"
+      },
+      {
+        "id": "S3",
+        "text": "Navigation-bridge controller with two matched SSDs requiring an exact duplicate copy across the pair to survive a single drive outage"
+      },
+      {
+        "id": "S4",
+        "text": "Transient radar-processing scratch pool on four NVMe drives prioritizing maximum throughput where lost intermediate frames are regenerated upstream"
+      }
+    ],
+    "tokens": [
+      {
+        "id": "T1",
+        "text": "Array Level 0"
+      },
+      {
+        "id": "T2",
+        "text": "Array Level 1"
+      },
+      {
+        "id": "T3",
+        "text": "Array Level 5"
+      },
+      {
+        "id": "T4",
+        "text": "Array Level 6"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "S1": "T3",
+      "S2": "T4",
+      "S3": "T2",
+      "S4": "T1"
+    },
+    "rationales": {
+      "S1": "RAID 5 stripes data and parity across three or more drives so the volume survives a single storage device failure without data loss.",
+      "S2": "RAID 6 uses dual parity placement so stored archive volumes survive any two simultaneous or rebuild-window storage device failures.",
+      "S3": "RAID 1 implements disk mirroring across a paired drive set to maintain an identical copy that tolerates one failed drive.",
+      "S4": "RAID 0 stripes blocks across drives for maximum throughput without parity overhead or fault tolerance, fitting regenerable scratch workloads."
+    },
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30052",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-018",
+    "point": "T3.4-018.app",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A pharmaceutical laboratory is designing snapshot cadence and long-term preservation policies for clinical trial telemetry and static equipment schematics. Lab leadership wants archive intervals aligned with operational risk rather than uniform calendar defaults. Which pair of criteria should govern those schedules?",
+    "enemies": [
+      "L30212"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Network throughput and interface utilization",
+        "rationale": "Link bandwidth measurements guide transfer window sizing rather than defining business-driven archive and preservation schedules."
+      },
+      {
+        "id": "B",
+        "text": "Hardware mean time to repair and spare stock",
+        "rationale": "Component repair metrics inform hardware sparing plans rather than determining how often datasets are backed up and retained."
+      },
+      {
+        "id": "C",
+        "text": "User privilege tier and session timeout length",
+        "rationale": "Account authorization levels and idle timers govern access control rather than dictating backup frequency and retention periods."
+      },
+      {
+        "id": "D",
+        "text": "Data criticality and modification frequency",
+        "rationale": "NIST SP 800-34 states that backup and retention schedules should be based on the criticality of the data and how frequently it is modified."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30053",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-019",
+    "point": "T3.4-019.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A municipal water utility defends its SCADA historian against destructive malware capable of injecting corrupted updates into live storage tables. Engineers require an archival mechanism ensuring incoming updates cannot replace earlier clean recovery points. Which storage architecture fulfills this safeguard?",
+    "enemies": [
+      "L30158"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Synchronous active-active clustering",
+        "rationale": "Active-active replication propagates corrupted writes across peer nodes immediately rather than preserving prior clean states."
+      },
+      {
+        "id": "B",
+        "text": "Striped high-throughput cache array",
+        "rationale": "Striped caching accelerates read and write performance without preventing new updates from overwriting previous blocks."
+      },
+      {
+        "id": "C",
+        "text": "Automated differential file mirroring",
+        "rationale": "Standard mirroring copies modified blocks onto target volumes without locking earlier recovery points against alteration."
+      },
+      {
+        "id": "D",
+        "text": "Write-once immutable backup format",
+        "rationale": "Storing backup data in an immutable format prevents incoming writes from automatically overwriting earlier clean recovery points."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30054",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-023",
+    "point": "T3.4-023.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An electric cooperative schedules an annual continuity assessment where dispatchers must coordinate failover decisions under realistic crisis conditions while keeping live grid circuits untouched. Leadership wants to verify staff readiness and cross-team response workflows in a mock setting. Which activity fits this objective?",
+    "enemies": [
+      "L30163"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Structured tabletop policy walkthrough",
+        "rationale": "Tabletop discussions review roles and procedures conversationally rather than testing live operational execution in a simulated environment."
+      },
+      {
+        "id": "B",
+        "text": "Automated backup checksum verification",
+        "rationale": "Checksum verification validates archive media integrity rather than evaluating human response readiness under crisis conditions."
+      },
+      {
+        "id": "C",
+        "text": "Functional operational exercise",
+        "rationale": "Functional exercises allow personnel to validate operational readiness for emergencies inside a simulated operational environment without disrupting live service."
+      },
+      {
+        "id": "D",
+        "text": "Annual compliance documentation review",
+        "rationale": "Document reviews inspect written policies for completeness rather than measuring active team coordination during simulated emergencies."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30055",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-025",
+    "point": "T3.4-025.ide",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A telecom operations director reviews post-drill summary metrics across four regional response groups following a simulated core-router outage. Based on the dashboard, which response group shows both procedural inconsistencies and personnel training gaps?",
+    "enemies": [
+      "L30167"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Regional drill findings dashboard showing Group A (Procedures: Aligned, Staff Readiness: Verified), Group B (Procedures: Aligned, Staff Readiness: 2 Role Errors), Group C (Procedures: 4 Conflicts, Staff Readiness: 3 Role Errors), and Group D (Procedures: 4 Conflicts, Staff Readiness: Verified).",
+      "scene": {
+        "title": "Regional Drill Findings Summary",
+        "viewBox": "0 0 460 220",
+        "metrics": [
+          {
+            "label": "Group A",
+            "value": "Aligned / Verified"
+          },
+          {
+            "label": "Group B",
+            "value": "Aligned / 2 Role Errors"
+          },
+          {
+            "label": "Group C",
+            "value": "4 Conflicts / 3 Role Errors"
+          },
+          {
+            "label": "Group D",
+            "value": "4 Conflicts / Verified"
+          }
+        ],
+        "panels": [
+          {
+            "title": "Legend",
+            "body": "Format: Procedures / Staff Readiness"
+          }
+        ]
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Group A",
+        "rationale": "The dashboard records aligned procedures and verified staff readiness for this group, evidencing neither deficiency."
+      },
+      {
+        "id": "B",
+        "text": "Group B",
+        "rationale": "This group exhibits role execution errors indicating training needs, but its documented procedures remained aligned."
+      },
+      {
+        "id": "C",
+        "text": "Group C",
+        "rationale": "Recording four procedural conflicts alongside three operator role errors directly evidences both plan inconsistencies and personnel training needs."
+      },
+      {
+        "id": "D",
+        "text": "Group D",
+        "rationale": "This group shows four procedural conflicts requiring runbook reconciliation, but staff execution readiness was verified."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30056",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-030",
+    "point": "T3.4-030.ana",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A cloud reliability engineer analyzes post-recovery telemetry from four enterprise applications after a regional storage outage. Management requires identifying which application satisfied its permissible data-loss ceiling while failing to meet its restoration-time commitment. Based on the dashboard, which application matches that outcome?",
+    "enemies": [
+      "L30175",
+      "L30176"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Post-outage recovery telemetry dashboard showing App A (RTO 45m, MTTR 30m, RPO 10m, Loss 18m, MTBF 900h), App B (RTO 30m, MTTR 25m, RPO 15m, Loss 10m, MTBF 720h), App C (RTO 60m, MTTR 75m, RPO 20m, Loss 35m, MTBF 640h), and App D (RTO 45m, MTTR 62m, RPO 15m, Loss 9m, MTBF 810h).",
+      "scene": {
+        "title": "Post-Outage Recovery Telemetry",
+        "viewBox": "0 0 460 220",
+        "metrics": [
+          {
+            "label": "App A (MTBF 900h)",
+            "value": "RTO 45m/MTTR 30m | RPO 10m/Loss 18m"
+          },
+          {
+            "label": "App B (MTBF 720h)",
+            "value": "RTO 30m/MTTR 25m | RPO 15m/Loss 10m"
+          },
+          {
+            "label": "App C (MTBF 640h)",
+            "value": "RTO 60m/MTTR 75m | RPO 20m/Loss 35m"
+          },
+          {
+            "label": "App D (MTBF 810h)",
+            "value": "RTO 45m/MTTR 62m | RPO 15m/Loss 9m"
+          }
+        ],
+        "panels": [
+          {
+            "title": "Targets vs Observed",
+            "body": "Compare MTTR to RTO and Data Loss to RPO"
+          }
+        ]
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "App A",
+        "rationale": "Its observed restoration time of 30 minutes met the 45-minute RTO, whereas its 18-minute data loss exceeded the 10-minute RPO."
+      },
+      {
+        "id": "B",
+        "text": "App B",
+        "rationale": "Both its 25-minute restoration time and its 10-minute data loss stayed inside the 30-minute RTO and 15-minute RPO targets."
+      },
+      {
+        "id": "C",
+        "text": "App C",
+        "rationale": "Its 75-minute restoration time and 35-minute data loss exceeded both the 60-minute RTO and the 20-minute RPO targets."
+      },
+      {
+        "id": "D",
+        "text": "App D",
+        "rationale": "Its 9-minute data loss stayed within the 15-minute RPO ceiling, while its 62-minute MTTR exceeded the 45-minute RTO target."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30057",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-031",
+    "point": "T3.4-031.ana",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A logistics engineering crew defines reliability intervals across a five-tier e-commerce order pipeline spanning self-managed virtual machines and vendor-hosted cloud services. Reviewing the architecture exhibit, which host grouping belongs inside customer MTBF commitments?",
+    "enemies": [
+      "L30177"
+    ],
+    "exhibit": {
+      "kind": "topology",
+      "alt": "Order pipeline topology showing three self-managed IaaS components (gw-10, api-20, wrk-30) connected to two vendor-managed services: sql-40 (Vendor PaaS) and sso-50 (Vendor SaaS).",
+      "scene": {
+        "title": "Order Pipeline Control Boundaries",
+        "viewBox": "0 0 460 220",
+        "nodes": [
+          {
+            "id": "gw",
+            "label": "gw-10 (Self-Managed IaaS)",
+            "type": "gateway",
+            "x": 80,
+            "y": 110
+          },
+          {
+            "id": "api",
+            "label": "api-20 (Self-Managed IaaS)",
+            "type": "server",
+            "x": 220,
+            "y": 60
+          },
+          {
+            "id": "wrk",
+            "label": "wrk-30 (Self-Managed IaaS)",
+            "type": "server",
+            "x": 220,
+            "y": 160
+          },
+          {
+            "id": "sql",
+            "label": "sql-40 (Vendor PaaS)",
+            "type": "db",
+            "x": 370,
+            "y": 60
+          },
+          {
+            "id": "sso",
+            "label": "sso-50 (Vendor SaaS)",
+            "type": "cloud",
+            "x": 370,
+            "y": 160
+          }
+        ],
+        "edges": [
+          {
+            "from": "gw",
+            "to": "api",
+            "label": "HTTPS",
+            "style": "encrypted"
+          },
+          {
+            "from": "gw",
+            "to": "wrk",
+            "label": "Queue",
+            "style": "solid"
+          },
+          {
+            "from": "api",
+            "to": "sql",
+            "label": "TLS",
+            "style": "encrypted"
+          },
+          {
+            "from": "wrk",
+            "to": "sso",
+            "label": "OIDC",
+            "style": "encrypted"
+          }
+        ]
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "gw-10, api-20, and wrk-30",
+        "rationale": "MTBF targets should cover only components under customer control, which are the three self-managed IaaS nodes."
+      },
+      {
+        "id": "B",
+        "text": "gw-10, api-20, and sql-40",
+        "rationale": "Including the vendor-managed PaaS database violates scoping guidance because cloud providers can fail and recover PaaS layers transparently."
+      },
+      {
+        "id": "C",
+        "text": "api-20, wrk-30, and sso-50",
+        "rationale": "Including the vendor-managed SaaS identity tier is improper because SaaS failures and recoveries occur without customer visibility."
+      },
+      {
+        "id": "D",
+        "text": "wrk-30, sql-40, and sso-50",
+        "rationale": "Both the PaaS database and SaaS identity service operate outside customer control and cannot be bound by internal MTBF guarantees."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30058",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-002",
+    "point": "T3.4-002.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "An insurance carrier leases an empty secondary facility with basic utilities rather than a pre-equipped recovery center. Which operational characteristic distinguishes this alternate site option?",
+    "enemies": [
+      "L30128",
+      "T30047"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Elevated recurring cost with immediate production cutover",
+        "rationale": "High recurring cost paired with immediate cutover characterizes a fully provisioned hot site rather than an unequipped shell."
+      },
+      {
+        "id": "B",
+        "text": "Minimal upkeep expense with lengthy hardware acquisition",
+        "rationale": "Cold sites are the least expensive alternate facilities to maintain but require substantial time to acquire and install equipment."
+      },
+      {
+        "id": "C",
+        "text": "Moderate lease expense with pre-staged server hardware",
+        "rationale": "Pre-staged server hardware at moderate recurring cost describes a warm site rather than an empty utility shell."
+      },
+      {
+        "id": "D",
+        "text": "Continuous mirroring expense with automated failover",
+        "rationale": "Real-time mirroring with automated failover applies to mirrored production sites rather than bare recovery shells."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30059",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-013",
+    "point": "T3.4-013.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A telecommunications hub pairs inline battery backups with fuel-driven turbines for facility continuity. How does the runtime scope of the inline battery units compare with that of the fuel-driven turbines?",
+    "enemies": [
+      "L30142",
+      "L30145"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Multi-day sustained electrical generation",
+        "rationale": "Long-term backup electrical generation is the role of fuel-powered generators rather than battery units."
+      },
+      {
+        "id": "B",
+        "text": "Automated branch-circuit load balancing",
+        "rationale": "Distributing electrical load across circuits is performed by power distribution units rather than backup battery arrays."
+      },
+      {
+        "id": "C",
+        "text": "Continuous harmonic line conditioning",
+        "rationale": "Filtering electrical noise alone does not describe the primary backup-duration distinction between battery units and generators."
+      },
+      {
+        "id": "D",
+        "text": "Short-term bridge power during outages",
+        "rationale": "Uninterruptible power supplies deliver short-term backup power to components while fuel generators supply long-term backup power."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30060",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-017-M05",
+    "point": "T3.4-017-M05.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A storage engineer compares RAID 0 against RAID 5 when sizing a multi-drive server pool. What resilience property separates RAID 5 from RAID 0?",
+    "enemies": [
+      "L30150",
+      "L30211",
+      "T30051"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Built-in disk fault tolerance",
+        "rationale": "While both levels stripe blocks across drives, RAID 5 adds parity-based fault tolerance that RAID 0 lacks."
+      },
+      {
+        "id": "B",
+        "text": "Native volume-level encryption",
+        "rationale": "Disk array levels govern striping and parity layout rather than cryptographic confidentiality."
+      },
+      {
+        "id": "C",
+        "text": "Dual-drive concurrent rebuilds",
+        "rationale": "Surviving two simultaneous drive failures requires dual-parity RAID 6 rather than single-parity RAID 5."
+      },
+      {
+        "id": "D",
+        "text": "Asynchronous offsite replication",
+        "rationale": "Remote replication copies volumes between facilities rather than defining local array striping behavior."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30061",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-028",
+    "point": "T3.4-028.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A hospital resilience architect defines an MTD of four hours for an emergency dispatch service. Which planning target is set below that threshold so the outage limit is never breached?",
+    "enemies": [
+      "L30213"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Recovery point objective (RPO)",
+        "rationale": "This metric specifies the maximum acceptable age of recovered data rather than the service restoration window kept inside MTD."
+      },
+      {
+        "id": "B",
+        "text": "Mean time between failures (MTBF)",
+        "rationale": "This reliability figure measures average operating duration between hardware faults rather than the restoration target bounded by MTD."
+      },
+      {
+        "id": "C",
+        "text": "Recovery time objective (RTO)",
+        "rationale": "NIST SP 800-34 states that because RTO must ensure MTD is not exceeded, RTO must normally be shorter than MTD."
+      },
+      {
+        "id": "D",
+        "text": "Mean time to repair (MTTR)",
+        "rationale": "This operational average tracks historical component repair duration rather than the continuity planning threshold set below MTD."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T30062",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-029",
+    "point": "T3.4-029.dis",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "A disaster recovery architect separates the recovery point objective from maximum tolerable downtime calculations. What operational exposure does the recovery point objective measure instead?",
+    "enemies": [
+      "L30174"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Total outage window a mission process can endure",
+        "rationale": "Total allowable outage duration defines maximum tolerable downtime rather than the separate data-loss metric."
+      },
+      {
+        "id": "B",
+        "text": "Amount of data loss a business process can bear",
+        "rationale": "Unlike RTO, RPO is excluded from MTD and reflects how much data loss a mission or business process can tolerate."
+      },
+      {
+        "id": "C",
+        "text": "Average interval between unexpected host faults",
+        "rationale": "The mean interval between failures describes MTBF reliability rather than permissible data loss."
+      },
+      {
+        "id": "D",
+        "text": "Elapsed duration required to repair failed nodes",
+        "rationale": "Average component repair duration corresponds to MTTR rather than acceptable transaction or record loss."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  }
+]

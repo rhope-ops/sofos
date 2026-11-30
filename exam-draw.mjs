@@ -1,0 +1,208 @@
+/**
+ * Exam drawer for Sofos (D48: strictly 90 questions / 90 minutes).
+ * Places 4-5 PBQs first, enforces 16/24/19/27/14% domain weights and
+ * 5/25/50/20% level mix with nearest-level fallback (E3), and guarantees
+ * zero enemy item pairs (A3) on any drawn exam.
+ */
+
+import { createRng, shuffleList } from './presentation.mjs';
+
+export const EXAM_COUNT = 90;
+export const EXAM_MINUTES = 90;
+export const EXAM_WEIGHTS = { '1': 0.16, '2': 0.24, '3': 0.19, '4': 0.27, '5': 0.14 };
+export const EXAM_LEVEL_MIX = { 1: 0.05, 2: 0.25, 3: 0.50, 4: 0.20 };
+const PBQ_FORMATS = new Set(['order', 'match', 'place']);
+
+// Return true if an item is a performance-based question (order, match, place).
+export function isPbqItem(item) {
+  return PBQ_FORMATS.has(item?.format);
+}
+
+/**
+ * Allocate integer quotas summing to total using the largest-remainder method.
+ * @param {object} weights Map of key -> fractional share.
+ * @param {number} total Integer total to distribute.
+ * @returns {object} Map of key -> integer quota.
+ */
+export function allocateQuotas(weights, total) {
+  const entries = Object.entries(weights).map(([k, w]) => {
+    const exact = w * total;
+    const base = Math.floor(exact);
+    return { k, base, rem: exact - base };
+  });
+  let used = entries.reduce((acc, e) => acc + e.base, 0);
+  entries.sort((a, b) => b.rem - a.rem);
+  for (let i = 0; used < total && i < entries.length; i += 1) {
+    entries[i].base += 1;
+    used += 1;
+  }
+  const out = {};
+  for (const e of entries) {
+    out[e.k] = e.base;
+  }
+  return out;
+}
+
+// Check whether candidate item conflicts with any already-picked item via A3 enemies.
+function canAddCandidate(item, usedIds, excludedIds) {
+  if (!item || usedIds.has(item.id) || excludedIds.has(item.id)) {
+    return false;
+  }
+  if (Array.isArray(item.enemies)) {
+    for (const enemyId of item.enemies) {
+      if (usedIds.has(enemyId)) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+// Mark an item as selected and add all of its enemies to the exclusion set.
+function markSelected(item, usedIds, excludedIds, domainCounts, levelCounts) {
+  usedIds.add(item.id);
+  if (Array.isArray(item.enemies)) {
+    for (const enemyId of item.enemies) {
+      excludedIds.add(enemyId);
+    }
+  }
+  const dom = String(item.domain);
+  const lvl = String(item.level || 2);
+  domainCounts[dom] = (domainCounts[dom] || 0) + 1;
+  levelCounts[lvl] = (levelCounts[lvl] || 0) + 1;
+}
+
+// Pick the best eligible item from candidates matching target level or nearest level (E3).
+function pickWithNearestLevel(candidates, targetLevel, usedIds, excludedIds) {
+  for (let dist = 0; dist <= 3; dist += 1) {
+    for (const item of candidates) {
+      if (!canAddCandidate(item, usedIds, excludedIds)) {
+        continue;
+      }
+      const lvl = Number(item.level) || 2;
+      if (Math.abs(lvl - targetLevel) === dist) {
+        return item;
+      }
+    }
+  }
+  return null;
+}
+
+// Choose the next level with the largest remaining level quota.
+function nextTargetLevel(levelQuotas, levelCounts) {
+  let bestLevel = 3;
+  let bestDeficit = -Infinity;
+  for (const lvl of [1, 2, 3, 4]) {
+    const deficit = (levelQuotas[String(lvl)] || 0) - (levelCounts[String(lvl)] || 0);
+    if (deficit > bestDeficit) {
+      bestDeficit = deficit;
+      bestLevel = lvl;
+    }
+  }
+  return bestLevel;
+}
+
+// Select 4-5 PBQs first while honoring domain quotas and A3 enemy exclusions.
+function selectInitialPbqs(pbqPool, targetPbqs, domQuotas, levelQuotas, state) {
+  const picked = [];
+  const { usedIds, excludedIds, domainCounts, levelCounts } = state;
+  while (picked.length < targetPbqs) {
+    const targetLevel = nextTargetLevel(levelQuotas, levelCounts);
+    const preferred = pbqPool.filter((it) => (domainCounts[String(it.domain)] || 0) < (domQuotas[String(it.domain)] || 0));
+    let choice = pickWithNearestLevel(preferred, targetLevel, usedIds, excludedIds);
+    if (!choice) {
+      choice = pickWithNearestLevel(pbqPool, targetLevel, usedIds, excludedIds);
+    }
+    if (!choice) {
+      break;
+    }
+    markSelected(choice, usedIds, excludedIds, domainCounts, levelCounts);
+    picked.push(choice);
+  }
+  return picked;
+}
+
+// Fill remaining non-PBQ slots by domain quota with E3 nearest-level fallback and spillover.
+function fillMcSlots(mcPool, targetTotal, pbqCount, domQuotas, levelQuotas, state) {
+  const picked = [];
+  const { usedIds, excludedIds, domainCounts, levelCounts } = state;
+  const byDomain = { '1': [], '2': [], '3': [], '4': [], '5': [] };
+  for (const item of mcPool) {
+    const dom = String(item.domain);
+    if (byDomain[dom]) {
+      byDomain[dom].push(item);
+    }
+  }
+  for (const dom of ['1', '2', '3', '4', '5']) {
+    const need = (domQuotas[dom] || 0) - (domainCounts[dom] || 0);
+    for (let k = 0; k < need && pbqCount + picked.length < targetTotal; k += 1) {
+      const targetLevel = nextTargetLevel(levelQuotas, levelCounts);
+      const choice = pickWithNearestLevel(byDomain[dom], targetLevel, usedIds, excludedIds);
+      if (!choice) {
+        break;
+      }
+      markSelected(choice, usedIds, excludedIds, domainCounts, levelCounts);
+      picked.push(choice);
+    }
+  }
+  while (pbqCount + picked.length < targetTotal) {
+    const targetLevel = nextTargetLevel(levelQuotas, levelCounts);
+    const choice = pickWithNearestLevel(mcPool, targetLevel, usedIds, excludedIds);
+    if (!choice) {
+      break;
+    }
+    markSelected(choice, usedIds, excludedIds, domainCounts, levelCounts);
+    picked.push(choice);
+  }
+  return picked;
+}
+
+/**
+ * Draw a 90-question SY0-801 practice exam with 4-5 PBQs placed first,
+ * domain weights 16/24/19/27/14%, level mix 5/25/50/20% (E3 nearest-level
+ * fallback), and zero A3 enemy pairs.
+ * @param {Array<object>} items Available test bank items.
+ * @param {object} opts Optional { seed, count, pbqTarget }.
+ * @returns {object} { items, pbqCount, domainCounts, levelCounts }.
+ */
+export function drawExam(items, opts = {}) {
+  const rng = opts.seed !== undefined ? createRng(opts.seed) : Math.random;
+  const targetCount = Math.min(opts.count || EXAM_COUNT, (items || []).length);
+  const domQuotas = allocateQuotas(EXAM_WEIGHTS, targetCount);
+  const levelQuotas = allocateQuotas(EXAM_LEVEL_MIX, targetCount);
+
+  const pbqPool = shuffleList((items || []).filter(isPbqItem), rng);
+  const mcPool = shuffleList((items || []).filter((it) => !isPbqItem(it)), rng);
+
+  const desiredPbqs = opts.pbqTarget !== undefined
+    ? opts.pbqTarget
+    : (pbqPool.length >= 5 ? (rng() < 0.5 ? 4 : 5) : pbqPool.length);
+  const targetPbqs = Math.min(desiredPbqs, pbqPool.length, targetCount);
+
+  const state = {
+    usedIds: new Set(),
+    excludedIds: new Set(),
+    domainCounts: { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 },
+    levelCounts: { '1': 0, '2': 0, '3': 0, '4': 0 }
+  };
+
+  const pbqs = selectInitialPbqs(pbqPool, targetPbqs, domQuotas, levelQuotas, state);
+  const mcs = fillMcSlots(mcPool, targetCount, pbqs.length, domQuotas, levelQuotas, state);
+  while (pbqs.length + mcs.length < targetCount) {
+    const targetLevel = nextTargetLevel(levelQuotas, state.levelCounts);
+    const choice = pickWithNearestLevel(pbqPool, targetLevel, state.usedIds, state.excludedIds);
+    if (!choice) {
+      break;
+    }
+    markSelected(choice, state.usedIds, state.excludedIds, state.domainCounts, state.levelCounts);
+    pbqs.push(choice);
+  }
+  const ordered = [...shuffleList(pbqs, rng), ...shuffleList(mcs, rng)];
+
+  return {
+    items: ordered,
+    pbqCount: pbqs.length,
+    domainCounts: state.domainCounts,
+    levelCounts: state.levelCounts
+  };
+}

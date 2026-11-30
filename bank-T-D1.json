@@ -1,0 +1,1842 @@
+[
+  {
+    "id": "T10001",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-001",
+    "point": "T1.1-001.ide",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A municipal water utility suffers a fiber cut at its telemetry hub during peak demand, blocking pump operators from viewing live pressure dashboards or issuing remote valve commands for ninety minutes. Which core security objective is directly compromised by this event?",
+    "enemies": [
+      "L10003",
+      "T10028"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Confidentiality",
+        "rationale": "Confidentiality governs unauthorized disclosure of sensitive telemetry rather than interrupted operator reachability."
+      },
+      {
+        "id": "B",
+        "text": "Integrity",
+        "rationale": "Integrity addresses improper alteration or destruction of stored sensor records rather than blocked system access."
+      },
+      {
+        "id": "C",
+        "text": "Availability",
+        "rationale": "Disrupting timely access to and operational use of the telemetry dashboards and valve controls constitutes a loss of availability."
+      },
+      {
+        "id": "D",
+        "text": "Non-repudiation",
+        "rationale": "Non-repudiation prevents a party from denying prior actions rather than preserving continuous access to operational controls."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10002",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-003",
+    "point": "T1.1-003.app",
+    "format": "choose-n",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A hospital pharmacy transmits electronic controlled-substance prescriptions to regional clinics and needs cryptographic evidence preventing prescribers or dispensing staff from repudiating a dispatch. Pick TWO controls that fulfill this assurance goal.",
+    "enemies": [
+      "L10007"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Transport layer encryption",
+        "rationale": "Transport layer encryption hides prescription traffic on the wire without binding the sender or receiver to verifiable transaction proof."
+      },
+      {
+        "id": "B",
+        "text": "Digital signatures",
+        "rationale": "Digital signatures cryptographically bind the originating prescriber to the prescription payload to establish proof of origin."
+      },
+      {
+        "id": "C",
+        "text": "Digital certificate pinning",
+        "rationale": "Certificate pinning restricts which server certificates a client trusts rather than creating transferable evidence of dispatch or receipt."
+      },
+      {
+        "id": "D",
+        "text": "Message authentication codes",
+        "rationale": "Message authentication codes rely on a shared secret between sender and receiver, so they cannot prevent either party from repudiating a message."
+      },
+      {
+        "id": "E",
+        "text": "Digital message receipts",
+        "rationale": "Digital message receipts provide verifiable acknowledgment from the recipient so delivery cannot later be denied."
+      }
+    ],
+    "n": 2,
+    "key": [
+      "B",
+      "E"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10003",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-004",
+    "point": "T1.1-004.app",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A maritime logistics carrier redesigns contractor connectivity to its vessel-tracking and customs databases so each distinct connection request undergoes fresh eligibility verification before opening access to a single workload. Which architectural model mandates this design principle?",
+    "enemies": [
+      "L10010"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Zero trust architecture",
+        "rationale": "Zero trust architecture requires evaluating requester trust before granting access to each enterprise resource on a per-session basis."
+      },
+      {
+        "id": "B",
+        "text": "Perimeter defense architecture",
+        "rationale": "Perimeter defense architecture relies on implicit trust once a contractor crosses an outer network boundary rather than per-resource session checks."
+      },
+      {
+        "id": "C",
+        "text": "Defense-in-depth layering",
+        "rationale": "Defense-in-depth layering stacks multiple security controls along an attack path without mandating per-session trust evaluation for each workload."
+      },
+      {
+        "id": "D",
+        "text": "Federated identity brokering",
+        "rationale": "Federated identity brokering delegates authentication assertions across domains rather than defining per-session resource authorization."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10004",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-001",
+    "point": "T1.2-001.app",
+    "format": "choose-n",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Amid a denial-of-service flood hitting a ticketing gateway, a network responder edits a border routing filter bypassing formal governance channels to shed hostile packets immediately. After normal flow returns, pick TWO retroactive governance steps mandated for that emergency edit.",
+    "enemies": [
+      "L10021",
+      "T10005",
+      "T10031"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Security impact analysis",
+        "rationale": "Configuration change procedures require retroactive analysis of emergency modifications made outside standard change control."
+      },
+      {
+        "id": "B",
+        "text": "Asset ownership reassignment",
+        "rationale": "Reassigning system ownership addresses inventory accountability rather than bringing an out-of-band filter edit under formal change control."
+      },
+      {
+        "id": "C",
+        "text": "Vendor contract renewal",
+        "rationale": "Renewing supplier agreements manages procurement terms without fulfilling retroactive review of an emergency modification."
+      },
+      {
+        "id": "D",
+        "text": "Validation testing and approval",
+        "rationale": "Changes implemented outside the normal workflow require retroactive testing and formal approval once service stabilizes."
+      },
+      {
+        "id": "E",
+        "text": "System decommissioning review",
+        "rationale": "Decommissioning reviews govern end-of-life retirement rather than post-incident oversight of an active emergency configuration change."
+      }
+    ],
+    "n": 2,
+    "key": [
+      "A",
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10005",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-001",
+    "point": "T1.2-001.pla",
+    "format": "order",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A cloud platform squad is preparing to revise TLS cipher policies on a payment settlement cluster. Order the four pre-implementation change-control milestones from earliest to latest.",
+    "enemies": [
+      "L10022",
+      "T10004",
+      "T10031"
+    ],
+    "steps": [
+      {
+        "id": "S1",
+        "text": "Submit a formal change proposal for review"
+      },
+      {
+        "id": "S2",
+        "text": "Obtain formal approval to implement the change"
+      },
+      {
+        "id": "S3",
+        "text": "Identify the needed configuration modification"
+      },
+      {
+        "id": "S4",
+        "text": "Analyze security impact and test the change"
+      }
+    ],
+    "key": [
+      "S3",
+      "S1",
+      "S4",
+      "S2"
+    ],
+    "rationales": {
+      "S3": "Change control begins by formally identifying the needed modification before any proposal is drafted.",
+      "S1": "Once identified, the modification is formally proposed and reviewed prior to technical impact evaluation.",
+      "S4": "After initial review, the proposed change is analyzed for security impact and tested before final authorization.",
+      "S2": "Formal approval occurs after impact analysis and testing succeed, immediately prior to implementation."
+    },
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10006",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-003",
+    "point": "T1.2-003.app",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A university registrar schedules an approved maintenance cutover for its student enrollment portal that will suspend course registration for thirty minutes and alter the transcript export workflow. Which change-control step should the coordinator complete alongside implementation planning?",
+    "enemies": [
+      "L10025"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Archive historical enrollment transcripts",
+        "rationale": "Archiving historical transcripts addresses records retention rather than preparing affected groups for a service interruption."
+      },
+      {
+        "id": "B",
+        "text": "Rotate portal TLS signing certificates",
+        "rationale": "Rotating certificates manages cryptographic key lifecycle rather than communicating planned downtime and workflow alterations."
+      },
+      {
+        "id": "C",
+        "text": "Reimage standby database replicas",
+        "rationale": "Reimaging standby replicas is a technical recovery task rather than coordinating with affected users and support staff."
+      },
+      {
+        "id": "D",
+        "text": "Notify stakeholders and help desk",
+        "rationale": "Stakeholders including users, management, and the help desk should be notified when a change interrupts service or alters system functionality."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10007",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-004",
+    "point": "T1.2-004.pla",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A healthcare insurer plans to embed a third-party claims-scoring module into its member portal that handles protected health records and automated eligibility decisions. When should the security team evaluate potential security and privacy consequences of this addition?",
+    "enemies": [
+      "L10027"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "During post-release vulnerability scanning",
+        "rationale": "Waiting until post-release scanning evaluates the module after production exposure has already occurred."
+      },
+      {
+        "id": "B",
+        "text": "Prior to change implementation",
+        "rationale": "Security and privacy impact analyses are conducted prior to implementing system changes."
+      },
+      {
+        "id": "C",
+        "text": "During annual compliance recertification",
+        "rationale": "Deferring evaluation to an annual cycle leaves unassessed privacy and security risks active in production."
+      },
+      {
+        "id": "D",
+        "text": "After initial member traffic stabilizes",
+        "rationale": "Assessing impacts after live traffic begins fails to prevent adverse security or privacy effects before deployment."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10008",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-005",
+    "point": "T1.2-005.app",
+    "format": "single",
+    "level": 2,
+    "setting": "rush",
+    "stem": "MSgt Rush prepares a revised directory-policy script for an active flight-line scheduling server that coordinates daily aircraft maintenance crews. Where should MSgt Rush analyze the script's effects before deploying it to the live scheduling host?",
+    "enemies": [
+      "L10028",
+      "T10009"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "In a separate test environment",
+        "rationale": "System changes should be analyzed in a separate test environment before implementation in an operational environment."
+      },
+      {
+        "id": "B",
+        "text": "On a passive production cluster node",
+        "rationale": "A passive node inside the production cluster remains part of the operational environment rather than a separate validation space."
+      },
+      {
+        "id": "C",
+        "text": "Inside a privileged user profile",
+        "rationale": "Running the script under a single privileged account on the live server still exposes operational workloads to unintended side effects."
+      },
+      {
+        "id": "D",
+        "text": "Through a read-only audit replica",
+        "rationale": "A read-only replica cannot safely execute and evaluate active configuration modifications prior to operational rollout."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10009",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-005",
+    "point": "T1.2-005.pla",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "An energy grid operator updates firmware settings on its substation telemetry gateways to tighten remote authentication timeouts during a quarterly release cycle. Which sequence of verification activities is required before finalizing the rollout?",
+    "enemies": [
+      "L10128",
+      "T10008"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Archive prior configs, rotate keys, and notify vendors",
+        "rationale": "Archiving configs, rotating keys, and notifying vendors are operational tasks that do not verify the modified gateway settings."
+      },
+      {
+        "id": "B",
+        "text": "Enable debug logging, capture traffic, and export alerts",
+        "rationale": "Enabling telemetry capture aids diagnostics without formally confirming and recording the correctness of the modification."
+      },
+      {
+        "id": "C",
+        "text": "Test, validate, and document the changes",
+        "rationale": "Configuration change control requires testing, validating, and documenting changes before finalizing their implementation."
+      },
+      {
+        "id": "D",
+        "text": "Replicate standby nodes, sync clocks, and audit accounts",
+        "rationale": "Replicating nodes, syncing clocks, and auditing accounts maintain fleet hygiene rather than verifying the specific gateway update."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10010",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-006",
+    "point": "T1.2-006.app",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "After a load-balancer policy deployment disrupts checkout requests on an e-commerce storefront, incident responders decide to revert the appliances to their last verified operating state. Which configuration-management safeguard makes that rapid reversion possible?",
+    "enemies": [
+      "L10030",
+      "T10033"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Automated host vulnerability scanning",
+        "rationale": "Vulnerability scanning identifies known software flaws rather than preserving earlier system states for reversion."
+      },
+      {
+        "id": "B",
+        "text": "Previous baseline version retention",
+        "rationale": "Retaining prior baseline configurations directly supports rolling a system back to a known-good state."
+      },
+      {
+        "id": "C",
+        "text": "Real-time network intrusion prevention",
+        "rationale": "Intrusion prevention blocks malicious network patterns rather than storing historical appliance configurations."
+      },
+      {
+        "id": "D",
+        "text": "Continuous service credential rotation",
+        "rationale": "Credential rotation limits key or password exposure duration without preserving prior appliance configuration files."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10012",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-010",
+    "point": "T1.2-010.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A software studio lets developers run arbitrary build utilities and compilers on workstation images while maintaining a central block roster of prohibited peer-to-peer clients and unapproved remote-access tools. Which execution-control model matches this workstation policy?",
+    "enemies": [
+      "L10036"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Deny-by-exception policy",
+        "rationale": "An allow-all, deny-by-exception policy permits general software execution while prohibiting explicitly listed unauthorized programs."
+      },
+      {
+        "id": "B",
+        "text": "Permit-by-exception policy",
+        "rationale": "A permit-by-exception policy blocks all software by default and permits execution of explicitly authorized applications."
+      },
+      {
+        "id": "C",
+        "text": "Mandatory code signing",
+        "rationale": "Mandatory code signing verifies publisher cryptographic signatures on binaries rather than using a prohibited-software exception roster."
+      },
+      {
+        "id": "D",
+        "text": "Hardware root attestation",
+        "rationale": "Hardware root attestation measures boot firmware integrity rather than filtering user-space applications by an exception list."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10013",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-011",
+    "point": "T1.2-011.app",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A retail bank's tier-one call center staff ask for direct administrative write access to core payment-switch tables so they can adjust merchant routing parameters during weekend inquiries. Which administrative-access safeguard directly governs whether this privilege can be granted?",
+    "enemies": [
+      "L10130"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Enforcing automated log aggregation across payment switches",
+        "rationale": "Log aggregation records events after actions occur rather than restricting who may initiate system modifications."
+      },
+      {
+        "id": "B",
+        "text": "Scheduling quarterly failover drills on merchant routing tables",
+        "rationale": "Failover drills validate recovery procedures rather than governing administrative privileges for initiating modifications."
+      },
+      {
+        "id": "C",
+        "text": "Limiting change initiation to qualified, authorized personnel",
+        "rationale": "Access restrictions for change permit qualified and authorized individuals to access systems for initiating modifications."
+      },
+      {
+        "id": "D",
+        "text": "Encrypting archived merchant routing backups at rest",
+        "rationale": "Encrypting stored backups protects confidentiality of archived data rather than controlling who can alter live switch settings."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10014",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-012",
+    "point": "T1.2-012.app",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "An international airline books a Sunday outage slot to install hypervisor security updates across its baggage-routing cluster and also negotiates an extended buffer with terminal operations. What operational reality of software updates accounts for reserving that extended buffer?",
+    "enemies": [
+      "L10038",
+      "T10044"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Increased memory overhead during live virtual-machine migration",
+        "rationale": "Live migration memory overhead affects host capacity planning rather than explaining extended outage buffers for software update faults."
+      },
+      {
+        "id": "B",
+        "text": "Extra unplanned downtime if faults disrupt live service",
+        "rationale": "Enterprise patching requires scheduled maintenance time and carries the risk of additional downtime when something goes wrong."
+      },
+      {
+        "id": "C",
+        "text": "Temporary throughput reduction from encrypted storage replication",
+        "rationale": "Encrypted storage replication affects I/O latency rather than being the primary update risk requiring contingency outage buffers."
+      },
+      {
+        "id": "D",
+        "text": "Elevated bandwidth utilization while synchronizing cluster mirrors",
+        "rationale": "Cluster mirror synchronization consumes network capacity rather than explaining why failed updates risk extended service outages."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10016",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-014",
+    "point": "T1.2-014.app",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A database administrator installs a critical security update for a running PostgreSQL engine on a production server, yet vulnerability telemetry continues reporting the prior vulnerable version on the listening port. Which operational step is needed for the installed update to take effect?",
+    "enemies": [
+      "L10040"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Restart the service or reboot the platform",
+        "rationale": "Some patches take effect after an additional state change such as restarting the patched software or rebooting the underlying platform."
+      },
+      {
+        "id": "B",
+        "text": "Re-download the vendor signature manifest from the mirror",
+        "rationale": "Fetching the package manifest again verifies repository metadata without loading the newly installed binaries into memory."
+      },
+      {
+        "id": "C",
+        "text": "Flush the local DNS resolver cache on the server",
+        "rationale": "Clearing cached hostname lookups affects outbound name resolution rather than activating newly patched daemon binaries."
+      },
+      {
+        "id": "D",
+        "text": "Reindex the database schema tables in place",
+        "rationale": "Reindexing storage tables optimizes query performance without replacing the older running database process in memory."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10017",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-015",
+    "point": "T1.2-015.ana",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An academic medical center pushes a uniform hardened workstation configuration across sixty laboratory computers that share one imaging server, one wireless VLAN, and a central directory. Fifty-seven standard analysis PCs operate normally afterward, whereas three fifteen-year-old pathology microscope controllers halt image acquisition with restricted-interface faults right after deployment. Which explanation accounts for the three controller failures?",
+    "enemies": [
+      "L10143"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "The central directory rejected machine Kerberos tickets",
+        "rationale": "Directory authentication faults would not selectively break image acquisition on three hosts sharing the same domain as fifty-seven healthy PCs."
+      },
+      {
+        "id": "B",
+        "text": "The wireless VLAN exhausted its available DHCP lease pool",
+        "rationale": "DHCP exhaustion affects network addressing across the shared VLAN rather than causing local restricted-interface faults after deployment."
+      },
+      {
+        "id": "C",
+        "text": "Legacy software needs clashed with the common baseline",
+        "rationale": "Legacy applications with special operating requirements can fail to function correctly after a common secure configuration is applied."
+      },
+      {
+        "id": "D",
+        "text": "The imaging server distributed a corrupted installation image",
+        "rationale": "A corrupted disk image from the shared imaging server would produce widespread installation failures across the laboratory fleet."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10018",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-016",
+    "point": "T1.2-016.app",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A transit authority plans a mandatory security upgrade for its fare-gate runtime framework, but lab verification reveals that the station-kiosk module breaks because it relies on an interface removed in the new release. Which preparation step resolves this dependency prior to deploying the runtime upgrade?",
+    "enemies": [
+      "L10132"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Deploy network segmentation around station fare-gate subnets",
+        "rationale": "Segmenting fare-gate subnets reduces lateral movement without resolving the broken interface dependency between components."
+      },
+      {
+        "id": "B",
+        "text": "Update the interacting software before patching",
+        "rationale": "Enterprise patch planning addresses compatibility dependencies by updating interacting software before applying the target patch."
+      },
+      {
+        "id": "C",
+        "text": "Enable application-layer logging across all kiosk endpoints",
+        "rationale": "Enabling kiosk logging records runtime errors without fixing the incompatible interface call."
+      },
+      {
+        "id": "D",
+        "text": "Reissue mutual TLS certificates for fare-gate controllers",
+        "rationale": "Reissuing controller certificates refreshes transport trust rather than resolving the software interface mismatch."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10019",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-017",
+    "point": "T1.2-017.app",
+    "format": "single",
+    "level": 2,
+    "setting": "rush",
+    "stem": "An airman auditing a base communications enclave discovers that engineers recently inserted an inspection proxy tier, relocated syslog collectors into a management enclave, and segmented voice gateways onto dedicated switches. The approved configuration record still depicts the prior single-tier layout. Which governance action corrects this discrepancy?",
+    "enemies": [
+      "L10043"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Enforce multi-factor login for the enclave engineering team",
+        "rationale": "Enforcing stronger login controls protects administrative access rather than aligning architectural records with current topology."
+      },
+      {
+        "id": "B",
+        "text": "Deploy automated vulnerability scanners across voice switches",
+        "rationale": "Scanning voice switches checks for software flaws instead of updating documented topology and component placement."
+      },
+      {
+        "id": "C",
+        "text": "Enable passive packet capture on the inspection proxy tier",
+        "rationale": "Adding packet capture increases traffic visibility without updating the documented topology and component placement."
+      },
+      {
+        "id": "D",
+        "text": "Create a new baseline reflecting revised topology",
+        "rationale": "Baseline configurations encompass network topology and logical component placement, requiring new baselines as systems evolve."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10020",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-018",
+    "point": "T1.2-018.pla",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A systems engineer finishes implementing an approved NAT gateway cutover for a regional branch office and confirms that outbound routing and failover checks succeed. Which task remains part of completing the approved implementation?",
+    "enemies": [
+      "L10044"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Schedule quarterly penetration tests across the branch perimeter",
+        "rationale": "Periodic penetration testing evaluates external exposure rather than closing out an approved gateway cutover."
+      },
+      {
+        "id": "B",
+        "text": "Rotate pre-shared tunnel secrets on regional VPN concentrators",
+        "rationale": "Rotating VPN secrets manages key hygiene rather than completing change-implementation documentation."
+      },
+      {
+        "id": "C",
+        "text": "Update system documentation to reflect the change",
+        "rationale": "Implementing an approved change includes updating system documentation so records match the modified environment."
+      },
+      {
+        "id": "D",
+        "text": "Provision redundant uplink circuits for the branch office subnet",
+        "rationale": "Adding redundant circuits is a separate capacity project outside the scope of closing out the approved cutover."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10021",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-006",
+    "point": "T1.3-006.ide",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A browser security engineer inspects a stapled OCSP payload returned during an HTTPS connection and observes a signed \"good\" status for X.509 credential identifier 7C2B during its active lifetime. What does that status value specifically confirm under RFC 6960?",
+    "enemies": [
+      "L10054",
+      "T10036"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "The queried serial number is not revoked within its validity period",
+        "rationale": "An OCSP good state indicates at minimum that no certificate bearing the queried serial number within its validity interval is revoked."
+      },
+      {
+        "id": "B",
+        "text": "The queried certificate chains directly to an enterprise root anchor",
+        "rationale": "OCSP conveys revocation state rather than asserting direct issuance from a root trust anchor."
+      },
+      {
+        "id": "C",
+        "text": "The queried certificate satisfies extended domain ownership validation",
+        "rationale": "Extended validation status is indicated by certificate policy identifiers rather than an OCSP good response."
+      },
+      {
+        "id": "D",
+        "text": "The queried public key resides within a validated hardware module",
+        "rationale": "OCSP status values report revocation state and make no attestation about hardware key storage."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10022",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-011",
+    "point": "T1.3-011.app",
+    "format": "choose-n",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A cloud portal binds an HTTPS wildcard SAN entry of *.edge.example.net for client verification. Pick TWO destination FQDNs covered by single-label wildcard validation.",
+    "enemies": [
+      "L10144"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "eu.api.edge.example.net",
+        "rationale": "A wildcard matches a single DNS label and therefore cannot span two subdomain levels before edge.example.net."
+      },
+      {
+        "id": "B",
+        "text": "billing.edge.example.net",
+        "rationale": "The single leftmost label billing matches the wildcard position directly before edge.example.net."
+      },
+      {
+        "id": "C",
+        "text": "portal.core.example.net",
+        "rationale": "The parent domain core.example.net does not match the presented edge.example.net suffix."
+      },
+      {
+        "id": "D",
+        "text": "status.edge.example.net",
+        "rationale": "The single leftmost label status satisfies the one-label wildcard matching rule for the presented identifier."
+      },
+      {
+        "id": "E",
+        "text": "admin.core.example.net",
+        "rationale": "The parent domain core.example.net falls outside the scope of the *.edge.example.net wildcard entry."
+      }
+    ],
+    "n": 2,
+    "key": [
+      "B",
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10025",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-018",
+    "point": "T1.3-018.dis",
+    "format": "place",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A mobile fleet administrator assigns disk-level confidentiality controls across four field-device scenarios. Place the appropriate data-at-rest mechanism into each deployment slot.",
+    "enemies": [
+      "L10086"
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "text": "Encrypt the entire boot drive including the OS with pre-boot authentication"
+      },
+      {
+        "id": "S2",
+        "text": "Protect one logical partition while controlling access to that mounted container"
+      },
+      {
+        "id": "S3",
+        "text": "Encrypt selected sensitive documents while directory filenames remain visible"
+      },
+      {
+        "id": "S4",
+        "text": "Protect all user and system sectors on a travel laptop before OS startup"
+      }
+    ],
+    "tokens": [
+      {
+        "id": "T1",
+        "text": "Full disk encryption"
+      },
+      {
+        "id": "T2",
+        "text": "Volume and virtual disk encryption"
+      },
+      {
+        "id": "T3",
+        "text": "File/folder encryption"
+      }
+    ],
+    "reusable_targets": true,
+    "key": {
+      "S1": "T1",
+      "S2": "T2",
+      "S3": "T3",
+      "S4": "T1"
+    },
+    "rationales": {
+      "S1": "Full disk encryption protects all data on the boot hard drive, including the operating system, behind pre-boot authentication.",
+      "S2": "Volume and virtual disk encryption protects an entire logical volume or container and controls access to data within it.",
+      "S3": "File/folder encryption protects individual files while leaving filenames and filesystem metadata visible to users with filesystem access.",
+      "S4": "Full disk encryption requires pre-boot authentication before decrypting and booting the operating system on a portable laptop."
+    },
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10026",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-026",
+    "point": "T1.3-026.app",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A cloud identity provider rebuilds its memorized-secret verifier table under federal digital identity guidelines, generating an arbitrary per-hash salt to minimize collisions among stored digests. What minimum salt length does NIST SP 800-63B mandate?",
+    "enemies": [
+      "L10141"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "16 bits",
+        "rationale": "A 16-bit salt falls below the 32-bit minimum length required for stored memorized-secret verifiers."
+      },
+      {
+        "id": "B",
+        "text": "32 bits",
+        "rationale": "NIST SP 800-63B mandates a salt of at least 32 bits chosen arbitrarily to minimize collisions among stored hashes."
+      },
+      {
+        "id": "C",
+        "text": "64 bits",
+        "rationale": "While 64-bit salts exceed the baseline, federal guidelines establish a shorter mandatory minimum length."
+      },
+      {
+        "id": "D",
+        "text": "128 bits",
+        "rationale": "Although 128-bit salts are permitted, federal guidelines define a shorter baseline minimum length."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10027",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-029-M03",
+    "point": "T1.3-029-M03.app",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A federal contractor's build pipeline still creates firmware package signatures with SHA-1 digests outside any protocol-specific federal exception. How does cryptographic transition guidance classify this hash usage?",
+    "enemies": [
+      "L10121"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Acceptable for federal signature generation",
+        "rationale": "NIST SP 800-131A Revision 2 does not classify SHA-1 as acceptable for generating new digital signatures."
+      },
+      {
+        "id": "B",
+        "text": "Legacy-use permitted for signature generation",
+        "rationale": "Legacy-use status does not apply to creating new SHA-1 digital signatures outside protocol-specific exceptions."
+      },
+      {
+        "id": "C",
+        "text": "Disallowed for digital signature generation",
+        "rationale": "NIST SP 800-131A Revision 2 designates SHA-1 as disallowed for generating digital signatures outside protocol-specific exceptions."
+      },
+      {
+        "id": "D",
+        "text": "Deprecated for asymmetric key-agreement flows",
+        "rationale": "Key-agreement deprecation does not describe the prohibition on generating digital signatures with SHA-1."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10028",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-001",
+    "point": "T1.1-001.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "During shift handoffs, a misconfigured core router drops all queries from warehouse clerks attempting to reach the inventory database. Which security objective is disrupted?",
+    "enemies": [
+      "L10002",
+      "T10001"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Availability",
+        "rationale": "Availability ensures timely and reliable access to and use of information, which the router misconfiguration interrupted."
+      },
+      {
+        "id": "B",
+        "text": "Confidentiality",
+        "rationale": "Confidentiality prevents unauthorized disclosure of sensitive records rather than restoring blocked user access."
+      },
+      {
+        "id": "C",
+        "text": "Integrity",
+        "rationale": "Integrity guards against improper modification or destruction of data rather than blocked network reachability."
+      },
+      {
+        "id": "D",
+        "text": "Non-repudiation",
+        "rationale": "Non-repudiation prevents a party from denying an action rather than keeping systems reachable for clerks."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10029",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-002",
+    "point": "T1.1-002.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Once a remote engineer passes a hardware token check, an enterprise gateway evaluates role policies before permitting traffic to a lab subnet. Which control phase decides whether the session may enter that subnet?",
+    "enemies": [
+      "L10005",
+      "T10030"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Authentication",
+        "rationale": "Authentication verifies a claimed identity, which the hardware token check already completed."
+      },
+      {
+        "id": "B",
+        "text": "Accounting",
+        "rationale": "Accounting records resource usage and session events rather than deciding whether to permit subnet entry."
+      },
+      {
+        "id": "C",
+        "text": "Authorization",
+        "rationale": "Authorization grants approval to a system entity to access a system resource based on policy."
+      },
+      {
+        "id": "D",
+        "text": "Identification",
+        "rationale": "Identification presents a claimed identity before verification or permission checks take place."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10030",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-002",
+    "point": "T1.1-002.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A telecommunications provider logs subscriber bandwidth usage across regional gateways to support monthly invoicing and long-term network trend forecasting. Which AAA capability serves this purpose?",
+    "enemies": [
+      "L10006",
+      "T10029"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Authentication",
+        "rationale": "Authentication confirms a subscriber identity at sign-in rather than logging resource usage for invoicing."
+      },
+      {
+        "id": "B",
+        "text": "Authorization",
+        "rationale": "Authorization determines which services a subscriber may reach rather than gathering consumption metrics."
+      },
+      {
+        "id": "C",
+        "text": "Identification",
+        "rationale": "Identification presents a unique subscriber username rather than recording bandwidth metrics for billing."
+      },
+      {
+        "id": "D",
+        "text": "Accounting",
+        "rationale": "Accounting collects resource consumption data to support billing, cost allocation, auditing, and trend analysis."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10031",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-001",
+    "point": "T1.2-001.pur",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "Before an engineering division applies kernel upgrades to production clusters, a configuration control board convenes to evaluate the request. Which responsibility belongs to this body?",
+    "enemies": [
+      "L10023",
+      "T10004",
+      "T10005"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Auditing annual regulatory compliance across business units",
+        "rationale": "Compliance auditing assesses adherence to external regulations rather than governing individual system update requests."
+      },
+      {
+        "id": "B",
+        "text": "Reviewing and approving proposed system changes",
+        "rationale": "A configuration control board formally reviews and approves proposed changes before they enter production."
+      },
+      {
+        "id": "C",
+        "text": "Triaging active security incidents during live outages",
+        "rationale": "Incident triage coordinates real-time containment and recovery rather than pre-deployment change governance."
+      },
+      {
+        "id": "D",
+        "text": "Maintaining cryptographic key escrow for enterprise hosts",
+        "rationale": "Key escrow safeguards recovery material for encrypted data rather than evaluating modification requests."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10032",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-002",
+    "point": "T1.2-002.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "An aerospace contractor designates a senior official with statutory authority over flight-test telemetry to define lifecycle safeguards from collection through retirement. Which governance position carries this mandate?",
+    "enemies": [
+      "L10024"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Information owner",
+        "rationale": "An information owner holds statutory or operational authority over specified data and establishes controls across its entire lifecycle."
+      },
+      {
+        "id": "B",
+        "text": "Data custodian",
+        "rationale": "A custodian implements technical protections and daily operations under rules set by the designated authority."
+      },
+      {
+        "id": "C",
+        "text": "Privacy officer",
+        "rationale": "A privacy officer oversees regulatory privacy compliance rather than holding operational control authority over a specific dataset."
+      },
+      {
+        "id": "D",
+        "text": "Compliance auditor",
+        "rationale": "A compliance auditor independently evaluates whether safeguards operate properly rather than establishing dataset lifecycle controls."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10033",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-006",
+    "point": "T1.2-006.pur",
+    "format": "single",
+    "level": 1,
+    "setting": "rush",
+    "stem": "Before approving a midnight firewall rule migration, MSgt Rush verifies that the technician attached a tested rollback step to the work order. Why is this step included?",
+    "enemies": [
+      "L10031",
+      "T10010"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Validating that the new rules align with baseline templates",
+        "rationale": "Baseline validation checks configuration drift rather than providing a recovery path after a faulty migration."
+      },
+      {
+        "id": "B",
+        "text": "Recording management sign-off prior to the maintenance window",
+        "rationale": "Management sign-off authorizes the scheduled work rather than restoring prior service when errors appear."
+      },
+      {
+        "id": "C",
+        "text": "Estimating how the rule update affects downstream latency",
+        "rationale": "Impact analysis evaluates expected side effects beforehand rather than undoing a troubled deployment."
+      },
+      {
+        "id": "D",
+        "text": "Reversing the update if unexpected problems arise",
+        "rationale": "A rollback requirement ensures administrators can reverse a change and restore prior state if problems occur."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10034",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-009",
+    "point": "T1.2-009.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "While a security policy establishes what an organization must achieve, an engineering handbook outlines the step-by-step tasks and expected outcomes that fulfill those goals. Which document type does that handbook represent?",
+    "enemies": [
+      "L10034"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Configuration baseline",
+        "rationale": "A configuration baseline captures a minimum uniform technical state rather than task sequences that meet policy goals."
+      },
+      {
+        "id": "B",
+        "text": "Operational procedure",
+        "rationale": "Procedures describe how policy objectives are met through specific actions and expected results."
+      },
+      {
+        "id": "C",
+        "text": "Technical standard",
+        "rationale": "A technical standard mandates uniform specifications rather than step-by-step tasks for satisfying policy objectives."
+      },
+      {
+        "id": "D",
+        "text": "Advisory guideline",
+        "rationale": "An advisory guideline offers flexible recommendations rather than concrete action sequences to fulfill policy."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10035",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-002",
+    "point": "T1.3-002.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A firmware build server attaches a digital signature to an update image before publishing it to field devices. Under FIPS 186-5, which pair of keys is used by the sender to generate the signature and by each device to verify it?",
+    "enemies": [
+      "L10048"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Sender's private key, then sender's public key",
+        "rationale": "Only the private key holder can generate a digital signature, while any recipient can verify it using the corresponding public key."
+      },
+      {
+        "id": "B",
+        "text": "Recipient's public key, then recipient's private key",
+        "rationale": "Encrypting with a recipient's public key provides confidentiality for one recipient rather than a digital signature verifiable by any device."
+      },
+      {
+        "id": "C",
+        "text": "Shared session key, then shared session key",
+        "rationale": "A shared symmetric key cannot restrict signing exclusively to the build server when every verifying device holds the same key."
+      },
+      {
+        "id": "D",
+        "text": "Sender's public key, then recipient's private key",
+        "rationale": "Public keys verify rather than generate digital signatures, and a recipient's private key does not match the sender's key pair."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10036",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-006",
+    "point": "T1.3-006.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A financial portal must learn about compromised client certificates faster than scheduled certificate revocation list downloads allow. Which protocol addresses this timeliness gap?",
+    "enemies": [
+      "L10053",
+      "T10021"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Simple Certificate Enrollment Protocol (SCEP)",
+        "rationale": "SCEP automates certificate issuance and renewal rather than delivering real-time revocation status."
+      },
+      {
+        "id": "B",
+        "text": "Certificate Signing Request (CSR)",
+        "rationale": "A CSR submits a public key and identity attributes to a CA for issuance rather than checking revocation status."
+      },
+      {
+        "id": "C",
+        "text": "Online Certificate Status Protocol (OCSP)",
+        "rationale": "OCSP provides more timely certificate revocation information than periodic CRL publication allows."
+      },
+      {
+        "id": "D",
+        "text": "Automated Certificate Management Environment (ACME)",
+        "rationale": "ACME automates domain validation and certificate deployment rather than supplying fresher revocation status."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10037",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-007",
+    "point": "T1.3-007.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A lab engineer creates an X.509 credential signed with its own private key for a staging host. What assurance does that cryptographic binding offer on its own?",
+    "enemies": [
+      "L10056"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Independent verification that the named host belongs to the enterprise",
+        "rationale": "Without a trusted third-party issuer, a self-signed credential cannot prove that the claimed subject identity is authentic."
+      },
+      {
+        "id": "B",
+        "text": "Tamper protection for the embedded data without proving authenticity",
+        "rationale": "The signature on a self-signed certificate protects the integrity of its contents but does not guarantee their authenticity."
+      },
+      {
+        "id": "C",
+        "text": "Automated revocation status distribution across enterprise browsers",
+        "rationale": "Revocation distribution requires external CRL or responder infrastructure rather than a standalone self-signed signature."
+      },
+      {
+        "id": "D",
+        "text": "Mutual authentication of both client and server endpoints at handshake",
+        "rationale": "A standalone host credential does not establish mutual endpoint authentication on its own."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10038",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-009",
+    "point": "T1.3-009.pla",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A TLS client evaluates a chain of three certificates presented by a remote API endpoint to confirm the server identity. Which certificate must sit at the starting point of a valid chain?",
+    "enemies": [
+      "L10059"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "A leaf certificate bound directly to the API hostname",
+        "rationale": "The leaf certificate terminates the chain at the subject end rather than serving as its starting point."
+      },
+      {
+        "id": "B",
+        "text": "A cached intermediate certificate from an earlier connection",
+        "rationale": "An intermediate certificate still depends on a higher issuer rather than anchoring the start of the chain."
+      },
+      {
+        "id": "C",
+        "text": "A cross-signed bridge certificate issued by a partner domain",
+        "rationale": "A bridge certificate links separate hierarchies rather than serving as the mandatory starting point for path validation."
+      },
+      {
+        "id": "D",
+        "text": "A certificate issued by a configured trust anchor",
+        "rationale": "Under X.509 path validation rules, every valid certification path begins with a certificate issued by a trust anchor."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10039",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-010",
+    "point": "T1.3-010.pla",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A systems engineer creates a key pair and packages the public key with domain details into a PKCS #10 certificate signing request. Which lifecycle step immediately follows under RFC 2986?",
+    "enemies": [
+      "L10061"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Publishing the certificate status to an online revocation responder",
+        "rationale": "Revocation responders track status after issuance rather than transforming an unsigned enrollment request."
+      },
+      {
+        "id": "B",
+        "text": "Installing the signed certificate and chain on the target server",
+        "rationale": "Deployment onto a target server occurs only after a certification authority issues the signed X.509 certificate."
+      },
+      {
+        "id": "C",
+        "text": "Sending the enrollment file to a certification authority for issuance",
+        "rationale": "Certification requests are sent to a certification authority, which transforms them into X.509 public key certificates."
+      },
+      {
+        "id": "D",
+        "text": "Archiving the key pair in an enterprise key recovery vault",
+        "rationale": "Key archival is an optional recovery control rather than the step that turns an enrollment request into a certificate."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10040",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-012-M01",
+    "point": "T1.3-012-M01.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Migrating a payment portal from TLS 1.2 to TLS 1.3 drops legacy handshakes that rely on a static server keypair for session negotiation. Which cryptographic protection does this protocol upgrade guarantee?",
+    "enemies": [
+      "L10134",
+      "T10041"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Forward secrecy",
+        "rationale": "Removing static RSA and static Diffie-Hellman suites ensures every public-key exchange in TLS 1.3 provides forward secrecy."
+      },
+      {
+        "id": "B",
+        "text": "Data compression",
+        "rationale": "TLS 1.3 removed protocol-level compression rather than guaranteeing it through handshake changes."
+      },
+      {
+        "id": "C",
+        "text": "Non-repudiation",
+        "rationale": "Non-repudiation proves message origin to third parties rather than protecting past sessions from future key compromise."
+      },
+      {
+        "id": "D",
+        "text": "Quantum resistance",
+        "rationale": "Standard ephemeral elliptic-curve or Diffie-Hellman exchanges do not provide post-quantum cryptographic resistance."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10041",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-012-M01",
+    "point": "T1.3-012-M01.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A mobile banking app connects to its backend API over TLS 1.3. Which set of transit threats is this cryptographic channel built to stop?",
+    "enemies": [
+      "L10065",
+      "T10040"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "DNS cache poisoning, BGP hijacking, and ARP spoofing",
+        "rationale": "Routing and name-resolution attacks target network infrastructure protocols rather than the end-to-end TLS channel."
+      },
+      {
+        "id": "B",
+        "text": "Eavesdropping, tampering, and message forgery",
+        "rationale": "TLS is specifically designed to let client and server applications communicate without eavesdropping, tampering, or message forgery."
+      },
+      {
+        "id": "C",
+        "text": "SYN flooding, UDP amplification, and bandwidth exhaustion",
+        "rationale": "Volumetric denial-of-service floods overwhelm network capacity rather than being prevented by transport encryption."
+      },
+      {
+        "id": "D",
+        "text": "Port scanning, banner grabbing, and service enumeration",
+        "rationale": "Reconnaissance probes identify open listening services rather than attacking active encrypted application traffic."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10042",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-012-M04",
+    "point": "T1.3-012-M04.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A branch office VPN must hide sensitive packet contents from intermediate ISPs in addition to verifying packet origin and blocking replays. Which IPsec protocol meets this data-hiding requirement?",
+    "enemies": [
+      "L10069"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Authentication Header (AH)",
+        "rationale": "AH provides integrity, data origin authentication, and optional anti-replay protection, but it does not encrypt payloads."
+      },
+      {
+        "id": "B",
+        "text": "Internet Key Exchange (IKE)",
+        "rationale": "IKE negotiates security associations and session keys rather than encapsulating and encrypting user data packets."
+      },
+      {
+        "id": "C",
+        "text": "Encapsulating Security Payload (ESP)",
+        "rationale": "ESP adds confidentiality to the integrity, origin authentication, and anti-replay services shared with AH."
+      },
+      {
+        "id": "D",
+        "text": "Generic Routing Encapsulation (GRE)",
+        "rationale": "GRE wraps packets in an outer header for routing across networks without providing built-in cryptographic confidentiality."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10043",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-008",
+    "point": "T1.2-008.ide",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A compliance auditor inspects an automated state-comparison export for a perimeter proxy following Sunday's approved outage window. Based on the terminal output, which parameter indicates an unauthorized change?",
+    "enemies": [
+      "L10142"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "Tab-aligned reconciliation table for a perimeter proxy showing idle_timeout changed from 600 to 900 during Sun-02h under ticket CHG-4102, log_retention changed from 90 to 180 during Sun-02h under ticket CHG-4102, tls_version unchanged at 1.3, and max_retries changed from 3 to 12 during Tue-19h with ticket NONE.",
+      "text": "$ awk -F'\\t' '{printf \"%-14s %-9s %-7s %-8s %s\\n\",$1,$2,$3,$4,$5}' \\\n  reconcile.tsv\nPARAMETER      BASELINE  ACTIVE  WINDOW   TICKET\nidle_timeout   600       900     Sun-02h  CHG-4102\nlog_retention  90        180     Sun-02h  CHG-4102\ntls_version    1.3       1.3     -        -\nmax_retries    3         12      Tue-19h  NONE"
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "idle_timeout",
+        "rationale": "The modification from 600 to 900 occurred during the Sunday maintenance window under approved ticket CHG-4102."
+      },
+      {
+        "id": "B",
+        "text": "log_retention",
+        "rationale": "The increase from 90 to 180 aligns with approved ticket CHG-4102 inside the scheduled Sunday window."
+      },
+      {
+        "id": "C",
+        "text": "tls_version",
+        "rationale": "The active setting of 1.3 matches the recorded baseline with no modification detected."
+      },
+      {
+        "id": "D",
+        "text": "max_retries",
+        "rationale": "The parameter changed from 3 to 12 outside the scheduled Sunday maintenance window and corresponds to no approved change request."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10044",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-012",
+    "point": "T1.2-012.cho",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A maritime logistics brokerage runs a customs-filing appliance inside a leased seventh-floor office cabinet with 2U of free vertical space. One municipal electrical feed supplies the entire tower, and sudden substation trips have interrupted open file handles before local volumes could unmount safely. Engineers need roughly 45 minutes of instant local electrical continuity to finish an orderly halt within a tight capital budget. Which availability measure satisfies all three requirements?",
+    "enemies": [
+      "L10039",
+      "T10014"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Redundant dual power supply modules",
+        "rationale": "Internal dual modules protect against a single component fault yet still fail when the tower's sole municipal electrical feed drops."
+      },
+      {
+        "id": "B",
+        "text": "Facility standby diesel generator",
+        "rationale": "A fuel-fired generator serves prolonged building outages rather than fitting inside 2U of leased office space for immediate brief shutdown continuity."
+      },
+      {
+        "id": "C",
+        "text": "Remote warm standby recovery site",
+        "rationale": "An off-site recovery location restores services after an incident rather than keeping the local cabinet energized to unmount open volumes cleanly."
+      },
+      {
+        "id": "D",
+        "text": "Uninterruptible power supply unit",
+        "rationale": "A rack-mounted unit fits inside the cabinet and typically provides 30 to 60 minutes of temporary backup power to permit a graceful shutdown."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10045",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-012-M02",
+    "point": "T1.3-012-M02.app",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A systems integrator tests a federal agency's public web portal using two protocol-pinned probes before production cutover. Based on the terminal capture, which configuration change aligns the endpoint with NIST transport-layer version rules?",
+    "enemies": [
+      "L10066"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "Two OpenSSL s_client probes against portal.example.net:443: the -tls1_2 probe fails with tlsv1 alert protocol version and Cipher (NONE), while the -tls1_3 probe succeeds with TLSv1.3, TLS_AES_256_GCM_SHA384, and Verify return code 0 (ok).",
+      "text": "$ openssl s_client -connect portal.example.net:443 -tls1_2\nCONNECTED(00000003)\nSSL routines:tlsv1 alert protocol version (SSL alert number 70)\nNew, (NONE), Cipher is (NONE)\n\n$ openssl s_client -connect portal.example.net:443 -tls1_3\nCONNECTED(00000003)\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nVerify return code: 0 (ok)"
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Add TLS 1.3 as recommended while retaining active TLS 1.2",
+        "rationale": "The second probe confirms that TLS 1.3 is already active, whereas the first probe failed to negotiate TLS 1.2."
+      },
+      {
+        "id": "B",
+        "text": "Enable both TLS 1.2 as required and TLS 1.3 as recommended",
+        "rationale": "The portal already negotiates TLS 1.3 cleanly with TLS_AES_256_GCM_SHA384, so only the failed protocol version needs to be added."
+      },
+      {
+        "id": "C",
+        "text": "Keep the existing settings because both versions succeeded",
+        "rationale": "The first probe failed with a protocol version alert and negotiated no cipher, leaving the mandatory version disabled."
+      },
+      {
+        "id": "D",
+        "text": "Enable TLS 1.2 as required while retaining active TLS 1.3",
+        "rationale": "NIST SP 800-52 Revision 2 states that servers shall be configured to use TLS 1.2 and should be configured to use TLS 1.3 as well, and the capture shows only TLS 1.3 succeeded."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10047",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-014",
+    "point": "T1.3-014.dis",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A maritime freight exchange maintains two distinct security channels across its platform. Channel 1 relies on one pre-provisioned credential for both protecting and recovering archived manifests, whereas Channel 2 must sign dispatch notices for external verification and run key agreement over open links. Which assignment maps both channels to the appropriate cryptographic family?",
+    "enemies": [
+      "L10079"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Asymmetric cryptography for Channel 1 and asymmetric cryptography for Channel 2",
+        "rationale": "Paired public and private keys do not match Channel 1, which applies the same key for both protecting and recovering archived manifests."
+      },
+      {
+        "id": "B",
+        "text": "Symmetric cryptography for Channel 1 and symmetric cryptography for Channel 2",
+        "rationale": "Single-key algorithms apply one key for an operation and its inverse rather than providing key-pair digital signatures and key agreement for Channel 2."
+      },
+      {
+        "id": "C",
+        "text": "Asymmetric cryptography for Channel 1 and symmetric cryptography for Channel 2",
+        "rationale": "Channel 1 uses one key for both operations, whereas Channel 2 requires digital signatures and key agreement that depend on paired public and private keys."
+      },
+      {
+        "id": "D",
+        "text": "Symmetric cryptography for Channel 1 and asymmetric cryptography for Channel 2",
+        "rationale": "Symmetric algorithms apply the same key for encryption and its inverse decryption on Channel 1, while asymmetric algorithms use public-private key pairs for digital signatures and key agreement on Channel 2."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  }
+]

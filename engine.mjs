@@ -1,0 +1,367 @@
+/**
+ * Core scoring, progressive D17 hint computation, and D16 quiz pool builder
+ * for Sofos. Supports all 5 SY0-801 item formats (single, choose-n, order,
+ * match, place) with integer basis-point scores and canonical telemetry fields.
+ */
+
+const VALID_SINGLE_PICKS = new Set(['A', 'B', 'C', 'D']);
+
+// Normalize a single-choice key that may be ["A"] or "A".
+function normalizeSingleKey(key) {
+  if (Array.isArray(key)) {
+    return key.length ? String(key[0]).trim() : '';
+  }
+  return key ? String(key).trim() : '';
+}
+
+// Score a single-choice item and return canonical pick (A..D or null).
+function scoreSingle(item, response) {
+  const expected = normalizeSingleKey(item.key);
+  const raw = Array.isArray(response) ? response[0] : (response?.choice ?? response);
+  const chosen = raw ? String(raw).trim() : null;
+  const pick = chosen && VALID_SINGLE_PICKS.has(chosen) ? chosen : null;
+  const correct = Boolean(chosen && chosen === expected);
+  const score = correct ? 1 : 0;
+  return {
+    score,
+    scoreBp: correct ? 10000 : 0,
+    correct,
+    partial: false,
+    partResults: chosen ? { [chosen]: correct } : {},
+    pick,
+    missMask: 0
+  };
+}
+
+// Score a choose-n multi-select item with fractional partial credit and 6-bit missMask.
+function scoreChooseN(item, response) {
+  const keyList = Array.isArray(item.key) ? item.key.map(String) : [];
+  const keySet = new Set(keyList);
+  const rawArr = Array.isArray(response) ? response : (response ? Array.from(response) : []);
+  const selected = Array.from(new Set(rawArr.map(String)));
+  const selectedSet = new Set(selected);
+  let hits = 0;
+  let missMask = 0;
+  const partResults = {};
+  keyList.forEach((id, idx) => {
+    const ok = selectedSet.has(id);
+    partResults[id] = ok;
+    if (ok) {
+      hits += 1;
+    } else if (idx < 6) {
+      missMask |= (1 << idx);
+    }
+  });
+  const extras = selected.filter((id) => !keySet.has(id)).length;
+  const effective = Math.max(0, hits - extras);
+  const score = keyList.length ? effective / keyList.length : 0;
+  const scoreBp = Math.round(score * 10000);
+  return {
+    score,
+    scoreBp,
+    correct: scoreBp === 10000,
+    partial: scoreBp > 0 && scoreBp < 10000,
+    partResults,
+    pick: null,
+    missMask: missMask & 63
+  };
+}
+
+// Score an order PBQ by comparing each step position against item.key.
+function scoreOrder(item, response) {
+  const keyList = Array.isArray(item.key) ? item.key.map(String) : [];
+  const arr = Array.isArray(response) ? response.map(String) : [];
+  let hits = 0;
+  let missMask = 0;
+  const partResults = {};
+  keyList.forEach((expectedId, idx) => {
+    const ok = arr[idx] === expectedId;
+    partResults[expectedId] = ok;
+    if (ok) {
+      hits += 1;
+    } else if (idx < 6) {
+      missMask |= (1 << idx);
+    }
+  });
+  const score = keyList.length ? hits / keyList.length : 0;
+  const scoreBp = Math.round(score * 10000);
+  return {
+    score,
+    scoreBp,
+    correct: scoreBp === 10000,
+    partial: scoreBp > 0 && scoreBp < 10000,
+    partResults,
+    pick: null,
+    missMask: missMask & 63
+  };
+}
+
+// Score a match or place PBQ by comparing each slot/left mapping against item.key.
+function scoreMappingPbq(item, response) {
+  const keyMap = item.key && typeof item.key === 'object' ? item.key : {};
+  const orderedIds = item.format === 'match'
+    ? (item.left || []).map((x) => x.id)
+    : (item.slots || []).map((x) => x.id);
+  const partIds = orderedIds.length ? orderedIds : Object.keys(keyMap);
+  const respObj = response && typeof response === 'object' ? response : {};
+  let hits = 0;
+  let missMask = 0;
+  const partResults = {};
+  partIds.forEach((partId, idx) => {
+    const expected = keyMap[partId];
+    const ok = expected !== undefined && respObj[partId] === expected;
+    partResults[partId] = ok;
+    if (ok) {
+      hits += 1;
+    } else if (idx < 6) {
+      missMask |= (1 << idx);
+    }
+  });
+  const score = partIds.length ? hits / partIds.length : 0;
+  const scoreBp = Math.round(score * 10000);
+  return {
+    score,
+    scoreBp,
+    correct: scoreBp === 10000,
+    partial: scoreBp > 0 && scoreBp < 10000,
+    partResults,
+    pick: null,
+    missMask: missMask & 63
+  };
+}
+
+/**
+ * Score any of the 5 Sofos item formats (single, choose-n, order, match, place).
+ * @param {object} item Public item object.
+ * @param {*} response Canonical user response.
+ * @returns {object} Scoring result with score, scoreBp, correct, partial, partResults, pick, missMask.
+ */
+export function scoreItem(item, response) {
+  const format = item?.format || 'single';
+  if (format === 'single') {
+    return scoreSingle(item, response);
+  }
+  if (format === 'choose-n') {
+    return scoreChooseN(item, response);
+  }
+  if (format === 'order') {
+    return scoreOrder(item, response);
+  }
+  if (format === 'match' || format === 'place') {
+    return scoreMappingPbq(item, response);
+  }
+  return { score: 0, scoreBp: 0, correct: false, partial: false, partResults: {}, pick: null, missMask: 1 };
+}
+
+// Extract key terms for Hint step 1 from item.key_terms or fallback metadata.
+function extractKeyTerms(item) {
+  if (Array.isArray(item?.key_terms) && item.key_terms.length > 0) {
+    return item.key_terms.slice(0, 5);
+  }
+  const terms = [];
+  if (item?.point) {
+    terms.push(item.point);
+  }
+  const acronyms = (item?.stem || '').match(/\b[A-Z][A-Z0-9-]{2,}\b/g) || [];
+  for (const tok of acronyms) {
+    if (!terms.includes(tok) && terms.length < 4) {
+      terms.push(tok);
+    }
+  }
+  if (!terms.length && item?.objective) {
+    terms.push(`Objective ${item.objective}`);
+  }
+  return terms;
+}
+
+// Return wrong answer IDs for single and choose-n items.
+function getDistractorIds(item) {
+  const keySet = new Set(Array.isArray(item.key) ? item.key.map(String) : [String(item.key || '')]);
+  return (item.answers || []).map((a) => String(a.id)).filter((id) => !keySet.has(id));
+}
+
+// Build partial PBQ reveal object for Hint steps 2 and 3.
+function buildPbqPartialHint(item, count) {
+  if (item.format === 'order') {
+    const key = Array.isArray(item.key) ? item.key : [];
+    const cap = Math.min(count, Math.max(1, key.length - 1));
+    const revealedOrder = key.slice(0, cap);
+    return {
+      revealedParts: Object.fromEntries(revealedOrder.map((id, i) => [i, id])),
+      text: `Place step ${revealedOrder.join(', ')} first in sequence.`
+    };
+  }
+  const keyMap = item.key && typeof item.key === 'object' ? item.key : {};
+  const entries = Object.entries(keyMap);
+  const cap = Math.min(count, Math.max(1, entries.length - 1));
+  const slice = entries.slice(0, cap);
+  const pairs = slice.map(([k, v]) => `${k} -> ${v}`).join('; ');
+  return {
+    revealedParts: Object.fromEntries(slice),
+    text: `Confirmed mapping: ${pairs}.`
+  };
+}
+
+/**
+ * Compute D17 progressive Hint content for steps 1..4 (no auto-timer).
+ * Step 1: key terms; Step 2: eliminate 1 wrong (or 1 PBQ part);
+ * Step 3: eliminate 2nd wrong (or 2 PBQ parts); Step 4: reveal answer.
+ * @param {object} item Public item object.
+ * @param {number} step Hint step (1..4).
+ * @returns {object} Hint descriptor for UI rendering.
+ */
+export function computeHint(item, step) {
+  const clamped = Math.max(1, Math.min(4, Number(step) || 1));
+  const format = item?.format || 'single';
+  const isMc = format === 'single' || format === 'choose-n';
+  if (clamped === 1) {
+    const terms = extractKeyTerms(item);
+    return {
+      step: 1,
+      kind: 'terms',
+      label: 'Key terms',
+      terms,
+      text: `Key terms: ${terms.join(', ')}`,
+      eliminatedIds: [],
+      revealedParts: null,
+      revealed: null
+    };
+  }
+  if (clamped === 4) {
+    const distractors = isMc ? getDistractorIds(item) : [];
+    return {
+      step: 4,
+      kind: 'reveal',
+      label: 'Reveal answer',
+      terms: extractKeyTerms(item),
+      text: 'Answer revealed.',
+      eliminatedIds: distractors,
+      revealedParts: isMc ? null : item.key,
+      revealed: item.key
+    };
+  }
+  if (isMc) {
+    const distractors = getDistractorIds(item);
+    const eliminateCount = clamped === 2 ? 1 : 2;
+    const eliminatedIds = distractors.slice(0, Math.min(eliminateCount, distractors.length));
+    const verb = eliminatedIds.length === 1 ? '1 wrong option' : `${eliminatedIds.length} wrong options`;
+    return {
+      step: clamped,
+      kind: 'eliminate',
+      label: `Eliminate ${eliminatedIds.length}`,
+      terms: extractKeyTerms(item),
+      text: eliminatedIds.length ? `Removed ${verb}.` : 'Review the stem carefully.',
+      eliminatedIds,
+      revealedParts: null,
+      revealed: null
+    };
+  }
+  const pbqHint = buildPbqPartialHint(item, clamped === 2 ? 1 : 2);
+  return {
+    step: clamped,
+    kind: 'pbq-partial',
+    label: clamped === 2 ? 'Hint 1 part' : 'Hint 2 parts',
+    terms: extractKeyTerms(item),
+    text: pbqHint.text,
+    eliminatedIds: [],
+    revealedParts: pbqHint.revealedParts,
+    revealed: null
+  };
+}
+
+/**
+ * Derive an automatic [minLevel, maxLevel] difficulty window from past stats (D16).
+ * @param {object} stats Local stats map keyed by item ID.
+ * @returns {[number, number]} Inclusive [minLevel, maxLevel] window.
+ */
+export function computeAutoLevelRange(stats) {
+  let attempts = 0;
+  let scoreSumBp = 0;
+  for (const rec of Object.values(stats || {})) {
+    const a = Number(rec?.attempts) || 0;
+    attempts += a;
+    scoreSumBp += Number(rec?.scoreSumBp) || 0;
+  }
+  if (attempts < 5) {
+    return [1, 3];
+  }
+  const avgBp = scoreSumBp / attempts;
+  if (avgBp < 5500) {
+    return [1, 2];
+  }
+  if (avgBp < 7500) {
+    return [2, 3];
+  }
+  if (avgBp < 8800) {
+    return [2, 4];
+  }
+  return [3, 4];
+}
+
+// Compute priority tuple for quiz ordering: unseen -> missed -> low accuracy -> stale.
+function itemPriorityScore(item, stats) {
+  const rec = stats?.[item.id];
+  if (!rec || !rec.attempts) {
+    return [0, 0, 0];
+  }
+  const avgBp = (rec.scoreSumBp || 0) / rec.attempts;
+  const lastMissed = rec.lastScoreBp !== undefined && rec.lastScoreBp < 10000 ? 1 : 2;
+  return [lastMissed, avgBp, rec.lastAt || 0];
+}
+
+/**
+ * Build a filtered and prioritized study quiz pool supporting domain/objective
+ * filters, D16 manual [minLevel, maxLevel], and autoLevel from past stats.
+ * @param {Array<object>} items Available learning items.
+ * @param {object} stats Local stats map.
+ * @param {object} config Quiz setup options.
+ * @returns {Array<object>} Ordered pool of items.
+ */
+export function buildQuizPool(items, stats = {}, config = {}) {
+  const domains = Array.isArray(config.domains) && config.domains.length ? new Set(config.domains.map(String)) : null;
+  const objectives = Array.isArray(config.objectives) && config.objectives.length
+    ? new Set(config.objectives.map(String))
+    : null;
+  const flaggedSet = config.onlyFlagged && Array.isArray(config.flaggedIds) ? new Set(config.flaggedIds) : null;
+  const [minL, maxL] = config.autoLevel
+    ? computeAutoLevelRange(stats)
+    : [Math.max(1, Number(config.minLevel) || 1), Math.min(4, Number(config.maxLevel) || 4)];
+  const lo = Math.min(minL, maxL);
+  const hi = Math.max(minL, maxL);
+
+  const base = (items || []).filter((item) => {
+    if (domains && !domains.has(String(item.domain))) {
+      return false;
+    }
+    if (objectives && !objectives.has(String(item.objective))) {
+      return false;
+    }
+    if (flaggedSet && !flaggedSet.has(item.id)) {
+      return false;
+    }
+    return true;
+  });
+
+  let filtered = base.filter((item) => {
+    const lvl = Number(item.level) || 2;
+    return lvl >= lo && lvl <= hi;
+  });
+  if (!filtered.length && config.allowFallback) {
+    filtered = base.slice();
+  }
+
+  filtered.sort((a, b) => {
+    const pa = itemPriorityScore(a, stats);
+    const pb = itemPriorityScore(b, stats);
+    if (pa[0] !== pb[0]) {
+      return pa[0] - pb[0];
+    }
+    if (pa[1] !== pb[1]) {
+      return pa[1] - pb[1];
+    }
+    return pa[2] - pb[2];
+  });
+
+  const limit = Number(config.poolSize);
+  return limit > 0 ? filtered.slice(0, limit) : filtered;
+}

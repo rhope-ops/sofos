@@ -1,0 +1,3165 @@
+[
+  {
+    "id": "T51001",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.1",
+    "term_id": "T5.1-006-M01",
+    "point": "T5.1-006-M01.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A commuter transit agency observes subscribers rotating predictable seasonal suffixes every 60 days while threat alerts confirm two hijacked accounts from credential stuffing. Under NIST SP 800-63B-4, which verifier policy resolves both concerns?",
+    "enemies": [
+      "L51035"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Enforce minimum length thresholds and screen passwords against breached-credential blocklists",
+        "rationale": "Length minimums and breached-password screening strengthen initial password selection rather than eliminating periodic rotation or triggering compromise resets."
+      },
+      {
+        "id": "B",
+        "text": "Eliminate scheduled password rotation and require resets upon compromise evidence",
+        "rationale": "NIST SP 800-63B-4 prohibits periodic password changes and directs verifiers to force a change only when evidence of authenticator compromise exists."
+      },
+      {
+        "id": "C",
+        "text": "Apply rate-limiting thresholds and enforce temporary lockouts after consecutive failures",
+        "rationale": "Rate limiting mitigates online brute-force guessing rather than addressing mandatory rotation cycles or known credential-stuffing compromises."
+      },
+      {
+        "id": "D",
+        "text": "Support Unicode character sets and permit password-manager paste operations",
+        "rationale": "Supporting broader character sets and paste operations improves password usability rather than ending periodic rotation or forcing compromise-driven resets."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T51002",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.1",
+    "term_id": "T5.1-009-M01",
+    "point": "T5.1-009-M01.ide",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An aerospace cryptography team compares hardware appliances in the matrix below against a 5,000 ops/s performance floor. According to FIPS 140-3, which appliance satisfies that floor while reaching the top assurance rank?",
+    "enemies": [
+      "L51014"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Hardware Security Appliance Comparison dashboard showing four appliances: HSM-North has FIPS Level 4 and Throughput 3,200 ops/s; HSM-East has FIPS Level 2 and Throughput 8,400 ops/s; HSM-South has FIPS Level 4 and Throughput 6,100 ops/s; HSM-West has FIPS Level 3 and Throughput 7,900 ops/s.",
+      "scene": {
+        "title": "Hardware Security Appliance Comparison",
+        "metrics": [
+          {
+            "label": "HSM-North",
+            "value": "FIPS Level 4",
+            "detail": "Throughput: 3,200 ops/s"
+          },
+          {
+            "label": "HSM-East",
+            "value": "FIPS Level 2",
+            "detail": "Throughput: 8,400 ops/s"
+          },
+          {
+            "label": "HSM-South",
+            "value": "FIPS Level 4",
+            "detail": "Throughput: 6,100 ops/s"
+          },
+          {
+            "label": "HSM-West",
+            "value": "FIPS Level 3",
+            "detail": "Throughput: 7,900 ops/s"
+          }
+        ]
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "HSM-North",
+        "rationale": "HSM-North reaches Level 4 but delivers only 3,200 ops/s, falling short of the 5,000 ops/s throughput floor."
+      },
+      {
+        "id": "B",
+        "text": "HSM-East",
+        "rationale": "HSM-East exceeds the throughput floor at 8,400 ops/s but holds only Level 2, below higher tiers on the four-level scale."
+      },
+      {
+        "id": "C",
+        "text": "HSM-South",
+        "rationale": "HSM-South meets the 5,000 ops/s floor at 6,100 ops/s and holds Level 4, the highest of the four increasing qualitative security levels in FIPS 140-3."
+      },
+      {
+        "id": "D",
+        "text": "HSM-West",
+        "rationale": "HSM-West exceeds the throughput floor at 7,900 ops/s but is validated at Level 3, one tier below the top FIPS 140-3 level."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T51006",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.1",
+    "term_id": "T5.1-019",
+    "point": "T5.1-019.app",
+    "format": "choose-n",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A hospital analytics director drafts retention schedules for a clinical reporting platform under NIST SP 800-53 Revision 5 control SI-12. Which TWO information categories must the director manage and retain in accordance with applicable laws? (Select TWO.)",
+    "enemies": [
+      "L51040"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Maintenance contracts negotiated with system suppliers",
+        "rationale": "Supplier maintenance contracts are procurement records outside the operational system data and outputs governed by SI-12."
+      },
+      {
+        "id": "B",
+        "text": "Operational records retained within the system",
+        "rationale": "Control SI-12 explicitly requires managing and retaining information within the system in accordance with applicable laws."
+      },
+      {
+        "id": "C",
+        "text": "Staff licensing files tracked by personnel",
+        "rationale": "Human-resources credentialing files fall under personnel administration rather than the system-held or system-output information scoped by SI-12."
+      },
+      {
+        "id": "D",
+        "text": "Service-level agreements governing external system support",
+        "rationale": "External support agreements define vendor performance terms rather than operational information inside or output from the system."
+      },
+      {
+        "id": "E",
+        "text": "Analytical outputs generated from the system",
+        "rationale": "Control SI-12 explicitly requires managing and retaining information output from the system in accordance with applicable laws."
+      }
+    ],
+    "n": 2,
+    "key": [
+      "B",
+      "E"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T51007",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.1",
+    "term_id": "T5.1-021",
+    "point": "T5.1-021.app",
+    "format": "place",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An aerospace lab manages removable drives under SP 800-53 MP-6. Place the matching action into each operational transition.",
+    "enemies": [
+      "L51042",
+      "T30018",
+      "T40010"
+    ],
+    "slots": [
+      {
+        "id": "1",
+        "text": "Decommissioning failed solid-state drives from a telemetry rack for physical disposal"
+      },
+      {
+        "id": "2",
+        "text": "Shipping a leased storage array back to an outside hardware vendor at contract expiration"
+      },
+      {
+        "id": "3",
+        "text": "Reassigning former finance drives to an internal software testing cluster for reuse"
+      },
+      {
+        "id": "4",
+        "text": "Performing a nightly read-only checksum check on drives remaining inside the active enclave"
+      }
+    ],
+    "tokens": [
+      {
+        "id": "A",
+        "text": "Sanitize media prior to event"
+      },
+      {
+        "id": "B",
+        "text": "No MP-6 sanitization trigger"
+      }
+    ],
+    "reusable_targets": true,
+    "key": {
+      "1": "A",
+      "2": "A",
+      "3": "A",
+      "4": "B"
+    },
+    "rationales": {
+      "1": "Control MP-6 requires sanitizing system media prior to disposal.",
+      "2": "Returning leased storage to an outside vendor releases media out of organizational control, triggering MP-6 sanitization.",
+      "3": "Reassigning drives to another internal cluster releases media for reuse, which requires MP-6 sanitization beforehand.",
+      "4": "Running a read-only checksum on active in-enclave media involves neither disposal nor release, so MP-6 sanitization is not triggered."
+    },
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T51008",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.1",
+    "term_id": "T5.1-002",
+    "point": "T5.1-002.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Under NIST SP 800-53 Revision 5 control SI-5, what outcome do government-issued threat bulletins and directives support across departments?",
+    "enemies": [
+      "L51003"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Validating baseline configuration settings across enterprise endpoints",
+        "rationale": "Configuration validation belongs to configuration management controls rather than the shared awareness purpose of SI-5 threat advisories."
+      },
+      {
+        "id": "B",
+        "text": "Maintaining situational awareness across federal organizations",
+        "rationale": "Control SI-5 Discussion explains that generating security alerts and advisories maintains situational awareness throughout the Federal Government."
+      },
+      {
+        "id": "C",
+        "text": "Standardizing cryptographic module testing across agency acquisitions",
+        "rationale": "Cryptographic module validation supports acquisition assurance rather than communicating emerging threat conditions under SI-5."
+      },
+      {
+        "id": "D",
+        "text": "Coordinating contingency recovery priorities across mission systems",
+        "rationale": "Recovery prioritization is governed by contingency planning and business impact analysis rather than SI-5 security alerts."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T51009",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.1",
+    "term_id": "T5.1-008",
+    "point": "T5.1-008.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A junior network engineer assumes every published IETF memo represents a mandatory technical specification. How does RFC 1796 classify this document collection?",
+    "enemies": [
+      "L51036"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "An open publication channel holding standards and other publications",
+        "rationale": "RFC 1796 states that not all RFCs are standards because the series is the official channel for Internet standards documents and other publications."
+      },
+      {
+        "id": "B",
+        "text": "A formal catalog of mandatory government procurement specifications",
+        "rationale": "Mandatory federal procurement specifications describe government standards such as FIPS rather than the mixed-status IETF RFC series."
+      },
+      {
+        "id": "C",
+        "text": "A structured repository of peer-reviewed international compliance frameworks",
+        "rationale": "Peer-reviewed compliance frameworks describe international management standards such as ISO series rather than RFC 1796's characterization of RFCs."
+      },
+      {
+        "id": "D",
+        "text": "A curated registry of vendor-authored hardware interoperability profiles",
+        "rationale": "Vendor interoperability registries catalog hardware profiles rather than the community channel carrying both Internet standards and informational RFCs."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T51011",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.1",
+    "term_id": "T5.1-009-M02",
+    "point": "T5.1-009-M02.ide",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A storage architect evaluates symmetric cipher profiles for a federal archive appliance that must comply with FIPS 197, exceed 128-bit key strength, and operate within a legacy hardware module capped at 192-bit symmetric keys. Which cipher specification meets all three constraints?",
+    "enemies": [
+      "L51037"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "AES-128 with 128-bit keys and 128-bit blocks",
+        "rationale": "AES-128 satisfies FIPS 197 and the 192-bit hardware ceiling, but it does not exceed 128-bit key strength."
+      },
+      {
+        "id": "B",
+        "text": "AES-256 with 256-bit keys and 128-bit blocks",
+        "rationale": "AES-256 satisfies FIPS 197 and exceeds 128-bit key strength, but its 256-bit key exceeds the hardware module's 192-bit ceiling."
+      },
+      {
+        "id": "C",
+        "text": "Camellia-192 with 192-bit keys and 128-bit blocks",
+        "rationale": "Camellia-192 meets the key-length bounds with 128-bit blocks, but it is not specified by FIPS 197."
+      },
+      {
+        "id": "D",
+        "text": "AES-192 with 192-bit keys and 128-bit blocks",
+        "rationale": "FIPS 197 defines AES with 128-, 192-, or 256-bit keys and 128-bit blocks, so AES-192 satisfies FIPS 197, exceeds 128-bit key strength, and fits the 192-bit ceiling."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T51014",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.1",
+    "term_id": "T5.1-022",
+    "point": "T5.1-022.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "An independent security researcher discovers an unauthenticated flaw on a public agency portal and checks the website for a sanctioned channel to submit findings safely. Which published document provides this reporting path?",
+    "enemies": [
+      "L51033"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Acceptable use policy",
+        "rationale": "An acceptable use policy defines permitted system conduct for users rather than establishing an external vulnerability-reporting channel."
+      },
+      {
+        "id": "B",
+        "text": "Incident response policy",
+        "rationale": "An incident response policy governs internal containment and recovery workflows rather than giving outside researchers a public intake path."
+      },
+      {
+        "id": "C",
+        "text": "Vulnerability disclosure policy",
+        "rationale": "NIST SP 800-216 explains that published vulnerability disclosure policies enable users to report vulnerabilities in agency systems."
+      },
+      {
+        "id": "D",
+        "text": "Change management policy",
+        "rationale": "A change management policy controls system modification approvals rather than external flaw reporting."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T51016",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.1",
+    "term_id": "T5.1-015",
+    "point": "T5.1-015.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A municipal utility reviews onboarding packets for four incoming operations analysts before provisioning console credentials. Governance requires individual documented confirmation that each analyst has reviewed, understood, and accepted permissible system conduct prior to access. From the packet summary shown, which onboarding record satisfies this requirement?",
+    "enemies": [
+      "L51038",
+      "L54005",
+      "T54002"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Pre-Access Onboarding Packet Review dashboard: Record 1 (Before access) has Rules of behavior with Portal view only; Record 2 (Before access) has Confidentiality NDA Signed by user; Record 3 (Day 30 audit) has Rules of behavior Signed by user; Record 4 (Before access) has Rules of behavior Signed by user.",
+      "scene": {
+        "title": "Pre-Access Onboarding Packet Review",
+        "metrics": [
+          {
+            "label": "Record 1 (Before access)",
+            "value": "Rules of behavior",
+            "detail": "Sign-off: Portal view only"
+          },
+          {
+            "label": "Record 2 (Before access)",
+            "value": "Confidentiality NDA",
+            "detail": "Sign-off: Signed by user"
+          },
+          {
+            "label": "Record 3 (Day 30 audit)",
+            "value": "Rules of behavior",
+            "detail": "Sign-off: Signed by user"
+          },
+          {
+            "label": "Record 4 (Before access)",
+            "value": "Rules of behavior",
+            "detail": "Sign-off: Signed by user"
+          }
+        ]
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Record 1",
+        "rationale": "Record 1 logs only a portal view and fails to capture an individual documented acknowledgment of agreement."
+      },
+      {
+        "id": "B",
+        "text": "Record 2",
+        "rationale": "Record 2 captures a confidentiality non-disclosure agreement rather than an acknowledgment of permissible system rules of behavior."
+      },
+      {
+        "id": "C",
+        "text": "Record 3",
+        "rationale": "Record 3 collects the signed rules of behavior at a 30-day audit instead of receiving documented acknowledgment before provisioning access."
+      },
+      {
+        "id": "D",
+        "text": "Record 4",
+        "rationale": "Record 4 captures an individual signed acknowledgment of the rules of behavior before access, satisfying NIST SP 800-53 PL-4."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T51017",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.1",
+    "term_id": "T5.1-014",
+    "point": "T5.1-014.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A regional logistics carrier is rolling out a bring-your-own-device mobility program for delivery supervisors who need access to dispatch mail and route tools on their own phones. Leadership must safeguard business records without intruding on private usage. From the deployment comparison shown, which profile meets both objectives?",
+    "enemies": [
+      "L51022"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "BYOD Mobility Profile Comparison dashboard: Profile 1 (Staff-owned) uses Full MDM agent with Device-wide wipe; Profile 2 (Staff-owned) uses MAM app container with Work apps only; Profile 3 (Corp-owned) uses COPE dual profile with Work partition only; Profile 4 (Staff-owned) uses Unmanaged browser with No app protection.",
+      "scene": {
+        "title": "BYOD Mobility Profile Comparison",
+        "metrics": [
+          {
+            "label": "Profile 1 (Staff-owned)",
+            "value": "Full MDM agent",
+            "detail": "Privacy: Device-wide wipe"
+          },
+          {
+            "label": "Profile 2 (Staff-owned)",
+            "value": "MAM app container",
+            "detail": "Privacy: Work apps only"
+          },
+          {
+            "label": "Profile 3 (Corp-owned)",
+            "value": "COPE dual profile",
+            "detail": "Privacy: Work partition only"
+          },
+          {
+            "label": "Profile 4 (Staff-owned)",
+            "value": "Unmanaged browser",
+            "detail": "Privacy: No app protection"
+          }
+        ]
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Profile 1",
+        "rationale": "Profile 1 enrolls staff-owned handsets in full MDM with device-wide wipe authority, which introduces user privacy concerns on personal devices."
+      },
+      {
+        "id": "B",
+        "text": "Profile 2",
+        "rationale": "Profile 2 applies MAM app-container controls on staff-owned devices, protecting corporate apps while addressing user privacy concerns per NIST SP 800-124 Revision 2."
+      },
+      {
+        "id": "C",
+        "text": "Profile 3",
+        "rationale": "Profile 3 relies on company-owned COPE hardware instead of supporting a bring-your-own-device program on personal handsets."
+      },
+      {
+        "id": "D",
+        "text": "Profile 4",
+        "rationale": "Profile 4 leaves access to an unmanaged browser and fails to protect corporate data in installed business apps."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T52001",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.2",
+    "term_id": "T5.2-002",
+    "point": "T5.2-002.app",
+    "format": "choose-n",
+    "level": 3,
+    "setting": "rush",
+    "stem": "MSgt Rush briefs wing commanders on three supply-chain exposures where remediation funding is uncommitted and no squadron leads have been named. Under NIST IR 8286, which TWO governance actions must leadership execute next? (Select TWO.)",
+    "enemies": [
+      "L52002"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Allocate resources to fund prioritized corrective work",
+        "rationale": "NIST IR 8286 directs enterprise leadership to allocate resources so prioritized cybersecurity exposures can be addressed."
+      },
+      {
+        "id": "B",
+        "text": "Schedule quarterly tabletop exercises for incident response teams",
+        "rationale": "Tabletop exercises test incident readiness rather than committing remediation funding or naming accountable risk owners."
+      },
+      {
+        "id": "C",
+        "text": "Update baseline hardening standards for deployed network devices",
+        "rationale": "Refreshing technical hardening baselines improves configuration posture rather than resolving uncommitted funding and missing risk ownership."
+      },
+      {
+        "id": "D",
+        "text": "Delegate responsibilities to appropriate designated risk owners",
+        "rationale": "NIST IR 8286 directs enterprise leadership to delegate responsibilities to appropriate risk owners for each tracked exposure."
+      },
+      {
+        "id": "E",
+        "text": "Commission independent penetration testing of external perimeter gateways",
+        "rationale": "Penetration testing evaluates perimeter defenses rather than funding remediation or assigning ownership for tracked exposures."
+      }
+    ],
+    "n": 2,
+    "key": [
+      "A",
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T52002",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.2",
+    "term_id": "T5.2-008",
+    "point": "T5.2-008.app",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "An assurance lead inspects the application panel below showing external exposure and active controls across four portals. Under SP 800-30, which portal needs an updated rating because its planned or deployed countermeasures were ignored?",
+    "enemies": [
+      "L52033"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Draft Susceptibility Audit Dashboard: App-Alpha (Partner VPN) is Rated Moderate with TLS and Rate Limiting; App-Beta (Internet) is Rated Very High with None deployed; App-Gamma (Internet) is Rated Very High with WAF, FIDO2 MFA, and Isolation; App-Delta (Internet) is Rated Low with WAF and Hardware MFA.",
+      "scene": {
+        "title": "Draft Susceptibility Audit Dashboard",
+        "metrics": [
+          {
+            "label": "App-Alpha (Partner VPN)",
+            "value": "Rated: Moderate",
+            "detail": "TLS + Rate Limiting"
+          },
+          {
+            "label": "App-Beta (Internet)",
+            "value": "Rated: Very High",
+            "detail": "Safeguards: None deployed"
+          },
+          {
+            "label": "App-Gamma (Internet)",
+            "value": "Rated: Very High",
+            "detail": "WAF + FIDO2 MFA + Isolation"
+          },
+          {
+            "label": "App-Delta (Internet)",
+            "value": "Rated: Low",
+            "detail": "WAF + Hardware MFA"
+          }
+        ]
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "App-Alpha",
+        "rationale": "App-Alpha sits behind a partner VPN with TLS and rate limiting, aligning with its Moderate susceptibility rating."
+      },
+      {
+        "id": "B",
+        "text": "App-Beta",
+        "rationale": "App-Beta is internet-facing with no safeguards deployed, so a Very High susceptibility rating accurately reflects its unmitigated exposure."
+      },
+      {
+        "id": "C",
+        "text": "App-Gamma",
+        "rationale": "App-Gamma has WAF, FIDO2 MFA, and isolation implemented yet remains rated Very High, omitting the safeguards and countermeasures that NIST SP 800-30 Revision 1 requires susceptibility to reflect."
+      },
+      {
+        "id": "D",
+        "text": "App-Delta",
+        "rationale": "App-Delta combines WAF and hardware MFA, which is already reflected in its Low susceptibility rating."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T52003",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.2",
+    "term_id": "T5.2-011",
+    "point": "T5.2-011.app",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A multinational insurer's business units log operational threats in isolated ticketing queues, so board committees lack structured input for enterprise prioritization. Under NISTIR 8286, which artifact establishes a formal communication vehicle to coordinate these activities for ERM decision makers?",
+    "enemies": [
+      "L52013"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "A cybersecurity risk register",
+        "rationale": "NISTIR 8286 defines the risk register as a formal communication vehicle for sharing and coordinating cybersecurity risk activities as input to ERM decision makers."
+      },
+      {
+        "id": "B",
+        "text": "A business continuity plan",
+        "rationale": "A business continuity plan guides mission restoration during disruptions rather than serving as the ERM risk-coordination communication vehicle."
+      },
+      {
+        "id": "C",
+        "text": "A system security plan",
+        "rationale": "A system security plan documents implemented controls for a specific system rather than coordinating enterprise-wide risk inputs for ERM leadership."
+      },
+      {
+        "id": "D",
+        "text": "A vendor service-level agreement",
+        "rationale": "A service-level agreement establishes third-party performance metrics rather than providing structured cybersecurity risk input to board committees."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T52005",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.2",
+    "term_id": "T5.2-014",
+    "point": "T5.2-014.app",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A pharmaceutical company establishes a Moderate maximum tolerance ceiling for new clinical pilots. Match each proposed initiative to whether risk avoidance may be appropriate under NIST SP 800-39.",
+    "enemies": [
+      "L52018"
+    ],
+    "left": [
+      {
+        "id": "1",
+        "text": "An unencrypted legacy telehealth pilot assessed at Critical exposure due to unprotected patient data streams."
+      },
+      {
+        "id": "2",
+        "text": "An internal campus shuttle timetable display assessed at Low exposure with no sensitive data."
+      },
+      {
+        "id": "3",
+        "text": "An external cloud genomic staging portal assessed at High exposure with unresolved regulatory penalties."
+      },
+      {
+        "id": "4",
+        "text": "A static public press-release archive assessed at Low exposure behind a managed content cache."
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Exceeds tolerance; avoidance may apply"
+      },
+      {
+        "id": "B",
+        "text": "Within tolerance; avoidance unnecessary"
+      }
+    ],
+    "reusable_targets": true,
+    "key": {
+      "1": "A",
+      "2": "B",
+      "3": "A",
+      "4": "B"
+    },
+    "rationales": {
+      "1": "Critical exposure exceeds the Moderate tolerance ceiling, so NIST SP 800-39 indicates risk avoidance may be appropriate.",
+      "2": "Low exposure stays within the Moderate ceiling, so canceling the initiative through avoidance is unnecessary.",
+      "3": "High exposure surpasses the Moderate ceiling, making risk avoidance an appropriate option under NIST SP 800-39.",
+      "4": "Low exposure remains below the Moderate ceiling, so the initiative does not breach organizational tolerance."
+    },
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T52006",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.2",
+    "term_id": "T5.2-015",
+    "point": "T5.2-015.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A regional hospital must keep its clinical infusion-pump network online, yet assessed exposure sits above board tolerance and underwriters decline coverage for medical-device outages. Under NIST SP 800-39, which response addresses this remaining portion of exposure?",
+    "enemies": [
+      "L52019"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Accepting residual exposure under formal executive approval",
+        "rationale": "Acceptance applies only when exposure stays within organizational tolerance rather than exceeding the board ceiling."
+      },
+      {
+        "id": "B",
+        "text": "Avoiding exposure by discontinuing the underlying operational activity",
+        "rationale": "Avoidance halts or withdraws the underlying activity, which is infeasible because the infusion-pump network must remain online."
+      },
+      {
+        "id": "C",
+        "text": "Transferring financial liability through external insurance or contracts",
+        "rationale": "Transference shifts liability to an external party such as an insurer, which is unavailable because underwriters declined coverage."
+      },
+      {
+        "id": "D",
+        "text": "Reducing exposure by implementing compensating technical controls",
+        "rationale": "NIST SP 800-39 states that risk mitigation, or risk reduction, is the appropriate response for the portion of risk that cannot be accepted, avoided, shared, or transferred."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T52007",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.2",
+    "term_id": "T5.2-018",
+    "point": "T5.2-018.dis",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An enterprise risk officer reviews four application register entries for the Q4 board briefing. Under NISTIR 8286, the selected record must reflect current risk with safeguards operating and have a named owner with a Q4 review. Which entry meets both requirements?",
+    "enemies": [
+      "L52025"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Application Register Posture Audit dashboard (Current cycle: Q4): Entry R-01 has Post-control score 6 with Owner IAM Lead and Q4 check; Entry R-02 has Post-control score 7 with Owner Unassigned and Q1 check; Entry R-03 has Pre-control score 18 with Owner AppSec and Q4 check; Entry R-04 has Pre-control score 16 with Owner Unassigned and Q2 check.",
+      "scene": {
+        "title": "Application Register Posture Audit",
+        "metrics": [
+          {
+            "label": "Entry R-01",
+            "value": "Post-control: 6",
+            "detail": "Owner: IAM Lead | Q4 check"
+          },
+          {
+            "label": "Entry R-02",
+            "value": "Post-control: 7",
+            "detail": "Owner: Unassigned | Q1 check"
+          },
+          {
+            "label": "Entry R-03",
+            "value": "Pre-control: 18",
+            "detail": "Owner: AppSec | Q4 check"
+          },
+          {
+            "label": "Entry R-04",
+            "value": "Pre-control: 16",
+            "detail": "Owner: Unassigned | Q2 check"
+          }
+        ],
+        "caption": "Current cycle: Q4. Value = score basis; detail = owner and review cycle."
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Entry R-01",
+        "rationale": "Entry R-01 measures post-control exposure, reflecting current risk under NISTIR 8286, and records a named owner (IAM Lead) with a Q4 review."
+      },
+      {
+        "id": "B",
+        "text": "Entry R-02",
+        "rationale": "Entry R-02 captures post-control risk, but it lacks an assigned owner and has not been reviewed since Q1."
+      },
+      {
+        "id": "C",
+        "text": "Entry R-03",
+        "rationale": "Entry R-03 has a named owner and Q4 review, but its pre-control score reflects inherent baseline posture instead of current risk."
+      },
+      {
+        "id": "D",
+        "text": "Entry R-04",
+        "rationale": "Entry R-04 records a pre-control inherent score, has no assigned owner, and was last reviewed in Q2."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T52008",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.2",
+    "term_id": "T5.2-009",
+    "point": "T5.2-009.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "An actuarial group adopts a scoring methodology built on numeric scales that preserve consistent value proportionality both within and beyond a single study. Which NIST assessment category fits this methodology?",
+    "enemies": [
+      "L52010"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Semi-quantitative assessment",
+        "rationale": "Semi-quantitative methods map binned ratings to numeric ranges whose intervals do not preserve full external value proportionality."
+      },
+      {
+        "id": "B",
+        "text": "Quantitative assessment",
+        "rationale": "NIST defines quantitative assessment as using numbers whose meanings and proportionality are maintained inside and outside the assessment context."
+      },
+      {
+        "id": "C",
+        "text": "Qualitative assessment",
+        "rationale": "Qualitative methods rely on non-numerical categories or descriptors rather than proportional numeric values."
+      },
+      {
+        "id": "D",
+        "text": "Control-baseline assessment",
+        "rationale": "Control-baseline assessments evaluate adherence to required security controls rather than defining a proportional numeric scoring scale."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T52009",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.2",
+    "term_id": "T5.2-012",
+    "point": "T5.2-012.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A coastal port authority splits cybersecurity exposure across an industry consortium so partner entities carry part of the liability. Under NIST SP 800-39, which response describes this arrangement?",
+    "enemies": [
+      "L52015"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Risk avoidance",
+        "rationale": "Risk avoidance eliminates exposure by stopping or modifying the underlying activity rather than dividing liability with partner entities."
+      },
+      {
+        "id": "B",
+        "text": "Risk acceptance",
+        "rationale": "Risk acceptance retains exposure within organizational tolerance rather than shifting a portion of liability to external partners."
+      },
+      {
+        "id": "C",
+        "text": "Risk sharing",
+        "rationale": "NIST SP 800-39 states that risk sharing shifts a portion of risk responsibility or liability to other organizations."
+      },
+      {
+        "id": "D",
+        "text": "Risk mitigation",
+        "rationale": "Risk mitigation applies security controls to reduce likelihood or impact rather than distributing liability across a consortium."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T52010",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.2",
+    "term_id": "T5.2-016",
+    "point": "T5.2-016.pur",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "Under NIST SP 800-34 Revision 1, what primary objective drives an agency to conduct a Business Impact Analysis before drafting recovery plans?",
+    "enemies": [
+      "L52021"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Aligning security controls with organizational privacy and compliance mandates",
+        "rationale": "Control alignment supports Risk Management Framework tailoring rather than mapping technical systems to critical mission processes in a BIA."
+      },
+      {
+        "id": "B",
+        "text": "Validating incident response procedures through cross-departmental tabletop exercises",
+        "rationale": "Tabletop exercises test incident coordination readiness rather than fulfilling the BIA objective of linking systems to critical mission workflows."
+      },
+      {
+        "id": "C",
+        "text": "Correlating information systems with critical mission processes and services",
+        "rationale": "NIST SP 800-34 Revision 1 states that the BIA purpose is to correlate the system with critical mission or business processes and services provided."
+      },
+      {
+        "id": "D",
+        "text": "Evaluating third-party supplier resilience against contractual service-level obligations",
+        "rationale": "Supplier resilience evaluations belong to supply-chain risk management rather than the BIA focus on correlating systems with mission services."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T52011",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.2",
+    "term_id": "T5.2-013",
+    "point": "T5.2-013.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A manufacturing board sets an organizational risk tolerance ceiling of Composite Score <= 6 and requires documented business justification with risk-owner sign-off before accepting any finding. Under NIST SP 800-39, which finding in the governance dashboard qualifies for risk acceptance?",
+    "enemies": [
+      "L52016"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Quarterly Risk Tolerance Review dashboard (Ceiling: Composite Score <= 6): Finding F-11 has Score 4 (Low/Mod) with Sign-off Signed and Justified; Finding F-12 has Score 5 (Low/Mod) with Sign-off Pending and No memo; Finding F-13 has Score 9 (Mod/High) with Sign-off Signed and Justified; Finding F-14 has Score 12 (High/High) with Sign-off Pending and No memo.",
+      "scene": {
+        "title": "Quarterly Risk Tolerance Review",
+        "metrics": [
+          {
+            "label": "Finding F-11",
+            "value": "Score: 4 (Low/Mod)",
+            "detail": "Sign-off: Signed | Justified"
+          },
+          {
+            "label": "Finding F-12",
+            "value": "Score: 5 (Low/Mod)",
+            "detail": "Sign-off: Pending | No memo"
+          },
+          {
+            "label": "Finding F-13",
+            "value": "Score: 9 (Mod/High)",
+            "detail": "Sign-off: Signed | Justified"
+          },
+          {
+            "label": "Finding F-14",
+            "value": "Score: 12 (High/High)",
+            "detail": "Sign-off: Pending | No memo"
+          }
+        ],
+        "caption": "Approved organizational tolerance ceiling: Composite Score <= 6."
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Finding F-11",
+        "rationale": "Finding F-11 carries a composite score of 4, within the organizational tolerance ceiling of 6 under NIST SP 800-39, and has formal risk-owner sign-off with documented justification."
+      },
+      {
+        "id": "B",
+        "text": "Finding F-12",
+        "rationale": "Finding F-12 sits within the tolerance ceiling at score 5, but its risk-owner sign-off is pending and no business justification memo is on file."
+      },
+      {
+        "id": "C",
+        "text": "Finding F-13",
+        "rationale": "Finding F-13 has risk-owner sign-off and justification, but its composite score of 9 exceeds the approved tolerance ceiling of 6."
+      },
+      {
+        "id": "D",
+        "text": "Finding F-14",
+        "rationale": "Finding F-14 exceeds the tolerance ceiling at score 12 and also lacks risk-owner sign-off and documented justification."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T53001",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.3",
+    "term_id": "T5.3-002",
+    "point": "T5.3-002.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A municipal seaport authority is exploring automated container-inspection tools for next year's capital budget. Executives want rough cost estimates, lead times, and vendor offerings prior to opening any formal bid process. Which inquiry fits this exploratory phase?",
+    "enemies": [
+      "L53002"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Master service agreement (MSA)",
+        "rationale": "An MSA establishes ongoing legal and commercial terms once a vendor relationship is already selected for contract award."
+      },
+      {
+        "id": "B",
+        "text": "Request for proposals (RFP)",
+        "rationale": "An RFP solicits formal, evaluable vendor offers when the buyer intends to award a negotiated contract."
+      },
+      {
+        "id": "C",
+        "text": "Request for information (RFI)",
+        "rationale": "An RFI gathers price, delivery, and market capability data for planning when the buyer does not presently intend to award a contract."
+      },
+      {
+        "id": "D",
+        "text": "Statement of work (SOW)",
+        "rationale": "An SOW defines binding deliverables, milestones, and acceptance criteria for an active contracted engagement."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T53002",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.3",
+    "term_id": "T5.3-005",
+    "point": "T5.3-005.app",
+    "format": "choose-n",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A commuter rail operator vetting three fare-collection hardware vendors prior to source selection directs procurement staff to conduct acquisition due diligence. Which TWO outcomes does this process support? (Choose two.)",
+    "enemies": [
+      "L53031"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Inform determinations about a bidder's responsibility",
+        "rationale": "Acquisition due diligence gathers supplier evidence to inform determinations regarding whether a bidder is responsible."
+      },
+      {
+        "id": "B",
+        "text": "Negotiate breach-notification clauses in a bidder's contract",
+        "rationale": "Drafting incident-notification obligations occurs during contract negotiation rather than pre-award acquisition due diligence."
+      },
+      {
+        "id": "C",
+        "text": "Validate cryptographic compliance on a bidder's hardware",
+        "rationale": "Testing cryptographic module conformance is a technical verification activity rather than a due-diligence responsibility assessment."
+      },
+      {
+        "id": "D",
+        "text": "Execute nondisclosure agreements with a bidder's staff",
+        "rationale": "Signing confidentiality agreements protects shared proprietary information rather than establishing bidder responsibility and risk posture."
+      },
+      {
+        "id": "E",
+        "text": "Identify and assess a bidder's risk posture",
+        "rationale": "Acquisition due diligence evaluates supplier cybersecurity practices to identify and assess a bidder's risk posture."
+      }
+    ],
+    "n": 2,
+    "key": [
+      "A",
+      "E"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T53003",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.3",
+    "term_id": "T5.3-007",
+    "point": "T5.3-007.app",
+    "format": "place",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A regional electric utility is formalizing four external operational relationships for a grid modernization program. Place the most appropriate agreement type into each relationship slot.",
+    "enemies": [
+      "L53008"
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "text": "A contracted telemetry carrier operates a substation data link where an availability outage carries high operational impact."
+      },
+      {
+        "id": "S2",
+        "text": "Two neighboring utilities document their mutual intent to cooperate and outline shared storm-response goals."
+      },
+      {
+        "id": "S3",
+        "text": "The utility and a municipal transit board establish shared funding responsibilities and cost-reimbursement obligations."
+      },
+      {
+        "id": "S4",
+        "text": "An external engineering firm receives proprietary relay diagrams that signatories agree not to release to outside parties."
+      }
+    ],
+    "tokens": [
+      {
+        "id": "T1",
+        "text": "Memorandum of agreement (MOA)"
+      },
+      {
+        "id": "T2",
+        "text": "Service-level agreement (SLA)"
+      },
+      {
+        "id": "T3",
+        "text": "Non-disclosure agreement (NDA)"
+      },
+      {
+        "id": "T4",
+        "text": "Memorandum of understanding (MOU)"
+      },
+      {
+        "id": "T5",
+        "text": "Interconnection security agreement (ISA)"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "S1": "T2",
+      "S2": "T4",
+      "S3": "T1",
+      "S4": "T3"
+    },
+    "rationales": {
+      "S1": "An SLA is indicated for a contracted information exchange when the impact of losing availability is moderate or high.",
+      "S2": "An MOU records participating organizations' mutual intent to work together and outlines partnership goals.",
+      "S3": "An MOA is most commonly used to define financial responsibilities and reimbursement obligations between parties.",
+      "S4": "An NDA delineates restricted information or technical materials that signatories agree not to divulge to outsiders."
+    },
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T53004",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.3",
+    "term_id": "T5.3-015",
+    "point": "T5.3-015.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A financial clearinghouse inspects four third-party cloud settlement services. Corporate governance requires active security-control verification throughout the contract term alongside recurring 30-day attestation reports sent to the security team. From the summary shown, which platform meets both criteria?",
+    "enemies": [
+      "L53025"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "External Service Provider Oversight Summary dashboard (all platforms have pre-contract review complete and active uptime telemetry): Platform 1 has Checks Ongoing and Evidence Monthly to SecOps; Platform 2 has Checks Ongoing and Evidence Annual on request; Platform 3 has Checks Onboarding and Evidence Monthly to SecOps; Platform 4 has Checks Triennial and Evidence Billing log only.",
+      "scene": {
+        "title": "External Service Provider Oversight Summary",
+        "metrics": [
+          {
+            "label": "Platform 1 (Pre: Done)",
+            "value": "Checks: Ongoing",
+            "detail": "Evidence: Monthly to SecOps"
+          },
+          {
+            "label": "Platform 2 (Pre: Done)",
+            "value": "Checks: Ongoing",
+            "detail": "Evidence: Annual on request"
+          },
+          {
+            "label": "Platform 3 (Pre: Done)",
+            "value": "Checks: Onboarding",
+            "detail": "Evidence: Monthly to SecOps"
+          },
+          {
+            "label": "Platform 4 (Pre: Done)",
+            "value": "Checks: Triennial",
+            "detail": "Evidence: Billing log only"
+          }
+        ],
+        "caption": "All platforms: Pre-contract review complete; uptime telemetry active."
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Platform 1",
+        "rationale": "Platform 1 monitors control compliance on an ongoing basis under NIST SP 800-53 SA-9 and delivers monthly attestation evidence to SecOps."
+      },
+      {
+        "id": "B",
+        "text": "Platform 2",
+        "rationale": "Platform 2 runs ongoing control checks, but it supplies evidence only annually on request instead of monthly to the security team."
+      },
+      {
+        "id": "C",
+        "text": "Platform 3",
+        "rationale": "Platform 3 sends monthly evidence to SecOps, but it performs security control checks only at onboarding instead of on an ongoing basis."
+      },
+      {
+        "id": "D",
+        "text": "Platform 4",
+        "rationale": "Platform 4 defers control checks to triennial renewals and supplies only billing logs instead of monthly security attestation evidence."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T53005",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.3",
+    "term_id": "T5.3-017",
+    "point": "T5.3-017.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An industrial robotics manufacturer embeds a commercial diagnostic daemon supplied by an outside contractor into factory controllers. Operations leadership wants a recurring governance practice to manage exposure from both the contractor and its delivered software. Which recurring activity satisfies this requirement?",
+    "enemies": [
+      "L53027"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Audit vendor service-level compliance against contracted uptime and recovery targets",
+        "rationale": "Reviewing service-level uptime metrics tracks contractual availability performance rather than evaluating broader supplier and component risks."
+      },
+      {
+        "id": "B",
+        "text": "Verify cryptographic signatures and provenance records for every software build",
+        "rationale": "Validating build signatures confirms package integrity at release time rather than conducting recurring governance reviews of the supplier."
+      },
+      {
+        "id": "C",
+        "text": "Conduct annual penetration tests against internet-facing remote management gateways",
+        "rationale": "Testing perimeter gateways evaluates exposed network interfaces rather than assessing ongoing risks tied to a contractor and its software."
+      },
+      {
+        "id": "D",
+        "text": "Assess and review supply chain risks of suppliers and components",
+        "rationale": "Periodic assessments and reviews of suppliers and their delivered components address supply chain risks on an ongoing basis."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T53006",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.3",
+    "term_id": "T5.3-024",
+    "point": "T5.3-024.ana",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A multinational insurer evaluates four cloud replication architectures for policyholder records collected in Country X. All four architectures enforce AES-256 encryption and meet the 99.95% availability SLA, but legal counsel flagged differing jurisdictional findings in the audit dashboard below. Under NIST SP 800-144, which plan satisfies both origin-country legal permission for outbound transfer and continued post-transfer applicability of Country X privacy protections?",
+    "enemies": [
+      "L53032"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Cross-Border Replication Legal Audit dashboard (all plans use AES-256): Plan 1 has Export Statute OK and Post-xfer Origin law TBD; Plan 2 has Export Statute OK and Post-xfer Origin law binds; Plan 3 has Export Pending ruling and Post-xfer Origin law binds; Plan 4 has Export Barred locally and Post-xfer Host law only.",
+      "scene": {
+        "title": "Cross-Border Replication Legal Audit",
+        "metrics": [
+          {
+            "label": "Plan 1 (AES-256)",
+            "value": "Export: Statute OK",
+            "detail": "Post-xfer: Origin law TBD"
+          },
+          {
+            "label": "Plan 2 (AES-256)",
+            "value": "Export: Statute OK",
+            "detail": "Post-xfer: Origin law binds"
+          },
+          {
+            "label": "Plan 3 (AES-256)",
+            "value": "Export: Pending ruling",
+            "detail": "Post-xfer: Origin law binds"
+          },
+          {
+            "label": "Plan 4 (AES-256)",
+            "value": "Export: Barred locally",
+            "detail": "Post-xfer: Host law only"
+          }
+        ],
+        "caption": "Value = origin export status; detail = post-transfer origin-law status."
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Plan 1",
+        "rationale": "Plan 1 confirms that origin-country statute permits outbound export, but leaves undetermined whether Country X privacy protections continue to apply after transfer."
+      },
+      {
+        "id": "B",
+        "text": "Plan 2",
+        "rationale": "Plan 2 confirms both that Country X statute permits the outbound cross-border transfer and that origin-country privacy protections continue to bind the replicated data post transfer under NIST SP 800-144."
+      },
+      {
+        "id": "C",
+        "text": "Plan 3",
+        "rationale": "Plan 3 confirms post-transfer applicability of origin-country law, but outbound export permission remains pending a regulatory ruling."
+      },
+      {
+        "id": "D",
+        "text": "Plan 4",
+        "rationale": "Plan 4 shows that local law bars outbound export and that only host-country law would govern the replicated data after transfer."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T53007",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.3",
+    "term_id": "T5.3-026",
+    "point": "T5.3-026.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A biotechnology research lab deploys a sequencing pipeline on an external cloud host and wants the ability to relocate quickly if that host suffers a major compromise. Engineering leadership asks which software architecture strategy reduces exposure tied to a single external provider. Which strategy should the lab adopt?",
+    "enemies": [
+      "L53029"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Enforce zero-trust microsegmentation across internal workload tiers",
+        "rationale": "Microsegmentation limits lateral movement inside a cloud environment but does not simplify migrating workloads to another provider."
+      },
+      {
+        "id": "B",
+        "text": "Build platform-independent, portable applications across hosting environments",
+        "rationale": "Platform-independent, portable applications let an enterprise switch external service providers more readily if one is compromised."
+      },
+      {
+        "id": "C",
+        "text": "Deploy active-active failover across multiple availability zones",
+        "rationale": "Multi-zone failover improves resilience against local outages within one host but leaves the workload tied to that same provider."
+      },
+      {
+        "id": "D",
+        "text": "Implement customer-managed encryption keys for stored datasets",
+        "rationale": "Controlling encryption keys protects data confidentiality at rest without making applications transferable to an alternate host."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T53008",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.3",
+    "term_id": "T5.3-003",
+    "point": "T5.3-003.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Under federal simplified-acquisition rules, a buyer solicits unit pricing and delivery schedules from four networking distributors before issuing a purchase order. How does federal acquisition terminology classify a distributor's reply?",
+    "enemies": [
+      "L53003"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "A nonbinding quotation rather than a formal offer",
+        "rationale": "Federal acquisition rules classify simplified-acquisition pricing responses as quotations rather than formal binding offers."
+      },
+      {
+        "id": "B",
+        "text": "A binding bilateral offer awaiting buyer acceptance",
+        "rationale": "A formal offer creates contractual obligations upon acceptance, whereas simplified-acquisition pricing replies remain nonbinding quotations."
+      },
+      {
+        "id": "C",
+        "text": "A formal sealed bid establishing firm pricing",
+        "rationale": "Sealed bids apply to formal competitive bidding procedures rather than informal simplified-acquisition pricing inquiries."
+      },
+      {
+        "id": "D",
+        "text": "A bilateral contract addendum modifying delivery terms",
+        "rationale": "A contract addendum amends an existing executed agreement rather than classifying a preliminary distributor pricing reply."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T53009",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.3",
+    "term_id": "T5.3-016",
+    "point": "T5.3-016.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "An avionics manufacturer establishes a supply-chain tracking record to monitor external entities that could introduce component cybersecurity risk. Which baseline population must this record accurately reflect?",
+    "enemies": [
+      "L53026"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Sub-tier raw-material producers across the global supply chain",
+        "rationale": "Deep sub-tier visibility may be expanded later, but the required inventory baseline starts with direct tier-one suppliers."
+      },
+      {
+        "id": "B",
+        "text": "Authorized enterprise customers operating delivered avionics hardware",
+        "rationale": "Customer records track downstream buyers of finished systems rather than upstream entities supplying components."
+      },
+      {
+        "id": "C",
+        "text": "Independent external auditors certifying internal security controls",
+        "rationale": "External assessors evaluate governance compliance rather than representing the vendor population that delivers system components."
+      },
+      {
+        "id": "D",
+        "text": "Tier-one suppliers delivering components or services directly",
+        "rationale": "A supplier inventory must accurately and minimally reflect the organization's tier-one suppliers to track supply-chain risk."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T53010",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.3",
+    "term_id": "T5.3-028",
+    "point": "T5.3-028.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Before an external assessment crew begins evaluating a corporate perimeter, leadership signs the rules of engagement. What primary operational provision does that signed document establish for the assessment crew?",
+    "enemies": [
+      "L53030"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Binding confidentiality protections governing disclosure of proprietary assessment findings",
+        "rationale": "Confidentiality obligations belong to a nondisclosure agreement rather than the operational testing authorization in rules of engagement."
+      },
+      {
+        "id": "B",
+        "text": "Contractual service-level commitments governing response times during testing windows",
+        "rationale": "Performance and response-time targets are defined in a service-level agreement rather than in rules of engagement."
+      },
+      {
+        "id": "C",
+        "text": "Authority to conduct defined assessment activities without additional permissions",
+        "rationale": "Rules of engagement authorize the test team to conduct defined activities without seeking additional permissions."
+      },
+      {
+        "id": "D",
+        "text": "Formal milestone schedules governing invoice payments for completed deliverables",
+        "rationale": "Deliverable schedules and billing milestones are established in a statement of work rather than rules of engagement."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T54001",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.4",
+    "term_id": "T5.4-001",
+    "point": "T5.4-001.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A regional hospital hires four intake clerks to process patient billing files and publish disclosure statements in an electronic workspace. Hospital staff complete yearly baseline refresher seminars, yet internal checks reveal clerks misconfigure data-protection settings. Which step closes this operational deficiency?",
+    "enemies": [
+      "L54001"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Deliver role-based training on operating personal data controls",
+        "rationale": "Personnel in defined roles require initial and periodic training on employing and operating PII processing and transparency controls."
+      },
+      {
+        "id": "B",
+        "text": "Conduct periodic privacy impact assessments on billing workflows",
+        "rationale": "Privacy impact assessments evaluate system-level risks rather than training intake clerks to operate daily data-protection controls."
+      },
+      {
+        "id": "C",
+        "text": "Enforce automated data loss prevention on outbound portals",
+        "rationale": "Automated outbound filtering blocks unauthorized transfers technically without resolving clerks' inability to configure handling settings properly."
+      },
+      {
+        "id": "D",
+        "text": "Perform independent compliance audits of patient record access",
+        "rationale": "Compliance audits verify adherence after the fact rather than building operational skill among newly hired intake clerks."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T54002",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.4",
+    "term_id": "T5.4-005",
+    "point": "T5.4-005.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A national research laboratory is creating workstation logins for temporary guest fellows entering a restricted computing enclave. Acceptable-use standards are posted on a wall banner, though prior guests bypassed transfer limits last autumn. What must the lab collect prior to enabling each account?",
+    "enemies": [
+      "L51038",
+      "L54005",
+      "T51016"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Signed nondisclosure agreements protecting proprietary enclave research data",
+        "rationale": "Nondisclosure agreements restrict sharing confidential research rather than confirming agreement to abide by system rules of behavior."
+      },
+      {
+        "id": "B",
+        "text": "Completed background screening clearances from the personnel office",
+        "rationale": "Personnel screening verifies individual trustworthiness rather than documenting acknowledgment of acceptable system conduct standards."
+      },
+      {
+        "id": "C",
+        "text": "Supervisory written approval certifying least-privilege role access assignments",
+        "rationale": "Managerial access authorization scopes account permissions rather than recording the user's agreement to follow conduct rules."
+      },
+      {
+        "id": "D",
+        "text": "Documented acknowledgment agreeing to follow the rules of behavior",
+        "rationale": "Before authorizing access, the organization must receive documented acknowledgment that individuals read, understand, and agree to the rules of behavior."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T54003",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.4",
+    "term_id": "T5.4-010",
+    "point": "T5.4-010.app",
+    "format": "single",
+    "level": 3,
+    "setting": "rush",
+    "stem": "MSgt Rush reviews three repeat incidents in which an airman copied restricted rosters onto an unauthorized removable drive despite published directives. Flight leaders previously addressed each occurrence with casual spoken reminders, leaving accountability uneven between sections. Which organizational mechanism should the unit adopt?",
+    "enemies": [
+      "L54008"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "A formal exception process for approving temporary policy waivers",
+        "rationale": "Policy exception workflows authorize documented deviations in advance rather than enforcing accountability for unauthorized violations."
+      },
+      {
+        "id": "B",
+        "text": "A formal sanctions process for addressing documented policy violations",
+        "rationale": "Employing a formal sanctions process ensures consistent accountability for individuals failing to comply with security and privacy policies."
+      },
+      {
+        "id": "C",
+        "text": "A formal separation process for revoking departing personnel access",
+        "rationale": "Personnel termination procedures disable accounts upon departure rather than establishing disciplinary accountability for active staff noncompliance."
+      },
+      {
+        "id": "D",
+        "text": "A formal review process for updating baseline security procedures",
+        "rationale": "Periodic policy reviews keep written directives current rather than imposing consistent consequences for repeated rule violations."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T54004",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.4",
+    "term_id": "T5.4-012",
+    "point": "T5.4-012.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A traveler living in France ends a frequent-flyer membership and withdraws consent for ongoing profile retention. Airline compliance staff verify that the stored traveler records are no longer required for their initial business purpose and no statutory exemption applies. Under European privacy law, which action must the airline take?",
+    "enemies": [
+      "L54026"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Transmit the personal data in a structured, machine-readable format",
+        "rationale": "Providing a structured, machine-readable export fulfills a data-portability request rather than an erasure obligation."
+      },
+      {
+        "id": "B",
+        "text": "Rectify inaccurate or incomplete personal data without undue delay",
+        "rationale": "Correcting inaccurate profile attributes satisfies a rectification request rather than removing unneeded personal records."
+      },
+      {
+        "id": "C",
+        "text": "Erase the individual's personal data without undue delay",
+        "rationale": "When personal data are no longer necessary for their original collection purpose and no exception applies, the controller must erase them without undue delay."
+      },
+      {
+        "id": "D",
+        "text": "Restrict further processing of the personal data pending verification",
+        "rationale": "Pausing active processing while keeping the underlying records fulfills restriction rather than mandatory erasure."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T54005",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.4",
+    "term_id": "T5.4-013",
+    "point": "T5.4-013.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A residential mortgage lender intends to share borrower financial profiles with an unaffiliated insurance marketer for standalone policy promotions. Under federal financial privacy limits on disclosures, what prerequisite must the lender complete prior to transmitting those records?",
+    "enemies": [
+      "L54027"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "File a formal data-sharing registration with federal banking regulators",
+        "rationale": "Financial privacy rules require consumer opt-out notice prior to third-party disclosure rather than pre-filing a regulatory registration."
+      },
+      {
+        "id": "B",
+        "text": "Give each consumer a reasonable opportunity to opt out first",
+        "rationale": "Before disclosing nonpublic personal information to a nonaffiliated third party, the institution must give the consumer a reasonable opportunity to opt out."
+      },
+      {
+        "id": "C",
+        "text": "Conduct a documented privacy impact assessment on the receiving firm",
+        "rationale": "A privacy impact assessment evaluates internal data-handling risks rather than fulfilling the statutory consumer opt-out prerequisite."
+      },
+      {
+        "id": "D",
+        "text": "Obtain an independent SOC 2 attestation from the insurance marketer",
+        "rationale": "Reviewing a partner's third-party audit report assesses vendor controls rather than satisfying consumer disclosure limits."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T54006",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.4",
+    "term_id": "T5.4-014",
+    "point": "T5.4-014.app",
+    "format": "choose-n",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A San Diego subscriber using a connected fitness tracker spots a wrong street listing in their profile and learns the firm sells biometric pulse readings to data brokers. Per state statutory amendments, which TWO protections must the firm honor? (Choose two.)",
+    "enemies": [
+      "L54014"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Provide a portable machine-readable export of archived billing statements",
+        "rationale": "Data portability addresses exporting account records rather than correcting an inaccurate address or limiting sensitive biometric disclosures."
+      },
+      {
+        "id": "B",
+        "text": "Correct inaccurate personal information held by the business",
+        "rationale": "Amended California privacy law grants consumers the right to correct inaccurate personal information maintained about them."
+      },
+      {
+        "id": "C",
+        "text": "Guarantee human review of automated credit-scoring underwriting decisions",
+        "rationale": "Contesting automated credit decisions is unrelated to an inaccurate street address or selling biometric pulse readings."
+      },
+      {
+        "id": "D",
+        "text": "Restrict active data processing during a pending legal dispute",
+        "rationale": "Temporary processing restriction during a dispute does not address correcting inaccurate listings or limiting sensitive personal information."
+      },
+      {
+        "id": "E",
+        "text": "Limit the use and disclosure of sensitive personal information",
+        "rationale": "Amended California privacy law grants consumers the right to limit how a business uses and discloses sensitive personal information."
+      }
+    ],
+    "n": 2,
+    "key": [
+      "B",
+      "E"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T54007",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.4",
+    "term_id": "T5.4-015",
+    "point": "T5.4-015.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A privacy officer audits four automated pipeline jobs pulling customer identification records from a central warehouse over TLS 1.3. Under NIST SP 800-53 PT-2 and corporate data governance policy, an approved job must restrict processing strictly to its authorized business purpose and retain immutable audit logs for every record access. From the audit summary shown, which pipeline job meets both requirements?",
+    "enemies": [
+      "L54016"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Customer Identification Pipeline Audit dashboard (all jobs use TLS 1.3): Job 1 has Auth Tax and Run Tax with Audit log Disabled; Job 2 has Auth Pay and Run Pay with Audit log Immutable; Job 3 has Auth Pay and Run ML with Audit log Immutable; Job 4 has Auth Fraud and Run Ads with Audit log Disabled.",
+      "scene": {
+        "title": "Customer Identification Pipeline Audit",
+        "metrics": [
+          {
+            "label": "Job 1 (TLS 1.3)",
+            "value": "Auth:Tax | Run:Tax",
+            "detail": "Audit log: Disabled"
+          },
+          {
+            "label": "Job 2 (TLS 1.3)",
+            "value": "Auth:Pay | Run:Pay",
+            "detail": "Audit log: Immutable"
+          },
+          {
+            "label": "Job 3 (TLS 1.3)",
+            "value": "Auth:Pay | Run:ML",
+            "detail": "Audit log: Immutable"
+          },
+          {
+            "label": "Job 4 (TLS 1.3)",
+            "value": "Auth:Fraud | Run:Ads",
+            "detail": "Audit log: Disabled"
+          }
+        ],
+        "caption": "Auth = authorized purpose; Run = scheduled pipeline use."
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Job 1",
+        "rationale": "Job 1 limits processing to its authorized tax purpose, but its audit logging is disabled instead of retaining immutable access logs."
+      },
+      {
+        "id": "B",
+        "text": "Job 2",
+        "rationale": "Job 2 restricts personally identifiable information processing strictly to its authorized payroll purpose under NIST SP 800-53 PT-2 and retains immutable audit logs."
+      },
+      {
+        "id": "C",
+        "text": "Job 3",
+        "rationale": "Job 3 writes immutable audit logs, but it diverts payroll-authorized records into unauthorized machine-learning use."
+      },
+      {
+        "id": "D",
+        "text": "Job 4",
+        "rationale": "Job 4 repurposes fraud-authorized records for advertising and also leaves audit logging disabled."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T54008",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.4",
+    "term_id": "T5.4-020",
+    "point": "T5.4-020.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A health network privacy officer reviews four encrypted disclosure bundles prepared for signed court order Case 2026-419, which expressly authorizes Q1 2026 Cardiology Imaging only. Under 45 CFR 164.512(e)(1)(i) and release policy, a bundle must contain only the expressly authorized records and reference verified Case 2026-419. Which bundle meets both requirements?",
+    "enemies": [
+      "L54031"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Court Order Disclosure Review dashboard (all bundles encrypted for Case 2026-419, Q1 2026 Cardiology Imaging): Bundle 1 includes Q1 2026 Cardiology with Case ref 2025-882 (Mismatch); Bundle 2 includes Cardiology plus therapy with Case ref 2026-419 (Verified); Bundle 3 includes Full 5-year chart with Case ref Unverified; Bundle 4 includes Q1 2026 Cardiology with Case ref 2026-419 (Verified).",
+      "scene": {
+        "title": "Court Order Disclosure Review",
+        "metrics": [
+          {
+            "label": "Bundle 1 (Encrypted)",
+            "value": "Q1 2026 Cardiology",
+            "detail": "Case ref: 2025-882 (Mismatch)"
+          },
+          {
+            "label": "Bundle 2 (Encrypted)",
+            "value": "Cardiology + therapy",
+            "detail": "Case ref: 2026-419 (Verified)"
+          },
+          {
+            "label": "Bundle 3 (Encrypted)",
+            "value": "Full 5-year chart",
+            "detail": "Case ref: Unverified"
+          },
+          {
+            "label": "Bundle 4 (Encrypted)",
+            "value": "Q1 2026 Cardiology",
+            "detail": "Case ref: 2026-419 (Verified)"
+          }
+        ],
+        "caption": "Order Case 2026-419 authorizes Q1 2026 Cardiology Imaging only."
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Bundle 1",
+        "rationale": "Bundle 1 limits its contents to Q1 2026 Cardiology Imaging, but it references mismatched Case 2025-882 instead of verified Case 2026-419."
+      },
+      {
+        "id": "B",
+        "text": "Bundle 2",
+        "rationale": "Bundle 2 references verified Case 2026-419, but it appends unrelated therapy notes that fall outside the records expressly authorized by the court order."
+      },
+      {
+        "id": "C",
+        "text": "Bundle 3",
+        "rationale": "Bundle 3 exports the full five-year chart beyond the ordered records and carries an unverified case reference."
+      },
+      {
+        "id": "D",
+        "text": "Bundle 4",
+        "rationale": "Bundle 4 discloses strictly the Q1 2026 Cardiology Imaging expressly authorized under 45 CFR 164.512(e)(1)(i) and references verified Case 2026-419."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T54009",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.4",
+    "term_id": "T5.4-017",
+    "point": "T5.4-017.dis",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "Four companies handle European resident files across aviation, higher education, commercial printing, and banking operations. Pair each operational activity with its statutory designation.",
+    "enemies": [
+      "L54018"
+    ],
+    "left": [
+      {
+        "id": "1",
+        "text": "An airline determines which booking attributes to collect and sets how long passenger itineraries are stored."
+      },
+      {
+        "id": "2",
+        "text": "A commercial print shop mails monthly account statements strictly following a subscribing bank's documented instructions."
+      },
+      {
+        "id": "3",
+        "text": "A university registrar decides the admissions purposes and software platform used to evaluate applicant dossiers."
+      },
+      {
+        "id": "4",
+        "text": "A contracted archival vendor indexes digitized personnel files solely on behalf of a client law firm."
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Controller"
+      },
+      {
+        "id": "B",
+        "text": "Processor"
+      }
+    ],
+    "reusable_targets": true,
+    "key": {
+      "1": "A",
+      "2": "B",
+      "3": "A",
+      "4": "B"
+    },
+    "rationales": {
+      "1": "Deciding which booking attributes to collect and their retention duration determines the purposes and means of processing.",
+      "2": "Printing and mailing statements strictly under a client bank's instructions means processing personal data on another party's behalf.",
+      "3": "Establishing admissions purposes and selecting the evaluation platform determines both the purposes and means of processing.",
+      "4": "Indexing digitized files solely for a client law firm means processing personal data on behalf of the instructing entity."
+    },
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T54010",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.4",
+    "term_id": "T5.4-021",
+    "point": "T5.4-021.pur",
+    "format": "choose-n",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "When a regional water utility sets multi-year archive schedules for system event logs across its plant network, which TWO goals does keeping those logs fulfill? (Choose two.)",
+    "enemies": [
+      "L54032"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Support after-the-fact investigations of reported security incidents",
+        "rationale": "Retaining audit records ensures historical evidence remains available to support after-the-fact incident investigations."
+      },
+      {
+        "id": "B",
+        "text": "Automate real-time alerting for anomalous user activity",
+        "rationale": "Generating immediate anomaly alerts is an active monitoring and review function rather than a multi-year log-retention goal."
+      },
+      {
+        "id": "C",
+        "text": "Synchronize authoritative timestamps across logged system events",
+        "rationale": "Maintaining accurate clock synchronization is a separate timestamping control rather than an audit-retention purpose."
+      },
+      {
+        "id": "D",
+        "text": "Meet regulatory and organizational information retention mandates",
+        "rationale": "Retaining audit records satisfies both external regulatory mandates and internal organizational information retention policies."
+      },
+      {
+        "id": "E",
+        "text": "Protect active audit streams against unauthorized modification",
+        "rationale": "Safeguarding log integrity against tampering is an audit-protection control rather than a long-term record-retention goal."
+      }
+    ],
+    "n": 2,
+    "key": [
+      "A",
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T55001",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.5",
+    "term_id": "T5.5-009",
+    "point": "T5.5-009.app",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A quarterly hardening audit verifies five Linux bastion packages against mandatory minimums: curl 8.5.0-2ubuntu10.16, gnupg 2.4.4-2ubuntu17.6, openssh-client 1:9.6p1-3ubuntu13.20, openssl 3.0.13-0ubuntu3.18, and sudo 1.9.15p5-3ubuntu5.24.04.4. Based on the inventory export shown, which software component still requires remediation?",
+    "enemies": [
+      "L55007"
+    ],
+    "exhibit": {
+      "kind": "table",
+      "alt": "dpkg-query table listing installed Debian/Ubuntu package versions for curl, gnupg, openssh-client, openssl, and sudo as patch-compliance audit evidence.",
+      "text": "$ dpkg-query -W -f='${Package} ${Version}\\n' openssl ...\ncurl             8.5.0-2ubuntu10.16\ngnupg            2.4.4-2ubuntu17.6\nopenssh-client   1:9.6p1-3ubuntu13.20\nopenssl          3.0.13-0ubuntu3.16\nsudo             1.9.15p5-3ubuntu5.24.04.4"
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "OpenPGP signing package",
+        "rationale": "The installed gnupg build 2.4.4-2ubuntu17.6 already meets the mandatory minimum version."
+      },
+      {
+        "id": "B",
+        "text": "SSH remote-access package",
+        "rationale": "The installed openssh-client build 1:9.6p1-3ubuntu13.20 already satisfies the mandatory minimum version."
+      },
+      {
+        "id": "C",
+        "text": "TLS cryptographic package",
+        "rationale": "The installed openssl build 3.0.13-0ubuntu3.16 trails the required 3.0.13-0ubuntu3.18 minimum, showing that patch controls are not yet implemented correctly."
+      },
+      {
+        "id": "D",
+        "text": "Privilege delegation package",
+        "rationale": "The installed sudo build 1.9.15p5-3ubuntu5.24.04.4 already matches the mandatory minimum version."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T55002",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.5",
+    "term_id": "T5.5-013",
+    "point": "T5.5-013.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A payroll platform completed an internal team review four months ago with zero boundary modifications since then. Leadership now proposes submitting that prior report to satisfy an upcoming compliance cycle that mandates an impartial third-party review. How should the compliance officer respond?",
+    "enemies": [
+      "L55011"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Commission a new independent assessment across the system scope",
+        "rationale": "NIST SP 800-53A states it is inappropriate to carry forward prior self-assessment results that lacked independence when the new cycle requires greater assessor independence."
+      },
+      {
+        "id": "B",
+        "text": "Carry forward the prior assessment results into the package",
+        "rationale": "Reusing prior results is permitted only when the earlier review met or exceeded the independence level required for the current cycle."
+      },
+      {
+        "id": "C",
+        "text": "Use continuous monitoring evidence to attest current control posture",
+        "rationale": "Ongoing monitoring supplements authorization packages but does not satisfy a mandate for an impartial third-party review."
+      },
+      {
+        "id": "D",
+        "text": "Perform a targeted delta review of recent configuration changes",
+        "rationale": "A delta review assumes a valid independent baseline already exists, whereas the prior review was an internal self-assessment."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T55003",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.5",
+    "term_id": "T5.5-005",
+    "point": "T5.5-005.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "During a post-incident briefing, an engineer contrasts an attacker's high-level objective of maintaining foothold against the specific registry modification executed to achieve it. Within MITRE ATT&CK terminology, which ordered pair labels those two elements?",
+    "enemies": [
+      "L55005"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Campaign and procedure",
+        "rationale": "A campaign groups a series of intrusion activities rather than representing an adversary's high-level tactical objective."
+      },
+      {
+        "id": "B",
+        "text": "Technique and sub-technique",
+        "rationale": "Techniques and sub-techniques both describe how actions are performed rather than separating the overarching goal from the action."
+      },
+      {
+        "id": "C",
+        "text": "Technique and tactic",
+        "rationale": "Reversing the pair mislabels the adversary's why as the execution method and the concrete action as the overarching goal."
+      },
+      {
+        "id": "D",
+        "text": "Tactic and technique",
+        "rationale": "In MITRE ATT&CK, a tactic represents the why or tactical goal while a technique represents how the adversary achieves that goal through an action."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T55004",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.5",
+    "term_id": "T5.5-010",
+    "point": "T5.5-010.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A manufacturing enterprise maps its existing cybersecurity posture against its desired NIST CSF 2.0 posture to catalog shortfalls and sequence remediation tasks. Which exercise does this workflow describe?",
+    "enemies": [
+      "L55008"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Threat modeling",
+        "rationale": "Threat modeling identifies potential attack paths and adversary scenarios rather than contrasting current and target framework profiles."
+      },
+      {
+        "id": "B",
+        "text": "Gap analysis",
+        "rationale": "NIST CSF 2.0 defines a gap analysis as identifying and analyzing differences between Current and Target Profiles to build a prioritized action plan."
+      },
+      {
+        "id": "C",
+        "text": "Compliance audit",
+        "rationale": "A compliance audit verifies adherence to established rules and controls rather than comparing baseline and target CSF posture profiles."
+      },
+      {
+        "id": "D",
+        "text": "Risk assessment",
+        "rationale": "A risk assessment evaluates threat likelihood and business impact rather than mapping current versus target framework profile shortfalls."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T55005",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.5",
+    "term_id": "T5.5-011",
+    "point": "T5.5-011.def",
+    "format": "choose-n",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "When an external team performs an impartial examination of system records and operational activities for a municipal utility, which TWO objectives does this security audit serve? (Choose two.)",
+    "enemies": [
+      "L55038"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Assessing whether system controls are adequate",
+        "rationale": "The NIST glossary defines a security audit as examining records and activities to assess the adequacy of system controls."
+      },
+      {
+        "id": "B",
+        "text": "Estimating financial impact of prolonged outages",
+        "rationale": "Estimating outage costs is the objective of a business impact analysis rather than a security audit."
+      },
+      {
+        "id": "C",
+        "text": "Establishing risk tolerance thresholds for leadership",
+        "rationale": "Setting organizational risk appetite is an executive governance function rather than the independent verification purpose of a security audit."
+      },
+      {
+        "id": "D",
+        "text": "Confirming compliance with policies and procedures",
+        "rationale": "The NIST glossary specifies that a security audit ensures compliance with established policies and operational procedures."
+      },
+      {
+        "id": "E",
+        "text": "Cataloging critical third-party supplier dependencies",
+        "rationale": "Mapping external vendor dependencies belongs to supply chain risk management rather than examining system records for control adequacy."
+      }
+    ],
+    "n": 2,
+    "key": [
+      "A",
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T55006",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.5",
+    "term_id": "T5.5-017",
+    "point": "T5.5-017.def",
+    "format": "single",
+    "level": 2,
+    "setting": "rush",
+    "stem": "MSgt Rush needs a review team to evaluate a mission scheduling database without any actual or perceived stake in how the system is built, operated, or managed. Which formal designation fits this team?",
+    "enemies": [
+      "L55012"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Authorizing officials",
+        "rationale": "Authorizing officials accept residual risk and grant authority to operate rather than serving as the impartial review team."
+      },
+      {
+        "id": "B",
+        "text": "System owners",
+        "rationale": "System owners hold direct operational and management responsibility for the platform, creating a stake in its evaluation."
+      },
+      {
+        "id": "C",
+        "text": "Independent assessors",
+        "rationale": "NIST SP 800-53 CA-2(1) defines independent assessors or assessment teams as individuals or groups who conduct impartial system assessments."
+      },
+      {
+        "id": "D",
+        "text": "Risk executives",
+        "rationale": "Risk executives oversee enterprise-wide risk strategy rather than conducting impartial system-level control evaluations."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T55007",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.5",
+    "term_id": "T5.5-030-M06",
+    "point": "T5.5-030-M06.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A hospital oversight committee adopts NIST AI 100-1 to oversee clinical machine-learning deployments. Which overarching function spans the entire framework, guiding and embedding accountability across the remaining three?",
+    "enemies": [
+      "L55032"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Govern function",
+        "rationale": "NIST AI 100-1 designates Governance as the cross-cutting function designed to inform and be infused throughout the other three functions."
+      },
+      {
+        "id": "B",
+        "text": "Map function",
+        "rationale": "Map establishes context and frames risks for specific AI use cases rather than serving as the cross-cutting function across the framework."
+      },
+      {
+        "id": "C",
+        "text": "Measure function",
+        "rationale": "Measure evaluates and tracks identified AI risks quantitatively or qualitatively rather than directing every other function."
+      },
+      {
+        "id": "D",
+        "text": "Identify function",
+        "rationale": "Identify is a core function of the NIST Cybersecurity Framework rather than the cross-cutting function in the NIST AI RMF."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T56001",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.6",
+    "term_id": "T5.6-001",
+    "point": "T5.6-001.app",
+    "format": "place",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A regional clinic assigns security education tracks across four upcoming staffing milestones. Place each track into the milestone slot it satisfies.",
+    "enemies": [
+      "L56001"
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "text": "A cohort of newly hired intake clerks joining the clinic next Monday"
+      },
+      {
+        "id": "S2",
+        "text": "Existing billing staff immediately after a major EHR authentication overhaul"
+      },
+      {
+        "id": "S3",
+        "text": "A systems technician promoted to database administrator before privileges are granted"
+      },
+      {
+        "id": "S4",
+        "text": "All clinic personnel following a wave of pretext phone calls and public-profile scraping"
+      }
+    ],
+    "tokens": [
+      {
+        "id": "T1",
+        "text": "Initial security and privacy literacy training"
+      },
+      {
+        "id": "T2",
+        "text": "System-change refresher literacy training"
+      },
+      {
+        "id": "T3",
+        "text": "Pre-authorization role-based training"
+      },
+      {
+        "id": "T4",
+        "text": "Social engineering and mining literacy training"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "S1": "T1",
+      "S2": "T2",
+      "S3": "T3",
+      "S4": "T4"
+    },
+    "rationales": {
+      "S1": "NIST SP 800-53 AT-2 requires delivering literacy training as part of initial training for new users.",
+      "S2": "NIST SP 800-53 AT-2 requires repeating literacy training when required by system changes or defined events.",
+      "S3": "NIST SP 800-53 AT-3 requires role-based training before authorizing access to the system, information, or assigned duties.",
+      "S4": "NIST SP 800-53 AT-2(3) requires literacy training on recognizing and reporting social engineering and social mining."
+    },
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T56002",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.6",
+    "term_id": "T5.6-002",
+    "point": "T5.6-002.app",
+    "format": "choose-n",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A brokerage compliance officer reviews its staff literacy calendar to confirm coverage beyond the recurring annual refresher. Which TWO operational milestones also require delivering security literacy sessions? (Choose two.)",
+    "enemies": [
+      "L56027"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Completing a routine user access recertification review",
+        "rationale": "Periodic access recertification validates account entitlements under access control rather than triggering workforce literacy training."
+      },
+      {
+        "id": "B",
+        "text": "Onboarding newly hired personnel into the organization",
+        "rationale": "NIST SP 800-53 AT-2 mandates providing literacy training as part of initial training for new users."
+      },
+      {
+        "id": "C",
+        "text": "Updating employee emergency contact directory records",
+        "rationale": "Maintaining personnel contact directories is an administrative continuity task rather than a security literacy training trigger."
+      },
+      {
+        "id": "D",
+        "text": "Conducting periodic background screening renewals for staff",
+        "rationale": "Reinvestigating personnel clearances is a personnel security vetting activity rather than a mandatory literacy training event."
+      },
+      {
+        "id": "E",
+        "text": "Implementing significant system changes affecting end users",
+        "rationale": "NIST SP 800-53 AT-2 requires delivering literacy training when required by system changes or defined events."
+      }
+    ],
+    "n": 2,
+    "key": [
+      "B",
+      "E"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T56003",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.6",
+    "term_id": "T5.6-003",
+    "point": "T5.6-003.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A cloud engineer is reassigned to manage production key vaults and requests immediate console credentials while scheduling specialized coursework for next month. What timing rule governs specialized instruction for this assignment?",
+    "enemies": [
+      "L56028"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Within an organization-defined period after system changes occur",
+        "rationale": "Post-change retraining addresses updates to existing systems rather than initial authorization for a newly reassigned role."
+      },
+      {
+        "id": "B",
+        "text": "Before authorizing system access or performing assigned duties",
+        "rationale": "NIST SP 800-53 AT-3 requires role-based security training before authorizing access to the system, information, or performing assigned duties."
+      },
+      {
+        "id": "C",
+        "text": "On an organization-defined recurring frequency for active personnel",
+        "rationale": "Recurring refresher intervals maintain proficiency over time rather than governing initial access authorization for a new assignment."
+      },
+      {
+        "id": "D",
+        "text": "Following a documented security incident involving privileged accounts",
+        "rationale": "Post-incident retraining is an event-driven corrective measure rather than the prerequisite for initial privileged role authorization."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T56004",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.6",
+    "term_id": "T5.6-010",
+    "point": "T5.6-010.app",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A newly appointed CPLP Manager is selecting a quarterly briefing package for an upcoming executive board review after taking over an existing workforce awareness initiative. Which reporting package fulfills the manager's recurring executive communication duty?",
+    "enemies": [
+      "L56037"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Annual funding allocations, license utilization, and contractor renewals",
+        "rationale": "Funding allocations, license utilization, and contractor renewals are financial and procurement tracking records rather than the regular status report content NIST SP 800-50 Revision 1 Section 1.6.3 assigns to the CPLP Manager."
+      },
+      {
+        "id": "B",
+        "text": "Accreditation records, inspection findings, and policy waiver requests",
+        "rationale": "Accreditation records, inspection findings, and policy waiver requests belong to compliance and governance oversight rather than the status report elements specified for the CPLP Manager in NIST SP 800-50 Revision 1 Section 1.6.3."
+      },
+      {
+        "id": "C",
+        "text": "Quarterly course schedules, platform uptime, and instructor workloads",
+        "rationale": "Course schedules, platform uptime, and instructor workloads are operational delivery details rather than the senior-leadership status report content required by NIST SP 800-50 Revision 1 Section 1.6.3."
+      },
+      {
+        "id": "D",
+        "text": "Program goals, program objectives, and ongoing performance metrics",
+        "rationale": "NIST SP 800-50 Revision 1 Section 1.6.3 directs the CPLP Manager to provide senior leadership with regular status reports on the CPLP's goals, objectives, and performance metrics."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T56006",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.6",
+    "term_id": "T5.6-013",
+    "point": "T5.6-013.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A freight carrier locked its workforce security modules three years ago to simplify annual recertification, even as attackers pivoted toward synthetic audio calls and malicious calendar invites. How should the carrier redesign its security education program?",
+    "enemies": [
+      "L56032"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Update threat literacy content dynamically to reflect evolving adversary tactics",
+        "rationale": "NIST SP 800-53 AT-2(6) states that because threats continue to change over time, organizational threat literacy training is dynamic."
+      },
+      {
+        "id": "B",
+        "text": "Tailor role-based modules to match specific administrative job duties",
+        "rationale": "Role-based specialization aligns with AT-3 for privileged duties rather than addressing stale enterprise-wide threat content under AT-2(6)."
+      },
+      {
+        "id": "C",
+        "text": "Track workforce course completion rates in centralized compliance records",
+        "rationale": "Documenting training records satisfies AT-4 accountability requirements but does not refresh outdated threat scenarios."
+      },
+      {
+        "id": "D",
+        "text": "Conduct simulated phishing exercises to benchmark user reporting behavior",
+        "rationale": "Phishing simulations test user response to email lures but do not replace updating the broader threat literacy curriculum."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T56007",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.6",
+    "term_id": "T5.6-014",
+    "point": "T5.6-014.app",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A SaaS product group plans to add script listeners that block clipboard paste and browser credential helpers on its customer login form. Which NIST SP 800-63B-4 verifier requirement directly addresses this proposal?",
+    "enemies": [
+      "L56033",
+      "T56019"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Screen chosen passwords against lists of commonly compromised credentials",
+        "rationale": "Checking passwords against breached-credential lists prevents weak choices but does not address blocking paste or browser helpers."
+      },
+      {
+        "id": "B",
+        "text": "Enforce rate limiting on consecutive failed online authentication attempts",
+        "rationale": "Throttling consecutive failed logins mitigates online guessing rather than governing client-side credential-entry tools."
+      },
+      {
+        "id": "C",
+        "text": "Accept all printable ASCII and Unicode characters in passwords",
+        "rationale": "Supporting full character sets improves password usability and entropy but does not address script blocks on credential helpers."
+      },
+      {
+        "id": "D",
+        "text": "Allow the use of password managers and autofill functionality",
+        "rationale": "NIST SP 800-63B-4 mandates that verifiers shall allow the use of password managers and autofill functionality."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T56010",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.6",
+    "term_id": "T5.6-016",
+    "point": "T5.6-016.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An endpoint architect audits four handheld endpoints requesting connectivity to corporate engineering git servers. Using the compliance board shown, which endpoint meets both prerequisites to be reclassified as trusted?",
+    "enemies": [
+      "L56039"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Enterprise Mobile Device Trust Board (MDM compliance snapshot, 09:15 UTC): Device 1 (Corporate) has Hardening Applied and Monitoring Offline; Device 2 (Personal) has Hardening Pending and Monitoring Active; Device 3 (Personal) has Hardening Applied and Monitoring Active; Device 4 (Corporate) has Signed Firmware Verified with Hardening and Monitoring Disabled.",
+      "scene": {
+        "title": "Enterprise Mobile Device Trust Board",
+        "metrics": [
+          {
+            "label": "Device 1 (Corporate)",
+            "value": "Hardening: Applied",
+            "detail": "Monitoring: Offline"
+          },
+          {
+            "label": "Device 2 (Personal)",
+            "value": "Hardening: Pending",
+            "detail": "Monitoring: Active"
+          },
+          {
+            "label": "Device 3 (Personal)",
+            "value": "Hardening: Applied",
+            "detail": "Monitoring: Active"
+          },
+          {
+            "label": "Device 4 (Corporate)",
+            "value": "Signed FW: Verified",
+            "detail": "Hardening & Mon.: Disabled"
+          }
+        ],
+        "caption": "MDM compliance snapshot, 09:15 UTC."
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Device 1",
+        "rationale": "Device 1 has baseline hardening applied, but continuous security monitoring is offline, so it must remain untrusted."
+      },
+      {
+        "id": "B",
+        "text": "Device 2",
+        "rationale": "Device 2 reports active telemetry, but its security hardening baseline is still pending, so it is not properly secured."
+      },
+      {
+        "id": "C",
+        "text": "Device 3",
+        "rationale": "Device 3 is both properly secured and continuously monitored, satisfying both NIST SP 800-124r2 prerequisites to stop treating it as untrusted."
+      },
+      {
+        "id": "D",
+        "text": "Device 4",
+        "rationale": "Corporate ownership and signed firmware do not replace proper organizational securing and continuous security monitoring."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T56011",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.6",
+    "term_id": "T5.6-018",
+    "point": "T5.6-018.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A conference attendee hands a reception clerk an unbranded external SSD discovered near the elevator bank and asks whether IT can mount it on a lobby kiosk to see who lost it. Which media-use policy rule applies?",
+    "enemies": [
+      "L56036"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Prohibit using portable storage devices that lack an identifiable owner",
+        "rationale": "NIST SP 800-53 MP-7 explicitly prohibits the use of portable storage devices in organizational systems when such devices have no identifiable owner."
+      },
+      {
+        "id": "B",
+        "text": "Sanitize digital media prior to disposal, release, or internal reuse",
+        "rationale": "Media sanitization (MP-6) protects confidentiality before decommissioning or reissuing known assets rather than governing unowned found media."
+      },
+      {
+        "id": "C",
+        "text": "Protect physical media during transport outside controlled facility areas",
+        "rationale": "Media transport controls (MP-5) safeguard authorized media in transit rather than prohibiting connection of unowned storage devices."
+      },
+      {
+        "id": "D",
+        "text": "Mark storage media with applicable distribution limitations and security labels",
+        "rationale": "Media marking (MP-3) communicates handling classifications for authorized media rather than addressing unknown devices found on-site."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T56012",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.6",
+    "term_id": "T5.6-019",
+    "point": "T5.6-019.app",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A corporate security educator maps four observed workforce risk patterns to NIST SP 800-53 Revision 5 controls. Match each workplace observation on the left to the governing safeguard on the right.",
+    "enemies": [
+      "L56025"
+    ],
+    "left": [
+      {
+        "id": "1",
+        "text": "Finance clerks overlook spoofed wire-transfer emails and unusual browser pop-up dialogs"
+      },
+      {
+        "id": "2",
+        "text": "External actors harvest staff directory bios to stage convincing help-desk pretext calls"
+      },
+      {
+        "id": "3",
+        "text": "Adversaries pivot to new lure styles that outpace an outdated annual slide deck"
+      },
+      {
+        "id": "4",
+        "text": "Contractors pick up unbranded thumb drives in common areas and plug them into laptops"
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Dynamic threat environment literacy training"
+      },
+      {
+        "id": "B",
+        "text": "Suspicious communications and anomalous behavior training"
+      },
+      {
+        "id": "C",
+        "text": "Prohibition on unowned portable storage devices"
+      },
+      {
+        "id": "D",
+        "text": "Social engineering and social mining training"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "B",
+      "2": "D",
+      "3": "A",
+      "4": "C"
+    },
+    "rationales": {
+      "1": "NIST SP 800-53 AT-2(4) provides literacy training on recognizing suspicious communications and anomalous behavior in organizational systems.",
+      "2": "NIST SP 800-53 AT-2(3) trains personnel to recognize and report potential and actual social engineering and social mining.",
+      "3": "NIST SP 800-53 AT-2(6) keeps threat literacy training dynamic because cyber threats continue to change over time.",
+      "4": "NIST SP 800-53 MP-7 prohibits using portable storage devices in organizational systems when they lack an identifiable owner."
+    },
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T56013",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.6",
+    "term_id": "T5.6-004",
+    "point": "T5.6-004.pur",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "Simulated lure results show that buyers in one procurement branch repeatedly click suspicious messages while other divisions rarely do. Under NIST SP 800-50r1, which program action best addresses this pattern?",
+    "enemies": [
+      "L56005"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Refreshing annual enterprise onboarding modules for incoming staff",
+        "rationale": "Onboarding modules establish baseline knowledge for new hires rather than remediating branch-specific behavioral gaps."
+      },
+      {
+        "id": "B",
+        "text": "Reporting aggregate completion metrics to executive oversight committees",
+        "rationale": "Executive reporting communicates program status rather than correcting observed behavioral weaknesses in one business unit."
+      },
+      {
+        "id": "C",
+        "text": "Delivering targeted training to address observed group gaps",
+        "rationale": "NIST SP 800-50r1 notes that assessment tools such as the NIST Phish Scale help determine when more targeted training is needed to address observed gaps."
+      },
+      {
+        "id": "D",
+        "text": "Updating enterprise email filtering policies across mail gateways",
+        "rationale": "Adjusting mail gateway rules is a technical control rather than the learning-program intervention described in NIST SP 800-50r1."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T56014",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.6",
+    "term_id": "T5.6-009",
+    "point": "T5.6-009.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "To evaluate awareness program effectiveness, a reviewer shadows call-center agents and records narrative interview observations and field notes on how staff challenge suspicious requests. Which measurement category does this approach represent?",
+    "enemies": [
+      "L56011"
+    ],
+    "answers": [
+      {
+        "id": "A",
+        "text": "Quantitative measurement",
+        "rationale": "Quantitative measurement relies on numerical counts or rates rather than narrative field observations."
+      },
+      {
+        "id": "B",
+        "text": "Qualitative measurement",
+        "rationale": "NIST SP 800-50r1 defines a qualitative measurement as one based on descriptive data such as data collected through observations."
+      },
+      {
+        "id": "C",
+        "text": "Continuous telemetry",
+        "rationale": "Continuous telemetry captures automated machine logs rather than human descriptive observations of behavior."
+      },
+      {
+        "id": "D",
+        "text": "Benchmark normalization",
+        "rationale": "Benchmark normalization adjusts numerical metrics across peer groups rather than gathering descriptive behavioral observations."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T56018",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.6",
+    "term_id": "T5.6-012",
+    "point": "T5.6-012.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A regional hospital network is updating its annual workforce education catalog following a rise in impersonation calls and data-harvesting attempts aimed at front-desk staff. Compliance leadership needs a general-workforce literacy offering that prepares employees to identify and escalate interpersonal manipulation and information-gathering tactics. From the curriculum matrix shown, which training module meets all requirements?",
+    "enemies": [
+      "L56038"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Annual Security Training Catalog dashboard: Module 1 (All staff) covers Social engineering and mining with Action Recognize and report; Module 2 (All staff) covers Social engineering and mining with Action Passive reading only; Module 3 (All staff) covers MFA token enrollment with Action Configure and verify; Module 4 (SOC only) covers Social engineering and mining with Action Recognize and report.",
+      "scene": {
+        "title": "Annual Security Training Catalog",
+        "metrics": [
+          {
+            "label": "Module 1 (All staff)",
+            "value": "Social eng. & mining",
+            "detail": "Action: Recognize & report"
+          },
+          {
+            "label": "Module 2 (All staff)",
+            "value": "Social eng. & mining",
+            "detail": "Action: Passive reading only"
+          },
+          {
+            "label": "Module 3 (All staff)",
+            "value": "MFA token enrollment",
+            "detail": "Action: Configure & verify"
+          },
+          {
+            "label": "Module 4 (SOC only)",
+            "value": "Social eng. & mining",
+            "detail": "Action: Recognize & report"
+          }
+        ]
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Module 1",
+        "rationale": "Module 1 provides workforce-wide literacy training on recognizing and reporting potential and actual instances of social engineering and social mining per NIST SP 800-53 AT-2(3)."
+      },
+      {
+        "id": "B",
+        "text": "Module 2",
+        "rationale": "Module 2 limits learners to passive reading and omits training staff to recognize and report incidents."
+      },
+      {
+        "id": "C",
+        "text": "Module 3",
+        "rationale": "Module 3 covers MFA token enrollment rather than identifying and escalating social engineering and social mining."
+      },
+      {
+        "id": "D",
+        "text": "Module 4",
+        "rationale": "Module 4 restricts delivery to SOC analysts instead of training the general workforce."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T56019",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.6",
+    "term_id": "T5.6-014",
+    "point": "T5.6-014.cho",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A clinical laboratory is strengthening employee authentication after an incident review highlighted offline password-cracking risk against exported credential databases. Nurses and technicians rotate across shared floor workstations during twelve-hour shifts, and the laboratory operates on a hosted software platform where IT manages user credential policies. From the architecture trade-off matrix shown, which proposal best addresses offline wordlist cracking within the laboratory's operational environment?",
+    "enemies": [
+      "L56034",
+      "T56007"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Authentication Policy Trade-Off Matrix dashboard (all proposals use standard shared keyboards): Proposal 1 (Clinic IT) uses Account lockout at Online login endpoint; Proposal 2 (SaaS vendor) uses Argon2id migration at Backend hash storage; Proposal 3 (Clinic IT) uses 8-char 60-day rotation at User credential rule; Proposal 4 (Clinic IT) uses 16+ char passphrase at User credential rule.",
+      "scene": {
+        "title": "Authentication Policy Trade-Off Matrix",
+        "metrics": [
+          {
+            "label": "Proposal 1 (Clinic IT)",
+            "value": "Account lockout",
+            "detail": "Layer: Online login endpoint"
+          },
+          {
+            "label": "Proposal 2 (SaaS vendor)",
+            "value": "Argon2id migration",
+            "detail": "Layer: Backend hash storage"
+          },
+          {
+            "label": "Proposal 3 (Clinic IT)",
+            "value": "8-char 60d rotation",
+            "detail": "Layer: User credential rule"
+          },
+          {
+            "label": "Proposal 4 (Clinic IT)",
+            "value": "16+ char passphrase",
+            "detail": "Layer: User credential rule"
+          }
+        ],
+        "caption": "All proposals use standard shared workstation keyboards."
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Proposal 1",
+        "rationale": "Proposal 1 throttles online login attempts at the endpoint and does not slow offline wordlist cracking against an exported credential database."
+      },
+      {
+        "id": "B",
+        "text": "Proposal 2",
+        "rationale": "Proposal 2 strengthens backend digest storage, but that layer is owned by the hosted SaaS vendor rather than within Clinic IT's user credential policy scope."
+      },
+      {
+        "id": "C",
+        "text": "Proposal 3",
+        "rationale": "Proposal 3 enforces short 8-character passwords with frequent rotation, which yields predictable patterns and weaker resistance against offline wordlists than longer passphrases."
+      },
+      {
+        "id": "D",
+        "text": "Proposal 4",
+        "rationale": "Proposal 4 uses longer multi-word passphrases managed by Clinic IT on standard shared keyboards, raising the number of guesses an attacker's offline dictionary or wordlist must cover per OWASP."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T56021",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.6",
+    "term_id": "T5.6-015",
+    "point": "T5.6-015.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An engineering consultancy is finalizing its enterprise telework architecture for field consultants working from hotel networks, client sites, and home broadband connections using both company laptops and managed tablets. Leadership wants the architecture to align with foundational telework security planning guidance for remote endpoints operating outside the corporate perimeter while covering both device classes. From the design summaries shown, which plan meets both requirements?",
+    "enemies": [
+      "L56019"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Enterprise Telework Architecture Plans dashboard: Plan 1 (Laptops and tablets) assumes Trusted partner Wi-Fi with Split-tunnel VPN; Plan 2 (Laptops only) assumes Benign home network with Browser TLS only; Plan 3 (Laptops only) assumes Hostile external threats with Full-tunnel and EDR; Plan 4 (Laptops and tablets) assumes Hostile external threats with Full-tunnel and EDR.",
+      "scene": {
+        "title": "Enterprise Telework Architecture Plans",
+        "metrics": [
+          {
+            "label": "Plan 1 (Laptops+tablets)",
+            "value": "Trusted partner WiFi",
+            "detail": "Controls: Split-tunnel VPN"
+          },
+          {
+            "label": "Plan 2 (Laptops only)",
+            "value": "Benign home network",
+            "detail": "Controls: Browser TLS only"
+          },
+          {
+            "label": "Plan 3 (Laptops only)",
+            "value": "Hostile ext. threats",
+            "detail": "Controls: Full-tunnel & EDR"
+          },
+          {
+            "label": "Plan 4 (Laptops+tablets)",
+            "value": "Hostile ext. threats",
+            "detail": "Controls: Full-tunnel & EDR"
+          }
+        ],
+        "caption": "Value = assumed external environment; label = remote access scope."
+      }
+    },
+    "answers": [
+      {
+        "id": "A",
+        "text": "Plan 1",
+        "rationale": "Plan 1 covers both laptops and tablets, but it assumes partner Wi-Fi networks are trustworthy and permits split tunneling instead of planning for hostile external environments."
+      },
+      {
+        "id": "B",
+        "text": "Plan 2",
+        "rationale": "Plan 2 assumes home broadband networks are benign, relies only on browser TLS, and limits remote access scope to field laptops only."
+      },
+      {
+        "id": "C",
+        "text": "Plan 3",
+        "rationale": "Plan 3 assumes hostile external threats, but its remote access scope covers field laptops only and leaves managed tablets out of scope."
+      },
+      {
+        "id": "D",
+        "text": "Plan 4",
+        "rationale": "Plan 4 covers both laptops and tablets while designing telework policies and controls on the assumption that external environments contain hostile threats, matching NIST SP 800-46 Revision 2."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  }
+]

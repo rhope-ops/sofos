@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>Refresh Sofos</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui;background:#0A111C;color:#E6ECF4}
+body{max-width:480px;margin:12vh auto;padding:24px}
+h1{font-size:24px;margin:0 0 12px}
+p,ol{color:#9AA8BA}
+li{margin-bottom:8px}
+button{font:inherit;min-height:44px;padding:8px 18px;border:0;border-radius:8px;background:#7FA8F0;color:#07101C;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+</style>
+</head>
+<body>
+<h1>Refresh Sofos</h1>
+<p>This page removes old offline app files. Your saved progress and settings stay on this device.</p>
+<p id="status" role="status">Clearing cached app files…</p>
+<button id="retry" type="button" hidden>Try again</button>
+<ol>
+  <li>Wait until the page opens Sofos.</li>
+  <li>If the button appears, select "Try again".</li>
+  <li>If the error stays, check your Internet connection and reload this page.</li>
+</ol>
+<script>
+const statusEl = document.getElementById('status');
+const retryBtn = document.getElementById('retry');
+async function refreshApp() {
+  retryBtn.hidden = true;
+  statusEl.textContent = 'Clearing cached app files…';
+  try {
+    const scope = new URL('./', location.href).href;
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.filter((r) => r.scope === scope).map((r) => r.unregister()));
+    }
+    if ('caches' in window) {
+      const names = await caches.keys();
+      await Promise.all(names.filter((n) => n.startsWith('sofos-')).map((n) => caches.delete(n)));
+    }
+    const fresh = String(Date.now());
+    const resp = await fetch(new URL('index.html?refresh=' + fresh, scope), { cache: 'no-store' });
+    if (!resp.ok) throw new Error('App unavailable');
+    location.replace(new URL('?refresh=' + fresh, scope).href);
+  } catch {
+    statusEl.textContent = 'Refresh failed. Check your Internet connection and select "Try again".';
+    retryBtn.hidden = false;
+  }
+}
+retryBtn.onclick = refreshApp;
+refreshApp();
+</script>
+</body>
+</html>

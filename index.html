@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="An all-in-one study tool for those seeking a Security+ certification.">
+<link rel="canonical" href="https://sofos.pages.dev/">
+<meta property="og:title" content="Sofos — Security+ (SY0-801) Companion">
+<meta property="og:description" content="An all-in-one study tool for those seeking a Security+ certification.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sofos.pages.dev/">
+<meta property="og:image" content="https://sofos.pages.dev/sofos-social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sofos.pages.dev/sofos-social-preview.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2300539F'/%3E%3Cpath fill='%23FFFFFF' d='M32 10 L50 18 V32 C50 43 42 51 32 55 C22 51 14 43 14 32 V18 Z M32 18 L21 23 V32 C21 39 26 44 32 47 C38 44 43 39 43 32 V23 Z'/%3E%3Ccircle fill='%23FFFFFF' cx='32' cy='31' r='5'/%3E%3C/svg%3E">
+<title>Sofos - Security+ Companion</title>
+<script>
+(()=>{const choices=['light','dark','auto'];
+const mobile=matchMedia('(hover: none) and (pointer: coarse)');
+const defaultChoice=mobile.matches?'dark':'light';
+let choice=defaultChoice;
+try{const raw=localStorage.getItem('sofos:settings');if(raw){const parsed=JSON.parse(raw);if(parsed&&choices.includes(parsed.theme))choice=parsed.theme;}}catch{}
+const media=matchMedia('(prefers-color-scheme: dark)');
+const apply=()=>{const resolved=choice==='auto'?(media.matches?'dark':'light'):choice;document.documentElement.dataset.theme=resolved;document.documentElement.style.colorScheme=resolved;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=resolved==='dark'?'#121C2B':'#FFFFFF';};
+window.sofosTheme={defaultChoice,get choice(){return choice;},set(value){choice=choices.includes(value)?value:defaultChoice;apply();}};
+apply();media.addEventListener('change',()=>{if(choice==='auto')apply();});})();
+</script>
+<meta name="sofos-build" content="1">
+<script type="application/json" id="release-files">{"adaptive.mjs": "43bc93649f07", "analytics.mjs": "f630489670e0", "app-state.mjs": "da9bdef29ec5", "app.mjs": "b5ec9f3833c3", "bank-L-D1.json": "0e7787ddf91a", "bank-L-D2.json": "4d9991d5ca85", "bank-L-D3.json": "a8ffeb7be7fc", "bank-L-D4.json": "ab4da06d7447", "bank-L-D5.json": "303d05f869ce", "bank-T-D1.json": "de7d05e1706c", "bank-T-D2.json": "7e210a66f3ae", "bank-T-D3.json": "84815c489e67", "bank-T-D4.json": "a584f22349d6", "bank-T-D5.json": "bb2d991069da", "cards-ui.mjs": "3a6b99f724d6", "data-load.mjs": "84c20990ba08", "diagnostics.mjs": "9e05758c6ae5", "engine.mjs": "349cb9536b68", "exam-draw.mjs": "812e7e789abd", "exam-ui.mjs": "83bb12d6e0c0", "exam.mjs": "b9e73c2840cc", "exhibit.mjs": "ebc1ab3f7a01", "flags.mjs": "2cd69b18050c", "flashcards.mjs": "f525560585ca", "glossary-ui.mjs": "dd29b2b9189d", "glossary.json": "d5933d575416", "glossary.mjs": "51bb4fb6671f", "hardness.mjs": "f920f7dfd929", "learning.mjs": "65dc2513cd8f", "manifest.json": "0aae1a9530e9", "nav.mjs": "49a55637c4e2", "pagecount.mjs": "1b03b35797ad", "pbq.mjs": "66861bdabb3f", "pictures-svg.mjs": "3ecb0ddada23", "pictures.mjs": "5c04efbe1b9f", "presentation.mjs": "b1eb00c63a8c", "readiness.mjs": "b555437c3424", "scholar-D1.json": "37517e5f3dc6", "scholar-D2.json": "37517e5f3dc6", "scholar-D3.json": "37517e5f3dc6", "scholar-D4.json": "37517e5f3dc6", "scholar-D5.json": "37517e5f3dc6", "scholar-data.mjs": "5b23463dd310", "scholar-ui.mjs": "b47224d567f4", "scholar.mjs": "846d167abf9a", "screens-exam.mjs": "8a2c6dfde348", "screens-glossary.mjs": "408424f4fcb4", "screens-scholar.mjs": "d5ad59447e39", "screens-setup.mjs": "5babc7c76a64", "screens.mjs": "e8146ec2c527", "session.mjs": "b7b3671794e5", "settings.mjs": "6484ab6c760e", "setup-ui.mjs": "d901a184f6b2", "storage-migrate.mjs": "ba3f232882fb", "storage.mjs": "3f806949bd12", "study-ui.mjs": "4d5cf9fe6167", "styles.css": "488a6a824e2c", "sw.js": "77dd37467615", "telemetry.mjs": "3ecddc94fe81", "tutorial.mjs": "f8a7b624000f"}</script>
+<script type="importmap">{
+  "imports": {
+    "./adaptive.mjs": "./adaptive.mjs?v=43bc93649f07",
+    "./analytics.mjs": "./analytics.mjs?v=f630489670e0",
+    "./app-state.mjs": "./app-state.mjs?v=da9bdef29ec5",
+    "./app.mjs": "./app.mjs?v=b5ec9f3833c3",
+    "./cards-ui.mjs": "./cards-ui.mjs?v=3a6b99f724d6",
+    "./data-load.mjs": "./data-load.mjs?v=84c20990ba08",
+    "./diagnostics.mjs": "./diagnostics.mjs?v=9e05758c6ae5",
+    "./engine.mjs": "./engine.mjs?v=349cb9536b68",
+    "./exam-draw.mjs": "./exam-draw.mjs?v=812e7e789abd",
+    "./exam-ui.mjs": "./exam-ui.mjs?v=83bb12d6e0c0",
+    "./exam.mjs": "./exam.mjs?v=b9e73c2840cc",
+    "./exhibit.mjs": "./exhibit.mjs?v=ebc1ab3f7a01",
+    "./flags.mjs": "./flags.mjs?v=2cd69b18050c",
+    "./flashcards.mjs": "./flashcards.mjs?v=f525560585ca",
+    "./glossary-ui.mjs": "./glossary-ui.mjs?v=dd29b2b9189d",
+    "./glossary.mjs": "./glossary.mjs?v=51bb4fb6671f",
+    "./hardness.mjs": "./hardness.mjs?v=f920f7dfd929",
+    "./learning.mjs": "./learning.mjs?v=65dc2513cd8f",
+    "./nav.mjs": "./nav.mjs?v=49a55637c4e2",
+    "./pagecount.mjs": "./pagecount.mjs?v=1b03b35797ad",
+    "./pbq.mjs": "./pbq.mjs?v=66861bdabb3f",
+    "./pictures-svg.mjs": "./pictures-svg.mjs?v=3ecb0ddada23",
+    "./pictures.mjs": "./pictures.mjs?v=5c04efbe1b9f",
+    "./presentation.mjs": "./presentation.mjs?v=b1eb00c63a8c",
+    "./readiness.mjs": "./readiness.mjs?v=b555437c3424",
+    "./scholar-data.mjs": "./scholar-data.mjs?v=5b23463dd310",
+    "./scholar-ui.mjs": "./scholar-ui.mjs?v=b47224d567f4",
+    "./scholar.mjs": "./scholar.mjs?v=846d167abf9a",
+    "./screens-exam.mjs": "./screens-exam.mjs?v=8a2c6dfde348",
+    "./screens-glossary.mjs": "./screens-glossary.mjs?v=408424f4fcb4",
+    "./screens-scholar.mjs": "./screens-scholar.mjs?v=d5ad59447e39",
+    "./screens-setup.mjs": "./screens-setup.mjs?v=5babc7c76a64",
+    "./screens.mjs": "./screens.mjs?v=e8146ec2c527",
+    "./session.mjs": "./session.mjs?v=b7b3671794e5",
+    "./settings.mjs": "./settings.mjs?v=6484ab6c760e",
+    "./setup-ui.mjs": "./setup-ui.mjs?v=d901a184f6b2",
+    "./storage-migrate.mjs": "./storage-migrate.mjs?v=ba3f232882fb",
+    "./storage.mjs": "./storage.mjs?v=3f806949bd12",
+    "./study-ui.mjs": "./study-ui.mjs?v=4d5cf9fe6167",
+    "./telemetry.mjs": "./telemetry.mjs?v=3ecddc94fe81",
+    "./tutorial.mjs": "./tutorial.mjs?v=f8a7b624000f"
+  }
+}</script>
+<link rel="preload" href="./font-display-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./font-display-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./font-display-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./font-body-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./styles.css?v=488a6a824e2c">
+</head>
+<body>
+<a class="skip" href="#main">Skip to study content</a>
+<header id="app-header">
+<a href="#home" id="home">
+<svg class="mark" id="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect class="mark-tile" x="0" y="0" width="64" height="64" rx="12"/>
+  <path class="mark-glyph" d="M32 10 L50 18 V32 C50 43 42 51 32 55 C22 51 14 43 14 32 V18 Z M32 18 L21 23 V32 C21 39 26 44 32 47 C38 44 43 39 43 32 V23 Z"/>
+  <circle class="mark-glyph" cx="32" cy="31" r="5"/>
+</svg>
+<strong>Sofos <span>Security+ Companion</span></strong>
+</a>
+<nav class="screens" id="screens" aria-label="Primary navigation">
+<button type="button" data-screen-link="home">Domains</button>
+<button type="button" data-screen-link="quiz-setup">Mode</button>
+<button type="button" data-screen-link="glossary">Glossary</button>
+<button type="button" data-screen-link="results">Results</button>
+</nav>
+<button id="tools-toggle" class="tools-toggle" type="button" aria-controls="tools-panel" aria-expanded="false" aria-label="Settings menu">
+<svg class="gear" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.4 7.4 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 2.6-1.5l2.4 1 2-3.4Z"/></svg>
+</button>
+<nav id="tools-panel" class="tools-menu" aria-label="Settings menu" hidden>
+<label class="menu-toggle" for="settings-dark"><span>Dark theme</span><input type="checkbox" id="settings-dark" role="switch" class="sw-input"><span class="track-sw" aria-hidden="true"><span class="knob"></span></span></label>
+<button id="menu-settings" type="button">Settings</button>
+<button id="menu-tutorial" type="button">Feature tour</button>
+<button id="menu-offline" type="button">Download Offline Pack</button>
+<button id="menu-diagnostics" type="button">Diagnostics</button>
+<button id="menu-reset" type="button" class="danger">Delete Local Data</button>
+</nav>
+</header>
+<noscript><p class="noscript-notice">Turn on JavaScript in your browser to use Sofos.</p></noscript>
+<main id="main" tabindex="-1">
+<p role="status">Opening your study space…</p>
+</main>
+<p id="answer-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+<p id="storage-notice" class="status" role="status"></p>
+<footer>
+<span id="app-version">Sofos · Security+ (SY0-801) Companion · Build 1</span>
+<p class="disclaimer">Sofos is not affiliated with or endorsed by CompTIA. No CompTIA logo is used. All practice questions are original and written from public primary references.</p>
+</footer>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<script type="module">import './app.mjs';</script>
+<script type="module">import './pagecount.mjs';</script>
+</body>
+</html>
