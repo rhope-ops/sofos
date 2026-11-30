@@ -78,20 +78,20 @@ function nodeGlyph(type) {
 }
 
 // Render optional zone boxes behind topology nodes and edges.
-function renderZones(zones) {
+function renderZones(zones, sx, sy, dy) {
   if (!Array.isArray(zones) || zones.length === 0) {
     return '';
   }
   return zones.map((z) => {
-    const x = Number(z.x || 0);
-    const y = Number(z.y || 0);
-    const w = Number(z.w ?? z.width ?? 140);
-    const h = Number(z.h ?? z.height ?? 100);
+    const x = Math.round(Number(z.x || 0) * sx);
+    const y = Math.round(Number(z.y || 0) * sy + dy);
+    const w = Math.round(Number(z.w ?? z.width ?? 140) * sx);
+    const h = Math.round(Number(z.h ?? z.height ?? 100) * sy);
     const label = escXml(z.label || z.title || '');
     return [
       `<g class="pic-zone">`,
-      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--paper, #edf1f5)" fill-opacity="0.55" stroke="var(--line, #9fb1c6)" stroke-dasharray="5 3" stroke-width="1.5"/>`,
-      label ? `<text x="${x + 8}" y="${y + 16}" font-size="11" font-weight="600" fill="var(--muted, #4a5a70)">${label}</text>` : '',
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--paper, #edf1f5)" fill-opacity="0.55" stroke="var(--rule, #9fb1c6)" stroke-dasharray="5 3" stroke-width="1.5"/>`,
+      label ? `<text x="${x + 10}" y="${y + 18}" font-size="11.5" font-weight="600" fill="var(--muted, #4a5a70)">${label}</text>` : '',
       `</g>`,
     ].join('');
   }).join('');
@@ -101,68 +101,131 @@ function renderZones(zones) {
 function edgeStyleAttrs(edge) {
   const style = edge.style || (edge.status === 'down' ? 'alert' : 'solid');
   if (style === 'dashed') {
-    return 'stroke="var(--accent, #00539f)" stroke-dasharray="6 4" stroke-width="2"';
+    return 'stroke="var(--blue, #00539f)" stroke-dasharray="6 4" stroke-width="2"';
   }
   if (style === 'dotted') {
-    return 'stroke="var(--muted, #4a5a70)" stroke-dasharray="2 3" stroke-width="2"';
+    return 'stroke="var(--muted, #4a5a70)" stroke-dasharray="3 3" stroke-width="2"';
   }
   if (style === 'alert') {
     return 'stroke="var(--bad, #b42318)" stroke-dasharray="4 3" stroke-width="2.2"';
   }
   if (style === 'encrypted') {
-    return 'stroke="var(--good, #157347)" stroke-width="2.4"';
+    return 'stroke="var(--good, #157347)" stroke-width="2.5"';
   }
-  return 'stroke="var(--line, #6b7c93)" stroke-width="2"';
+  return 'stroke="var(--rule, #6b7c93)" stroke-width="2"';
 }
 
-// Render topology edges (and legacy pilot links) connecting positioned nodes.
-function renderEdges(edges, nodeById) {
-  if (!Array.isArray(edges) || edges.length === 0) {
-    return '';
+// Split a node label cleanly onto 1 or 2 lines without cutting off key parenthetical details.
+function wrapNodeLabel(raw) {
+  const str = String(raw || '').trim();
+  if (str.length <= 18) return [str];
+  const parenIdx = str.indexOf('(');
+  if (parenIdx > 2 && parenIdx < str.length - 2) {
+    return [str.slice(0, parenIdx).trim(), str.slice(parenIdx).trim()];
   }
-  return edges.map((ed) => {
+  const mid = Math.ceil(str.length / 2);
+  let split = str.lastIndexOf(' ', mid + 4);
+  if (split < 3) split = str.indexOf(' ', mid - 4);
+  if (split > 2 && split < str.length - 2) {
+    return [str.slice(0, split).trim(), str.slice(split + 1).trim()];
+  }
+  return [str.slice(0, 24)];
+}
+
+// Compute node card geometry { w, h, lines } so text never overflows or clips.
+function measureNode(nd) {
+  const lines = wrapNodeLabel(nd.label || nd.id);
+  const longest = Math.max(...lines.map((l) => l.length), 8);
+  const w = Math.max(122, Math.min(200, Math.round(longest * 6.8 + 24)));
+  const h = lines.length > 1 ? 58 : 46;
+  return { w, h, lines };
+}
+
+// Check if two axis-aligned boxes overlap (with small margin).
+function boxesOverlap(a, b, pad = 4) {
+  return !(a.x2 + pad < b.x1 || a.x1 - pad > b.x2 || a.y2 + pad < b.y1 || a.y1 - pad > b.y2);
+}
+
+// Render topology edges (lines first, then dynamically sized label pills avoiding node boxes).
+function renderEdges(edges, nodeById, nodeBoxes = []) {
+  if (!Array.isArray(edges) || edges.length === 0) {
+    return { svg: '', boxes: [] };
+  }
+  const linesSvg = [];
+  const pillsSvg = [];
+  const boxes = [];
+  for (const ed of edges) {
     const a = nodeById.get(ed.from);
     const b = nodeById.get(ed.to);
-    if (!a || !b) {
-      return '';
-    }
-    const mx = Math.round((a.x + b.x) / 2);
-    const my = Math.round((a.y + b.y) / 2);
+    if (!a || !b) continue;
+    linesSvg.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" ${edgeStyleAttrs(ed)}/>`);
     const lbl = ed.label || (ed.status ? ed.status : '');
-    const lblSvg = lbl
-      ? `<rect x="${mx - 28}" y="${my - 10}" width="56" height="16" rx="4" fill="var(--sheet, #ffffff)" stroke="var(--line, #c7d3e0)" stroke-width="1"/><text x="${mx}" y="${my + 2}" text-anchor="middle" font-size="10" fill="var(--ink, #0e1a2b)">${escXml(lbl)}</text>`
-      : '';
-    return `<g class="pic-edge"><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" ${edgeStyleAttrs(ed)}/>${lblSvg}</g>`;
-  }).join('');
+    if (lbl) {
+      const pw = Math.max(58, Math.round(lbl.length * 6.4 + 16));
+      const ph = 19;
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len;
+      const ny = dx / len;
+      let chosen = null;
+      outer: for (const off of [0, 20, -20, 34, -34]) {
+        for (const t of [0.56, 0.72, 0.40, 0.66, 0.32]) {
+          const mx = Math.round(a.x + dx * t + nx * off);
+          const my = Math.round(a.y + dy * t + ny * off);
+          const cand = { mx, my, px: Math.round(mx - pw / 2), py: Math.round(my - ph / 2) };
+          const rect = { x1: cand.px, y1: cand.py, x2: cand.px + pw, y2: cand.py + ph };
+          if (!nodeBoxes.some((nb) => boxesOverlap(rect, nb)) && !boxes.some((eb) => boxesOverlap(rect, eb))) {
+            chosen = { ...cand, rect };
+            break outer;
+          }
+          if (!chosen) chosen = { ...cand, rect };
+        }
+      }
+      boxes.push(chosen.rect);
+      pillsSvg.push(
+        `<g class="pic-edge-label"><rect x="${chosen.px}" y="${chosen.py}" width="${pw}" height="${ph}" rx="4" fill="var(--sheet, #ffffff)" stroke="var(--rule, #c7d3e0)" stroke-width="1.2"/><text x="${chosen.mx}" y="${chosen.my + 3.5}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink, #0e1a2b)">${escXml(lbl)}</text></g>`
+      );
+    }
+  }
+  return {
+    svg: `<g class="pic-edge">${linesSvg.join('')}${pillsSvg.join('')}</g>`,
+    boxes,
+  };
 }
 
-// Truncate long label text to fit cleanly inside a topology node card.
+// Truncate long label text to fit cleanly inside a dashboard card.
 function clipText(text, maxLen) {
   const str = String(text || '').trim();
   return str.length > maxLen ? `${str.slice(0, maxLen - 1)}…` : str;
 }
 
-// Render positioned topology nodes with high-contrast badge pills and labels.
+// Render positioned topology nodes with high-contrast badge pills and wrapped labels.
 function renderNodes(nodes) {
-  return nodes.map((nd) => {
-    const w = 108;
-    const h = 44;
+  const boxes = [];
+  const svg = nodes.map((nd) => {
+    const { w, h, lines } = nd._box;
     const x = Math.round(nd.x - w / 2);
     const y = Math.round(nd.y - h / 2);
+    boxes.push({ x1: x, y1: y, x2: x + w, y2: y + h });
     const isThreat = String(nd.type || '').toLowerCase() === 'attacker';
-    const stroke = isThreat ? 'var(--bad, #b42318)' : 'var(--accent, #00539f)';
-    const badgeFill = isThreat ? 'var(--bad, #b42318)' : 'var(--accent, #00539f)';
+    const stroke = isThreat ? 'var(--bad, #b42318)' : 'var(--blue, #00539f)';
+    const badgeFill = isThreat ? 'var(--bad, #b42318)' : 'var(--blue, #00539f)';
     const glyph = escXml(nodeGlyph(nd.type));
-    const label = escXml(clipText(nd.label || nd.id, 18));
+    const textSvg = lines.length > 1
+      ? `<text x="${x + w / 2}" y="${y + 36}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink, #0e1a2b)">${escXml(lines[0])}</text>`
+        + `<text x="${x + w / 2}" y="${y + 50}" text-anchor="middle" font-size="10.5" font-weight="500" fill="var(--muted, #4a5a70)">${escXml(lines[1])}</text>`
+      : `<text x="${x + w / 2}" y="${y + 37}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink, #0e1a2b)">${escXml(lines[0])}</text>`;
     return [
       `<g class="pic-node" data-node-id="${escXml(nd.id)}">`,
       `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="var(--sheet, #ffffff)" stroke="${stroke}" stroke-width="1.8"/>`,
-      `<rect x="${x + 6}" y="${y + 6}" width="32" height="16" rx="4" fill="${badgeFill}"/>`,
-      `<text x="${x + 22}" y="${y + 18}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">${glyph}</text>`,
-      `<text x="${x + 54}" y="${y + 35}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink, #0e1a2b)">${label}</text>`,
+      `<rect x="${x + 6}" y="${y + 6}" width="34" height="16" rx="4" fill="${badgeFill}"/>`,
+      `<text x="${x + 23}" y="${y + 17.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">${glyph}</text>`,
+      textSvg,
       `</g>`,
     ].join('');
   }).join('');
+  return { svg, boxes };
 }
 
 // Render dashboard metrics, panels, or legacy pilot tiles in a clean SVG card grid.
@@ -186,16 +249,16 @@ function renderDashboardCards(scene, vb, yStart) {
   const pad = 14;
   const cardW = Math.floor((vb.w - pad * 2 - gap * (cols - 1)) / cols);
   const rows = Math.ceil(cards.length / cols);
-  const cardH = Math.max(54, Math.min(78, Math.floor((vb.h - yStart - 16 - gap * (rows - 1)) / rows)));
+  const cardH = Math.max(58, Math.min(82, Math.floor((vb.h - yStart - 16 - gap * (rows - 1)) / rows)));
   return cards.map((c, idx) => {
     const x = vb.x + pad + (idx % cols) * (cardW + gap);
     const y = yStart + Math.floor(idx / cols) * (cardH + gap);
     return [
       `<g class="pic-card">`,
-      `<rect x="${x}" y="${y}" width="${cardW}" height="${cardH}" rx="7" fill="var(--sheet, #ffffff)" stroke="var(--line, #c7d3e0)" stroke-width="1.5"/>`,
-      `<text x="${x + 10}" y="${y + 18}" font-size="10.5" font-weight="600" fill="var(--muted, #4a5a70)">${escXml(clipText(c.label, 24))}</text>`,
-      `<text x="${x + 10}" y="${y + 40}" font-size="16" font-weight="700" fill="var(--ink, #0e1a2b)">${escXml(clipText(c.value, 22))}</text>`,
-      c.detail ? `<text x="${x + 10}" y="${y + 56}" font-size="9.5" fill="var(--muted, #4a5a70)">${escXml(clipText(c.detail, 30))}</text>` : '',
+      `<rect x="${x}" y="${y}" width="${cardW}" height="${cardH}" rx="7" fill="var(--sheet, #ffffff)" stroke="var(--rule, #c7d3e0)" stroke-width="1.5"/>`,
+      `<text x="${x + 10}" y="${y + 18}" font-size="10.5" font-weight="600" fill="var(--muted, #4a5a70)">${escXml(clipText(c.label, 28))}</text>`,
+      `<text x="${x + 10}" y="${y + 40}" font-size="15.5" font-weight="700" fill="var(--ink, #0e1a2b)">${escXml(clipText(c.value, 24))}</text>`,
+      c.detail ? `<text x="${x + 10}" y="${y + 56}" font-size="9.5" fill="var(--muted, #4a5a70)">${escXml(clipText(c.detail, 34))}</text>` : '',
       `</g>`,
     ].join('');
   }).join('');
@@ -204,26 +267,64 @@ function renderDashboardCards(scene, vb, yStart) {
 // Build complete, self-contained, XSS-safe SVG markup for a topology or dashboard scene.
 export function buildPictureSvgMarkup(scene, opts = {}) {
   const safeScene = scene && typeof scene === 'object' ? scene : {};
-  const vb = parseViewBox(safeScene.viewBox) || { ...DEFAULT_VB };
+  const rawVb = parseViewBox(safeScene.viewBox) || { ...DEFAULT_VB };
   const title = safeScene.title ? String(safeScene.title) : '';
   const caption = safeScene.caption ? String(safeScene.caption) : '';
   const alt = opts.alt || title || caption || 'Security diagram';
-  const nodes = layoutNodes(safeScene.nodes, vb, Boolean(title));
-  const nodeById = new Map(nodes.map((n) => [n.id, n]));
+  const rawNodes = layoutNodes(safeScene.nodes, rawVb, Boolean(title));
   const edges = Array.isArray(safeScene.edges) ? safeScene.edges : Array.isArray(safeScene.links) ? safeScene.links : [];
-  const headerSvg = title
-    ? `<text x="${vb.x + 14}" y="${vb.y + 24}" font-size="13" font-weight="700" fill="var(--ink, #0e1a2b)">${escXml(title)}</text>`
-    : '';
-  const bodySvg = nodes.length > 0
-    ? `${renderZones(safeScene.zones)}${renderEdges(edges, nodeById)}${renderNodes(nodes)}`
-    : renderDashboardCards(safeScene, vb, vb.y + (title ? 38 : 16));
-  const capSvg = caption
-    ? `<text x="${vb.x + 14}" y="${vb.y + vb.h - 8}" font-size="10.5" fill="var(--muted, #4a5a70)">${escXml(caption)}</text>`
-    : '';
+
+  let vb = { ...rawVb };
+  let bodySvg = '';
+  let headerSvg = '';
+  let capSvg = '';
+
+  if (rawNodes.length > 0) {
+    const sx = rawNodes.length >= 4 && rawVb.w <= 540 ? 1.48 : 1.15;
+    const sy = rawNodes.length >= 4 && rawVb.h <= 300 ? 1.38 : 1.15;
+    const scaled = rawNodes.map((n) => ({
+      ...n,
+      x: Math.round(n.x * sx),
+      y: Math.round(n.y * sy),
+      _box: measureNode(n),
+    }));
+    const minTop = Math.min(...scaled.map((n) => n.y - n._box.h / 2));
+    const titleReserve = title ? 46 : 16;
+    const dy = minTop < titleReserve ? Math.round(titleReserve - minTop) : 0;
+    const positioned = scaled.map((n) => ({ ...n, y: n.y + dy }));
+    const nodeById = new Map(positioned.map((n) => [n.id, n]));
+
+    const nodeRes = renderNodes(positioned);
+    const edgeRes = renderEdges(edges, nodeById, nodeRes.boxes);
+    const allBoxes = [...edgeRes.boxes, ...nodeRes.boxes];
+
+    const minX = Math.min(0, ...allBoxes.map((b) => b.x1)) - 16;
+    const maxX = Math.max(Math.round(rawVb.w * sx), ...allBoxes.map((b) => b.x2)) + 16;
+    const minY = Math.min(0, ...allBoxes.map((b) => b.y1)) - (title ? 36 : 0);
+    const maxY = Math.max(Math.round(rawVb.h * sy + dy), ...allBoxes.map((b) => b.y2)) + (caption ? 34 : 18);
+    vb = { x: minX, y: minY, w: Math.max(360, maxX - minX), h: Math.max(200, maxY - minY) };
+
+    headerSvg = title
+      ? `<text x="${vb.x + 16}" y="${vb.y + 24}" font-size="14" font-weight="700" fill="var(--ink, #0e1a2b)">${escXml(title)}</text>`
+      : '';
+    bodySvg = `${renderZones(safeScene.zones, sx, sy, dy)}${edgeRes.svg}${nodeRes.svg}`;
+    capSvg = caption
+      ? `<text x="${vb.x + 16}" y="${vb.y + vb.h - 10}" font-size="11" fill="var(--muted, #4a5a70)">${escXml(caption)}</text>`
+      : '';
+  } else {
+    headerSvg = title
+      ? `<text x="${vb.x + 14}" y="${vb.y + 24}" font-size="13.5" font-weight="700" fill="var(--ink, #0e1a2b)">${escXml(title)}</text>`
+      : '';
+    bodySvg = renderDashboardCards(safeScene, vb, vb.y + (title ? 38 : 16));
+    capSvg = caption
+      ? `<text x="${vb.x + 14}" y="${vb.y + vb.h - 8}" font-size="10.5" fill="var(--muted, #4a5a70)">${escXml(caption)}</text>`
+      : '';
+  }
+
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" class="sofos-picture-svg" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" role="img" aria-label="${escXml(alt)}">`,
     `<title>${escXml(alt)}</title>`,
-    `<rect x="${vb.x}" y="${vb.y}" width="${vb.w}" height="${vb.h}" rx="10" fill="var(--paper, #edf1f5)" stroke="var(--line, #c7d3e0)" stroke-width="1.2"/>`,
+    `<rect x="${vb.x}" y="${vb.y}" width="${vb.w}" height="${vb.h}" rx="10" fill="var(--paper, #edf1f5)" stroke="var(--rule, #c7d3e0)" stroke-width="1.2"/>`,
     headerSvg,
     bodySvg,
     capSvg,

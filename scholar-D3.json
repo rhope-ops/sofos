@@ -1,1 +1,1541 @@
-[]
+[
+  {
+    "id": "SG-3.1-01",
+    "title": "Architecture and infrastructure concepts",
+    "domain": "3",
+    "objective": "3.1",
+    "covers": [
+      "T3.1-001",
+      "T3.1-002",
+      "T3.1-003",
+      "T3.1-004",
+      "T3.1-005",
+      "T3.1-006",
+      "T3.1-007",
+      "T3.1-008",
+      "T3.1-009",
+      "T3.1-010"
+    ],
+    "summary": "Infrastructure architecture shapes how an organization hosts applications, separates networks, and manages hardware. Options span serverless cloud, multicloud, on-premises centers, operational technology, and microservices. Teams isolate critical assets using logical segmentation, physical segmentation, and air-gapped boundaries.",
+    "how_it_works": "Serverless computing relies on cloud platforms to provide updated compute resources without server maintenance. Multicloud architectures use two or more cloud service providers to host applications, services, and data. Cloud deployment models include Hybrid, Private, Public, and Community structures. A private cloud serves one organization exclusively, while a community cloud serves organizations with shared concerns. Infrastructure as Code uses declarative language to model infrastructure as repeatable resources. On-premises infrastructure uses an in-house computing center so an organization controls structure and exact data location. Operational technology covers programmable systems and devices that interact with the physical environment. Microservices split software into mini-applications with separate logic and adapters, which expands the attack surface. Logical segmentation separates corporate and operational networks with stateful firewalls or unidirectional gateways. Physical segmentation puts high-criticality safety devices on physically separate switches, while an air-gapped network removes physical links and automated logical paths.",
+    "on_the_job": "An architect builds a cloud portal from declarative template files across two cloud providers. The team keeps regulated personnel records in an in-house center to track exact storage locations. Plant engineers place safety controllers on physically separate switches behind a unidirectional gateway rather than relying on air gaps alone.",
+    "how_the_exam_asks": "Questions describe a hosting need, application layout, or isolation goal and ask which model fits best. The right answer matches each cue, such as declarative resource files for Infrastructure as Code or separate switches for physical segmentation. Distractors often mix logical controls with physical separation or treat an air gap as complete defense for operational technology.",
+    "guided_questions": [
+      {
+        "id": "S30001",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.1",
+        "term_id": "T3.1-004",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "An engineering team writes declarative files that model routers, virtual hosts, and storage buckets as repeatable resource definitions. Which design approach matches this workflow?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Infrastructure as Code",
+            "rationale": "This approach uses a declarative language to model cloud and network components as a series of resources."
+          },
+          {
+            "id": "B",
+            "text": "Physical switch isolation",
+            "rationale": "Using separate hardware switches isolates critical devices rather than modeling components through repeatable templates."
+          },
+          {
+            "id": "C",
+            "text": "Air-gapped networking",
+            "rationale": "Removing physical links and automated logical paths isolates sensitive zones instead of defining environments in repeatable files."
+          },
+          {
+            "id": "D",
+            "text": "Multicloud hosting",
+            "rationale": "Running workloads across two or more external providers distributes hosting rather than defining compute components in versioned templates."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S30002",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.1",
+        "term_id": "T3.1-010",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A power utility connects high-criticality safety devices to the same core switching gear as routine monitoring hosts. Which architectural change directly isolates those high-criticality systems from the shared switch?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Adding a second cloud service provider",
+            "rationale": "Using multiple cloud providers spans external platforms rather than isolating critical plant equipment from a shared local device."
+          },
+          {
+            "id": "B",
+            "text": "Moving workloads to mini-applications",
+            "rationale": "Breaking software into independent mini-applications changes code structure instead of isolating critical industrial hardware."
+          },
+          {
+            "id": "C",
+            "text": "Deploying physically separate switches",
+            "rationale": "High-criticality devices that support safety functions should be segmented onto physically separate switches."
+          },
+          {
+            "id": "D",
+            "text": "Grouping traffic with logical tagging",
+            "rationale": "Logical tagging still relies on shared switching equipment instead of giving high-criticality safety equipment dedicated hardware."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-3.1-02",
+    "title": "Technical architecture considerations",
+    "domain": "3",
+    "objective": "3.1",
+    "covers": [
+      "T3.1-011",
+      "T3.1-012",
+      "T3.1-013",
+      "T3.1-014",
+      "T3.1-015",
+      "T3.1-017"
+    ],
+    "summary": "Technical architecture choices balance uptime, recovery speed, software transparency, and daily human use. Architects also verify who remains accountable for hosted data and how equipment survives electrical outages. Each factor shapes long-term system reliability and security.",
+    "how_it_works": "Availability ensures timely and reliable access to and use of information. Teams measure availability against the overall business target for a workload, not just the sum of its dependencies. Resilience is the ability to prepare for changing conditions, adapt, withstand failures, and recover rapidly from disruptions. When comparing proprietary and open-source software, the major open-source advantage is the ability to examine source code directly. Usability measures how well specified users reach defined goals with effectiveness, efficiency, and satisfaction. Responsibility matters in cloud hosting because an organization stays ultimately accountable for data security and privacy held on its behalf. Power requirements use an uninterruptible power supply to support an orderly shutdown or a shift to alternate power after primary loss.",
+    "on_the_job": "An architect evaluates an open-source proxy so analysts can inspect its code before deployment. The operations team tests portal workflows with staff to confirm high usability and sets workload uptime targets to match mission needs. Facility engineers connect database racks to an uninterruptible power supply so servers switch smoothly to a standby generator.",
+    "how_the_exam_asks": "Questions present a design trade-off or failure scenario and ask which technical consideration applies. The right answer separates timely access for availability from rapid recovery for resilience, or links source-code inspection to open-source software. Distractors often claim a cloud provider removes the customer's ultimate accountability or confuse short-term battery backup with permanent power.",
+    "guided_questions": [
+      {
+        "id": "S30003",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.1",
+        "term_id": "T3.1-012",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "An architect designs a platform to prepare for shifting operating conditions, withstand unexpected failures, and recover quickly after an outage. Which technical attribute describes this capability?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Usability",
+            "rationale": "Usability measures how effectively, efficiently, and satisfactorily specified users accomplish goals with a product."
+          },
+          {
+            "id": "B",
+            "text": "Resilience",
+            "rationale": "Resilience is the ability to prepare for and adapt to changing conditions while withstanding and recovering rapidly from disruptions."
+          },
+          {
+            "id": "C",
+            "text": "Availability",
+            "rationale": "Availability focuses on timely and reliable access to information rather than adapting to and recovering from disruptions."
+          },
+          {
+            "id": "D",
+            "text": "Accountability",
+            "rationale": "Accountability identifies who bears ultimate responsibility for data protection rather than how a platform absorbs operational shocks."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S30004",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.1",
+        "term_id": "T3.1-017",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A logistics hub adds an uninterruptible power supply between its wall circuit and core database racks. Which immediate outcome does this hardware support if main electrical service cuts out?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Replacing utility power for multi-week continuous operations",
+            "rationale": "Short-term battery units bridge brief gaps rather than replacing primary electrical service for several weeks."
+          },
+          {
+            "id": "B",
+            "text": "Auditing open-source firmware code before scheduled reboots",
+            "rationale": "Examining source code addresses software transparency rather than protecting running servers during an electrical drop."
+          },
+          {
+            "id": "C",
+            "text": "Shifting legal data accountability to the electrical vendor",
+            "rationale": "Emergency electrical hardware maintains physical stability instead of transferring organizational accountability for stored records."
+          },
+          {
+            "id": "D",
+            "text": "Enabling an orderly shutdown or switching to alternate power",
+            "rationale": "An uninterruptible power supply facilitates an orderly shutdown or a transition to long-term alternate power during a primary outage."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-3.1-03",
+    "title": "Business architecture considerations",
+    "domain": "3",
+    "objective": "3.1",
+    "covers": [
+      "T3.1-019",
+      "T3.1-020",
+      "T3.1-023",
+      "T3.1-024"
+    ],
+    "summary": "Business architecture aligns security design with legal rules, data value, physical sites, and changing demand. Teams evaluate data sovereignty, data classification, environmental requirements, and scalability before choosing a platform. These checks prevent compliance gaps, hardware damage, and capacity shortages.",
+    "how_it_works": "Data sovereignty becomes difficult in public cloud hosting when detailed data location information is unavailable or undisclosed to the consumer. Data classification characterizes organizational data assets using persistent labels so staff and tools can manage them properly. Environmental requirements maintain proper environmental control levels inside the facility where a system resides. Scalability uses elastic provisioning so capabilities scale rapidly outward and inward, often automatically, to match changing demand.",
+    "on_the_job": "A retail company tags customer payment records with persistent classification labels before migrating storage. Compliance officers review hosting contracts to verify data location limits under regional sovereignty rules. Engineers configure automated scaling for holiday traffic surges and monitor cooling levels in local server rooms.",
+    "how_the_exam_asks": "Questions describe a legal constraint, labeling need, facility condition, or demand spike and ask which consideration fits. The right answer links undisclosed cloud location to data sovereignty, persistent labels to data classification, and elastic capacity to scalability. Distractors often confuse physical facility controls with logical access rules or swap geographic residency with sensitivity labeling.",
+    "guided_questions": [
+      {
+        "id": "S30005",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.1",
+        "term_id": "T3.1-020",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A legal office attaches persistent sensitivity tags to every document repository so staff handle each file according to its value. Which business practice does this tagging program represent?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Data classification",
+            "rationale": "This process characterizes organizational assets with persistent labels so teams can manage and protect them properly."
+          },
+          {
+            "id": "B",
+            "text": "Data sovereignty",
+            "rationale": "This consideration addresses where records reside geographically and which regional laws govern them rather than applying internal labels."
+          },
+          {
+            "id": "C",
+            "text": "Rapid scalability",
+            "rationale": "This capability expands or shrinks computing capacity to match demand instead of tagging files for proper handling."
+          },
+          {
+            "id": "D",
+            "text": "Environmental control",
+            "rationale": "This safeguard maintains safe physical conditions inside a facility rather than assigning persistent labels to records."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S30006",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.1",
+        "term_id": "T3.1-019",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A regional bank evaluates a public cloud vendor for regulated account files that need to stay within national borders. Which operational constraint creates a direct residency risk in that arrangement?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Compute capacity expands outward during seasonal peaks",
+            "rationale": "Automatic capacity expansion addresses workload demand rather than determining which geographic jurisdiction holds stored files."
+          },
+          {
+            "id": "B",
+            "text": "Exact record location is undisclosed to the consumer",
+            "rationale": "Public cloud providers often do not disclose detailed storage locations, leaving consumers unable to verify regional residency rules."
+          },
+          {
+            "id": "C",
+            "text": "Facility sensors regulate server room cooling levels",
+            "rationale": "Maintaining facility temperature and humidity protects hardware health instead of controlling where records reside across borders."
+          },
+          {
+            "id": "D",
+            "text": "Persistent labels restrict internal file permissions",
+            "rationale": "Applying persistent sensitivity labels guides internal handling policies rather than establishing the physical country of storage."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-3.2-01",
+    "title": "Infrastructure considerations and failure modes",
+    "domain": "3",
+    "objective": "3.2",
+    "covers": [
+      "T3.2-001",
+      "T3.2-002",
+      "T3.2-003",
+      "T3.2-004",
+      "T3.2-021-M01",
+      "T3.2-021-M02",
+      "T3.2-021-M03"
+    ],
+    "summary": "Secure infrastructure design controls where devices sit, how zones separate traffic, and how components behave during faults. Teams trim exposed entry points and mix technologies so one flaw does not break every tier. Planned failure modes keep a broken control from opening access or causing physical harm.",
+    "how_it_works": "Device placement decides whether a security sensor can block attacks or only alert on them. An inline intrusion prevention sensor sits directly in the traffic path, while a passive sensor monitors a traffic copy. Before applying isolation devices, organizations group components into levels, tiers, or security zones. A demilitarized zone (DMZ) acts as a perimeter segment sitting logically between internal and external networks. An attack surface covers every boundary point where an attacker can try to enter a system or environment. Attack surface reduction lowers organizational risk by giving adversaries fewer weaknesses or deficiencies to exploit. Technology diversity lowers the impact of a single-product compromise and protects against common mode failures. Failure modes define how a component responds when an error or operational fault occurs. Fail-open falls back to a less secure state, while fail-closed keeps a boundary device out of unsecure states. Failing in a known safe state helps prevent human injury or destruction of property.",
+    "on_the_job": "A network engineer places public web servers inside a DMZ between the edge firewall and internal databases. An inline sensor inspects traffic entering that perimeter zone and drops malicious packets right away. The site deploys two different firewall vendors across outer and inner tiers to avoid common mode failures. Physical door controllers are configured to fail in a known safe state during a power outage.",
+    "how_the_exam_asks": "The question describes a network layout or device outage and asks which design choice or failure mode fits. Look for inline blocking versus passive monitoring, perimeter DMZ isolation, or trimming exposed boundary points. Failure-mode items contrast falling back less securely, locking a boundary shut, and protecting physical safety.",
+    "guided_questions": [
+      {
+        "id": "S30007",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.2",
+        "term_id": "T3.2-004",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "An architect deploys firewalls from two distinct vendors across perimeter and internal tiers so a single platform flaw cannot take down both layers. Which design principle does this choice apply?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Attack surface reduction",
+            "rationale": "Trimming exposed boundary points lowers attacker entry opportunities rather than protecting against a single-product flaw."
+          },
+          {
+            "id": "B",
+            "text": "Inline sensor placement",
+            "rationale": "Putting an inspection device directly in the traffic path enables active blocking rather than preventing shared-platform failures."
+          },
+          {
+            "id": "C",
+            "text": "Technology diversity",
+            "rationale": "Using heterogeneous technologies reduces the impact of a flaw in one product and guards against common mode failures."
+          },
+          {
+            "id": "D",
+            "text": "Perimeter zone isolation",
+            "rationale": "Separating external hosts into a perimeter segment limits reachability rather than removing dependence on one vendor platform."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S30008",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.2",
+        "term_id": "T3.2-021-M03",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A manufacturing plant configures emergency shutoff controllers so an unexpected power fault halts machinery in a predetermined manner that prevents worker injury or equipment destruction. Which failure mode does this configuration implement?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Fail-open fallback",
+            "rationale": "Falling back to a less secure state keeps access open during a fault rather than guiding machinery into a predetermined harmless condition."
+          },
+          {
+            "id": "B",
+            "text": "Fail-closed blocking",
+            "rationale": "Locking a network boundary shut prevents unsecure traffic states rather than addressing physical injury or property destruction."
+          },
+          {
+            "id": "C",
+            "text": "Inline traffic drop",
+            "rationale": "Dropping malicious packets with a sensor stops network attacks during normal operation rather than controlling hardware fault behavior."
+          },
+          {
+            "id": "D",
+            "text": "Fail in known state",
+            "rationale": "Transitioning to a known safe state during a fault helps prevent injury to individuals or destruction of property."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-3.2-02",
+    "title": "Zero Trust architecture and identity management",
+    "domain": "3",
+    "objective": "3.2",
+    "covers": [
+      "T3.2-005",
+      "T3.2-006",
+      "T3.2-007",
+      "T3.2-008",
+      "T3.2-018",
+      "T3.2-019",
+      "T3.2-020"
+    ],
+    "summary": "Zero Trust architecture removes built-in trust from network location and checks every resource request dynamically. Identity management reinforces this model by controlling how users, devices, and services hold permissions over time. Regular privilege reviews prevent old access rights from piling up as staff roles change.",
+    "how_it_works": "Zero Trust architecture enforces dynamic resource authentication and authorization strictly before allowing access. High-assurance user authentication can require a phishing-resistant authenticator backed by a non-exportable key. Because no asset is inherently trusted, an enterprise maintains device inventory to identify and manage corporate hardware. Policy engines also verify device health by evaluating each asset's security posture on every request. Application access control grants per-session access to individual resources with only the least privileges needed. Identity hygiene governs administrative and background service accounts in the same way. Administrators use non-privileged accounts or roles whenever they access routine nonsecurity functions. Group Managed Service Accounts (gMSAs) lower service overhead by allowing Windows to handle password management automatically. Periodic reviews counter privilege creep by reassigning or removing permissions to reflect current mission and business needs.",
+    "on_the_job": "An organization applies a Zero Trust policy to protect its internal payroll portal from unauthorized access. Before opening a session, the policy engine verifies the user's phishing-resistant credential and checks corporate device inventory. It then evaluates endpoint security posture before granting per-session access to the application. On the server side, an administrator reads email with a non-privileged account and runs background services under gMSAs. Quarterly account reviews remove stale permissions whenever employees transfer between departments.",
+    "how_the_exam_asks": "The question describes an access policy or account problem and asks which Zero Trust or identity control fits. Look for device security posture for health, tracking enterprise hardware for inventory, or per-session checks for applications. Account scenarios separate automated gMSA passwords, non-privileged daily accounts, and reviews that fix privilege creep.",
+    "guided_questions": [
+      {
+        "id": "S30009",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.2",
+        "term_id": "T3.2-018",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A Windows engineering team wants to cut manual credential maintenance across several background services running on domain-joined servers. Which identity option lets the operating system handle password management automatically?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Group Managed Service Account",
+            "rationale": "This account type lowers administrative overhead by allowing Windows to handle password management for services."
+          },
+          {
+            "id": "B",
+            "text": "Local interactive administrator",
+            "rationale": "Local interactive administrator accounts require manual upkeep and grant broad host rights rather than automating service passwords."
+          },
+          {
+            "id": "C",
+            "text": "Non-privileged standard account",
+            "rationale": "Non-privileged standard accounts separate daily user work from elevated tasks rather than rotating shared service credentials."
+          },
+          {
+            "id": "D",
+            "text": "Federated guest directory account",
+            "rationale": "Federated guest directory accounts support external collaboration sign-ins rather than automating Windows service passwords."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S30010",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.2",
+        "term_id": "T3.2-006",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "Before granting session access, a policy gateway inspects patch levels and endpoint protection status on a corporate laptop reaching an internal database. Which architecture principle drives this inspection?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Static perimeter boundary trust",
+            "rationale": "Perimeter boundary trust relies on network location alone instead of verifying current endpoint condition on each request."
+          },
+          {
+            "id": "B",
+            "text": "Asset security posture evaluation",
+            "rationale": "Because no asset is inherently trusted, the enterprise evaluates each device's security posture before granting a resource request."
+          },
+          {
+            "id": "C",
+            "text": "Periodic user privilege revocation",
+            "rationale": "Periodic privilege revocation removes unneeded user permissions after role changes rather than checking device condition before access."
+          },
+          {
+            "id": "D",
+            "text": "Automated service password rotation",
+            "rationale": "Automated password rotation manages background service credentials rather than checking whether a requesting device meets baseline standards."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-3.2-03",
+    "title": "VPNs, remote access, and tunneling",
+    "domain": "3",
+    "objective": "3.2",
+    "covers": [
+      "T3.2-009",
+      "T3.2-010-M01",
+      "T3.2-010-M02",
+      "T3.2-010-M03",
+      "T3.2-010-M04",
+      "T3.2-011-M01",
+      "T3.2-011-M02",
+      "T3.2-011-M03",
+      "T3.2-011-M04",
+      "T3.2-011-M05",
+      "T3.2-011-M06"
+    ],
+    "summary": "Remote access tools and virtual private networks (VPNs) let authorized staff reach internal systems over untrusted networks. Engineers protect those links with hardened entry points and encrypted tunnels instead of clear-text protocols. Tunneling options differ in built-in encryption, web browser access, and automatic address roaming.",
+    "how_it_works": "A VPN combines tunneling, security controls, and endpoint address translation so external traffic acts like a dedicated link. Secure Shell (SSH) provides strong encryption, cryptographic host authentication, and integrity protection over insecure networks. Remote Desktop Protocol (RDP) lets user endpoints present a remote graphical interface cleanly. Organizations remove or disable legacy remote access tools such as Telnet because they lack strong encryption. A bastion host or jump server is a single hardened computer specifically designed to withstand direct attacks. IPsec tunnel mode applies security controls across an encapsulated IP packet for gateway and remote VPN links. An SSL or TLS VPN lets users reach multiple internal services securely through a standard web browser. SSH port forwarding tunnels connections between local and remote ports when an endpoint explicitly requests it. Generic Routing Encapsulation (GRE) wraps one network layer protocol inside another without built-in encryption. Layer Two Tunneling Protocol (L2TP) carries Layer 2 circuits across packet networks with no native cryptographic security. WireGuard establishes VPN links with simple public keys and roams between IP addresses without manual connection management.",
+    "on_the_job": "A network team disables Telnet across all routers and requires SSH logins through a hardened bastion host. Field technicians on mobile hotspots use WireGuard so active VPN sessions survive IP address changes. External contractors reach approved internal web tools through a browser-based TLS VPN portal. Branch links built with L2TP or GRE run inside IPsec because neither protocol encrypts payloads natively.",
+    "how_the_exam_asks": "The question describes a remote work need or site link and asks which tool or tunneling protocol fits. Look for browser access for a TLS VPN, IP roaming for WireGuard, or a hardened gateway for a bastion host. Common traps claim L2TP or GRE encrypts traffic natively or confuse unencrypted Telnet with encrypted SSH.",
+    "guided_questions": [
+      {
+        "id": "S30011",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.2",
+        "term_id": "T3.2-011-M05",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A network engineer deploys L2TP to carry Layer 2 circuits across an external packet network and reviews its built-in safeguards. Which characteristic describes the L2TP data channel on its own?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Built-in certificate authentication",
+            "rationale": "Certificate validation requires an added layer because this protocol offers neither native encryption nor key exchange."
+          },
+          {
+            "id": "B",
+            "text": "Automatic symmetric frame encryption",
+            "rationale": "Frame encryption must come from an outer protocol such as IPsec because this tunnel leaves payloads unprotected."
+          },
+          {
+            "id": "C",
+            "text": "Absence of cryptographic protection",
+            "rationale": "The L2TP data channel provides no cryptographic security of any kind on its own and must be paired with an encryption layer."
+          },
+          {
+            "id": "D",
+            "text": "Native packet integrity verification",
+            "rationale": "Packet integrity verification must be added externally because this base tunnel carries frames without message authentication."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S30012",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.2",
+        "term_id": "T3.2-011-M06",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "Field engineers frequently switch between cellular hotspots and office wireless links and need a lightweight encrypted tunnel that stays active as endpoint addresses change. Which option best fits this need?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "WireGuard VPN",
+            "rationale": "This lightweight tunnel exchanges simple public keys and roams between IP addresses without requiring manual connection management."
+          },
+          {
+            "id": "B",
+            "text": "TLS browser VPN",
+            "rationale": "Browser-based web tunnels focus on clientless access to internal services rather than seamless endpoint address roaming."
+          },
+          {
+            "id": "C",
+            "text": "GRE encapsulation",
+            "rationale": "Generic routing encapsulation wraps network-layer packets without built-in encryption or automatic address roaming."
+          },
+          {
+            "id": "D",
+            "text": "L2TP circuit",
+            "rationale": "Layer 2 circuit tunneling carries unencrypted frames across packet networks rather than handling encrypted address transitions."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-3.2-04",
+    "title": "Secure file transfer, messaging, and access controls",
+    "domain": "3",
+    "objective": "3.2",
+    "covers": [
+      "T3.2-012",
+      "T3.2-013",
+      "T3.2-014",
+      "T3.2-015",
+      "T3.2-016-M01",
+      "T3.2-016-M02",
+      "T3.2-016-M03",
+      "T3.2-016-M04",
+      "T3.2-016-M05",
+      "T3.2-017"
+    ],
+    "summary": "Strong account controls, isolated management paths, and encrypted transfer tools protect daily network operations. Organizations limit every account to minimum task permissions and keep sensitive messages private between endpoints. Replacing clear-text file protocols with encrypted tools stops credential exposure across the network.",
+    "how_it_works": "User management governs how organizations create, enable, modify, disable, and remove accounts according to policy. Least privilege restricts every user or process to the minimum access required for assigned tasks. Out-of-band management uses local non-network consoles or physically separate paths apart from operational traffic. End-to-end encrypted messaging keeps contents accessible only to communicating endpoints and not to delivery servers. Routing information remains visible across the network even while message contents stay encrypted end to end. For file movement, SFTP and SCP protect transfers over an encrypted SSH transport, while FTPS secures FTP with TLS. Standard FTP is insecure because it sends passwords in clear text, and TFTP lacks user authentication. For distributed users, Security Service Edge (SSE) provides an identity-aware, cloud-delivered network perimeter.",
+    "on_the_job": "An administrator disables departing staff accounts promptly and assigns new hires only least privilege access for their roles. Engineers manage core switches through an out-of-band console network separated physically from office traffic. Incident responders share sensitive investigation updates over end-to-end encrypted messaging clients. Automated scripts move files with SFTP or FTPS instead of FTP or TFTP, while remote staff connect through SSE.",
+    "how_the_exam_asks": "The question pairs a transfer, messaging, or administration task with a security goal and asks which tool fits. Separate SSH-backed transfers such as SFTP and SCP from TLS-backed FTPS. Flag standard FTP for clear-text passwords and TFTP for missing user authentication. Access scenarios highlight physically separate out-of-band paths, endpoint-only message privacy, and cloud-delivered SSE.",
+    "guided_questions": [
+      {
+        "id": "S30013",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.2",
+        "term_id": "T3.2-015",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A data center team installs dedicated serial consoles and a physically isolated link so engineers can still configure core routers during a production network outage. Which control does this design implement?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "End-to-end privacy",
+            "rationale": "Encrypting messages between endpoints hides content from relay servers rather than separating device administration paths."
+          },
+          {
+            "id": "B",
+            "text": "Out-of-band management",
+            "rationale": "Using local non-network consoles or physically separate paths keeps administrative access independent from operational traffic."
+          },
+          {
+            "id": "C",
+            "text": "Cloud edge inspection",
+            "rationale": "Cloud-delivered edge controls govern remote application access rather than providing isolated local hardware administration."
+          },
+          {
+            "id": "D",
+            "text": "Least privilege scoping",
+            "rationale": "Limiting account permissions reduces role scope rather than isolating hardware configuration channels from production traffic."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S30014",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.2",
+        "term_id": "T3.2-016-M02",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A banking partner keeps its legacy batch upload workflow but requires certificate-based TLS encryption instead of moving to an SSH subsystem. Which standard fits this deployment?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "SFTP",
+            "rationale": "This file transfer utility operates over an encrypted SSH transport rather than wrapping legacy file transfer sessions in TLS."
+          },
+          {
+            "id": "B",
+            "text": "TFTP",
+            "rationale": "This lightweight file transfer protocol lacks user authentication and encryption rather than securing transfers with certificates."
+          },
+          {
+            "id": "C",
+            "text": "SCP",
+            "rationale": "This copy utility transfers files over an SSH connection rather than securing an existing FTP workflow with TLS."
+          },
+          {
+            "id": "D",
+            "text": "FTPS",
+            "rationale": "Securing standard file transfers with TLS provides an interoperable and encrypted protocol without moving to SSH."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-3.3-01",
+    "title": "Data types, states, and classifications",
+    "domain": "3",
+    "objective": "3.3",
+    "covers": [
+      "T3.3-001",
+      "T3.3-002",
+      "T3.3-003",
+      "T3.3-004",
+      "T3.3-005",
+      "T3.3-006",
+      "T3.3-007",
+      "T3.3-009",
+      "T3.3-010",
+      "T3.3-011"
+    ],
+    "summary": "Organizations protect data by sorting its format, its current state, and its sensitivity level. Clear categories help teams apply matching storage, transport, and access safeguards. They separate public records from sensitive and classified national security files.",
+    "how_it_works": "Structured data follows a defined format that lets applications interpret record content directly. Unstructured data lacks a consistent structure, or has a layout that does not support automated rule sets. Data also moves through three operational states. Data at rest sits on system components when it is not in process or moving across a link, and centralized tools often manage its storage encryption. Data in use is active while users or software view, modify, or synchronize it, where client-side encryption can keep keys away from a database engine. Data in transit travels between storage devices, from client to server, or from server to server. Classification tiers match protection to harm. Public information is any record an agency discloses or makes available to everyone. Sensitive information is data whose loss, misuse, or unauthorized access could adversely affect the national interest or federal programs. Under national security rules, Confidential covers records whose unauthorized release could cause damage, Secret covers serious damage, and Top secret covers exceptionally grave damage.",
+    "on_the_job": "A records team inventories a new case platform before launch. Database tables holding structured fields receive automated policy filters, while free-form memos in shared folders stay under broader folder controls. Engineers apply disk encryption for data at rest, network encryption for data in transit, and client-side encryption for sensitive fields in use. Reviewers separate public press notices from sensitive program records before publishing.",
+    "how_the_exam_asks": "Questions describe a file layout, a movement stage, or a potential harm level and ask which category matches. The right answer distinguishes structured fields that applications can parse from unstructured files that resist rule sets. State items separate stored records from active processing and network transfers, while classification items match Confidential, Secret, and Top secret to damage, serious damage, and exceptionally grave damage.",
+    "guided_questions": [
+      {
+        "id": "S30015",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.3",
+        "term_id": "T3.3-007",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A defense planner evaluates a satellite maneuver memo and concludes that leaking its details would cause serious harm to the nation's defense posture. Which classification label matches that level of harm?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Confidential tier",
+            "rationale": "This tier covers national security records whose unauthorized release could cause standard damage."
+          },
+          {
+            "id": "B",
+            "text": "Top secret tier",
+            "rationale": "This highest tier covers national security records whose unauthorized release could cause exceptionally grave harm."
+          },
+          {
+            "id": "C",
+            "text": "Public tier",
+            "rationale": "This category covers agency records that are intentionally disclosed and made available to everyone."
+          },
+          {
+            "id": "D",
+            "text": "Secret tier",
+            "rationale": "This tier applies when unauthorized disclosure could reasonably be expected to cause serious damage to national security."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S30016",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.3",
+        "term_id": "T3.3-002",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A security team tries to build automated flow-filtering rules for a shared folder of scanned notes and free-form memos, but the files lack a consistent layout that supports rule sets. Which data type is the team trying to filter?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Unstructured data",
+            "rationale": "This category covers digital files without a consistent format that supports automated rule sets."
+          },
+          {
+            "id": "B",
+            "text": "Structured data",
+            "rationale": "This format organizes fields consistently so applications can directly parse and interpret record content."
+          },
+          {
+            "id": "C",
+            "text": "Classified records",
+            "rationale": "This label marks national security sensitivity rather than describing whether files have a parseable layout."
+          },
+          {
+            "id": "D",
+            "text": "Public information",
+            "rationale": "This category denotes records approved for open release rather than describing their internal file layout."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-3.3-02",
+    "title": "Methods used to secure data",
+    "domain": "3",
+    "objective": "3.3",
+    "covers": [
+      "T3.3-013",
+      "T3.3-014",
+      "T3.3-015",
+      "T3.3-016",
+      "T3.3-017",
+      "T3.3-018",
+      "T3.3-019",
+      "T3.3-020"
+    ],
+    "summary": "Security teams use technical methods to hide, transform, inspect, or decouple sensitive records. Each method balances privacy, usability, and reversibility for a specific workflow. Choosing the right technique prevents exposure while keeping business tasks working.",
+    "how_it_works": "Encryption uses cryptography to turn plaintext into ciphertext so unauthorized readers cannot read or use it. Storage encryption also requires early key management planning from key generation through recovery and destruction. Hashing runs a mathematical algorithm over data to produce a representative numeric value. A one-way hash function makes it computationally infeasible to find an input that maps to a chosen output. Tokenization replaces a primary account number with a random value mapped through a protected lookup table. Masking removes a field or hides part of a displayed or printed account number when staff have no need to view the full value. Content filtering inspects information crossing a cross-domain boundary and checks whether it meets a set policy. Data transpose swaps attributes or values across a group of similar records. Deidentification removes the link between identifying fields and the data subject. Obfuscation hides, transforms, or obscures the contents, properties, or presence of information from an adversary.",
+    "on_the_job": "A billing team reduces exposure across its customer support portal. Support screens apply masking so agents view only the last few digits of an account number. Meanwhile, the payment gateway uses tokenization to store random reference values instead of raw card numbers. Analysts run deidentification and data transpose on reporting extracts before sharing them for research, and engineers protect stored backups with encryption backed by documented key recovery rules.",
+    "how_the_exam_asks": "Questions describe what happens to a sensitive value and ask which protection method fits the goal. The right answer separates reversible encryption with keys from one-way hashing and table-based tokenization. Distractors often confuse display masking with deidentification or swap content filtering with general obfuscation.",
+    "guided_questions": [
+      {
+        "id": "S30017",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.3",
+        "term_id": "T3.3-016",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "An e-commerce checkout service substitutes each buyer's card digits with an unrelated placeholder mapped in a separate vault index. Which method protects those card numbers?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Masking",
+            "rationale": "This method conceals part of a displayed or printed number rather than swapping it for a lookup table value."
+          },
+          {
+            "id": "B",
+            "text": "Tokenization",
+            "rationale": "This method substitutes a sensitive account number with a random value mapped through a secure reference table."
+          },
+          {
+            "id": "C",
+            "text": "Encryption",
+            "rationale": "This method uses a cryptographic algorithm and key to turn plaintext into ciphertext instead of using a reference table."
+          },
+          {
+            "id": "D",
+            "text": "Deidentification",
+            "rationale": "This broader process removes the link between identifying fields and a person rather than issuing random table references."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S30018",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.3",
+        "term_id": "T3.3-014",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A platform team needs a one-way mathematical function for record verification so finding any input that maps to a pre-specified output is computationally infeasible. Which method satisfies this requirement?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Data masking",
+            "rationale": "This technique conceals or replaces display fields without computing a one-way mathematical value."
+          },
+          {
+            "id": "B",
+            "text": "Data encryption",
+            "rationale": "This reversible cryptographic process transforms plaintext into ciphertext so authorized holders with the key can recover the original input."
+          },
+          {
+            "id": "C",
+            "text": "Data hashing",
+            "rationale": "A one-way hash function makes it computationally infeasible to find an input that maps to a pre-specified output."
+          },
+          {
+            "id": "D",
+            "text": "Data obfuscation",
+            "rationale": "This technique obscures properties or contents to slow analysis rather than producing an irreversible mathematical mapping."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-3.3-03",
+    "title": "Data protection roles, handling, and life cycle",
+    "domain": "3",
+    "objective": "3.3",
+    "covers": [
+      "T3.3-021",
+      "T3.3-022",
+      "T3.3-023",
+      "T3.3-025",
+      "T3.3-026",
+      "T3.3-028",
+      "T3.3-029",
+      "T3.3-030",
+      "T3.3-035",
+      "T3.3-036"
+    ],
+    "summary": "Data protection depends on clear human roles, consistent handling controls, and disciplined life-cycle rules. Governance assigns who sets rules, who runs controls, and who processes personal records under contract. Handling and life-cycle policies govern where records live, how long teams keep them, and how media are cleared at retirement.",
+    "how_it_works": "A data owner is an official with statutory or operational authority who sets controls across generation, collection, processing, dissemination, and disposal. A data custodian is responsible for maintaining and protecting the data in practice. A data steward enforces policies, checks classification criteria, and tests compliance to stop security issues from data aggregation. Under European privacy law, a data controller determines the purposes and means of processing personal records and reports breaches within 72 hours. A processor may not engage a data subprocessor without prior specific or general written authorization from the controller. Handling uses security marking for human-readable attributes and security labeling for attributes inside internal system structures. Geofencing policies change a mobile device's permissions based on its geographic region. Data location choices directly affect whether an organization can execute its mission and business functions. Retention rules manage and keep system records according to laws, directives, and policies. Disposal requires media sanitization before retirement, release outside organizational control, or reuse.",
+    "on_the_job": "A healthcare provider moves scheduling archives to an external cloud service. The data owner defines retention periods and geographic data location limits, while the data steward audits classification rules and checks for risky record aggregation. System administrators act as custodians by enforcing internal security labels on files and applying geofencing rules to clinic tablets. Before retiring old storage arrays, staff run approved media sanitization prior to disposal.",
+    "how_the_exam_asks": "Questions name a responsibility or life-cycle event and ask which role or handling control applies. The right answer separates the data owner who sets controls, the custodian who maintains the data, and the steward who enforces policy and reviews aggregation. Handling items often test human-readable marking against internal system labeling, written approval for subprocessors, or sanitization before disposal and reuse.",
+    "guided_questions": [
+      {
+        "id": "S30019",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.3",
+        "term_id": "T3.3-025",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "Under European privacy law, a retail company decides why customer records are collected and which platforms will handle them. Which role describes this company?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Data controller",
+            "rationale": "This role determines the purposes and means for processing personal records."
+          },
+          {
+            "id": "B",
+            "text": "Data subprocessor",
+            "rationale": "This outside party is engaged by a processor with written authorization rather than setting processing purposes."
+          },
+          {
+            "id": "C",
+            "text": "Data custodian",
+            "rationale": "This operational role maintains day-to-day safeguards for stored files rather than defining legal processing purposes."
+          },
+          {
+            "id": "D",
+            "text": "Data steward",
+            "rationale": "This governance role enforces internal classification standards and checks aggregation compliance rather than setting legal processing aims."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S30020",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.3",
+        "term_id": "T3.3-028",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A systems engineer configures a document platform to attach machine-readable sensitivity attributes inside internal file structures so software can enforce handling rules, separate from printed page banners. Which practice describes those internal attributes?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Security marking",
+            "rationale": "This practice applies human-readable attributes on screens or printed pages rather than internal system structures."
+          },
+          {
+            "id": "B",
+            "text": "Media sanitization",
+            "rationale": "This life-cycle step clears or destroys residual records prior to disposal or reuse rather than tagging active files."
+          },
+          {
+            "id": "C",
+            "text": "Policy geofencing",
+            "rationale": "This location control adjusts device permissions by geographic region rather than binding attributes to internal structures."
+          },
+          {
+            "id": "D",
+            "text": "Security labeling",
+            "rationale": "This practice attaches security attributes directly to internal system data structures for automated processing."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-3.3-04",
+    "title": "Data compliance standards and regulations",
+    "domain": "3",
+    "objective": "3.3",
+    "covers": [
+      "T3.3-037-M01",
+      "T3.3-038-M01",
+      "T3.3-039-M01",
+      "T3.3-039-M02",
+      "T3.3-040-M01",
+      "T3.3-040-M02",
+      "T3.3-040-M03",
+      "T3.3-041-M01",
+      "T3.3-041-M02",
+      "T3.3-041-M03",
+      "T3.3-042"
+    ],
+    "summary": "Laws and industry standards set mandatory rules for payment, health, personal, financial, minor, and creative records. Each framework defines who is covered, what rights individuals hold, and which safeguards organizations must maintain. Compliance teams map every record type to its binding legal and contractual duties.",
+    "how_it_works": "PCI DSS sets a technical and operational baseline to protect payment account records. HIPAA applies to covered entities and business associates. It requires protecting the confidentiality, integrity, and availability of electronic protected health information. The rule covers records an entity creates, receives, maintains, or transmits. GDPR protects natural persons during personal data processing. When a breach occurs, a processor must notify the controller without undue delay. CCPA and CPRA grant California consumers key personal data rights. Consumers may delete personal records, correct inaccurate entries, and opt out of sale or sharing. In finance, the Gramm-Leach-Bliley Act Safeguards Rule requires a written comprehensive security program for customer records. The Sarbanes-Oxley Act applies to publicly traded companies. Their annual filings must include an internal control report stating management's responsibility for internal controls. Minor privacy rules use specific age thresholds. COPPA defines a child as under age 13 and requires verifiable parental consent before collecting personal records. GDPR Article 8 sets a baseline age of 16 for lawful child consent. FERPA requires signed and dated written consent before schools disclose student education records. Intellectual property rights protect innovators and creators by giving them rights over their creations.",
+    "on_the_job": "A university health clinic operates an online patient portal and accepts card copayments. Compliance staff apply HIPAA safeguards to electronic medical charts and follow PCI DSS controls for payment handling. Registrars enforce FERPA written-consent checks before sharing student education files. When a campus app enrolls local middle school students, reviewers add COPPA parental consent steps. Legal staff also verify intellectual property rights for custom code.",
+    "how_the_exam_asks": "Questions describe a regulated record type, an affected group, or a required notice. The right answer matches payment accounts to PCI DSS, health records to HIPAA, and student files to FERPA. Financial items separate SOX internal control reports from GLBA written customer security programs. Privacy items contrast GDPR breach notices and age-16 rules with CCPA opt-out rights. They also test COPPA's under-13 parental consent threshold.",
+    "guided_questions": [
+      {
+        "id": "S30021",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.3",
+        "term_id": "T3.3-041-M03",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A university registrar must obtain signed and dated written consent from a parent or eligible student before releasing personally identifiable details from academic files. Which regulation establishes this requirement?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "HIPAA",
+            "rationale": "This law protects the confidentiality, integrity, and availability of electronic health records handled by covered entities and business associates."
+          },
+          {
+            "id": "B",
+            "text": "COPPA",
+            "rationale": "This rule requires verifiable parental consent before collecting online personal records from children under age 13."
+          },
+          {
+            "id": "C",
+            "text": "FERPA",
+            "rationale": "This law requires signed and dated written consent before an educational institution discloses personally identifiable details from student education records."
+          },
+          {
+            "id": "D",
+            "text": "PCI DSS",
+            "rationale": "This industry standard sets technical and operational requirements for protecting payment account records."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S30022",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.3",
+        "term_id": "T3.3-039-M01",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A cloud hosting vendor handling European customer records discovers an unauthorized export of personal files from a client tenant. Under European privacy law, which action must this processor take first after becoming aware of the breach?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Delete the affected tenant records immediately",
+            "rationale": "Destroying records right away can erase forensic evidence and does not fulfill breach reporting duties."
+          },
+          {
+            "id": "B",
+            "text": "Notify the data controller without undue delay",
+            "rationale": "European privacy law obligates a processor to alert the controller promptly after becoming aware of a personal breach."
+          },
+          {
+            "id": "C",
+            "text": "Publish a public notice for affected customers",
+            "rationale": "Public outreach to individual customers is not the processor's primary statutory duty upon detecting a breach."
+          },
+          {
+            "id": "D",
+            "text": "Wait until an annual internal control audit ends",
+            "rationale": "Delaying disclosure until a yearly financial control review violates timely breach escalation duties."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-3.4-01",
+    "title": "Site considerations and platform diversity",
+    "domain": "3",
+    "objective": "3.4",
+    "covers": [
+      "T3.4-001",
+      "T3.4-002",
+      "T3.4-003",
+      "T3.4-004",
+      "T3.4-005",
+      "T3.4-006",
+      "T3.4-007"
+    ],
+    "summary": "Alternate recovery sites let an organization restore services when a primary facility fails. Each site type trades maintenance cost against recovery speed. Environmental controls and platform diversity further protect assets so one hazard or flaw cannot stop every system.",
+    "how_it_works": "A hot site is a fully operational offsite facility equipped with hardware, software, and continuously synchronized data. It can handle the full production workload right away, though it costs the most to run. A warm site is a partially equipped office with power, telecommunications, and some or all hardware and software. It costs more than a cold site because staff must buy and maintain equipment there. A cold site provides electrical and physical infrastructure without computer equipment in place. It is the least expensive option, yet acquiring and installing hardware takes substantial time. Across every location, environmental safeguards shield technology assets from hazards during normal and adverse events. Organizations also build heterogeneity across vendor platforms and hardware components to limit the blast radius of a single compromise. Virtualization techniques help teams deploy diverse operating systems and applications on shared infrastructure.",
+    "on_the_job": "A contingency planner selects a hot site for a real-time payment ledger that cannot pause during a storm. For an internal archive with looser recovery goals, the planner leases a cold site to control annual costs. Engineers also avoid buying every firewall and server from one vendor and use virtualization to separate varied operating systems.",
+    "how_the_exam_asks": "Questions describe recovery budgets, equipment readiness, or lead times and ask which alternate site fits best. A hot site keeps active synchronized gear, a warm site holds partial equipment, and a cold site offers empty space with power. Items on platform diversity connect varied vendors, hardware, and virtualization to reducing single-flaw impact.",
+    "guided_questions": [
+      {
+        "id": "S30023",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.4",
+        "term_id": "T3.4-002",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A leased building supplies power, cooling, and floor space for computing equipment, while teams wait to ship and install servers during an outage. Which alternate location type describes this facility?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Warm site",
+            "rationale": "A partially equipped office already holds some or all system hardware and telecommunications before a disruption begins."
+          },
+          {
+            "id": "B",
+            "text": "Cold site",
+            "rationale": "A backup facility with electrical and physical components but no computer equipment in place fits this profile."
+          },
+          {
+            "id": "C",
+            "text": "Hot site",
+            "rationale": "A fully operational offsite center keeps hardware, software, and synchronized data ready for immediate use."
+          },
+          {
+            "id": "D",
+            "text": "Cloud site",
+            "rationale": "Hosted remote computing relies on a provider platform rather than an empty leased computer room."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S30024",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.4",
+        "term_id": "T3.4-007",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "An architecture group wants to run several distinct operating systems and application stacks on shared servers so a single platform flaw harms fewer services. Which approach directly supports this heterogeneous rollout?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Cold facility leasing",
+            "rationale": "Leasing an unequipped backup room prepares space for later recovery rather than running varied workloads."
+          },
+          {
+            "id": "B",
+            "text": "Environmental controls",
+            "rationale": "Facility safeguards protect hardware against climate and physical hazards rather than diversifying software stacks."
+          },
+          {
+            "id": "C",
+            "text": "Virtualization techniques",
+            "rationale": "Hosting isolated guests lets teams deploy a mix of operating systems and applications across shared infrastructure."
+          },
+          {
+            "id": "D",
+            "text": "Single-vendor standardization",
+            "rationale": "Relying on one uniform software and hardware stack concentrates exposure to one exploit instead of reducing it."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-3.4-02",
+    "title": "Redundancy strategies, power, and capacity planning",
+    "domain": "3",
+    "objective": "3.4",
+    "covers": [
+      "T3.4-008",
+      "T3.4-009",
+      "T3.4-010",
+      "T3.4-011",
+      "T3.4-012",
+      "T3.4-013",
+      "T3.4-014",
+      "T3.4-015",
+      "T3.4-016",
+      "T3.4-027"
+    ],
+    "summary": "Redundancy keeps workloads running when traffic surges, servers crash, or utility power drops. Architects pair compute resilience with layered power safeguards from the server chassis to the building generator. Capacity planning ensures enough processing and network resources exist before demand spikes or threats strike.",
+    "how_it_works": "Load balancing spreads incoming network traffic across a pool of backend virtual machines or scale sets. Clustering groups servers so surviving nodes automatically take over workloads when a node fails. Autoscaling automatically adds or removes compute resources as application load rises and falls. High availability targets uptime of 99.999 percent or better, though its high setup and operating cost fits high-impact systems best. A multicloud design connects a local network to two or more cloud providers hosting services and data. For electrical resilience, a redundant power supply places a second unit inside a server to survive hardware faults, not utility outages. An uninterruptible power supply uses an internal battery to deliver short-term backup power when utility power stops. Gasoline or diesel generators take over to supply long-term backup electricity during extended outages. Surge suppressors, shielding, and earth grounding protect equipment from electrical spikes and electromagnetic pulse risks. Capacity planning systematically determines future resource needs so operations withstand threats that reduce processing, telecommunications, or support services.",
+    "on_the_job": "A systems engineer places web servers behind a load balancer and enables autoscaling for seasonal traffic spikes. Each database server includes dual power supplies plugged into battery backup racks wired to a diesel generator. Before launch, capacity planners model bandwidth and compute needs so a partial link loss does not halt operations.",
+    "how_the_exam_asks": "Questions contrast short-term battery protection, long-term fuel generators, and dual server power units. Look closely at which failure the scenario describes. Internal unit faults call for a redundant power supply, brief blackouts need a battery rack, and multi-day outages need a generator. Other items separate load balancing from clustering, autoscaling, and forward-looking capacity planning.",
+    "guided_questions": [
+      {
+        "id": "S30025",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.4",
+        "term_id": "T3.4-014",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A database chassis contains dual hot-swappable converter modules plugged into one wall circuit so a single module fault keeps the host running. Which hardware feature is installed in this server?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Diesel backup generator",
+            "rationale": "A fuel-driven generator supplies long-term electricity to a whole facility during extended utility outages."
+          },
+          {
+            "id": "B",
+            "text": "Network load balancer",
+            "rationale": "A traffic distributor spreads incoming client requests across backend servers instead of protecting against internal unit faults."
+          },
+          {
+            "id": "C",
+            "text": "Battery backup unit",
+            "rationale": "An external battery keeps equipment running briefly after utility electricity drops rather than replacing a failed internal unit."
+          },
+          {
+            "id": "D",
+            "text": "Redundant power supply",
+            "rationale": "Dual internal units keep a server operating through a single unit hardware failure, though utility outages still require external battery support."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S30026",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.4",
+        "term_id": "T3.4-027",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "rush",
+        "stem": "MSgt Rush asks an airman to forecast future processing, telecommunications, and support service needs so operations survive threats that reduce available infrastructure. Which practice is the airman carrying out?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Capacity planning",
+            "rationale": "Forecasting resource requirements ensures enough processing, telecommunications, and support services remain available when threats degrade infrastructure."
+          },
+          {
+            "id": "B",
+            "text": "Traffic balancing",
+            "rationale": "Distributing incoming network connections spreads active requests across servers rather than forecasting long-term resource needs."
+          },
+          {
+            "id": "C",
+            "text": "Failover clustering",
+            "rationale": "Grouping servers to assume a failed node's workload handles sudden hardware faults rather than sizing future infrastructure."
+          },
+          {
+            "id": "D",
+            "text": "Surge suppression",
+            "rationale": "Protecting circuits against electrical spikes defends hardware components rather than determining projected service requirements."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-3.4-03",
+    "title": "Storage redundancy and backups",
+    "domain": "3",
+    "objective": "3.4",
+    "covers": [
+      "T3.4-017-M01",
+      "T3.4-017-M02",
+      "T3.4-017-M03",
+      "T3.4-017-M04",
+      "T3.4-017-M05",
+      "T3.4-017-M06",
+      "T3.4-018",
+      "T3.4-019",
+      "T3.4-021"
+    ],
+    "summary": "Storage redundancy protects disks against hardware faults, while backups preserve historical copies for recovery. Different array levels balance speed against how many drive failures a volume can survive. Retention schedules, immutability, and routine restoration tests ensure archived files remain trustworthy when needed.",
+    "how_it_works": "RAID 0 stripes data across drives for speed without redundancy or fault tolerance. RAID 1 mirrors exact copies across paired disks, adding fault tolerance and faster reads while often slowing writes. RAID 5 distributes parity across all disks so an array survives a single drive failure without data loss. RAID 6 adds double parity protection so stored data survives any two storage device failures. RAID 10 mirrors a striped array onto a second identical set of striped disks. Beyond local arrays, data replication writes the same records to at least two separate locations. Backup and retention schedules depend on how critical the data is and how often it changes. Immutability locks records after creation so attackers or automated jobs cannot alter, delete, or overwrite older copies. Restoration testing checks stored backup copies on a defined schedule to verify media reliability and information integrity.",
+    "on_the_job": "A storage engineer builds a database volume on RAID 10 for performance and mirrors snapshots to a secondary site through replication. Backup administrators lock daily archives with immutability so ransomware cannot encrypt prior recovery points. Each month, the operations team restores sample archives to an isolated host to confirm the files are readable and intact.",
+    "how_the_exam_asks": "Questions compare RAID levels by drive failure tolerance, parity layout, or lack of redundancy. Expect RAID 0 to appear as the non-redundant trap, RAID 5 for one failed drive, and RAID 6 for two failed drives. Backup scenarios test why immutability stops tampering and why teams must test restorations to verify media and data integrity.",
+    "guided_questions": [
+      {
+        "id": "S30027",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.4",
+        "term_id": "T3.4-017-M03",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "An analytics cluster relies on parity across its drive chassis so critical tables stay intact if any two disks go offline before technicians swap either unit. Which volume layout provides that protection?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "RAID 0",
+            "rationale": "Disk striping spreads blocks across drives without parity or fault tolerance, so a single drive failure causes loss."
+          },
+          {
+            "id": "B",
+            "text": "RAID 1",
+            "rationale": "Disk mirroring writes an exact duplicate copy to a paired drive rather than using distributed parity protection."
+          },
+          {
+            "id": "C",
+            "text": "RAID 6",
+            "rationale": "Double parity placement lets the array absorb any two concurrent drive failures while keeping stored records intact."
+          },
+          {
+            "id": "D",
+            "text": "RAID 5",
+            "rationale": "Single distributed parity protects against only one failed drive before additional failures compromise the volume."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S30028",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.4",
+        "term_id": "T3.4-019",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "An archive vault seals every finished backup snapshot upon write so ransomware or stray scripts can neither change nor erase older versions. Which backup safeguard protects these snapshots?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Disk striping",
+            "rationale": "Spreading blocks across multiple drives increases throughput without preventing someone from changing or removing stored files."
+          },
+          {
+            "id": "B",
+            "text": "Storage immutability",
+            "rationale": "Locking records immediately after creation prevents alteration or deletion by ransomware or accidental overwrite jobs."
+          },
+          {
+            "id": "C",
+            "text": "Retention scheduling",
+            "rationale": "Setting how long archives are kept reflects criticality and update frequency rather than locking files against edits."
+          },
+          {
+            "id": "D",
+            "text": "Restoration validation",
+            "rationale": "Testing stored copies confirms media reliability and integrity during recovery instead of preventing changes at rest."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-3.4-04",
+    "title": "Continuity, disaster recovery, testing, and recovery metrics",
+    "domain": "3",
+    "objective": "3.4",
+    "covers": [
+      "T3.4-022",
+      "T3.4-023",
+      "T3.4-024",
+      "T3.4-025",
+      "T3.4-026",
+      "T3.4-028",
+      "T3.4-029",
+      "T3.4-030",
+      "T3.4-031"
+    ],
+    "summary": "Contingency plans define how an organization sustains business functions and restores technical systems after an emergency. Regular exercises and failover tests expose gaps before a real disruption hits. Recovery metrics translate mission priorities into clear targets for downtime, data loss, repair speed, and reliability.",
+    "how_it_works": "A business continuity plan focuses on sustaining mission and business processes during and after a disruption. A disaster recovery plan is system-focused and restores target applications, servers, or computer facilities at an alternate site. Failover switches operations automatically to a redundant or standby system when an active system fails. Organizations validate plans through tabletop reviews, simulations, parallel processing tests, and full-interrupt exercises. A simulation validates plan viability and staff readiness in a modeled emergency without halting live operations. Parallel testing runs recovery systems alongside production to verify processing without taking live services offline. Recovery time objective sets how long system components can stay in recovery before harming the mission and stays shorter than maximum tolerable downtime. Recovery point objective defines the point in time to which data must be restored based on tolerable data loss. Mean time to repair measures how long it takes to restore a component after a failure is detected. Mean time between failures tracks how long a workload runs without interruption before failing.",
+    "on_the_job": "A recovery team schedules a quarterly simulation to walk operators through failover checklists without disrupting live orders. For an annual validation, engineers run parallel processing at the alternate site and compare transaction outputs against production. After each drill, leaders review actual restoration times against the recovery time objective and update procedures where gaps appear.",
+    "how_the_exam_asks": "Questions pair a recovery requirement with the right plan, exercise method, or metric. Distinguish business continuity for mission processes from disaster recovery for IT infrastructure restoration. Metric questions test whether a scenario measures allowed downtime, tolerable data loss, elapsed repair duration, or average uptime between faults.",
+    "guided_questions": [
+      {
+        "id": "S30029",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.4",
+        "term_id": "T3.4-026",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "Executives assemble an enterprise strategy aimed at keeping customer billing, payroll, and shipping operations running when a regional emergency strikes. Which plan serves this enterprise-wide purpose?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Business continuity plan",
+            "rationale": "This strategy sustains core mission and business processes throughout an incident and afterward."
+          },
+          {
+            "id": "B",
+            "text": "Disaster recovery plan",
+            "rationale": "This document focuses specifically on restoring IT systems, applications, or computer facilities at an alternate site."
+          },
+          {
+            "id": "C",
+            "text": "Emergency simulation plan",
+            "rationale": "Running a simulated drill validates readiness and plan steps rather than serving as the overarching operational strategy."
+          },
+          {
+            "id": "D",
+            "text": "Automated failover plan",
+            "rationale": "Switching traffic automatically to a standby system addresses technical cutover rather than full mission workflows."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S30030",
+        "bank": "learning",
+        "domain": "3",
+        "objective": "3.4",
+        "term_id": "T3.4-029",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A retail accounting group determines that its order database can absorb at most fifteen minutes of lost transactions after a sudden crash before causing unacceptable financial harm. Which target defines this loss tolerance?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Recovery time objective (RTO)",
+            "rationale": "This metric caps how long system components may stay in recovery before mission operations suffer."
+          },
+          {
+            "id": "B",
+            "text": "Mean time to repair (MTTR)",
+            "rationale": "This reliability figure measures the elapsed time required to restore a component after a fault is detected."
+          },
+          {
+            "id": "C",
+            "text": "Mean time between failures (MTBF)",
+            "rationale": "This figure tracks the average operating span a workload runs without interruption before a fault happens."
+          },
+          {
+            "id": "D",
+            "text": "Recovery point objective (RPO)",
+            "rationale": "This metric defines the point in time to which records must be restored based on tolerable data loss."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  }
+]

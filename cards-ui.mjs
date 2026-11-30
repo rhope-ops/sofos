@@ -8,6 +8,7 @@ import { el } from './setup-ui.mjs';
 import { deriveDecks } from './flashcards.mjs';
 import { shuffleList } from './presentation.mjs';
 import { loadGlossary } from './data-load.mjs';
+import { loadSavedCards } from './storage.mjs';
 import { navigate } from './nav.mjs';
 
 // Render the deck selection grid when no deck is currently open.
@@ -132,7 +133,17 @@ function renderCardStage(container, deck, onBack) {
 export async function renderCardsScreen(container, ctx = {}) {
   container.innerHTML = '';
   const glossary = await loadGlossary();
-  const decks = deriveDecks(glossary);
+  const saved = loadSavedCards();
+  const savedDeck = {
+    id: 'saved',
+    title: 'Saved Cards',
+    description: saved.length
+      ? 'Questions you saved during study quizzes.'
+      : 'Use the Save icon on any quiz question to add cards here.',
+    cards: saved,
+  };
+  const derived = deriveDecks(glossary);
+  const decks = saved.length ? [savedDeck, ...derived] : [...derived, savedDeck];
 
   // Open a specific deck in the stage view.
   function openDeck(deck) {

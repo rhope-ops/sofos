@@ -50,3 +50,50 @@ export function isFlagged(id) {
 export function getFlaggedIds() {
   return loadFlags();
 }
+
+/** Load the map of structured flag details keyed by item ID. */
+export function loadAllFlagDetails() {
+  const raw = loadJson(KEYS.flagDetails, {});
+  return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+}
+
+/** Return saved flag detail ({ questionFlag, answerIds, note, updatedAt }) for an item ID, or null. */
+export function getFlagDetail(id) {
+  const cleanId = String(id || '').trim();
+  if (!cleanId) return null;
+  const all = loadAllFlagDetails();
+  return all[cleanId] || null;
+}
+
+/** Save structured flag details for an item ID and ensure the ID is in the flagged list. */
+export function saveFlagDetail(id, detail = {}) {
+  const cleanId = String(id || '').trim();
+  if (!cleanId) return null;
+  const list = loadFlags();
+  if (!list.includes(cleanId)) {
+    list.push(cleanId);
+    saveJson(KEYS.flags, list);
+  }
+  const all = loadAllFlagDetails();
+  const record = {
+    questionFlag: Boolean(detail.questionFlag),
+    answerIds: Array.isArray(detail.answerIds) ? detail.answerIds.map(String) : [],
+    note: String(detail.note || '').trim().slice(0, 2000),
+    updatedAt: Date.now(),
+  };
+  all[cleanId] = record;
+  saveJson(KEYS.flagDetails, all);
+  return record;
+}
+
+/** Remove an item ID from both the flagged list and structured flag details. */
+export function clearFlagDetail(id) {
+  const cleanId = String(id || '').trim();
+  if (!cleanId) return false;
+  const list = loadFlags().filter((x) => x !== cleanId);
+  saveJson(KEYS.flags, list);
+  const all = loadAllFlagDetails();
+  delete all[cleanId];
+  saveJson(KEYS.flagDetails, all);
+  return true;
+}

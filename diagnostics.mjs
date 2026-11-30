@@ -50,6 +50,7 @@ export async function buildDiagnostics() {
     offlineStatus: { ...state.offlineStatus },
     caches: cachedNames,
     storageBytes: measureStorageKeys(),
+    flagDetails: loadJson(KEYS.flagDetails, {}),
     generatedAt: new Date().toISOString(),
   };
 }

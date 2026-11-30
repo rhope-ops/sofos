@@ -6,8 +6,8 @@
 
 import { state, setState } from './app-state.mjs';
 import { getSettings, saveSettings, applyTheme } from './settings.mjs';
-import { recordStat, saveSession, clearSession, exportAllState, importAllState } from './storage.mjs';
-import { toggleFlag, isFlagged } from './flags.mjs';
+import { recordStat, saveSession, clearSession, exportAllState, importAllState, isCardSaved, toggleSavedCard } from './storage.mjs';
+import { toggleFlag, isFlagged, getFlagDetail, saveFlagDetail, clearFlagDetail } from './flags.mjs';
 import { navigate } from './nav.mjs';
 import { downloadDiagnostics } from './diagnostics.mjs';
 import { computeReadiness } from './readiness.mjs';
@@ -17,7 +17,6 @@ import { getCurrentQuizItem, advanceQuizHint, submitQuizAnswer, moveQuizIndex, f
 import { installStudyKeys } from './study-ui.mjs';
 import { renderPbq } from './pbq.mjs';
 import { renderExhibit } from './exhibit.mjs';
-import { applyHardnessCard } from './hardness.mjs';
 import { createTelemetrySession } from './telemetry.mjs';
 import { el } from './setup-ui.mjs';
 
@@ -258,7 +257,144 @@ export function renderModeScreen(container) {
   container.appendChild(sec);
 }
 
+const SAVE_SVG = '<svg class="save-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="save-ribbon" d="M6 3h12v18l-6-4-6 4z"/></svg>';
 const FLAG_SVG = '<svg class="flag-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18"/><path class="flag-cloth" d="M5 4h13l-2.5 4.5L18 13H5z"/></svg>';
+
+// Show a brief centered bottom toast (auto-clears after 2.2s).
+let toastTimer = null;
+function showSaveToast(message) {
+  if (typeof document === 'undefined') return;
+  let toast = document.getElementById('sofos-save-toast');
+  if (!toast) {
+    toast = el('div', 'save-toast');
+    toast.id = 'sofos-save-toast';
+    toast.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML = '';
+  toast.appendChild(el('span', 'tag', message));
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 2200);
+}
+
+// Convert a quiz item into a Saved Cards flashcard { id, front, back, domain, objective }.
+function itemToSavedCard(item) {
+  const keySet = new Set(Array.isArray(item.key) ? item.key.map(String) : [String(item.key || '')]);
+  let back = '';
+  if (Array.isArray(item.answers) && item.answers.length) {
+    const rights = item.answers.filter((a) => keySet.has(String(a.id)));
+    back = rights.map((a) => (a.rationale ? `${a.text} — ${a.rationale}` : a.text)).join('\n\n');
+  } else if (item.rationales && typeof item.rationales === 'object') {
+    back = Object.values(item.rationales).join(' ');
+  }
+  return {
+    id: item.id,
+    front: item.stem,
+    back: back || `Review objective ${item.objective || 'SY0-801'}.`,
+    domain: item.domain,
+    objective: item.objective || null,
+  };
+}
+
+// Open the ICF-style Flag Question modal dialog so the learner can mark issues and add a note.
+function openFlagDialog(item, onUpdated) {
+  const dlg = typeof document !== 'undefined' ? document.getElementById('dialog') : null;
+  if (!dlg || typeof dlg.showModal !== 'function') {
+    toggleFlag(item.id);
+    onUpdated();
+    return;
+  }
+  const existing = getFlagDetail(item.id);
+  const flaggedNow = isFlagged(item.id);
+  const oldAns = new Set(existing?.answerIds || []);
+  dlg.innerHTML = '';
+
+  const head = el('div', 'dialog-head');
+  const title = el('h2', '', 'Flag Question');
+  title.id = 'dialog-title';
+  const closeBtn = el('button', 'small dialog-close', 'Close');
+  closeBtn.type = 'button';
+  closeBtn.addEventListener('click', () => dlg.close());
+  head.append(title, closeBtn);
+  dlg.appendChild(head);
+
+  const form = document.createElement('form');
+  form.className = 'flag-dialog-form';
+  form.appendChild(el('p', 'muted', 'Select the question or answers to flag. Notes stay on this device.'));
+  form.appendChild(el('p', 'sofos-body', item.stem));
+
+  const qRow = el('label', 'card row');
+  const qChk = document.createElement('input');
+  qChk.type = 'checkbox';
+  qChk.checked = existing ? Boolean(existing.questionFlag) : true;
+  qRow.append(qChk, el('span', '', 'Question'));
+  form.appendChild(qRow);
+
+  const ansChecks = [];
+  if (Array.isArray(item.answers)) {
+    item.answers.forEach((a) => {
+      const aRow = el('label', 'card row');
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.value = String(a.id);
+      chk.checked = oldAns.has(String(a.id));
+      aRow.append(chk, el('span', '', a.text));
+      form.appendChild(aRow);
+      ansChecks.push(chk);
+    });
+  }
+
+  const noteLbl = el('label', 'field', 'Optional note');
+  const noteInput = document.createElement('textarea');
+  noteInput.maxLength = 2000;
+  noteInput.placeholder = 'Describe what looks wrong or unclear...';
+  noteInput.value = existing?.note || '';
+  noteLbl.appendChild(noteInput);
+  form.appendChild(noteLbl);
+
+  const errEl = el('p', 'status', '');
+  errEl.setAttribute('role', 'status');
+  form.appendChild(errEl);
+
+  const actions = el('div', 'actions');
+  const saveBtn = el('button', 'primary', 'Save flag');
+  saveBtn.type = 'submit';
+  actions.appendChild(saveBtn);
+
+  if (flaggedNow || existing) {
+    const clearBtn = el('button', 'danger', 'Clear flag');
+    clearBtn.type = 'button';
+    clearBtn.addEventListener('click', () => {
+      clearFlagDetail(item.id);
+      dlg.close();
+      showSaveToast('Flag cleared');
+      onUpdated();
+    });
+    actions.appendChild(clearBtn);
+  }
+  form.appendChild(actions);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const checkedAns = ansChecks.filter((c) => c.checked).map((c) => c.value);
+    if (!qChk.checked && checkedAns.length === 0 && !noteInput.value.trim()) {
+      errEl.textContent = 'Select Question, an answer, or enter a note.';
+      return;
+    }
+    saveFlagDetail(item.id, {
+      questionFlag: qChk.checked,
+      answerIds: checkedAns,
+      note: noteInput.value,
+    });
+    dlg.close();
+    showSaveToast('Flag saved');
+    onUpdated();
+  });
+
+  dlg.appendChild(form);
+  dlg.showModal();
+}
 
 // Safely highlight matching key terms inline in a stem using <mark> elements.
 function appendHighlightedStem(stemEl, text, terms) {
@@ -295,10 +431,26 @@ function getVisibleKeyTerms(item) {
   return raw.filter((t) => typeof t === 'string' && t.trim().length >= 2 && !/^(T\d+\.\d+|Objective\s)/i.test(t.trim()));
 }
 
-// Build the bottom answer tools row inside .q-sheet: [Key Terms N ▾] + [Flag pennant].
-function buildAnswerToolsRow(item, onFlag) {
+// Build the bottom answer tools row inside .q-sheet: [Save bookmark] | [Key Terms N ▾] | [Flag pennant].
+function buildAnswerToolsRow(item, onUpdated) {
   const terms = getVisibleKeyTerms(item);
   const row = el('div', terms.length ? 'source-row' : 'source-row no-terms');
+
+  const saved = isCardSaved(item.id);
+  const saveBtn = el('button', 'save-btn');
+  saveBtn.type = 'button';
+  saveBtn.setAttribute('aria-label', saved ? 'Remove from Saved Cards' : 'Save as flashcard');
+  saveBtn.setAttribute('aria-pressed', String(saved));
+  saveBtn.title = saved ? 'Remove from Saved Cards' : 'Save as flashcard';
+  saveBtn.innerHTML = SAVE_SVG;
+  saveBtn.addEventListener('click', () => {
+    const nowSaved = toggleSavedCard(itemToSavedCard(item));
+    saveBtn.setAttribute('aria-pressed', String(nowSaved));
+    saveBtn.setAttribute('aria-label', nowSaved ? 'Remove from Saved Cards' : 'Save as flashcard');
+    saveBtn.title = nowSaved ? 'Remove from Saved Cards' : 'Save as flashcard';
+    showSaveToast(nowSaved ? 'Saved to Saved Cards' : 'Removed from Saved Cards');
+  });
+  row.appendChild(saveBtn);
 
   if (terms.length) {
     const drop = el('div', 'drop drop-terms');
@@ -333,10 +485,11 @@ function buildAnswerToolsRow(item, onFlag) {
   const flagged = isFlagged(item.id);
   const flagBtn = el('button', 'flag-btn');
   flagBtn.type = 'button';
-  flagBtn.setAttribute('aria-label', flagged ? 'Unflag question' : 'Flag question');
+  flagBtn.setAttribute('aria-label', flagged ? 'Edit question flag' : 'Flag question');
   flagBtn.setAttribute('aria-pressed', String(flagged));
+  flagBtn.title = flagged ? 'Edit question flag' : 'Flag question';
   flagBtn.innerHTML = FLAG_SVG;
-  flagBtn.addEventListener('click', onFlag);
+  flagBtn.addEventListener('click', () => openFlagDialog(item, onUpdated));
   row.appendChild(flagBtn);
   return row;
 }
@@ -490,11 +643,6 @@ function buildQuizCard(session, item, pres, selectedSet, settings, callbacks, re
     renderExhibit(exWrap, item.exhibit, { mode: 'quiz' });
     card.appendChild(exWrap);
   }
-  applyHardnessCard(card, item, {
-    mode: 'quiz',
-    answered: Boolean(result),
-    preference: settings.hardnessDisplay || 'after'
-  });
 
   const body = el('div', 'sofos-answer-body');
   card.appendChild(body);
@@ -538,7 +686,7 @@ function buildQuizCard(session, item, pres, selectedSet, settings, callbacks, re
       sr.setAttribute('role', 'status');
       card.appendChild(sr);
     }
-    card.appendChild(buildAnswerToolsRow(item, callbacks.onFlag));
+    card.appendChild(buildAnswerToolsRow(item, rerender));
   }
   return { card, pbqCtrl };
 }
@@ -867,13 +1015,6 @@ export function renderSettingsScreen(container) {
     applyTheme(nextTheme);
   });
   displayPanel.appendChild(themeToggle);
-
-  displayPanel.appendChild(buildSelectControl(
-    'Hardness badge display',
-    ['after', 'always', 'off'],
-    settings.hardnessDisplay || 'after',
-    (val) => saveSettings({ hardnessDisplay: val })
-  ));
   sec.appendChild(displayPanel);
 
   const privacyPanel = el('section', 'panel');
