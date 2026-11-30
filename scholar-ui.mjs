@@ -8,6 +8,7 @@
 import { el } from './setup-ui.mjs';
 import { SCHOLAR_SECTIONS, scoreGuidedQuestion } from './scholar.mjs';
 import { renderPictureSvg } from './pictures.mjs';
+import { renderExhibit } from './exhibit.mjs';
 import { presentItem } from './presentation.mjs';
 
 /**
@@ -41,6 +42,11 @@ function buildGuidedQuestionCard(item, index) {
   const card = el('div', 'sofos-card sofos-guided-card');
   card.appendChild(el('span', 'sofos-badge', `Guided Check ${index + 1} · Not recorded in stats`));
   card.appendChild(el('p', 'sofos-stem', item.stem));
+  if (item.exhibit) {
+    const exWrap = el('div', 'sofos-exhibit-wrap');
+    renderExhibit(exWrap, item.exhibit, { mode: 'scholar' });
+    card.appendChild(exWrap);
+  }
 
   const feedback = el('div', 'sofos-feedback');
   const pres = presentItem(item, `guided-${item.id}`);
@@ -92,12 +98,18 @@ export function buildScholarGuideDetail(guide, callbacks = {}) {
   }
 
   if (guide.picture) {
-    const fig = el('figure', 'sofos-scholar-picture');
-    const svg = renderPictureSvg(guide.picture);
-    if (svg) {
-      fig.appendChild(svg);
+    if (guide.picture.kind) {
+      const picWrap = el('div', 'sofos-scholar-picture');
+      renderExhibit(picWrap, guide.picture, { mode: 'scholar' });
+      article.appendChild(picWrap);
+    } else {
+      const fig = el('figure', 'sofos-scholar-picture');
+      const svg = renderPictureSvg(guide.picture);
+      if (svg) {
+        fig.appendChild(svg);
+      }
+      article.appendChild(fig);
     }
-    article.appendChild(fig);
   }
 
   if (Array.isArray(guide.guided_questions) && guide.guided_questions.length) {

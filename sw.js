@@ -7,7 +7,7 @@ const ASSETS = 'sofos-assets-1';
 const RELEASE = 'sofos-release-1';
 const FLAT_NAME_RE = /^[\w.-]+$/;
 const SHARD_RE = /^(?:bank-[LT]-D[1-5]|glossary|scholar-D[1-5])\.json$/;
-const CORE_PRECACHE = ['./', './index.html', './styles.css', './manifest.json'];
+const CORE_PRECACHE = ['./', './index.html', './styles.css', './manifest.json', './sofos-emblem-full.svg'];
 const DEFAULT_SHARDS = [
   'bank-L-D1.json', 'bank-L-D2.json', 'bank-L-D3.json', 'bank-L-D4.json', 'bank-L-D5.json',
   'bank-T-D1.json', 'bank-T-D2.json', 'bank-T-D3.json', 'bank-T-D4.json', 'bank-T-D5.json',

@@ -1,1 +1,2351 @@
-[]
+[
+  {
+    "id": "SG-4.1-01",
+    "title": "Core mitigating controls and deception technology",
+    "domain": "4",
+    "objective": "4.1",
+    "covers": [
+      "T4.1-001",
+      "T4.1-002",
+      "T4.1-003",
+      "T4.1-004",
+      "T4.1-005",
+      "T4.1-006",
+      "T4.1-007",
+      "T4.1-008",
+      "T4.1-009",
+      "T4.1-010"
+    ],
+    "summary": "Core mitigating controls reduce the attack surface and limit how far an intruder can move. Teams combine segmentation, access controls, hardening, and sandboxing to protect daily operations. Deception tools and continuous monitoring then expose intruders early when they probe internal assets.",
+    "how_it_works": "Segmentation divides networks physically with separate switches or logically through virtual local area network rules. Access controls evaluate each request and grant or deny use of data and processing services. Hardening removes ways to attack a host by patching flaws and turning off nonessential services. Sandboxing runs software inside a controlled space that limits the actions a program can take. Deception technology plants decoys that attract adversaries and pull attacks away from real systems. A honeypot is a single decoy server or resource, while a honeynet links several decoys into a simulated network. A honeyfile is a planted document meant to mislead an intruder and reveal file access. A honeytoken is a false credential or token placed to catch unauthorized use. A canary account is a dormant directory account where any sign-in attempt raises an alert. Monitoring and alerting continually check system status to spot changes from expected performance and notify defenders.",
+    "on_the_job": "An engineer places finance servers on a separate virtual LAN and turns off unused ports before launch. The security team runs untrusted email attachments inside a sandbox before letting staff open them. Defenders also plant a dormant canary account and a decoy payroll honeyfile on a monitored share. When an intruder tests that account at night, the alerting platform flags the sign-in right away.",
+    "how_the_exam_asks": "Questions describe a defensive goal and ask which baseline control or deception artifact fits best. Match each cue to its role, such as disabling services for hardening or isolating untrusted code for sandboxing. Watch the scale of deception tools: a honeypot is one decoy system, a honeynet is a decoy network, a honeyfile is a fake file, and a honeytoken or canary account tracks stolen credentials.",
+    "guided_questions": [
+      {
+        "id": "S40001",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.1",
+        "term_id": "T4.1-003",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A systems engineer prepares a new database host by applying security updates and disabling unneeded background daemons. Which foundational practice describes these steps?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "System hardening",
+            "rationale": "Patching vulnerabilities and turning off nonessential services reduces ways an intruder can attack a host."
+          },
+          {
+            "id": "B",
+            "text": "Network segmentation",
+            "rationale": "Separating traffic across switches or virtual LANs isolates zones rather than removing unneeded services from a host."
+          },
+          {
+            "id": "C",
+            "text": "Application sandboxing",
+            "rationale": "Running code inside a restricted container limits its actions rather than removing unused host services and flaws."
+          },
+          {
+            "id": "D",
+            "text": "Continuous monitoring",
+            "rationale": "Continually checking host status detects changes from expected baselines rather than removing unneeded services up front."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40002",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.1",
+        "term_id": "T4.1-009",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A defense team creates an unused administrative identity in the enterprise directory so that any authentication event raises an immediate intrusion alarm. Which deception control is the team deploying?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Honeynet cluster",
+            "rationale": "A multi-host decoy network attracts intruders to fake servers rather than watching for logins to an unused identity."
+          },
+          {
+            "id": "B",
+            "text": "Application sandbox",
+            "rationale": "A restricted execution environment limits what untrusted software can do rather than alerting on unauthorized directory logins."
+          },
+          {
+            "id": "C",
+            "text": "Canary account",
+            "rationale": "This dormant deception identity triggers an immediate alert whenever any login attempt occurs against it."
+          },
+          {
+            "id": "D",
+            "text": "Decoy honeyfile",
+            "rationale": "A fabricated file placed on a shared folder detects unauthorized document access rather than directory login attempts."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.1-02",
+    "title": "Network intrusion prevention, firewalls, and access control",
+    "domain": "4",
+    "objective": "4.1",
+    "covers": [
+      "T4.1-014",
+      "T4.1-015",
+      "T4.1-016",
+      "T4.1-017",
+      "T4.1-018",
+      "T4.1-019",
+      "T4.1-020",
+      "T4.1-021",
+      "T4.1-028",
+      "T4.1-029",
+      "T4.1-030"
+    ],
+    "summary": "Network defenses watch traffic, block unwanted flows, and verify every device before granting LAN access. Intrusion sensors cover wired segments, individual hosts, and wireless bands. Firewalls and network access controls enforce policy rules from packet headers up to web payloads and endpoint health.",
+    "how_it_works": "A network-based intrusion detection or prevention system watches traffic on network segments and stops suspicious protocol activity. A host-based intrusion system checks events inside a single endpoint, while a wireless intrusion prevention system inspects radio frames for wireless protocol abuse. Rule-based firewalls block all inbound and outbound traffic that policy does not expressly allow. Rate-limiting requests throttles or redirects traffic when incoming bursts exceed a rule threshold. Layer 4 packet filters check headers without reading packet content, while Layer 7 application firewalls inspect application traffic. A web application firewall sits in front of a web server to catch site exploits, and a unified threat management appliance combines firewalling, malware defense, and probe blocking in one box. Network access control verifies devices before full admission. Captive portals limit voluntary guest connections until users meet access terms. IEEE 802.1X provides port-based authentication on wired and wireless networks using an authentication server. Endpoint posture checks verify device health alongside credentials and place failing hosts into a limited zone for remediation.",
+    "on_the_job": "A campus team deploys 802.1X on office switches and a captive portal on the visitor wireless network. At the perimeter, a web application firewall protects the public portal while rate limits curb automated request floods. When a remote laptop logs in with missing updates, posture checks restrict it to a repair segment until patches finish.",
+    "how_the_exam_asks": "Questions present a traffic problem, sensor placement, or network admission failure and ask which control solves it. Distinguish sensor scope across network segments, individual hosts, and wireless frames. Separate Layer 4 header filtering from Layer 7 content inspection, and remember that failing a posture check leads to limited remediation access rather than full admission.",
+    "guided_questions": [
+      {
+        "id": "S40003",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.1",
+        "term_id": "T4.1-018",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A retail organization wants a dedicated control placed ahead of its public storefront portal to inspect incoming site requests and catch exploit attempts. Which device fits this role?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Wireless intrusion sensor",
+            "rationale": "A wireless sensor inspects radio frames for wireless protocol abuse rather than inspecting site requests ahead of a server."
+          },
+          {
+            "id": "B",
+            "text": "Web application firewall",
+            "rationale": "This specialized firewall sits in front of a web server to detect exploits targeting site traffic."
+          },
+          {
+            "id": "C",
+            "text": "Captive access portal",
+            "rationale": "A guest sign-in gateway holds connections until enrollment steps finish rather than inspecting site payloads for exploits."
+          },
+          {
+            "id": "D",
+            "text": "Unified threat appliance",
+            "rationale": "An all-in-one perimeter appliance bundles broad malware and probe defenses rather than acting as a dedicated front-end site inspector."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40004",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.1",
+        "term_id": "T4.1-030",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A traveling contractor authenticates properly at a branch office, but the admission sensor finds that host encryption and antivirus definitions are out of date. How should a posture-aware access controller handle this device?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Grant full production reachability with extra logging",
+            "rationale": "Full production reach exposes sensitive systems to an unpatched endpoint instead of restricting it until fixes finish."
+          },
+          {
+            "id": "B",
+            "text": "Throttle outbound bandwidth until peak hours finish",
+            "rationale": "Throttling traffic slows high request volumes rather than isolating an endpoint that fails compliance checks."
+          },
+          {
+            "id": "C",
+            "text": "Redirect browser sessions to an external guest page",
+            "rationale": "Guest sign-in pages serve unauthenticated visitors rather than guiding a verified corporate host through patch repair."
+          },
+          {
+            "id": "D",
+            "text": "Provide limited internal reach for remediation work",
+            "rationale": "When an endpoint fails a health check, network access control restricts it to a limited zone for remediation."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.1-03",
+    "title": "Endpoint, mobile, content filtering, and OS security",
+    "domain": "4",
+    "objective": "4.1",
+    "covers": [
+      "T4.1-011",
+      "T4.1-012",
+      "T4.1-013",
+      "T4.1-022",
+      "T4.1-023",
+      "T4.1-024",
+      "T4.1-025",
+      "T4.1-026",
+      "T4.1-027",
+      "T4.1-040",
+      "T4.1-041"
+    ],
+    "summary": "Endpoint and operating system controls protect laptops, servers, and mobile devices wherever staff work. Organizations control software execution, filter web content, stop data leaks, and detect active threats. Central policy tools and kernel controls keep host settings consistent at scale.",
+    "how_it_works": "Mobile device management administers smartphones, tablets, laptops, and desktops from one console. Allow lists name only the applications and components authorized to run, while block lists deny programs or hosts previously linked to malicious activity. Data loss prevention monitors and protects sensitive records in use on endpoints, in motion across networks, and at rest in storage. Agent-based content filtering checks web access by site category directly on managed devices, while a centralized proxy mediates traffic between clients and remote servers. Antivirus monitors hosts to identify and contain major malware types and works best with current signatures. Endpoint detection and response gives analysts near real-time, actionable alerts for advanced attacks on hosts. Extended detection and response coordinates detection, investigation, and response across endpoints, identities, email, and applications. Group Policy centrally manages operating system, application, and account settings on Windows fleets. Security-enhanced Linux enforces mandatory access control in the kernel to isolate processes and Linux containers.",
+    "on_the_job": "An operations team enrolls field tablets in mobile device management and locks office kiosks with an application allow list. Workstations run an endpoint detection agent plus category-based web filtering so rules stay active during travel. Windows administrators push baseline settings with Group Policy while Linux engineers enforce Security-enhanced Linux around container workloads.",
+    "how_the_exam_asks": "Questions contrast endpoint tools that sound similar and ask which one matches a clear operational need. Tell allow lists apart from block lists, and distinguish endpoint-only EDR from cross-domain XDR that links email, identity, and applications. Remember that Group Policy targets Windows configuration while Security-enhanced Linux adds mandatory access control for Linux hosts and containers.",
+    "guided_questions": [
+      {
+        "id": "S40005",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.1",
+        "term_id": "T4.1-012",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A clinic locks down lobby kiosks so only approved binaries from a verified inventory can execute. Which endpoint control enforces this restriction?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Centralized web proxy",
+            "rationale": "A forward intermediary mediates client traffic to remote servers rather than governing which binaries can run locally."
+          },
+          {
+            "id": "B",
+            "text": "Malware signature filter",
+            "rationale": "Signature scanning checks files against known threat patterns rather than permitting only pre-approved programs to start."
+          },
+          {
+            "id": "C",
+            "text": "Application allow list",
+            "rationale": "This control restricts execution to applications and components specifically authorized for use in the organization."
+          },
+          {
+            "id": "D",
+            "text": "Known-bad block list",
+            "rationale": "Denying previously identified malicious items blocks known threats rather than permitting only a pre-approved inventory."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40006",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.1",
+        "term_id": "T4.1-041",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A platform team runs multi-tenant containers on a server host and needs kernel-level process confinement that enforces system-wide labels on each workload. Which operating system control meets this requirement?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Security-enhanced Linux",
+            "rationale": "This mandatory access control kernel mechanism provides stronger process confinement and isolation for containers."
+          },
+          {
+            "id": "B",
+            "text": "Windows Group Policy",
+            "rationale": "Centralized domain configuration manages workstation and account settings rather than enforcing kernel-level container confinement."
+          },
+          {
+            "id": "C",
+            "text": "Mobile device management",
+            "rationale": "Fleet administration enforces configuration rules on phones and laptops rather than providing kernel-level container confinement."
+          },
+          {
+            "id": "D",
+            "text": "Signature-based antivirus",
+            "rationale": "Malware scanning detects and contains malicious code patterns rather than enforcing kernel-level mandatory access boundaries."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.1-04",
+    "title": "Repository, application, and email security",
+    "domain": "4",
+    "objective": "4.1",
+    "covers": [
+      "T4.1-031",
+      "T4.1-032",
+      "T4.1-033",
+      "T4.1-034",
+      "T4.1-035",
+      "T4.1-036",
+      "T4.1-037",
+      "T4.1-038",
+      "T4.1-039"
+    ],
+    "summary": "Software delivery and email channels both rely on strong verification to stop tampering and impersonation. Development teams scan repositories, inspect code, validate inputs, protect session cookies, and sign releases. Messaging teams publish DNS authentication records so receivers trust legitimate mail and reject spoofed senders.",
+    "how_it_works": "Secrets scanning inspects repository commit history across branches to catch hardcoded keys and passwords before exposure. Input validation defines what formats an application accepts and rejects values outside those rules. Secure cookies tell a browser to send a session cookie only over an encrypted channel. Static code analysis reviews source code before execution to uncover security weaknesses. Code signing attaches a digital signature to software so recipients verify both data integrity and publisher authenticity. Sender Policy Framework lets a domain publish a DNS record listing which mail hosts are authorized to send for it. DomainKeys Identified Mail adds a cryptographic signature so the signing domain claims responsibility for a message. Domain-based Message Authentication, Reporting, and Conformance expresses domain rules for validation, message handling, and receiver reports. Brand Indicators for Message Identification lets mail clients show a verified brand logo next to properly authenticated mail.",
+    "on_the_job": "A software team enables repository secrets scanning and static code analysis in its build pipeline before signing each release package. Web engineers enforce allowlist input validation on intake forms and set the Secure flag on every session cookie. Meanwhile, messaging engineers publish SPF, DKIM, DMARC, and BIMI records in DNS for example.com to stop domain spoofing.",
+    "how_the_exam_asks": "Questions often group email standards together and test which DNS record performs each job. Match SPF to authorized sending hosts, DKIM to cryptographic signing, DMARC to disposition and reporting policy, and BIMI to brand logos after authentication passes. For software delivery, separate finding flaws in source code with static analysis from proving installer integrity and publisher origin with code signing.",
+    "guided_questions": [
+      {
+        "id": "S40007",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.1",
+        "term_id": "T4.1-033",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "An engineering team configures a portal session token so that browsers transmit it only across encrypted connections and withhold it on plaintext links. Which browser protection achieves this behavior?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Static code analysis",
+            "rationale": "Reviewing source files before release uncovers coding weaknesses rather than controlling how browsers transmit session state."
+          },
+          {
+            "id": "B",
+            "text": "Input allowlist check",
+            "rationale": "Checking submitted fields against accepted formats blocks malformed requests rather than restricting browser transport channels."
+          },
+          {
+            "id": "C",
+            "text": "Installer code signing",
+            "rationale": "Signing release binaries proves publisher identity and file integrity rather than restricting how browsers send session state."
+          },
+          {
+            "id": "D",
+            "text": "Secure cookie flag",
+            "rationale": "This attribute directs a browser to send the stored session item only over an encrypted channel."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40008",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.1",
+        "term_id": "T4.1-036",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A messaging team for example.com already publishes authorized outbound relays and attaches cryptographic signatures, and now wants receiving servers to apply domain rules for validation, message disposition, and aggregate reporting. Which email standard provides this capability?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "SPF authorization record",
+            "rationale": "Listing authorized sending hosts tells receivers which outbound relays are permitted rather than defining handling and reporting rules."
+          },
+          {
+            "id": "B",
+            "text": "DMARC conformance record",
+            "rationale": "This framework lets a domain express policies for message validation, disposition of failing mail, and receiver reporting."
+          },
+          {
+            "id": "C",
+            "text": "DKIM cryptographic header",
+            "rationale": "Attaching a cryptographic header binds a signing domain to a message rather than publishing disposition and feedback rules."
+          },
+          {
+            "id": "D",
+            "text": "BIMI brand-logo indicator",
+            "rationale": "Publishing a verified logo lets mail clients display a brand mark after checks pass rather than setting failure handling."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.2-01",
+    "title": "Hardware, software, and data asset management life cycle",
+    "domain": "4",
+    "objective": "4.2",
+    "covers": [
+      "T4.2-001",
+      "T4.2-003",
+      "T4.2-004",
+      "T4.2-005",
+      "T4.2-006"
+    ],
+    "summary": "Asset management governs hardware, software, services, and data across every stage of operation. Control starts during acquisition and continues through ownership assignment and active tracking. Consistent life cycle records prevent untracked gear and protect data on retired media.",
+    "how_it_works": "The asset management life cycle tracks systems, hardware, software, services, and data from planning through retirement. During acquisition and procurement, organizations place security requirements and criteria directly into vendor contracts. They use standardized or tailored contract language to make those terms binding. Assignment and accounting name responsible individuals for each component so every device gets proper administration. Monitoring and asset tracking keep the component inventory accurate, complete, and free of duplicate entries. Location technologies also confirm that critical equipment, vehicles, and components stay in authorized places. Disposal and decommissioning use media sanitization so stored records cannot be recovered. Teams sanitize media prior to disposal, release outside organizational control, or internal reuse.",
+    "on_the_job": "An operations team buys branch servers with hardening terms written into the purchase contract. On delivery, technicians enter each serial number once in the inventory and name a custodian. Location tags alert staff if a test rig leaves the locked lab. Before retired drives leave for recycling, staff run verified media sanitization.",
+    "how_the_exam_asks": "Questions trace an asset through one life cycle stage and ask which control applies. Contract language points to acquisition, while named custodians point to assignment and accounting. Location checks and deduplicated lists signal monitoring and asset tracking. Scenarios with retired, transferred, or reused drives test whether sanitization happens before release.",
+    "guided_questions": [
+      {
+        "id": "S40009",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.2",
+        "term_id": "T4.2-003",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A procurement team is buying a cloud storage service from an external supplier. How are required security controls formally bound to the supplier before purchase?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "By tagging equipment with physical location trackers",
+            "rationale": "Physical tracking tags monitor where hardware sits after delivery rather than setting binding purchase obligations."
+          },
+          {
+            "id": "B",
+            "text": "By placing requirements in the acquisition contract",
+            "rationale": "Standardized or tailored contract language formally embeds security specifications and criteria into the supplier agreement."
+          },
+          {
+            "id": "C",
+            "text": "By sanitizing retired drives before final equipment reuse",
+            "rationale": "Media sanitization clears old storage at retirement rather than establishing vendor obligations during purchasing."
+          },
+          {
+            "id": "D",
+            "text": "By auditing asset registers to remove duplicate entries",
+            "rationale": "Inventory reconciliation cleans existing component lists rather than binding an external supplier to security criteria."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40010",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.2",
+        "term_id": "T4.2-006",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A clinic plans to send retired workstation hard disks to an outside recycling vendor. When is media sanitization required for those devices?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "After the recycling vendor issues a destruction receipt",
+            "rationale": "Waiting for a third-party receipt leaves uncleaned records exposed once the equipment has already left custody."
+          },
+          {
+            "id": "B",
+            "text": "During the next annual hardware inventory verification",
+            "rationale": "Periodic inventory checks confirm catalog accuracy rather than protecting stored files before equipment leaves the site."
+          },
+          {
+            "id": "C",
+            "text": "Once an assigned technician updates the ledger record",
+            "rationale": "Updating an accounting entry changes ownership metadata without ensuring stored records are wiped before handoff."
+          },
+          {
+            "id": "D",
+            "text": "Prior to disposal, transfer, or release for reuse",
+            "rationale": "Media must be sanitized before disposal, release outside organizational custody, or internal reuse."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.3-01",
+    "title": "Vulnerability identification and prioritization",
+    "domain": "4",
+    "objective": "4.3",
+    "covers": [
+      "T4.3-001",
+      "T4.3-002",
+      "T4.3-003",
+      "T4.3-004",
+      "T4.3-005",
+      "T4.3-006"
+    ],
+    "summary": "Vulnerability management begins by finding flaws across networks, cloud workloads, and custom code. Teams combine automated discovery tools, manual reviews, and penetration test reports to locate weaknesses. Severity scoring then ranks findings so staff fix the highest risks first.",
+    "how_it_works": "Vulnerability scanning inspects hosts and host attributes to uncover known flaws. Internet Protocol Address Management (IPAM) plans, deploys, manages, and monitors IP address infrastructure so scans cover active subnets. Cloud security posture management (CSPM) gives continuous visibility into the security state of cloud assets and workloads. Source code review performs white-box analysis directly on application code while developers write it. Manual code reviews focus on critical software and firmware because humans catch context flaws that automated tools miss. Severity assessment uses CVSS to rate flaws from None at 0.0 through Low, Medium, High, and Critical up to 10.0. Teams supplement the Base Score with Temporal and Environmental scores to reflect local risk accurately. Penetration test report review examines deliverables that list discovered weaknesses, assign risk ratings, and provide mitigation steps.",
+    "on_the_job": "An engineer checks IPAM records so weekly scans include every active subnet. At the same time, CSPM flags open cloud storage buckets automatically. Senior developers hold manual code reviews on a payment module during active sprints. After an outside test ends, the triage lead compares the report with locally adjusted CVSS scores.",
+    "how_the_exam_asks": "Questions describe an environment or review artifact and ask which discovery or scoring method fits. Cloud configuration visibility points to CSPM, while address space tracking points to IPAM. Context-aware inspection of critical firmware signals manual source code review. Prioritization items give a CVSS v3.1 score to classify or ask how Temporal and Environmental metrics refine urgency.",
+    "guided_questions": [
+      {
+        "id": "S40011",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.3",
+        "term_id": "T4.3-003",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A retail firm deploys hosted containers and storage buckets across two regions and needs ongoing tracking of misconfigurations across those remote resources. Which tool category provides that oversight?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Cloud security posture management",
+            "rationale": "This tool category provides continuous visibility into the security state of hosted assets and workloads."
+          },
+          {
+            "id": "B",
+            "text": "Manual application code inspection",
+            "rationale": "Human source inspection examines program logic rather than continuously monitoring hosted workload configurations."
+          },
+          {
+            "id": "C",
+            "text": "Internet address space management",
+            "rationale": "Address space tools plan and track subnet assignments rather than evaluating remote workload settings."
+          },
+          {
+            "id": "D",
+            "text": "Simulated attack report evaluation",
+            "rationale": "Reviewing penetration test findings covers point-in-time test results rather than continuous hosted state monitoring."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40012",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.3",
+        "term_id": "T4.3-005",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A triage lead checks a newly published gateway flaw that received a base score of 7.5. Which qualitative rating matches that value on the standard scoring table?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Low severity",
+            "rationale": "That tier covers numeric values from 0.1 through 3.9, which sit well below 7.5."
+          },
+          {
+            "id": "B",
+            "text": "Medium severity",
+            "rationale": "That tier spans numeric values from 4.0 through 6.9, stopping below 7.5."
+          },
+          {
+            "id": "C",
+            "text": "High severity",
+            "rationale": "The qualitative rating table maps scores from 7.0 through 8.9 to this tier."
+          },
+          {
+            "id": "D",
+            "text": "Critical severity",
+            "rationale": "That top tier starts at 9.0 and runs through 10.0, which sits above 7.5."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.3-02",
+    "title": "Vulnerability remediation, verification, and disclosure",
+    "domain": "4",
+    "objective": "4.3",
+    "covers": [
+      "T4.3-007",
+      "T4.3-008",
+      "T4.3-010",
+      "T4.3-011"
+    ],
+    "summary": "Finding a weakness lowers risk only after teams repair the flaw and confirm the fix. Organizations also work with outside researchers through bounty programs and clear disclosure rules. Together, remediation, verification, and coordinated reporting close exposures safely.",
+    "how_it_works": "Remediation neutralizes or eliminates a vulnerability or lowers the likelihood of exploitation. Common actions include patching vulnerable software, disabling exposed features, or upgrading to newer versions. Verification follows remediation by confirming that each patch is installed and has taken effect. A bug bounty program compensates outside individuals who report software flaws that could allow exploitation. Responsible disclosure policies tell researchers to report flaws privately first and publish full details only once a patch is available. Federal disclosure guidance also advises committing not to pursue legal action when reporters follow the rules.",
+    "on_the_job": "A researcher submits a portal flaw privately under the company's published disclosure policy. Engineers upgrade the affected module during a scheduled maintenance window. Operations staff then run verification checks to confirm the updated build is active on every server. Once confirmed, the program pays the bounty reward and coordinates a public advisory.",
+    "how_the_exam_asks": "Questions separate applying a fix from confirming that the fix took effect. Remediation covers patching, upgrading, or disabling vulnerable functions, while verification confirms installation and activation. External reporting scenarios distinguish paid bounty incentives from responsible disclosure policies. Watch for clues about private initial reporting, safe harbor from legal action, and patch-first public release.",
+    "guided_questions": [
+      {
+        "id": "S40013",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.3",
+        "term_id": "T4.3-008",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "rush",
+        "stem": "MSgt Rush finishes deploying a database hotfix across twelve branch servers. What step confirms that the remediation actually succeeded on those hosts?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Verifying the patch is installed and active",
+            "rationale": "Verification confirms both that the update is present on target hosts and that it has taken effect."
+          },
+          {
+            "id": "B",
+            "text": "Publishing a public advisory about the flaw",
+            "rationale": "Releasing an advisory informs outside stakeholders rather than confirming that production servers accepted the update."
+          },
+          {
+            "id": "C",
+            "text": "Paying an external researcher for a finding",
+            "rationale": "Issuing a bounty reward compensates a reporter rather than confirming the state of deployed software."
+          },
+          {
+            "id": "D",
+            "text": "Drafting safe-harbor rules for future reports",
+            "rationale": "Writing disclosure terms guides external researchers rather than checking whether target servers run the update."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40014",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.3",
+        "term_id": "T4.3-011",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "An independent researcher finds a flaw in a payroll web portal and agrees to follow the vendor's coordinated reporting rules. When are full technical details shared publicly under this model?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Before notifying the software maintainer privately",
+            "rationale": "Publishing findings prior to private notification exposes unpatched users and violates coordinated reporting."
+          },
+          {
+            "id": "B",
+            "text": "Immediately upon verifying the flaw in a local lab",
+            "rationale": "Immediate release gives defenders no time to build or ship a repair before exploitation begins."
+          },
+          {
+            "id": "C",
+            "text": "Right after the researcher collects a reward fee",
+            "rationale": "Bounty payment timing is separate from public release and does not mean customers can apply a repair."
+          },
+          {
+            "id": "D",
+            "text": "Once an official fix has been made available",
+            "rationale": "Responsible disclosure begins with a private report and holds full public details until a patch is available."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.4-01",
+    "title": "Security monitoring activities and alerting",
+    "domain": "4",
+    "objective": "4.4",
+    "covers": [
+      "T4.4-004",
+      "T4.4-005",
+      "T4.4-006",
+      "T4.4-007",
+      "T4.4-009",
+      "T4.4-022",
+      "T4.4-024"
+    ],
+    "summary": "Continuous monitoring turns raw system activity into timely warnings and usable records. Core practices include log aggregation, active scanning, archiving, alerting, and dashboard tracking. Ongoing alert tuning balances noise reduction against the risk of missing real threats.",
+    "how_it_works": "Log aggregation sends records from many hosts into a centralized collection system such as a SIEM. Scanning checks hosts and host attributes to uncover exposed services and related vulnerabilities. Archiving has two types: log retention saves logs on a regular schedule for routine operations. Log preservation keeps records that would normally be discarded because they show activity of special interest. Alerting triggers system-generated notices whenever indications of compromise or potential compromise occur. Automated alerts rely on automated mechanisms to flag inappropriate or unusual activity promptly. Alert tuning adjusts detection settings to raise accuracy, yet eliminating every false positive and negative is impossible. Reducing one error type usually increases the other. Dashboards display metrics for situational awareness of risk, though stale views can create a false sense of security.",
+    "on_the_job": "A monitoring team routes firewall, endpoint, and directory logs into one central collector. Routine retention archives those files for ninety days under standard policy. When an inquiry flags odd logins, analysts place those records under log preservation to stop automatic deletion. The lead tunes noisy rules carefully without blinding automated alerts or trusting an outdated dashboard.",
+    "how_the_exam_asks": "Questions compare routine monitoring tasks and test subtle operational distinctions. Expect scenarios contrasting scheduled log retention with exception-based log preservation. Other items test the tuning tradeoff between false positives and false negatives. Watch for automated alerts firing on unusual events and dashboards giving a false sense of security when metrics grow stale.",
+    "guided_questions": [
+      {
+        "id": "S40015",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.4",
+        "term_id": "T4.4-007",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A legal counsel orders the operations team to keep six-month-old authentication records that normally expire after ninety days because they relate to an active inquiry. Which archival practice applies?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Scheduled log retention",
+            "rationale": "Routine retention follows standard operational schedules rather than holding expiring files for a specific inquiry."
+          },
+          {
+            "id": "B",
+            "text": "Incident log preservation",
+            "rationale": "Preservation keeps records that would normally be discarded because they contain activity of particular interest."
+          },
+          {
+            "id": "C",
+            "text": "Centralized log aggregation",
+            "rationale": "Aggregation gathers event streams into one collector rather than overriding routine expiration rules for key evidence."
+          },
+          {
+            "id": "D",
+            "text": "Automated sensor rule tuning",
+            "rationale": "Tuning modifies detection thresholds for accuracy rather than protecting expiring audit records from deletion."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40016",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.4",
+        "term_id": "T4.4-009",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A monitoring team raises intrusion detection thresholds to reduce repetitive benign notifications during business hours. What tradeoff typically appears after that change?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Complete removal of both error types across rules",
+            "rationale": "Eliminating all false positives and false negatives at the same time is not possible in detection tuning."
+          },
+          {
+            "id": "B",
+            "text": "Automatic loss of archived historical audit records",
+            "rationale": "Adjusting sensor thresholds changes alert sensitivity rather than deleting previously stored audit archives."
+          },
+          {
+            "id": "C",
+            "text": "Increased rates of missed malicious intrusions",
+            "rationale": "Reducing false positives through stricter thresholds generally increases false negatives in return."
+          },
+          {
+            "id": "D",
+            "text": "Immediate shutdown of executive risk dashboards",
+            "rationale": "Modifying alert sensitivity alters incoming signal volume without turning off continuous monitoring displays."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.4-02",
+    "title": "Security monitoring tools and benchmarks",
+    "domain": "4",
+    "objective": "4.4",
+    "covers": [
+      "T4.4-010-M01",
+      "T4.4-010-M02",
+      "T4.4-011",
+      "T4.4-012",
+      "T4.4-013",
+      "T4.4-014",
+      "T4.4-015",
+      "T4.4-016",
+      "T4.4-017"
+    ],
+    "summary": "Security teams rely on configuration benchmarks and specialized tools to observe hosts, traffic, and data. Benchmarks define secure baselines while SIEM platforms, scanners, antivirus, DLP, and packet analyzers inspect activity. Orchestration playbooks link alerts directly to automated response actions.",
+    "how_it_works": "CIS Benchmarks provide prescriptive configuration advice across more than 25 vendor product families. DISA STIGs give detailed checklists and steps for configuring an IT product to an operational environment. Log collection can use host agents or run agentless, where a SIEM receives host data without installing special software. A SIEM gathers security records from system components and presents actionable findings in a single interface. Antivirus monitors computers and networks to spot major malware types and prevent or contain infections. DLP identifies, monitors, and protects data in use, data in motion, and data at rest. Vulnerability scanners go beyond basic probes by identifying flaws automatically instead of relying on manual review. Orchestration runs playbooks automatically in response to alerts and incidents. A packet analyzer reassembles streams from individual packets and decodes communications across protocols.",
+    "on_the_job": "Engineers harden Linux hosts with CIS Benchmarks and apply DISA STIG checklists to core appliances. Legacy printers send logs through agentless collection into a SIEM paired with antivirus and DLP alerts. When a vulnerability scanner flags an odd service, an analyst decodes traffic with a packet analyzer. At the same time, an orchestration playbook isolates the affected endpoint automatically.",
+    "how_the_exam_asks": "Questions give a monitoring goal or host constraint and ask which benchmark or tool fits. Vendor-wide hardening advice points to CIS Benchmarks, while product checklist steps signal DISA STIGs. No-install log collection points to agentless monitoring. Tool comparisons separate single-interface SIEM correlation, three-state DLP protection, playbook orchestration, and stream-decoding packet analyzers.",
+    "guided_questions": [
+      {
+        "id": "S40017",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.4",
+        "term_id": "T4.4-011",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A hospital operates legacy bedside monitors where vendor warranties prohibit installing third-party monitoring software. Which approach still forwards event records from those devices?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Local malware signature scanning",
+            "rationale": "Signature scanning requires antivirus software running against local files rather than gathering logs without host installation."
+          },
+          {
+            "id": "B",
+            "text": "Endpoint content protection agents",
+            "rationale": "Deploying endpoint agents violates the warranty rule against installing extra software on the devices."
+          },
+          {
+            "id": "C",
+            "text": "Host-based playbook orchestration",
+            "rationale": "Orchestration automates alert responses across tools rather than collecting logs without installing local software."
+          },
+          {
+            "id": "D",
+            "text": "Agentless telemetry collection",
+            "rationale": "This method lets a SIEM receive records from monitored hosts without installing special software on them."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40018",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.4",
+        "term_id": "T4.4-017",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "rush",
+        "stem": "MSgt Rush captures raw frames during a suspected covert transfer and needs to rebuild the full session stream and decode its wire format. Which tool performs this inspection?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Network packet analyzer",
+            "rationale": "Protocol analysis software reassembles communication streams from individual packets and decodes traffic across protocols."
+          },
+          {
+            "id": "B",
+            "text": "Vulnerability scan engine",
+            "rationale": "Scanners probe hosts for known weaknesses rather than rebuilding communication streams from captured frames."
+          },
+          {
+            "id": "C",
+            "text": "Hardening benchmark guide",
+            "rationale": "Configuration checklists specify secure settings rather than decoding live or captured communication frames."
+          },
+          {
+            "id": "D",
+            "text": "Automated response playbook",
+            "rationale": "Playbooks execute orchestrated response steps after alerts rather than reassembling raw traffic frames."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.4-03",
+    "title": "Monitoring protocols and network visibility",
+    "domain": "4",
+    "objective": "4.4",
+    "covers": [
+      "T4.4-018",
+      "T4.4-019",
+      "T4.4-020",
+      "T4.4-021",
+      "T4.4-023",
+      "T4.4-025"
+    ],
+    "summary": "Standard monitoring protocols carry traffic summaries, event logs, device health, and compliance details across networks. Core standards include NetFlow, SNMP, syslog, and SCAP, paired with port mirroring and network management systems. Each mechanism adds a distinct layer of visibility.",
+    "how_it_works": "NetFlow version 9 uses flexible, extensible templates to export observations of IP packet flows without full payloads. Simple Network Management Protocol (SNMP) exchanges device management information between managers and agents. Network management systems implement that management framework architecture to track infrastructure health across devices. The syslog protocol standardizes how networked systems send event notification messages to collectors. Security Content Automation Protocol (SCAP) is a specification suite that standardizes flaw and configuration formats for machines and humans. Port mirroring uses a spanning port on a switch to observe traffic crossing that switch. Attaching a passive sensor to a spanning port lets it watch traffic for many hosts at once.",
+    "on_the_job": "Core routers send NetFlow templates to a traffic collector while servers forward alerts over syslog. A network management system polls switches with SNMP to watch interface health. Compliance tools exchange software flaw and configuration checks in SCAP format. To inspect full packets passively, engineers connect an intrusion sensor to a spanning port on the core switch.",
+    "how_the_exam_asks": "Questions match a visibility requirement to the protocol or switch feature that provides it. Template-based flow summaries point to NetFlow, while standard event notices point to syslog. Manager-agent device tracking signals SNMP and network management systems. Watch for standardized flaw and configuration naming for SCAP and spanning-port sensor feeds for port mirroring.",
+    "guided_questions": [
+      {
+        "id": "S40019",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.4",
+        "term_id": "T4.4-021",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "An agency adopts a shared set of specifications so automated scanners and human reviewers read software flaw and configuration reports in one standard format. Which framework serves this role?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Simple network management protocol",
+            "rationale": "That protocol exchanges device status between managers and agents rather than standardizing flaw nomenclature."
+          },
+          {
+            "id": "B",
+            "text": "Security content automation suite",
+            "rationale": "This specification suite standardizes formats and naming for communicating software flaw and configuration details to machines and humans."
+          },
+          {
+            "id": "C",
+            "text": "Template-based flow export protocol",
+            "rationale": "Flow export reports packet session summaries rather than defining standard vulnerability and configuration formats."
+          },
+          {
+            "id": "D",
+            "text": "Standard event notification protocol",
+            "rationale": "Event notification transport forwards log messages rather than standardizing vulnerability and configuration naming."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40020",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.4",
+        "term_id": "T4.4-018",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "An operations center configures core routers to send template-driven summaries of session metadata instead of full packet payloads. Which mechanism supplies those records?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Switch port mirroring",
+            "rationale": "Port mirroring copies full switch traffic to a sensor rather than exporting router flow summaries."
+          },
+          {
+            "id": "B",
+            "text": "Syslog event messages",
+            "rationale": "Syslog carries discrete event notifications rather than template-based packet flow observations."
+          },
+          {
+            "id": "C",
+            "text": "NetFlow export format",
+            "rationale": "Version 9 uses flexible templates to export observations of IP packet flows from routing devices."
+          },
+          {
+            "id": "D",
+            "text": "Device polling queries",
+            "rationale": "Management polling gathers device health counters between managers and agents rather than traffic flow summaries."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.5-01",
+    "title": "Identity life cycle, federation, and single sign-on",
+    "domain": "4",
+    "objective": "4.5",
+    "covers": [
+      "T4.5-001",
+      "T4.5-002",
+      "T4.5-003",
+      "T4.5-004-M01",
+      "T4.5-005",
+      "T4.5-006",
+      "T4.5-007"
+    ],
+    "summary": "Identity management tracks each account from initial verification through final removal. Careful provisioning, deprovisioning, and least-privilege permissions limit risk when duties change. Federation and directory protocols let systems verify identities and delegate access cleanly.",
+    "how_it_works": "Identity proofing collects, validates, and verifies evidence about a person. This process builds assurance in a claimed identity before an account is created. Provisioning creates approved access for a new role. Deprovisioning notifies account managers within a set period when a user transfers, leaves, or no longer needs access. Login portals also return generic error messages so failed checks do not reveal valid usernames. Permissions assignments apply least privilege by giving users and processes only the minimum rights needed for their tasks. Lightweight Directory Access Protocol (LDAP) accesses distributed directory services that follow X.500 data and service models. Security Assertions Markup Language (SAML) exchanges XML request and response messages carrying security assertions for single sign-on. Open authorization (OAuth) 2.0 lets a third-party application obtain limited access to an HTTP service. OpenID Connect (OIDC) adds a simple identity layer on top of OAuth 2.0. Clients use OIDC to verify an end user based on authentication from an authorization server.",
+    "on_the_job": "A new analyst completes identity proofing at onboarding before receiving an LDAP directory record. Permissions grant only the minimum read and ticket rights needed for assigned work. Single sign-on via SAML and OIDC connects the analyst to web tools. An expense connector uses OAuth to read flight records without storing staff passwords. When the analyst transfers, human resources notifies account managers to deprovision old privileges promptly.",
+    "how_the_exam_asks": "Questions describe an onboarding step, a transfer, or a sign-in flow and ask which protocol or control applies. Clues link applicant checks to identity proofing and minimal job rights to least privilege. Prompt removal after departure points to deprovisioning. Protocol items contrast SAML XML assertions, OIDC identity verification, OAuth delegated HTTP access, and LDAP directory queries.",
+    "guided_questions": [
+      {
+        "id": "S40021",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.5",
+        "term_id": "T4.5-003",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "Before issuing a new employee badge and directory login, a vetting desk gathers government documents and confirms each applicant matches the claimed record. Which onboarding step performs this verification?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Identity proofing",
+            "rationale": "Collecting, validating, and verifying subject evidence establishes assurance in a claimed identity before account creation."
+          },
+          {
+            "id": "B",
+            "text": "Account deprovisioning",
+            "rationale": "Disabling or removing accounts ends access after a transfer or departure rather than vetting a new applicant."
+          },
+          {
+            "id": "C",
+            "text": "Directory replication",
+            "rationale": "Copying directory entries across servers keeps lookup data synchronized instead of confirming applicant documents."
+          },
+          {
+            "id": "D",
+            "text": "Permission inheritance",
+            "rationale": "Propagating access rights down from parent groups assigns entitlements rather than validating an incoming person."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40022",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.5",
+        "term_id": "T4.5-007",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "An expense platform at travel.example.com must read flight invoices from a partner web service without storing employee credentials. Which standard grants that external software bounded access to the web resource?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Security Assertions Markup Language",
+            "rationale": "Exchanging XML security assertions conveys sign-in state between identity providers and applications rather than delegating scoped API tokens."
+          },
+          {
+            "id": "B",
+            "text": "Lightweight Directory Access Protocol",
+            "rationale": "Querying hierarchical directory trees locates stored entries rather than issuing delegated tokens for external web resources."
+          },
+          {
+            "id": "C",
+            "text": "OAuth 2.0 authorization framework",
+            "rationale": "This authorization framework lets a third-party application obtain limited access to an HTTP service without handling user credentials."
+          },
+          {
+            "id": "D",
+            "text": "Kerberos ticket authentication protocol",
+            "rationale": "Issuing symmetric session tickets verifies identities inside a local realm rather than delegating scoped partner web access."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.5-02",
+    "title": "Account types and access management",
+    "domain": "4",
+    "objective": "4.5",
+    "covers": [
+      "T4.5-008",
+      "T4.5-009",
+      "T4.5-010",
+      "T4.5-011",
+      "T4.5-012",
+      "T4.5-013",
+      "T4.5-025",
+      "T4.5-026",
+      "T4.5-027",
+      "T4.5-028"
+    ],
+    "summary": "Organizations separate account types so daily work, daemons, partners, and crisis recovery stay bounded. Access management pairs authentication and technical enforcement with administrative oversight. Periodic reviews keep routine, privileged, and temporary accounts aligned with current need.",
+    "how_it_works": "A user account represents an individual or process authorized to use an information system. A global administrator role can manage every aspect of a cloud directory and its connected services. A local administrator account manages the operating system on one workstation or standalone server. A service account is created explicitly to provide a security context for background services. Third-party accounts support outside personnel, and policy prohibits privileged system access by non-organizational users. Emergency access accounts handle crisis situations that require rapid activation. Automated controls disable or remove temporary and emergency accounts after a set period. Authentication verifies the identity of a user, process, or device before allowing access. Logical or technical controls enforce approved authorizations for system resources according to policy. Administrative or business management controls govern risk and oversee system security. An access review checks privileges assigned to roles and user classes to validate continued need.",
+    "on_the_job": "An identity engineer assigns standard user logins for daily duties and places backup jobs under service accounts. Vendor technicians receive third-party accounts blocked from privileged roles. Two monitored emergency access accounts stay reserved for directory outages. Technical policy enforces authentication and logical resource checks. Managers run quarterly access reviews to remove stale permissions.",
+    "how_the_exam_asks": "Questions present an operational role or outage scenario and ask which account type or control fits best. Scope separates global tenant roles, local host accounts, service daemon accounts, and crisis emergency accounts. Governance items contrast authentication checks, logical access enforcement, administrative oversight, and periodic access reviews.",
+    "guided_questions": [
+      {
+        "id": "S40023",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.5",
+        "term_id": "T4.5-011",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "An automated backup daemon on a file host needs a separate identity so scheduled jobs run without relying on a staff login. Which category supplies a security context for that background process?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Emergency access account",
+            "rationale": "Break-glass profiles exist for crisis recovery when routine sign-in paths fail rather than running routine background jobs."
+          },
+          {
+            "id": "B",
+            "text": "Dedicated service account",
+            "rationale": "This account type is created explicitly to provide a security context for operating system services."
+          },
+          {
+            "id": "C",
+            "text": "Local workstation account",
+            "rationale": "Machine-level profiles manage a single operating system interactively rather than isolating a scheduled daemon."
+          },
+          {
+            "id": "D",
+            "text": "Third-party vendor account",
+            "rationale": "External partner identities support outside technicians and are restricted from privileged internal daemon execution."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40024",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.5",
+        "term_id": "T4.5-028",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "rush",
+        "stem": "MSgt Rush notices that several airmen who changed shops six months ago still hold write privileges in an inventory database. Which recurring governance activity verifies whether assigned role permissions remain justified?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Credential authentication",
+            "rationale": "Verifying identity at sign-in confirms who is logging on rather than checking whether old role rights are still needed."
+          },
+          {
+            "id": "B",
+            "text": "Automated log archiving",
+            "rationale": "Storing historical event records preserves evidence rather than revalidating active group memberships."
+          },
+          {
+            "id": "C",
+            "text": "Emergency account staging",
+            "rationale": "Preparing crisis accounts ensures rapid administrative entry during an outage rather than removing stale permissions."
+          },
+          {
+            "id": "D",
+            "text": "Periodic access review",
+            "rationale": "Reviewing privileges assigned to roles and user classes validates that each holder still requires those permissions."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.5-03",
+    "title": "Access control models",
+    "domain": "4",
+    "objective": "4.5",
+    "covers": [
+      "T4.5-019",
+      "T4.5-020",
+      "T4.5-021",
+      "T4.5-022",
+      "T4.5-023",
+      "T4.5-024"
+    ],
+    "summary": "Access control models define who grants entry to a resource and what conditions apply. Options include rule-based, role-based, time-based, mandatory, discretionary, and just-in-time approaches. Each model balances central policy control against operational flexibility.",
+    "how_it_works": "Rule-based access control allows users to reach resources based on predetermined configured rules. Role-based access control links permitted actions to organizational roles rather than individual identities. Time-based access control uses formal temporal constraints to restrict entry to approved hours or dates. Mandatory access control places policy decisions under a central authority rather than the object owner. Individual users cannot alter access rights under mandatory rules. Discretionary access control leaves sharing choices to the object owner or an authorized delegate. Just-in-time access uses time-based and approval-based role activation on demand. This pattern replaces standing privileges and lowers the risk of excessive or misused rights.",
+    "on_the_job": "A payroll system uses role-based access control so accountants receive standard job rights automatically. Time-based rules restrict contractor sign-ins to weekday business hours. Network gateways apply rule-based filters to incoming traffic. Sensitive repositories enforce mandatory policies set by a central security office. Project folders allow discretionary sharing by file owners, while cloud engineers request just-in-time elevation for patching.",
+    "how_the_exam_asks": "Questions describe how permissions are granted or limited and ask which access control model matches. Owner-controlled sharing points to discretionary control, while non-modifiable central policy points to mandatory control. Job-function groups signal role-based control, and preset system conditions signal rule-based control. Scheduled login hours indicate time-based control, while temporary approval-gated elevation indicates just-in-time access.",
+    "guided_questions": [
+      {
+        "id": "S40025",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.5",
+        "term_id": "T4.5-022",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A research lab enforces system-wide sensitivity policies where a central security office governs every file permission and document creators have no ability to share files with colleagues. Which control model enforces this restriction?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Discretionary access control",
+            "rationale": "Owner-controlled sharing lets file creators or delegates grant entry rather than blocking user changes."
+          },
+          {
+            "id": "B",
+            "text": "Role-based access control",
+            "rationale": "Assigning permissions to job functions groups rights by organizational role rather than preventing owners from sharing files."
+          },
+          {
+            "id": "C",
+            "text": "Rule-based access control",
+            "rationale": "Evaluating configured traffic or host criteria enforces predetermined conditions rather than blocking owners from altering rights."
+          },
+          {
+            "id": "D",
+            "text": "Mandatory access control",
+            "rationale": "A central authority sets and enforces all policy decisions so individual object owners cannot modify access rights."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40026",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.5",
+        "term_id": "T4.5-024",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "Cloud operators hold standard read rights during routine shifts and request temporary supervisor-approved elevation only when patching production clusters. Which privilege model limits standing rights in this workflow?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Just-in-time access",
+            "rationale": "Time-based and approval-based activation grants elevated privileges only when needed, reducing excessive or misused permissions."
+          },
+          {
+            "id": "B",
+            "text": "Discretionary sharing",
+            "rationale": "Leaving sharing decisions to individual resource owners does not replace permanent administrative roles with temporary elevation."
+          },
+          {
+            "id": "C",
+            "text": "Static role binding",
+            "rationale": "Permanent assignment of job functions keeps elevated rights continuously active instead of granting temporary elevation."
+          },
+          {
+            "id": "D",
+            "text": "Mandatory enforcement",
+            "rationale": "Centralized label enforcement restricts owners from altering permissions rather than activating elevated roles on request."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.5-04",
+    "title": "Multifactor authentication (MFA)",
+    "domain": "4",
+    "objective": "4.5",
+    "covers": [
+      "T4.5-014",
+      "T4.5-015",
+      "T4.5-016",
+      "T4.5-017-M01",
+      "T4.5-017-M02",
+      "T4.5-018"
+    ],
+    "summary": "Multifactor authentication requires extra proof beyond a password and blocks most credential attacks. Common options include hardware tokens, software apps, biometrics, and one-time password algorithms. Backup recovery codes prevent lockouts when a primary device is lost.",
+    "how_it_works": "Multifactor authentication is a primary defense against password attacks such as credential stuffing. A hard token is a dedicated physical device that generates constantly changing numeric codes. Because a hard token is physically separate, remote compromise is nearly impossible. A soft token runs on a phone or computer as a cheaper, easier way to generate Time-based One-Time Password (TOTP) codes. Biometrics provide automated recognition of individuals from biological or behavioral traits. In MFA, biometrics pair with a physical authenticator rather than standing alone. HMAC-based One-Time Password (HOTP), defined in RFC 4226, combines an increasing counter with a static symmetric key. TOTP, defined in RFC 6238, uses the current time with a default 30-second step to produce short-lived codes. A backup code is a single-use recovery string issued during MFA setup for lost-device recovery.",
+    "on_the_job": "A security team issues hard tokens to server operators who manage isolated consoles. Remote staff use soft tokens that display 30-second TOTP codes on work phones. Field technicians in disconnected areas carry counter-based HOTP fobs that need no internal clock. Laptops pair local biometric checks with hardware authenticators, and employees store single-use backup codes for device loss.",
+    "how_the_exam_asks": "Questions compare MFA tools under budget, isolation, or offline constraints and ask which option fits best. Hard tokens match remote-compromise resistance, while soft tokens match low-cost broad deployment. Biometrics match biological or behavioral traits, and backup codes match lost-device recovery. Algorithm items separate HOTP counter-driven codes from TOTP 30-second timed codes.",
+    "guided_questions": [
+      {
+        "id": "S40027",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.5",
+        "term_id": "T4.5-017-M01",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A field technician carries a disconnected pocket fob that lacks an internal clock and outputs a fresh numeric code whenever its button is pressed. Which algorithm derives each code from a static symmetric key and an increasing count?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "TOTP (RFC 6238)",
+            "rationale": "This variant computes short-lived codes from synchronized clock steps rather than an incrementing event value."
+          },
+          {
+            "id": "B",
+            "text": "HOTP (RFC 4226)",
+            "rationale": "This HMAC-based algorithm combines an increasing counter value with a static symmetric key shared by the token and server."
+          },
+          {
+            "id": "C",
+            "text": "LDAP (RFC 4510)",
+            "rationale": "This directory protocol queries distributed X.500 entries rather than computing one-time numeric codes."
+          },
+          {
+            "id": "D",
+            "text": "OAuth 2.0 (RFC 6749)",
+            "rationale": "This authorization framework delegates limited HTTP service access rather than producing single-use numeric codes."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40028",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.5",
+        "term_id": "T4.5-018",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A traveling auditor loses the smartphone holding a soft token and must regain entry to a cloud portal without waiting for help desk resets. Which pre-issued fallback option supports safe account recovery?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Single-use backup code",
+            "rationale": "Issuing single-use recovery strings during initial enrollment gives locked-out holders a safe fallback when a primary device is lost."
+          },
+          {
+            "id": "B",
+            "text": "Hardware security fob",
+            "rationale": "A separate physical generator serves as a primary possession factor rather than a pre-printed fallback for a lost phone."
+          },
+          {
+            "id": "C",
+            "text": "Biometric fingerprint",
+            "rationale": "Automated biological recognition verifies physical traits on an enrolled device rather than replacing a missing handset."
+          },
+          {
+            "id": "D",
+            "text": "Software authenticator app",
+            "rationale": "An installed mobile application produces timed codes on the phone itself and is unavailable once that handset is lost."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.5-05",
+    "title": "Password concepts and best practices",
+    "domain": "4",
+    "objective": "4.5",
+    "covers": [
+      "T4.5-029",
+      "T4.5-030",
+      "T4.5-031",
+      "T4.5-032",
+      "T4.5-033",
+      "T4.5-034",
+      "T4.5-035",
+      "T4.5-036",
+      "T4.5-037",
+      "T4.5-038"
+    ],
+    "summary": "Modern credential guidance favors phishing-resistant sign-ins, longer passwords, and breach blocklists over rigid character rules. Passkeys, passwordless authentication, password managers, and account auditing reduce account takeover risk. Current standards also separate legacy age timers from compromise-driven resets.",
+    "how_it_works": "Passkeys deliver passwordless, phishing-resistant MFA by pairing a private cryptographic key with a local PIN or biometric check. They replace phishable methods such as passwords, SMS codes, and email codes. Verifiers must allow password managers and autofill so people create stronger, unique credentials. Unique credentials reduce password reuse across sites, which drives credential stuffing attacks. NIST SP 800-63B-4 favors length over complexity. Single-factor passwords require at least 15 characters, while MFA-paired passwords require at least 8 characters. Verifiers must not impose character-type composition rules. Maximum password age is an operating system setting that limits how many days a password stays valid before forced rotation. However, modern expiration rules forbid periodic changes and require a reset only when compromise evidence appears. Compromised credential monitoring checks candidate passwords against a blocklist of common, expected, or breached entries. Account auditing automatically logs account creation, modification, enabling, disabling, and removal actions.",
+    "on_the_job": "An enterprise deploys FIDO2 passkeys for passwordless portal sign-in and provides a password manager for legacy apps. Engineers set a 15-character floor on single-factor logins and remove symbol composition rules. They turn off 90-day expirations and screen new passwords against a breach blocklist. Automated account auditing records every creation, change, and removal event for review.",
+    "how_the_exam_asks": "Questions compare modern federal password standards against older habits such as symbol rules or 90-day expirations. Clues point to 15-character single-factor floors, 8-character MFA floors, password manager support, and breach blocklists. Other items link passkeys to phishing-resistant passwordless login, password reuse to credential stuffing, and event logging to account auditing.",
+    "guided_questions": [
+      {
+        "id": "S40029",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.5",
+        "term_id": "T4.5-032",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "An older warehouse kiosk accepts only a typed passphrase at sign-in and lacks support for secondary factors. Under current federal identity guidelines, what shortest character count satisfies single-factor verifier rules?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Eight characters",
+            "rationale": "An eight-character floor applies only when a memorized secret is paired with multifactor authentication."
+          },
+          {
+            "id": "B",
+            "text": "Twelve characters",
+            "rationale": "Twelve characters falls short of the single-factor verifier floor published in current federal identity guidance."
+          },
+          {
+            "id": "C",
+            "text": "Fifteen characters",
+            "rationale": "Current federal guidelines require single-factor passwords to be at least fifteen characters long."
+          },
+          {
+            "id": "D",
+            "text": "Eighteen characters",
+            "rationale": "Eighteen characters exceeds the required single-factor floor rather than marking the published threshold."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40030",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.5",
+        "term_id": "T4.5-035",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "rush",
+        "stem": "MSgt Rush reviews a squadron sign-in policy that requires airmen to rotate secrets every sixty days even when no breach has occurred. Which rotation rule aligns with modern federal password standards?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Require rotation on a ninety-day schedule",
+            "rationale": "Arbitrary calendar timers still impose periodic rotation that federal password standards advise against."
+          },
+          {
+            "id": "B",
+            "text": "Force resets upon evidence of compromise",
+            "rationale": "Federal guidance drops periodic rotation and directs verifiers to require a change when compromise evidence appears."
+          },
+          {
+            "id": "C",
+            "text": "Mandate mixed symbols on a monthly cycle",
+            "rationale": "Character composition mandates fail to replace scheduled expiration and conflict with modern verifier guidance."
+          },
+          {
+            "id": "D",
+            "text": "Disable autofill tools during annual checks",
+            "rationale": "Blocking autofill tools undermines password manager adoption rather than establishing a sound rotation trigger."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.6-01",
+    "title": "Security automation use cases and SecOps workflows",
+    "domain": "4",
+    "objective": "4.6",
+    "covers": [
+      "T4.6-001",
+      "T4.6-002",
+      "T4.6-003",
+      "T4.6-004",
+      "T4.6-005",
+      "T4.6-023",
+      "T4.6-024"
+    ],
+    "summary": "Security automation uses scripts and repeatable workflows to speed up daily operations and reduce manual errors. Common tasks include user provisioning, cloud resource provisioning, desired state management, anomaly detection, and ticket management. Security teams also rely on continuous integration and continuous deployment pipelines and automated response playbooks.",
+    "how_it_works": "Automated user provisioning uses scripts to create, enable, modify, disable, and remove accounts across enterprise directories. On-demand resource provisioning lets teams allocate server time and storage automatically without manual provider approval. Desired state management separates the written definition of an environment from the engine that enforces it. Anomaly detection compares definitions of normal activity against observed events to flag major deviations. Issue tracking systems handle ticket management by logging incident details and status from opening to closure. Continuous integration and continuous deployment pipelines move source code through building, testing, vulnerability scanning, packaging, and deployment. Security automation playbooks can isolate a compromised endpoint and block an account before analysts review the alert. Automation also supports data aggregation, correlation, alerting, and dashboards for continuous visibility.",
+    "on_the_job": "When a contractor leaves a finance firm, an automated workflow disables the identity and updates the tracking ticket. A cloud team uses desired state files to rebuild a drifted web host in minutes. During a late-night malware alert, a security playbook isolates the infected laptop before an on-call responder signs in.",
+    "how_the_exam_asks": "Questions describe a slow manual task and ask which automated workflow solves it. Match separating environment definitions from enforcement logic to desired state management, and match automated code builds and vulnerability scans to deployment pipelines. Distractors often mix active containment playbooks with passive ticket tracking or behavior baselines.",
+    "guided_questions": [
+      {
+        "id": "S40031",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.6",
+        "term_id": "T4.6-003",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A platform team stores target server settings in a standalone file, separate from the software logic that applies those settings. Which practice matches this design?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Desired state management",
+            "rationale": "This approach keeps the declaration of an application environment separate from the programming logic that enforces it."
+          },
+          {
+            "id": "B",
+            "text": "Automated ticket tracking",
+            "rationale": "Issue tracking records incident status and history rather than decoupling environment rules from enforcement code."
+          },
+          {
+            "id": "C",
+            "text": "Baseline anomaly detection",
+            "rationale": "Comparing observed events against normal profiles flags unusual behavior rather than separating environment rules from enforcement code."
+          },
+          {
+            "id": "D",
+            "text": "Manual change verification",
+            "rationale": "Checking changes by hand relies on human review instead of decoupling an environment definition from an automated engine."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40032",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.6",
+        "term_id": "T4.6-023",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A software team wants every committed patch to pass automated compilation, functional checks, flaw checks, and release packaging before reaching production. Which workflow enforces these sequential release stages?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Automated user identity provisioning",
+            "rationale": "Identity workflows create, modify, and remove user accounts rather than moving application source code through release gates."
+          },
+          {
+            "id": "B",
+            "text": "Automated incident ticket assignment",
+            "rationale": "Ticket routing tracks incident progress and ownership instead of compiling, testing, and releasing software packages."
+          },
+          {
+            "id": "C",
+            "text": "Continuous integration and deployment",
+            "rationale": "These automated pipelines take source code through building, functional testing, vulnerability scanning, packaging, and release."
+          },
+          {
+            "id": "D",
+            "text": "Behavioral network deviation monitoring",
+            "rationale": "Comparing live traffic against normal baselines detects suspicious activity rather than automating software build and release stages."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.6-02",
+    "title": "Automation guardrails, baselines, and AI capabilities",
+    "domain": "4",
+    "objective": "4.6",
+    "covers": [
+      "T4.6-006",
+      "T4.6-013",
+      "T4.6-016",
+      "T4.6-018"
+    ],
+    "summary": "Modern security automation combines configuration baselines with artificial intelligence to spot threats and keep hosts compliant. Organizations apply guardrails to limit unsafe outputs from autonomous and agentic models. Automated tools also enforce approved baselines and build behavior profiles across enterprise assets.",
+    "how_it_works": "Guardrails act as filters and safety controls that constrain artificial intelligence outputs. Teams repeat measurement after applying mitigations to verify that those guardrails stay effective. Agentic artificial intelligence refers to autonomous systems enabled by large language models that execute multi-step tasks. Because autonomous agents act with broad reach, clear guardrails prevent unintended changes. Behavior analytics build baselines of normal user and host activity and compare current events against them to detect anomalies. Automated hardening and baseline tools enforce approved settings across fleets of servers and workstations. This automation improves the accuracy, consistency, and availability of configuration records across the environment.",
+    "on_the_job": "A hospital deploys an autonomous triage assistant inside its support portal with strict output guardrails. Engineers test those filters after every model update to confirm harmful replies stay blocked. Meanwhile, automated baseline tools check Linux servers nightly and correct drifted firewall settings.",
+    "how_the_exam_asks": "Questions ask how teams control autonomous models or keep large server fleets aligned with security standards. Match output filters and repeated mitigation testing to guardrails, and match autonomous language-model systems to agentic capabilities. Distinguish behavior baselines that flag unusual activity from automated tools that enforce accurate and consistent system settings.",
+    "guided_questions": [
+      {
+        "id": "S40033",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.6",
+        "term_id": "T4.6-016",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A retail enterprise adds behavior analytics to its log platform to catch compromised employee accounts early. What method does this capability use to surface potential threats?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Replacing outdated operating system kernel files",
+            "rationale": "Patching kernel files fixes known software flaws rather than spotting unusual account behavior in logs."
+          },
+          {
+            "id": "B",
+            "text": "Comparing live activity against normal baselines",
+            "rationale": "Behavior analytics detect anomalies by comparing current activity to established baselines so teams can identify threats."
+          },
+          {
+            "id": "C",
+            "text": "Blocking outbound sessions across unused gateways",
+            "rationale": "Filtering outbound traffic restricts network pathways instead of analyzing log patterns for suspicious account activity."
+          },
+          {
+            "id": "D",
+            "text": "Encrypting archived audit records before storage",
+            "rationale": "Encrypting stored records protects log confidentiality rather than identifying abnormal behavior in active sessions."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40034",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.6",
+        "term_id": "T4.6-018",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "An infrastructure group replaces manual server checklists with automated hardening tools across three hundred hosts. What operational outcome does this shift directly strengthen?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Elimination of transport encryption across subnets",
+            "rationale": "Automated baseline enforcement maintains secure host settings rather than turning off network encryption."
+          },
+          {
+            "id": "B",
+            "text": "Removal of human approval during incident closure",
+            "rationale": "Hardening utilities standardize server state instead of bypassing oversight during incident closure."
+          },
+          {
+            "id": "C",
+            "text": "Expansion of autonomous agent execution authority",
+            "rationale": "Configuration tools keep host settings aligned with policy rather than expanding autonomous agent permissions."
+          },
+          {
+            "id": "D",
+            "text": "Accuracy and consistency of configuration records",
+            "rationale": "Automated hardening and baseline tools improve the accuracy, consistency, and availability of configuration information."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.7-01",
+    "title": "Incident preparation and identification",
+    "domain": "4",
+    "objective": "4.7",
+    "covers": [
+      "T4.7-001",
+      "T4.7-002",
+      "T4.7-003",
+      "T4.7-004",
+      "T4.7-005",
+      "T4.7-006",
+      "T4.7-007",
+      "T4.7-008",
+      "T4.7-009",
+      "T4.7-010"
+    ],
+    "summary": "Effective incident response begins long before an attack starts. Preparation builds staff readiness through training, system testing, tabletop exercises, functional simulations, playbooks, and clear roles. Identification then spots threats early through detection signs, internal and external advisories, and proactive threat hunting.",
+    "how_it_works": "Training teaches staff their plan duties and the practical skills needed for those tasks. Testing uses measurable metrics to check whether a system or component works properly in an operational setting. Tabletop exercises gather staff in a classroom to discuss emergency roles without deploying live equipment. Functional simulations go further by having teams execute their duties inside a simulated environment. Playbooks give personnel actionable steps for specific scenarios. Defined roles assign incident handlers to verify events, gather evidence, and set response priorities. Detection separates precursors, which warn of a future attack, from indicators, which suggest an incident already occurred. Organizations receive external advisories from outside bodies and send internal advisories to warn staff. Threat hunting adds active defense by proactively searching hosts and networks for advanced threats beyond perimeter tools.",
+    "on_the_job": "A regional bank holds a tabletop discussion so response leads review their ransomware playbook together. After an external advisory warns of a critical mail flaw, the team sends an internal alert to server owners. Analysts then hunt across mail logs for signs of quiet intrusion.",
+    "how_the_exam_asks": "Questions compare readiness activities or ask how an organization identifies an active threat. Match classroom discussion without live gear to tabletop exercises, measurable system checks to testing, and hands-on drills to simulations. Also separate future-warning precursors from after-the-fact indicators, and contrast proactive threat hunting with passive firewall alerts.",
+    "guided_questions": [
+      {
+        "id": "S40035",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.7",
+        "term_id": "T4.7-003",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A logistics firm schedules a two-hour tabletop review for incident leads to walk through a data breach scenario. Which boundary defines this readiness format?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "It benchmarks failover speed with live hardware",
+            "rationale": "Measuring failover performance with live systems describes operational testing rather than a classroom walk-through."
+          },
+          {
+            "id": "B",
+            "text": "It deploys recovery servers into a staging subnet",
+            "rationale": "Standing up backup infrastructure belongs to hands-on simulation exercises rather than a verbal review."
+          },
+          {
+            "id": "C",
+            "text": "It stays discussion-based without deploying gear",
+            "rationale": "A tabletop exercise relies strictly on structured discussion and does not deploy equipment or operational resources."
+          },
+          {
+            "id": "D",
+            "text": "It hunts across endpoints for stealthy intrusion",
+            "rationale": "Actively searching hosts for hidden adversaries describes threat hunting rather than a readiness review."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40036",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.7",
+        "term_id": "T4.7-007",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A web sensor logs repeated automated port scans against an external portal from an unknown scanning tool before any exploit occurs. Which detection category classifies this warning sign?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "A future-event precursor",
+            "rationale": "A precursor signals that an incident might occur in the future, such as reconnaissance scans before an attack."
+          },
+          {
+            "id": "B",
+            "text": "A confirmed host indicator",
+            "rationale": "An indicator points to an incident that may already have occurred rather than an early sign of a possible future attack."
+          },
+          {
+            "id": "C",
+            "text": "An external vendor bulletin",
+            "rationale": "An external advisory comes from an outside agency or vendor rather than local reconnaissance logs."
+          },
+          {
+            "id": "D",
+            "text": "A completed incident report",
+            "rationale": "A post-incident document summarizes an already resolved event instead of an early warning before intrusion."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.7-02",
+    "title": "Incident investigation, containment, and recovery",
+    "domain": "4",
+    "objective": "4.7",
+    "covers": [
+      "T4.7-011",
+      "T4.7-012",
+      "T4.7-013",
+      "T4.7-014",
+      "T4.7-015",
+      "T4.7-016",
+      "T4.7-017"
+    ],
+    "summary": "Once an incident is confirmed, responders investigate what happened, stop the spread, and restore normal service. Core investigation practices include digital forensics, chain of custody, evidence preservation, and e-discovery. Response teams then contain threats through quarantine or isolation, weigh executive dilemmas such as ransomware negotiation, and complete eradication and recovery.",
+    "how_it_works": "Digital forensics applies scientific methods across collection, examination, analysis, and reporting while preserving integrity. Evidence preservation follows approved procedures and retention rules so artifacts remain admissible in court. Chain of custody logs every handler and requires signed forms whenever evidence changes hands. During civil litigation, e-discovery lets a party request stored electronic records from an opposing party. Containment stops an incident from growing by quarantining malware or moving hosts to an isolated network. Ransomware creates a negotiation dilemma for leaders who must weigh paying demands against unreliable attacker promises. Once containment succeeds, eradication deletes malware and disables compromised accounts. Recovery then restores systems and confirms normal service.",
+    "on_the_job": "Responders move an infected billing laptop onto an isolated remediation subnet before imaging its drive. Each technician signs a custody form when handing the drive to forensic specialists. After removing the backdoor and disabling stolen credentials, administrators rebuild the server and verify clean transactions.",
+    "how_the_exam_asks": "Questions walk through an active breach and ask which phase or legal safeguard applies next. Watch for signed handoff logs for chain of custody, court admissibility rules for preservation, and formal litigation demands for e-discovery. Remember the sequence: contain first, then eradicate malicious components, and finally verify normal service during recovery.",
+    "guided_questions": [
+      {
+        "id": "S40037",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.7",
+        "term_id": "T4.7-012",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A lab technician passes a sealed disk image from a breached server to an external forensic specialist. What documentation must accompany this physical handoff?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "A revised firewall port exception ticket",
+            "rationale": "Firewall exception records manage network access changes rather than tracking evidence possession between handlers."
+          },
+          {
+            "id": "B",
+            "text": "A completed server restoration checklist",
+            "rationale": "Restoration checklists confirm system recovery steps instead of documenting who transferred an investigative artifact."
+          },
+          {
+            "id": "C",
+            "text": "A written ransomware payment authorization",
+            "rationale": "Payment approvals relate to executive extortion decisions rather than recording evidence handling."
+          },
+          {
+            "id": "D",
+            "text": "A custody form signed by both individuals",
+            "rationale": "Whenever evidence moves from person to person, custody records should detail the transfer and carry each party's signature."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40038",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.7",
+        "term_id": "T4.7-017",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "After isolating a compromised database cluster, engineers delete the malicious binaries and revoke the stolen credentials. Which phase begins next as teams bring the cluster back into production?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Containment through subnet quarantine",
+            "rationale": "Isolating affected subnets occurs earlier to halt spread before malicious components are removed."
+          },
+          {
+            "id": "B",
+            "text": "Recovery with operational verification",
+            "rationale": "Restoring systems to normal operation and confirming they function properly define this post-eradication phase."
+          },
+          {
+            "id": "C",
+            "text": "Preservation for courtroom admissibility",
+            "rationale": "Retaining artifacts under legal rules happens during evidence collection rather than when returning systems to service."
+          },
+          {
+            "id": "D",
+            "text": "Litigation review through e-discovery",
+            "rationale": "Producing electronic records for civil disputes is a legal disclosure process rather than restoring production hosts."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.7-03",
+    "title": "Incident notification, mandatory reporting, and post-incident review",
+    "domain": "4",
+    "objective": "4.7",
+    "covers": [
+      "T4.7-018",
+      "T4.7-019",
+      "T4.7-020",
+      "T4.7-021-M01",
+      "T4.7-021-M02",
+      "T4.7-021-M03",
+      "T4.7-021-M04",
+      "T4.7-022",
+      "T4.7-023",
+      "T4.7-024"
+    ],
+    "summary": "After containing a security incident, organizations must notify affected parties, meet legal reporting deadlines, and improve future defenses. Notifications reach internal and external stakeholders, affected customers, regulators, and law enforcement. Post-incident work then captures lessons learned, traces underlying causes through root cause analysis, and documents findings in a post-incident report.",
+    "how_it_works": "Organizations formally notify internal and external stakeholders, including customers, employees, partners, and regulators, when a breach occurs. Designated staff contact law enforcement under legal requirements and written company procedures. Mandatory reporting deadlines differ by law. Under GDPR, controllers notify the supervisory authority within 72 hours of awareness, or explain any delay. Under the HIPAA Breach Notification Rule, covered entities notify affected individuals within 60 calendar days of discovery. Breaches of unsecured health data affecting more than 500 residents in a state also require media notice. Under SEC rules, public companies file Form 8-K Item 1.05 within four business days after deciding an incident is material. Under CIRCIA, covered critical infrastructure entities report covered cyber incidents to CISA within 72 hours and ransom payments within 24 hours. Teams use root cause analysis to determine what happened and find underlying causes. Lessons learned reviews strengthen controls, and urgent findings should be shared right away rather than delayed until recovery ends. A formal post-incident report supports both legal evidence and future response.",
+    "on_the_job": "A publicly traded utility confirms a material intrusion and prepares an SEC filing within four business days. Its legal officer contacts law enforcement under written policy and notifies affected customers. Responders share an urgent firewall lesson right away and compile a post-incident report for future reference.",
+    "how_the_exam_asks": "Questions pair an industry breach with a mandatory deadline or a post-incident activity. Remember key clocks: 72 hours for GDPR and CIRCIA incidents, 24 hours for CIRCIA ransom payments, and 60 calendar days for HIPAA individual notices. Public registrants also face a four-business-day SEC window after materiality determination. Distinguish root cause analysis from follow-up evidentiary reports, and share urgent lessons immediately.",
+    "guided_questions": [
+      {
+        "id": "S40039",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.7",
+        "term_id": "T4.7-021-M03",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A publicly traded manufacturer determines on Monday that an intrusion into its billing cluster is material to investors. How soon must the company submit its regulatory disclosure?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Within 24 consecutive hours",
+            "rationale": "The 24-hour window applies to reporting ransom payments under critical infrastructure rules rather than public-company securities filings."
+          },
+          {
+            "id": "B",
+            "text": "Within 72 consecutive hours",
+            "rationale": "A 72-hour clock applies to European privacy authorities and critical infrastructure cyber reports rather than public-company securities filings."
+          },
+          {
+            "id": "C",
+            "text": "Within 60 calendar days",
+            "rationale": "A 60-day outer window applies to healthcare breach notices for affected individuals rather than public-company securities filings."
+          },
+          {
+            "id": "D",
+            "text": "Within 4 business days",
+            "rationale": "Public registrants must file Form 8-K Item 1.05 within four business days after determining that an incident is material."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40040",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.7",
+        "term_id": "T4.7-022",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "During a week-long breach cleanup, responders uncover a misconfigured identity proxy that allowed attackers to bypass session timeouts across branch offices. When should the team communicate this finding to other branches?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "After branch offices finish full restoration",
+            "rationale": "Waiting until restoration finishes leaves sibling sites exposed to the same flaw during an active campaign."
+          },
+          {
+            "id": "B",
+            "text": "After external auditors close the final review",
+            "rationale": "Delaying operational warnings until an external audit ends prevents other offices from hardening defenses in time."
+          },
+          {
+            "id": "C",
+            "text": "As soon as investigators confirm the weakness",
+            "rationale": "Incident lessons should be shared promptly once discovered rather than held back until recovery concludes."
+          },
+          {
+            "id": "D",
+            "text": "After legal counsel submits the final filing",
+            "rationale": "Holding technical fixes until regulatory paperwork is filed extends unnecessary risk across remaining branches."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.8-01",
+    "title": "Log and trace data types",
+    "domain": "4",
+    "objective": "4.8",
+    "covers": [
+      "T4.8-001",
+      "T4.8-002",
+      "T4.8-003",
+      "T4.8-004",
+      "T4.8-005",
+      "T4.8-006",
+      "T4.8-007",
+      "T4.8-008",
+      "T4.8-009",
+      "T4.8-010",
+      "T4.8-011"
+    ],
+    "summary": "Security teams rely on logs and trace data to reconstruct events across hosts, networks, and facilities. Logical records track account and software activity, while physical logs record entry to restricted rooms. Device, server, application, authentication, communication, audit, endpoint, network, and metadata records fill in who acted and when.",
+    "how_it_works": "Logical account logs track successful and failed sign-ins, account edits, brute-force password guessing, and privilege escalation. Physical access logs capture badge swipes and visitor entries so facility staff can spot anomalous movement. Network devices such as routers usually record only basic traits of blocked traffic under filtering rules. Server operating systems separate routine system events, such as service starts or shutdowns, from security audit records. Audit records store sensitive actions, including logins, file accesses, security policy changes, and account changes. Applications either write their own files or send client requests and server responses through the host operating system. Authentication servers log each sign-in origin, username, outcome, and timestamp without leaking secrets if logging fails. Communication logs come from switches, wireless access points, and network monitoring programs. Endpoint tools such as antivirus software record detected malware, disinfection attempts, and file quarantines. Network traffic evidence comes from firewalls, routers, packet sniffers, intrusion detection tools, and remote access gateways. Filesystem metadata describes file attributes, recording modification time on writes and access time on reads or opens.",
+    "on_the_job": "An analyst investigates an after-hours alert from a file server inside a locked wiring room. Physical badge logs show no room entry, so the team pivots to logical authentication and server audit records. Application request logs, switch communication traces, and endpoint antivirus alerts reveal a stolen password used over remote access. File metadata then shows which shared records were only opened versus modified.",
+    "how_the_exam_asks": "Questions describe an investigation goal and ask which log source provides the needed evidence. Badge swipes point to physical logs, service restarts to server events, and malware quarantines to endpoint records. Distractors often confuse routine server events with security audit records, or mix access time with modification time.",
+    "guided_questions": [
+      {
+        "id": "S40041",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.8",
+        "term_id": "T4.8-006",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "A responder needs to trace who attempted to sign in to a directory portal, where the request came from, and whether it succeeded. Which log category normally stores those details along with the date and time?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Authentication server logs",
+            "rationale": "Identity services record the origin, username, outcome, and timestamp for each login attempt."
+          },
+          {
+            "id": "B",
+            "text": "Physical badge entry logs",
+            "rationale": "Facility records track badge swipes and door activity rather than directory sign-in attempts."
+          },
+          {
+            "id": "C",
+            "text": "Endpoint malware scan logs",
+            "rationale": "Endpoint malware scanners record detections, cleanups, and quarantines instead of directory sign-ins."
+          },
+          {
+            "id": "D",
+            "text": "Perimeter packet filter logs",
+            "rationale": "Network perimeter rules record allowed or blocked traffic rather than user account sign-in outcomes."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40042",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.8",
+        "term_id": "T4.8-011",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "A staff member opens a shared policy document in a text viewer to read its contents without saving any edits. Which filesystem metadata attribute updates because of this read-only action?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "File modification time",
+            "rationale": "This timestamp updates only when a file is written to or changed by a user or program."
+          },
+          {
+            "id": "B",
+            "text": "File ownership record",
+            "rationale": "Ownership fields identify which account controls permissions rather than when a document was opened."
+          },
+          {
+            "id": "C",
+            "text": "File last access time",
+            "rationale": "This timestamp records the most recent moment a file was viewed, opened, or printed."
+          },
+          {
+            "id": "D",
+            "text": "File integrity digest",
+            "rationale": "A cryptographic hash checks whether stored bytes changed rather than tracking read-only viewing."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.8-02",
+    "title": "Investigation data sources, system images, and stakeholders",
+    "domain": "4",
+    "objective": "4.8",
+    "covers": [
+      "T4.8-012",
+      "T4.8-013",
+      "T4.8-014",
+      "T4.8-015",
+      "T4.8-016",
+      "T4.8-017",
+      "T4.8-018",
+      "T4.8-019",
+      "T4.8-020",
+      "T4.8-021",
+      "T4.8-022",
+      "T4.8-023",
+      "T4.8-025"
+    ],
+    "summary": "Incident investigations combine technical telemetry, physical monitoring, forensic system images, and internal stakeholders. Analysts review scan histories, automated reports, flow records, packet captures, security tool logs, dashboards, and surveillance footage. Teams protect file and log integrity, capture memory dumps, bit-level copies, and snapshots, and engage Human Resources and Legal.",
+    "how_it_works": "Vulnerability scans log patch history and flaw status for each monitored host. Automated reports summarize routine daily log reviews for administrators. NetFlow and Internet Protocol Flow Information Export (IPFIX) record sets of packets passing an observation point during a time window to flag malware or data exfiltration. Surveillance footage joins guards and sensors to monitor physical entry. Security tools such as antivirus, firewalls, and intrusion detection systems log blocked threats, disinfection attempts, and quarantines. Dashboards summarize metrics for situational awareness, but outdated data can create a false sense of security. Packet captures come from packet sniffers that monitor wired or wireless links and record full datagrams. File and log integrity relies on calculating and securely storing a message digest so any later alteration triggers a mismatch. During live acquisition, responders often gather volatile data before non-volatile storage, saving memory contents into a memory dump file. A bit-level copy, or bit stream image, duplicates every sector including free space and slack space for prosecution or disciplinary cases. Unlike a logical backup, it preserves deleted files and residual data. A snapshot records a running image's state as differences from a base image. Human Resources engages when an employee is suspected of causing an incident, while Legal advises when legal ramifications may arise.",
+    "on_the_job": "An operations team spots overnight data transfers in NetFlow data and checks host vulnerability scan logs. Responders capture packets on the switch and take a memory dump before shutting down the host. Analysts verify archived log digests and preserve a bit-level copy plus a virtual snapshot. Because an employee may face legal action, leadership coordinates with Human Resources and Legal.",
+    "how_the_exam_asks": "Questions describe an evidence need or escalation trigger and ask for the right source, image, or stakeholder. Full payloads point to packet captures, volume summaries to NetFlow or IPFIX, and deleted sectors to a bit-level copy. Distractors often swap a snapshot for a bit-level copy, or confuse Human Resources with Legal.",
+    "guided_questions": [
+      {
+        "id": "S40043",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.8",
+        "term_id": "T4.8-019",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "An audit team wants proof that quarterly event archives remained intact since collection. Which control provides that assurance?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Recording full packet traces on switches",
+            "rationale": "Packet traces inspect wire-level communication rather than verifying whether archived records stayed intact."
+          },
+          {
+            "id": "B",
+            "text": "Storing a secure message digest per file",
+            "rationale": "Comparing a recalculated digest against the securely stored original reveals any modification to archived logs."
+          },
+          {
+            "id": "C",
+            "text": "Generating daily executive summary charts",
+            "rationale": "Summary charts visualize security trends for leadership instead of detecting tampering in stored records."
+          },
+          {
+            "id": "D",
+            "text": "Collecting endpoint patch status reports",
+            "rationale": "Patch reports track host remediation progress rather than proving that older archive files remained unchanged."
+          }
+        ],
+        "key": [
+          "B"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40044",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.8",
+        "term_id": "T4.8-021",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "rush",
+        "stem": "MSgt Rush suspects an insider wiped staging scripts from a workstation drive before turning in the laptop. Which acquisition method captures deleted artifacts residing in unallocated areas?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Logical folder backup",
+            "rationale": "Copying active directories collects only visible files and skips removed records in free or slack space."
+          },
+          {
+            "id": "B",
+            "text": "Virtual state snapshot",
+            "rationale": "Capturing differences from a running base image tracks virtual machine state rather than physical free sectors."
+          },
+          {
+            "id": "C",
+            "text": "Network flow export",
+            "rationale": "Exporting flow records summarizes router traffic volumes instead of preserving host storage sectors."
+          },
+          {
+            "id": "D",
+            "text": "Bit stream disk image",
+            "rationale": "Creating a bit-for-bit duplicate preserves free space and slack space where removed files can remain."
+          }
+        ],
+        "key": [
+          "D"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  },
+  {
+    "id": "SG-4.8-03",
+    "title": "Log-parsing techniques and correlation",
+    "domain": "4",
+    "objective": "4.8",
+    "covers": [
+      "T4.8-026-M01",
+      "T4.8-026-M02",
+      "T4.8-026-M03",
+      "T4.8-026-M04",
+      "T4.8-026-M05",
+      "T4.8-026-M06",
+      "T4.8-026-M07",
+      "T4.8-026-M08"
+    ],
+    "summary": "Raw logs are often too large and varied to read by hand during an incident. Analysts use command-line parsers, regular expressions, JSON filters, and Windows query tools to isolate relevant records quickly. Timestamp normalization and event correlation then align entries across hosts so teams can trace an attack end to end.",
+    "how_it_works": "The grep utility searches input files line by line, excluding trailing newlines, to select lines matching specified patterns. Regular expressions define structured text patterns, such as using \\d to match any single decimal digit. The cut utility extracts bytes or character-delimited fields from each line. The awk utility splits records by a field separator and runs pattern-action rules for text manipulation. The sort command orders lines across named files. Because uniq compares only adjacent lines, analysts sort input before counting repeat entries. The head command copies from the start of a file to a stop point, while tail starts near the end. For JSON logs, jq acts as a filter that reads JSON input and produces transformed output. On Windows hosts, the PowerShell Get-WinEvent cmdlet pulls events from local or remote event logs and trace files. Analysts can pass key-value maps through FilterHashtable to target specific logs and event IDs. Reliable timelines require accurate host clocks, since clock drift makes log timestamps inaccurate. Normalization converts dates and times into one standard format, while event correlation finds relationships across multiple log entries.",
+    "on_the_job": "An investigator triages a burst of gateway errors from 203.0.113.44 targeting api.example.com. The analyst checks recent lines with tail and isolates failed requests using grep and a regular expression. Piping cut or awk output into sort and uniq ranks the busiest source addresses. Next, jq filters JSON cloud logs while Get-WinEvent queries matching Windows sign-in records. Timestamp normalization aligns all clocks so event correlation links the web probes to the host login.",
+    "how_the_exam_asks": "Questions show a short log snippet or pipeline and ask which utility fits a task or what output appears. Running uniq without sort misses separated duplicates, while head reads opening lines and tail reads recent lines. Other items contrast timestamp normalization, which unifies date formats, with event correlation, which connects related log entries.",
+    "guided_questions": [
+      {
+        "id": "S40045",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.8",
+        "term_id": "T4.8-026-M04",
+        "point": "",
+        "format": "single",
+        "level": 1,
+        "setting": "neutral",
+        "stem": "An analyst pipes an unordered list of source addresses straight into uniq to count repeat hits, yet duplicate addresses still appear on separate rows. Why did those duplicates remain unmerged?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "The utility compares adjacent input lines",
+            "rationale": "Because consecutive entries are compared one pair at a time, matching values separated by other rows stay distinct until sorted."
+          },
+          {
+            "id": "B",
+            "text": "The utility drops lines matching a pattern",
+            "rationale": "Filtering lines by a search pattern is performed by grep rather than by a deduplication filter."
+          },
+          {
+            "id": "C",
+            "text": "The utility splits fields on a delimiter",
+            "rationale": "Extracting columns based on a field separator is the role of cut or awk rather than a duplicate counter."
+          },
+          {
+            "id": "D",
+            "text": "The utility reads just the opening lines",
+            "rationale": "Reading a fixed span from the start of a file is the job of head rather than a duplicate counter."
+          }
+        ],
+        "key": [
+          "A"
+        ],
+        "hardness": null,
+        "logit": null
+      },
+      {
+        "id": "S40046",
+        "bank": "learning",
+        "domain": "4",
+        "objective": "4.8",
+        "term_id": "T4.8-026-M08",
+        "point": "",
+        "format": "single",
+        "level": 2,
+        "setting": "neutral",
+        "stem": "During an intrusion review, an investigator links a firewall block record on an edge router to a failed login entry on an internal server from the same minute. Which log-analysis activity describes connecting those separate records?",
+        "enemies": [],
+        "answers": [
+          {
+            "id": "A",
+            "text": "Field extraction",
+            "rationale": "Pulling chosen columns out of single lines isolates fields rather than linking related records across systems."
+          },
+          {
+            "id": "B",
+            "text": "Time normalization",
+            "rationale": "Converting timestamps into a uniform syntax standardizes formats rather than connecting related entries."
+          },
+          {
+            "id": "C",
+            "text": "Event correlation",
+            "rationale": "This process identifies relationships across two or more log entries to reconstruct multi-step activity."
+          },
+          {
+            "id": "D",
+            "text": "Regex line matching",
+            "rationale": "Matching strings against expression syntax locates individual lines rather than joining records across hosts."
+          }
+        ],
+        "key": [
+          "C"
+        ],
+        "hardness": null,
+        "logit": null
+      }
+    ]
+  }
+]
