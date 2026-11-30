@@ -11,6 +11,8 @@ export const KEYS = Object.freeze({
   settings: 'sofos:settings',
   stats: 'sofos:stats',
   flags: 'sofos:flags',
+  flagDetails: 'sofos:flag-details',
+  savedCards: 'sofos:saved-cards',
   session: 'sofos:session',
   exam: 'sofos:exam',
   adaptive: 'sofos:adaptive',
@@ -223,6 +225,42 @@ export function validateAgainstManifest(manifest) {
   return summary;
 }
 
+/** Load the array of user-saved flashcards ({ id, front, back, domain, objective, savedAt }). */
+export function loadSavedCards() {
+  const raw = loadJson(KEYS.savedCards, []);
+  return Array.isArray(raw) ? raw.filter((c) => c && typeof c === 'object' && c.id && c.front) : [];
+}
+
+/** Return true if a flashcard with the given item/card ID is currently saved. */
+export function isCardSaved(id) {
+  const cleanId = String(id || '').trim();
+  if (!cleanId) return false;
+  return loadSavedCards().some((c) => c.id === cleanId);
+}
+
+/** Toggle a saved flashcard entry by ID; returns true if saved, false if removed. */
+export function toggleSavedCard(card) {
+  const cleanId = String(card?.id || '').trim();
+  if (!cleanId) return false;
+  const list = loadSavedCards();
+  const idx = list.findIndex((c) => c.id === cleanId);
+  if (idx >= 0) {
+    list.splice(idx, 1);
+    saveJson(KEYS.savedCards, list);
+    return false;
+  }
+  list.unshift({
+    id: cleanId,
+    front: String(card.front || '').trim(),
+    back: String(card.back || '').trim(),
+    domain: card.domain ?? null,
+    objective: card.objective ?? null,
+    savedAt: Date.now(),
+  });
+  saveJson(KEYS.savedCards, list);
+  return true;
+}
+
 /** Export all local Sofos state keys as a versioned JSON-serializable object. */
 export function exportAllState() {
   return {
@@ -231,6 +269,8 @@ export function exportAllState() {
     settings: loadJson(KEYS.settings, null),
     stats: loadStats(),
     flags: loadJson(KEYS.flags, []),
+    flagDetails: loadJson(KEYS.flagDetails, {}),
+    savedCards: loadSavedCards(),
     session: loadSession(),
     exam: loadExam(),
     adaptive: loadAdaptive(),
@@ -244,6 +284,8 @@ export function importAllState(payload, manifest = null) {
   if (payload.settings && typeof payload.settings === 'object') saveJson(KEYS.settings, payload.settings);
   if (payload.stats && typeof payload.stats === 'object') saveStats(payload.stats);
   if (Array.isArray(payload.flags)) saveJson(KEYS.flags, payload.flags.map(String));
+  if (payload.flagDetails && typeof payload.flagDetails === 'object') saveJson(KEYS.flagDetails, payload.flagDetails);
+  if (Array.isArray(payload.savedCards)) saveJson(KEYS.savedCards, payload.savedCards);
   if (payload.session) saveSession(payload.session);
   else clearSession();
   if (payload.exam) saveExam(payload.exam);

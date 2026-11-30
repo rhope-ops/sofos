@@ -26,11 +26,14 @@ function syncHeaderIndicators(screen) {
     if (LIVE_EXAM_SCREENS.has(screen)) root.dataset.exam = 'live';
     else delete root.dataset.exam;
   }
-  const MODE_SCREENS = new Set(['mode', 'quiz-setup', 'quiz', 'exam-setup', 'adaptive-setup', 'cards', 'scholar']);
+  const MODE_SCREENS = new Set(['mode', 'exam-setup', 'adaptive-setup', 'cards', 'glossary', 'scholar']);
+  const STUDY_SCREENS = new Set(['quiz', 'quiz-setup']);
   const links = globalThis.document.querySelectorAll?.('[data-screen-link]') || [];
   for (const btn of links) {
     const target = btn.getAttribute('data-screen-link');
-    const isActive = target === screen || (target === 'mode' && MODE_SCREENS.has(screen));
+    const isActive = target === screen
+      || (target === 'mode' && MODE_SCREENS.has(screen))
+      || (target === 'quiz' && STUDY_SCREENS.has(screen));
     if (isActive) btn.setAttribute('aria-current', 'page');
     else btn.removeAttribute('aria-current');
   }
