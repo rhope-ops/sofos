@@ -257,8 +257,50 @@ export function renderModeScreen(container) {
   container.appendChild(sec);
 }
 
-const SAVE_SVG = '<svg class="save-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="save-ribbon" d="M6 3h12v18l-6-4-6 4z"/></svg>';
-const FLAG_SVG = '<svg class="flag-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18"/><path class="flag-cloth" d="M5 4h13l-2.5 4.5L18 13H5z"/></svg>';
+const ICON_STROKE = 'fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"';
+const SAVE_SVG = `<svg class="flag-ico" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="flag-cloth" d="M3.5 3.5h10l3 3v10h-13Z" ${ICON_STROKE}/><path class="save-slot" d="M6.5 3.5v3.5h6V3.5M6.5 16.5v-4.5h7v4.5" ${ICON_STROKE}/></svg>`;
+const FLAG_SVG = `<svg class="flag-ico" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="flag-cloth" d="M5 3.5 16 7.75 5 12Z" ${ICON_STROKE}/><path d="M5 2.5V17.5" ${ICON_STROKE}/></svg>`;
+const ICON_BACK = `<svg class="ico" width="14" height="14" viewBox="1 1 14 14" aria-hidden="true" focusable="false"><path d="M14.5 8H2M7.5 2.5 2 8l5.5 5.5" ${ICON_STROKE}/></svg>`;
+const ICON_NEXT = `<svg class="ico" width="14" height="14" viewBox="1 1 14 14" aria-hidden="true" focusable="false"><path d="M1.5 8H14M8.5 2.5 14 8l-5.5 5.5" ${ICON_STROKE}/></svg>`;
+
+let lastPositionedQuizKey = null;
+
+// Center the question sheet + navrow in the viewport (desktop) or under the header (mobile) on new question.
+function positionQuizViewport(sec, session) {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  const key = `${session.id}:${session.index}`;
+  if (lastPositionedQuizKey === key) return;
+  lastPositionedQuizKey = key;
+  const run = () => {
+    const header = document.getElementById('app-header');
+    const coverTop = header ? header.getBoundingClientRect().height : 64;
+    const narrow = window.matchMedia?.('(max-width: 640px), (max-height: 520px)')?.matches;
+    if (narrow) {
+      const focus = sec.querySelector('.question-focus');
+      if (!focus) return;
+      const top = focus.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: Math.max(0, Math.round(top - coverTop - 10)), behavior: 'instant' });
+      return;
+    }
+    const sheet = sec.querySelector('.q-sheet');
+    const nav = sec.querySelector('.navrow');
+    if (!sheet) return;
+    const sRect = sheet.getBoundingClientRect();
+    const nRect = nav ? nav.getBoundingClientRect() : sRect;
+    const top = sRect.top;
+    const bottom = nRect.bottom;
+    const viewHeight = window.innerHeight;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - viewHeight);
+    const space = viewHeight - coverTop;
+    const height = bottom - top;
+    const gap = 10;
+    const offset = height + 2 * gap <= space ? coverTop + (space - height) / 2 : coverTop + gap;
+    const targetY = Math.round(Math.min(Math.max(0, window.scrollY + top - offset), maxScroll));
+    window.scrollTo({ top: targetY, behavior: 'instant' });
+  };
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run);
+  else run();
+}
 
 // Show a brief centered bottom toast (auto-clears after 2.2s).
 let toastTimer = null;
@@ -580,16 +622,18 @@ function buildQuizControls(session, item, answered, callbacks) {
     submitBtn.addEventListener('click', callbacks.onSubmit);
     navRow.appendChild(submitBtn);
   } else {
-    const backBtn = el('button', 'sofos-btn', '← Back');
+    const backBtn = el('button', 'sofos-btn');
     backBtn.type = 'button';
+    backBtn.innerHTML = `<span class="lbl">${ICON_BACK}Back</span>`;
     backBtn.disabled = session.index === 0;
     backBtn.addEventListener('click', callbacks.onPrev);
     navRow.appendChild(backBtn);
   }
 
   const isLast = session.index >= session.items.length - 1;
-  const nextBtn = el('button', 'primary sofos-btn sofos-btn-primary', isLast ? 'Finish →' : 'Next →');
+  const nextBtn = el('button', 'primary sofos-btn sofos-btn-primary');
   nextBtn.type = 'button';
+  nextBtn.innerHTML = `<span class="lbl">${isLast ? 'Finish' : 'Next'}${ICON_NEXT}</span>`;
   nextBtn.disabled = !answered;
   nextBtn.addEventListener('click', callbacks.onNext);
   navRow.appendChild(nextBtn);
@@ -810,9 +854,11 @@ export function renderQuizScreen(container) {
   });
   const tryTag = el('span', 'tag', '1st Try');
   const metaWrap = el('div', 'meta');
-  const modeTag = el('span', 'tag', isPbq ? `PBQ · ${item.format}` : (item.format === 'choose-n' ? `Choose ${item.n || 2}` : 'Study Quiz'));
-  modeTag.dataset.tone = isPbq ? 'gold' : 'blue';
-  metaWrap.appendChild(modeTag);
+  if (isPbq || item.format === 'choose-n') {
+    const modeTag = el('span', 'tag', isPbq ? `PBQ · ${item.format}` : `Choose ${item.n || 2}`);
+    modeTag.dataset.tone = isPbq ? 'gold' : 'blue';
+    metaWrap.appendChild(modeTag);
+  }
   topBar.append(endBtn, tryTag, metaWrap);
   sec.appendChild(topBar);
 
@@ -826,6 +872,7 @@ export function renderQuizScreen(container) {
 
   sec.appendChild(buildQuizControls(session, item, Boolean(session.results[item.id]), handlers));
   container.appendChild(sec);
+  positionQuizViewport(sec, session);
 
   const hint = session.hints[item.id] || null;
   activeKeyCleanup = installStudyKeys(sec, {
