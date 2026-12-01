@@ -12,7 +12,7 @@ import { navigate } from './nav.mjs';
 import { EXAM_COUNT, EXAM_MINUTES, drawExam } from './exam-draw.mjs';
 import {
   createExamSession, remainingExamMs, saveExamResponse,
-  toggleExamFlag, navigateExam, examProgressCounts, finalizeExam
+  toggleExamFlag, navigateExam, examProgressCounts, finalizeExam, EXAM_PASS_BP
 } from './exam.mjs';
 import {
   MIN_ITEMS, MAX_ITEMS, ADAPTIVE_MINUTES, R29_DISCLAIMER,
@@ -22,7 +22,7 @@ import {
 import { scoreItem } from './engine.mjs';
 import { timeBucket } from './analytics.mjs';
 import { createTelemetrySession, buildBatchPayload, sendTelemetryBatch } from './telemetry.mjs';
-import { el } from './setup-ui.mjs';
+import { el, arrowButton, ARROW_BACK, ARROW_NEXT, confirmDialog } from './setup-ui.mjs';
 import { startCountdown, buildExamNavigator, renderAssessmentCard } from './exam-ui.mjs';
 
 let activeExamCleanup = null;
@@ -89,12 +89,10 @@ export function renderExamSetupScreen(container) {
 
   const errMsg = el('p', 'sofos-error', '');
   const actions = el('div', 'navrow actions');
-  const backBtn = el('button', 'sofos-btn', 'Back');
-  backBtn.type = 'button';
-  backBtn.addEventListener('click', () => navigate('home'));
+  const backBtn = arrowButton('sofos-btn', 'Mode', 'back');
+  backBtn.addEventListener('click', () => navigate('mode'));
 
-  const startBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Start 90-Minute Exam');
-  startBtn.type = 'button';
+  const startBtn = arrowButton('primary sofos-btn sofos-btn-primary', 'Start 90-Minute Exam', 'next');
   startBtn.dataset.tone = 'violet';
   startBtn.addEventListener('click', async () => {
     startBtn.disabled = true;
@@ -119,6 +117,8 @@ export function renderExamSetupScreen(container) {
 
 // Finalize exam, record local stats, flush telemetry batch, and navigate to results.
 function completeExamAndFlush(exam, timedOut) {
+  // Run once only: the timer and the Submit dialog can both end the exam.
+  if (exam.finished) return;
   clearActiveTimer();
   const summary = finalizeExam(exam, Date.now(), timedOut);
   for (const item of exam.items) {
@@ -137,17 +137,13 @@ function completeExamAndFlush(exam, timedOut) {
   navigate('exam-results');
 }
 
-const EXAM_ICON_STROKE = 'fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"';
-const EXAM_ICON_BACK = `<svg class="ico" width="14" height="14" viewBox="1 1 14 14" aria-hidden="true" focusable="false"><path d="M14.5 8H2M7.5 2.5 2 8l5.5 5.5" ${EXAM_ICON_STROKE}/></svg>`;
-const EXAM_ICON_NEXT = `<svg class="ico" width="14" height="14" viewBox="1 1 14 14" aria-hidden="true" focusable="false"><path d="M1.5 8H14M8.5 2.5 14 8l-5.5 5.5" ${EXAM_ICON_STROKE}/></svg>`;
-
 // Build exam action buttons (Previous, Next in .navrow).
 function buildExamActions(exam, item, getResp, rerender) {
   const navRow = el('div', 'navrow actions');
 
   const prevBtn = el('button', 'sofos-btn');
   prevBtn.type = 'button';
-  prevBtn.innerHTML = `<span class="lbl">${EXAM_ICON_BACK}Previous</span>`;
+  prevBtn.innerHTML = `<span class="lbl">${ARROW_BACK}Previous</span>`;
   prevBtn.disabled = exam.index === 0;
   prevBtn.addEventListener('click', () => {
     saveExamResponse(exam, item.id, getResp());
@@ -158,7 +154,7 @@ function buildExamActions(exam, item, getResp, rerender) {
 
   const nextBtn = el('button', 'primary sofos-btn sofos-btn-primary');
   nextBtn.type = 'button';
-  nextBtn.innerHTML = `<span class="lbl">Next${EXAM_ICON_NEXT}</span>`;
+  nextBtn.innerHTML = `<span class="lbl">Next${ARROW_NEXT}</span>`;
   nextBtn.dataset.tone = 'violet';
   nextBtn.disabled = exam.index >= exam.items.length - 1;
   nextBtn.addEventListener('click', () => {
@@ -237,7 +233,19 @@ export function renderExamScreen(container) {
 
   finishBtn.addEventListener('click', () => {
     saveExamResponse(exam, item.id, ctrl.getResponse());
-    completeExamAndFlush(exam, false);
+    saveExam(exam);
+    // Ask first: a submit cannot be undone.
+    const now = examProgressCounts(exam);
+    const blank = exam.items.length - now.answered;
+    confirmDialog({
+      label: `${now.answered} of ${exam.items.length} answered`,
+      title: 'Submit exam',
+      text: blank > 0
+        ? `${blank} ${blank === 1 ? 'question is' : 'questions are'} blank. Blank questions score zero. You cannot change answers after you submit.`
+        : 'You cannot change answers after you submit.',
+      action: 'Submit exam',
+      onConfirm: () => completeExamAndFlush(exam, false),
+    });
   });
 
   sec.appendChild(buildExamActions(exam, item, () => ctrl.getResponse(), rerender));
@@ -284,7 +292,8 @@ export function renderExamResultsScreen(container) {
   vRow.appendChild(vTag);
   verdict.appendChild(vRow);
   const status = summary.timedOut ? ' · Time expired' : '';
-  verdict.appendChild(el('p', 'muted sofos-lead', `Score: ${summary.percent}% (${summary.scoreBp} / 10000 bp)${status}`));
+  const fullCredit = summary.total - (summary.missed?.length || 0);
+  verdict.appendChild(el('p', 'muted sofos-lead', `${fullCredit} of ${summary.total} correct · pass mark ${Math.round(EXAM_PASS_BP / 100)}%${status}`));
   sec.appendChild(verdict);
 
   const domPanel = el('section', 'panel unit-bars');
@@ -353,12 +362,10 @@ export function renderAdaptiveSetupScreen(container) {
 
   const errMsg = el('p', 'sofos-error', '');
   const actions = el('div', 'navrow actions');
-  const backBtn = el('button', 'sofos-btn', 'Back');
-  backBtn.type = 'button';
-  backBtn.addEventListener('click', () => navigate('home'));
+  const backBtn = arrowButton('sofos-btn', 'Mode', 'back');
+  backBtn.addEventListener('click', () => navigate('mode'));
 
-  const startBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Start Adaptive Session');
-  startBtn.type = 'button';
+  const startBtn = arrowButton('primary sofos-btn sofos-btn-primary', 'Start Adaptive Session', 'next');
   startBtn.dataset.tone = 'gold';
   startBtn.addEventListener('click', async () => {
     startBtn.disabled = true;

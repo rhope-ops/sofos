@@ -66,6 +66,7 @@ export async function renderScholarScreen(container, ctx = {}) {
       onPracticeDomain: (domId) => navigate('quiz-setup', { domains: [domId] })
     }));
     container.appendChild(sec);
+    globalThis.scrollTo?.(0, 0);
   }
 
   // Display the searchable Scholar guide directory.
@@ -93,6 +94,7 @@ export async function renderScholarScreen(container, ctx = {}) {
     }
 
     sync();
+    globalThis.scrollTo?.(0, 0);
   }
 
   const initial = ctx?.params?.guideId ? getGuideById(guides, ctx.params.guideId) : null;

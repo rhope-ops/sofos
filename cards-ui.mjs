@@ -4,7 +4,7 @@
  * Recovery & Risk Metrics, and domain-filtered drills; no cards.json).
  */
 
-import { el } from './setup-ui.mjs';
+import { el, arrowButton } from './setup-ui.mjs';
 import { deriveDecks } from './flashcards.mjs';
 import { shuffleList } from './presentation.mjs';
 import { loadGlossary } from './data-load.mjs';
@@ -23,10 +23,9 @@ function renderDeckPicker(container, decks, onSelect) {
   const grid = el('div', 'type-grid sofos-card-grid');
   for (const deck of decks) {
     const card = el('article', 'mode-tile sofos-deck-card');
-    card.dataset.tone = 'blue';
     const top = el('div', 'sofos-row-between');
     top.appendChild(el('h2', 'sofos-h2', deck.title));
-    const countTag = el('span', 'tag sofos-badge', `${deck.cards.length} cards`);
+    const countTag = el('span', 'tag sofos-badge', `${deck.cards.length} ${deck.cards.length === 1 ? 'card' : 'cards'}`);
     countTag.dataset.tone = 'blue';
     top.appendChild(countTag);
     card.appendChild(top);
@@ -46,10 +45,8 @@ function renderDeckPicker(container, decks, onSelect) {
 function buildCardStageControls(handlers) {
   const frag = document.createDocumentFragment();
   const navRow = el('div', 'navrow actions');
-  const prevBtn = el('button', 'sofos-btn', 'Previous');
-  const nextBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Next');
-  prevBtn.type = 'button';
-  nextBtn.type = 'button';
+  const prevBtn = arrowButton('sofos-btn', 'Previous', 'back');
+  const nextBtn = arrowButton('primary sofos-btn sofos-btn-primary', 'Next', 'next');
   navRow.append(prevBtn, nextBtn);
 
   const toolRow = el('div', 'tool-row');
@@ -80,7 +77,6 @@ function renderCardStage(container, deck, onBack) {
   backBtn.type = 'button';
   backBtn.addEventListener('click', onBack);
   const titleTag = el('span', 'tag', deck.title);
-  titleTag.dataset.tone = 'blue';
   const counter = el('span', 'tag sofos-badge', '');
   const metaWrap = el('div', 'meta');
   metaWrap.appendChild(counter);
@@ -97,7 +93,11 @@ function renderCardStage(container, deck, onBack) {
 
   const ctrls = buildCardStageControls({
     onPrev: () => { index = Math.max(0, index - 1); flipped = false; sync(); },
-    onNext: () => { index = Math.min(cards.length - 1, index + 1); flipped = false; sync(); },
+    // Next on the last card ends the deck and returns to the deck picker.
+    onNext: () => {
+      if (index >= cards.length - 1) { onBack(); return; }
+      index += 1; flipped = false; sync();
+    },
     onKnown: () => {
       const id = cards[index].id;
       if (known.has(id)) known.delete(id);
@@ -117,7 +117,8 @@ function renderCardStage(container, deck, onBack) {
     flipBox.classList.toggle('is-flipped', flipped);
     ctrls.knownBtn.textContent = known.has(card.id) ? 'Known' : 'Mark Known';
     ctrls.prevBtn.disabled = index === 0;
-    ctrls.nextBtn.disabled = index >= cards.length - 1;
+    // On the last card the button says Finish: it ends the deck and returns to All Decks.
+    ctrls.nextBtn.querySelector('.lbl').firstChild.nodeValue = index >= cards.length - 1 ? 'Finish' : 'Next';
   }
 
   flipBox.addEventListener('click', () => { flipped = !flipped; sync(); });
@@ -145,13 +146,24 @@ export async function renderCardsScreen(container, ctx = {}) {
   const derived = deriveDecks(glossary);
   const decks = saved.length ? [savedDeck, ...derived] : [...derived, savedDeck];
 
+  // Show the deck picker with its glossary footer (the footer must come back after "All Decks").
+  function showPicker() {
+    container.innerHTML = '';
+    renderDeckPicker(container, decks, openDeck);
+    const foot = el('div', 'actions sofos-action-row');
+    const glossBtn = el('button', 'small sofos-btn', 'Open Full Glossary');
+    glossBtn.type = 'button';
+    glossBtn.addEventListener('click', () => navigate('glossary'));
+    foot.appendChild(glossBtn);
+    container.appendChild(foot);
+    globalThis.scrollTo?.(0, 0);
+  }
+
   // Open a specific deck in the stage view.
   function openDeck(deck) {
     container.innerHTML = '';
-    renderCardStage(container, deck, () => {
-      container.innerHTML = '';
-      renderDeckPicker(container, decks, openDeck);
-    });
+    renderCardStage(container, deck, showPicker);
+    globalThis.scrollTo?.(0, 0);
   }
 
   const presetId = ctx?.params?.deckId;
@@ -160,13 +172,5 @@ export async function renderCardsScreen(container, ctx = {}) {
     openDeck(preset);
     return;
   }
-  renderDeckPicker(container, decks, openDeck);
-
-  const foot = el('div', 'actions sofos-action-row');
-  const glossBtn = el('button', 'small sofos-btn', 'Open Full Glossary');
-  glossBtn.type = 'button';
-  glossBtn.dataset.tone = 'scholar';
-  glossBtn.addEventListener('click', () => navigate('glossary'));
-  foot.appendChild(glossBtn);
-  container.appendChild(foot);
+  showPicker();
 }
