@@ -113,13 +113,17 @@ export function renderWelcomeScreen(container) {
   field.appendChild(input);
   form.appendChild(field);
 
+  const saveNickname = () => {
+    const nickname = input.value.trim();
+    const updated = saveSettings({ nickname });
+    setState({ settings: updated, nickname: updated.nickname });
+    return updated;
+  };
   const actions = el('div', 'welcome-actions');
   const startBtn = el('button', hasOpenSession ? 'sofos-btn' : 'primary sofos-btn sofos-btn-primary', 'Start');
   startBtn.type = 'button';
   startBtn.addEventListener('click', () => {
-    const nickname = input.value.trim();
-    const updated = saveSettings({ nickname });
-    setState({ settings: updated, nickname: updated.nickname });
+    const updated = saveNickname();
     navigate(updated.tutorialSeen ? 'home' : 'tutorial');
   });
   actions.appendChild(startBtn);
@@ -127,7 +131,10 @@ export function renderWelcomeScreen(container) {
   if (hasOpenSession) {
     const resumeBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Resume');
     resumeBtn.type = 'button';
-    resumeBtn.addEventListener('click', () => navigate('quiz'));
+    resumeBtn.addEventListener('click', () => {
+      saveNickname();
+      navigate('quiz');
+    });
     actions.appendChild(resumeBtn);
   }
   form.appendChild(actions);
@@ -244,7 +251,7 @@ export function renderHomeScreen(container) {
     sec.appendChild(resumePanel);
   }
 
-  const summaryPanel = el('section', 'panel');
+  const summaryPanel = el('section', 'panel readiness-summary');
   summaryPanel.dataset.tone = 'blue';
   const sumHead = el('div', 'step-head');
   sumHead.appendChild(el('span', 'num', 'Overall Readiness'));
@@ -418,6 +425,7 @@ export function renderModeScreen(container) {
 
   const entries = [
     { id: 'scholar', title: 'Scholar', tone: 'scholar', desc: 'Go deeper with interactive lessons.', cta: 'Open Scholar' },
+    { id: 'cheatsheets', title: 'Cheat Sheets', tone: 'scholar', desc: 'Ports, crypto, controls, access models, formulas and CLI.', cta: 'Open Cheat Sheets' },
     { id: 'exam-setup', title: 'Exam', tone: 'violet', desc: 'Prove your mastery of the material.', cta: 'Take Exam' },
     { id: 'adaptive-setup', title: 'Adaptive Exam', tone: 'gold', desc: 'For the ultimate challenge.', cta: 'Take Adaptive Exam' },
   ];
@@ -941,6 +949,9 @@ function buildQuizCard(session, item, pres, selectedSet, settings, callbacks, re
       const sr = el('p', 'sr-only sofos-feedback', label);
       sr.setAttribute('role', 'status');
       card.appendChild(sr);
+    }
+    if (item.ref_label) {
+      card.appendChild(el('p', 'ref-label', `Reference: ${item.ref_label}`));
     }
     card.appendChild(buildAnswerToolsRow(item, rerender));
   }

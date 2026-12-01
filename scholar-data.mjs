@@ -4,11 +4,50 @@
  * data-load.mjs and supports filtering by domain, objective, or keyword.
  */
 
+import { loadJson, saveJson } from './storage.mjs';
+
+export const SCHOLAR_READ_KEY = 'sofos:scholar-read';
+
 let cachedGuides = null;
 
 // Clear the in-memory Umbrella Scholar guide cache.
 export function clearScholarCache() {
   cachedGuides = null;
+}
+
+/** Load the list of read Scholar guide IDs from localStorage (`sofos:scholar-read`). */
+export function loadScholarReadIds() {
+  const raw = loadJson(SCHOLAR_READ_KEY, []);
+  if (!Array.isArray(raw)) return [];
+  return [...new Set(raw.map((id) => String(id || '').trim()).filter(Boolean))];
+}
+
+/** Return true if a Scholar guide ID is marked as read. */
+export function isGuideRead(guideId) {
+  const id = String(guideId || '').trim();
+  if (!id) return false;
+  return loadScholarReadIds().includes(id);
+}
+
+/** Mark a Scholar guide ID as read in `sofos:scholar-read` and return the updated ID array. */
+export function markGuideRead(guideId) {
+  const id = String(guideId || '').trim();
+  const list = loadScholarReadIds();
+  if (!id || list.includes(id)) return list;
+  const next = [...list, id];
+  saveJson(SCHOLAR_READ_KEY, next);
+  return next;
+}
+
+/** Toggle a Scholar guide's read state in `sofos:scholar-read` and return `{ read, ids }`. */
+export function toggleGuideRead(guideId) {
+  const id = String(guideId || '').trim();
+  const list = loadScholarReadIds();
+  if (!id) return { read: false, ids: list };
+  const exists = list.includes(id);
+  const next = exists ? list.filter((x) => x !== id) : [...list, id];
+  saveJson(SCHOLAR_READ_KEY, next);
+  return { read: !exists, ids: next };
 }
 
 /**
@@ -56,6 +95,8 @@ export function filterScholarGuides(guides = [], opts = {}) {
     if (!q) {
       return true;
     }
+    const ct = g.contrast_table && typeof g.contrast_table === 'object' ? g.contrast_table : null;
+    const we = g.worked_example && typeof g.worked_example === 'object' ? g.worked_example : null;
     const hay = [
       g.id,
       g.title,
@@ -66,7 +107,18 @@ export function filterScholarGuides(guides = [], opts = {}) {
       g.how_the_exam_asks,
       ...(Array.isArray(g.covers) ? g.covers : []),
       ...(Array.isArray(g.cover_terms) ? g.cover_terms : []),
-      ...(Array.isArray(g.key_takeaways) ? g.key_takeaways : [])
+      ...(Array.isArray(g.key_takeaways) ? g.key_takeaways : []),
+      ...(ct ? [
+        ct.title,
+        ...(Array.isArray(ct.columns) ? ct.columns : []),
+        ...(Array.isArray(ct.rows) ? ct.rows.flat() : []),
+      ] : []),
+      ...(we ? [
+        we.title,
+        we.scenario,
+        ...(Array.isArray(we.steps) ? we.steps : []),
+        we.takeaway,
+      ] : []),
     ].join(' ').toLowerCase();
     return hay.includes(q);
   });

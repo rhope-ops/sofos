@@ -663,7 +663,538 @@ function renderDashboardSvg(scene, vb, title, caption) {
   return { vb: { x: 0, y: 0, w: width, h: finalH }, headerSvg, bodySvg: cardSvg.join(''), capSvg };
 }
 
-// Build complete, self-contained, XSS-safe SVG markup for a topology or dashboard scene.
+const TONE_MAP = {
+  blue: { stroke: 'var(--blue, #00539F)', badge: 'var(--blue, #00539F)' },
+  good: { stroke: 'var(--good, #11683A)', badge: 'var(--good, #11683A)' },
+  bad: { stroke: 'var(--bad, #A3201B)', badge: 'var(--bad, #A3201B)' },
+  warn: { stroke: 'var(--warn, #9A5B00)', badge: 'var(--warn, #9A5B00)' },
+  violet: { stroke: 'var(--violet, #5B3EA8)', badge: 'var(--violet, #5B3EA8)' },
+  scholar: { stroke: 'var(--scholar, #0E6B6E)', badge: 'var(--scholar, #0E6B6E)' },
+  neutral: { stroke: 'var(--rule, #C9D2DD)', badge: 'var(--muted, #4A586B)' },
+};
+
+function toneOf(tone) {
+  return TONE_MAP[String(tone || '').toLowerCase()] || TONE_MAP.blue;
+}
+
+function renderTitleHeader(title, width, pad = 18) {
+  if (!title) return { svg: '', yStart: pad };
+  const lines = wrapLabelLines(title, width - pad * 2, 13.5, true);
+  const svg = lines.map((l, i) => (
+    `<text x="${pad}" y="${pad + 14 + i * 18}" font-size="13.5" font-weight="700" fill="var(--ink, #0E1A2B)">${escXml(l)}</text>`
+  )).join('');
+  return { svg, yStart: pad + lines.length * 18 + 14 };
+}
+
+function renderCaptionFooter(caption, width, yPos, pad = 18) {
+  if (!caption) return { svg: '', bottomY: yPos + 12 };
+  const lines = wrapLabelLines(caption, width - pad * 2, 10.5, false);
+  const svg = lines.map((l, i) => (
+    `<text x="${pad}" y="${yPos + 14 + i * 17}" font-size="10.5" fill="var(--muted, #4A586B)">${escXml(l)}</text>`
+  )).join('');
+  return { svg, bottomY: yPos + 14 + (lines.length - 1) * 17 + 14 };
+}
+
+function renderArrowRight(x1, y, x2) {
+  return [
+    `<line x1="${x1}" y1="${y}" x2="${x2 - 5}" y2="${y}" stroke="var(--muted, #4A586B)" stroke-width="2"/>`,
+    `<polygon points="${x2},${y} ${x2 - 7},${y - 4.5} ${x2 - 7},${y + 4.5}" fill="var(--muted, #4A586B)"/>`,
+  ].join('');
+}
+
+function renderArrowLeft(x1, y, x2) {
+  return [
+    `<line x1="${x1}" y1="${y}" x2="${x2 + 5}" y2="${y}" stroke="var(--muted, #4A586B)" stroke-width="2"/>`,
+    `<polygon points="${x2},${y} ${x2 + 7},${y - 4.5} ${x2 + 7},${y + 4.5}" fill="var(--muted, #4A586B)"/>`,
+  ].join('');
+}
+
+// Render a horizontal/wrapping step-by-step process flow diagram.
+function renderFlowDiagram(scene, title, caption) {
+  const steps = Array.isArray(scene.steps) ? scene.steps : [];
+  const width = 620;
+  const pad = 18;
+  const cols = Math.min(4, Math.max(1, steps.length));
+  const arrowGap = 24;
+  const boxW = Math.floor((width - pad * 2 - arrowGap * (cols - 1)) / cols);
+  const innerW = boxW - 18;
+  const hdr = renderTitleHeader(title, width, pad);
+
+  const measured = steps.map((s, idx) => {
+    const obj = typeof s === 'string' ? { label: s } : (s || {});
+    const badge = String(obj.badge || `Step ${idx + 1}`);
+    const lblLines = wrapLabelLines(obj.label || '', innerW, 11.5, true);
+    const subLines = obj.sub || obj.detail ? wrapLabelLines(obj.sub || obj.detail, innerW, 10, false) : [];
+    const h = 30 + lblLines.length * 16 + (subLines.length ? subLines.length * 13.5 + 6 : 0) + 10;
+    return { badge, lblLines, subLines, tone: toneOf(obj.tone), h: Math.max(66, Math.ceil(h)) };
+  });
+
+  const rows = Math.ceil(measured.length / cols);
+  let curY = hdr.yStart;
+  const parts = [];
+  for (let r = 0; r < rows; r += 1) {
+    const slice = measured.slice(r * cols, (r + 1) * cols);
+    const rh = Math.max(...slice.map((m) => m.h), 66);
+    for (let c = 0; c < slice.length; c += 1) {
+      const m = slice[c];
+      const x = pad + c * (boxW + arrowGap);
+      const bw = Math.min(boxW - 16, Math.max(38, Math.ceil(estimateTextWidth(m.badge, 9.5, true) + 14)));
+      parts.push(`<g class="pic-flow-step">`);
+      parts.push(`<rect x="${x}" y="${curY}" width="${boxW}" height="${rh}" rx="8" fill="var(--sheet, #FFFFFF)" stroke="${m.tone.stroke}" stroke-width="1.8"/>`);
+      parts.push(`<rect x="${x + 8}" y="${curY + 8}" width="${bw}" height="16" rx="4" fill="${m.tone.badge}"/>`);
+      parts.push(`<text x="${Math.round(x + 8 + bw / 2)}" y="${curY + 19.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--blue-ink, #FFFFFF)">${escXml(m.badge)}</text>`);
+      let ty = curY + 40;
+      for (const l of m.lblLines) {
+        parts.push(`<text x="${x + 9}" y="${ty}" font-size="11.5" font-weight="700" fill="var(--ink, #0E1A2B)">${escXml(l)}</text>`);
+        ty += 16;
+      }
+      if (m.subLines.length) {
+        ty += 3;
+        for (const l of m.subLines) {
+          parts.push(`<text x="${x + 9}" y="${ty}" font-size="10" fill="var(--muted, #4A586B)">${escXml(l)}</text>`);
+          ty += 13.5;
+        }
+      }
+      parts.push(`</g>`);
+      if (c < slice.length - 1) {
+        parts.push(renderArrowRight(x + boxW + 3, Math.round(curY + rh / 2), x + boxW + arrowGap - 3));
+      }
+    }
+    curY += rh + 16;
+  }
+  const foot = renderCaptionFooter(caption, width, curY - 4, pad);
+  return { vb: { x: 0, y: 0, w: width, h: foot.bottomY }, headerSvg: hdr.svg, bodySvg: parts.join(''), capSvg: foot.svg };
+}
+
+// Render stacked architectural layers (OSI, Defense-in-Depth, Shared Responsibility).
+function renderLayersDiagram(scene, title, caption) {
+  const layers = Array.isArray(scene.layers) ? scene.layers : [];
+  const width = 620;
+  const pad = 18;
+  const barW = width - pad * 2;
+  const hdr = renderTitleHeader(title, width, pad);
+  let curY = hdr.yStart;
+  const parts = [];
+  for (let i = 0; i < layers.length; i += 1) {
+    const raw = typeof layers[i] === 'string' ? { label: layers[i] } : (layers[i] || {});
+    const tone = toneOf(raw.tone || (i % 2 === 0 ? 'blue' : 'scholar'));
+    const badge = String(raw.badge || `L${layers.length - i}`);
+    const badgeW = Math.max(44, Math.ceil(estimateTextWidth(badge, 10, true) + 16));
+    const textX = pad + 14 + badgeW + 12;
+    const availW = barW - (badgeW + 36);
+    const lblLines = wrapLabelLines(raw.label || '', availW, 12, true);
+    const detLines = raw.detail ? wrapLabelLines(raw.detail, availW, 10.5, false) : [];
+    const rh = Math.max(46, Math.ceil(16 + lblLines.length * 16 + (detLines.length ? detLines.length * 14 + 4 : 0) + 10));
+    parts.push(`<g class="pic-layer">`);
+    parts.push(`<rect x="${pad}" y="${curY}" width="${barW}" height="${rh}" rx="8" fill="var(--sheet, #FFFFFF)" stroke="${tone.stroke}" stroke-width="1.8"/>`);
+    parts.push(`<rect x="${pad}" y="${curY}" width="6" height="${rh}" rx="3" fill="${tone.badge}"/>`);
+    parts.push(`<rect x="${pad + 14}" y="${Math.round(curY + (rh - 20) / 2)}" width="${badgeW}" height="20" rx="4" fill="${tone.badge}"/>`);
+    parts.push(`<text x="${Math.round(pad + 14 + badgeW / 2)}" y="${Math.round(curY + rh / 2 + 3.5)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--blue-ink, #FFFFFF)">${escXml(badge)}</text>`);
+    let ty = curY + 21;
+    for (const l of lblLines) {
+      parts.push(`<text x="${textX}" y="${ty}" font-size="12" font-weight="700" fill="var(--ink, #0E1A2B)">${escXml(l)}</text>`);
+      ty += 16;
+    }
+    for (const l of detLines) {
+      parts.push(`<text x="${textX}" y="${ty}" font-size="10.5" fill="var(--muted, #4A586B)">${escXml(l)}</text>`);
+      ty += 14;
+    }
+    parts.push(`</g>`);
+    curY += rh + 8;
+  }
+  const foot = renderCaptionFooter(caption, width, curY, pad);
+  return { vb: { x: 0, y: 0, w: width, h: foot.bottomY }, headerSvg: hdr.svg, bodySvg: parts.join(''), capSvg: foot.svg };
+}
+
+// Render a 2D matrix / risk grid diagram with header columns and labeled rows.
+function renderMatrixDiagram(scene, title, caption) {
+  const columns = Array.isArray(scene.columns) ? scene.columns.map(String) : [];
+  const rows = Array.isArray(scene.rows) ? scene.rows : [];
+  const width = 620;
+  const pad = 18;
+  const totalCols = Math.max(2, columns.length + 1);
+  const labelW = Math.round((width - pad * 2) * 0.26);
+  const cellW = Math.floor((width - pad * 2 - labelW) / Math.max(1, totalCols - 1));
+  const hdr = renderTitleHeader(title, width, pad);
+  let curY = hdr.yStart;
+  const parts = [];
+
+  // Header row
+  const colHdrLines = columns.map((c) => wrapLabelLines(c, cellW - 12, 10.5, true));
+  const hdrH = Math.max(30, Math.max(...colHdrLines.map((ls) => ls.length), 1) * 14 + 14);
+  parts.push(`<g class="pic-matrix-header">`);
+  parts.push(`<rect x="${pad}" y="${curY}" width="${width - pad * 2}" height="${hdrH}" rx="6" fill="var(--blue, #00539F)"/>`);
+  for (let c = 0; c < columns.length; c += 1) {
+    const cx = pad + labelW + c * cellW + Math.round(cellW / 2);
+    colHdrLines[c].forEach((l, li) => {
+      parts.push(`<text x="${cx}" y="${curY + 18 + li * 14}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--blue-ink, #FFFFFF)">${escXml(l)}</text>`);
+    });
+  }
+  parts.push(`</g>`);
+  curY += hdrH + 4;
+
+  // Data rows
+  for (const row of rows) {
+    const rObj = Array.isArray(row) ? { label: String(row[0] || ''), cells: row.slice(1) } : (row || {});
+    const lblLines = wrapLabelLines(rObj.label || '', labelW - 14, 10.5, true);
+    const cells = Array.isArray(rObj.cells) ? rObj.cells : [];
+    const cellLines = columns.map((_, ci) => wrapLabelLines(cells[ci] ?? '', cellW - 14, 10, false));
+    const maxL = Math.max(lblLines.length, ...cellLines.map((ls) => ls.length), 1);
+    const rh = Math.max(34, maxL * 14 + 14);
+    parts.push(`<g class="pic-matrix-label">`);
+    parts.push(`<rect x="${pad}" y="${curY}" width="${labelW - 4}" height="${rh}" rx="5" fill="var(--sheet, #FFFFFF)" stroke="var(--rule, #C9D2DD)" stroke-width="1.2"/>`);
+    lblLines.forEach((l, li) => {
+      parts.push(`<text x="${pad + 8}" y="${curY + 18 + li * 14}" font-size="10.5" font-weight="700" fill="var(--ink, #0E1A2B)">${escXml(l)}</text>`);
+    });
+    parts.push(`</g>`);
+    for (let c = 0; c < columns.length; c += 1) {
+      const x = pad + labelW + c * cellW;
+      parts.push(`<g class="pic-matrix-cell">`);
+      parts.push(`<rect x="${x}" y="${curY}" width="${cellW - 4}" height="${rh}" rx="5" fill="var(--sheet, #FFFFFF)" stroke="var(--rule, #C9D2DD)" stroke-width="1.2"/>`);
+      cellLines[c].forEach((l, li) => {
+        parts.push(`<text x="${x + 8}" y="${curY + 18 + li * 14}" font-size="10" fill="var(--ink, #0E1A2B)">${escXml(l)}</text>`);
+      });
+      parts.push(`</g>`);
+    }
+    curY += rh + 4;
+  }
+  const foot = renderCaptionFooter(caption, width, curY + 2, pad);
+  return { vb: { x: 0, y: 0, w: width, h: foot.bottomY }, headerSvg: hdr.svg, bodySvg: parts.join(''), capSvg: foot.svg };
+}
+
+// Render 2- or 3-column side-by-side comparison cards.
+function renderCompareDiagram(scene, title, caption) {
+  const cols = Array.isArray(scene.columns) ? scene.columns : [];
+  const width = 620;
+  const pad = 18;
+  const gap = 12;
+  const n = Math.max(2, Math.min(3, cols.length));
+  const cardW = Math.floor((width - pad * 2 - gap * (n - 1)) / n);
+  const innerW = cardW - 22;
+  const hdr = renderTitleHeader(title, width, pad);
+
+  const measured = cols.slice(0, 3).map((col, idx) => {
+    const obj = typeof col === 'string' ? { title: col, items: [] } : (col || {});
+    const tone = toneOf(obj.tone || (idx === 0 ? 'blue' : idx === 1 ? 'scholar' : 'violet'));
+    const tLines = wrapLabelLines(obj.title || `Option ${idx + 1}`, innerW, 12, true);
+    const items = (Array.isArray(obj.items) ? obj.items : []).map((it) => wrapLabelLines(`• ${it}`, innerW, 10.5, false));
+    const itemH = items.reduce((sum, ls) => sum + ls.length * 16.5 + 5, 0);
+    const h = 16 + tLines.length * 16 + 10 + itemH + 10;
+    return { tone, badge: obj.badge || '', tLines, items, h: Math.max(90, Math.ceil(h)) };
+  });
+  const cardH = Math.max(...measured.map((m) => m.h), 90);
+  const parts = [];
+  measured.forEach((m, idx) => {
+    const x = pad + idx * (cardW + gap);
+    const y = hdr.yStart;
+    parts.push(`<g class="pic-compare-col">`);
+    parts.push(`<rect x="${x}" y="${y}" width="${cardW}" height="${cardH}" rx="8" fill="var(--sheet, #FFFFFF)" stroke="${m.tone.stroke}" stroke-width="1.8"/>`);
+    parts.push(`<rect x="${x}" y="${y}" width="${cardW}" height="6" rx="3" fill="${m.tone.badge}"/>`);
+    let ty = y + 24;
+    for (const l of m.tLines) {
+      parts.push(`<text x="${x + 11}" y="${ty}" font-size="12" font-weight="700" fill="var(--ink, #0E1A2B)">${escXml(l)}</text>`);
+      ty += 16;
+    }
+    ty += 6;
+    for (const lines of m.items) {
+      for (const l of lines) {
+        parts.push(`<text x="${x + 11}" y="${ty}" font-size="10.5" fill="var(--ink, #0E1A2B)">${escXml(l)}</text>`);
+        ty += 16.5;
+      }
+      ty += 5;
+    }
+    parts.push(`</g>`);
+  });
+  const foot = renderCaptionFooter(caption, width, hdr.yStart + cardH + 8, pad);
+  return { vb: { x: 0, y: 0, w: width, h: foot.bottomY }, headerSvg: hdr.svg, bodySvg: parts.join(''), capSvg: foot.svg };
+}
+
+// Render an ordered milestone / recovery timeline diagram.
+function renderTimelineDiagram(scene, title, caption) {
+  const steps = Array.isArray(scene.steps) ? scene.steps : [];
+  const width = 620;
+  const pad = 18;
+  const hdr = renderTitleHeader(title, width, pad);
+  const n = Math.max(1, steps.length);
+  const gap = 10;
+  const cardW = Math.floor((width - pad * 2 - gap * (n - 1)) / n);
+  const innerW = Math.max(60, cardW - 14);
+  const railY = hdr.yStart + 18;
+  const parts = [];
+
+  if (n > 1) {
+    const xStart = pad + Math.round(cardW / 2);
+    const xEnd = pad + (n - 1) * (cardW + gap) + Math.round(cardW / 2);
+    parts.push(`<line x1="${xStart}" y1="${railY}" x2="${xEnd}" y2="${railY}" stroke="var(--blue, #00539F)" stroke-width="3"/>`);
+  }
+  const cardY = railY + 20;
+  const measured = steps.map((s, idx) => {
+    const obj = typeof s === 'string' ? { label: s } : (s || {});
+    const timeLines = obj.time ? wrapLabelLines(obj.time, innerW, 9.5, true) : [];
+    const lblLines = wrapLabelLines(obj.label || '', innerW, 11, true);
+    const detLines = obj.detail ? wrapLabelLines(obj.detail, innerW, 10, false) : [];
+    const h = 14 + timeLines.length * 13 + lblLines.length * 15 + (detLines.length ? detLines.length * 13.5 + 4 : 0) + 10;
+    return { tone: toneOf(obj.tone), num: String(idx + 1), timeLines, lblLines, detLines, h: Math.max(60, Math.ceil(h)) };
+  });
+  const cardH = Math.max(...measured.map((m) => m.h), 60);
+
+  measured.forEach((m, idx) => {
+    const x = pad + idx * (cardW + gap);
+    const cx = Math.round(x + cardW / 2);
+    parts.push(`<g class="pic-timeline-badge">`);
+    parts.push(`<rect x="${cx - 11}" y="${railY - 11}" width="22" height="22" rx="11" fill="${m.tone.badge}" stroke="var(--sheet, #FFFFFF)" stroke-width="2"/>`);
+    parts.push(`<text x="${cx}" y="${railY + 3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--blue-ink, #FFFFFF)">${escXml(m.num)}</text>`);
+    parts.push(`</g>`);
+    parts.push(`<g class="pic-timeline-card">`);
+    parts.push(`<rect x="${x}" y="${cardY}" width="${cardW}" height="${cardH}" rx="7" fill="var(--sheet, #FFFFFF)" stroke="${m.tone.stroke}" stroke-width="1.5"/>`);
+    let ty = cardY + 17;
+    for (const l of m.timeLines) {
+      parts.push(`<text x="${cx}" y="${ty}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${m.tone.badge}">${escXml(l)}</text>`);
+      ty += 13;
+    }
+    for (const l of m.lblLines) {
+      parts.push(`<text x="${cx}" y="${ty}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink, #0E1A2B)">${escXml(l)}</text>`);
+      ty += 15;
+    }
+    if (m.detLines.length) {
+      ty += 3;
+      for (const l of m.detLines) {
+        parts.push(`<text x="${cx}" y="${ty}" text-anchor="middle" font-size="10" fill="var(--muted, #4A586B)">${escXml(l)}</text>`);
+        ty += 13.5;
+      }
+    }
+    parts.push(`</g>`);
+  });
+
+  const foot = renderCaptionFooter(caption, width, cardY + cardH + 8, pad);
+  return { vb: { x: 0, y: 0, w: width, h: foot.bottomY }, headerSvg: hdr.svg, bodySvg: parts.join(''), capSvg: foot.svg };
+}
+
+// Render a visual quantitative formula + variable breakdown diagram.
+function renderFormulaDiagram(scene, title, caption) {
+  const f = scene.formula && typeof scene.formula === 'object' ? scene.formula : {};
+  const width = 620;
+  const pad = 18;
+  const hdr = renderTitleHeader(title, width, pad);
+  const eqText = `${f.lhs || ''} = ${f.rhs || ''}`.trim();
+  const eqY = hdr.yStart;
+  const eqH = 44;
+  const parts = [
+    `<g class="pic-formula-eq">`,
+    `<rect x="${pad}" y="${eqY}" width="${width - pad * 2}" height="${eqH}" rx="8" fill="var(--sheet, #FFFFFF)" stroke="var(--blue, #00539F)" stroke-width="2"/>`,
+    `<text x="${Math.round(width / 2)}" y="${eqY + 27}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink, #0E1A2B)">${escXml(eqText)}</text>`,
+    `</g>`,
+  ];
+  let curY = eqY + eqH + 14;
+  const varParts = Array.isArray(f.parts) ? f.parts : [];
+  if (varParts.length) {
+    const cols = Math.min(3, Math.max(1, varParts.length));
+    const gap = 10;
+    const cardW = Math.floor((width - pad * 2 - gap * (cols - 1)) / cols);
+    const innerW = cardW - 18;
+    const measured = varParts.map((vp) => {
+      const sym = String(vp.symbol || '');
+      const lblLines = wrapLabelLines(vp.label || '', innerW, 11, true);
+      const exLines = vp.example ? wrapLabelLines(vp.example, innerW, 10, false) : [];
+      const h = 32 + lblLines.length * 15 + (exLines.length ? exLines.length * 13.5 + 4 : 0) + 10;
+      return { sym, lblLines, exLines, tone: toneOf(vp.tone), h: Math.max(66, Math.ceil(h)) };
+    });
+    const rows = Math.ceil(measured.length / cols);
+    for (let r = 0; r < rows; r += 1) {
+      const slice = measured.slice(r * cols, (r + 1) * cols);
+      const rh = Math.max(...slice.map((m) => m.h), 66);
+      slice.forEach((m, c) => {
+        const x = pad + c * (cardW + gap);
+        const bw = Math.max(36, Math.ceil(estimateTextWidth(m.sym, 10.5, true) + 16));
+        parts.push(`<g class="pic-formula-var">`);
+        parts.push(`<rect x="${x}" y="${curY}" width="${cardW}" height="${rh}" rx="7" fill="var(--sheet, #FFFFFF)" stroke="${m.tone.stroke}" stroke-width="1.5"/>`);
+        parts.push(`<rect x="${x + 8}" y="${curY + 8}" width="${bw}" height="18" rx="4" fill="${m.tone.badge}"/>`);
+        parts.push(`<text x="${Math.round(x + 8 + bw / 2)}" y="${curY + 20.5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--blue-ink, #FFFFFF)">${escXml(m.sym)}</text>`);
+        let ty = curY + 41;
+        for (const l of m.lblLines) {
+          parts.push(`<text x="${x + 9}" y="${ty}" font-size="11" font-weight="600" fill="var(--ink, #0E1A2B)">${escXml(l)}</text>`);
+          ty += 15;
+        }
+        if (m.exLines.length) {
+          ty += 3;
+          for (const l of m.exLines) {
+            parts.push(`<text x="${x + 9}" y="${ty}" font-size="10" fill="var(--muted, #4A586B)">${escXml(l)}</text>`);
+            ty += 13.5;
+          }
+        }
+        parts.push(`</g>`);
+      });
+      curY += rh + 10;
+    }
+  }
+  const foot = renderCaptionFooter(caption, width, curY, pad);
+  return { vb: { x: 0, y: 0, w: width, h: foot.bottomY }, headerSvg: hdr.svg, bodySvg: parts.join(''), capSvg: foot.svg };
+}
+
+// Render a protocol sequence / handshake diagram with actor lifelines and labeled message arrows.
+function renderHandshakeDiagram(scene, title, caption) {
+  const actors = Array.isArray(scene.actors) ? scene.actors : [];
+  const messages = Array.isArray(scene.messages) ? scene.messages : [];
+  const width = 620;
+  const pad = 18;
+  const hdr = renderTitleHeader(title, width, pad);
+  const n = Math.max(2, actors.length);
+  const colW = (width - pad * 2) / n;
+  const actorY = hdr.yStart;
+  const actorH = 34;
+  const xById = new Map();
+  const parts = [];
+
+  actors.forEach((a, idx) => {
+    const id = String(a.id || idx);
+    const cx = Math.round(pad + colW * idx + colW / 2);
+    xById.set(id, cx);
+  });
+
+  const msgStepY = 38;
+  const firstMsgY = actorY + actorH + 26;
+  const endY = firstMsgY + Math.max(1, messages.length) * msgStepY + 8;
+
+  // Lifelines first (behind actor boxes and arrows)
+  for (const cx of xById.values()) {
+    parts.push(`<line x1="${cx}" y1="${actorY + actorH}" x2="${cx}" y2="${endY}" stroke="var(--rule, #C9D2DD)" stroke-dasharray="5 4" stroke-width="1.8"/>`);
+  }
+  // Actor boxes
+  actors.forEach((a, idx) => {
+    const id = String(a.id || idx);
+    const cx = xById.get(id);
+    const bw = Math.min(Math.floor(colW - 12), Math.max(88, Math.ceil(estimateTextWidth(a.label || id, 11, true) + 22)));
+    const bx = Math.round(cx - bw / 2);
+    parts.push(`<g class="pic-handshake-actor">`);
+    parts.push(`<rect x="${bx}" y="${actorY}" width="${bw}" height="${actorH}" rx="6" fill="var(--sheet, #FFFFFF)" stroke="var(--blue, #00539F)" stroke-width="1.8"/>`);
+    parts.push(`<text x="${cx}" y="${actorY + 21}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink, #0E1A2B)">${escXml(a.label || id)}</text>`);
+    parts.push(`</g>`);
+  });
+
+  // Messages
+  messages.forEach((m, idx) => {
+    const x1 = xById.get(String(m.from));
+    const x2 = xById.get(String(m.to));
+    if (x1 === undefined || x2 === undefined || x1 === x2) return;
+    const y = firstMsgY + idx * msgStepY;
+    const dir = x2 > x1 ? 1 : -1;
+    const stroke = m.style === 'encrypted' ? 'var(--good, #11683A)' : m.style === 'alert' ? 'var(--bad, #A3201B)' : 'var(--blue, #00539F)';
+    const dash = m.style === 'dashed' ? ' stroke-dasharray="6 4"' : '';
+    const arrowTipX = x2 - dir * 4;
+    parts.push(`<line x1="${x1 + dir * 4}" y1="${y}" x2="${arrowTipX - dir * 6}" y2="${y}" stroke="${stroke}" stroke-width="2"${dash}/>`);
+    parts.push(`<polygon points="${arrowTipX},${y} ${arrowTipX - dir * 8},${y - 4.5} ${arrowTipX - dir * 8},${y + 4.5}" fill="${stroke}"/>`);
+    const lbl = String(m.label || '');
+    if (lbl) {
+      const mx = Math.round((x1 + x2) / 2);
+      const pw = Math.max(46, Math.ceil(estimateTextWidth(lbl, 10, true) + 14));
+      parts.push(`<g class="pic-handshake-pill">`);
+      parts.push(`<rect x="${Math.round(mx - pw / 2)}" y="${y - 21}" width="${pw}" height="17" rx="4" fill="var(--sheet, #FFFFFF)" stroke="${stroke}" stroke-width="1"/>`);
+      parts.push(`<text x="${mx}" y="${y - 9.5}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink, #0E1A2B)">${escXml(lbl)}</text>`);
+      parts.push(`</g>`);
+    }
+  });
+
+  const foot = renderCaptionFooter(caption, width, endY + 6, pad);
+  return { vb: { x: 0, y: 0, w: width, h: foot.bottomY }, headerSvg: hdr.svg, bodySvg: parts.join(''), capSvg: foot.svg };
+}
+
+// Render a 2-row clockwise closed-loop lifecycle diagram (IR, CSF, Key/Vuln lifecycle).
+function renderLifecycleDiagram(scene, title, caption) {
+  const steps = Array.isArray(scene.steps) ? scene.steps : [];
+  const width = 620;
+  const pad = 18;
+  const hdr = renderTitleHeader(title, width, pad);
+  const topCount = Math.ceil(steps.length / 2);
+  const botCount = steps.length - topCount;
+  const cols = Math.max(2, topCount);
+  const arrowGap = 24;
+  const boxW = Math.floor((width - pad * 2 - arrowGap * (cols - 1)) / cols);
+  const innerW = boxW - 18;
+
+  const measure = (s, idx) => {
+    const obj = typeof s === 'string' ? { label: s } : (s || {});
+    const badge = String(obj.badge || `${idx + 1}`);
+    const lblLines = wrapLabelLines(obj.label || '', innerW, 11.5, true);
+    const detLines = obj.detail ? wrapLabelLines(obj.detail, innerW, 10, false) : [];
+    const h = 30 + lblLines.length * 16 + (detLines.length ? detLines.length * 13.5 + 4 : 0) + 10;
+    return { badge, lblLines, detLines, tone: toneOf(obj.tone), h: Math.max(66, Math.ceil(h)) };
+  };
+
+  const topSteps = steps.slice(0, topCount).map((s, i) => measure(s, i));
+  const botSteps = steps.slice(topCount).map((s, i) => measure(s, topCount + i));
+  const topH = Math.max(...topSteps.map((m) => m.h), 66);
+  const botH = botSteps.length ? Math.max(...botSteps.map((m) => m.h), 66) : 0;
+  const topY = hdr.yStart;
+  const rowGap = 32;
+  const botY = topY + topH + rowGap;
+  const parts = [];
+
+  const drawBox = (m, x, y, h) => {
+    const bw = Math.max(24, Math.ceil(estimateTextWidth(m.badge, 9.5, true) + 12));
+    parts.push(`<g class="pic-lifecycle-step">`);
+    parts.push(`<rect x="${x}" y="${y}" width="${boxW}" height="${h}" rx="8" fill="var(--sheet, #FFFFFF)" stroke="${m.tone.stroke}" stroke-width="1.8"/>`);
+    parts.push(`<rect x="${x + 8}" y="${y + 8}" width="${bw}" height="16" rx="4" fill="${m.tone.badge}"/>`);
+    parts.push(`<text x="${Math.round(x + 8 + bw / 2)}" y="${y + 19.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--blue-ink, #FFFFFF)">${escXml(m.badge)}</text>`);
+    let ty = y + 40;
+    for (const l of m.lblLines) {
+      parts.push(`<text x="${x + 9}" y="${ty}" font-size="11.5" font-weight="700" fill="var(--ink, #0E1A2B)">${escXml(l)}</text>`);
+      ty += 16;
+    }
+    for (const l of m.detLines) {
+      parts.push(`<text x="${x + 9}" y="${ty}" font-size="10" fill="var(--muted, #4A586B)">${escXml(l)}</text>`);
+      ty += 13.5;
+    }
+    parts.push(`</g>`);
+  };
+
+  topSteps.forEach((m, c) => {
+    const x = pad + c * (boxW + arrowGap);
+    drawBox(m, x, topY, topH);
+    if (c < topSteps.length - 1) {
+      parts.push(renderArrowRight(x + boxW + 3, Math.round(topY + topH / 2), x + boxW + arrowGap - 3));
+    }
+  });
+
+  if (botSteps.length) {
+    // Place bottom row right-to-left for clockwise loop.
+    const offsetCols = cols - botCount;
+    botSteps.forEach((m, idx) => {
+      const colIdx = cols - 1 - idx;
+      const x = pad + colIdx * (boxW + arrowGap);
+      drawBox(m, x, botY, botH);
+      if (idx < botSteps.length - 1) {
+        parts.push(renderArrowLeft(x - 3, Math.round(botY + botH / 2), x - arrowGap + 3));
+      }
+    });
+    // Down arrow on the right edge (last top -> first bottom)
+    const rightCx = pad + (topCount - 1) * (boxW + arrowGap) + Math.round(boxW / 2);
+    parts.push(`<line x1="${rightCx}" y1="${topY + topH + 3}" x2="${rightCx}" y2="${botY - 8}" stroke="var(--muted, #4A586B)" stroke-width="2"/>`);
+    parts.push(`<polygon points="${rightCx},${botY - 2} ${rightCx - 4.5},${botY - 9} ${rightCx + 4.5},${botY - 9}" fill="var(--muted, #4A586B)"/>`);
+    // Up arrow closing the loop on the left (last bottom -> first top)
+    const leftBotCx = pad + offsetCols * (boxW + arrowGap) + Math.round(boxW / 2);
+    const leftTopCx = pad + Math.round(boxW / 2);
+    const midY = Math.round(topY + topH + rowGap / 2);
+    parts.push(`<polyline points="${leftBotCx},${botY - 3} ${leftBotCx},${midY} ${leftTopCx},${midY} ${leftTopCx},${topY + topH + 8}" fill="none" stroke="var(--muted, #4A586B)" stroke-width="2"/>`);
+    parts.push(`<polygon points="${leftTopCx},${topY + topH + 2} ${leftTopCx - 4.5},${topY + topH + 9} ${leftTopCx + 4.5},${topY + topH + 9}" fill="var(--muted, #4A586B)"/>`);
+  }
+
+  const endY = botSteps.length ? botY + botH + 10 : topY + topH + 10;
+  const foot = renderCaptionFooter(caption, width, endY, pad);
+  return { vb: { x: 0, y: 0, w: width, h: foot.bottomY }, headerSvg: hdr.svg, bodySvg: parts.join(''), capSvg: foot.svg };
+}
+
+const DIAGRAM_RENDERERS = {
+  flow: renderFlowDiagram,
+  layers: renderLayersDiagram,
+  matrix: renderMatrixDiagram,
+  compare: renderCompareDiagram,
+  timeline: renderTimelineDiagram,
+  formula: renderFormulaDiagram,
+  handshake: renderHandshakeDiagram,
+  lifecycle: renderLifecycleDiagram,
+};
+
+// Build complete, self-contained, XSS-safe SVG markup for a topology, dashboard, or diagram scene.
 export function buildPictureSvgMarkup(scene, opts = {}) {
   const safeScene = scene && typeof scene === 'object' ? scene : {};
   const baseVb = parseViewBox(safeScene.viewBox) || { ...DEFAULT_VB };
@@ -672,13 +1203,20 @@ export function buildPictureSvgMarkup(scene, opts = {}) {
   const alt = opts.alt || title || caption || 'Security diagram';
   const rawNodes = Array.isArray(safeScene.nodes) ? safeScene.nodes : [];
   const rawEdges = Array.isArray(safeScene.edges) ? safeScene.edges : Array.isArray(safeScene.links) ? safeScene.links : [];
+  const layoutKey = String(safeScene.layout || '').toLowerCase();
 
   let vb;
   let headerSvg = '';
   let bodySvg = '';
   let capSvg = '';
 
-  if (rawNodes.length > 0) {
+  if (DIAGRAM_RENDERERS[layoutKey]) {
+    const diag = DIAGRAM_RENDERERS[layoutKey](safeScene, title, caption);
+    vb = diag.vb;
+    headerSvg = diag.headerSvg;
+    bodySvg = diag.bodySvg;
+    capSvg = diag.capSvg;
+  } else if (rawNodes.length > 0) {
     const layout = layoutTopology(rawNodes, rawEdges, safeScene.zones, baseVb, Boolean(title), false, false);
     vb = { ...layout.vb };
     const titleNeedW = title ? Math.ceil(estimateTextWidth(title, 13.5, true) + 36) : 0;

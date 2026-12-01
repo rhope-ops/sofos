@@ -33,6 +33,7 @@
         "setting": "neutral",
         "stem": "A systems engineer prepares a new database host by applying security updates and disabling unneeded background daemons. Which foundational practice describes these steps?",
         "enemies": [],
+        "ref_label": "NIST CSRC Glossary, term \"hardening\" — Definitions",
         "answers": [
           {
             "id": "A",
@@ -73,6 +74,7 @@
         "setting": "neutral",
         "stem": "A defense team creates an unused administrative identity in the enterprise directory so that any authentication event raises an immediate intrusion alarm. Which deception control is the team deploying?",
         "enemies": [],
+        "ref_label": "Microsoft Learn, Microsoft Defender for Identity entity tags — Introduction",
         "answers": [
           {
             "id": "A",
@@ -86,7 +88,7 @@
           },
           {
             "id": "C",
-            "text": "Canary account",
+            "text": "Canary decoy account",
             "rationale": "This dormant deception identity triggers an immediate alert whenever any login attempt occurs against it."
           },
           {
@@ -139,6 +141,7 @@
         "setting": "neutral",
         "stem": "A retail organization wants a dedicated control placed ahead of its public storefront portal to inspect incoming site requests and catch exploit attempts. Which device fits this role?",
         "enemies": [],
+        "ref_label": "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy — Section 2.1.9 Web Application Firewalls",
         "answers": [
           {
             "id": "A",
@@ -152,12 +155,12 @@
           },
           {
             "id": "C",
-            "text": "Captive access portal",
+            "text": "Captive guest access portal",
             "rationale": "A guest sign-in gateway holds connections until enrollment steps finish rather than inspecting site payloads for exploits."
           },
           {
             "id": "D",
-            "text": "Unified threat appliance",
+            "text": "Unified threat management",
             "rationale": "An all-in-one perimeter appliance bundles broad malware and probe defenses rather than acting as a dedicated front-end site inspector."
           }
         ],
@@ -179,20 +182,21 @@
         "setting": "neutral",
         "stem": "A traveling contractor authenticates properly at a branch office, but the admission sensor finds that host encryption and antivirus definitions are out of date. How should a posture-aware access controller handle this device?",
         "enemies": [],
+        "ref_label": "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy — Section 2.1.7 Network Access Control",
         "answers": [
           {
             "id": "A",
-            "text": "Grant full production reachability with extra logging",
+            "text": "Grant full production access with audit logging",
             "rationale": "Full production reach exposes sensitive systems to an unpatched endpoint instead of restricting it until fixes finish."
           },
           {
             "id": "B",
-            "text": "Throttle outbound bandwidth until peak hours finish",
+            "text": "Throttle outbound traffic until off-peak hours",
             "rationale": "Throttling traffic slows high request volumes rather than isolating an endpoint that fails compliance checks."
           },
           {
             "id": "C",
-            "text": "Redirect browser sessions to an external guest page",
+            "text": "Redirect browser sessions to a guest portal page",
             "rationale": "Guest sign-in pages serve unauthenticated visitors rather than guiding a verified corporate host through patch repair."
           },
           {
@@ -208,6 +212,100 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Control",
+        "Inspection Scope",
+        "Primary Action",
+        "Typical Placement"
+      ],
+      "rows": [
+        [
+          "Network Firewall (L3/L4)",
+          "IP addresses, ports, and protocol headers",
+          "Allows or drops traffic by default-deny rules",
+          "Network perimeter and internal subnet edges"
+        ],
+        [
+          "Web Application Firewall (L7)",
+          "HTTP/HTTPS headers, URLs, and payloads",
+          "Blocks web exploits such as SQL injection and XSS",
+          "Directly in front of public web servers"
+        ],
+        [
+          "IDS (Passive)",
+          "Copied network or host traffic streams",
+          "Detects suspicious activity and sends alerts",
+          "Out-of-band via switch span port or network tap"
+        ],
+        [
+          "IPS (Inline)",
+          "Live network or host traffic in real time",
+          "Detects and drops malicious packets inline",
+          "Inline along the active network path"
+        ],
+        [
+          "NAC with Posture Check",
+          "User credentials and endpoint health state",
+          "Quarantines non-compliant hosts for remediation",
+          "Wired 802.1X switch ports and wireless gateways"
+        ]
+      ],
+      "title": "Network Defenses by Layer and Action"
+    },
+    "worked_example": {
+      "scenario": "A retail firm runs a public web storefront at shop.example.com and a branch office where traveling contractors plug laptops into conference room jacks.",
+      "steps": [
+        "At the internet edge, a network firewall blocks all inbound ports except HTTPS (443) and applies rate limiting against automated request floods.",
+        "In front of shop.example.com, a WAF inspects HTTPS payloads to block web application exploits before requests reach the server.",
+        "An inline IPS inspects segment traffic for known protocol attacks, while a passive IDS monitors internal east-west traffic without adding latency.",
+        "At the branch office, IEEE 802.1X and NAC authenticate each contractor laptop and check antivirus and patch status, moving out-of-date devices into a remediation VLAN."
+      ],
+      "takeaway": "Match each control to its layer and role: L3/L4 firewalls filter ports, WAFs guard web payloads, IPS blocks inline while IDS only alerts, and NAC quarantines unhealthy endpoints.",
+      "title": "Layered Perimeter and Branch Admission"
+    },
+    "key_takeaways": [
+      "Network firewalls enforce default-deny rules on headers, while WAFs sit in front of web servers to inspect Layer 7 payloads.",
+      "IDS monitors passively and alerts, whereas IPS sits inline and actively drops malicious traffic.",
+      "UTM appliances combine firewalling, malware scanning, and probe blocking in one perimeter box.",
+      "NAC with posture checking places failing endpoints into a limited remediation zone rather than granting full production access."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Four-step traffic inspection flow from external traffic through a Layer 3 and 4 network firewall, a Layer 7 web application firewall, and an IDS or IPS sensor where IDS alerts passively and IPS blocks inline.",
+      "scene": {
+        "layout": "flow",
+        "viewBox": "0 0 620 210",
+        "title": "Perimeter Traffic Inspection Path",
+        "caption": "Traffic passes header filtering, Layer 7 web inspection, and IDS/IPS sensors before reaching internal hosts.",
+        "steps": [
+          {
+            "badge": "1. Edge",
+            "label": "External Traffic",
+            "sub": "Inbound client requests and probes",
+            "tone": "neutral"
+          },
+          {
+            "badge": "2. L3/L4",
+            "label": "Network Firewall",
+            "sub": "Default-deny IP, port, and rate rules",
+            "tone": "blue"
+          },
+          {
+            "badge": "3. L7",
+            "label": "WAF",
+            "sub": "Inspects HTTP payloads for web exploits",
+            "tone": "scholar"
+          },
+          {
+            "badge": "4. Detect",
+            "label": "IDS / IPS",
+            "sub": "IDS alerts passively; IPS blocks inline",
+            "tone": "warn"
+          }
+        ]
+      }
+    },
     "cover_terms": ["802.1X", "Captive portals", "Endpoint posture/compliance", "Host-based intrusion detection system", "HIDS", "Host-based intrusion prevention system", "HIPS", "Layer 4/Layer 7", "Network-based intrusion detection system", "NIDS", "Network-based intrusion prevention system", "NIPS", "Rate-limiting requests", "Rule-based", "Unified threat management", "UTM", "Web application firewall", "WAF", "Wireless intrusion prevention system", "WIPS"]
   },
   {
@@ -245,10 +343,11 @@
         "setting": "neutral",
         "stem": "A clinic locks down lobby kiosks so only approved binaries from a verified inventory can execute. Which endpoint control enforces this restriction?",
         "enemies": [],
+        "ref_label": "NIST SP 800-167, Guide to Application Whitelisting — Abstract",
         "answers": [
           {
             "id": "A",
-            "text": "Centralized web proxy",
+            "text": "Centralized forward proxy",
             "rationale": "A forward intermediary mediates client traffic to remote servers rather than governing which binaries can run locally."
           },
           {
@@ -263,7 +362,7 @@
           },
           {
             "id": "D",
-            "text": "Known-bad block list",
+            "text": "Known-bad file block list",
             "rationale": "Denying previously identified malicious items blocks known threats rather than permitting only a pre-approved inventory."
           }
         ],
@@ -285,6 +384,7 @@
         "setting": "neutral",
         "stem": "A platform team runs multi-tenant containers on a server host and needs kernel-level process confinement that enforces system-wide labels on each workload. Which operating system control meets this requirement?",
         "enemies": [],
+        "ref_label": "NIST SP 800-190, Application Container Security Guide — Section 4.4 (container countermeasures)",
         "answers": [
           {
             "id": "A",
@@ -313,6 +413,57 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Control",
+        "Primary Mechanism",
+        "Best Fit"
+      ],
+      "rows": [
+        [
+          "Application Allow List",
+          "Permits only approved binaries to execute",
+          "Fixed-function kiosks and locked-down servers"
+        ],
+        [
+          "Known-Bad Block List",
+          "Denies execution of listed malicious files",
+          "Blocking known malware hashes quickly"
+        ],
+        [
+          "EDR",
+          "Near real-time behavioral telemetry on endpoints",
+          "Detecting and isolating advanced host threats"
+        ],
+        [
+          "XDR",
+          "Cross-domain correlation across hosts, identity, and email",
+          "Investigating multi-stage enterprise attacks"
+        ],
+        [
+          "Group Policy / SELinux",
+          "Central Windows config / Linux kernel MAC labels",
+          "Enforcing fleet baselines and container isolation"
+        ]
+      ],
+      "title": "Endpoint and OS Security Controls"
+    },
+    "worked_example": {
+      "scenario": "A clinic operates patient check-in kiosks, Windows nursing workstations, and Linux servers hosting containerized records services.",
+      "steps": [
+        "Administrators apply an application allow list on lobby kiosks so only verified check-in binaries can run.",
+        "Windows workstations receive baseline registry and password rules via Group Policy and run EDR agents with DLP policies.",
+        "Linux container hosts enforce SELinux mandatory access control labels to confine each workload at the kernel level."
+      ],
+      "takeaway": "Combine allow lists for fixed-purpose hosts, central policy management for OS baselines, and EDR or XDR for active threat detection.",
+      "title": "Hardening Mixed Windows, Linux, and Kiosk Fleets"
+    },
+    "key_takeaways": [
+      "Allow lists permit only pre-approved software; block lists deny only known-bad items.",
+      "EDR focuses on endpoint telemetry and response, while XDR correlates signals across endpoints, identities, email, and apps.",
+      "DLP protects sensitive records in use, in motion, and at rest.",
+      "Group Policy manages Windows settings centrally, while SELinux enforces kernel-level MAC isolation on Linux hosts and containers."
     ],
     "cover_terms": ["Agent-based", "Allow lists", "Antivirus", "Block lists", "Centralized proxy", "Data loss prevention", "DLP", "Endpoint detection and response", "EDR", "Extended detection and response", "XDR", "Group Policy", "Mobile device management", "MDM", "Security-enhanced Linux", "SELinux"]
   },
@@ -349,6 +500,7 @@
         "setting": "neutral",
         "stem": "An engineering team configures a portal session token so that browsers transmit it only across encrypted connections and withhold it on plaintext links. Which browser protection achieves this behavior?",
         "enemies": [],
+        "ref_label": "RFC 6265, HTTP State Management Mechanism — Section 4.1.2.5 The Secure Attribute",
         "answers": [
           {
             "id": "A",
@@ -367,7 +519,7 @@
           },
           {
             "id": "D",
-            "text": "Secure cookie flag",
+            "text": "Secure cookie attribute",
             "rationale": "This attribute directs a browser to send the stored session item only over an encrypted channel."
           }
         ],
@@ -389,6 +541,7 @@
         "setting": "neutral",
         "stem": "A messaging team for example.com already publishes authorized outbound relays and attaches cryptographic signatures, and now wants receiving servers to apply domain rules for validation, message disposition, and aggregate reporting. Which email standard provides this capability?",
         "enemies": [],
+        "ref_label": "RFC 7489, Domain-based Message Authentication, Reporting, and Conformance (DMARC) — Abstract",
         "answers": [
           {
             "id": "A",
@@ -417,6 +570,52 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Standard",
+        "What It Publishes or Adds",
+        "What It Prevents or Enables"
+      ],
+      "rows": [
+        [
+          "SPF",
+          "DNS TXT list of authorized sending mail hosts",
+          "Helps receivers reject mail from unauthorized IP relays"
+        ],
+        [
+          "DKIM",
+          "Cryptographic signature header bound to a domain",
+          "Proves message integrity and signing-domain responsibility"
+        ],
+        [
+          "DMARC",
+          "Domain policy for validation, disposition, and reports",
+          "Tells receivers to quarantine or reject failing mail and send reports"
+        ],
+        [
+          "BIMI",
+          "Verified brand logo indicator after auth passes",
+          "Displays trusted brand marks in supporting mail clients"
+        ]
+      ],
+      "title": "Email Authentication Standards in DNS"
+    },
+    "worked_example": {
+      "scenario": "An organization at mail.example.com sees spoofed invoices reaching customers and notices session cookies leaking over unencrypted redirects.",
+      "steps": [
+        "Messaging engineers publish an SPF record listing authorized relays and enable DKIM signing on outbound gateways.",
+        "The team adds a DMARC record specifying quarantine or reject disposition for failing messages and enabling aggregate reports.",
+        "Web engineers set the Secure attribute on portal session cookies and enforce allowlist input validation on intake forms."
+      ],
+      "takeaway": "SPF authorizes relays, DKIM signs messages, and DMARC enforces failure handling; for web sessions, the Secure flag restricts cookies to encrypted channels.",
+      "title": "Stopping Domain Spoofing and Session Theft"
+    },
+    "key_takeaways": [
+      "SPF lists authorized sending hosts, DKIM signs mail cryptographically, and DMARC defines policy disposition and reporting.",
+      "The Secure cookie attribute instructs browsers to send session cookies only over encrypted channels.",
+      "Static code analysis inspects source code before execution; code signing proves release integrity and publisher origin.",
+      "Allowlist input validation defines accepted formats and rejects everything outside those rules."
     ],
     "cover_terms": ["Brand Indicators for Message Identification", "BIMI", "Code signing", "Domain-based Message Authentication, Reporting, and Conformance", "DMARC", "DomainKeys Identified Mail", "DKIM", "Input validation", "Secrets scanning", "Secure cookies", "Sender Policy Framework", "SPF", "Static code analysis"]
   },
@@ -449,10 +648,11 @@
         "setting": "neutral",
         "stem": "A procurement team is buying a cloud storage service from an external supplier. How are required security controls formally bound to the supplier before purchase?",
         "enemies": [],
+        "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control SA-4 Acquisition Process",
         "answers": [
           {
             "id": "A",
-            "text": "By tagging equipment with physical location trackers",
+            "text": "By tagging equipment with physical asset trackers",
             "rationale": "Physical tracking tags monitor where hardware sits after delivery rather than setting binding purchase obligations."
           },
           {
@@ -462,12 +662,12 @@
           },
           {
             "id": "C",
-            "text": "By sanitizing retired drives before final equipment reuse",
+            "text": "By sanitizing retired drives before external reuse",
             "rationale": "Media sanitization clears old storage at retirement rather than establishing vendor obligations during purchasing."
           },
           {
             "id": "D",
-            "text": "By auditing asset registers to remove duplicate entries",
+            "text": "By auditing asset registers for duplicate entries",
             "rationale": "Inventory reconciliation cleans existing component lists rather than binding an external supplier to security criteria."
           }
         ],
@@ -489,6 +689,7 @@
         "setting": "neutral",
         "stem": "A clinic plans to send retired workstation hard disks to an outside recycling vendor. When is media sanitization required for those devices?",
         "enemies": [],
+        "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control MP-6 Media Sanitization",
         "answers": [
           {
             "id": "A",
@@ -550,6 +751,7 @@
         "setting": "neutral",
         "stem": "A retail firm deploys hosted containers and storage buckets across two regions and needs ongoing tracking of misconfigurations across those remote resources. Which tool category provides that oversight?",
         "enemies": [],
+        "ref_label": "Microsoft Learn, What is Cloud Security Posture Management (CSPM) (Microsoft Defender for Cloud) — What is Cloud Security Posture Management (CSPM)",
         "answers": [
           {
             "id": "A",
@@ -590,10 +792,11 @@
         "setting": "neutral",
         "stem": "A triage lead checks a newly published gateway flaw that received a base score of 7.5. Which qualitative rating matches that value on the standard scoring table?",
         "enemies": [],
+        "ref_label": "Common Vulnerability Scoring System v3.1: Specification Document — Section 5 Qualitative Severity Rating Scale, Table 14",
         "answers": [
           {
             "id": "A",
-            "text": "Low severity",
+            "text": "Low risk rating",
             "rationale": "That tier covers numeric values from 0.1 through 3.9, which sit well below 7.5."
           },
           {
@@ -619,6 +822,105 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Rating / Metric",
+        "Range or Role",
+        "Operational Use"
+      ],
+      "rows": [
+        [
+          "None / Low",
+          "0.0 / 0.1 - 3.9",
+          "Log and address during routine maintenance cycles"
+        ],
+        [
+          "Medium",
+          "4.0 - 6.9",
+          "Schedule remediation within standard change windows"
+        ],
+        [
+          "High",
+          "7.0 - 8.9",
+          "Prioritize rapid patching or mitigating controls"
+        ],
+        [
+          "Critical",
+          "9.0 - 10.0",
+          "Trigger emergency triage and immediate containment"
+        ],
+        [
+          "Temporal & Environmental",
+          "Adjusts Base Score for exploit status and asset value",
+          "Tailors urgency to the local environment"
+        ]
+      ],
+      "title": "CVSS v3.1 Qualitative Severity Scale and Metric Groups"
+    },
+    "worked_example": {
+      "scenario": "A triage lead receives a newly published gateway flaw with a CVSS Base Score of 7.5 alongside weekly CSPM alerts for public storage buckets.",
+      "steps": [
+        "IPAM records confirm every active subnet so the vulnerability scanner does not miss unrecorded hosts.",
+        "The 7.5 Base Score maps to High severity (7.0 to 8.9), and Temporal and Environmental metrics raise urgency for internet-facing gateways.",
+        "CSPM continuously flags cloud storage misconfigurations while senior developers run manual code reviews on business-critical payment logic."
+      ],
+      "takeaway": "Combine IPAM, automated scanning, CSPM, and manual code review for complete discovery, then refine CVSS Base Scores with local context.",
+      "title": "Triaging a Gateway Flaw Across Hybrid Assets"
+    },
+    "key_takeaways": [
+      "IPAM tracks active IP space so vulnerability scans cover every live subnet.",
+      "CSPM provides continuous visibility into cloud workload and storage misconfigurations.",
+      "Manual code review catches context-dependent flaws that automated scanners miss.",
+      "CVSS v3.1 maps 7.0-8.9 to High and 9.0-10.0 to Critical; Temporal and Environmental scores refine local risk."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Six-step clockwise vulnerability management lifecycle loop: Discover assets via IPAM, scans, and CSPM; Prioritize using CVSS Base, Temporal, and Environmental scores; Remediate by patching or upgrading; Verify with rescans; Report SLA metrics; and Monitor continuously.",
+      "scene": {
+        "layout": "lifecycle",
+        "viewBox": "0 0 620 290",
+        "title": "Vulnerability Management Lifecycle",
+        "caption": "Continuous discovery, risk-based prioritization, remediation, and verification close exposures over time.",
+        "steps": [
+          {
+            "badge": "1",
+            "label": "Discover",
+            "detail": "Inventory via IPAM, scans, and CSPM",
+            "tone": "blue"
+          },
+          {
+            "badge": "2",
+            "label": "Prioritize",
+            "detail": "Rank by CVSS Base, Temporal, Env",
+            "tone": "warn"
+          },
+          {
+            "badge": "3",
+            "label": "Remediate",
+            "detail": "Patch, upgrade, or disable feature",
+            "tone": "scholar"
+          },
+          {
+            "badge": "4",
+            "label": "Verify",
+            "detail": "Rescan to confirm fix is active",
+            "tone": "good"
+          },
+          {
+            "badge": "5",
+            "label": "Report",
+            "detail": "Track SLA metrics and risk trends",
+            "tone": "violet"
+          },
+          {
+            "badge": "6",
+            "label": "Monitor",
+            "detail": "Repeat scans as assets change",
+            "tone": "blue"
+          }
+        ]
+      }
+    },
     "cover_terms": ["Cloud security posture management", "CSPM", "Internet Protocol Address Management (IPAM)", "IPAM", "Penetration test report review", "Scanning", "Severity assessment", "Source code review"]
   },
   {
@@ -649,26 +951,27 @@
         "setting": "rush",
         "stem": "MSgt Rush finishes deploying a database hotfix across twelve branch servers. What step confirms that the remediation actually succeeded on those hosts?",
         "enemies": [],
+        "ref_label": "NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning — Section 2.2 Software Vulnerability Management Life Cycle, step c",
         "answers": [
           {
             "id": "A",
-            "text": "Verifying the patch is installed and active",
+            "text": "Confirming the patch is installed and active",
             "rationale": "Verification confirms both that the update is present on target hosts and that it has taken effect."
           },
           {
             "id": "B",
-            "text": "Publishing a public advisory about the flaw",
-            "rationale": "Releasing an advisory informs outside stakeholders rather than confirming that production servers accepted the update."
+            "text": "Closing the change ticket after host reboot",
+            "rationale": "Closing a ticket records administrative completion rather than proving the software update took effect."
           },
           {
             "id": "C",
-            "text": "Paying an external researcher for a finding",
-            "rationale": "Issuing a bounty reward compensates a reporter rather than confirming the state of deployed software."
+            "text": "Updating the asset inventory build catalog",
+            "rationale": "Editing a catalog updates inventory records rather than checking whether target servers run the update."
           },
           {
             "id": "D",
-            "text": "Drafting safe-harbor rules for future reports",
-            "rationale": "Writing disclosure terms guides external researchers rather than checking whether target servers run the update."
+            "text": "Archiving the original scanner output file",
+            "rationale": "Saving prior scan findings preserves historical evidence rather than confirming the remediation succeeded."
           }
         ],
         "key": [
@@ -689,6 +992,7 @@
         "setting": "neutral",
         "stem": "An independent researcher finds a flaw in a payroll web portal and agrees to follow the vendor's coordinated reporting rules. When are full technical details shared publicly under this model?",
         "enemies": [],
+        "ref_label": "OWASP Cheat Sheet Series, Vulnerability Disclosure Cheat Sheet — Responsible or Coordinated Disclosure",
         "answers": [
           {
             "id": "A",
@@ -707,7 +1011,7 @@
           },
           {
             "id": "D",
-            "text": "Once an official fix has been made available",
+            "text": "Once an official software fix has been made available",
             "rationale": "Responsible disclosure begins with a private report and holds full public details until a patch is available."
           }
         ],
@@ -717,6 +1021,53 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Activity",
+        "Core Purpose",
+        "Key Requirement"
+      ],
+      "rows": [
+        [
+          "Remediation",
+          "Eliminate or neutralize a vulnerability",
+          "Patch software, upgrade versions, or disable exposed features"
+        ],
+        [
+          "Verification",
+          "Confirm the fix took effect on target hosts",
+          "Rescan or inspect live versions after deployment"
+        ],
+        [
+          "Bug Bounty",
+          "Compensate outside reporters for valid flaws",
+          "Defines scope, payout tiers, and submission channel"
+        ],
+        [
+          "Coordinated Disclosure",
+          "Align private reporting with patch-first release",
+          "Includes safe harbor when reporters follow published rules"
+        ]
+      ],
+      "title": "Remediation, Verification, and Disclosure Roles"
+    },
+    "worked_example": {
+      "scenario": "An independent researcher submits a flaw in an invoicing portal under the organization's vulnerability disclosure policy.",
+      "steps": [
+        "The security team acknowledges the private report and confirms safe harbor since the researcher followed the published rules.",
+        "Engineers remediate the flaw by patching the affected library across all staging and production nodes.",
+        "Operations staff run verification checks to confirm the patched build is installed and active on every host.",
+        "Once verified, the organization issues a bounty reward and coordinates public disclosure with the fix already available."
+      ],
+      "takeaway": "Deploying a patch is not the finish line; verification confirms activation, and coordinated disclosure waits until a fix is available.",
+      "title": "Closing an External Vulnerability Report Safely"
+    },
+    "key_takeaways": [
+      "Remediation eliminates or reduces vulnerability exposure through patching, upgrading, or disabling features.",
+      "Verification confirms that a patch is both installed and active on target systems.",
+      "Responsible or coordinated disclosure keeps initial reports private until an official fix is available.",
+      "Safe-harbor policy language commits not to pursue legal action against researchers who follow disclosure rules."
     ],
     "cover_terms": ["Bounty program", "Remediation", "Responsible disclosure policies", "Verification"]
   },
@@ -751,6 +1102,7 @@
         "setting": "neutral",
         "stem": "A legal counsel orders the operations team to keep six-month-old authentication records that normally expire after ninety days because they relate to an active inquiry. Which archival practice applies?",
         "enemies": [],
+        "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management — Section 3.2 Functions",
         "answers": [
           {
             "id": "A",
@@ -791,26 +1143,27 @@
         "setting": "neutral",
         "stem": "A monitoring team raises intrusion detection thresholds to reduce repetitive benign notifications during business hours. What tradeoff typically appears after that change?",
         "enemies": [],
+        "ref_label": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS) — Section 2.2 Key Functions of IDPS Technologies",
         "answers": [
           {
             "id": "A",
-            "text": "Complete removal of both error types across rules",
-            "rationale": "Eliminating all false positives and false negatives at the same time is not possible in detection tuning."
+            "text": "Higher volume of duplicate benign alert queues",
+            "rationale": "Raising detection thresholds suppresses benign alerts rather than increasing duplicate false-positive queues."
           },
           {
             "id": "B",
-            "text": "Automatic loss of archived historical audit records",
-            "rationale": "Adjusting sensor thresholds changes alert sensitivity rather than deleting previously stored audit archives."
+            "text": "Longer log ingestion latency across collectors",
+            "rationale": "Adjusting rule sensitivity changes alert triggering rather than delaying telemetry ingestion pipelines."
           },
           {
             "id": "C",
-            "text": "Increased rates of missed malicious intrusions",
+            "text": "Increased rate of missed malicious intrusions",
             "rationale": "Reducing false positives through stricter thresholds generally increases false negatives in return."
           },
           {
             "id": "D",
-            "text": "Immediate shutdown of executive risk dashboards",
-            "rationale": "Modifying alert sensitivity alters incoming signal volume without turning off continuous monitoring displays."
+            "text": "Stricter retention limits on archived records",
+            "rationale": "Modifying sensor thresholds alters alert sensitivity without changing stored audit retention periods."
           }
         ],
         "key": [
@@ -855,6 +1208,7 @@
         "setting": "neutral",
         "stem": "A hospital operates legacy bedside monitors where vendor warranties prohibit installing third-party monitoring software. Which approach still forwards event records from those devices?",
         "enemies": [],
+        "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management — Section 3.4 Security Information and Event Management Software",
         "answers": [
           {
             "id": "A",
@@ -863,7 +1217,7 @@
           },
           {
             "id": "B",
-            "text": "Endpoint content protection agents",
+            "text": "Endpoint content inspection agent",
             "rationale": "Deploying endpoint agents violates the warranty rule against installing extra software on the devices."
           },
           {
@@ -873,7 +1227,7 @@
           },
           {
             "id": "D",
-            "text": "Agentless telemetry collection",
+            "text": "Agentless log telemetry collection",
             "rationale": "This method lets a SIEM receive records from monitored hosts without installing special software on them."
           }
         ],
@@ -895,25 +1249,26 @@
         "setting": "rush",
         "stem": "MSgt Rush captures raw frames during a suspected covert transfer and needs to rebuild the full session stream and decode its wire format. Which tool performs this inspection?",
         "enemies": [],
+        "ref_label": "NIST CSRC Glossary, term \"protocol analyzer\" — Definitions",
         "answers": [
           {
             "id": "A",
-            "text": "Network packet analyzer",
+            "text": "Network protocol analyzer",
             "rationale": "Protocol analysis software reassembles communication streams from individual packets and decodes traffic across protocols."
           },
           {
             "id": "B",
-            "text": "Vulnerability scan engine",
+            "text": "Vulnerability scanner",
             "rationale": "Scanners probe hosts for known weaknesses rather than rebuilding communication streams from captured frames."
           },
           {
             "id": "C",
-            "text": "Hardening benchmark guide",
+            "text": "Hardening benchmark set",
             "rationale": "Configuration checklists specify secure settings rather than decoding live or captured communication frames."
           },
           {
             "id": "D",
-            "text": "Automated response playbook",
+            "text": "Automated alert playbook",
             "rationale": "Playbooks execute orchestrated response steps after alerts rather than reassembling raw traffic frames."
           }
         ],
@@ -923,6 +1278,58 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Tool or Standard",
+        "Primary Function",
+        "Key Distinction"
+      ],
+      "rows": [
+        [
+          "CIS Benchmarks",
+          "Prescriptive hardening guidance across 25+ product families",
+          "Broad industry baseline recommendations"
+        ],
+        [
+          "DISA STIG",
+          "Detailed product configuration checklists and steps",
+          "Prescriptive operational implementation guide"
+        ],
+        [
+          "Agentless Collection",
+          "Gathers host logs without installing local software",
+          "Fits legacy or warranty-locked appliances"
+        ],
+        [
+          "SIEM",
+          "Collects and correlates security events in one interface",
+          "Centralizes actionable alerts across components"
+        ],
+        [
+          "Packet Analyzer",
+          "Reassembles streams and decodes protocol traffic",
+          "Deep wire-level inspection of captured frames"
+        ]
+      ],
+      "title": "Monitoring Tools and Hardening Benchmarks"
+    },
+    "worked_example": {
+      "scenario": "A hospital runs warranty-locked bedside monitors alongside Linux application servers and suspects a covert outbound transfer.",
+      "steps": [
+        "Engineers harden Linux servers using CIS Benchmarks and DISA STIG checklists.",
+        "Bedside monitors forward syslog telemetry via agentless collection to the SIEM so vendor warranties stay intact.",
+        "When the SIEM triggers an anomaly alert, MSgt Rush captures raw traffic and uses a protocol analyzer to rebuild the session stream.",
+        "An orchestration playbook isolates the suspect host automatically after triage confirms malicious traffic."
+      ],
+      "takeaway": "Choose agentless collection when local software cannot be installed, SIEM for unified alerting, and a packet analyzer to decode raw session streams.",
+      "title": "Monitoring Legacy Medical Devices Alongside Enterprise Servers"
+    },
+    "key_takeaways": [
+      "CIS Benchmarks offer prescriptive hardening across vendor families; DISA STIGs provide product-specific operational checklists.",
+      "Agentless telemetry collects logs without installing software on monitored hosts.",
+      "A SIEM unifies security data into one actionable console, while orchestration playbooks automate alert responses.",
+      "A protocol or packet analyzer reassembles communication streams from individual frames to decode wire traffic."
     ],
     "cover_terms": ["Agents/agentless", "CIS Benchmarks", "DISA STIGs", "Orchestration", "Packet analyzer", "Security information and event management", "SIEM", "Vulnerability scanners"]
   },
@@ -956,6 +1363,7 @@
         "setting": "neutral",
         "stem": "An agency adopts a shared set of specifications so automated scanners and human reviewers read software flaw and configuration reports in one standard format. Which framework serves this role?",
         "enemies": [],
+        "ref_label": "NIST SP 800-126 Rev. 3, The Technical Specification for the Security Content Automation Protocol (SCAP): SCAP Version 1.3 — Abstract",
         "answers": [
           {
             "id": "A",
@@ -964,7 +1372,7 @@
           },
           {
             "id": "B",
-            "text": "Security content automation suite",
+            "text": "Security Content Automation Protocol",
             "rationale": "This specification suite standardizes formats and naming for communicating software flaw and configuration details to machines and humans."
           },
           {
@@ -974,7 +1382,7 @@
           },
           {
             "id": "D",
-            "text": "Standard event notification protocol",
+            "text": "Standard event alert format system",
             "rationale": "Event notification transport forwards log messages rather than standardizing vulnerability and configuration naming."
           }
         ],
@@ -996,6 +1404,7 @@
         "setting": "neutral",
         "stem": "An operations center configures core routers to send template-driven summaries of session metadata instead of full packet payloads. Which mechanism supplies those records?",
         "enemies": [],
+        "ref_label": "RFC 3954, Cisco Systems NetFlow Services Export Version 9 — Abstract",
         "answers": [
           {
             "id": "A",
@@ -1058,6 +1467,7 @@
         "setting": "neutral",
         "stem": "Before issuing a new employee badge and directory login, a vetting desk gathers government documents and confirms each applicant matches the claimed record. Which onboarding step performs this verification?",
         "enemies": [],
+        "ref_label": "NIST CSRC Glossary, term \"identity proofing\" — Definitions",
         "answers": [
           {
             "id": "A",
@@ -1098,15 +1508,16 @@
         "setting": "neutral",
         "stem": "An expense platform at travel.example.com must read flight invoices from a partner web service without storing employee credentials. Which standard grants that external software bounded access to the web resource?",
         "enemies": [],
+        "ref_label": "RFC 6749, The OAuth 2.0 Authorization Framework — Abstract",
         "answers": [
           {
             "id": "A",
-            "text": "Security Assertions Markup Language",
+            "text": "SAML 2.0 assertion protocol",
             "rationale": "Exchanging XML security assertions conveys sign-in state between identity providers and applications rather than delegating scoped API tokens."
           },
           {
             "id": "B",
-            "text": "Lightweight Directory Access Protocol",
+            "text": "LDAP directory access service",
             "rationale": "Querying hierarchical directory trees locates stored entries rather than issuing delegated tokens for external web resources."
           },
           {
@@ -1116,7 +1527,7 @@
           },
           {
             "id": "D",
-            "text": "Kerberos ticket authentication protocol",
+            "text": "Kerberos ticket authentication",
             "rationale": "Issuing symmetric session tickets verifies identities inside a local realm rather than delegating scoped partner web access."
           }
         ],
@@ -1127,6 +1538,109 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Protocol",
+        "Primary Role",
+        "Format / Mechanism"
+      ],
+      "rows": [
+        [
+          "LDAP",
+          "Query and manage distributed directory entries",
+          "Hierarchical X.500 directory access"
+        ],
+        [
+          "SAML",
+          "Enterprise single sign-on across domains",
+          "Signed XML security assertions"
+        ],
+        [
+          "OAuth 2.0",
+          "Delegated, scoped authorization to HTTP APIs",
+          "Access tokens without sharing user passwords"
+        ],
+        [
+          "OIDC",
+          "End-user authentication layer on top of OAuth 2.0",
+          "JSON ID tokens verifying user identity"
+        ]
+      ],
+      "title": "Identity, Directory, and Federation Protocols"
+    },
+    "worked_example": {
+      "scenario": "An airman joins a support team, signs into cloud tools via SSO, and links an expense app at travel.example.com to read flight receipts.",
+      "steps": [
+        "Onboarding staff complete identity proofing with official documents before provisioning the directory account.",
+        "Permissions follow least privilege so the account receives only required ticket and read rights.",
+        "Single sign-on uses SAML or OIDC so the Identity Provider verifies the user and sends a signed assertion or ID token to the web app.",
+        "The expense connector uses OAuth 2.0 to obtain bounded read access to flight receipts without ever storing the user's password."
+      ],
+      "takeaway": "Use SAML or OIDC for federated authentication, OAuth 2.0 for delegated API authorization, and prompt deprovisioning when roles end.",
+      "title": "Federated Sign-In and Scoped Partner Access"
+    },
+    "key_takeaways": [
+      "Identity proofing verifies evidence of a person's claimed identity before account creation.",
+      "Least privilege limits user and process rights to the minimum required for assigned tasks.",
+      "SAML exchanges XML assertions for SSO; OAuth 2.0 delegates limited HTTP access; OIDC adds an identity layer on top of OAuth 2.0.",
+      "Timely deprovisioning removes stale access when personnel transfer or depart."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Five-step federated single sign-on sequence among User Browser, App Service Provider, and Identity Provider: user requests app, app redirects to IdP, user authenticates with MFA, IdP issues a SAML assertion or OIDC token, and user presents it to the app.",
+      "scene": {
+        "layout": "handshake",
+        "viewBox": "0 0 620 310",
+        "title": "Federated SSO & Token Flow (SAML / OAuth 2.0 / OIDC)",
+        "caption": "The user signs in once at the Identity Provider; signed assertions or tokens grant access at the app.",
+        "actors": [
+          {
+            "id": "user",
+            "label": "User / Browser"
+          },
+          {
+            "id": "sp",
+            "label": "App / Service (SP)"
+          },
+          {
+            "id": "idp",
+            "label": "Identity Provider"
+          }
+        ],
+        "messages": [
+          {
+            "from": "user",
+            "to": "sp",
+            "label": "1. Request App",
+            "style": "solid"
+          },
+          {
+            "from": "sp",
+            "to": "user",
+            "label": "2. Redirect to IdP",
+            "style": "dashed"
+          },
+          {
+            "from": "user",
+            "to": "idp",
+            "label": "3. Authenticate + MFA",
+            "style": "encrypted"
+          },
+          {
+            "from": "idp",
+            "to": "user",
+            "label": "4. SAML / OIDC Token",
+            "style": "encrypted"
+          },
+          {
+            "from": "user",
+            "to": "sp",
+            "label": "5. Present Token",
+            "style": "solid"
+          }
+        ]
+      }
+    },
     "cover_terms": ["Identity proofing", "Lightweight Directory Access Protocol", "LDAP", "Open authorization", "OAuth", "OpenID Connect (OIDC)", "OIDC", "Permissions assignments and implications", "Provisioning/deprovisioning user accounts", "Security Assertions Markup Language", "SAML"]
   },
   {
@@ -1163,6 +1677,7 @@
         "setting": "neutral",
         "stem": "An automated backup daemon on a file host needs a separate identity so scheduled jobs run without relying on a staff login. Which category supplies a security context for that background process?",
         "enemies": [],
+        "ref_label": "Microsoft Learn, Service accounts (Windows Server) — Introduction",
         "answers": [
           {
             "id": "A",
@@ -1203,6 +1718,7 @@
         "setting": "rush",
         "stem": "MSgt Rush notices that several airmen who changed shops six months ago still hold write privileges in an inventory database. Which recurring governance activity verifies whether assigned role permissions remain justified?",
         "enemies": [],
+        "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control AC-6 Least Privilege, enhancement (7) Review of User Privileges",
         "answers": [
           {
             "id": "A",
@@ -1221,7 +1737,7 @@
           },
           {
             "id": "D",
-            "text": "Periodic access review",
+            "text": "Periodic user access review",
             "rationale": "Reviewing privileges assigned to roles and user classes validates that each holder still requires those permissions."
           }
         ],
@@ -1264,6 +1780,7 @@
         "setting": "neutral",
         "stem": "A research lab enforces system-wide sensitivity policies where a central security office governs every file permission and document creators have no ability to share files with colleagues. Which control model enforces this restriction?",
         "enemies": [],
+        "ref_label": "NIST CSRC Glossary, term \"mandatory access control\" — Definitions",
         "answers": [
           {
             "id": "A",
@@ -1304,6 +1821,7 @@
         "setting": "neutral",
         "stem": "Cloud operators hold standard read rights during routine shifts and request temporary supervisor-approved elevation only when patching production clusters. Which privilege model limits standing rights in this workflow?",
         "enemies": [],
+        "ref_label": "Microsoft Learn, What is Microsoft Entra Privileged Identity Management? — What does it do?",
         "answers": [
           {
             "id": "A",
@@ -1333,6 +1851,112 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Model",
+        "Who Decides Access",
+        "Decision Basis",
+        "Key Strength"
+      ],
+      "rows": [
+        [
+          "MAC",
+          "Central security authority",
+          "System-wide classification labels",
+          "Users cannot override or share permissions"
+        ],
+        [
+          "DAC",
+          "Object owner or delegate",
+          "Owner-managed ACLs",
+          "Simple and flexible for collaborative folders"
+        ],
+        [
+          "RBAC",
+          "Identity administrators",
+          "Organizational job roles",
+          "Scales cleanly with role changes and audits"
+        ],
+        [
+          "ABAC",
+          "Policy engine",
+          "User, object, and environment attributes",
+          "Dynamic, fine-grained Zero Trust decisions"
+        ],
+        [
+          "RuBAC / Time-based",
+          "System configuration",
+          "Preset rules or approved time windows",
+          "Enforces network filters and shift hours"
+        ],
+        [
+          "Just-in-Time (JIT)",
+          "Approver and time policy",
+          "Temporary on-demand role activation",
+          "Eliminates standing administrative privileges"
+        ]
+      ],
+      "title": "Access Control Models Compared"
+    },
+    "worked_example": {
+      "scenario": "A defense contractor runs classified research shares, shared project folders, payroll applications, and cloud production clusters.",
+      "steps": [
+        "Classified research files use MAC so a central authority enforces sensitivity labels and creators cannot share files.",
+        "General project folders use DAC so document owners grant access to teammates as needed.",
+        "Payroll assigns standard job functions via RBAC, while contractor VPN logins use time-based rules limited to weekday business hours.",
+        "Cloud operators hold standard read rights and request time-limited, approval-gated JIT elevation only during patching."
+      ],
+      "takeaway": "Identify who controls the permission and what triggers it: central labels mean MAC, owner sharing means DAC, job groups mean RBAC, and temporary elevation means JIT.",
+      "title": "Matching Access Models to Enterprise Workloads"
+    },
+    "key_takeaways": [
+      "MAC places access decisions under a central authority so individual owners cannot change rights.",
+      "DAC delegates permission choices to the object owner or an authorized delegate.",
+      "RBAC binds permissions to job roles rather than individual accounts, simplifying lifecycle management.",
+      "Just-in-time access replaces standing privileges with time-based, approval-gated activation."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Three-column comparison of access control models: MAC and DAC contrasting central non-modifiable labels with owner-controlled sharing; RBAC tying permissions to job roles; and ABAC evaluating user, object, and environment attributes dynamically.",
+      "scene": {
+        "layout": "compare",
+        "viewBox": "0 0 620 260",
+        "title": "Access Control Models: MAC & DAC vs RBAC vs ABAC",
+        "caption": "Models range from strict central labels (MAC) and owner sharing (DAC) to job roles (RBAC) and dynamic attributes (ABAC).",
+        "columns": [
+          {
+            "title": "MAC & DAC",
+            "tone": "blue",
+            "items": [
+              "MAC: central policy and labels",
+              "MAC: owners cannot change rights",
+              "DAC: object owner grants access",
+              "DAC: flexible but harder to audit"
+            ]
+          },
+          {
+            "title": "RBAC",
+            "tone": "scholar",
+            "items": [
+              "Rights tied to job roles",
+              "Users inherit role permissions",
+              "Simplifies onboarding and audits",
+              "Pairs with JIT for admin tasks"
+            ]
+          },
+          {
+            "title": "ABAC",
+            "tone": "violet",
+            "items": [
+              "Evaluates user, object, env rules",
+              "Uses time, device, and location",
+              "Fine-grained dynamic decisions",
+              "Supports Zero Trust enforcement"
+            ]
+          }
+        ]
+      }
+    },
     "cover_terms": ["Discretionary", "Just-in-time", "Mandatory", "Role-based", "Time-based"]
   },
   {
@@ -1363,8 +1987,9 @@
         "format": "single",
         "level": 1,
         "setting": "neutral",
-        "stem": "A field technician carries a disconnected pocket fob that lacks an internal clock and outputs a fresh numeric code whenever its button is pressed. Which algorithm derives each code from a static symmetric key and an increasing count?",
+        "stem": "A field technician carries a disconnected pocket fob that outputs a fresh numeric code whenever its button is pressed. Which algorithm derives each code from a static symmetric key and an increasing count?",
         "enemies": [],
+        "ref_label": "RFC 4226, HOTP: An HMAC-Based One-Time Password Algorithm — Section 5.2 Description",
         "answers": [
           {
             "id": "A",
@@ -1405,6 +2030,7 @@
         "setting": "neutral",
         "stem": "A traveling auditor loses the smartphone holding a soft token and must regain entry to a cloud portal without waiting for help desk resets. Which pre-issued fallback option supports safe account recovery?",
         "enemies": [],
+        "ref_label": "OWASP Cheat Sheet Series, Multifactor Authentication Cheat Sheet — Resetting MFA",
         "answers": [
           {
             "id": "A",
@@ -1433,6 +2059,63 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Option",
+        "Factor / Basis",
+        "Strength",
+        "Operational Tradeoff"
+      ],
+      "rows": [
+        [
+          "Hardware OTP Token",
+          "Dedicated physical possession device",
+          "Nearly impossible to compromise remotely",
+          "Higher purchase and replacement cost"
+        ],
+        [
+          "Software OTP App",
+          "Phone or desktop app (TOTP)",
+          "Low cost and easy broad rollout",
+          "Lost or compromised phone disrupts access"
+        ],
+        [
+          "HOTP (RFC 4226)",
+          "Static symmetric key + increasing counter",
+          "Works offline without an internal clock",
+          "Codes remain valid until used or resynced"
+        ],
+        [
+          "TOTP (RFC 6238)",
+          "Static symmetric key + 30-second time step",
+          "Codes expire automatically in seconds",
+          "Requires synchronized clocks on client and server"
+        ],
+        [
+          "Single-Use Backup Code",
+          "Pre-issued recovery strings",
+          "Prevents lockout after device loss",
+          "Must be stored safely and used once each"
+        ]
+      ],
+      "title": "MFA Authenticators and OTP Algorithms"
+    },
+    "worked_example": {
+      "scenario": "An energy utility supports field technicians in disconnected substations, corporate travelers on smartphones, and server administrators.",
+      "steps": [
+        "Disconnected field technicians receive hardware HOTP fobs that generate codes from a counter without needing clock sync.",
+        "Corporate travelers use software TOTP apps generating 30-second codes and store single-use backup codes in case a phone is lost.",
+        "Administrators managing isolated consoles receive dedicated hardware tokens to resist remote compromise."
+      ],
+      "takeaway": "Match the MFA mechanism to environment constraints: HOTP needs no clock, TOTP uses a 30-second step, hard tokens resist remote compromise, and backup codes handle lost devices.",
+      "title": "Selecting MFA for Disconnected and Mobile Staff"
+    },
+    "key_takeaways": [
+      "MFA blocks most password-based attacks such as credential stuffing by requiring an extra factor.",
+      "HOTP (RFC 4226) uses an increasing counter and symmetric key; TOTP (RFC 6238) uses a 30-second time step.",
+      "Hardware tokens resist remote compromise because they are physically separate devices.",
+      "Single-use backup codes issued at setup provide safe account recovery when a primary device is lost."
     ],
     "cover_terms": ["Backup code", "Biometrics", "Hard token", "HOTP (counter-based)", "HOTP", "Soft token", "TOTP (time-based)", "TOTP"]
   },
@@ -1470,6 +2153,7 @@
         "setting": "neutral",
         "stem": "An older warehouse kiosk accepts only a typed passphrase at sign-in and lacks support for secondary factors. Under current federal identity guidelines, what shortest character count satisfies single-factor verifier rules?",
         "enemies": [],
+        "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers, requirement 1",
         "answers": [
           {
             "id": "A",
@@ -1510,6 +2194,7 @@
         "setting": "rush",
         "stem": "MSgt Rush reviews a squadron sign-in policy that requires airmen to rotate secrets every sixty days even when no breach has occurred. Which rotation rule aligns with modern federal password standards?",
         "enemies": [],
+        "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers, requirement 6",
         "answers": [
           {
             "id": "A",
@@ -1572,6 +2257,7 @@
         "setting": "neutral",
         "stem": "A platform team stores target server settings in a standalone file, separate from the software logic that applies those settings. Which practice matches this design?",
         "enemies": [],
+        "ref_label": "Microsoft Learn, Microsoft Desired State Configuration overview — Introduction",
         "answers": [
           {
             "id": "A",
@@ -1612,6 +2298,7 @@
         "setting": "neutral",
         "stem": "A software team wants every committed patch to pass automated compilation, functional checks, flaw checks, and release packaging before reaching production. Which workflow enforces these sequential release stages?",
         "enemies": [],
+        "ref_label": "NIST SP 800-204C, Implementation of DevSecOps for a Microservices-based Application with Service Mesh — Executive Summary",
         "answers": [
           {
             "id": "A",
@@ -1640,6 +2327,58 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Workflow",
+        "What It Automates",
+        "Primary Security Benefit"
+      ],
+      "rows": [
+        [
+          "User Provisioning",
+          "Create, modify, disable, and remove accounts",
+          "Eliminates stale access after role changes"
+        ],
+        [
+          "Desired State Management",
+          "Enforces declarative config separate from logic",
+          "Prevents configuration drift across fleets"
+        ],
+        [
+          "CI/CD Pipeline",
+          "Build, functional test, flaw scan, package, deploy",
+          "Catches vulnerabilities before production release"
+        ],
+        [
+          "SOAR Playbook",
+          "Isolate host, block account, enrich alert",
+          "Contains threats in seconds before analyst triage"
+        ],
+        [
+          "Ticket Management",
+          "Log incident details, ownership, and status",
+          "Maintains auditable tracking from open to close"
+        ]
+      ],
+      "title": "Core Security Automation Workflows"
+    },
+    "worked_example": {
+      "scenario": "A finance firm wants zero-delay offboarding for departing contractors, consistent server baselines, and rapid overnight malware containment.",
+      "steps": [
+        "An HR status change triggers automated user provisioning to disable directory accounts and log a closure ticket.",
+        "Desired state files declare approved web server settings separately from the enforcement engine to revert drift automatically.",
+        "Every code commit passes through a CI/CD pipeline for compilation, functional checks, and vulnerability scanning before release.",
+        "When an overnight malware alert fires, a SOAR playbook isolates the endpoint and disables the account before the on-call analyst signs in."
+      ],
+      "takeaway": "Distinguish declarative desired state configuration from sequential CI/CD release gates and active SOAR containment playbooks.",
+      "title": "Automating Offboarding and Late-Night Containment"
+    },
+    "key_takeaways": [
+      "Desired state management separates the written environment definition from the engine that enforces it.",
+      "CI/CD pipelines automate building, testing, vulnerability scanning, packaging, and deployment.",
+      "Automated playbooks can isolate compromised hosts and disable accounts before human review begins.",
+      "Automated account management speeds provisioning and removal while reducing manual errors."
     ],
     "cover_terms": ["Anomaly detection", "Automation", "Continuous integration and continuous deployment", "CI/CD", "Desired state management", "Resource provisioning", "Ticket management", "User provisioning"]
   },
@@ -1671,6 +2410,7 @@
         "setting": "neutral",
         "stem": "A retail enterprise adds behavior analytics to its log platform to catch compromised employee accounts early. What method does this capability use to surface potential threats?",
         "enemies": [],
+        "ref_label": "Microsoft Learn — Microsoft Sentinel UEBA — Overview",
         "answers": [
           {
             "id": "A",
@@ -1711,21 +2451,22 @@
         "setting": "neutral",
         "stem": "An infrastructure group replaces manual server checklists with automated hardening tools across three hundred hosts. What operational outcome does this shift directly strengthen?",
         "enemies": [],
+        "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control CM-6 Configuration Settings, enhancement (1) Automated Management, Application, and Verification, discussion",
         "answers": [
           {
             "id": "A",
-            "text": "Elimination of transport encryption across subnets",
-            "rationale": "Automated baseline enforcement maintains secure host settings rather than turning off network encryption."
+            "text": "Reduction of scheduled backup verification checks",
+            "rationale": "Automated hardening enforces host configuration settings rather than replacing routine backup recovery testing."
           },
           {
             "id": "B",
-            "text": "Removal of human approval during incident closure",
-            "rationale": "Hardening utilities standardize server state instead of bypassing oversight during incident closure."
+            "text": "Removal of manual approval for emergency changes",
+            "rationale": "Standardizing host baselines improves configuration records without eliminating change-control governance."
           },
           {
             "id": "C",
-            "text": "Expansion of autonomous agent execution authority",
-            "rationale": "Configuration tools keep host settings aligned with policy rather than expanding autonomous agent permissions."
+            "text": "Expansion of local administrator rights on hosts",
+            "rationale": "Configuration tools keep host settings aligned with policy rather than expanding local administrative privileges."
           },
           {
             "id": "D",
@@ -1776,6 +2517,7 @@
         "setting": "neutral",
         "stem": "A logistics firm schedules a two-hour tabletop review for incident leads to walk through a data breach scenario. Which boundary defines this readiness format?",
         "enemies": [],
+        "ref_label": "NIST SP 800-84, Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities (September 2006) — Executive Summary",
         "answers": [
           {
             "id": "A",
@@ -1816,25 +2558,26 @@
         "setting": "neutral",
         "stem": "A web sensor logs repeated automated port scans against an external portal from an unknown scanning tool before any exploit occurs. Which detection category classifies this warning sign?",
         "enemies": [],
+        "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 3.2.2, Signs of an Incident",
         "answers": [
           {
             "id": "A",
-            "text": "A future-event precursor",
+            "text": "An incident precursor",
             "rationale": "A precursor signals that an incident might occur in the future, such as reconnaissance scans before an attack."
           },
           {
             "id": "B",
-            "text": "A confirmed host indicator",
+            "text": "An incident indicator",
             "rationale": "An indicator points to an incident that may already have occurred rather than an early sign of a possible future attack."
           },
           {
             "id": "C",
-            "text": "An external vendor bulletin",
+            "text": "An external advisory",
             "rationale": "An external advisory comes from an outside agency or vendor rather than local reconnaissance logs."
           },
           {
             "id": "D",
-            "text": "A completed incident report",
+            "text": "A post-event summary",
             "rationale": "A post-incident document summarizes an already resolved event instead of an early warning before intrusion."
           }
         ],
@@ -1845,6 +2588,106 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Activity or Signal",
+        "Defining Trait",
+        "What It Does Not Do"
+      ],
+      "rows": [
+        [
+          "Training",
+          "Teaches staff plan roles and practical skills",
+          "Does not benchmark live hardware failover"
+        ],
+        [
+          "Testing",
+          "Uses quantifiable metrics on operational systems",
+          "Not a classroom-only discussion"
+        ],
+        [
+          "Tabletop Exercise",
+          "Discussion-based walkthrough of roles and steps",
+          "Does not deploy live equipment or resources"
+        ],
+        [
+          "Functional Simulation",
+          "Hands-on execution in a simulated environment",
+          "Avoids disrupting live production users"
+        ],
+        [
+          "Precursor vs Indicator",
+          "Precursor warns of future attack; indicator shows past/active event",
+          "Precursors alone do not confirm compromise"
+        ]
+      ],
+      "title": "Readiness Formats and Early Detection Signals"
+    },
+    "worked_example": {
+      "scenario": "A regional bank prepares for mail-server attacks and then receives an external vendor advisory about an actively exploited flaw.",
+      "steps": [
+        "Before any incident, leads hold a two-hour tabletop exercise to walk through the ransomware playbook without deploying live gear.",
+        "When an external advisory arrives, handlers issue an internal advisory warning server owners to patch immediately.",
+        "Web sensors log repeated automated port scans, which analysts classify as precursors of a possible future attack.",
+        "Analysts then run proactive threat hunting across mail logs to uncover any stealthy indicators that bypassed perimeter alerts."
+      ],
+      "takeaway": "Tabletop exercises stay discussion-based, precursors warn of possible future attacks, indicators point to occurring or past events, and threat hunting searches proactively.",
+      "title": "From Tabletop Readiness to Threat Hunting"
+    },
+    "key_takeaways": [
+      "Tabletop exercises are strictly discussion-based and do not deploy equipment or operational resources.",
+      "Tests use quantifiable metrics to validate system operability; functional simulations run duties in a simulated environment.",
+      "Precursors signal a potential future incident; indicators suggest an incident may already have occurred.",
+      "NIST SP 800-61r3 organizes incident response around the six CSF 2.0 functions: Govern, Identify, Protect, Detect, Respond, and Recover."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Six-step clockwise NIST SP 800-61r3 incident response lifecycle aligned to CSF 2.0: Govern policy and playbooks, Identify assets and risks, Protect through training and tabletops, Detect precursors and alerts, Respond to contain and eradicate, and Recover to restore and capture lessons.",
+      "scene": {
+        "layout": "lifecycle",
+        "viewBox": "0 0 620 290",
+        "title": "NIST SP 800-61r3 Incident Response Lifecycle",
+        "caption": "SP 800-61r3 aligns incident handling to the six NIST CSF 2.0 functions in a continuous improvement loop.",
+        "steps": [
+          {
+            "badge": "1",
+            "label": "Govern",
+            "detail": "Policy, roles, and playbooks",
+            "tone": "violet"
+          },
+          {
+            "badge": "2",
+            "label": "Identify",
+            "detail": "Assets, risks, and advisories",
+            "tone": "blue"
+          },
+          {
+            "badge": "3",
+            "label": "Protect",
+            "detail": "Training, tests, and tabletops",
+            "tone": "scholar"
+          },
+          {
+            "badge": "4",
+            "label": "Detect",
+            "detail": "Precursors, alerts, and hunting",
+            "tone": "warn"
+          },
+          {
+            "badge": "5",
+            "label": "Respond",
+            "detail": "Triage, contain, and eradicate",
+            "tone": "bad"
+          },
+          {
+            "badge": "6",
+            "label": "Recover",
+            "detail": "Restore, verify, and lessons",
+            "tone": "good"
+          }
+        ]
+      }
+    },
     "cover_terms": ["Detection", "External advisory", "Internal advisory", "Playbooks", "Roles", "Tabletop exercises", "Testing", "Threat hunting", "Training"]
   },
   {
@@ -1878,6 +2721,7 @@
         "setting": "neutral",
         "stem": "A lab technician passes a sealed disk image from a breached server to an external forensic specialist. What documentation must accompany this physical handoff?",
         "enemies": [],
+        "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 3.3.2, Evidence Gathering and Handling",
         "answers": [
           {
             "id": "A",
@@ -1918,6 +2762,7 @@
         "setting": "neutral",
         "stem": "After isolating a compromised database cluster, engineers delete the malicious binaries and revoke the stolen credentials. Which phase begins next as teams bring the cluster back into production?",
         "enemies": [],
+        "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 3.3.4, Eradication and Recovery",
         "answers": [
           {
             "id": "A",
@@ -1983,6 +2828,7 @@
         "setting": "neutral",
         "stem": "A publicly traded manufacturer determines on Monday that an intrusion into its billing cluster is material to investors. How soon must the company submit its regulatory disclosure?",
         "enemies": [],
+        "ref_label": "Cybersecurity Risk Management, Strategy, Governance, and Incident Disclosure, 88 FR 51896 (August 4, 2023) — Section I, summary of the final rules",
         "answers": [
           {
             "id": "A",
@@ -2023,6 +2869,7 @@
         "setting": "neutral",
         "stem": "During a week-long breach cleanup, responders uncover a misconfigured identity proxy that allowed attackers to bypass session timeouts across branch offices. When should the team communicate this finding to other branches?",
         "enemies": [],
+        "ref_label": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management — Section 2 Continuous Improvement",
         "answers": [
           {
             "id": "A",
@@ -2089,6 +2936,7 @@
         "setting": "neutral",
         "stem": "A responder needs to trace who attempted to sign in to a directory portal, where the request came from, and whether it succeeded. Which log category normally stores those details along with the date and time?",
         "enemies": [],
+        "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.1, Security Software",
         "answers": [
           {
             "id": "A",
@@ -2129,6 +2977,7 @@
         "setting": "neutral",
         "stem": "A staff member opens a shared policy document in a text viewer to read its contents without saving any edits. Which filesystem metadata attribute updates because of this read-only action?",
         "enemies": [],
+        "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Section 4.2.3, File Modification, Access, and Creation Times",
         "answers": [
           {
             "id": "A",
@@ -2197,6 +3046,7 @@
         "setting": "neutral",
         "stem": "An audit team wants proof that quarterly event archives remained intact since collection. Which control provides that assurance?",
         "enemies": [],
+        "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 3.2, Functions",
         "answers": [
           {
             "id": "A",
@@ -2237,6 +3087,7 @@
         "setting": "rush",
         "stem": "MSgt Rush suspects an insider wiped staging scripts from a workstation drive before turning in the laptop. Which acquisition method captures deleted artifacts residing in unallocated areas?",
         "enemies": [],
+        "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Section 4.2.1, Copying Files from Media",
         "answers": [
           {
             "id": "A",
@@ -2300,6 +3151,7 @@
         "setting": "neutral",
         "stem": "An analyst pipes an unordered list of source addresses straight into uniq to count repeat hits, yet duplicate addresses still appear on separate rows. Why did those duplicates remain unmerged?",
         "enemies": [],
+        "ref_label": "IEEE Std 1003.1-2017 (POSIX.1-2017) — DESCRIPTION",
         "answers": [
           {
             "id": "A",
@@ -2340,10 +3192,11 @@
         "setting": "neutral",
         "stem": "During an intrusion review, an investigator links a firewall block record on an edge router to a failed login entry on an internal server from the same minute. Which log-analysis activity describes connecting those separate records?",
         "enemies": [],
+        "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 3.2, Functions",
         "answers": [
           {
             "id": "A",
-            "text": "Field extraction",
+            "text": "Log field extraction",
             "rationale": "Pulling chosen columns out of single lines isolates fields rather than linking related records across systems."
           },
           {
@@ -2369,6 +3222,94 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Tool or Stage",
+        "Core Behavior",
+        "Common Exam Pitfall"
+      ],
+      "rows": [
+        [
+          "grep / regex",
+          "Selects lines matching a text or regex pattern",
+          "Matches whole lines unless paired with field extraction"
+        ],
+        [
+          "cut / awk",
+          "Extracts delimiter-separated columns or runs pattern actions",
+          "Requires knowing the field separator"
+        ],
+        [
+          "sort | uniq",
+          "Orders lines first so uniq merges adjacent duplicates",
+          "Running uniq without sort misses separated duplicates"
+        ],
+        [
+          "jq / Get-WinEvent",
+          "Filters JSON logs / queries Windows Event Logs",
+          "FilterHashtable speeds targeted Windows event lookups"
+        ],
+        [
+          "Normalization vs Correlation",
+          "Unifies timestamp formats vs links related events across logs",
+          "Clock drift breaks cross-host correlation timelines"
+        ]
+      ],
+      "title": "Log-Parsing Utilities and Analysis Stages"
+    },
+    "worked_example": {
+      "scenario": "An investigator reviews gateway logs from 203.0.113.44 hitting api.example.com and suspects a follow-on sign-in attempt on an internal Windows server.",
+      "steps": [
+        "The analyst checks recent gateway lines with tail and filters failed probes using grep and a regex pattern.",
+        "Piping awk output through sort and uniq -c ranks the busiest source addresses without missing non-adjacent duplicates.",
+        "Get-WinEvent with FilterHashtable pulls matching sign-in events from the Windows Security log while jq filters JSON cloud logs.",
+        "Timestamp normalization aligns all clocks to UTC so SIEM event correlation links the edge probe to the internal login within the same minute."
+      ],
+      "takeaway": "Always sort before uniq, normalize timestamps across hosts to counter clock drift, and use correlation to connect separate log records into one attack story.",
+      "title": "Tracing an Edge Probe to an Internal Login"
+    },
+    "key_takeaways": [
+      "Because uniq compares only adjacent lines, always run sort before uniq to merge all duplicates.",
+      "Use grep for line matching, cut or awk for field extraction, jq for JSON logs, and Get-WinEvent for Windows event logs.",
+      "Timestamp normalization converts dates and times into one standard format; accurate clocks prevent timeline drift.",
+      "Event correlation finds relationships across two or more log entries to reconstruct multi-step incidents."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Four-step log analysis pipeline from Log Sources such as firewalls and hosts, to SIEM Ingestion for field extraction and UTC timestamp normalization, to Correlation linking related events into alerts, and to SOAR Playbook automated containment.",
+      "scene": {
+        "layout": "flow",
+        "viewBox": "0 0 620 210",
+        "title": "Log Analysis & SIEM-to-SOAR Pipeline",
+        "caption": "Raw telemetry from hosts and gateways is ingested, normalized to one time format, correlated into alerts, and automated.",
+        "steps": [
+          {
+            "badge": "1. Collect",
+            "label": "Log Sources",
+            "sub": "Firewalls, hosts, auth, and cloud",
+            "tone": "neutral"
+          },
+          {
+            "badge": "2. Parse",
+            "label": "SIEM Ingestion",
+            "sub": "Extract fields and normalize UTC time",
+            "tone": "blue"
+          },
+          {
+            "badge": "3. Link",
+            "label": "Correlation",
+            "sub": "Join related events into high-signal alerts",
+            "tone": "warn"
+          },
+          {
+            "badge": "4. Act",
+            "label": "SOAR Playbook",
+            "sub": "Isolate host, block account, open ticket",
+            "tone": "good"
+          }
+        ]
+      }
+    },
     "cover_terms": ["Counting with sort and uniq", "Field extraction with cut / awk", "head / tail", "JSON log queries with jq", "Pattern search with grep", "Regular expressions", "Timestamp normalization and correlation", "Windows event log queries (Get-WinEvent)"]
   }
 ]

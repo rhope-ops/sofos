@@ -44,7 +44,7 @@ export function announce(message) {
 function updateVersionFooter(manifest) {
   const el = globalThis.document?.getElementById('app-version');
   if (!el || !manifest) return;
-  const ver = manifest.version || 'v1.1.1';
+  const ver = manifest.version || 'v1.3';
   const rawDate = String(manifest.bankVersion || '').slice(0, 10);
   let dateStr = '1 Dec 2026';
   if (/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
@@ -130,7 +130,7 @@ function rehydrateFromStorage() {
 /** Wipe all Sofos local storage keys and return to the Welcome screen. */
 export function resetLocalData() {
   for (const key of Object.values(KEYS)) removeKey(key);
-  for (const key of ['sofos:history', 'sofos:srs', 'sofos:checklist', 'sofos:exam-date']) removeKey(key);
+  for (const key of ['sofos:history', 'sofos:srs', 'sofos:checklist', 'sofos:exam-date', 'sofos:scholar-read']) removeKey(key);
   clearSession();
   clearExam();
   clearAdaptive();
@@ -223,6 +223,7 @@ async function dispatchScreen(main, screen, ctx) {
   if (screen === 'quiz-setup') return (await import('./screens-setup.mjs')).renderQuizSetupScreen(main, ctx);
   if (screen === 'glossary') return (await import('./screens-glossary.mjs')).renderGlossaryScreen(main, ctx);
   if (screen === 'scholar') return (await import('./screens-scholar.mjs')).renderScholarScreen(main, ctx);
+  if (screen === 'cheatsheets') return (await import('./cheatsheets.mjs')).renderCheatSheetsScreen(main, ctx);
   if (screen === 'cards') return (await import('./cards-ui.mjs')).renderCardsScreen(main, ctx);
   if (screen === 'flagged') return (await import('./screens-flags.mjs')).renderFlaggedScreen(main, ctx);
   if (screen === 'missed-review') return (await import('./screens-review.mjs')).renderMissedReviewScreen(main, ctx);

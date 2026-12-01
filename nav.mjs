@@ -24,7 +24,7 @@ export function getCurrentRoute() {
 // the screens where study happens under Study, and every results screen under Results.
 export const SECTION_OF = {
   home: 'home', flagged: 'home',
-  mode: 'mode', 'quiz-setup': 'mode', 'exam-setup': 'mode', 'adaptive-setup': 'mode', cards: 'mode', scholar: 'mode', exam: 'mode', adaptive: 'mode',
+  mode: 'mode', 'quiz-setup': 'mode', 'exam-setup': 'mode', 'adaptive-setup': 'mode', cards: 'mode', scholar: 'mode', cheatsheets: 'mode', exam: 'mode', adaptive: 'mode',
   quiz: 'quiz', glossary: 'quiz',
   results: 'results', 'exam-results': 'results', 'adaptive-results': 'results', 'missed-review': 'results', 'session-review': 'results',
 };
@@ -32,11 +32,10 @@ const RESULT_SCREENS = new Set(['results', 'exam-results', 'adaptive-results']);
 const HASH_ALLOWED_SCREENS = new Set([
   'welcome', 'home', 'flagged', 'mode', 'quiz-setup', 'quiz', 'results', 'missed-review', 'session-review',
   'exam-setup', 'exam-results', 'adaptive-setup', 'adaptive-results',
-  'scholar', 'glossary', 'cards', 'settings', 'tutorial',
+  'scholar', 'cheatsheets', 'glossary', 'cards', 'settings', 'tutorial',
 ]);
-const SWAP_ICON = '<svg class="ico" width="14" height="14" viewBox="1 1 14 14" aria-hidden="true" focusable="false"><path d="M2 4.75H14M11 1.75 14 4.75 11 7.75M14 11.25H2M5 8.25 2 11.25 5 14.25" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-/** Parse a URL hash string (e.g. `#scholar/SG-1.1-01` or `#home`) into `{ screen, params }`, or null if invalid. */
+/** Parse a URL hash string (e.g. `#scholar/SG-1.1-01`, `#cheatsheets/ports`, or `#home`) into `{ screen, params }`, or null if invalid. */
 export function parseHashRoute(hash) {
   const clean = String(hash || '').replace(/^#\/?/, '').trim();
   if (!clean) return null;
@@ -48,6 +47,7 @@ export function parseHashRoute(hash) {
     const slug = decodeURIComponent(rest.join('/'));
     if (screen === 'scholar') params.guideId = slug;
     else if (screen === 'glossary') params.termId = slug;
+    else if (screen === 'cheatsheets') params.tab = slug;
     else params.id = slug;
   }
   return { screen, params };
@@ -56,7 +56,7 @@ export function parseHashRoute(hash) {
 /** Format a screen name and optional route params into a canonical `#screen[/id]` hash. */
 export function formatHashRoute(screen, params = {}) {
   const name = String(screen || 'home').trim();
-  const slug = params?.guideId || params?.termId || params?.id || '';
+  const slug = params?.guideId || params?.termId || params?.tab || params?.id || '';
   if (slug) return `#${encodeURIComponent(name)}/${encodeURIComponent(String(slug))}`;
   return `#${encodeURIComponent(name)}`;
 }
@@ -102,7 +102,7 @@ export function resultsTarget() {
   return 'results';
 }
 
-/** Sync the exam lock, the current section, the header links, and the header Resume link. */
+/** Sync the exam lock, the current section, and the header links. */
 function syncHeaderIndicators(screen) {
   if (typeof globalThis.document === 'undefined') return;
   const doc = globalThis.document;
@@ -118,17 +118,6 @@ function syncHeaderIndicators(screen) {
     const open = available[target] ?? true;
     btn.setAttribute('aria-disabled', String(!open));
     btn.title = '';
-  }
-  // Header Resume link (#context-link): shown while a quiz is open and another screen is on view.
-  const ctx = doc.getElementById?.('context-link');
-  if (ctx) {
-    const show = quizOpen() && screen !== 'quiz' && !LIVE_EXAM_SCREENS.has(screen);
-    ctx.hidden = !show;
-    if (show) {
-      ctx.dataset.tone = 'blue';
-      ctx.innerHTML = `<span class="ctx-arrow">${SWAP_ICON}</span>Resume`;
-      ctx.setAttribute('aria-label', 'Resume Quiz');
-    }
   }
 }
 
@@ -175,10 +164,18 @@ export function renderChrome(root, opts = {}) {
     el.addEventListener(evt, fn);
     cleanups.push(() => el.removeEventListener(evt, fn));
   };
+  const toggle = doc.getElementById?.('tools-toggle');
+  const panel = doc.getElementById?.('tools-panel');
+  // Collapse the header settings drawer and update aria-expanded.
+  const closeMenu = () => {
+    if (panel) panel.hidden = true;
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  };
   const homeLink = doc.getElementById?.('home');
   bind(homeLink, 'click', (e) => {
     e.preventDefault();
-    if (!LIVE_EXAM_SCREENS.has(state.screen)) navigate('home');
+    closeMenu();
+    if (!LIVE_EXAM_SCREENS.has(state.screen)) navigate('welcome');
   });
   for (const btn of doc.querySelectorAll?.('[data-screen-link]') || []) {
     bind(btn, 'click', () => {
@@ -188,16 +185,6 @@ export function renderChrome(root, opts = {}) {
       if (to && to !== state.screen) navigate(to);
     });
   }
-  bind(doc.getElementById?.('context-link'), 'click', () => {
-    if (!LIVE_EXAM_SCREENS.has(state.screen) && quizOpen()) navigate('quiz');
-  });
-  const toggle = doc.getElementById?.('tools-toggle');
-  const panel = doc.getElementById?.('tools-panel');
-  // Collapse the header settings drawer and update aria-expanded.
-  const closeMenu = () => {
-    if (panel) panel.hidden = true;
-    if (toggle) toggle.setAttribute('aria-expanded', 'false');
-  };
   bind(toggle, 'click', () => {
     if (!panel) return;
     const nextOpen = panel.hidden;

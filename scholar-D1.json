@@ -11,10 +11,10 @@
       "T1.1-004",
       "T1.1-005"
     ],
-    "summary": "Foundational security principles protect data and systems from unauthorized use. They work together in layers so that no single failure leaves a system open. Key principles include confidentiality, authentication, non-repudiation, zero trust, and least privilege.",
-    "how_it_works": "Confidentiality keeps information away from unauthorized people and protects personal privacy and proprietary records. Authentication checks the identity of a user, process, or device before granting access to a resource. Non-repudiation uses tools such as digital signatures and digital message receipts so a sender cannot deny an action later. Zero trust evaluates trust in each requester and grants access to each enterprise resource on a per-session basis. Least privilege gives each user or process only the minimum resources and permissions needed for its job.",
-    "on_the_job": "An analyst sets up a payroll portal for a finance team. Every staff member signs in with strong authentication for each session rather than keeping permanent open access. Permissions limit clerks to read-only views while managers approve changes with digital signatures that provide non-repudiation.",
-    "how_the_exam_asks": "Questions describe a security goal or a workplace scenario and ask which principle fits best. Look for clues such as verifying identity for authentication, proving who sent a record for non-repudiation, limiting permissions for least privilege, or checking trust per session for zero trust.",
+    "summary": "Foundational security principles protect data and systems from unauthorized use, tampering, and outages. Defense in depth stacks multiple safeguards in layers so that no single failure leaves a system exposed. Core models include the CIA triad (confidentiality, integrity, availability), AAA (authentication, authorization, accounting), non-repudiation, zero trust, and least privilege.",
+    "how_it_works": "The CIA triad sets three core goals: confidentiality restricts information access and disclosure to authorized people, integrity guards data and systems against improper modification or destruction, and availability ensures timely and reliable access to information. The AAA framework controls and tracks access: authentication verifies the identity of a user, process, or device; authorization enforces approved permissions for what an authenticated subject may do; and accounting records actions in audit logs for traceability. Non-repudiation uses mechanisms such as digital signatures and message receipts so a sender cannot deny an action later. Defense in depth places overlapping controls across policy, network, identity, host, and data layers so an attacker who bypasses one control still hits the next. Zero trust evaluates requester trust and grants access to each enterprise resource on a per-session basis, while least privilege gives every user or process only the minimum resources and permissions needed for its job.",
+    "on_the_job": "An analyst builds a payroll portal using defense in depth across five layers. Staff sign in with strong authentication for each session under a zero trust model rather than relying on network location. Authorization rules follow least privilege so clerks get read-only views, digital signatures protect integrity and provide non-repudiation on manager approvals, redundant servers maintain availability, and central logs supply accounting.",
+    "how_the_exam_asks": "Questions describe a security goal or workplace failure and ask which principle or model applies. Separate the CIA triad goals (disclosure is confidentiality, tampering is integrity, outage is availability) and the AAA steps (proving identity is authentication, enforcing permissions is authorization, logging activity is accounting). Watch for per-session trust checks pointing to zero trust, signed proof of origin pointing to non-repudiation, and layered safeguards pointing to defense in depth.",
     "guided_questions": [
       {
         "id": "S10001",
@@ -28,6 +28,7 @@
         "setting": "neutral",
         "stem": "A finance office requires digital signatures on every payment approval so a manager cannot later deny signing an order. Which principle does this requirement enforce?",
         "enemies": [],
+        "ref_label": "SP 800-53 Rev. 5 — AU-10 Non-repudiation, Discussion",
         "answers": [
           {
             "id": "A",
@@ -37,7 +38,7 @@
           {
             "id": "B",
             "text": "Non-repudiation",
-            "rationale": "Digital signatures and receipts prevent a party from denying an action or message."
+            "rationale": "Digital signatures and digital message receipts prevent a sender or approver from denying an action later."
           },
           {
             "id": "C",
@@ -66,28 +67,29 @@
         "format": "single",
         "level": 2,
         "setting": "neutral",
-        "stem": "An enterprise updates its access model so that every connection to an internal application is evaluated before access is granted for that session. Which concept does this design apply?",
+        "stem": "An enterprise stops granting broad access based on campus LAN location and instead verifies requester identity and device state for every individual application session. Which security architecture does this model apply?",
         "enemies": [],
+        "ref_label": "SP 800-207 Zero Trust Architecture — Section 2.1 Tenets of Zero Trust, tenet 3",
         "answers": [
           {
             "id": "A",
-            "text": "Confidentiality",
-            "rationale": "This objective restricts unauthorized disclosure of records rather than evaluating each session."
+            "text": "Defense in depth",
+            "rationale": "Layering independent controls across boundaries slows attackers rather than requiring per-session requester evaluation for each resource."
           },
           {
             "id": "B",
-            "text": "Non-repudiation",
-            "rationale": "This service proves who sent or approved a record rather than granting per-session access."
+            "text": "Least privilege",
+            "rationale": "Trimming account permissions limits what an entity can do rather than evaluating requester state for each individual session."
           },
           {
             "id": "C",
-            "text": "Least privilege",
-            "rationale": "This principle limits an account to minimum permissions rather than re-evaluating requester status per session."
+            "text": "Perimeter defense",
+            "rationale": "Relying on a trusted internal boundary grants broad network access after entry rather than checking each session."
           },
           {
             "id": "D",
             "text": "Zero trust",
-            "rationale": "This architecture evaluates requester trust and grants access to each resource on a per-session basis."
+            "rationale": "NIST SP 800-207 specifies evaluating requester trust before granting access to each enterprise resource on a per-session basis."
           }
         ],
         "key": [
@@ -97,6 +99,111 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Principle",
+        "Model",
+        "Core Question Answered",
+        "Typical Safeguard"
+      ],
+      "rows": [
+        [
+          "Confidentiality",
+          "CIA",
+          "Who can read this data?",
+          "Encryption, access restrictions"
+        ],
+        [
+          "Integrity",
+          "CIA",
+          "Has this data been altered?",
+          "Hashes, digital signatures"
+        ],
+        [
+          "Availability",
+          "CIA",
+          "Can authorized users reach it?",
+          "Redundancy, backups, failover"
+        ],
+        [
+          "Authentication",
+          "AAA",
+          "Who is the requester?",
+          "MFA, certificates, smart cards"
+        ],
+        [
+          "Authorization",
+          "AAA",
+          "What is the requester allowed to do?",
+          "RBAC, ACLs, least privilege"
+        ],
+        [
+          "Accounting",
+          "AAA",
+          "What did the requester do?",
+          "Audit logs, SIEM trails"
+        ]
+      ],
+      "title": "CIA Triad vs. AAA Framework"
+    },
+    "worked_example": {
+      "scenario": "A finance clerk connects from a remote laptop to view a quarterly tax report stored on an internal server.",
+      "steps": [
+        "Authentication checks the clerk's smart card and PIN before opening the session.",
+        "Zero trust verifies device health and grants access only to the payroll app for that session.",
+        "Authorization applies least privilege, granting read-only access and blocking edits to protect integrity.",
+        "Accounting writes the login and file-view event to the central audit log."
+      ],
+      "takeaway": "Defense in depth combines identity, per-session trust, permission limits, and logging so no single control carries the whole risk.",
+      "title": "Tracing a Payroll Portal Request Through Layered Principles"
+    },
+    "key_takeaways": [
+      "CIA protects data states: confidentiality stops disclosure, integrity stops unauthorized changes, and availability prevents downtime.",
+      "AAA governs access end to end: authentication proves identity, authorization enforces permissions, and accounting logs actions.",
+      "Defense in depth layers independent controls so one failure does not expose the asset.",
+      "Zero trust evaluates trust per session instead of trusting internal network location, and least privilege trims rights to the minimum."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Layered defense-in-depth diagram showing five stacked security layers from Policies and Governance down through Perimeter and Network, Identity and AAA (Authentication, Authorization, Accounting), Host and Application, to the Data Core protecting Confidentiality, Integrity, and Availability.",
+      "scene": {
+        "layout": "layers",
+        "title": "Defense in Depth: Layered Controls & CIA/AAA",
+        "caption": "Multiple layers protect Confidentiality, Integrity, and Availability backed by AAA.",
+        "layers": [
+          {
+            "badge": "L1",
+            "label": "Policies & Governance",
+            "detail": "Security rules, least privilege, and user training",
+            "tone": "scholar"
+          },
+          {
+            "badge": "L2",
+            "label": "Perimeter & Network",
+            "detail": "Firewalls, segmentation, and Zero Trust per-session checks",
+            "tone": "blue"
+          },
+          {
+            "badge": "L3",
+            "label": "Identity & AAA",
+            "detail": "Authentication, Authorization, and Accounting logs",
+            "tone": "violet"
+          },
+          {
+            "badge": "L4",
+            "label": "Host & Application",
+            "detail": "Patching, endpoint controls, and signed approvals",
+            "tone": "good"
+          },
+          {
+            "badge": "L5",
+            "label": "Data Core (CIA Triad)",
+            "detail": "Confidentiality, Integrity, and Availability safeguards",
+            "tone": "warn"
+          }
+        ]
+      }
+    },
     "cover_terms": ["Authentication, authorization, accounting", "AAA", "Confidentiality, integrity, and availability", "CIA", "Least privilege", "Non-repudiation", "Zero Trust principles"]
   },
   {
@@ -125,8 +232,9 @@
         "format": "single",
         "level": 1,
         "setting": "neutral",
-        "stem": "A team deploys endpoint software and router firmware rules to block unauthorized traffic automatically. Which category covers safeguards executed by hardware, software, or firmware?",
+        "stem": "A team deploys endpoint software and router firmware rules to block unauthorized traffic automatically. Which security control category classifies these safeguards?",
         "enemies": [],
+        "ref_label": "FIPS 200 — Appendix A Terms and definitions, technical controls",
         "answers": [
           {
             "id": "A",
@@ -165,8 +273,9 @@
         "format": "single",
         "level": 1,
         "setting": "neutral",
-        "stem": "Security guards verify visitor sign-in sheets and escort guests through a work area during business hours. Which category describes safeguards carried out primarily by people?",
+        "stem": "Staff conduct quarterly security awareness briefings and follow written checklists to review account requests each week. Which security control category classifies these safeguards?",
         "enemies": [],
+        "ref_label": "FIPS 200 — Appendix A Terms and definitions, operational controls",
         "answers": [
           {
             "id": "A",
@@ -196,6 +305,53 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Category",
+        "Primary Executor",
+        "Common Examples"
+      ],
+      "rows": [
+        [
+          "Technical",
+          "Hardware, software, or firmware",
+          "Firewalls, disk encryption, MFA, IDS"
+        ],
+        [
+          "Management",
+          "Governance and risk oversight",
+          "Risk assessments, security plans, policies"
+        ],
+        [
+          "Operational",
+          "People following procedures",
+          "Awareness training, log reviews, checklists"
+        ],
+        [
+          "Physical",
+          "Facility barriers and locks",
+          "Badge readers, bollards, server room locks"
+        ]
+      ],
+      "title": "Four Security Control Categories"
+    },
+    "worked_example": {
+      "scenario": "A security architect reviews four safeguards planned for a new branch office before opening day.",
+      "steps": [
+        "Disk encryption on staff laptops runs in software and firmware, making it a technical control.",
+        "An annual risk assessment approves the site budget, making it a management control.",
+        "Weekly account review checklists are executed by staff, making them an operational control.",
+        "A keypad lock on the wiring closet blocks physical entry, making it a physical control."
+      ],
+      "takeaway": "Ask what actually carries out the safeguard: a system mechanism, risk oversight, a person, or a physical barrier.",
+      "title": "Classifying Safeguards for a New Branch Office"
+    },
+    "key_takeaways": [
+      "Technical controls run inside hardware, software, or firmware components.",
+      "Management controls govern risk assessments, planning, and policy oversight.",
+      "Operational controls are carried out primarily by people following defined procedures.",
+      "Physical controls restrict physical access to facilities, rooms, and hardware."
+    ],
     "cover_terms": ["Managerial/administrative", "Operational", "Physical/environmental", "Technical/logical"]
   },
   {
@@ -209,10 +365,10 @@
       "T1.1-013",
       "T1.1-014"
     ],
-    "summary": "Security control types describe what a safeguard does in relation to a policy violation. Main types include preventive, deterrent, detective, and compensating controls. Combining types helps an organization discourage, block, spot, and offset threats.",
-    "how_it_works": "Preventive controls inhibit attempts to violate security policy, such as access enforcement, encryption, and authentication. Deterrent controls discourage threat actors from attempting unauthorized access, including warning banners and the threat of prosecution. Detective controls warn of violations or attempted violations through tools such as audit trails, intrusion detection methods, and checksums. Compensating controls are put in place instead of baseline controls when the standard option is not feasible, while still providing equivalent or comparable protection.",
-    "on_the_job": "A legacy server cannot run a required baseline agent, so an engineer places it on an isolated segment with strict firewall rules as a compensating control. A login warning banner acts as a deterrent control, authentication serves as a preventive control, and central audit logs provide detective coverage.",
-    "how_the_exam_asks": "Questions describe a safeguard and ask for its control type, or ask for a replacement when a baseline control cannot be applied. Watch for timing and purpose: discouraging beforehand is deterrent, blocking is preventive, alerting is detective, and substituting equivalent protection is compensating.",
+    "summary": "Security control types describe what a safeguard does before, during, or after a policy violation. The six main types are preventive, deterrent, detective, corrective, compensating, and directive controls. Combining types helps an organization guide behavior, discourage attacks, block threats, spot incidents, and recover quickly.",
+    "how_it_works": "Preventive controls inhibit attempts to violate security policy, such as access enforcement, encryption, and authentication. Deterrent controls discourage threat actors from attempting unauthorized access, including warning banners and the threat of prosecution. Detective controls warn of violations or attempted violations through tools such as audit trails, intrusion detection methods, and checksums. Corrective controls restore systems, data, or operations to a normal secure state and repair damage after an incident, such as restoring from backups, patching exploited software, or quarantining infected hosts. Compensating controls are put in place instead of baseline controls when the standard option is not feasible, while still providing equivalent or comparable protection. Directive controls specify required or prohibited actions through written policies, standards, acceptable use rules, or posted signs to guide human behavior.",
+    "on_the_job": "A legacy server cannot run a required baseline agent, so an engineer places it on an isolated segment with strict firewall rules as a compensating control. A posted security policy acts as a directive control, a login warning banner acts as a deterrent control, authentication serves as a preventive control, central audit logs provide detective coverage, and verified backups provide a corrective control if ransomware strikes.",
+    "how_the_exam_asks": "Questions describe a safeguard and ask for its control type, or ask for a replacement when a baseline control cannot be applied. Watch for timing and purpose: instructing rules is directive, discouraging beforehand is deterrent, blocking is preventive, alerting is detective, repairing or restoring afterward is corrective, and substituting equivalent protection is compensating.",
     "guided_questions": [
       {
         "id": "S10005",
@@ -226,6 +382,7 @@
         "setting": "neutral",
         "stem": "An engineer enables file checksums and intrusion sensors to alert staff when a policy violation occurs. Which control type do these tools represent?",
         "enemies": [],
+        "ref_label": "SP 800-30 (2002, withdrawn) Risk Management Guide for Information Technology Systems — Section 3.4 Control analysis",
         "answers": [
           {
             "id": "A",
@@ -266,6 +423,7 @@
         "setting": "neutral",
         "stem": "A specialized medical device cannot support a required baseline safeguard, so the security team applies network isolation that delivers equivalent protection. Which control type is the team using?",
         "enemies": [],
+        "ref_label": "CSRC Glossary, compensating controls — Definition (source SP 800-37 Rev. 2)",
         "answers": [
           {
             "id": "A",
@@ -295,6 +453,141 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Control Type",
+        "When It Acts",
+        "Primary Purpose",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Preventive",
+          "Before or during",
+          "Block a policy violation",
+          "Firewall rule, MFA, encryption"
+        ],
+        [
+          "Deterrent",
+          "Before",
+          "Discourage an attempt",
+          "Login banner, warning sign"
+        ],
+        [
+          "Detective",
+          "During or after",
+          "Alert on a violation",
+          "IDS alert, audit log, checksum"
+        ],
+        [
+          "Corrective",
+          "After",
+          "Restore normal state",
+          "Backup restore, host quarantine"
+        ],
+        [
+          "Compensating",
+          "Alternate path",
+          "Offset an infeasible baseline",
+          "VLAN isolation for legacy host"
+        ],
+        [
+          "Directive",
+          "Ongoing guidance",
+          "State required behavior",
+          "Acceptable use policy, posted SOP"
+        ]
+      ],
+      "title": "Six Security Control Types"
+    },
+    "worked_example": {
+      "scenario": "An airman connects a USB drive to a workstation on a restricted network.",
+      "steps": [
+        "Directive: A written removable-media policy states that personal USB drives are prohibited.",
+        "Deterrent: A desktop notice warns that unauthorized media use triggers disciplinary review.",
+        "Preventive: Endpoint software blocks USB mass-storage devices from mounting.",
+        "Detective and Corrective: If a bypass occurs, an EDR alert flags the event and automated quarantine isolates the host before reimaging."
+      ],
+      "takeaway": "Strong security stacks directive, deterrent, preventive, detective, and corrective controls across the full timeline of an event.",
+      "title": "Mapping Six Control Types to a Malware Incident"
+    },
+    "key_takeaways": [
+      "Preventive controls stop violations; deterrent controls discourage attempts; directive controls state required rules.",
+      "Detective controls spot and log violations; corrective controls repair damage and restore normal service.",
+      "Compensating controls replace an infeasible baseline control with equivalent protection.",
+      "A single safeguard can be classified by both its category (how it runs) and its type (what it does)."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Matrix diagram crossing four security control categories (Technical, Managerial, Operational, Physical) with six control types (Preventive, Deterrent, Detective, Corrective, Compensating, Directive) and concrete examples in each cell.",
+      "scene": {
+        "layout": "matrix",
+        "title": "Security Control Matrix: Categories x Types",
+        "caption": "Each control has a category (how it runs) and a type (what it does).",
+        "columns": [
+          "Technical",
+          "Managerial",
+          "Operational",
+          "Physical"
+        ],
+        "rows": [
+          {
+            "label": "Preventive",
+            "cells": [
+              "Firewall, MFA",
+              "Risk policy",
+              "Background checks",
+              "Locked door"
+            ]
+          },
+          {
+            "label": "Deterrent",
+            "cells": [
+              "Login banner",
+              "Sanction policy",
+              "Security briefing",
+              "Warning sign"
+            ]
+          },
+          {
+            "label": "Detective",
+            "cells": [
+              "IDS, SIEM logs",
+              "Audit review",
+              "Guard patrol",
+              "Motion sensor"
+            ]
+          },
+          {
+            "label": "Corrective",
+            "cells": [
+              "Patch, restore",
+              "IR playbook",
+              "Quarantine host",
+              "Fire suppression"
+            ]
+          },
+          {
+            "label": "Compensating",
+            "cells": [
+              "Isolated VLAN",
+              "Exception sign-off",
+              "Extra log review",
+              "Escort policy"
+            ]
+          },
+          {
+            "label": "Directive",
+            "cells": [
+              "Config baseline",
+              "Acceptable use",
+              "Posted SOP",
+              "Exit signs"
+            ]
+          }
+        ]
+      }
+    },
     "cover_terms": ["Compensating", "Detective", "Deterring", "Preventive"]
   },
   {
@@ -329,6 +622,7 @@
         "setting": "neutral",
         "stem": "A database update is scheduled for the weekend, and leadership wants to verify that the patch will not break security settings before production rollout. Which step meets this goal?",
         "enemies": [],
+        "ref_label": "SP 800-53 Rev. 5 — CM-4(1) Separate test environments",
         "answers": [
           {
             "id": "A",
@@ -369,6 +663,7 @@
         "setting": "neutral",
         "stem": "After a router upgrade causes unexpected packet loss, engineers need to restore the device to its last working state quickly. Which preparation directly enables this recovery?",
         "enemies": [],
+        "ref_label": "SP 800-53 Rev. 5 — CM-2(3) Retention of previous configurations",
         "answers": [
           {
             "id": "A",
@@ -398,6 +693,105 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Process Step",
+        "Standard Planned Change",
+        "Emergency Change"
+      ],
+      "rows": [
+        [
+          "Impact Analysis",
+          "Completed before approval",
+          "Rapid risk check, then full retroactive analysis"
+        ],
+        [
+          "Testing",
+          "Verified in a separate test lab",
+          "Targeted check, followed by retroactive testing"
+        ],
+        [
+          "Approval",
+          "Signed off before deployment",
+          "Expedited authority, then formal retroactive approval"
+        ],
+        [
+          "Timing",
+          "Executed inside scheduled change window",
+          "Executed immediately to stop active outage or threat"
+        ],
+        [
+          "Rollback Plan",
+          "Prior baseline saved before rollout",
+          "Prior baseline captured before or during emergency fix"
+        ]
+      ],
+      "title": "Planned vs. Emergency Change Management"
+    },
+    "worked_example": {
+      "scenario": "An operations team needs to tighten outbound rules on a campus firewall without breaking nightly payroll transfers.",
+      "steps": [
+        "The information owner sponsors the request and security staff run a security impact analysis.",
+        "Engineers apply the new rule set in a separate test lab to verify payroll traffic still passes.",
+        "After approval, the team notifies affected stakeholders and saves the prior baseline configuration for rollback.",
+        "Engineers deploy the change during Saturday's scheduled change window and update documentation."
+      ],
+      "takeaway": "Structured testing, stakeholder notice, and saved rollback baselines prevent routine updates from turning into outages.",
+      "title": "Rolling Out a Core Firewall Rule Change"
+    },
+    "key_takeaways": [
+      "Always run a security impact analysis and test in a separate environment before changing production.",
+      "Retain previous baseline configurations so engineers can roll back quickly if an update fails.",
+      "Notify affected stakeholders before any change that interrupts service or alters system functions.",
+      "Emergency changes outside normal control still require retroactive analysis, testing, and approval."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Six-step clockwise change management lifecycle diagram moving from Request and Owner through Impact Analysis, Sandbox Test, Approve and Notify, Deploy or Rollback, and Document.",
+      "scene": {
+        "layout": "lifecycle",
+        "title": "Change Management Workflow",
+        "caption": "Emergency changes still require retroactive analysis, testing, and approval.",
+        "steps": [
+          {
+            "badge": "1",
+            "label": "Request & Owner",
+            "detail": "Submit change; owner reviews",
+            "tone": "blue"
+          },
+          {
+            "badge": "2",
+            "label": "Impact Analysis",
+            "detail": "Check security posture risk",
+            "tone": "violet"
+          },
+          {
+            "badge": "3",
+            "label": "Sandbox Test",
+            "detail": "Verify in separate test lab",
+            "tone": "scholar"
+          },
+          {
+            "badge": "4",
+            "label": "Approve & Notify",
+            "detail": "CAB approval; alert users",
+            "tone": "warn"
+          },
+          {
+            "badge": "5",
+            "label": "Deploy / Rollback",
+            "detail": "Apply in window; keep prior state",
+            "tone": "good"
+          },
+          {
+            "badge": "6",
+            "label": "Document",
+            "detail": "Update baseline & diagrams",
+            "tone": "blue"
+          }
+        ]
+      }
+    },
     "cover_terms": ["Approval process", "Backout planning", "Impact analysis", "Maintenance window", "Ownership", "Stakeholders", "Standard operating procedure", "SOP", "Test results"]
   },
   {
@@ -431,6 +825,7 @@
         "setting": "neutral",
         "stem": "A workstation policy blocks every executable by default and permits only approved programs to launch. Which control mechanism is in place?",
         "enemies": [],
+        "ref_label": "SP 800-53 Rev. 5 — CM-7(5) Authorized software, allow-by-exception",
         "answers": [
           {
             "id": "A",
@@ -471,6 +866,7 @@
         "setting": "neutral",
         "stem": "A software team needs a record of every modification made to its deployment scripts, tied to the individual account that made each edit. Which practice provides this tracking?",
         "enemies": [],
+        "ref_label": "SP 800-218 Secure Software Development Framework (SSDF) Version 1.1 — Practice PS.1, task PS.1.1, example 2",
         "answers": [
           {
             "id": "A",
@@ -500,6 +896,58 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Concern",
+        "Operational Risk",
+        "Mitigation"
+      ],
+      "rows": [
+        [
+          "Allow listing",
+          "New legitimate binary blocked on launch",
+          "Update permit-by-exception rules in test first"
+        ],
+        [
+          "Downtime & restarts",
+          "Active sessions drop during patch reboot",
+          "Schedule maintenance window and notify users"
+        ],
+        [
+          "Software dependencies",
+          "Linked plugin fails after library upgrade",
+          "Inventory and update interacting components"
+        ],
+        [
+          "Legacy applications",
+          "Older app breaks under hardened baseline",
+          "Test compatibility and isolate if exceptions apply"
+        ],
+        [
+          "Version control",
+          "Unattributed script edits cause drift",
+          "Track every commit to an individual account"
+        ]
+      ],
+      "title": "Technical Implications of System Changes"
+    },
+    "worked_example": {
+      "scenario": "A systems team must patch a critical flaw in a shared TLS library used by three internal web apps, including one legacy billing service.",
+      "steps": [
+        "Check repository version control to review the current deployment script and link the new commit to the engineer's account.",
+        "Test the patched library against all dependent plugins and the legacy billing tool in staging.",
+        "Update the application allow list so the signed new library binary is permitted to load.",
+        "Schedule a brief downtime window for the required service restart."
+      ],
+      "takeaway": "Checking dependencies, allow lists, legacy compatibility, and restart needs upfront avoids surprise production outages.",
+      "title": "Patching a Shared Runtime Library Safely"
+    },
+    "key_takeaways": [
+      "Allow listing enforces deny-all, permit-by-exception so only authorized software executes.",
+      "Patching can require scheduled downtime, service restarts, host reboots, and updates to dependent software.",
+      "Legacy applications often break under common secure configurations and must be tested before rollout.",
+      "Version control links every code or script change to an individual account for accountability."
+    ],
     "cover_terms": ["Allow lists/deny lists", "Application restart", "Dependencies", "Downtime", "Legacy applications", "Restricted activities", "Version control"]
   },
   {
@@ -528,6 +976,7 @@
         "setting": "neutral",
         "stem": "Engineers add a new subnet and move an internal web server to a different network segment during a planned upgrade. Which task keeps architectural records accurate after the move?",
         "enemies": [],
+        "ref_label": "SP 800-53 Rev. 5 — CM-2 Baseline Configuration, discussion",
         "answers": [
           {
             "id": "A",
@@ -568,26 +1017,27 @@
         "setting": "neutral",
         "stem": "An operations team finishes deploying an approved firewall rule update and confirms that all services work normally. Which closing step completes the transition?",
         "enemies": [],
+        "ref_label": "SP 800-128 Guide for Security-Focused Configuration Management of Information Systems — Section 3.3.2 Implement configuration change control, step vii",
         "answers": [
           {
             "id": "A",
-            "text": "Disabling audit logging on the firewall",
-            "rationale": "Turning off logs removes visibility rather than completing change control records."
+            "text": "Running a pre-change security impact analysis",
+            "rationale": "Evaluating posture risk happens before approval rather than closing out a finished deployment."
           },
           {
             "id": "B",
-            "text": "Removing the previous baseline backup",
-            "rationale": "Deleting earlier baselines removes rollback capability rather than closing out change records."
+            "text": "Testing the firewall rules in a separate test lab",
+            "rationale": "Lab validation occurs prior to production rollout rather than after services are confirmed working."
           },
           {
             "id": "C",
-            "text": "Updating system documentation to reflect the change",
-            "rationale": "Configuration change control requires updating system documentation after a change is implemented."
+            "text": "Updating system documentation for the change",
+            "rationale": "Configuration change control requires updating system documentation so operational records match the deployed state."
           },
           {
             "id": "D",
-            "text": "Granting broad administrative access to the firewall",
-            "rationale": "Widening permissions violates change access restrictions rather than completing documentation."
+            "text": "Recording a retroactive emergency approval",
+            "rationale": "Retroactive approval applies to unapproved emergency actions rather than a planned approved rollout."
           }
         ],
         "key": [
@@ -596,6 +1046,46 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Artifact",
+        "What It Captures",
+        "Why Updating Matters"
+      ],
+      "rows": [
+        [
+          "Baseline configuration",
+          "Approved OS, firmware, and security settings",
+          "Detects drift and enables clean rollback"
+        ],
+        [
+          "Network topology diagram",
+          "Subnets, gateways, and logical component placement",
+          "Speeds up troubleshooting and incident scoping"
+        ],
+        [
+          "System documentation",
+          "Policies, runbooks, and operational procedures",
+          "Keeps audits and shift handoffs accurate"
+        ]
+      ],
+      "title": "Post-Change Documentation Artifacts"
+    },
+    "worked_example": {
+      "scenario": "Engineers move two web servers to a newly created DMZ subnet during a Saturday change window and verify live traffic.",
+      "steps": [
+        "Capture a new baseline configuration reflecting the updated firewall rules and server interfaces.",
+        "Update the network topology diagram to show the new subnet and logical placement of both hosts.",
+        "Revise the incident response runbook and system documentation so on-call staff use current paths."
+      ],
+      "takeaway": "A change is not complete until baselines, diagrams, and system documentation match the live production state.",
+      "title": "Closing Out a Server Migration"
+    },
+    "key_takeaways": [
+      "Create a new baseline configuration after every approved system change.",
+      "Update network topology diagrams whenever subnets or logical component placement change.",
+      "Revise system documentation and runbooks before closing a change ticket."
     ],
     "cover_terms": ["Updating diagrams", "Updating policies/procedures"]
   },
@@ -636,6 +1126,7 @@
         "setting": "neutral",
         "stem": "An organization encrypts staff email with asymmetric certificates and needs a way to read old messages if an employee leaves. Which PKI practice supports recovering that decryption material?",
         "enemies": [],
+        "ref_label": "CSRC Glossary, key escrow — Definition (source CNSSI 4009-2022)",
         "answers": [
           {
             "id": "A",
@@ -676,6 +1167,7 @@
         "setting": "neutral",
         "stem": "A security architect plans to replace classic key establishment with a standardized post-quantum mechanism for establishing shared secrets. Which algorithm is specified by NIST for this role?",
         "enemies": [],
+        "ref_label": "NIST FIPS 203 — Abstract",
         "answers": [
           {
             "id": "A",
@@ -705,6 +1197,93 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Component",
+        "Kept Secret?",
+        "Primary Role",
+        "Key Exam Detail"
+      ],
+      "rows": [
+        [
+          "Public key",
+          "No (shared)",
+          "Encrypt data or verify signatures",
+          "Embedded inside the signed X.509 certificate"
+        ],
+        [
+          "Private key",
+          "Yes (owner only)",
+          "Decrypt data or create signatures",
+          "Must stay off public channels; compromise requires revocation"
+        ],
+        [
+          "Key escrow",
+          "Protected archive",
+          "Recover lost encryption keys",
+          "Used for encryption keys, not signing keys"
+        ],
+        [
+          "Key exchange",
+          "Ephemeral secret",
+          "Establish shared session keys",
+          "DH, ECDH, RSA-OAEP, or post-quantum ML-KEM"
+        ]
+      ],
+      "title": "Asymmetric Keys and Key Establishment Roles"
+    },
+    "worked_example": {
+      "scenario": "A systems engineer deploys a new internal portal and needs browsers to trust its identity.",
+      "steps": [
+        "The server generates an asymmetric key pair (at least 2048-bit RSA or 256-bit ECC) and keeps the private key local.",
+        "The engineer creates a CSR holding the server's public key and identity, signed with the private key.",
+        "The enterprise certification authority validates the request and issues a signed X.509 certificate.",
+        "If the server's private key is later exposed, the CA revokes the certificate through CRL and OCSP."
+      ],
+      "takeaway": "PKI separates key generation from trust issuance so the CA never needs to see a server's private key.",
+      "title": "Issuing an Enterprise Web Certificate via PKI"
+    },
+    "key_takeaways": [
+      "Public keys encrypt data and verify signatures; private keys decrypt data and create signatures.",
+      "Modern asymmetric protection requires at least 112 bits of security strength (2048-bit RSA or 224-bit+ ECC).",
+      "Key escrow archives encryption private keys for business recovery while keeping signing keys out of escrow.",
+      "ML-KEM (NIST FIPS 203) is the standardized post-quantum key-encapsulation mechanism for establishing shared secrets."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Four-step PKI certificate flow diagram showing Generate CSR, CA Validation, Sign and Deploy, and CRL or OCSP Revocation.",
+      "scene": {
+        "layout": "flow",
+        "title": "PKI Certificate Lifecycle Flow",
+        "caption": "The private key never leaves the requester; the CA signs and revokes public certificates.",
+        "steps": [
+          {
+            "badge": "1. Key & CSR",
+            "label": "Generate CSR",
+            "sub": "Public key + identity signed by requester",
+            "tone": "blue"
+          },
+          {
+            "badge": "2. Verify",
+            "label": "CA Validation",
+            "sub": "CA checks identity and domain control",
+            "tone": "violet"
+          },
+          {
+            "badge": "3. Issue",
+            "label": "Sign & Deploy",
+            "sub": "CA signs X.509 cert; server installs it",
+            "tone": "good"
+          },
+          {
+            "badge": "4. Revoke",
+            "label": "CRL / OCSP",
+            "sub": "Publish canceled certs if key leaks",
+            "tone": "bad"
+          }
+        ]
+      }
+    },
     "cover_terms": ["Asymmetric", "Certificate authorities", "CA", "Diffie-Hellman (DH/DHE)", "DH/DHE", "ECC key sizes: 256 and 384 bits (P-256, P-384)", "Elliptic Curve Diffie-Hellman (ECDH/ECDHE)", "ECDH/ECDHE", "Key escrow", "ML-KEM (post-quantum key encapsulation)", "Private key", "Public key", "RSA key transport", "RSA modulus: 2048 bits minimum, 3072 bits for 128-bit strength", "Security strength: 112 bits minimum, 128 bits preferred", "Third-party"]
   },
   {
@@ -729,10 +1308,10 @@
       "T1.3-012-M08",
       "T1.3-012-M09"
     ],
-    "summary": "Digital certificates prove the identity of servers, users, and devices by linking a public key to a trusted issuer. Trust chains and secure protocols use those certificates to protect network traffic.",
-    "how_it_works": "An administrator starts by creating a certificate signing request that holds a distinguished name, a public key, and a signature from the requester. A certification authority signs the certificate, which clients trace back to a root trust anchor at the base of the chain of trust. A self-signed certificate is verified only by its own public key, so outside clients do not trust it by default. A wildcard certificate places a single wildcard character as the complete left-most DNS label to cover multiple subdomains at that level. When a key is exposed or retired early, clients check revocation using a signed certificate revocation list or the Online Certificate Status Protocol. Secure protocols build on these identities and keys: TLS 1.2 and TLS 1.3 protect web traffic under HTTPS while TLS 1.0 and TLS 1.1 are deprecated; IPsec protects network packets; SSH secures remote login; S/MIME signs and encrypts email; WPA3 secures Wi-Fi networks; and DNSSEC adds origin authentication and integrity to DNS records.",
-    "on_the_job": "A web administrator generates a certificate signing request for a public portal and submits it to a trusted authority. After a server key is accidentally copied to a test machine, the team revokes the old certificate so browsers reject it through OCSP and CRL checks. During a quarterly audit, the security engineer disables TLS 1.0 and TLS 1.1 on the load balancer and enforces TLS 1.2 and TLS 1.3.",
-    "how_the_exam_asks": "Questions describe a certificate lifecycle step, a browser trust warning, or a network service that needs encryption or origin authentication. The right answer separates revocation checks (CRL and OCSP), issuance requests (CSR), and protocol choices (such as TLS, IPsec, SSH, S/MIME, WPA3, and DNSSEC). A common trap is picking a deprecated TLS version or expecting a wildcard certificate to match multiple subdomain levels.",
+    "summary": "Digital certificates prove the identity of servers, users, and devices by linking a public key to a trusted issuer. Trust chains, certificate extensions such as Subject Alternative Name (SAN), revocation checks including OCSP stapling, certificate pinning, and secure protocols protect network traffic.",
+    "how_it_works": "An administrator starts by creating a certificate signing request (CSR) that holds a distinguished name, a public key, and a signature from the requester. A certification authority signs the certificate, which clients trace back to a root trust anchor at the base of the chain of trust. A self-signed certificate is verified only by its own public key, so outside clients do not trust it by default. To cover multiple hostnames on one certificate, teams use either a wildcard certificate (a single asterisk as the complete left-most DNS label) or the Subject Alternative Name (SAN) extension, which lists multiple exact DNS names, subdomains, or IP addresses and is checked by modern browsers. When a key is exposed or retired early, clients check revocation using a signed certificate revocation list (CRL) or the Online Certificate Status Protocol (OCSP). With OCSP stapling, the web server fetches a timestamped, CA-signed OCSP response and attaches it during the TLS handshake, reducing latency and keeping client browsing private from the CA. Certificate pinning binds an application or client to an expected certificate or public key so an attacker with a rogue CA cannot impersonate the server. Secure protocols build on these identities and keys: TLS 1.2 and TLS 1.3 protect web traffic under HTTPS while TLS 1.0 and TLS 1.1 are deprecated; IPsec protects network packets; SSH secures remote login; S/MIME signs and encrypts email; WPA3 secures Wi-Fi networks; and DNSSEC adds origin authentication and integrity to DNS records.",
+    "on_the_job": "A web administrator generates a CSR with SAN entries for three portal hostnames and submits it to a trusted authority. On the load balancer, the team enables OCSP stapling so clients receive fresh revocation proof inside the TLS 1.3 handshake, disables deprecated TLS 1.0 and TLS 1.1, and pins the API certificate inside the organization's mobile app. After a server key is accidentally copied to a test host, the team revokes the old certificate through CRL and OCSP.",
+    "how_the_exam_asks": "Questions describe a certificate lifecycle step, a browser trust warning, or a network service that needs encryption or origin authentication. Separate enrollment requests (CSR), multi-name coverage (SAN vs. wildcard), revocation checks (CRL, OCSP, and OCSP stapling), rogue-CA defense (certificate pinning), and protocol choices (TLS, IPsec, SSH, S/MIME, WPA3, DNSSEC). Common traps include picking deprecated TLS 1.0/1.1, expecting a wildcard to match multiple subdomain levels, or confusing OCSP stapling with certificate pinning.",
     "guided_questions": [
       {
         "id": "S10015",
@@ -746,6 +1325,7 @@
         "setting": "neutral",
         "stem": "A browser needs to query a responder in real time to learn whether a server certificate has been revoked. Which protocol provides this status check?",
         "enemies": [],
+        "ref_label": "RFC 6960 X.509 Internet PKI Online Certificate Status Protocol - OCSP — Section 2 Protocol overview",
         "answers": [
           {
             "id": "A",
@@ -786,6 +1366,7 @@
         "setting": "neutral",
         "stem": "A system administrator wants a public issuing authority to sign a new web server certificate. Which signed file containing the distinguished name and public key is sent to the authority first?",
         "enemies": [],
+        "ref_label": "RFC 2986 PKCS #10: Certification Request Syntax Specification Version 1.7 — Section 1 Introduction",
         "answers": [
           {
             "id": "A",
@@ -815,6 +1396,124 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Feature",
+        "What It Does",
+        "Key Exam Distinction"
+      ],
+      "rows": [
+        [
+          "SAN (Subject Alternative Name)",
+          "Lists multiple hostnames or IPs in one cert",
+          "Covers distinct domains; checked by modern browsers"
+        ],
+        [
+          "Wildcard certificate",
+          "Uses * as the left-most DNS label",
+          "Covers one subdomain level only (not nested levels)"
+        ],
+        [
+          "CRL",
+          "CA-signed list of revoked serial numbers",
+          "Downloaded periodically; can grow large"
+        ],
+        [
+          "OCSP",
+          "Real-time revocation query to a responder",
+          "Live per-cert check; adds client lookup latency"
+        ],
+        [
+          "OCSP stapling",
+          "Server attaches CA-signed OCSP status in TLS",
+          "Faster and hides client browsing from the CA"
+        ],
+        [
+          "Certificate pinning",
+          "Client accepts only a fixed cert or public key",
+          "Blocks fraudulent certs from a compromised CA"
+        ]
+      ],
+      "title": "Certificate Validation and Extension Features"
+    },
+    "worked_example": {
+      "scenario": "An employee browser connects over HTTPS to a corporate portal that uses TLS 1.3 with OCSP stapling and a SAN certificate.",
+      "steps": [
+        "Before the connection, the web server fetches a CA-signed OCSP response proving its certificate is still valid.",
+        "The browser sends ClientHello with a key share, and the server replies with ServerHello, its certificate chain, and the stapled OCSP status.",
+        "The browser traces the chain to a trusted root anchor, checks the SAN entry against the URL, and validates the stapled OCSP signature.",
+        "Both sides finish the handshake and exchange encrypted HTTPS traffic."
+      ],
+      "takeaway": "TLS 1.3 combines chain verification, SAN hostname matching, and stapled OCSP status before any application data moves.",
+      "title": "Validating a Server During a TLS 1.3 Handshake"
+    },
+    "key_takeaways": [
+      "A CSR contains a distinguished name, public key, and requester signature; the CA signs it to issue an X.509 certificate.",
+      "Use SAN to list multiple exact hostnames or domains; a wildcard matches only one left-most DNS label.",
+      "OCSP stapling attaches CA-signed revocation status to the TLS handshake; certificate pinning locks a client to a specific cert or key.",
+      "Enforce TLS 1.2 and TLS 1.3; TLS 1.0 and TLS 1.1 are deprecated and must not be used."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Sequence diagram of a TLS 1.3 handshake among Client, Web Server, and CA/OCSP showing OCSP stapling fetch, ClientHello with key share, ServerHello with certificate and stapled OCSP status, client chain and SAN verification, and encrypted HTTPS traffic.",
+      "scene": {
+        "layout": "handshake",
+        "title": "TLS 1.3 Handshake & Certificate Validation",
+        "caption": "OCSP stapling attaches CA-signed revocation proof so clients avoid extra CA lookups.",
+        "actors": [
+          {
+            "id": "client",
+            "label": "Client (Browser)"
+          },
+          {
+            "id": "server",
+            "label": "Web Server"
+          },
+          {
+            "id": "ca",
+            "label": "CA / OCSP"
+          }
+        ],
+        "messages": [
+          {
+            "from": "server",
+            "to": "ca",
+            "label": "Fetch signed OCSP status",
+            "style": "dashed"
+          },
+          {
+            "from": "ca",
+            "to": "server",
+            "label": "Signed OCSP response",
+            "style": "dashed"
+          },
+          {
+            "from": "client",
+            "to": "server",
+            "label": "ClientHello + key share",
+            "style": "solid"
+          },
+          {
+            "from": "server",
+            "to": "client",
+            "label": "ServerHello + Cert + OCSP",
+            "style": "solid"
+          },
+          {
+            "from": "client",
+            "to": "server",
+            "label": "Verify chain, SAN, Finished",
+            "style": "encrypted"
+          },
+          {
+            "from": "server",
+            "to": "client",
+            "label": "Encrypted HTTPS traffic",
+            "style": "encrypted"
+          }
+        ]
+      }
+    },
     "cover_terms": ["Certificate revocation lists", "CRL", "Certificate signing request generation", "CSR", "DNSSEC", "HTTPS", "Internet Protocol Security (AH, ESP, IKEv2)", "IPSec", "Online Certificate Status Protocol", "OCSP", "Root of trust", "S/MIME", "Self-signed", "SSH", "SSL 3.0 / TLS 1.0 / TLS 1.1 (deprecated)", "SSL/TLS", "TLS 1.2", "TLS 1.3", "Wildcard", "WPA3"]
   },
   {
@@ -860,6 +1559,7 @@
         "setting": "neutral",
         "stem": "A financial firm needs a dedicated physical appliance to safeguard enterprise root keys and perform high-volume cryptographic processing. Which tool meets this requirement?",
         "enemies": [],
+        "ref_label": "NIST CSRC Glossary, hardware security module (HSM) — Glossary entry (source SP 800-57 Part 2 Rev. 1)",
         "answers": [
           {
             "id": "A",
@@ -900,6 +1600,7 @@
         "setting": "neutral",
         "stem": "A database administrator must not be able to read sensitive salary columns even while managing the database server. Which encryption method keeps keys away from the database engine?",
         "enemies": [],
+        "ref_label": "Microsoft Learn — Always Encrypted — Overview",
         "answers": [
           {
             "id": "A",
@@ -929,6 +1630,99 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Tool",
+        "Form Factor",
+        "Primary Role",
+        "Typical Use Case"
+      ],
+      "rows": [
+        [
+          "TPM",
+          "Motherboard integrated circuit",
+          "Store local device keys and boot measurements",
+          "Laptop full disk encryption"
+        ],
+        [
+          "HSM",
+          "Dedicated physical appliance",
+          "Safeguard enterprise keys and run fast crypto",
+          "Root CA and payment master keys"
+        ],
+        [
+          "KMS",
+          "Centralized management system",
+          "Manage key generation, rotation, and retirement",
+          "Cloud and enterprise key lifecycle"
+        ],
+        [
+          "TEE",
+          "Isolated CPU enclave",
+          "Protect code and data while in use",
+          "Confidential computing workloads"
+        ]
+      ],
+      "title": "Cryptographic Hardware and Key Management Tools"
+    },
+    "worked_example": {
+      "scenario": "A company stores salary records in a SQL database and requires that even database administrators cannot read raw salary values.",
+      "steps": [
+        "Full disk encryption protects stolen drives, but the running OS and database still read plaintext.",
+        "Transparent Data Encryption (TDE) encrypts data and log files on disk, yet the database engine decrypts rows for DBAs.",
+        "Client-side column encryption keeps encryption keys inside the client application so the database engine never sees plaintext.",
+        "Store enterprise master keys inside an HSM managed by a KMS, and retire any legacy 3DES or RC4 links in favor of AES-256."
+      ],
+      "takeaway": "Match the encryption layer to the exact threat: disk encryption stops stolen hardware, while client-side encryption stops privileged server reads.",
+      "title": "Choosing the Right Encryption Layer for a HR Database"
+    },
+    "key_takeaways": [
+      "Use AES (128/192/256-bit) or ChaCha20-Poly1305; DES, Triple DES (TDEA), and RC4 are withdrawn or prohibited.",
+      "FDE protects the boot drive, TDE protects database files at rest, and client-side encryption keeps keys away from the database engine.",
+      "TPM is a local motherboard chip; HSM is a dedicated physical enterprise appliance; KMS manages key lifecycles; TEE isolates in-use CPU execution.",
+      "Obfuscation raises reverse-engineering cost but never replaces strong cryptographic encryption."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Three-column comparison diagram contrasting Symmetric encryption (one shared key, fast bulk confidentiality, AES and ChaCha20), Asymmetric PKI (public and private key pair, key exchange and signatures, RSA, ECC, ML-KEM), and Hashing (one-way digest, integrity, SHA-256 and SHA-3).",
+      "scene": {
+        "layout": "compare",
+        "title": "Symmetric vs Asymmetric vs Hashing",
+        "caption": "Hybrid systems use asymmetric crypto to share a key, symmetric crypto for bulk data, and hashes for integrity.",
+        "columns": [
+          {
+            "title": "Symmetric",
+            "tone": "blue",
+            "items": [
+              "One shared secret key",
+              "Fast for bulk data & disks",
+              "Provides confidentiality",
+              "Examples: AES, ChaCha20"
+            ]
+          },
+          {
+            "title": "Asymmetric (PKI)",
+            "tone": "scholar",
+            "items": [
+              "Public + private key pair",
+              "Slower; used for key exchange",
+              "Adds digital signatures",
+              "Examples: RSA, ECC, ML-KEM"
+            ]
+          },
+          {
+            "title": "Hashing",
+            "tone": "violet",
+            "items": [
+              "One-way fixed-size digest",
+              "No secret key (plain hash)",
+              "Verifies data integrity",
+              "Examples: SHA-256, SHA-3"
+            ]
+          }
+        ]
+      }
+    },
     "cover_terms": ["3DES (TDEA)", "3DES", "AES", "AES key sizes: 128, 192, 256 bits", "ChaCha20-Poly1305", "Database", "DES", "File", "Full disk", "Hardware security module (HSM)", "HSM", "Key management system (KMS)", "KMS", "Obfuscation", "Partition", "RC4", "Record", "Secure enclave / trusted execution environment", "TEE", "Symmetric", "Transport/communication", "Trusted Platform Module (TPM)", "TPM", "Volume"]
   },
   {
@@ -966,6 +1760,7 @@
         "setting": "neutral",
         "stem": "A contract portal requires proof of who approved a document, assurance that the text did not change, and protection against the signer denying the action later. Which cryptographic control provides all three guarantees?",
         "enemies": [],
+        "ref_label": "CSRC Glossary, digital signature — Definition (source FIPS 186-5)",
         "answers": [
           {
             "id": "A",
@@ -1006,6 +1801,7 @@
         "setting": "neutral",
         "stem": "An analyst notices that two user accounts with the same password produce identical digests in a leaked credential table. Which non-secret value should be combined with each password before hashing to prevent reuse of precomputed results?",
         "enemies": [],
+        "ref_label": "CSRC Glossary, salt — Definition (source SP 800-63-4)",
         "answers": [
           {
             "id": "A",
@@ -1034,6 +1830,58 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Mechanism",
+        "Uses Secret Key?",
+        "Guarantees Provided",
+        "Common Examples"
+      ],
+      "rows": [
+        [
+          "Plain hash",
+          "No",
+          "Integrity only",
+          "SHA-256, SHA-512, SHA-3"
+        ],
+        [
+          "Salted password hash",
+          "No (unique salt)",
+          "Blocks precomputed hash reuse",
+          "Per-user random salt + KDF"
+        ],
+        [
+          "HMAC",
+          "Yes (shared key)",
+          "Integrity + shared-key authentication",
+          "HMAC-SHA256"
+        ],
+        [
+          "Digital signature",
+          "Yes (private key)",
+          "Integrity + origin auth + non-repudiation",
+          "RSA, ECDSA, ML-DSA"
+        ]
+      ],
+      "title": "Hash vs. Salted Hash vs. HMAC vs. Digital Signature"
+    },
+    "worked_example": {
+      "scenario": "A release engineer ships an installer package and audits the portal's credential database.",
+      "steps": [
+        "Compute a SHA-256 digest of the installer and sign the digest with the organization's private code-signing key.",
+        "Endpoints verify the digital signature with the public key, confirming integrity, publisher origin, and non-repudiation.",
+        "For stored portal passwords, generate a unique random salt per account before hashing so identical passwords never share a digest.",
+        "Replace any legacy MD5 or SHA-1 signature workflows with SHA-256 or SHA-3."
+      ],
+      "takeaway": "Plain hashes check integrity, salts defeat precomputed password tables, HMAC authenticates with a shared secret, and digital signatures add non-repudiation.",
+      "title": "Securing a Software Release and User Password Store"
+    },
+    "key_takeaways": [
+      "SHA-256, SHA-512, and SHA-3 are approved hash families; MD5 and SHA-1 are disallowed for collision-resistant uses like signatures.",
+      "A salt is a unique non-secret value mixed into each password before hashing to stop precomputed lookup attacks.",
+      "HMAC pairs a hash function with a shared secret key; it authenticates messages but does not provide non-repudiation.",
+      "Digital signatures (RSA, ECDSA, ML-DSA) provide origin authentication, data integrity, and signatory non-repudiation."
     ],
     "cover_terms": ["Digital signatures", "ECC / ECDSA", "ECC/ECDSA", "HMAC", "MD5", "ML-KEM and ML-DSA (post-quantum)", "RSA", "Salting", "SHA-1", "SHA-256", "SHA-3", "SHA-512"]
   }

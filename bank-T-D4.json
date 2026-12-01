@@ -54,6 +54,7 @@
         ]
       }
     },
+    "ref_label": "Microsoft Learn, Microsoft Defender for Identity entity tags — Introduction",
     "answers": [
       {
         "id": "A",
@@ -100,6 +101,7 @@
     "enemies": [
       "L04019"
     ],
+    "ref_label": "SP 800-41 Rev. 1 — Section 4 (before 4.5 Summary of Recommendations), policies based on network activity",
     "answers": [
       {
         "id": "A",
@@ -153,6 +155,7 @@
     "enemies": [
       "L04031"
     ],
+    "ref_label": "NIST SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling for Desktops and Laptops — Section 3.4.1 Antivirus Software",
     "answers": [
       {
         "id": "A",
@@ -200,6 +203,7 @@
     "enemies": [
       "L04034"
     ],
+    "ref_label": "SP 800-97 — Body text, recommendation on IEEE 802.1X instead of pre-shared keys",
     "answers": [
       {
         "id": "A",
@@ -250,6 +254,7 @@
     "enemies": [
       "L04036"
     ],
+    "ref_label": "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy — Section 2.1.7 Network Access Control",
     "answers": [
       {
         "id": "A",
@@ -299,6 +304,7 @@
     "enemies": [
       "L04262"
     ],
+    "ref_label": "OWASP Cheat Sheet Series, Input Validation Cheat Sheet — Allowlist vs Denylist",
     "answers": [
       {
         "id": "A",
@@ -344,6 +350,7 @@
     "enemies": [
       "L04050"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control SA-4 Acquisition Process",
     "answers": [
       {
         "id": "A",
@@ -393,6 +400,7 @@
       "L04052",
       "T40023"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control CM-8 System Component Inventory",
     "slots": [
       {
         "id": "1",
@@ -461,6 +469,7 @@
       "T30018",
       "T51007"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control MP-6 Media Sanitization",
     "slots": [
       {
         "id": "1",
@@ -524,6 +533,7 @@
       "T40012",
       "T40024"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control SA-11 Developer Testing and Evaluation, enhancement (4) Manual Code Reviews, discussion",
     "answers": [
       {
         "id": "A",
@@ -571,6 +581,7 @@
       "T40011",
       "T40024"
     ],
+    "ref_label": "SP 800-115 — Passage on application security testing and examination",
     "answers": [
       {
         "id": "A",
@@ -618,6 +629,7 @@
       "L04065",
       "T40014"
     ],
+    "ref_label": "Common Vulnerability Scoring System v3.1: Specification Document — Section 1 Introduction",
     "answers": [
       {
         "id": "A",
@@ -673,6 +685,7 @@
       "L04063",
       "T40013"
     ],
+    "ref_label": "Common Vulnerability Scoring System v3.1: Specification Document — Section 5 Qualitative Severity Rating Scale, Table 14",
     "answers": [
       {
         "id": "A",
@@ -725,6 +738,7 @@
       "alt": "Nmap grepable scan output for 198.51.100.11 through 198.51.100.14: app-01, app-03, and app-04 show port 23 closed and 443 open, while app-02 shows port 23 open and 443 open.",
       "text": "$ nmap -sT -p 23,443 198.51.100.11-14 -oG -\nHost: 198.51.100.11 (app-01)  Ports: 23/closed/tcp, 443/open/tcp\nHost: 198.51.100.12 (app-02)  Ports: 23/open/tcp, 443/open/tcp\nHost: 198.51.100.13 (app-03)  Ports: 23/closed/tcp, 443/open/tcp\nHost: 198.51.100.14 (app-04)  Ports: 23/closed/tcp, 443/open/tcp"
     },
+    "ref_label": "NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning — Section 2.1 Risk Responses",
     "answers": [
       {
         "id": "A",
@@ -771,6 +785,7 @@
     "enemies": [
       "L04071"
     ],
+    "ref_label": "NIST SP 800-216, Recommendations for Federal Vulnerability Disclosure Guidelines — Section 3.2.1 (vulnerability report acceptance policy)",
     "answers": [
       {
         "id": "A",
@@ -854,6 +869,7 @@
         ]
       }
     },
+    "ref_label": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS) — Section 2.2 Key Functions of IDPS Technologies",
     "answers": [
       {
         "id": "A",
@@ -903,6 +919,7 @@
     "enemies": [
       "L04272"
     ],
+    "ref_label": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS) — Section 4.2.2 Network Architectures and Sensor Locations",
     "answers": [
       {
         "id": "A",
@@ -951,6 +968,7 @@
     "enemies": [
       "L04016"
     ],
+    "ref_label": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS) — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -997,6 +1015,7 @@
     "enemies": [
       "L04025"
     ],
+    "ref_label": "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy — Sections 2.1.1 Packet Filtering and 2.1.3 Application Firewalls",
     "answers": [
       {
         "id": "A",
@@ -1042,6 +1061,7 @@
     "enemies": [
       "L04263"
     ],
+    "ref_label": "NIST Cybersecurity White Paper, Security Considerations for Code Signing (2018) — Abstract",
     "answers": [
       {
         "id": "A",
@@ -1093,6 +1113,7 @@
       "alt": "SQLite query output listing four overdue hosts: node-01.example.com with owner UNASSIGNED (68 days), node-02.example.com with owner dba-lead (45 days), node-03.example.com with owner web-ops (39 days), and node-04.example.com with owner app-lead (52 days).",
       "text": "$ sqlite3 -header -column assets.db \\\n  \"SELECT host, owner, patch_days FROM assets WHERE patch_days > 30;\"\nhost                 owner       patch_days\n-------------------  ----------  ----------\nnode-01.example.com  UNASSIGNED  68\nnode-02.example.com  dba-lead    45\nnode-03.example.com  web-ops     39\nnode-04.example.com  app-lead    52"
     },
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control CM-8 System Component Inventory, enhancement (4) Accountability Information, discussion",
     "answers": [
       {
         "id": "A",
@@ -1143,6 +1164,7 @@
       "L04053",
       "T40009"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control PE-20 Asset Monitoring and Tracking, discussion",
     "answers": [
       {
         "id": "A",
@@ -1191,6 +1213,7 @@
       "T40011",
       "T40012"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control SA-11 Developer Testing and Evaluation, enhancement (4) Manual Code Reviews, discussion",
     "answers": [
       {
         "id": "A",
@@ -1237,6 +1260,7 @@
     "enemies": [
       "L04077"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management — Section 3.2 Functions",
     "answers": [
       {
         "id": "A",
@@ -1283,6 +1307,7 @@
     "enemies": [
       "L04082"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management — Section 3.4 Security Information and Event Management Software",
     "answers": [
       {
         "id": "A",
@@ -1328,6 +1353,7 @@
     "enemies": [
       "L04087"
     ],
+    "ref_label": "Microsoft Learn — Sentinel Playbooks — Overview",
     "answers": [
       {
         "id": "A",
@@ -1380,6 +1406,7 @@
       "alt": "SQLite table listing four staff records: USR-101 Dispatch Active Open, USR-102 Billing Active Open, USR-103 Fleet Transferred Open, and USR-104 Water Active Open.",
       "text": "$ sqlite3 -header -column iam.db \\\n  \"SELECT id, dept, status, login FROM staff;\"\nid       dept       status       login\n-------  ---------  -----------  ------\nUSR-101  Dispatch   Active       Open\nUSR-102  Billing    Active       Open\nUSR-103  Fleet      Transferred  Open\nUSR-104  Water      Active       Open"
     },
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control AC-2 Account Management, item h",
     "answers": [
       {
         "id": "A",
@@ -1429,6 +1456,7 @@
       "L04099",
       "T40029"
     ],
+    "ref_label": "OWASP Authentication Cheat Sheet — Authentication and Error Messages",
     "answers": [
       {
         "id": "A",
@@ -1479,6 +1507,7 @@
       "alt": "visudo validation OK and sudoers file listing four service accounts: svc-01 restricted to reloading nginx, svc-02 restricted to certbot renew, svc-03 granted ALL=(ALL) NOPASSWD: ALL, and svc-04 restricted to backing up /srv/db.",
       "text": "$ visudo -c -f /etc/sudoers.d/svc-ops\n/etc/sudoers.d/svc-ops: parsed OK\n$ cat /etc/sudoers.d/svc-ops\nsvc-01  ALL=(root) /usr/bin/systemctl reload nginx\nsvc-02  ALL=(root) /usr/bin/certbot renew --quiet\nsvc-03  ALL=(ALL) NOPASSWD: ALL\nsvc-04  ALL=(root) /usr/bin/tar -czf /var/backups/db.tgz /srv/db"
     },
+    "ref_label": "NIST CSRC Glossary, term \"least privilege\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -1524,6 +1553,7 @@
     "enemies": [
       "L04112"
     ],
+    "ref_label": "SP 800-53 Rev. 5 — AC-2(2) Automated Temporary and Emergency Account Management, Discussion",
     "answers": [
       {
         "id": "A",
@@ -1570,6 +1600,7 @@
       "L04118",
       "T40034"
     ],
+    "ref_label": "OWASP Cheat Sheet Series, Multifactor Authentication Cheat Sheet — Software OTP Tokens",
     "answers": [
       {
         "id": "A",
@@ -1617,6 +1648,7 @@
       "L04117",
       "T40033"
     ],
+    "ref_label": "OWASP Credential Stuffing Prevention Cheat Sheet — Multi-Factor Authentication",
     "answers": [
       {
         "id": "A",
@@ -1664,6 +1696,7 @@
     "enemies": [
       "L04119"
     ],
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.2.3 Use of Biometrics",
     "answers": [
       {
         "id": "A",
@@ -1712,6 +1745,7 @@
       "alt": "SQLite table showing four portals with MFA required: app-01 with min_len 6, app-02 with min_len 10, app-03 with min_len 12, and app-04 with min_len 8.",
       "text": "$ sqlite3 -header -column apps.db \\\n  \"SELECT app, mfa, min_len FROM portals;\"\napp     mfa       min_len\n------  --------  -------\napp-01  Required  6\napp-02  Required  10\napp-03  Required  12\napp-04  Required  8"
     },
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers, requirement 1",
     "answers": [
       {
         "id": "A",
@@ -1760,6 +1794,7 @@
       "L04141",
       "T40037"
     ],
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers, requirement 1",
     "answers": [
       {
         "id": "A",
@@ -1802,6 +1837,7 @@
     "enemies": [
       "L04277"
     ],
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers, requirement 5",
     "answers": [
       {
         "id": "A",
@@ -1847,6 +1883,7 @@
     "enemies": [
       "L04278"
     ],
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers, requirement 6",
     "answers": [
       {
         "id": "A",
@@ -1894,6 +1931,7 @@
     "enemies": [
       "L04147"
     ],
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers",
     "slots": [
       {
         "id": "S1",
@@ -1952,6 +1990,7 @@
     "enemies": [
       "L04281"
     ],
+    "ref_label": "Microsoft Learn, Automate threat response with playbooks in Microsoft Sentinel — Overview",
     "answers": [
       {
         "id": "A",
@@ -1997,6 +2036,7 @@
     "enemies": [
       "L04158"
     ],
+    "ref_label": "AWS Systems Manager User Guide — Creating your own runbooks",
     "answers": [
       {
         "id": "A",
@@ -2049,6 +2089,7 @@
       "alt": "Terminal output of curl piped to jq listing four SOAR workflows: WF-10 isolates host and runs pre-page but does not block account; WF-20 isolates host and blocks account but runs after paging; WF-30 blocks account and runs pre-page but does not isolate host; WF-40 has isolate=true, block_acct=true, and pre_page=true.",
       "text": "$ curl -sS https://soar.example.com/api/workflows | jq -r \\\n  '.[] | \"\\(.id) isolate=\\(.iso) block_acct=\\(.blk) pre_page=\\(.pre)\"'\nWF-10 isolate=true  block_acct=false pre_page=true\nWF-20 isolate=true  block_acct=true  pre_page=false\nWF-30 isolate=false block_acct=true  pre_page=true\nWF-40 isolate=true  block_acct=true  pre_page=true"
     },
+    "ref_label": "Microsoft Learn, Automate threat response with playbooks in Microsoft Sentinel — Overview",
     "answers": [
       {
         "id": "A",
@@ -2101,6 +2142,7 @@
       "alt": "SQLite custody transfers table listing EV-201, EV-202, and EV-203 with both giver_sig and taker_sig Signed, and EV-204 with giver_sig Signed and taker_sig MISSING.",
       "text": "$ sqlite3 -header -column custody.db \"SELECT * FROM transfers;\"\ncase_id  giver_role  taker_role  giver_sig  taker_sig\n-------  ----------  ----------  ---------  ---------\nEV-201   Analyst     Lead        Signed     Signed\nEV-202   Analyst     Counsel     Signed     Signed\nEV-203   Lead        LabTech     Signed     Signed\nEV-204   LabTech     Counsel     Signed     MISSING"
     },
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 3.3.2, Evidence Gathering and Handling",
     "answers": [
       {
         "id": "A",
@@ -2143,6 +2185,7 @@
     "enemies": [
       "L04180"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (April 2025) — Section 3, Table 3, RS.AN-07",
     "answers": [
       {
         "id": "A",
@@ -2188,6 +2231,7 @@
     "enemies": [
       "L04310"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 2.3.4.2, Law Enforcement",
     "answers": [
       {
         "id": "A",
@@ -2235,6 +2279,7 @@
       "alt": "SQLite GDPR breach ledger at 2026-10-15 12:00 UTC: INC-41 (aware 2026-10-13 18:00, High, Pending, delay_why No), INC-42 (aware 2026-10-11 20:00, High, Pending, delay_why No), INC-43 (aware 2026-10-11 09:00, High, Late, delay_why Yes), and INC-44 (aware 2026-10-10 08:00, Unlikely, None, delay_why No).",
       "text": "$ sqlite3 -header -column gdpr.db \"SELECT * FROM breaches;\"\nid      aware_utc         risk      dpa_sent  delay_why\n------  ----------------  --------  --------  ---------\nINC-41  2026-10-13 18:00  High      Pending   No\nINC-42  2026-10-11 20:00  High      Pending   No\nINC-43  2026-10-11 09:00  High      Late      Yes\nINC-44  2026-10-10 08:00  Unlikely  None      No"
     },
+    "ref_label": "General Data Protection Regulation (EU) 2016/679 — Article 33(1)",
     "answers": [
       {
         "id": "A",
@@ -2287,6 +2332,7 @@
       "alt": "SQLite table of four unsecured PHI disclosures: BR-11 State-A 620 residents, BR-12 State-B 500 residents, BR-13 State-C 410 residents, and BR-14 State-D 185 residents.",
       "text": "$ sqlite3 -header -column phi.db \"SELECT * FROM disclosures;\"\nevent  jurisdiction  residents  phi_state\n-----  ------------  ---------  ---------\nBR-11  State-A       620        Unsecured\nBR-12  State-B       500        Unsecured\nBR-13  State-C       410        Unsecured\nBR-14  State-D       185        Unsecured"
     },
+    "ref_label": "45 CFR Part 164 Subpart D, Notification in the Case of Breach of Unsecured Protected Health Information (eCFR, 2026-11-16) — 45 CFR 164.406(a)",
     "answers": [
       {
         "id": "A",
@@ -2334,6 +2380,7 @@
     "enemies": [
       "L04198"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management — Section 2 Continuous Improvement",
     "answers": [
       {
         "id": "A",
@@ -2379,6 +2426,7 @@
     "enemies": [
       "L04103"
     ],
+    "ref_label": "OpenID Connect Core 1.0 incorporating errata set 2 — Abstract",
     "answers": [
       {
         "id": "A",
@@ -2424,6 +2472,7 @@
     "enemies": [
       "L04124"
     ],
+    "ref_label": "RFC 6238, TOTP: Time-Based One-Time Password Algorithm — Section 4.1 Notations",
     "answers": [
       {
         "id": "A",
@@ -2472,6 +2521,7 @@
     "enemies": [
       "L04276"
     ],
+    "ref_label": "Microsoft Learn, What is Microsoft Entra Privileged Identity Management? — What does it do?",
     "answers": [
       {
         "id": "A",
@@ -2517,6 +2567,7 @@
     "enemies": [
       "L04135"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control AC-6 Least Privilege, enhancement (7) Review of User Privileges",
     "answers": [
       {
         "id": "A",
@@ -2563,6 +2614,7 @@
     "enemies": [
       "L04155"
     ],
+    "ref_label": "Microsoft Learn — Azure AI Foundry Responsible AI Overview — Mitigate",
     "answers": [
       {
         "id": "A",
@@ -2608,6 +2660,7 @@
     "enemies": [
       "L04157"
     ],
+    "ref_label": "Microsoft Learn — Microsoft Sentinel UEBA — Overview",
     "answers": [
       {
         "id": "A",
@@ -2653,6 +2706,7 @@
     "enemies": [
       "L04166"
     ],
+    "ref_label": "NIST SP 800-84, Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities (September 2006) — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -2695,6 +2749,7 @@
     "enemies": [
       "L04174"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations (September 2020, updated December 2020) — Control RA-10, Threat Hunting, Discussion",
     "answers": [
       {
         "id": "A",
@@ -2742,6 +2797,7 @@
     "enemies": [
       "L04186"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 3.3.4, Eradication and Recovery",
     "answers": [
       {
         "id": "A",
@@ -2784,6 +2840,7 @@
     "enemies": [
       "L04291"
     ],
+    "ref_label": "Public Law 117-103, Division Y (March 15, 2022) — Division Y, Sec. 103, new Sec. 2242(a)(2) of the Homeland Security Act",
     "answers": [
       {
         "id": "A",
@@ -2835,6 +2892,7 @@
       "alt": "Auth syslog from gw01 showing sshd Failed password events from 203.0.113.44 across six distinct accounts (admin, analyst, deploy, backup, svc-web, netops), followed by Accepted publickey for ops from 192.0.2.10.",
       "text": "Nov 29 17:14:59 gw01 sshd: Failed password for admin from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Failed password for analyst from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Failed password for deploy from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Failed password for backup from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Failed password for svc-web from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Failed password for netops from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Accepted publickey for ops from 192.0.2.10"
     },
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.3, Applications",
     "answers": [
       {
         "id": "A",
@@ -2887,6 +2945,7 @@
       "alt": "Five-line systemd journalctl output from srv01 showing sudo session events and user ops running /usr/bin/id as root from PWD=/opt/b.",
       "text": "$ journalctl -q -n 5 --no-pager\nNov 29 16:54:03 srv01 sudo: pam_unix(sudo:session): opened for root\nNov 29 16:54:06 srv01 sudo: pam_unix(sudo:session): closed for root\nNov 29 16:54:06 srv01 sudo: ops: PWD=/opt/b; USER=root; CMD=/usr/bin/id\nNov 29 16:54:06 srv01 sudo: pam_unix(sudo:session): opened for root\nNov 29 16:54:12 srv01 sudo: pam_unix(sudo:session): closed for root"
     },
+    "ref_label": "SP 800-92 — Section 2.1.2 Operating Systems",
     "answers": [
       {
         "id": "A",
@@ -2932,6 +2991,7 @@
     "enemies": [
       "L04222"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 3.2.3, Table 3-2, Network flows",
     "answers": [
       {
         "id": "A",
@@ -2974,6 +3034,7 @@
     "enemies": [
       "L04226"
     ],
+    "ref_label": "SP 800-92 — Section 2.1.1 Security Software",
     "answers": [
       {
         "id": "A",
@@ -3027,6 +3088,7 @@
       "alt": "sha256sum verification output showing pkg-01.tar.gz OK, pkg-02.tar.gz OK, pkg-03.tar.gz FAILED, and pkg-04.tar.gz OK, with a warning that 1 computed checksum did not match.",
       "text": "$ sha256sum -c SHA256SUMS\npkg-01.tar.gz: OK\npkg-02.tar.gz: OK\npkg-03.tar.gz: FAILED\npkg-04.tar.gz: OK\nsha256sum: WARNING: 1 computed checksum did NOT match"
     },
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 3.2, Functions",
     "answers": [
       {
         "id": "A",
@@ -3073,6 +3135,7 @@
     "enemies": [
       "L04231"
     ],
+    "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Section 3.1.2, Acquiring the Data",
     "slots": [
       {
         "id": "1",
@@ -3132,6 +3195,7 @@
       "L04233",
       "T40083"
     ],
+    "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Section 4.2.1, Copying Files from Media",
     "answers": [
       {
         "id": "A",
@@ -3177,6 +3241,7 @@
     "enemies": [
       "L04238"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 2.4.4, Dependencies within Organizations",
     "answers": [
       {
         "id": "A",
@@ -3219,6 +3284,7 @@
     "enemies": [
       "L04304"
     ],
+    "ref_label": "POSIX.1-2017 Shell and Utilities: grep — DESCRIPTION",
     "answers": [
       {
         "id": "A",
@@ -3261,6 +3327,7 @@
     "enemies": [
       "L04241"
     ],
+    "ref_label": "Microsoft Learn, .NET: Regular Expression Language - Quick Reference — Character classes",
     "answers": [
       {
         "id": "A",
@@ -3312,6 +3379,7 @@
       "alt": "Pipeline output counting HTTP response codes in access.log: four 401 Unauthorized, two 403 Forbidden, two 200 OK, and one 404 Not Found.",
       "text": "$ awk '{print $NF}' access.log | sort | uniq -c | sort -rn\n      4 401\n      2 403\n      2 200\n      1 404"
     },
+    "ref_label": "POSIX.1-2017 Shell and Utilities: awk — EXTENDED DESCRIPTION",
     "answers": [
       {
         "id": "A",
@@ -3359,6 +3427,7 @@
       "L04306",
       "T40085"
     ],
+    "ref_label": "POSIX.1-2017 Shell and Utilities: uniq — DESCRIPTION",
     "answers": [
       {
         "id": "A",
@@ -3401,6 +3470,7 @@
     "enemies": [
       "L04251"
     ],
+    "ref_label": "Microsoft Learn, PowerShell: Get-WinEvent (Microsoft.PowerShell.Diagnostics) — Examples, Use FilterHashtable to get events from the Application log",
     "answers": [
       {
         "id": "A",
@@ -3444,6 +3514,7 @@
       "L04253",
       "T40087"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.3.2, Inconsistent Timestamps",
     "answers": [
       {
         "id": "A",
@@ -3493,6 +3564,7 @@
       "L04206",
       "T40092"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations (September 2020, updated December 2020) — Control PE-6, Monitoring Physical Access, Discussion",
     "answers": [
       {
         "id": "A",
@@ -3535,6 +3607,7 @@
     "enemies": [
       "L04221"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 5.2, Analyzing Log Data",
     "answers": [
       {
         "id": "A",
@@ -3577,6 +3650,7 @@
     "enemies": [
       "L04227"
     ],
+    "ref_label": "NIST SP 800-137, Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations (September 2011) — Section 2.1, Organization-wide View of ISCM",
     "answers": [
       {
         "id": "A",
@@ -3620,6 +3694,7 @@
       "L04235",
       "T40071"
     ],
+    "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Section 4.2.1, Copying Files from Media",
     "answers": [
       {
         "id": "A",
@@ -3668,6 +3743,7 @@
       "L04244",
       "T40076"
     ],
+    "ref_label": "IEEE Std 1003.1-2017 (POSIX.1-2017) — DESCRIPTION",
     "answers": [
       {
         "id": "A",
@@ -3711,6 +3787,7 @@
       "L04247",
       "T40077"
     ],
+    "ref_label": "IEEE Std 1003.1-2017 (POSIX.1-2017) — DESCRIPTION",
     "answers": [
       {
         "id": "A",
@@ -3756,6 +3833,7 @@
     "enemies": [
       "L04249"
     ],
+    "ref_label": "IEEE Std 1003.1-2017 (POSIX.1-2017) — DESCRIPTION",
     "answers": [
       {
         "id": "A",
@@ -3799,6 +3877,7 @@
       "L04255",
       "T40079"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 3.2, Functions",
     "answers": [
       {
         "id": "A",
@@ -3847,6 +3926,7 @@
       "L04229",
       "T40069"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 3.2, Functions",
     "answers": [
       {
         "id": "A",
@@ -3899,6 +3979,7 @@
       "alt": "nftables input chain configuration with policy drop and explicit accept rules for established and related states plus TCP port 443 from 192.0.2.0/25 and 198.51.100.0/24.",
       "text": "$ nft list ruleset\ntable inet filter {\n  chain input {\n    type filter hook input priority filter; policy drop;\n    ct state established,related accept\n    ip saddr 192.0.2.0/25 tcp dport 443 accept\n    ip saddr 198.51.100.0/24 tcp dport 443 accept\n  }\n}"
     },
+    "ref_label": "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -3949,6 +4030,7 @@
       "alt": "Audit table comparing target and installed openssh-server package versions across node-w01 through node-w04; node-w01, node-w02, and node-w03 match 1:9.6p1-3ubuntu13.9 while node-w04 remains on 1:9.6p1-3ubuntu13.8.",
       "text": "$ python3 audit_nodes.py --pkg openssh-server\nnode      target                 installed              active\n--------  ---------------------  ---------------------  ------\nnode-w01  1:9.6p1-3ubuntu13.9    1:9.6p1-3ubuntu13.9    yes\nnode-w02  1:9.6p1-3ubuntu13.9    1:9.6p1-3ubuntu13.9    yes\nnode-w03  1:9.6p1-3ubuntu13.9    1:9.6p1-3ubuntu13.9    yes\nnode-w04  1:9.6p1-3ubuntu13.9    1:9.6p1-3ubuntu13.8    yes"
     },
+    "ref_label": "NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning — Section 2.2 Software Vulnerability Management Life Cycle, step c",
     "answers": [
       {
         "id": "A",
@@ -3997,6 +4079,7 @@
     "enemies": [
       "L04138"
     ],
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers",
     "answers": [
       {
         "id": "A",
@@ -4040,6 +4123,7 @@
       "L04205",
       "T40080"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations (September 2020, updated December 2020) — Control PE-6, Monitoring Physical Access",
     "answers": [
       {
         "id": "A",
@@ -4085,6 +4169,7 @@
     "enemies": [
       "L04297"
     ],
+    "ref_label": "OWASP Logging Cheat Sheet — Implementation and Testing — Error Handling",
     "answers": [
       {
         "id": "A",
@@ -4133,6 +4218,7 @@
     "enemies": [
       "L04295"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.3, Applications",
     "answers": [
       {
         "id": "A",
@@ -4184,6 +4270,7 @@
       "alt": "Terminal output of stat showing UTC Access and Modify timestamps on 2026-11-29 for five archives: ev-201.tar Access 13:42:10 Modify 12:18:05; ev-202.tar Access 12:55:40 Modify 13:14:22; ev-203.tar Access 13:29:15 Modify 12:47:33; ev-204.tar Access 12:40:12 Modify 12:31:09; ev-205.tar Access 13:08:51 Modify 13:26:44.",
       "text": "$ TZ=UTC stat -c '%n  Access:%x  Modify:%y' ev-20*.tar\nev-201.tar  Access:2026-11-29 13:42:10  Modify:2026-11-29 12:18:05\nev-202.tar  Access:2026-11-29 12:55:40  Modify:2026-11-29 13:14:22\nev-203.tar  Access:2026-11-29 13:29:15  Modify:2026-11-29 12:47:33\nev-204.tar  Access:2026-11-29 12:40:12  Modify:2026-11-29 12:31:09\nev-205.tar  Access:2026-11-29 13:08:51  Modify:2026-11-29 13:26:44"
     },
+    "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Section 4.2.3, File Modification, Access, and Creation Times",
     "answers": [
       {
         "id": "A",
@@ -4238,6 +4325,7 @@
     "enemies": [
       "L04237"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 2.4.4, Dependencies within Organizations",
     "answers": [
       {
         "id": "A",

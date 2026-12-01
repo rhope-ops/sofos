@@ -11,10 +11,10 @@
       "T2.1-004",
       "T2.1-005"
     ],
-    "summary": "Threat analysis tracks how likely an attack is and how much harm it could cause. Teams collect raw observables from internal sensors and external threat feeds. Enriching those records turns raw clues into actionable intelligence across the entire system life cycle.",
-    "how_it_works": "Organizations gather threat data from commercial cyber threat feeds and open sources such as public websites, blogs, and data feeds. Internal tools, sensors, and repositories also collect, produce, and store threat information. Raw indicators are technical artifacts or observables that suggest an attack is imminent, underway, or complete. When analysts aggregate, transform, analyze, and enrich that information, it provides context for decisions. Risk teams weigh likelihood, which estimates the probability that a threat can exploit a vulnerability, against impact from a loss of confidentiality, integrity, or availability. Supply chain risk management applies these threat checks across the full system development life cycle from initiation to disposal.",
-    "on_the_job": "A security operations team pulls daily domain lists from a commercial threat feed and checks open-source blogs. Analysts compare those indicators against firewall logs and endpoint sensors stored in an internal repository. Before approving a new software platform, the team evaluates threat likelihood, potential data impact, and vendor controls from project start through system retirement.",
-    "how_the_exam_asks": "Questions describe a risk factor or intelligence input and ask which concept matches the scenario. The right answer separates raw indicators and feeds from enriched intelligence that guides decisions. Distractors often swap likelihood with impact or limit life-cycle oversight to only the deployment phase.",
+    "summary": "Threat analysis tracks how likely an attack is and how much harm it could cause. Teams collect raw observables from internal sensors and external feeds, then enrich them into actionable intelligence. Models such as the Cyber Kill Chain and the Diamond Model of Intrusion Analysis help analysts pivot across campaigns over the full system life cycle.",
+    "how_it_works": "Organizations gather threat data from commercial cyber threat feeds and open sources such as public websites, blogs, and data feeds. Internal tools, sensors, and repositories also collect, produce, and store threat information. Raw indicators are technical artifacts or observables that suggest an attack is imminent, underway, or complete. When analysts aggregate, transform, analyze, and enrich that information, it provides context for decisions. The Diamond Model of Intrusion Analysis links four core features of every intrusion event: Adversary, Capability, Infrastructure, and Victim. Pivoting from one known vertex, such as a malicious domain in Infrastructure, helps teams uncover related Capabilities, Adversaries, or additional Victims. Risk teams also weigh likelihood, which estimates the probability that a threat can exploit a vulnerability, against impact from a loss of confidentiality, integrity, or availability. Supply chain risk management applies these threat checks across the full system development life cycle from initiation to disposal.",
+    "on_the_job": "MSgt Rush leads a security operations team that pulls daily domain lists from a commercial threat feed and checks open-source advisories. An airman matches a suspicious beacon against firewall logs and maps the event using the Diamond Model to link the infrastructure host to a known capability and adversary group. Before approving a new software platform, the team evaluates threat likelihood, potential data impact, and vendor controls from project start through system retirement.",
+    "how_the_exam_asks": "Questions describe a risk factor, an intelligence input, or an intrusion pivot and ask which concept or framework matches the scenario. The right answer separates raw indicators from enriched intelligence and recognizes the four Diamond Model vertices: Adversary, Capability, Infrastructure, and Victim. Distractors often swap likelihood with impact or limit life-cycle oversight to only the deployment phase.",
     "guided_questions": [
       {
         "id": "S20001",
@@ -28,10 +28,11 @@
         "setting": "neutral",
         "stem": "A security team aggregates raw log alerts, correlates them with recent attack reports, and adds context so leaders can set defense priorities. Which output has the team produced?",
         "enemies": [],
+        "ref_label": "SP 800-150 Guide to Cyber Threat Information Sharing — Section 2.2 Types of threat information",
         "answers": [
           {
             "id": "A",
-            "text": "Threat intelligence",
+            "text": "Actionable threat intelligence",
             "rationale": "Enriching and analyzing raw threat records adds the context needed to support security decisions."
           },
           {
@@ -68,6 +69,7 @@
         "setting": "neutral",
         "stem": "During a quarterly risk review, an analyst weighs how probable it is that an active attacker can exploit an exposed server flaw. Which risk factor is the analyst estimating?",
         "enemies": [],
+        "ref_label": "CSRC Glossary, likelihood — Definition (source SP 800-30 Rev. 1)",
         "answers": [
           {
             "id": "A",
@@ -97,6 +99,100 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Concept",
+        "Core Focus",
+        "Primary Output"
+      ],
+      "rows": [
+        [
+          "Raw Indicator (IoC)",
+          "Single technical artifact or observable",
+          "IP address, hash, or domain alert"
+        ],
+        [
+          "Threat Intelligence",
+          "Aggregated, analyzed, enriched context",
+          "Actionable defense and triage priorities"
+        ],
+        [
+          "Diamond Model",
+          "Adversary, Capability, Infrastructure, Victim",
+          "Campaign pivots linking related intrusions"
+        ],
+        [
+          "Likelihood vs. Impact",
+          "Exploit probability vs. CIA harm",
+          "Risk prioritization across the full SDLC"
+        ]
+      ],
+      "title": "Raw Threat Data vs. Threat Intelligence vs. Diamond Model"
+    },
+    "worked_example": {
+      "scenario": "An endpoint sensor flags a suspicious PowerShell download from updates.example.com on a finance workstation.",
+      "steps": [
+        "Record the Infrastructure vertex (updates.example.com) and the Victim vertex (finance workstation).",
+        "Analyze the downloaded script to identify the Capability vertex (credential-harvesting loader).",
+        "Enrich the domain and loader hash against commercial and open-source feeds to cluster the Adversary vertex.",
+        "Hunt internal logs for other hosts contacting the same infrastructure to scope the full campaign."
+      ],
+      "takeaway": "Linking raw indicators into the four Diamond Model vertices turns a single host alert into campaign-wide threat intelligence.",
+      "title": "Pivoting an Alert with the Diamond Model"
+    },
+    "key_takeaways": [
+      "Threat intelligence is raw threat data that has been aggregated, analyzed, and enriched for decisions.",
+      "The Diamond Model connects four vertices: Adversary, Capability, Infrastructure, and Victim.",
+      "Likelihood estimates exploitation probability; impact measures confidentiality, integrity, or availability loss.",
+      "Supply chain and threat oversight spans the entire SDLC from initiation to disposal."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Six-step clockwise intrusion and intelligence lifecycle combining Cyber Kill Chain phases with Diamond Model vertices from Adversary Recon through Defend and Share.",
+      "scene": {
+        "layout": "lifecycle",
+        "title": "Intrusion & Intelligence Lifecycle (Kill Chain + Diamond Model)",
+        "caption": "Analysts map adversary phases to Diamond vertices (Adversary, Infrastructure, Capability, Victim) to disrupt campaigns.",
+        "steps": [
+          {
+            "badge": "1",
+            "label": "Recon & Adversary",
+            "detail": "Identify targets and motive",
+            "tone": "blue"
+          },
+          {
+            "badge": "2",
+            "label": "Delivery & Infra",
+            "detail": "Domains, relays, lures",
+            "tone": "scholar"
+          },
+          {
+            "badge": "3",
+            "label": "Exploit & Capability",
+            "detail": "Payload and tool use",
+            "tone": "warn"
+          },
+          {
+            "badge": "4",
+            "label": "C2 & Victim Impact",
+            "detail": "Persistence and exfil",
+            "tone": "bad"
+          },
+          {
+            "badge": "5",
+            "label": "Enrich & Pivot",
+            "detail": "Link Diamond vertices",
+            "tone": "violet"
+          },
+          {
+            "badge": "6",
+            "label": "Defend & Share",
+            "detail": "Block IoCs across SDLC",
+            "tone": "good"
+          }
+        ]
+      }
+    },
     "cover_terms": ["Impact", "Intelligence sources", "Life cycle", "Likelihood", "Threat feeds"]
   },
   {
@@ -133,6 +229,7 @@
         "setting": "neutral",
         "stem": "Two server flaws share the same severity score, so a patch coordinator wants a metric that estimates how likely wild exploitation is over the next 30 days. Which scoring system supplies this estimate?",
         "enemies": [],
+        "ref_label": "Exploit Prediction Scoring System (EPSS) page — Overview",
         "answers": [
           {
             "id": "A",
@@ -173,6 +270,7 @@
         "setting": "neutral",
         "stem": "A web portal verifies a signed-in account properly, yet any standard employee can run an administrative refund endpoint because no permission check executes first. Which weakness describes this defect?",
         "enemies": [],
+        "ref_label": "MITRE CWE-862 Missing Authorization — Description",
         "answers": [
           {
             "id": "A",
@@ -202,6 +300,101 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Standard",
+        "What It Measures",
+        "Operational Use"
+      ],
+      "rows": [
+        [
+          "CVE",
+          "Unique public flaw ID and reference",
+          "Track a specific software vulnerability across tools"
+        ],
+        [
+          "CVSS Base",
+          "Intrinsic severity (0.0 to 10.0)",
+          "Compare technical impact independent of environment"
+        ],
+        [
+          "CVSS Threat/Env",
+          "Local exposure and active exploit state",
+          "Adjust Base score for real-world asset risk"
+        ],
+        [
+          "EPSS",
+          "30-day wild exploitation probability",
+          "Prioritize which CVEs attackers are likely to use next"
+        ],
+        [
+          "CWE",
+          "Underlying software weakness class",
+          "Fix root coding bugs such as CWE-20 or CWE-862"
+        ]
+      ],
+      "title": "Vulnerability Identification, Scoring, and Classification"
+    },
+    "worked_example": {
+      "scenario": "A patch coordinator reviews two newly disclosed CVEs that both have a CVSS Base score of 8.2 (High).",
+      "steps": [
+        "Check EPSS scores: Flaw A has a 78% 30-day exploitation probability; Flaw B has a 1% probability.",
+        "Review Environmental context: Flaw A affects an internet-facing portal; Flaw B sits on an isolated lab host.",
+        "Patch Flaw A immediately and schedule Flaw B for the standard maintenance window."
+      ],
+      "takeaway": "CVSS Base measures intrinsic severity, while EPSS and Environmental metrics determine urgent patch order.",
+      "title": "Prioritizing Two High-Severity CVEs"
+    },
+    "key_takeaways": [
+      "CVSS qualitative bands: None (0.0), Low (0.1-3.9), Medium (4.0-6.9), High (7.0-8.9), Critical (9.0-10.0).",
+      "EPSS forecasts 30-day exploitation probability in the wild; CVSS rates technical severity.",
+      "Improper authentication fails to prove identity; missing authorization skips permission checks after sign-in.",
+      "Validate untrusted input and verify integrity (such as HMAC) before deserializing data."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "CVSS v4.0 severity matrix mapping score ranges 9.0-10.0 Critical, 7.0-8.9 High, 4.0-6.9 Medium, and 0.1-3.9 Low to EPSS-informed remediation priorities.",
+      "scene": {
+        "layout": "matrix",
+        "title": "CVSS v4.0 Severity & Remediation Priority Matrix",
+        "caption": "Combine intrinsic CVSS Base bands with EPSS probability and local exposure to set patch order.",
+        "columns": [
+          "CVSS Band",
+          "High EPSS / Exposed",
+          "Low EPSS / Internal"
+        ],
+        "rows": [
+          {
+            "label": "Critical (9.0-10.0)",
+            "cells": [
+              "Emergency patch now",
+              "Expedited patch window"
+            ]
+          },
+          {
+            "label": "High (7.0-8.9)",
+            "cells": [
+              "Urgent patch or WAF",
+              "Standard priority patch"
+            ]
+          },
+          {
+            "label": "Medium (4.0-6.9)",
+            "cells": [
+              "Next scheduled cycle",
+              "Planned backlog fix"
+            ]
+          },
+          {
+            "label": "Low (0.1-3.9)",
+            "cells": [
+              "Routine maintenance",
+              "Monitor or accept risk"
+            ]
+          }
+        ]
+      }
+    },
     "cover_terms": ["Common Vulnerabilities and Exposures", "CVE", "Common Vulnerability Scoring System", "CVSS", "Default credentials", "Deserialization of untrusted data", "Improper authentication", "Improper input validation", "Missing authorization / broken access control", "Out-of-bounds write (memory corruption)", "Prioritization", "Use after free"]
   },
   {
@@ -219,9 +412,9 @@
       "T2.2-008"
     ],
     "summary": "Threat actors are the people or groups behind security events, whether malicious or accidental. Each actor type differs in its goals, access level, and methods. Recognizing who poses a risk helps teams choose the right technical and administrative controls.",
-    "how_it_works": "Organized criminal groups attack systems primarily for monetary gain. Terrorists target critical infrastructure to destroy, incapacitate, or exploit vital services and threaten national security. State-sponsored actors, such as foreign intelligence services, use cyber tools to support information gathering and espionage. Commercial competitors are adversarial organizations that may seek business advantages alongside partners, suppliers, or customers. Unskilled attackers lack deep technical ability, yet they can still download attack scripts and tools from the internet and run them against victim sites. Insiders operate inside the security perimeter with authorized access, but they misuse system resources in unapproved ways. Disabling a terminated employee's access immediately helps limit insider risk, while accidental threat sources are everyday staff who make honest mistakes during normal duties.",
-    "on_the_job": "A human resources notice alerts an operations team that a privileged administrator is leaving the company at noon. The team disables the account immediately to prevent insider misuse of authorized access. Later that afternoon, the same team investigates a misrouted payroll file and confirms it was an accidental error by a clerk rather than an external intrusion.",
-    "how_the_exam_asks": "Questions outline an incident and ask which actor category fits the behavior described. Authorized internal misuse points to an insider, while downloaded public scripts point to an unskilled attacker. Honest operational errors signal an accidental source, and distractors often swap criminal groups with state-sponsored intelligence services.",
+    "how_it_works": "Organized criminal groups attack systems primarily for monetary gain. Hacktivists are motivated by political, social, or ideological causes and use website defacement, denial of service, or data leaks to draw public attention or disrupt targets. Terrorists target critical infrastructure to destroy, incapacitate, or exploit vital services and threaten national security. State-sponsored actors, such as foreign intelligence services, use cyber tools to support long-term information gathering and espionage. Commercial competitors are adversarial organizations that may seek business advantages alongside partners, suppliers, or customers. Unskilled attackers lack deep technical ability, yet they can still download attack scripts and tools from the internet and run them against victim sites. Insiders operate inside the security perimeter with authorized access, but they misuse system resources in unapproved ways. Disabling a terminated employee's access immediately helps limit insider risk, while accidental threat sources are everyday staff who make honest mistakes during normal duties.",
+    "on_the_job": "A human resources notice alerts an operations team that a privileged administrator is leaving the company at noon. The team disables the account immediately to prevent insider misuse of authorized access. Later that week, the same team mitigates a brief web defacement claimed by a hacktivist collective protesting a public policy, and separately confirms a misrouted payroll file was an accidental clerk error.",
+    "how_the_exam_asks": "Questions outline an incident and ask which actor category fits the behavior described. Authorized internal misuse points to an insider, ideological web defacement or protest DDoS points to a hacktivist, and downloaded public scripts point to an unskilled attacker. Honest operational errors signal an accidental source, and distractors often swap criminal groups with state-sponsored intelligence services.",
     "guided_questions": [
       {
         "id": "S20005",
@@ -235,6 +428,7 @@
         "setting": "neutral",
         "stem": "A billing clerk holds valid credentials inside the corporate perimeter and copies customer records to a personal drive against company policy. Which threat actor type matches this behavior?",
         "enemies": [],
+        "ref_label": "CSRC Glossary, insider — Definition (source RFC 4949, SP 800-82 Rev. 3)",
         "answers": [
           {
             "id": "A",
@@ -273,8 +467,9 @@
         "format": "single",
         "level": 2,
         "setting": "neutral",
-        "stem": "Web logs reveal noisy scans launched with unmodified attack scripts downloaded from a public forum rather than custom exploit code. Which threat actor profile fits this activity?",
+        "stem": "Web logs reveal noisy scans launched with unmodified attack scripts downloaded from a public forum. Which threat actor profile fits this activity?",
         "enemies": [],
+        "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, attackers",
         "answers": [
           {
             "id": "A",
@@ -304,6 +499,98 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Actor Type",
+        "Origin & Funding",
+        "Primary Motive & Tactics"
+      ],
+      "rows": [
+        [
+          "Nation-State (APT)",
+          "External, high state funding",
+          "Espionage, stealth persistence, strategic disruption"
+        ],
+        [
+          "Organized Crime",
+          "External, profit-funded",
+          "Financial gain via ransomware, fraud, data extortion"
+        ],
+        [
+          "Hacktivist",
+          "External, volunteer/ideological",
+          "Political or social protest via defacement, DDoS, leaks"
+        ],
+        [
+          "Malicious Insider",
+          "Internal, authorized access",
+          "Sabotage or data theft abusing legitimate privileges"
+        ],
+        [
+          "Unskilled Attacker",
+          "External, minimal resources",
+          "Notoriety or thrill using downloaded public scripts"
+        ]
+      ],
+      "title": "Threat Actor Types Compared"
+    },
+    "worked_example": {
+      "scenario": "A public agency suffers a homepage defacement bearing a protest slogan on the same day an internal clerk copies personnel records to a personal USB drive.",
+      "steps": [
+        "Match the homepage defacement and political slogan to a hacktivist actor seeking public visibility.",
+        "Match the unauthorized copying of records by a badged employee inside the perimeter to a malicious insider.",
+        "Apply distinct controls: harden public web servers against external tampering and enforce DLP plus rapid offboarding for internal staff."
+      ],
+      "takeaway": "Separating actor origin, access level, and motive guides whether defenses focus on perimeter hardening or internal privilege controls.",
+      "title": "Classifying Two Concurrent Security Incidents"
+    },
+    "key_takeaways": [
+      "Nation-states bring high funding for stealth espionage; organized crime targets direct monetary gain.",
+      "Hacktivists act on political or social causes using visible disruption such as defacement, DDoS, or leaks.",
+      "Insiders already hold authorized access inside the perimeter; accidental sources make honest errors.",
+      "Unskilled attackers rely on unmodified scripts and tools downloaded from public sources."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Three-column comparison of major threat actors contrasting Nation-State APTs, Organized Crime versus Hacktivists, and Insider Threats by access, funding, and goals.",
+      "scene": {
+        "layout": "compare",
+        "title": "Threat Actors: Nation-State, Crime vs. Hacktivist, and Insider",
+        "caption": "External actors differ by funding and motive, while insiders already hold authorized perimeter access.",
+        "columns": [
+          {
+            "title": "Nation-State (APT)",
+            "tone": "bad",
+            "items": [
+              "External, high state funding",
+              "Custom tools and stealth",
+              "Espionage and disruption",
+              "Long-term persistence"
+            ]
+          },
+          {
+            "title": "Crime vs. Hacktivist",
+            "tone": "warn",
+            "items": [
+              "Crime: financial profit",
+              "Ransomware and extortion",
+              "Hacktivist: social cause",
+              "Defacement, DDoS, leaks"
+            ]
+          },
+          {
+            "title": "Insider Threat",
+            "tone": "blue",
+            "items": [
+              "Inside security perimeter",
+              "Uses authorized accounts",
+              "Malicious: policy abuse",
+              "Accidental: honest error"
+            ]
+          }
+        ]
+      }
+    },
     "cover_terms": ["Accidental/unintentional", "Competitor", "Crime syndicate/organized crime", "Insider", "State-sponsored", "Terrorist", "Unskilled attacker"]
   },
   {
@@ -334,8 +621,9 @@
         "format": "single",
         "level": 1,
         "setting": "neutral",
-        "stem": "An intruder breaks into a corporate web server, steals nothing of monetary value, and immediately posts screenshots online to earn bragging rights among peers. Which motivation drives this intrusion?",
+        "stem": "An intruder breaks into a corporate web server and immediately posts screenshots online to earn bragging rights among peers. Which motivation drives this intrusion?",
         "enemies": [],
+        "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, attackers",
         "answers": [
           {
             "id": "A",
@@ -376,6 +664,7 @@
         "setting": "neutral",
         "stem": "A foreign agency quietly collects logistics schedules from an unclassified contractor portal to support ongoing strategic collection missions. Which motivation best explains this targeting?",
         "enemies": [],
+        "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, foreign intelligence services",
         "answers": [
           {
             "id": "A",
@@ -434,6 +723,7 @@
         "setting": "neutral",
         "stem": "A risk assessment distinguishes between threats launched by staff holding authorized system accounts and threats launched by parties outside the perimeter. Which threat actor attribute does this comparison evaluate?",
         "enemies": [],
+        "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.1 Fraud and theft",
         "answers": [
           {
             "id": "A",
@@ -474,6 +764,7 @@
         "setting": "neutral",
         "stem": "An analyst briefing describes a well-funded adversary able to generate new access paths and sustain multiple coordinated intrusions over several months. Which capability rating matches this adversary profile?",
         "enemies": [],
+        "ref_label": "SP 800-30 Rev. 1 Guide for Conducting Risk Assessments — Appendix D, Table D-3 Characteristics of adversary capability",
         "answers": [
           {
             "id": "A",
@@ -540,6 +831,7 @@
         "setting": "neutral",
         "stem": "A deceptive website human-check screen instructs an employee to open the Windows Run dialog and enter a copied command. Which threat vector fits this attack?",
         "enemies": [],
+        "ref_label": "ATT&CK T1204.004 User Execution: Malicious Copy and Paste — Technique description",
         "answers": [
           {
             "id": "A",
@@ -580,6 +872,7 @@
         "setting": "neutral",
         "stem": "An email attachment contains a concealed control word that fetches and runs remote malicious code when opened. Which file type fits this template injection vector?",
         "enemies": [],
+        "ref_label": "ATT&CK T1221 Template Injection — Technique description",
         "answers": [
           {
             "id": "A",
@@ -647,6 +940,7 @@
         "setting": "neutral",
         "stem": "An intruder accesses an enterprise cloud portal without triggering a second-factor prompt by replaying captured authentication material from an active browser. Which vector enabled this entry?",
         "enemies": [],
+        "ref_label": "ATT&CK T1550.004 Use Alternate Authentication Material: Web Session Cookie — Technique description",
         "answers": [
           {
             "id": "A",
@@ -685,8 +979,9 @@
         "format": "single",
         "level": 1,
         "setting": "neutral",
-        "stem": "An analyst compares two remote administration protocols and notes that one transfers only the remote display rather than sharing local drives and system resources. Which protocol fits that description?",
+        "stem": "An analyst reviews a platform-independent remote administration protocol that operates strictly as screen-sharing software. Which protocol fits that description?",
         "enemies": [],
+        "ref_label": "ATT&CK T1021.005 Remote Services: VNC — Technique description",
         "answers": [
           {
             "id": "A",
@@ -752,6 +1047,7 @@
         "setting": "neutral",
         "stem": "An intruder launches a malicious payload through a signed operating-system utility so that process monitoring and signature checks allow it to run. Which tactic describes this evasion method?",
         "enemies": [],
+        "ref_label": "ATT&CK T1218 System Binary Proxy Execution — Technique description",
         "answers": [
           {
             "id": "A",
@@ -792,6 +1088,7 @@
         "setting": "neutral",
         "stem": "An attacker runs commands on a Windows host by creating a temporary service through the service control manager interface. Which living-off-the-land tool uses this execution method?",
         "enemies": [],
+        "ref_label": "MITRE ATT&CK T1569.002 System Services: Service Execution — Technique description",
         "answers": [
           {
             "id": "A",
@@ -856,6 +1153,7 @@
         "setting": "neutral",
         "stem": "An adversary tampers with hardware components during shipping before the equipment reaches the purchasing company. Which threat vector does this incident illustrate?",
         "enemies": [],
+        "ref_label": "ATT&CK T1195 Supply Chain Compromise — Technique description",
         "answers": [
           {
             "id": "A",
@@ -896,6 +1194,7 @@
         "setting": "neutral",
         "stem": "An architect evaluates fingerprint readers alongside passwords and hardware tokens and notes that fingerprint verification relies on statistical similarity rather than an exact match. Which characteristic explains this difference?",
         "enemies": [],
+        "ref_label": "SP 800-63B Digital Identity Guidelines: Authentication and Lifecycle Management — Section 5.2.3 Use of biometrics",
         "answers": [
           {
             "id": "A",
@@ -961,6 +1260,7 @@
         "setting": "neutral",
         "stem": "A facility installs a small entry chamber with two interlocking doors so that only one authorized person enters at a time. Which physical barrier prevents an unauthorized person from following behind staff?",
         "enemies": [],
+        "ref_label": "SP 800-53 Rev. 5 — PE-3(8) Access control vestibules, discussion",
         "answers": [
           {
             "id": "A",
@@ -1001,6 +1301,7 @@
         "setting": "neutral",
         "stem": "An attacker forces an unauthorized short-range wireless connection to an employee phone and copies contacts and stored files from the handset. Which Bluetooth threat describes this attack?",
         "enemies": [],
+        "ref_label": "SP 800-121 Rev. 2 Guide to Bluetooth Security — Section 4.2 Bluetooth threats, bluesnarfing",
         "answers": [
           {
             "id": "A",
@@ -1066,6 +1367,7 @@
         "setting": "neutral",
         "stem": "A clinic relies on a specialized diagnostic imaging workstation whose manufacturer ceased releasing patches. Which operational safeguard helps contain risk from this unsupported device?",
         "enemies": [],
+        "ref_label": "NIST SP 800-53 Rev. 5 — SA-22 Unsupported System Components, Discussion",
         "answers": [
           {
             "id": "A",
@@ -1106,6 +1408,7 @@
         "setting": "neutral",
         "stem": "A quarterly identity review identifies forty user accounts with no sign-in activity over the past year. Which security benefit directly results from disabling these dormant accounts?",
         "enemies": [],
+        "ref_label": "NIST SP 800-53 Rev. 5 — AC-2(3) Account Management | Disable Accounts",
         "answers": [
           {
             "id": "A",
@@ -1160,7 +1463,7 @@
       "T2.4-005-M21"
     ],
     "summary": "Open network ports expose running services and often reveal whether traffic travels in cleartext or over encryption. Web, mail, file transfer, and core network services each use standard TCP or UDP port assignments. Recognizing these ports helps analysts spot insecure protocols and tighten firewall rules.",
-    "how_it_works": "Unencrypted file transfer uses FTP on TCP ports 20 and 21 or TFTP on UDP port 69. Encrypted shell and file transfer rely on SSH, SFTP, and SCP over TCP port 22. Telnet runs unencrypted on TCP port 23, so security guidance avoids Telnet, FTP, and HTTP unless tunneled over encryption. Web traffic uses HTTP on TCP port 80 in cleartext and HTTPS on TCP port 443 over TLS. Mail servers relay messages over SMTP on TCP port 25 and accept client submission on TCP port 587. Clients pull cleartext mail via POP3 on TCP port 110 or IMAP on TCP port 143. Encrypted mail retrieval replaces those channels with IMAPS on TCP port 993 and POP3S on TCP port 995. Core network services include DNS on UDP and TCP port 53, DHCP on UDP ports 67 and 68, and NTP on UDP port 123.",
+    "how_it_works": "File transfer services split cleanly between legacy cleartext tools and encrypted replacements. FTP uses TCP ports 20 (data) and 21 (control) without encryption, while TFTP uses UDP port 69 for lightweight unauthenticated transfers. SSH, SFTP, and SCP replace both Telnet (TCP 23) and FTP by encrypting remote shells and file transfers over TCP port 22. Web servers deliver unencrypted pages over HTTP on TCP port 80 and TLS-encrypted traffic over HTTPS on TCP port 443. Email infrastructure relies on SMTP on TCP port 25 for server-to-server relay and TCP port 587 for authenticated client submission. Mailbox clients retrieve cleartext mail over POP3 (TCP 110) or IMAP (TCP 143), and switch to implicit TLS over IMAPS (TCP 993) and POP3S (TCP 995). Core network services depend heavily on UDP: DNS uses UDP and TCP port 53, DHCP uses UDP port 67 (server) and UDP port 68 (client), and NTP synchronizes clocks on UDP port 123.",
     "on_the_job": "A network engineer reviews firewall logs for a branch mail and file gateway. The capture shows open listeners on TCP ports 23, 80, and 143 alongside encrypted services on TCP ports 22, 443, and 993. The engineer disables Telnet, redirects web clients to HTTPS, and enforces IMAPS so credentials no longer cross the wire in cleartext.",
     "how_the_exam_asks": "Questions show a firewall rule table, a packet summary, or a hardening goal and ask which port matches a service. Many items pair an unencrypted port with its encrypted counterpart, such as HTTP 80 versus HTTPS 443 or IMAP 143 versus IMAPS 993. Knowing transport protocols also separates UDP core services like DHCP, TFTP, and NTP from TCP mail and web services.",
     "guided_questions": [
@@ -1176,26 +1479,27 @@
         "setting": "neutral",
         "stem": "A newly connected workstation broadcasts a dynamic address lease request across the local subnet. To which destination port does the client send this request?",
         "enemies": [],
+        "ref_label": "RFC 2131 Dynamic Host Configuration Protocol — Section 4.1 Constructing and sending DHCP messages",
         "answers": [
           {
             "id": "A",
-            "text": "UDP port 53 for name resolution",
+            "text": "UDP port 53",
             "rationale": "Domain Name System queries target port 53 rather than requesting dynamic address assignments."
           },
           {
             "id": "B",
-            "text": "UDP port 67 for server leases",
-            "rationale": "Dynamic Host Configuration Protocol clients transmit initial requests to the server listening on UDP port 67."
+            "text": "UDP port 67",
+            "rationale": "Dynamic Host Configuration Protocol clients transmit initial address lease requests to the server listening on UDP port 67."
           },
           {
             "id": "C",
-            "text": "UDP port 69 for file transfer",
-            "rationale": "Trivial File Transfer Protocol uses UDP port 69 for lightweight file exchanges rather than address leases."
+            "text": "UDP port 68",
+            "rationale": "DHCP servers send replies back to clients on UDP port 68 rather than receiving client-to-server lease requests there."
           },
           {
             "id": "D",
-            "text": "UDP port 123 for time updates",
-            "rationale": "Network Time Protocol uses UDP port 123 for clock synchronization rather than client address configuration."
+            "text": "UDP port 69",
+            "rationale": "Trivial File Transfer Protocol uses UDP port 69 for lightweight file exchanges rather than dynamic address leases."
           }
         ],
         "key": [
@@ -1216,6 +1520,7 @@
         "setting": "neutral",
         "stem": "A mail operations team requires every mailbox client to establish implicit TLS before sending IMAP authentication commands. Which port transition meets this policy?",
         "enemies": [],
+        "ref_label": "RFC 9051 — Section 2.1 Link Level",
         "answers": [
           {
             "id": "A",
@@ -1244,6 +1549,70 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Service Role",
+        "Cleartext Port",
+        "Encrypted Port",
+        "Transport"
+      ],
+      "rows": [
+        [
+          "File Transfer",
+          "FTP 20/21, TFTP 69",
+          "SFTP / SCP 22",
+          "TCP (TFTP: UDP)"
+        ],
+        [
+          "Remote Shell",
+          "Telnet 23",
+          "SSH 22",
+          "TCP"
+        ],
+        [
+          "Web Traffic",
+          "HTTP 80",
+          "HTTPS 443",
+          "TCP"
+        ],
+        [
+          "Mail Relay / Submit",
+          "SMTP 25",
+          "Submission 587 (STARTTLS)",
+          "TCP"
+        ],
+        [
+          "Mailbox Retrieval",
+          "POP3 110, IMAP 143",
+          "POP3S 995, IMAPS 993",
+          "TCP"
+        ],
+        [
+          "Core Infrastructure",
+          "DNS 53, DHCP 67/68, NTP 123",
+          "DNSSEC / DoT / DoH",
+          "UDP (DNS: UDP/TCP)"
+        ]
+      ],
+      "title": "Web, Mail, File Transfer, and Core Network Ports"
+    },
+    "worked_example": {
+      "scenario": "MSgt Rush audits a branch gateway firewall and finds active inbound listeners on TCP ports 21, 23, 80, and 143.",
+      "steps": [
+        "Disable Telnet (TCP 23) and FTP (TCP 20/21), moving administrative shells and file transfers to SSH/SFTP on TCP port 22.",
+        "Redirect HTTP (TCP 80) web traffic to HTTPS on TCP port 443.",
+        "Disable cleartext IMAP (TCP 143) and require implicit TLS mailbox access on IMAPS (TCP 993).",
+        "Keep internal UDP rules scoped strictly to DNS (53), DHCP (67/68), and NTP (123) on trusted subnets."
+      ],
+      "takeaway": "Pairing each legacy cleartext port with its encrypted counterpart eliminates exposed credentials without breaking core services.",
+      "title": "Hardening a Branch Mail and File Gateway"
+    },
+    "key_takeaways": [
+      "Avoid cleartext FTP (20/21), Telnet (23), HTTP (80), POP3 (110), and IMAP (143) unless tunneled.",
+      "Use encrypted replacements: SSH/SFTP (22), HTTPS (443), IMAPS (993), POP3S (995), and SMTP submission (587).",
+      "DHCP clients send lease requests to server UDP port 67 and receive replies on client UDP port 68.",
+      "Core UDP infrastructure ports to remember: DNS (53, UDP/TCP), DHCP (67/68), TFTP (69), and NTP (123)."
     ],
     "cover_terms": ["Dynamic Host Configuration Protocol (UDP 67/68)", "DHCP", "Domain Name System (UDP/TCP 53)", "DNS", "FTP - TCP 20/21", "FTP", "HTTP - TCP 80", "HTTP", "HTTPS - TCP 443", "HTTPS", "IMAP - TCP 143", "IMAP", "IMAPS - TCP 993", "IMAPS", "NTP - UDP 123", "NTP", "POP3 - TCP 110", "POP3", "POP3S - TCP 995", "POP3S", "SMTP - TCP 25", "SMTP", "SMTP submission - TCP 587", "SSH (also SFTP, SCP) - TCP 22", "SSH", "Telnet - TCP 23", "TFTP - UDP 69", "TFTP"]
   },
@@ -1281,26 +1650,27 @@
         "setting": "neutral",
         "stem": "An application team requires TLS protection for all directory queries between a web portal and a domain controller. Which port and transport protocol should the internal firewall permit?",
         "enemies": [],
+        "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry row 636/tcp",
         "answers": [
           {
             "id": "A",
-            "text": "TCP port 389 for standard LDAP sessions",
+            "text": "TCP port 389",
             "rationale": "Default port 389 transmits directory binds and searches without wrapping the connection in TLS from startup."
           },
           {
             "id": "B",
-            "text": "UDP port 514 for standard Syslog traffic",
+            "text": "UDP port 514",
             "rationale": "UDP port 514 receives event messages from network devices rather than serving directory queries."
           },
           {
             "id": "C",
-            "text": "TCP port 1433 for SQL Server queries",
+            "text": "TCP port 1433",
             "rationale": "TCP port 1433 serves database connections rather than authenticating or searching directory records."
           },
           {
             "id": "D",
-            "text": "TCP port 636 for secure LDAPS traffic",
-            "rationale": "Directory traffic wrapped in TLS operates over TCP port 636 to protect queries and credentials in transit."
+            "text": "TCP port 636",
+            "rationale": "Directory traffic wrapped in TLS (LDAPS) operates over TCP port 636 to protect queries and credentials in transit."
           }
         ],
         "key": [
@@ -1321,6 +1691,7 @@
         "setting": "neutral",
         "stem": "A security engineer hardens corporate edge firewalls to prevent internet hosts from reaching Windows file shares. Which inbound rule change directly enforces this guidance?",
         "enemies": [],
+        "ref_label": "Microsoft Learn: Secure SMB Traffic in Windows Server — Block inbound SMB access",
         "answers": [
           {
             "id": "A",
@@ -1349,6 +1720,62 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Service",
+        "Port & Protocol",
+        "Primary Risk / Hardening Rule"
+      ],
+      "rows": [
+        [
+          "Kerberos",
+          "TCP/UDP 88",
+          "Keep internal to trusted domain segments"
+        ],
+        [
+          "LDAP / LDAPS",
+          "TCP 389 / TCP 636",
+          "Replace cleartext 389 with TLS-wrapped LDAPS 636"
+        ],
+        [
+          "SMB",
+          "TCP 445",
+          "Block inbound at perimeter firewalls from the internet"
+        ],
+        [
+          "SNMP / Syslog",
+          "UDP 161/162 / UDP 514",
+          "Restrict management subnets; use SNMPv3 and TLS syslog"
+        ],
+        [
+          "RADIUS / SQL",
+          "UDP 1812/1813 / TCP 1433",
+          "Isolate auth and database listeners from user networks"
+        ],
+        [
+          "RDP / VNC",
+          "TCP 3389 / TCP 5900",
+          "Require VPN or jump host; never expose directly to internet"
+        ]
+      ],
+      "title": "Directory, Auth, Database, Logging, and Remote Admin Ports"
+    },
+    "worked_example": {
+      "scenario": "A perimeter scan shows external reachability to TCP ports 445 and 3389, plus unencrypted directory binds on TCP port 389.",
+      "steps": [
+        "Block inbound TCP port 445 (SMB) and TCP port 3389 (RDP) at the edge firewall immediately.",
+        "Require remote administrators to authenticate through a VPN gateway before reaching RDP on internal subnets.",
+        "Migrate application directory queries from cleartext LDAP (TCP 389) to encrypted LDAPS (TCP 636)."
+      ],
+      "takeaway": "Internal file sharing, directory, and remote administration ports belong behind perimeter blocks and encrypted tunnels.",
+      "title": "Closing Exposed Internal Management Ports"
+    },
+    "key_takeaways": [
+      "LDAP uses TCP 389 in cleartext; LDAPS wraps directory queries in TLS on TCP 636.",
+      "Block inbound SMB (TCP 445) and RDP (TCP 3389) at corporate perimeter firewalls.",
+      "Kerberos runs on TCP/UDP 88; RADIUS authentication and accounting run on UDP 1812 and 1813.",
+      "SNMP uses UDP 161/162, classic Syslog uses UDP 514, SQL Server uses TCP 1433, and VNC uses TCP 5900."
     ],
     "cover_terms": ["Kerberos - TCP/UDP 88", "LDAP - TCP 389", "LDAP", "LDAPS - TCP 636", "LDAPS", "Microsoft SQL Server - TCP 1433", "RADIUS - UDP 1812/1813", "RADIUS", "RDP - TCP 3389", "RDP", "SMB - TCP 445", "SMB", "SNMP - UDP 161/162", "SNMP", "Syslog - UDP 514", "VNC - TCP 5900", "VNC"]
   },
@@ -1388,6 +1815,7 @@
         "setting": "neutral",
         "stem": "A background service confirms that a temporary file belongs to an authorized user, and an attacker swaps that file for a link before the service opens it. Which application flaw enables this swap?",
         "enemies": [],
+        "ref_label": "CWE-367 Time-of-check Time-of-use (TOCTOU) Race Condition — Description",
         "answers": [
           {
             "id": "A",
@@ -1428,6 +1856,7 @@
         "setting": "neutral",
         "stem": "An enterprise assistant summarizes external web pages, and hidden text inside a fetched page hijacks the model's instructions. Which attack technique describes this path?",
         "enemies": [],
+        "ref_label": "NIST CSRC Glossary: indirect prompt injection (source NIST AI 100-2e2025) — Glossary entry \"indirect prompt injection\"",
         "answers": [
           {
             "id": "A",
@@ -1491,6 +1920,7 @@
         "setting": "neutral",
         "stem": "A server hardening baseline removes RC4 cipher suites from every TLS listener. Which cryptographic weakness led standards bodies to prohibit this stream cipher?",
         "enemies": [],
+        "ref_label": "RFC 7465 Prohibiting RC4 Cipher Suites — Section 1 Introduction; Section 2 Changes to TLS",
         "answers": [
           {
             "id": "A",
@@ -1531,6 +1961,7 @@
         "setting": "neutral",
         "stem": "A banking gateway still uses three-key TDEA to protect overnight settlement files in 2026. How does NIST cryptographic transition guidance classify this cipher for data protection?",
         "enemies": [],
+        "ref_label": "NIST SP 800-131A Rev. 2 — Section 2, Table 1",
         "answers": [
           {
             "id": "A",
@@ -1559,6 +1990,52 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Retired Primitive",
+        "Known Weakness",
+        "Status / Replacement"
+      ],
+      "rows": [
+        [
+          "MD5 / SHA-1",
+          "Hash collisions break signature integrity",
+          "Use SHA-256 / SHA-3 family"
+        ],
+        [
+          "DES / 3DES (TDEA)",
+          "Small key/block size; 3DES disallowed after 2023",
+          "Use AES-128 or AES-256"
+        ],
+        [
+          "RC4",
+          "Keystream biases expose repeated plaintext",
+          "Prohibited in TLS; use AES-GCM or ChaCha20"
+        ],
+        [
+          "SSL 3.0 / TLS 1.0 & 1.1",
+          "Downgrade and padding flaws; formally deprecated",
+          "Enforce TLS 1.2 or TLS 1.3"
+        ]
+      ],
+      "title": "Deprecated Cryptographic Primitives and Modern Replacements"
+    },
+    "worked_example": {
+      "scenario": "A scanner reports that an external web load balancer still negotiates TLS 1.0, RC4 cipher suites, and SHA-1 certificates.",
+      "steps": [
+        "Disable SSL 3.0, TLS 1.0, and TLS 1.1 so clients must negotiate TLS 1.2 or TLS 1.3.",
+        "Remove RC4 and three-key TDEA (3DES) cipher suites from the server preference list.",
+        "Reissue the server certificate using a SHA-256 signature hash and verify with a fresh TLS scan."
+      ],
+      "takeaway": "Retiring weak hashes, broken stream ciphers, and old TLS versions closes downgrade paths in one configuration update.",
+      "title": "Remediating a Legacy TLS Gateway Audit"
+    },
+    "key_takeaways": [
+      "MD5 and SHA-1 are unsafe for new digital signatures because collision attacks produce matching digests.",
+      "Original DES was withdrawn in 2005, and three-key TDEA (3DES) encryption was disallowed after 2023.",
+      "RC4 is banned in TLS because keystream biases leak repeatedly encrypted plaintext.",
+      "SSL 3.0, TLS 1.0, and TLS 1.1 are formally deprecated; enforce TLS 1.2 or TLS 1.3."
     ],
     "cover_terms": ["Collision attack", "MD5 collisions", "SHA-1 collisions / deprecation", "SSL 3.0", "TLS 1.0 and 1.1", "TLS"]
   },
@@ -1595,6 +2072,7 @@
         "setting": "neutral",
         "stem": "A warehouse equips technicians with wireless barcode scanners paired to tablets through the Bluetooth Just Works association model. Which pairing risk applies directly to this model?",
         "enemies": [],
+        "ref_label": "NIST SP 800-121 Rev. 2 (upd1) — Section 3.1.1.2 Secure Simple Pairing",
         "answers": [
           {
             "id": "A",
@@ -1635,6 +2113,7 @@
         "setting": "neutral",
         "stem": "Mobile compliance logs show that a field tablet was modified to remove vendor platform locks and grant unrestricted administrative control. Which security consequence results from this modification?",
         "enemies": [],
+        "ref_label": "NIST SP 800-124 Rev. 2 — Section 3.1.7 Use of Untrusted Mobile Devices",
         "answers": [
           {
             "id": "A",
@@ -1700,6 +2179,7 @@
         "setting": "neutral",
         "stem": "A security analyst sees a running process in a raw memory dump that standard host utilities omit from their listings. Which malware class conceals active threats by intercepting operating system calls?",
         "enemies": [],
+        "ref_label": "MITRE ATT&CK T1014 Rootkit — Technique description",
         "answers": [
           {
             "id": "A",
@@ -1740,6 +2220,7 @@
         "setting": "neutral",
         "stem": "During a Windows triage review, responders find an attacker storing a malicious script inside the Registry and WMI repository to avoid creating disk executables. Which attack category does this storage method represent?",
         "enemies": [],
+        "ref_label": "MITRE ATT&CK T1027.011 Obfuscated Files or Information: Fileless Storage — Technique description",
         "answers": [
           {
             "id": "A",
@@ -1768,6 +2249,67 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Malware Class",
+        "How It Spreads / Triggers",
+        "Defining Behavior"
+      ],
+      "rows": [
+        [
+          "Virus",
+          "Attaches to host programs or files",
+          "Requires user or host execution to replicate"
+        ],
+        [
+          "Worm",
+          "Self-contained network propagation",
+          "Replicates and executes without user action"
+        ],
+        [
+          "Trojan Horse",
+          "Disguised as benign software",
+          "Nonreplicating; hides malicious payload"
+        ],
+        [
+          "Rootkit",
+          "Installed with elevated access",
+          "Hooks OS API calls to hide processes and files"
+        ],
+        [
+          "Fileless Malware",
+          "Stored in Registry, WMI, or memory",
+          "Avoids writing standard executable files to disk"
+        ],
+        [
+          "Logic Bomb",
+          "Embedded inside software",
+          "Triggers harmful action on a set condition"
+        ],
+        [
+          "Ransomware",
+          "Delivered via phishing or exploit",
+          "Encrypts files and demands payment for key"
+        ]
+      ],
+      "title": "Malware Classes by Propagation and Concealment"
+    },
+    "worked_example": {
+      "scenario": "A responder finds an active process in a raw memory capture that does not appear in Task Manager, alongside an encoded script stored in the Windows Registry.",
+      "steps": [
+        "Identify the API-hooking concealment hiding the live process from host tools as a rootkit.",
+        "Identify the payload residing in the Windows Registry with no disk executable as fileless malware.",
+        "Isolate the workstation from the network and rebuild from a known-good image because kernel hooks undermine live cleanup."
+      ],
+      "takeaway": "Memory analysis exposes rootkit API hooking, while Registry and WMI checks catch fileless persistence.",
+      "title": "Triaging a Hidden Endpoint Infection"
+    },
+    "key_takeaways": [
+      "Viruses need a host file; worms self-replicate across networks without user intervention.",
+      "Trojans masquerade as benign tools and do not self-replicate; logic bombs wait for a trigger condition.",
+      "Rootkits hook operating system API calls to hide running malware from standard utilities.",
+      "Fileless malware stores payloads in memory, the Registry, event logs, or the WMI repository."
     ],
     "cover_terms": ["Adware", "Fileless malware", "Keylogger", "Logic bomb", "Ransomware", "Rootkit", "Spyware", "Trojan", "Virus", "Worm"]
   },
@@ -1799,6 +2341,7 @@
         "setting": "neutral",
         "stem": "A facility team wants to stop unauthorized visitors from slipping into a restricted wing right behind a badged employee. Which physical barrier enforces single-person passage for each badge authentication?",
         "enemies": [],
+        "ref_label": "NIST SP 800-116 Rev. 1 — Section on authentication in context (perimeter access points)",
         "answers": [
           {
             "id": "A",
@@ -1839,6 +2382,7 @@
         "setting": "neutral",
         "stem": "An attacker walks past employees outside a corporate garage with a hidden handheld scanner that silently captures data from their contactless access tags. Which physical attack is taking place?",
         "enemies": [],
+        "ref_label": "NIST CSRC Glossary: skimming (source NIST SP 800-98) — Glossary entry",
         "answers": [
           {
             "id": "A",
@@ -1912,6 +2456,7 @@
         "setting": "neutral",
         "stem": "A public web server drops new customer sessions because forged three-way handshake requests exhaust its half-open connection table. Which defense avoids allocating connection state before the handshake finishes?",
         "enemies": [],
+        "ref_label": "RFC 4987 TCP SYN Flooding Attacks and Common Mitigations — Section 3.6 SYN Cookies",
         "answers": [
           {
             "id": "A",
@@ -1952,6 +2497,7 @@
         "setting": "neutral",
         "stem": "A security team blocks known command servers on a firewall, yet an infected host keeps reaching newly calculated hostnames each day without any hardcoded address list. Which mechanism lets the malware compute fresh destinations?",
         "enemies": [],
+        "ref_label": "RFC 9424 Indicators of Compromise (IoCs) and Their Role in Attack Defence — Section 2 Terminology",
         "answers": [
           {
             "id": "A",
@@ -1981,6 +2527,112 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Attack",
+        "Mechanism",
+        "Primary Defense"
+      ],
+      "rows": [
+        [
+          "TCP SYN Flood",
+          "Fills backlog with half-open sessions",
+          "SYN cookies allocate no SYN-RECEIVED state"
+        ],
+        [
+          "Reflection / Amplification",
+          "Spoofs victim IP toward third-party reflectors",
+          "Upstream ingress filtering drops spoofed IPs"
+        ],
+        [
+          "ARP Cache Poisoning",
+          "Forges MAC-to-IP mappings on local LAN",
+          "Dynamic ARP Inspection (DAI) and TLS"
+        ],
+        [
+          "Evil Twin vs. Rogue AP",
+          "Fake SSID mimic vs. unauthorized wired AP",
+          "WIDS/WIPS monitoring and 802.1X NAC"
+        ],
+        [
+          "DNS Cache Poisoning / DGA",
+          "Corrupts resolver records / computes C2 domains",
+          "DNSSEC validation and DNS sinkholing"
+        ]
+      ],
+      "title": "Network Attacks and Primary Defenses"
+    },
+    "worked_example": {
+      "scenario": "A public web server drops customer connections under a flood of half-open TCP handshakes while an internal switch reports duplicate ARP replies.",
+      "steps": [
+        "Enable SYN cookies on the web server so half-open SYN-RECEIVED connections consume no memory table state.",
+        "Coordinate with the upstream provider to apply ingress filtering against spoofed source addresses.",
+        "Enable Dynamic ARP Inspection on local switches to block forged ARP replies used for on-path interception."
+      ],
+      "takeaway": "Stateless SYN cookies absorb handshake floods at the server, while link-layer inspection stops local ARP spoofing.",
+      "title": "Stopping a SYN Flood and Local On-Path Interception"
+    },
+    "key_takeaways": [
+      "SYN cookies defeat TCP SYN floods by allocating no connection state until the handshake completes.",
+      "Reflection amplification abuses spoofed victim source IPs; ingress filtering blocks forged packets.",
+      "ARP cache poisoning positions an on-path attacker between a workstation and its local gateway.",
+      "An evil twin mimics a legitimate Wi-Fi SSID; a rogue AP plugs an unauthorized radio into a wired port."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Sequence diagram showing an on-path ARP spoofing flow where an attacker sends forged ARP replies to both a workstation and gateway, then intercepts and relays traffic between them.",
+      "scene": {
+        "layout": "handshake",
+        "title": "On-Path Attack via ARP Cache Poisoning",
+        "caption": "Forged ARP replies redirect local LAN traffic through the attacker before reaching the gateway.",
+        "actors": [
+          {
+            "id": "host",
+            "label": "Workstation"
+          },
+          {
+            "id": "atk",
+            "label": "Attacker"
+          },
+          {
+            "id": "gw",
+            "label": "Gateway"
+          }
+        ],
+        "messages": [
+          {
+            "from": "atk",
+            "to": "host",
+            "label": "Forged ARP: GW = Atk MAC",
+            "style": "alert"
+          },
+          {
+            "from": "atk",
+            "to": "gw",
+            "label": "Forged ARP: Host = Atk MAC",
+            "style": "alert"
+          },
+          {
+            "from": "host",
+            "to": "atk",
+            "label": "Intercepted Traffic",
+            "style": "solid"
+          },
+          {
+            "from": "atk",
+            "to": "gw",
+            "label": "Relayed / Altered Data",
+            "style": "dashed"
+          },
+          {
+            "from": "gw",
+            "to": "atk",
+            "label": "Gateway Response",
+            "style": "solid"
+          }
+        ]
+      }
+    },
     "cover_terms": ["Application-layer exhaustion", "ARP spoofing / poisoning", "Cache poisoning", "Direct network (volumetric) flood", "DNS tunneling", "Domain generation algorithm (DGA)", "DGA", "Domain hijacking", "Email sender spoofing", "Evil twin", "IP address spoofing", "MAC address spoofing", "On-path", "Protocol downgrade", "Reflection / amplification", "Rogue access point", "Rogue DHCP server", "Sniffing", "SYN flood"]
   },
   {
@@ -2015,6 +2667,7 @@
         "setting": "neutral",
         "stem": "An attacker researches a company's chief financial officer and sends a tailored email lure designed to steal access to confidential merger records. Which targeted social engineering attack is occurring?",
         "enemies": [],
+        "ref_label": "NIST SP 800-83 Rev. 1 — Section 2.3",
         "answers": [
           {
             "id": "A",
@@ -2055,6 +2708,7 @@
         "setting": "neutral",
         "stem": "An intruder pastes a counterfeit barcode sticker over a parking-payment sign in a campus garage so drivers who scan it land on a credential-harvesting site. Which social engineering attack is this?",
         "enemies": [],
+        "ref_label": "MITRE ATT&CK (Mobile) T1660 Phishing — Technique description",
         "answers": [
           {
             "id": "A",
@@ -2084,6 +2738,62 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Technique",
+        "Delivery Channel",
+        "Target / Distinguishing Clue"
+      ],
+      "rows": [
+        [
+          "Phishing",
+          "Email or fake website",
+          "Broad audience; masquerades as a trusted brand"
+        ],
+        [
+          "Spear Phishing",
+          "Targeted email",
+          "Tailored to a specific person, group, or industry"
+        ],
+        [
+          "Whaling",
+          "Targeted email",
+          "Aimed at senior executives with high-value access"
+        ],
+        [
+          "Smishing / Vishing",
+          "SMS text / Voice call",
+          "Uses mobile messaging or phone calls instead of email"
+        ],
+        [
+          "Quishing",
+          "QR code (digital or sticker)",
+          "Redirects scanners to a credential-harvesting site"
+        ],
+        [
+          "Impersonation / Deepfake",
+          "In-person, voice, or video",
+          "Poses as trusted staff, often using synthetic media"
+        ]
+      ],
+      "title": "Social Engineering Techniques by Channel and Target"
+    },
+    "worked_example": {
+      "scenario": "A finance officer receives a tailored email from the CEO requesting an urgent vendor wire, followed by a synthetic voice call urging immediate approval.",
+      "steps": [
+        "Recognize the executive-focused email lure as whaling and the synthetic voice call as a deepfake vishing follow-up.",
+        "Refuse to act on urgency cues or contact numbers supplied inside the email.",
+        "Verify the request using an out-of-band callback to the executive's known internal directory number."
+      ],
+      "takeaway": "Independent out-of-band verification defeats both executive whaling emails and realistic deepfake voice calls.",
+      "title": "Defeating a Combined Whaling and Deepfake Wire Fraud"
+    },
+    "key_takeaways": [
+      "Match the channel first: email (phishing), SMS (smishing), voice (vishing), and QR code (quishing).",
+      "Spear phishing targets a specific group; whaling narrows spear phishing to senior executives.",
+      "Deepfakes use multimodal AI models to fabricate realistic audio, video, or photorealistic images.",
+      "Verify high-impact requests out of band through trusted directories rather than replying to the lure."
+    ],
     "cover_terms": ["Deepfake", "Phishing", "Quishing", "Smishing", "Spear phishing", "Vishing", "Whaling"]
   },
   {
@@ -2105,10 +2815,10 @@
       "T2.5-041",
       "T2.5-042"
     ],
-    "summary": "Indicators of compromise are clues that show a system or account may be under attack. They range from file hashes and network addresses to unusual host, log, and login behavior. Analysts track these signs together because attackers can alter simple indicators quickly.",
-    "how_it_works": "File hashes match exact binary files, yet an attacker can change a hash with a trivial edit or recompile. Switching IP addresses or registering new domains takes more effort. Host signs include masquerading processes, modified file system artifacts, encoded plaintext strings, and spikes in resource consumption. Attackers also alter file timestamps or delete logs to hide their activity. Account clues include forced lockouts, excessive concurrent sessions, and logins from distant places within impossible travel times.",
-    "on_the_job": "A responder checks an alert about high processor load on an internal web server. A running task mimics a system service name, and its binary shows altered dates matching older folder files. Identity logs also reveal two distant sign-ins minutes apart, confirming an active breach.",
-    "how_the_exam_asks": "Questions present a short log excerpt or host finding and ask which indicator fits the evidence. File dates set to mimic neighboring files indicate timestamp tampering, while rapid logins from distant cities signal impossible travel. Distractors often confuse network indicators like domains with host or identity signs.",
+    "summary": "Indicators of compromise are clues that show a system or account may be under attack. They span the Pyramid of Pain from easily changed file hashes and network addresses to host artifacts, timestomping evasion, and account anomalies. Analysts track these signs together because attackers can alter low-level indicators quickly.",
+    "how_it_works": "The Pyramid of Pain ranks indicators by how hard they are for an adversary to change. At the bottom, file hashes match exact binary files, yet an attacker can change a hash with a trivial edit or recompile. Switching IP addresses or registering new domain names takes slightly more effort, while changing host artifacts, custom tools, and tactics, techniques, and procedures (TTPs) causes the greatest disruption. Host indicators include masquerading processes that mimic legitimate names, modified file system artifacts, encoded strings, and spikes in resource consumption. Attackers also use timestomping to modify a file's timestamps (modify, access, create, and change times) so a dropped binary mimics older legitimate files in the same folder, and they delete event logs to erase traces. Account indicators include forced lockouts, excessive concurrent sessions, and impossible travel when sign-ins occur from distant locations faster than physical travel allows.",
+    "on_the_job": "MSgt Rush checks an alert about high processor load on an internal web server. A running task mimics a system service name, and file metadata reveals timestomping because the newly dropped binary carries older dates matching neighboring operating files. Identity logs also reveal impossible travel from two distant cities minutes apart, confirming an active breach.",
+    "how_the_exam_asks": "Questions present a short log excerpt or host finding and ask which indicator or evasion technique fits the evidence. Altering file create and modify dates to blend in with neighboring folder files points directly to timestomping, while rapid sign-ins from distant cities signal impossible travel. Questions on the Pyramid of Pain test why blocking file hashes is easy to evade compared to detecting adversary behaviors and TTPs.",
     "guided_questions": [
       {
         "id": "S20041",
@@ -2122,6 +2832,7 @@
         "setting": "neutral",
         "stem": "During triage on a compromised server, a responder finds a newly dropped binary whose created and modified dates match legitimate operating files in the same folder. Which evasion activity produced this artifact?",
         "enemies": [],
+        "ref_label": "MITRE ATT&CK T1070.006 Indicator Removal: Timestomp — Technique description",
         "answers": [
           {
             "id": "A",
@@ -2162,6 +2873,7 @@
         "setting": "neutral",
         "stem": "A security team blocks a recurring malware family using file checksum rules, yet fresh copies evade the control within hours. What explains the weakness of this indicator?",
         "enemies": [],
+        "ref_label": "RFC 9424 Indicators of Compromise (IoCs) and Their Role in Attack Defence — Section 3.1 IoC Types and the Pyramid of Pain",
         "answers": [
           {
             "id": "A",
@@ -2191,6 +2903,104 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Indicator Tier",
+        "Adversary Cost to Change",
+        "Example Observable"
+      ],
+      "rows": [
+        [
+          "Hash Values",
+          "Trivial",
+          "SHA-256 changed by a single-byte edit or recompile"
+        ],
+        [
+          "IP Addresses",
+          "Easy",
+          "Rotating cloud hosts or proxy exit addresses"
+        ],
+        [
+          "Domain Names",
+          "Simple",
+          "Registering new C2 domains or using DGA"
+        ],
+        [
+          "Host & Network Artifacts",
+          "Annoying",
+          "Masquerading service names, timestomping, log clearing"
+        ],
+        [
+          "Tools & TTPs",
+          "Challenging / Tough",
+          "Custom loaders, credential dumping, impossible travel behavior"
+        ]
+      ],
+      "title": "Pyramid of Pain IoC Tiers and Host/Identity Clues"
+    },
+    "worked_example": {
+      "scenario": "An airman triages a web server alert and notices a binary named svchost-helper with a 2022 creation date inside a system folder alongside two logins from different continents ten minutes apart.",
+      "steps": [
+        "Compare the binary's standard timestamps against file-system journal entries to confirm timestomping.",
+        "Flag the deceptive process name as masquerading rather than a genuine operating service.",
+        "Correlate the ten-minute cross-continent login gap as impossible travel and revoke the compromised account's sessions."
+      ],
+      "takeaway": "Combining host evasion clues like timestomping with identity anomalies like impossible travel confirms compromise even when hashes change.",
+      "title": "Spotting Timestomping and Impossible Travel Together"
+    },
+    "key_takeaways": [
+      "Timestomping alters file modify, access, create, and change (MACB) dates to mimic legitimate folder files.",
+      "File hashes sit at the bottom of the Pyramid of Pain because trivial edits or recompiles create new hashes.",
+      "Masquerading disguises an object's name or location; indicator removal deletes logs or tampers with timestamps.",
+      "Impossible travel flags logins from distant locations faster than a person could physically move between them."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Six-layer Pyramid of Pain diagram stacked from Tough TTPs at the top down through Tools, Host and Network Artifacts, Domain Names, IP Addresses, to Trivial Hash Values at the bottom.",
+      "scene": {
+        "layout": "layers",
+        "title": "Pyramid of Pain: Adversary Cost to Change IoCs",
+        "caption": "Higher layers force adversaries to rebuild behavior rather than making trivial edits.",
+        "layers": [
+          {
+            "badge": "Tough",
+            "label": "TTPs (Tactics, Techniques, Procedures)",
+            "detail": "Behavior detections force full playbook rewrite",
+            "tone": "bad"
+          },
+          {
+            "badge": "Hard",
+            "label": "Tools",
+            "detail": "Custom malware, loaders, and exploit kits",
+            "tone": "warn"
+          },
+          {
+            "badge": "Annoying",
+            "label": "Host & Network Artifacts",
+            "detail": "Registry keys, timestomping, masquerading",
+            "tone": "violet"
+          },
+          {
+            "badge": "Simple",
+            "label": "Domain Names",
+            "detail": "Registered C2 domains and DGA patterns",
+            "tone": "scholar"
+          },
+          {
+            "badge": "Easy",
+            "label": "IP Addresses",
+            "detail": "Swappable cloud relays and exit nodes",
+            "tone": "blue"
+          },
+          {
+            "badge": "Trivial",
+            "label": "Hash Values",
+            "detail": "Broken by one-byte edit or recompile",
+            "tone": "neutral"
+          }
+        ]
+      }
+    },
     "cover_terms": ["Account lockout", "Concurrent sessions", "Domain", "Excessive resource consumption", "File system artifacts", "Hash", "Impossible travel", "Internet Protocol (IP) address", "IP", "Log manipulation", "Malicious processes", "Plaintext strings", "Timestamp"]
   },
   {
@@ -2216,7 +3026,7 @@
       "T2.5-048"
     ],
     "summary": "Application attacks abuse flaws in how software handles user input, memory, sessions, and requests. Common classes include injection, buffer overflow, session replay, privilege escalation, request forgery, and directory traversal. Each flaw lets an attacker push software outside its intended limits.",
-    "how_it_works": "Injection occurs when software builds SQL, NoSQL, LDAP, XML, operating system, or code commands from unneutralized input. Cross-site scripting places unsafe input into web output, while XML external entity flaws resolve outside references and DLL injection loads code into processes. A buffer overflow writes past allocated memory to crash a host or run crafted code. Session replay reuses a stolen session identifier, and privilege escalation exploits a flaw to gain unauthorized permissions. Cross-site request forgery triggers unintended user actions, while server-side request forgery makes a server fetch an untrusted address. Directory traversal uses dot-dot-slash paths to escape a restricted folder.",
+    "how_it_works": "Injection flaws happen when software builds SQL, NoSQL, LDAP, XML, operating system, or code commands directly from unneutralized user input. Parameterized queries and strict input validation keep untrusted data separate from executable commands. Cross-site scripting (XSS) places unneutralized input into web page output so malicious scripts execute in a victim's browser; context-aware output encoding stops it. XML external entity (XXE) flaws let an XML parser resolve outside URIs, and DLL injection loads unauthorized libraries into a running process. A buffer overflow writes more data than an allocated memory buffer can hold, crashing the host or running crafted code. Session replay reuses a captured session identifier, while privilege escalation exploits a flaw to gain unauthorized permissions. Request forgery splits by who sends the forged call: cross-site request forgery (CSRF) tricks an authenticated user's browser into sending an unintended action, whereas server-side request forgery (SSRF) makes the backend web server fetch an untrusted URL. Directory traversal abuses dot-dot-slash path segments to escape a restricted folder and read sensitive server files.",
     "on_the_job": "A developer checks web logs for an internal file portal after an alert fires. Several requests hold dot-dot-slash segments trying to read configuration files outside the upload folder. Another request sends an internal metadata address to an image fetcher, showing an attempt at server-side request forgery.",
     "how_the_exam_asks": "Questions show an attack payload or describe how an application fails and ask which weakness fits. The right answer separates input-command flaws like SQL injection from path escapes like directory traversal and memory flaws like buffer overflow. Cross-site request forgery differs from server-side request forgery based on whether a browser or a web server sends the request.",
     "guided_questions": [
@@ -2232,6 +3042,7 @@
         "setting": "neutral",
         "stem": "A document portal accepts a report name in a query parameter without cleaning dot-dot-slash characters, letting callers read files outside the reports folder. Which attack exploits this flaw?",
         "enemies": [],
+        "ref_label": "CWE-22 Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') — Description",
         "answers": [
           {
             "id": "A",
@@ -2240,7 +3051,7 @@
           },
           {
             "id": "B",
-            "text": "Directory traversal",
+            "text": "Directory path traversal",
             "rationale": "Failing to neutralize special pathname elements lets a path resolve outside the restricted folder."
           },
           {
@@ -2272,6 +3083,7 @@
         "setting": "neutral",
         "stem": "An invoice preview service takes a remote image link from a client submission and fetches the target resource directly from the backend host. Which attack abuses this behavior to reach internal services?",
         "enemies": [],
+        "ref_label": "CWE-918 Server-Side Request Forgery (SSRF) — Description",
         "answers": [
           {
             "id": "A",
@@ -2301,6 +3113,97 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Attack",
+        "Target & Mechanism",
+        "Primary Defense"
+      ],
+      "rows": [
+        [
+          "SQL Injection",
+          "Database; unneutralized input alters query logic",
+          "Parameterized queries / prepared statements"
+        ],
+        [
+          "Cross-Site Scripting (XSS)",
+          "Victim browser; unsafe input rendered in HTML",
+          "Context-aware output encoding and CSP"
+        ],
+        [
+          "CSRF",
+          "Authenticated browser tricked into unintended action",
+          "Anti-CSRF tokens and SameSite cookies"
+        ],
+        [
+          "SSRF",
+          "Backend server tricked into fetching internal URL",
+          "URL allowlists and block internal metadata IPs"
+        ],
+        [
+          "Directory Traversal",
+          "File system; ../ segments escape restricted folder",
+          "Canonicalize paths and enforce allowlisted roots"
+        ],
+        [
+          "Buffer Overflow",
+          "Process memory; input exceeds allocated buffer",
+          "Bounds checking and memory-safe languages"
+        ]
+      ],
+      "title": "Common Application Attacks and Primary Controls"
+    },
+    "worked_example": {
+      "scenario": "Web logs for an internal invoice portal show query strings containing SQL syntax, dot-dot-slash filenames, and an internal metadata URL passed to an image previewer.",
+      "steps": [
+        "Replace string-concatenated database queries with parameterized statements so user input cannot alter SQL commands.",
+        "Restrict report downloads to an allowlisted directory after canonicalizing filenames to stop directory traversal.",
+        "Block private and link-local destination ranges on the backend image fetcher and allowlist approved external hosts to stop SSRF."
+      ],
+      "takeaway": "Separating untrusted input from commands, file paths, and backend URL fetches closes the core application attack classes.",
+      "title": "Stopping SQLi, Directory Traversal, and SSRF on a Web Portal"
+    },
+    "key_takeaways": [
+      "SQL injection targets the database; XSS executes in the victim's browser.",
+      "CSRF abuses an authenticated user's browser; SSRF abuses the backend web server's network reach.",
+      "Directory traversal uses dot-dot-slash sequences to escape a restricted folder boundary.",
+      "Input validation, parameterized queries, output encoding, and bounds checking prevent most application flaws."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Four-step application defense flow showing untrusted input passing through allowlist validation, parameterized SQL queries or HTML output encoding, and safe execution without SQLi or XSS.",
+      "scene": {
+        "layout": "flow",
+        "title": "Defending Against SQLi & XSS with Input Controls",
+        "caption": "Validate untrusted input at entry, then bind parameters for SQL and encode output for HTML.",
+        "steps": [
+          {
+            "badge": "1. Entry",
+            "label": "Untrusted Input",
+            "sub": "Forms, URLs, headers",
+            "tone": "bad"
+          },
+          {
+            "badge": "2. Filter",
+            "label": "Input Validation",
+            "sub": "Allowlist type & length",
+            "tone": "warn"
+          },
+          {
+            "badge": "3. Isolate",
+            "label": "Bind or Encode",
+            "sub": "Prepared SQL / HTML encode",
+            "tone": "blue"
+          },
+          {
+            "badge": "4. Safe",
+            "label": "Safe Execution",
+            "sub": "Data never runs as code",
+            "tone": "good"
+          }
+        ]
+      }
+    },
     "cover_terms": ["Buffer overflow", "Code injection", "Cross-site request forgery (CSRF)", "CSRF", "Cross-site scripting (XSS)", "XSS", "Directory traversal", "DLL / process injection", "LDAP injection", "NoSQL injection", "OS command injection", "Privilege escalation", "Replay", "Server-side request forgery (SSRF)", "SSRF", "SQL injection", "XML external entity (XXE)", "XXE", "XML injection"]
   },
   {
@@ -2335,6 +3238,7 @@
         "setting": "neutral",
         "stem": "Authentication logs show an intruder trying one popular passphrase across two hundred employee accounts so no individual lockout threshold triggers. Which credential attack matches this pattern?",
         "enemies": [],
+        "ref_label": "MITRE ATT&CK T1110.003 Brute Force: Password Spraying — Technique description",
         "answers": [
           {
             "id": "A",
@@ -2353,7 +3257,7 @@
           },
           {
             "id": "D",
-            "text": "Password spraying",
+            "text": "Low-volume password spraying",
             "rationale": "Testing a small set of common passwords across many accounts acquires access while avoiding per-account lockouts."
           }
         ],
@@ -2375,6 +3279,7 @@
         "setting": "neutral",
         "stem": "After malware runs on a corporate laptop, an attacker opens the victim's cloud mailbox from another computer without facing a second-factor challenge. Which factor-bypass method explains how the attacker entered?",
         "enemies": [],
+        "ref_label": "ATT&CK T1550.004 Use Alternate Authentication Material: Web Session Cookie — Technique description",
         "answers": [
           {
             "id": "A",
@@ -2403,6 +3308,62 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Technique",
+        "How It Works",
+        "Primary Detection / Mitigation"
+      ],
+      "rows": [
+        [
+          "Brute Force",
+          "Tries many passwords against one account",
+          "Account lockout and strong password hashing"
+        ],
+        [
+          "Password Spraying",
+          "Tries a few common passwords across many accounts",
+          "Monitor single-source failures across accounts"
+        ],
+        [
+          "User Enumeration",
+          "Distinguishes valid usernames via login errors",
+          "Return generic login error messages"
+        ],
+        [
+          "MFA Fatigue",
+          "Bombards user with repeated push prompts",
+          "Number matching and rate-limited pushes"
+        ],
+        [
+          "SIM Swapping",
+          "Transfers victim phone number to attacker SIM",
+          "Replace SMS codes with FIDO2 or app authenticators"
+        ],
+        [
+          "Session Cookie Theft",
+          "Replays stolen authenticated browser cookie",
+          "Short session lifetimes, HttpOnly, token binding"
+        ]
+      ],
+      "title": "Credential Attacks and MFA Bypass Techniques"
+    },
+    "worked_example": {
+      "scenario": "An identity analyst sees one failed login across forty accounts from 198.51.100.24 within five minutes, followed later by an active mailbox session appearing from a new host without an MFA prompt.",
+      "steps": [
+        "Recognize the wide, low-volume failed-login burst with zero lockouts as password spraying and block the source.",
+        "Recognize the no-MFA mailbox entry from a second host as web session cookie theft rather than SIM swapping or push fatigue.",
+        "Revoke all active session tokens for the affected user, reset the password, and scan the original laptop for malware."
+      ],
+      "takeaway": "Password spraying evades per-account lockouts, while stolen session cookies bypass MFA because authentication already happened.",
+      "title": "Detecting Password Spraying and Session Cookie Replay"
+    },
+    "key_takeaways": [
+      "Password spraying tests one or a few common passwords across many accounts to avoid lockouts.",
+      "User enumeration abuses observable differences in failed-login responses to discover valid accounts.",
+      "MFA fatigue floods push notifications; SIM swapping hijacks SMS numbers; AiTM proxies relay live logins.",
+      "Web session cookie theft skips second-factor prompts because the captured session is already authenticated."
     ],
     "cover_terms": ["Adversary-in-the-middle phishing proxy", "Brute force", "MFA fatigue (push bombing)", "Password spraying", "Session cookie / token theft", "SIM swapping", "User enumeration"]
   },
@@ -2437,6 +3398,7 @@
         "setting": "neutral",
         "stem": "Before a fraud detector is built, an attacker slips mislabeled records into the historical dataset so future fraudulent transactions get approved. Which attack targets this stage of the machine learning lifecycle?",
         "enemies": [],
+        "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Section 2.1.1 Stages of learning, training-time attacks",
         "answers": [
           {
             "id": "A",
@@ -2477,6 +3439,7 @@
         "setting": "neutral",
         "stem": "A red-team tester crafts a role-play conversation that persuades a generative assistant to ignore its refusal policies and output restricted instructions. Which direct prompting threat does this test demonstrate?",
         "enemies": [],
+        "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Glossary, jailbreak",
         "answers": [
           {
             "id": "A",
@@ -2538,6 +3501,7 @@
         "setting": "neutral",
         "stem": "A legal research assistant summarizes a contract and invents three nonexistent court rulings in an authoritative tone that misleads reviewers. Which generative model risk does this behavior illustrate?",
         "enemies": [],
+        "ref_label": "NIST AI 600-1 AI RMF: Generative Artificial Intelligence Profile — Section 2 Overview of risks unique to or exacerbated by GAI, item 2 Confabulation",
         "answers": [
           {
             "id": "A",
@@ -2578,6 +3542,7 @@
         "setting": "neutral",
         "stem": "Auditors evaluating an automated lending platform require clear documentation showing how internal weights and decision paths produce each credit score. Which trustworthiness characteristic meets this requirement?",
         "enemies": [],
+        "ref_label": "NIST AI 100-1 Artificial Intelligence Risk Management Framework (AI RMF 1.0) — Section 3.5 Explainable and interpretable",
         "answers": [
           {
             "id": "A",
