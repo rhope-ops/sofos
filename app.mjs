@@ -150,6 +150,9 @@ async function renderRoute(screen, params) {
     try { activeCleanup(); } catch { /* ignore cleanup errors */ }
     activeCleanup = null;
   }
+  // A dialog left open (for example Submit exam when the timer ends) must not stay over the next screen.
+  const dlg = globalThis.document.getElementById('dialog');
+  if (dlg?.open) dlg.close();
   const ctx = buildScreenContext(params);
   try {
     const cleanup = await dispatchScreen(main, screen, ctx);
@@ -167,7 +170,8 @@ async function renderRoute(screen, params) {
     panel.append(h2, p);
     main.appendChild(panel);
   }
-  main.focus?.();
+  globalThis.scrollTo?.(0, 0);
+  main.focus?.({ preventScroll: true });
 }
 
 /** Dispatch a screen name to its corresponding ES module export per wave contracts. */

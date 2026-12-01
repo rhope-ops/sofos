@@ -49,21 +49,40 @@ function buildGuidedQuestionCard(item, index) {
   }
 
   const feedback = el('div', 'sofos-feedback');
+  feedback.setAttribute('role', 'status');
+  feedback.tabIndex = -1;
   const pres = presentItem(item, `guided-${item.id}`);
   const optsWrap = el('div', 'sofos-options');
 
-  for (const ans of pres.answers || []) {
-    const btn = el('button', 'sofos-option-btn', ans.text);
+  const answers = pres.answers || [];
+  const buttons = [];
+  answers.forEach((ans, i) => {
+    const btn = el('button', 'sofos-option-btn');
     btn.type = 'button';
+    const letter = el('span', 'letter sofos-opt-num', String.fromCharCode(65 + i));
+    btn.append(letter, el('span', 'answer-text sofos-opt-text', ans.text));
     btn.addEventListener('click', () => {
       const res = scoreGuidedQuestion(item, ans.id);
+      // Lock the options and mark the key and the wrong pick, as in a study quiz.
+      answers.forEach((other, j) => {
+        const b = buttons[j];
+        b.disabled = true;
+        const isKey = scoreGuidedQuestion(item, other.id).correct;
+        const isWrongPick = other.id === ans.id && !res.correct;
+        b.classList.toggle('is-correct', isKey);
+        b.classList.toggle('is-wrong', isWrongPick);
+        b.querySelector('.letter').textContent = isKey ? '\u2713' : (isWrongPick ? '\u2715' : String.fromCharCode(65 + j));
+      });
       feedback.innerHTML = '';
       feedback.className = res.correct ? 'sofos-feedback is-correct' : 'sofos-feedback is-wrong';
       feedback.appendChild(el('strong', '', res.correct ? 'Correct. ' : 'Not quite. '));
       feedback.appendChild(el('span', '', ans.rationale || 'Review the guide section above.'));
+      // The options are now disabled, so keep keyboard focus on the result.
+      feedback.focus({ preventScroll: true });
     });
+    buttons.push(btn);
     optsWrap.appendChild(btn);
-  }
+  });
   card.appendChild(optsWrap);
   card.appendChild(feedback);
   return card;

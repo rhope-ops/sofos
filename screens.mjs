@@ -6,11 +6,12 @@
 
 import { state, setState } from './app-state.mjs';
 import { getSettings, saveSettings, applyTheme } from './settings.mjs';
-import { recordStat, saveSession, clearSession, exportAllState, importAllState, isCardSaved, toggleSavedCard } from './storage.mjs';
+import { recordStat, loadStats, saveSession, clearSession, exportAllState, importAllState, isCardSaved, toggleSavedCard } from './storage.mjs';
 import { toggleFlag, isFlagged, getFlagDetail, saveFlagDetail, clearFlagDetail } from './flags.mjs';
 import { navigate } from './nav.mjs';
 import { downloadDiagnostics } from './diagnostics.mjs';
-import { computeReadiness } from './readiness.mjs';
+import { computeReadiness, MIN_ATTEMPTS } from './readiness.mjs';
+import { scoreTone, shine } from './analytics.mjs';
 import { computeHint } from './engine.mjs';
 import { presentItem } from './presentation.mjs';
 import { getCurrentQuizItem, advanceQuizHint, submitQuizAnswer, moveQuizIndex, finishQuizSession } from './session.mjs';
@@ -18,7 +19,12 @@ import { installStudyKeys } from './study-ui.mjs';
 import { renderPbq } from './pbq.mjs';
 import { renderExhibit } from './exhibit.mjs';
 import { createTelemetrySession } from './telemetry.mjs';
-import { el } from './setup-ui.mjs';
+import { el, arrowButton, ARROW_BACK, ARROW_NEXT, confirmDialog } from './setup-ui.mjs';
+
+// Hub figure tone for each scoreTone class (the tones the block-figures row understands).
+const ACCURACY_TONES = { 'score-gold': 'gold', 'correct-label': 'good', 'incorrect-label': 'bad', muted: '' };
+// Domain names the "Weak or new" line shows before it writes "and N more".
+const NAMED_DOMAINS = 3;
 
 let activeKeyCleanup = null;
 let activeQuizTelemetry = null;
@@ -74,7 +80,6 @@ export function renderWelcomeScreen(container) {
   sec.appendChild(hero);
 
   const form = el('div', 'panel welcome-form');
-  form.dataset.tone = 'blue';
   const field = el('div', 'field');
   const lbl = el('label', '', 'Nickname ');
   lbl.htmlFor = 'sofos-nickname';
@@ -114,17 +119,22 @@ export function renderWelcomeScreen(container) {
 }
 
 /**
- * Render the Hub dashboard with Overall Readiness (Attempts, Standard Bank, Exam Bank,
- * Domains + bottom-right "Mode →" button) and Domain Readiness Breakdown.
+ * Render the Hub dashboard, laid out like the reference block card: Overall Readiness with the bank facts
+ * (Standard Bank, Exam Bank, Domains), the player facts (Seen, Accuracy, Attempts), the "Weak or new"
+ * domains line and the bottom-right Mode button; then the Domain Readiness Breakdown bars.
+ * Stats are read from storage on every render, so answers given since boot show at once.
  * @param {HTMLElement} container Root screen container.
  */
 export function renderHomeScreen(container) {
   clearStudyKeys();
   container.innerHTML = '';
-  const readiness = computeReadiness(state.stats || {}, state.manifest || {});
+  const stats = loadStats();
+  setState({ stats });
+  const readiness = computeReadiness(stats, state.manifest || {});
   const counts = countBankTotals(state.manifest);
   const nickname = state.nickname || getSettings().nickname || '';
   const hasOpenSession = Boolean(state.session && !state.session.summary && state.session.items?.length);
+  const history = readiness.totalAttempts > 0;
   const sec = el('section', 'sofos-screen sofos-home-screen');
 
   const head = el('div', 'page-head');
@@ -140,6 +150,7 @@ export function renderHomeScreen(container) {
     info.appendChild(el('p', 'muted', `Question ${(state.session.index || 0) + 1} of ${state.session.items.length} saved on this device.`));
     const resumeBtn = el('button', 'primary', 'Resume');
     resumeBtn.type = 'button';
+    resumeBtn.id = 'resume';
     resumeBtn.addEventListener('click', () => navigate('quiz'));
     resumePanel.append(info, resumeBtn);
     sec.appendChild(resumePanel);
@@ -153,15 +164,36 @@ export function renderHomeScreen(container) {
   summaryPanel.appendChild(sumHead);
 
   const figures = el('dl', 'block-figures');
-  figures.appendChild(figureItem('Attempts', readiness.totalAttempts));
   figures.appendChild(figureItem('Standard Bank', counts.learning || '—', 'blue'));
   figures.appendChild(figureItem('Exam Bank', counts.test || '—', 'violet'));
-  figures.appendChild(figureItem('Domains', '5', 'scholar'));
+  figures.appendChild(figureItem('Domains', readiness.domains.length || '—', 'scholar'));
   summaryPanel.appendChild(figures);
 
+  // Player facts, as the reference readiness figures: Seen N of T, then Accuracy (toned after MIN_ATTEMPTS answers).
+  const mine = el('dl', 'block-figures readiness-figures');
+  const seen = figureItem('Seen', '');
+  seen.querySelector('dd').append(String(readiness.uniqueSeen), el('small', '', ` of ${readiness.totalItems}`));
+  mine.appendChild(seen);
+  const accTone = history && readiness.totalAttempts >= MIN_ATTEMPTS ? ACCURACY_TONES[scoreTone(readiness.accuracy)] : '';
+  const acc = figureItem('Accuracy', history ? '' : 'Unknown', accTone);
+  if (history) acc.querySelector('dd').innerHTML = shine(`${Math.round(readiness.accuracy * 100)}%`);
+  mine.appendChild(acc);
+  if (history) mine.appendChild(figureItem('Attempts', readiness.totalAttempts));
+  const facts = el('div', 'readiness');
+  facts.appendChild(mine);
+  summaryPanel.appendChild(facts);
+
+  const nextLine = el('p', 'readiness-next');
+  nextLine.appendChild(el('span', 'label', readiness.fallback ? 'Lowest' : 'Weak or new'));
+  const shown = readiness.targets.slice(0, Math.max(NAMED_DOMAINS, readiness.targets.filter((d) => d.attempts > 0).length));
+  const more = readiness.targets.length - shown.length;
+  nextLine.append(` ${history
+    ? `${shown.map((d) => d.name).join(', ')}${more > 0 ? ` and ${more} more` : ''}`
+    : 'Take at least one quiz first'}`);
+  if (!history || shown.length) facts.appendChild(nextLine);
+
   const hubActions = el('div', 'block-actions');
-  const modeBtn = el('button', 'primary', 'Mode →');
-  modeBtn.type = 'button';
+  const modeBtn = arrowButton('primary', 'Mode');
   modeBtn.addEventListener('click', () => navigate('mode'));
   hubActions.appendChild(modeBtn);
   summaryPanel.appendChild(hubActions);
@@ -173,23 +205,33 @@ export function renderHomeScreen(container) {
   domHead.appendChild(el('span', 'num', 'SY0-801 Blueprint'));
   domHead.appendChild(el('h2', 'sofos-h2', 'Domain Readiness Breakdown'));
   domBox.appendChild(domHead);
+  domBox.appendChild(el('p', 'label', 'All sessions on this device · tag = exam weight'));
 
+  // One bar row per domain, as the reference unitBarsHtml: name, weight tag, accuracy bar, toned score, screen-reader line.
   const bars = el('div', 'bars');
   for (const d of readiness.domains) {
-    const pct = Math.round(d.weight * 100);
+    const ratio = d.attempts > 0 ? d.scoreBp / 10000 : null;
     const row = el('div', 'barrow');
+    row.dataset.domain = d.id;
     const nameWrap = el('span', 'bar-name');
     nameWrap.appendChild(el('span', 'unit-number', d.code));
     nameWrap.appendChild(el('span', 'bar-title', d.name));
     const tagWrap = el('span', 'bar-tag');
-    tagWrap.appendChild(el('span', 'tag', `${pct}%`));
+    tagWrap.appendChild(el('span', 'tag', `${Math.round(d.weight * 100)}%`));
+    tagWrap.setAttribute('aria-hidden', 'true');
     const track = el('span', 'b');
     track.setAttribute('aria-hidden', 'true');
     const fill = document.createElement('i');
-    fill.style.width = `${Math.min(100, Math.max(0, d.accuracyPct))}%`;
+    fill.style.width = `${ratio === null ? 0 : Math.min(100, Math.max(0, ratio * 100)).toFixed(1)}%`;
     track.appendChild(fill);
-    const score = el('span', 'mono', d.attempts > 0 ? `${d.accuracyPct}%` : '—');
-    row.append(nameWrap, tagWrap, track, score);
+    const score = el('span', `mono ${d.attempts >= MIN_ATTEMPTS ? scoreTone(ratio) : 'muted'}`);
+    score.setAttribute('aria-hidden', 'true');
+    if (ratio === null) score.textContent = '—';
+    else score.innerHTML = shine(`${d.accuracyPct}%`);
+    const sr = el('span', 'sr-only', `${Math.round(d.weight * 100)}% of the exam. ${ratio === null
+      ? 'Not attempted.'
+      : `${d.accuracyPct}% accuracy over ${d.attempts} ${d.attempts === 1 ? 'answer' : 'answers'}; ${d.uniqueSeen} of ${d.totalItems} questions seen.`}`);
+    row.append(nameWrap, tagWrap, track, score, sr);
     bars.appendChild(row);
   }
   domBox.appendChild(bars);
@@ -200,8 +242,8 @@ export function renderHomeScreen(container) {
 
 /**
  * Render the Mode selection screen matching ICF Companion's Mode Hub:
- * 3 clickable study tiles (Quiz, Flashcards, Glossary) + full-width Scholar,
- * Exam, and Adaptive Exam entry panels.
+ * 3 clickable study tiles (Quiz, Flashcards, Glossary), then "Or"-separated
+ * Scholar, Exam and Adaptive Exam entry cards.
  * @param {HTMLElement} container Root screen container.
  */
 export function renderModeScreen(container) {
@@ -220,6 +262,8 @@ export function renderModeScreen(container) {
     { id: 'glossary', key: 'glossary', title: 'Glossary', tone: 'scholar', desc: 'Terms and their sources.' },
   ];
   const grid = el('div', 'type-grid');
+  grid.setAttribute('role', 'group');
+  grid.setAttribute('aria-label', 'Study type');
   for (const t of tiles) {
     const btn = el('button', 'card');
     btn.type = 'button';
@@ -233,21 +277,21 @@ export function renderModeScreen(container) {
   sec.appendChild(grid);
 
   const entries = [
-    { id: 'scholar', title: 'Scholar', tone: 'scholar', desc: 'Go deeper with interactive lessons.', cta: 'Open Scholar →', divider: '' },
-    { id: 'exam-setup', title: 'Exam', tone: 'violet', desc: 'Prove your mastery of the material.', cta: 'Take Exam →', divider: 'Assessment' },
-    { id: 'adaptive-setup', title: 'Adaptive Exam', tone: 'gold', desc: 'For the ultimate challenge.', cta: 'Take Adaptive Exam →', divider: '' },
+    { id: 'scholar', title: 'Scholar', tone: 'scholar', desc: 'Go deeper with interactive lessons.', cta: 'Open Scholar' },
+    { id: 'exam-setup', title: 'Exam', tone: 'violet', desc: 'Prove your mastery of the material.', cta: 'Take Exam' },
+    { id: 'adaptive-setup', title: 'Adaptive Exam', tone: 'gold', desc: 'For the ultimate challenge.', cta: 'Take Adaptive Exam' },
   ];
   for (const entry of entries) {
-    if (entry.divider) {
-      sec.appendChild(el('p', 'exam-divider', entry.divider));
-    }
-    const panel = el('section', 'panel exam-entry');
+    const divider = el('div', 'exam-divider');
+    divider.setAttribute('aria-hidden', 'true');
+    divider.appendChild(el('span', '', 'Or'));
+    sec.appendChild(divider);
+    const panel = el('section', 'card exam-entry');
     panel.dataset.tone = entry.tone;
     const textWrap = el('div', 'exam-entry-text');
     textWrap.appendChild(el('h2', '', entry.title));
     textWrap.appendChild(el('p', 'exam-entry-sub', entry.desc));
-    const btn = el('button', 'primary', entry.cta);
-    btn.type = 'button';
+    const btn = arrowButton('primary', entry.cta);
     btn.dataset.tone = entry.tone;
     btn.addEventListener('click', () => navigate(entry.id));
     panel.append(textWrap, btn);
@@ -260,8 +304,6 @@ export function renderModeScreen(container) {
 const ICON_STROKE = 'fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"';
 const SAVE_SVG = `<svg class="flag-ico" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="flag-cloth" d="M3.5 3.5h10l3 3v10h-13Z" ${ICON_STROKE}/><path class="save-slot" d="M6.5 3.5v3.5h6V3.5M6.5 16.5v-4.5h7v4.5" ${ICON_STROKE}/></svg>`;
 const FLAG_SVG = `<svg class="flag-ico" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="flag-cloth" d="M5 3.5 16 7.75 5 12Z" ${ICON_STROKE}/><path d="M5 2.5V17.5" ${ICON_STROKE}/></svg>`;
-const ICON_BACK = `<svg class="ico" width="14" height="14" viewBox="1 1 14 14" aria-hidden="true" focusable="false"><path d="M14.5 8H2M7.5 2.5 2 8l5.5 5.5" ${ICON_STROKE}/></svg>`;
-const ICON_NEXT = `<svg class="ico" width="14" height="14" viewBox="1 1 14 14" aria-hidden="true" focusable="false"><path d="M1.5 8H14M8.5 2.5 14 8l-5.5 5.5" ${ICON_STROKE}/></svg>`;
 
 let lastPositionedQuizKey = null;
 
@@ -449,7 +491,8 @@ function appendHighlightedStem(stemEl, text, terms) {
     .slice()
     .sort((a, b) => b.length - a.length)
     .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const re = new RegExp(`(${escaped.join('|')})`, 'gi');
+  // Whole words only: a term never lights up inside a longer word.
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])(${escaped.join('|')})(?![\\p{L}\\p{N}])`, 'giu');
   let matched = false;
   let lastIdx = 0;
   for (const m of text.matchAll(re)) {
@@ -624,7 +667,7 @@ function buildQuizControls(session, item, answered, callbacks) {
   } else {
     const backBtn = el('button', 'sofos-btn');
     backBtn.type = 'button';
-    backBtn.innerHTML = `<span class="lbl">${ICON_BACK}Back</span>`;
+    backBtn.innerHTML = `<span class="lbl">${ARROW_BACK}Back</span>`;
     backBtn.disabled = session.index === 0;
     backBtn.addEventListener('click', callbacks.onPrev);
     navRow.appendChild(backBtn);
@@ -633,7 +676,7 @@ function buildQuizControls(session, item, answered, callbacks) {
   const isLast = session.index >= session.items.length - 1;
   const nextBtn = el('button', 'primary sofos-btn sofos-btn-primary');
   nextBtn.type = 'button';
-  nextBtn.innerHTML = `<span class="lbl">${isLast ? 'Finish' : 'Next'}${ICON_NEXT}</span>`;
+  nextBtn.innerHTML = `<span class="lbl">${isLast ? 'Finish' : 'Next'}${ARROW_NEXT}</span>`;
   nextBtn.disabled = !answered;
   nextBtn.addEventListener('click', callbacks.onNext);
   navRow.appendChild(nextBtn);
@@ -845,12 +888,24 @@ export function renderQuizScreen(container) {
   const endBtn = el('button', 'small study-end', 'End Session');
   endBtn.type = 'button';
   endBtn.addEventListener('click', () => {
-    const summary = finishQuizSession(session);
-    activeQuizTelemetry?.flush?.();
-    activeQuizTelemetry = null;
-    clearSession();
-    setState({ session: { ...session, summary } });
-    navigate('results');
+    const end = () => {
+      const summary = finishQuizSession(session);
+      activeQuizTelemetry?.flush?.();
+      activeQuizTelemetry = null;
+      clearSession();
+      setState({ session: { ...session, summary } });
+      navigate('results');
+    };
+    // Ask first when questions are left; with none left the session ends at once.
+    const left = session.items.length - Object.keys(session.results || {}).length;
+    if (left > 0) {
+      confirmDialog({
+        title: 'End session',
+        text: `${left} ${left === 1 ? 'question is' : 'questions are'} not answered yet. Your answers so far count in Results.`,
+        action: 'End session',
+        onConfirm: end,
+      });
+    } else end();
   });
   const tryTag = el('span', 'tag', '1st Try');
   const metaWrap = el('div', 'meta');
@@ -931,7 +986,7 @@ export function renderResultsScreen(container) {
   const tag = el('span', 'tag', 'Study Quiz');
   tag.dataset.tone = 'blue';
   lbl.appendChild(tag);
-  head.append(lbl, el('h1', 'sofos-h1', 'Quiz Results'));
+  head.append(lbl, el('h1', 'sofos-h1', 'Results'));
   sec.appendChild(head);
 
   const stats = el('div', 'stats');

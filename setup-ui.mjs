@@ -1,6 +1,6 @@
 /**
  * Shared setup UI helpers for Sofos Study Quiz configuration.
- * Renders domain filters with SY0-801 weights as ICF .card.row items,
+ * Renders domain filters with SY0-801 weights as .card.row items,
  * D16 manual level range [minLevel, maxLevel] with autoLevel toggle,
  * and pool size selector pills.
  */
@@ -17,6 +17,33 @@ export function el(tag, className = '', text = '') {
     node.textContent = String(text);
   }
   return node;
+}
+
+const ARROW_STROKE = 'fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"';
+export const ARROW_BACK = `<svg class="ico" width="14" height="14" viewBox="1 1 14 14" aria-hidden="true" focusable="false"><path d="M14.5 8H2M7.5 2.5 2 8l5.5 5.5" ${ARROW_STROKE}/></svg>`;
+export const ARROW_NEXT = `<svg class="ico" width="14" height="14" viewBox="1 1 14 14" aria-hidden="true" focusable="false"><path d="M1.5 8H14M8.5 2.5 14 8l-5.5 5.5" ${ARROW_STROKE}/></svg>`;
+
+/**
+ * Build a button whose label carries an SVG arrow, as the reference design's nextLabel/backLabel do.
+ * @param {string} className Button classes.
+ * @param {string} text Plain label text (set as text, never as HTML).
+ * @param {'next'|'back'} dir Arrow direction: after the text for next, before it for back.
+ * @returns {HTMLButtonElement}
+ */
+export function arrowButton(className, text, dir = 'next') {
+  const btn = el('button', className);
+  btn.type = 'button';
+  const lbl = el('span', 'lbl');
+  const label = document.createTextNode(text);
+  if (dir === 'back') {
+    lbl.innerHTML = ARROW_BACK;
+    lbl.appendChild(label);
+  } else {
+    lbl.appendChild(label);
+    lbl.insertAdjacentHTML('beforeend', ARROW_NEXT);
+  }
+  btn.appendChild(lbl);
+  return btn;
 }
 
 /**
@@ -129,7 +156,7 @@ const POOL_KINDS = [
 ];
 
 /**
- * Render ICF-style connected segmented control for Weighted / Random / Smart pool selection.
+ * Render the connected segmented control for Weighted / Random / Smart pool selection.
  * @param {string} selectedKind Active kind ('weighted' | 'random' | 'smart').
  * @param {function(string): void} onChange Callback on kind change.
  * @returns {HTMLElement} Container with segmented control and live helper text.
@@ -164,7 +191,7 @@ export function buildPoolKindPicker(selectedKind, onChange) {
 }
 
 /**
- * Render ICF-style connected segmented quiz length selector (10, 20, 30, 50, All).
+ * Render the connected segmented quiz length selector (10, 20, 30, 50, All).
  * @param {number} selectedSize Active pool size (0 = All).
  * @param {function(number): void} onChange Callback on size change.
  * @returns {HTMLElement} Segmented control element.
@@ -198,4 +225,37 @@ export function buildPoolSizePicker(selectedSize, onChange) {
     seg.appendChild(btn);
   }
   return seg;
+}
+
+/**
+ * Ask before an action that loses work, with the reference design's confirm dialog: a small label over the title, one line of
+ * text, then the action (danger fill) and Close. Without <dialog> support the action runs after window.confirm.
+ * @param {{title:string, text:string, action:string, onConfirm:()=>void, label?:string}} opts Dialog content and the action.
+ * @returns {void}
+ */
+export function confirmDialog({ title, text, action, onConfirm, label = '' }) {
+  const dlg = typeof document !== 'undefined' ? document.getElementById('dialog') : null;
+  if (!dlg || typeof dlg.showModal !== 'function') {
+    if (typeof globalThis.confirm !== 'function' || globalThis.confirm(`${title}\n\n${text}`)) onConfirm();
+    return;
+  }
+  dlg.innerHTML = '';
+  delete dlg.dataset.tone;
+  const head = el('div', 'step-head dialog-head');
+  if (label) head.appendChild(el('span', 'num', label));
+  const h2 = el('h2', '', title);
+  h2.id = 'dialog-title';
+  head.appendChild(h2);
+  const actions = el('div', 'actions');
+  const go = el('button', 'danger fill', action);
+  go.type = 'button';
+  go.addEventListener('click', () => { dlg.close(); onConfirm(); });
+  const close = el('button', 'dialog-close', 'Close');
+  close.type = 'button';
+  close.addEventListener('click', () => dlg.close());
+  actions.append(go, close);
+  dlg.append(head, el('p', 'muted', text), actions);
+  dlg.showModal();
+  // First focus goes to Close, so one Enter or Space cannot run the destructive action.
+  close.focus();
 }

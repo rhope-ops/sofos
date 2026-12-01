@@ -4,6 +4,7 @@
  */
 
 import { setState, state } from './app-state.mjs';
+import { confirmDialog } from './setup-ui.mjs';
 
 const LIVE_EXAM_SCREENS = new Set(['exam', 'adaptive']);
 let routeListener = null;
@@ -18,24 +19,63 @@ export function getCurrentRoute() {
   return { screen: state.screen, params: { ...(state.params || {}) } };
 }
 
-/** Sync the document exam-lock attribute and primary nav active indicators. */
+// The header section each screen belongs to, as the reference design's SCREEN_OF: setup screens and Scholar sit under Mode,
+// the screens where study happens under Study, and every results screen under Results.
+const SECTION_OF = {
+  home: 'home',
+  mode: 'mode', 'quiz-setup': 'mode', 'exam-setup': 'mode', 'adaptive-setup': 'mode', cards: 'mode', scholar: 'mode', exam: 'mode', adaptive: 'mode',
+  quiz: 'quiz', glossary: 'quiz',
+  results: 'results', 'exam-results': 'results', 'adaptive-results': 'results',
+};
+const RESULT_SCREENS = new Set(['results', 'exam-results', 'adaptive-results']);
+const SWAP_ICON = '<svg class="ico" width="14" height="14" viewBox="1 1 14 14" aria-hidden="true" focusable="false"><path d="M2 4.75H14M11 1.75 14 4.75 11 7.75M14 11.25H2M5 8.25 2 11.25 5 14.25" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/** True while a quiz session is open (started, not ended). */
+const quizOpen = () => Boolean(state.session && !state.session.summary && state.session.items?.length);
+
+/** The screen the Study link opens, as the reference studyTarget: the last study screen if it can open, else the open
+ * quiz, else the glossary (always available, so the Study link never greys out). */
+export function studyTarget() {
+  if (state.lastStudy === 'quiz' && quizOpen()) return 'quiz';
+  if (state.lastStudy === 'glossary') return 'glossary';
+  return quizOpen() ? 'quiz' : 'glossary';
+}
+
+/** The screen the Results link opens: the newest finished result (quiz, exam or adaptive), else null. */
+export function resultsTarget() {
+  const has = { results: Boolean(state.session?.summary), 'exam-results': Boolean(state.exam?.summary), 'adaptive-results': Boolean(state.adaptive?.summary) };
+  if (state.lastResults && has[state.lastResults]) return state.lastResults;
+  return Object.keys(has).find((k) => has[k]) || null;
+}
+
+/** Sync the exam lock, the current section, the disabled links (Study, Results) and the header Resume link. */
 function syncHeaderIndicators(screen) {
   if (typeof globalThis.document === 'undefined') return;
-  const root = globalThis.document.documentElement;
-  if (root) {
-    if (LIVE_EXAM_SCREENS.has(screen)) root.dataset.exam = 'live';
-    else delete root.dataset.exam;
+  const doc = globalThis.document;
+  if (doc.documentElement) {
+    if (LIVE_EXAM_SCREENS.has(screen)) doc.documentElement.dataset.exam = 'live';
+    else delete doc.documentElement.dataset.exam;
   }
-  const MODE_SCREENS = new Set(['mode', 'exam-setup', 'adaptive-setup', 'cards', 'glossary', 'scholar']);
-  const STUDY_SCREENS = new Set(['quiz', 'quiz-setup']);
-  const links = globalThis.document.querySelectorAll?.('[data-screen-link]') || [];
-  for (const btn of links) {
+  const available = { quiz: Boolean(studyTarget()), results: Boolean(resultsTarget()) };
+  const why = { results: 'No finished session' };
+  for (const btn of doc.querySelectorAll?.('[data-screen-link]') || []) {
     const target = btn.getAttribute('data-screen-link');
-    const isActive = target === screen
-      || (target === 'mode' && MODE_SCREENS.has(screen))
-      || (target === 'quiz' && STUDY_SCREENS.has(screen));
-    if (isActive) btn.setAttribute('aria-current', 'page');
+    if (SECTION_OF[screen] === target) btn.setAttribute('aria-current', 'page');
     else btn.removeAttribute('aria-current');
+    const open = available[target] ?? true;
+    btn.setAttribute('aria-disabled', String(!open));
+    btn.title = open ? '' : why[target] || '';
+  }
+  // Header Resume link (#context-link): shown while a quiz is open and another screen is on view.
+  const ctx = doc.getElementById?.('context-link');
+  if (ctx) {
+    const show = quizOpen() && screen !== 'quiz' && !LIVE_EXAM_SCREENS.has(screen);
+    ctx.hidden = !show;
+    if (show) {
+      ctx.dataset.tone = 'blue';
+      ctx.innerHTML = `<span class="ctx-arrow">${SWAP_ICON}</span>Resume`;
+      ctx.setAttribute('aria-label', 'Resume Quiz');
+    }
   }
 }
 
@@ -48,7 +88,10 @@ export function navigate(screen, params = {}, opts = {}) {
     history.push({ screen: state.screen, params: { ...(state.params || {}) } });
     if (history.length > 30) history.shift();
   }
-  setState({ screen: nextScreen, params: nextParams, navHistory: history });
+  const memory = {};
+  if (nextScreen === 'quiz' || nextScreen === 'glossary') memory.lastStudy = nextScreen;
+  if (RESULT_SCREENS.has(nextScreen)) memory.lastResults = nextScreen;
+  setState({ screen: nextScreen, params: nextParams, navHistory: history, ...memory });
   syncHeaderIndicators(nextScreen);
   if (routeListener) routeListener(nextScreen, nextParams);
   return getCurrentRoute();
@@ -84,9 +127,15 @@ export function renderChrome(root, opts = {}) {
   });
   for (const btn of doc.querySelectorAll?.('[data-screen-link]') || []) {
     bind(btn, 'click', () => {
-      if (!LIVE_EXAM_SCREENS.has(state.screen)) navigate(btn.getAttribute('data-screen-link'));
+      if (LIVE_EXAM_SCREENS.has(state.screen) || btn.getAttribute('aria-disabled') === 'true') return;
+      const link = btn.getAttribute('data-screen-link');
+      const to = link === 'quiz' ? studyTarget() : link === 'results' ? resultsTarget() : link;
+      if (to && to !== state.screen) navigate(to);
     });
   }
+  bind(doc.getElementById?.('context-link'), 'click', () => {
+    if (!LIVE_EXAM_SCREENS.has(state.screen) && quizOpen()) navigate('quiz');
+  });
   const toggle = doc.getElementById?.('tools-toggle');
   const panel = doc.getElementById?.('tools-panel');
   // Collapse the header settings drawer and update aria-expanded.
@@ -104,7 +153,16 @@ export function renderChrome(root, opts = {}) {
   bind(doc.getElementById?.('menu-tutorial'), 'click', () => { closeMenu(); navigate('tutorial', { replay: true }); });
   bind(doc.getElementById?.('menu-offline'), 'click', () => { closeMenu(); opts.onOfflinePack?.(); });
   bind(doc.getElementById?.('menu-diagnostics'), 'click', () => { closeMenu(); opts.onDiagnostics?.(); });
-  bind(doc.getElementById?.('menu-reset'), 'click', () => { closeMenu(); opts.onReset?.(); });
+  bind(doc.getElementById?.('menu-reset'), 'click', () => {
+    closeMenu();
+    confirmDialog({
+      label: 'This device',
+      title: 'Delete local data',
+      text: 'Deletes your nickname, sessions, exams, scores, settings, saved cards and review notes on this device. Export notes first: Diagnostics.',
+      action: 'Delete',
+      onConfirm: () => opts.onReset?.(),
+    });
+  });
   syncHeaderIndicators(state.screen);
   return () => { for (const fn of cleanups) fn(); };
 }

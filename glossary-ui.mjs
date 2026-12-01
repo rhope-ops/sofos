@@ -25,7 +25,6 @@ const FILTER_OPTIONS = [
 export function buildGlossaryToolbar(initialState, onFilterChange) {
   const current = { query: initialState.query || '', domain: initialState.domain || 'all' };
   const bar = el('div', 'panel gloss-tools sofos-glossary-toolbar');
-  bar.dataset.tone = 'scholar';
 
   const searchField = el('label', 'field', 'Search');
   const input = document.createElement('input');

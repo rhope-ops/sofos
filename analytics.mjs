@@ -114,3 +114,14 @@ export function domainBreakdown(stats = {}, manifest = {}) {
     };
   });
 }
+
+/**
+ * Map a score ratio (0..1) to the CSS class for score figures: muted when there is no score,
+ * score-gold above 96 percent, correct-label from 70 percent, incorrect-label below.
+ * @param {number|null} ratio Score ratio, or null when nothing was answered.
+ * @returns {string} CSS class name.
+ */
+export const scoreTone = (ratio) => (ratio === null ? 'muted' : ratio > 0.96 ? 'score-gold' : ratio >= 0.7 ? 'correct-label' : 'incorrect-label');
+
+/** Wrap a perfect "100%" figure in the prism `.perfect` span: other text is returned unchanged. */
+export const shine = (text) => (text === '100%' ? '<span class="perfect">100%</span>' : text);
