@@ -8,7 +8,43 @@ import { EXAM_MINUTES } from './exam-draw.mjs';
 import { scoreItem } from './engine.mjs';
 import { timeBucket } from './analytics.mjs';
 
-export const EXAM_PASS_BP = 7000;
+export const EXAM_PASS_BP = 7500;
+
+/**
+ * Classify a single exam response as 'blank', 'partial', or 'answered' (E6).
+ * Prevents empty PBQ objects ({}) from counting as answered and distinguishes partial answers.
+ * @param {object} item Public item object.
+ * @param {*} resp Stored response for the item.
+ * @returns {'blank'|'partial'|'answered'} Response completeness state.
+ */
+export function classifyExamResponse(item, resp) {
+  if (resp === undefined || resp === null || resp === '') {
+    return 'blank';
+  }
+  const fmt = item?.format || 'single';
+  if (fmt === 'match' || fmt === 'place') {
+    if (typeof resp !== 'object' || Array.isArray(resp)) {
+      return 'blank';
+    }
+    const partCount = fmt === 'match'
+      ? (Array.isArray(item.left) ? item.left.length : Object.keys(item.key || {}).length)
+      : (Array.isArray(item.slots) ? item.slots.length : Object.keys(item.key || {}).length);
+    const filled = Object.values(resp).filter((v) => v !== undefined && v !== null && v !== '').length;
+    if (filled === 0) return 'blank';
+    if (partCount > 0 && filled < partCount) return 'partial';
+    return 'answered';
+  }
+  if (fmt === 'choose-n') {
+    if (!Array.isArray(resp) || resp.length === 0) return 'blank';
+    const need = Number(item.n) || (Array.isArray(item.key) ? item.key.length : 0);
+    if (need > 0 && resp.length < need) return 'partial';
+    return 'answered';
+  }
+  if (fmt === 'order') {
+    return Array.isArray(resp) && resp.length > 0 ? 'answered' : 'blank';
+  }
+  return 'answered';
+}
 
 /**
  * Create a new 90-minute exam session from a drawExam() result.
@@ -87,24 +123,25 @@ export function navigateExam(exam, nextIndex, nowMs = Date.now()) {
   return bounded;
 }
 
-// Return counts of answered, unanswered, and flagged questions in the exam.
+// Return counts of answered, partial, unanswered, and flagged questions in the exam.
 export function examProgressCounts(exam) {
   let answered = 0;
+  let partial = 0;
   let flagged = 0;
   for (const item of exam?.items || []) {
-    const resp = exam.responses[item.id];
-    const hasResp = resp !== undefined && resp !== null && resp !== ''
-      && (!Array.isArray(resp) || resp.length > 0)
-      && (typeof resp !== 'object' || Array.isArray(resp) || Object.values(resp).some(Boolean));
-    if (hasResp) {
+    const status = classifyExamResponse(item, exam.responses[item.id]);
+    if (status === 'answered') {
       answered += 1;
+    } else if (status === 'partial') {
+      answered += 1;
+      partial += 1;
     }
     if (exam.flagged[item.id]) {
       flagged += 1;
     }
   }
   const total = (exam?.items || []).length;
-  return { total, answered, unanswered: total - answered, flagged };
+  return { total, answered, partial, unanswered: total - answered, flagged };
 }
 
 /**
@@ -162,11 +199,14 @@ export function finalizeExam(exam, nowMs = Date.now(), timedOut = false) {
     scoreBp: d.total ? Math.round(d.scoreSumBp / d.total) : 0
   }));
 
+  const passed = scoreBp >= EXAM_PASS_BP;
+  const percent = passed ? Math.round(scoreBp / 100) : Math.min(74, Math.round(scoreBp / 100));
+
   return {
     total: exam.items.length,
     scoreBp,
-    percent: Math.round(scoreBp / 100),
-    passed: scoreBp >= EXAM_PASS_BP,
+    percent,
+    passed,
     timedOut: exam.timedOut,
     elapsedMs: Math.max(0, nowMs - exam.startedAt),
     domains,

@@ -3,7 +3,15 @@
  * polymorphic answers, integer scoreSumBp stats, and manifest-only pruning.
  */
 
-import { clampScoreBp, migrateStorage, normalizeAnswer, normalizeStatRecord, SCHEMA_VERSION } from './storage-migrate.mjs';
+import {
+  clampScoreBp,
+  compactRunPayload,
+  extractRunItemIds,
+  migrateStorage,
+  normalizeAnswer,
+  normalizeStatRecord,
+  SCHEMA_VERSION,
+} from './storage-migrate.mjs';
 
 export const STORAGE_PREFIX = 'sofos:';
 
@@ -16,12 +24,36 @@ export const KEYS = Object.freeze({
   session: 'sofos:session',
   exam: 'sofos:exam',
   adaptive: 'sofos:adaptive',
+  lastResult: 'sofos:last-result',
   schemaVersion: 'sofos:schemaVersion',
   nickname: 'sofos:nickname',
 });
 
+const KNOWN_IMPORT_KEYS = new Set([
+  'schemaVersion', 'settings', 'stats', 'flags', 'flagDetails',
+  'savedCards', 'session', 'exam', 'adaptive', 'lastResult', 'nickname',
+]);
+
 const memoryFallback = new Map();
+const importListeners = new Set();
 let customBackend = null;
+
+/** Display a status or error message in `#storage-notice` when running in a browser. */
+export function showStorageNotice(message, tone = '') {
+  if (typeof globalThis.document === 'undefined') return;
+  const el = globalThis.document.getElementById?.('storage-notice');
+  if (!el) return;
+  el.textContent = String(message || '');
+  if (tone) el.dataset.tone = tone;
+  else delete el.dataset.tone;
+}
+
+/** Register a callback invoked after `importAllState` persists an imported payload. */
+export function onStateImported(fn) {
+  if (typeof fn !== 'function') return () => {};
+  importListeners.add(fn);
+  return () => importListeners.delete(fn);
+}
 
 /** Return the active Web Storage backend or an in-memory fallback for tests. */
 function getBackend() {
@@ -61,12 +93,22 @@ export function loadJson(key, fallback = null) {
   }
 }
 
-/** Serialize and store a JSON value under a `sofos:` key; returns success boolean. */
+/** Serialize and store a JSON value under a `sofos:` key; surfaces `#storage-notice` on quota errors. */
 export function saveJson(key, val) {
   try {
     getBackend().setItem(prefixKey(key), JSON.stringify(val));
     return true;
-  } catch {
+  } catch (err) {
+    const isQuota = err?.name === 'QuotaExceededError'
+      || err?.name === 'NS_ERROR_DOM_QUOTA_REACHED'
+      || err?.code === 22
+      || err?.code === 1014;
+    showStorageNotice(
+      isQuota
+        ? 'Device storage is full. Export your progress or clear space in Settings to keep saving.'
+        : 'Unable to save progress on this device.',
+      'bad',
+    );
     return false;
   }
 }
@@ -148,14 +190,45 @@ function normalizeSessionPayload(payload) {
   return payload;
 }
 
+/** Return an ID-only snapshot of a session, exam, or adaptive run for compact persistence. */
+export function dehydrateRun(run) {
+  return compactRunPayload(normalizeSessionPayload(run));
+}
+
+/** Rehydrate an ID-only run by resolving `itemIds` against an array, Map, or `{ [id]: item }` index. */
+export function hydrateRun(run, itemLookup) {
+  if (!run || typeof run !== 'object') return null;
+  const ids = Array.isArray(run.itemIds)
+    ? run.itemIds
+    : (Array.isArray(run.queue) ? run.queue : []);
+  let map = null;
+  if (itemLookup instanceof Map) {
+    map = itemLookup;
+  } else if (Array.isArray(itemLookup)) {
+    map = new Map(itemLookup.filter((it) => it && it.id).map((it) => [it.id, it]));
+  } else if (itemLookup && typeof itemLookup === 'object') {
+    map = new Map(Object.entries(itemLookup));
+  }
+  if (!map || ids.length === 0) return { ...run };
+  const items = ids.map((id) => map.get(String(id))).filter(Boolean);
+  if (Array.isArray(run.retryQueue) && run.retryQueue.length > 0) {
+    for (const entry of run.retryQueue) {
+      const rid = typeof entry === 'string' ? entry.trim() : String(entry?.id || entry?.itemId || '').trim();
+      const retry = typeof entry === 'object' && entry ? Math.max(1, Math.trunc(Number(entry.retry) || 1)) : 1;
+      if (rid && map.has(rid)) items.push({ id: rid, retry });
+    }
+  }
+  return { ...run, itemIds: [...ids], items };
+}
+
 /** Load the active quiz session if present. */
 export function loadSession() {
   return normalizeSessionPayload(loadJson(KEYS.session, null));
 }
 
-/** Save the active quiz session with normalized polymorphic answers. */
+/** Save the active quiz session as an ID-only snapshot with normalized polymorphic answers. */
 export function saveSession(session) {
-  return saveJson(KEYS.session, normalizeSessionPayload(session));
+  return saveJson(KEYS.session, dehydrateRun(session));
 }
 
 /** Clear the saved quiz session. */
@@ -168,9 +241,9 @@ export function loadExam() {
   return normalizeSessionPayload(loadJson(KEYS.exam, null));
 }
 
-/** Save the active exam state. */
+/** Save the active exam state as an ID-only snapshot. */
 export function saveExam(exam) {
-  return saveJson(KEYS.exam, normalizeSessionPayload(exam));
+  return saveJson(KEYS.exam, dehydrateRun(exam));
 }
 
 /** Clear the saved exam state. */
@@ -183,9 +256,9 @@ export function loadAdaptive() {
   return normalizeSessionPayload(loadJson(KEYS.adaptive, null));
 }
 
-/** Save the active adaptive session. */
+/** Save the active adaptive session as an ID-only snapshot. */
 export function saveAdaptive(adaptive) {
-  return saveJson(KEYS.adaptive, normalizeSessionPayload(adaptive));
+  return saveJson(KEYS.adaptive, dehydrateRun(adaptive));
 }
 
 /** Clear the saved adaptive session. */
@@ -193,19 +266,63 @@ export function clearAdaptive() {
   removeKey(KEYS.adaptive);
 }
 
-/** Check whether a saved run's item list still exists in the manifest item index. */
-function runHasStaleItems(run, validIds) {
+/** Compact a finished quiz/exam/adaptive summary into an ID-only record (zero raw item blobs). */
+function compactResultSummary(summary) {
+  if (!summary || typeof summary !== 'object') return null;
+  const { missed, telemetryEvents, history, ...rest } = summary;
+  const out = { ...rest };
+  if (Array.isArray(missed)) {
+    out.missedCount = missed.length;
+    out.missedIds = missed
+      .map((m) => (typeof m === 'string' ? m : (m?.item?.id || m?.itemId || '')))
+      .filter(Boolean);
+  }
+  return out;
+}
+
+/** Persist the latest completed session result (quiz, exam, or adaptive) as compact metrics only. */
+export function saveLastResult(entry) {
+  if (!entry || typeof entry !== 'object') return false;
+  const hasEnvelope = typeof entry.kind === 'string' && entry.summary && typeof entry.summary === 'object';
+  const kind = hasEnvelope ? entry.kind : 'results';
+  const rawSummary = hasEnvelope ? entry.summary : entry;
+  const summary = compactResultSummary(rawSummary);
+  if (!summary) return false;
+  return saveJson(KEYS.lastResult, {
+    kind,
+    summary,
+    finishedAt: Number(entry.finishedAt) || Date.now(),
+    isMissedRetryRun: Boolean(entry.isMissedRetryRun),
+  });
+}
+
+/** Load the latest completed session result summary if present. */
+export function loadLastResult() {
+  const raw = loadJson(KEYS.lastResult, null);
+  if (!raw || typeof raw !== 'object' || !raw.summary || typeof raw.summary !== 'object') return null;
+  return raw;
+}
+
+/** Clear the persisted latest completed session result. */
+export function clearLastResult() {
+  removeKey(KEYS.lastResult);
+}
+
+/** Check whether any item ID referenced by a saved run is missing from the manifest item index. */
+export function runHasStaleItems(run, validIds) {
   if (!run || typeof run !== 'object') return false;
-  const list = Array.isArray(run.itemIds) ? run.itemIds : (Array.isArray(run.queue) ? run.queue : []);
+  const list = extractRunItemIds(run);
   return list.some((id) => !validIds.has(String(id)));
 }
 
-/** Prune stale item IDs across stats, flags, and active runs using only manifest.items. */
+/** Prune stale item IDs across stats, flags, and active runs using only a non-empty online manifest. */
 export function validateAgainstManifest(manifest) {
-  const itemsIndex = manifest?.items;
   const summary = { prunedStats: 0, prunedFlags: 0, clearedSession: false, clearedExam: false, clearedAdaptive: false };
+  if (!manifest || typeof manifest !== 'object' || manifest.bankVersion === 'offline') return summary;
+  const itemsIndex = manifest.items;
   if (!itemsIndex || typeof itemsIndex !== 'object') return summary;
   const validIds = new Set(Object.keys(itemsIndex));
+  if (validIds.size === 0) return summary;
   const stats = loadStats();
   const nextStats = {};
   for (const [id, rec] of Object.entries(stats)) {
@@ -280,11 +397,23 @@ export function exportAllState() {
 
 /** Import a previously exported Sofos state payload and optionally validate against manifest. */
 export function importAllState(payload, manifest = null) {
-  if (!payload || typeof payload !== 'object') return { ok: false, error: 'Invalid payload' };
-  if (payload.settings && typeof payload.settings === 'object') saveJson(KEYS.settings, payload.settings);
-  if (payload.stats && typeof payload.stats === 'object') saveStats(payload.stats);
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return { ok: false, error: 'Invalid progress file: expected a JSON object.' };
+  }
+  const hasKnownKey = Object.keys(payload).some((k) => KNOWN_IMPORT_KEYS.has(k));
+  if (!hasKnownKey) {
+    return { ok: false, error: 'Invalid progress file: unrecognized format.' };
+  }
+  if (payload.settings && typeof payload.settings === 'object' && !Array.isArray(payload.settings)) {
+    saveJson(KEYS.settings, payload.settings);
+  }
+  if (payload.stats && typeof payload.stats === 'object' && !Array.isArray(payload.stats)) {
+    saveStats(payload.stats);
+  }
   if (Array.isArray(payload.flags)) saveJson(KEYS.flags, payload.flags.map(String));
-  if (payload.flagDetails && typeof payload.flagDetails === 'object') saveJson(KEYS.flagDetails, payload.flagDetails);
+  if (payload.flagDetails && typeof payload.flagDetails === 'object' && !Array.isArray(payload.flagDetails)) {
+    saveJson(KEYS.flagDetails, payload.flagDetails);
+  }
   if (Array.isArray(payload.savedCards)) saveJson(KEYS.savedCards, payload.savedCards);
   if (payload.session) saveSession(payload.session);
   else clearSession();
@@ -295,5 +424,27 @@ export function importAllState(payload, manifest = null) {
   if (typeof payload.nickname === 'string') saveJson(KEYS.nickname, payload.nickname);
   saveJson(KEYS.schemaVersion, SCHEMA_VERSION);
   const validation = manifest ? validateAgainstManifest(manifest) : null;
+  for (const fn of importListeners) {
+    try { fn({ payload, validation }); } catch { /* ignore listener errors */ }
+  }
   return { ok: true, validation };
+}
+
+/** Parse and import a raw JSON string safely without throwing; surfaces visible notice on error. */
+export function importAllStateJson(rawText, manifest = null) {
+  let parsed;
+  try {
+    parsed = JSON.parse(String(rawText ?? ''));
+  } catch {
+    const error = 'Import failed: file is not valid JSON.';
+    showStorageNotice(error, 'bad');
+    return { ok: false, error };
+  }
+  const result = importAllState(parsed, manifest);
+  if (!result.ok) {
+    showStorageNotice(result.error || 'Import failed.', 'bad');
+  } else {
+    showStorageNotice('Progress imported.', 'good');
+  }
+  return result;
 }

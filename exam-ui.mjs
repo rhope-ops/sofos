@@ -9,6 +9,7 @@ import { presentItem } from './presentation.mjs';
 import { renderPbq } from './pbq.mjs';
 import { renderExhibit } from './exhibit.mjs';
 import { applyHardnessCard } from './hardness.mjs';
+import { classifyExamResponse } from './exam.mjs';
 
 // Format remaining milliseconds as MM:SS for the countdown timer display.
 export function formatCountdown(ms) {
@@ -52,8 +53,8 @@ export function startCountdown(timerEl, getRemainingMs, onExpire) {
 
 /**
  * Render the free-navigation question strip for Exam mode showing current,
- * answered, and flagged states across all 90 questions inside a collapsible
- * details box on mobile viewports.
+ * answered, partial (E6), and flagged states across all 90 questions inside a
+ * collapsible details box on mobile viewports.
  * @param {object} exam Active exam session.
  * @param {function(number): void} onJump Callback invoked with chosen index.
  * @returns {HTMLElement} Navigator panel element.
@@ -65,18 +66,25 @@ export function buildExamNavigator(exam, onJump) {
 
   const total = exam.items.length;
   let answered = 0;
+  let partial = 0;
   let flagged = 0;
-  for (const item of exam.items) {
-    const resp = exam.responses[item.id];
-    const hasResp = resp !== undefined && resp !== null && resp !== ''
-      && (!Array.isArray(resp) || resp.length > 0);
-    if (hasResp) answered += 1;
+  const statuses = exam.items.map((item) => {
+    const st = classifyExamResponse(item, exam.responses[item.id]);
+    if (st === 'answered') {
+      answered += 1;
+    } else if (st === 'partial') {
+      answered += 1;
+      partial += 1;
+    }
     if (exam.flagged[item.id]) flagged += 1;
-  }
+    return st;
+  });
   const blank = total - answered;
 
   const figs = el('dl', 'track-row ledger-figures');
-  for (const [label, val] of [['Answered', `${answered}/${total}`], ['Blank', blank], ['Flagged', flagged]]) {
+  const figRows = [['Answered', `${answered}/${total}`], ['Blank', blank], ['Flagged', flagged]];
+  if (partial > 0) figRows.splice(1, 0, ['In part', partial]);
+  for (const [label, val] of figRows) {
     const cell = document.createElement('div');
     cell.append(el('dt', '', label), el('dd', '', String(val)));
     figs.appendChild(cell);
@@ -101,15 +109,17 @@ export function buildExamNavigator(exam, onJump) {
   exam.items.forEach((item, idx) => {
     const btn = el('button', 'exam-cell sofos-nav-dot', String(idx + 1));
     btn.type = 'button';
-    const resp = exam.responses[item.id];
-    const hasResp = resp !== undefined && resp !== null && resp !== ''
-      && (!Array.isArray(resp) || resp.length > 0);
+    const st = statuses[idx];
+    const isFlagged = Boolean(exam.flagged[item.id]);
     if (idx === exam.index) {
       btn.classList.add('current', 'now');
       btn.setAttribute('aria-current', 'step');
     }
-    if (hasResp) btn.classList.add('answered');
-    if (exam.flagged[item.id]) btn.classList.add('flagged');
+    if (st === 'answered') btn.classList.add('answered');
+    else if (st === 'partial') btn.classList.add('partial');
+    if (isFlagged) btn.classList.add('flagged');
+    const stateDesc = st === 'answered' ? 'answered' : (st === 'partial' ? 'answered in part' : 'blank');
+    btn.setAttribute('aria-label', `Question ${idx + 1}, ${stateDesc}${isFlagged ? ', flagged' : ''}`);
     btn.addEventListener('click', () => onJump(idx));
     nav.appendChild(btn);
   });
@@ -117,7 +127,7 @@ export function buildExamNavigator(exam, onJump) {
 
   const legend = el('div', 'legend');
   legend.setAttribute('aria-hidden', 'true');
-  legend.innerHTML = '<span><i class="answered"></i>Answered</span><span><i class="blank"></i>Blank</span><span><i class="flagged"></i>Flagged</span><span><i class="now"></i>Current</span>';
+  legend.innerHTML = '<span><i class="answered"></i>Answered</span><span><i class="partial"></i>In part</span><span><i class="blank"></i>Blank</span><span><i class="flagged"></i>Flagged</span><span><i class="now"></i>Current</span>';
   details.appendChild(legend);
 
   panel.appendChild(details);
@@ -230,6 +240,7 @@ export function renderAssessmentCard(container, item, opts = {}) {
   let ctrl;
   if (item.format === 'order' || item.format === 'match' || item.format === 'place') {
     ctrl = renderPbq(body, item, {
+      seed: opts.seed || item.id,
       initialResponse: opts.initialResponse,
       onChange: opts.onChange
     });

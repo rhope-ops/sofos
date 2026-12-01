@@ -66,10 +66,24 @@ export function installStudyKeys(container, opts = {}) {
       if (targetTag === 'BUTTON' || targetTag === 'A' || evt.target?.getAttribute?.('role') === 'button') {
         return;
       }
-      if (typeof opts.isAnswered !== 'function' || !opts.isAnswered()) {
-        evt.preventDefault();
-        opts.onSubmit();
+      if (typeof opts.isAnswered === 'function' && opts.isAnswered()) {
+        return;
       }
+      if (typeof opts.hasSelection === 'function') {
+        if (!opts.hasSelection()) {
+          return;
+        }
+      } else if (container && typeof container.querySelector === 'function'
+        && (opts.format === 'single' || opts.format === 'choose-n' || !opts.format)) {
+        const picked = container.querySelector('.picked')
+          || container.querySelector('.selected')
+          || container.querySelector('[aria-pressed="true"]');
+        if (!picked) {
+          return;
+        }
+      }
+      evt.preventDefault();
+      opts.onSubmit();
       return;
     }
     const lower = key.toLowerCase();

@@ -6,7 +6,7 @@
 
 import { state, setState, DOMAIN_NAMES } from './app-state.mjs';
 import { loadAllBankShards } from './data-load.mjs';
-import { saveExam, clearExam, saveAdaptive, clearAdaptive, recordStat } from './storage.mjs';
+import { saveExam, clearExam, saveAdaptive, clearAdaptive, saveLastResult, loadLastResult, recordStat, loadStats } from './storage.mjs';
 import { getSettings } from './settings.mjs';
 import { navigate } from './nav.mjs';
 import { EXAM_COUNT, EXAM_MINUTES, drawExam } from './exam-draw.mjs';
@@ -23,10 +23,11 @@ import { scoreItem } from './engine.mjs';
 import { timeBucket } from './analytics.mjs';
 import { createTelemetrySession, buildBatchPayload, sendTelemetryBatch } from './telemetry.mjs';
 import { el, arrowButton, ARROW_BACK, ARROW_NEXT, confirmDialog } from './setup-ui.mjs';
-import { startCountdown, buildExamNavigator, renderAssessmentCard } from './exam-ui.mjs';
+import { formatCountdown, startCountdown, buildExamNavigator, renderAssessmentCard } from './exam-ui.mjs';
 
 let activeExamCleanup = null;
 let activeAdaptivePool = [];
+let adaptivePoolPromise = null;
 
 // Clean up any active countdown timer before re-rendering a screen.
 function clearActiveTimer() {
@@ -34,6 +35,48 @@ function clearActiveTimer() {
     activeExamCleanup();
     activeExamCleanup = null;
   }
+}
+
+// Rehydrate activeAdaptivePool from test bank shards after page reload or resume.
+async function ensureAdaptivePool() {
+  if (activeAdaptivePool.length > 0) {
+    return activeAdaptivePool;
+  }
+  if (!adaptivePoolPromise) {
+    adaptivePoolPromise = loadAllBankShards('test')
+      .then((items) => {
+        if (Array.isArray(items) && items.length) {
+          activeAdaptivePool = items;
+        }
+        return activeAdaptivePool;
+      })
+      .finally(() => {
+        adaptivePoolPromise = null;
+      });
+  }
+  return adaptivePoolPromise;
+}
+
+// Rehydrate ID-only exam snapshots (from F-17 storage) back into full item objects.
+async function hydrateExamItems(exam) {
+  if (!exam || (Array.isArray(exam.items) && exam.items.length > 0)) {
+    return exam;
+  }
+  if (!Array.isArray(exam.itemIds) || !exam.itemIds.length) {
+    return exam;
+  }
+  const pools = [await loadAllBankShards('test')];
+  if (exam.includeLearningL34 || exam.itemIds.some((id) => String(id).startsWith('L'))) {
+    pools.push(await loadAllBankShards('learning'));
+  }
+  const byId = new Map();
+  for (const list of pools) {
+    for (const it of list || []) {
+      if (it?.id) byId.set(it.id, it);
+    }
+  }
+  exam.items = exam.itemIds.map((id) => byId.get(id)).filter(Boolean);
+  return exam;
 }
 
 // Build a key-figure definition item (<dt> + <dd>).
@@ -62,6 +105,27 @@ export function renderExamSetupScreen(container) {
   head.appendChild(el('p', 'lede sofos-lead', `${EXAM_COUNT} questions · ${EXAM_MINUTES} minutes · 4–5 PBQs placed first.`));
   sec.appendChild(head);
 
+  const openExam = state.exam && !state.exam.finished && !state.exam.summary
+    && ((state.exam.items?.length > 0) || (state.exam.itemIds?.length > 0));
+  if (openExam) {
+    const resumePanel = el('section', 'panel resume-panel');
+    resumePanel.dataset.tone = 'violet';
+    const info = el('div', '');
+    const total = state.exam.items?.length || state.exam.itemIds?.length || EXAM_COUNT;
+    const rem = formatCountdown(remainingExamMs(state.exam, Date.now()));
+    info.append(
+      el('p', 'label', 'In Progress'),
+      el('h2', '', 'Unfinished Practice Exam'),
+      el('p', 'muted', `${total} questions · ${rem} remaining`)
+    );
+    const resumeBtn = arrowButton('primary sofos-btn sofos-btn-primary', 'Resume Exam', 'next');
+    resumeBtn.id = 'resume-exam';
+    resumeBtn.dataset.tone = 'violet';
+    resumeBtn.addEventListener('click', () => navigate('exam'));
+    resumePanel.append(info, resumeBtn);
+    sec.appendChild(resumePanel);
+  }
+
   const panel = el('section', 'panel exam-setup');
   panel.dataset.tone = 'violet';
   const step = el('div', 'step-head');
@@ -73,18 +137,26 @@ export function renderExamSetupScreen(container) {
     figureItem('Questions', EXAM_COUNT, 'violet'),
     figureItem('Time limit', `${EXAM_MINUTES}:00`, 'violet'),
     figureItem('PBQs first', '4–5'),
-    figureItem('Pass mark', '75%')
+    figureItem('Pass mark', `${Math.round(EXAM_PASS_BP / 100)}%`)
   );
   panel.appendChild(figs);
 
   const rules = el('ul', 'exam-rules sofos-list');
   [
     'Follows official SY0-801 domain weights (16/24/19/27/14%).',
+    'Prioritizes unseen questions before repeating past items.',
     'Free navigation: skip, flag, and return to any question before submitting.',
     'Partial credit applies to performance-based questions (PBQs).',
     'No hints or answer feedback during the timed exam.'
   ].forEach((txt) => rules.appendChild(el('li', '', txt)));
   panel.appendChild(rules);
+
+  const extLabel = el('label', 'sofos-toggle-row');
+  const extToggle = document.createElement('input');
+  extToggle.type = 'checkbox';
+  extToggle.id = 'exam-include-learning';
+  extLabel.append(extToggle, el('span', '', 'Include unseen L3–L4 Learning items'));
+  panel.appendChild(extLabel);
   sec.appendChild(panel);
 
   const errMsg = el('p', 'sofos-error', '');
@@ -98,13 +170,23 @@ export function renderExamSetupScreen(container) {
     startBtn.disabled = true;
     errMsg.textContent = '';
     const testItems = await loadAllBankShards('test');
+    const seenIds = Object.keys(loadStats());
+    const seenSet = new Set(seenIds);
+    const includeLearning = Boolean(extToggle.checked);
+    let pool = testItems;
+    if (includeLearning) {
+      const learningItems = await loadAllBankShards('learning');
+      const unseenL34 = learningItems.filter((it) => Number(it.level) >= 3 && !seenSet.has(it.id));
+      pool = [...testItems, ...unseenL34];
+    }
     startBtn.disabled = false;
-    if (!testItems.length) {
+    if (!pool.length) {
       errMsg.textContent = 'Test bank shards are not available yet.';
       return;
     }
-    const drawn = drawExam(testItems);
+    const drawn = drawExam(pool, { seenIds });
     const exam = createExamSession(drawn);
+    exam.includeLearningL34 = includeLearning;
     saveExam(exam);
     setState({ exam });
     navigate('exam');
@@ -133,6 +215,7 @@ function completeExamAndFlush(exam, timedOut) {
     sendTelemetryBatch(payload, { telemetryOptIn: true });
   }
   clearExam();
+  saveLastResult({ kind: 'exam-results', summary, finishedAt: Date.now() });
   setState({ exam: { ...exam, summary } });
   navigate('exam-results');
 }
@@ -176,8 +259,19 @@ export function renderExamScreen(container) {
   clearActiveTimer();
   container.innerHTML = '';
   const exam = state.exam;
-  if (!exam || !exam.items?.length) {
+  if (!exam || (!exam.items?.length && !exam.itemIds?.length)) {
     navigate('exam-setup');
+    return;
+  }
+  if (!exam.items?.length && exam.itemIds?.length) {
+    container.appendChild(el('p', 'muted', 'Restoring exam session…'));
+    hydrateExamItems(exam).then((hydrated) => {
+      if (state.screen === 'exam' && hydrated?.items?.length) {
+        renderExamScreen(container);
+      } else if (state.screen === 'exam') {
+        navigate('exam-setup');
+      }
+    });
     return;
   }
 
@@ -268,9 +362,10 @@ export function renderExamScreen(container) {
 export function renderExamResultsScreen(container) {
   clearActiveTimer();
   container.innerHTML = '';
-  const summary = state.exam?.summary;
+  const persisted = loadLastResult();
+  const summary = state.exam?.summary || (persisted?.kind === 'exam-results' ? persisted.summary : null);
   if (!summary) {
-    navigate('home');
+    navigate('results', {}, { replace: true });
     return;
   }
 
@@ -292,7 +387,8 @@ export function renderExamResultsScreen(container) {
   vRow.appendChild(vTag);
   verdict.appendChild(vRow);
   const status = summary.timedOut ? ' · Time expired' : '';
-  const fullCredit = summary.total - (summary.missed?.length || 0);
+  const missedCount = Array.isArray(summary.missed) ? summary.missed.length : (Number(summary.missedCount) || 0);
+  const fullCredit = Math.max(0, summary.total - missedCount);
   verdict.appendChild(el('p', 'muted sofos-lead', `${fullCredit} of ${summary.total} correct · pass mark ${Math.round(EXAM_PASS_BP / 100)}%${status}`));
   sec.appendChild(verdict);
 
@@ -347,6 +443,26 @@ export function renderAdaptiveSetupScreen(container) {
   head.appendChild(el('p', 'lede sofos-lead', `${MIN_ITEMS}–${MAX_ITEMS} questions · ${ADAPTIVE_MINUTES} minutes · 100–900 scale.`));
   sec.appendChild(head);
 
+  const openAdaptive = state.adaptive && !state.adaptive.finished && !state.adaptive.summary
+    && Boolean(state.adaptive.currentItem || state.adaptive.currentItemId);
+  if (openAdaptive) {
+    const resumePanel = el('section', 'panel resume-panel');
+    resumePanel.dataset.tone = 'gold';
+    const info = el('div', '');
+    const rem = formatCountdown(Math.max(0, state.adaptive.durationMs - (Date.now() - state.adaptive.startedAt)));
+    info.append(
+      el('p', 'label', 'In Progress'),
+      el('h2', '', 'Unfinished Adaptive Session'),
+      el('p', 'muted', `${state.adaptive.n || 0} items completed · ${rem} remaining`)
+    );
+    const resumeBtn = arrowButton('primary sofos-btn sofos-btn-primary', 'Resume Adaptive', 'next');
+    resumeBtn.id = 'resume-adaptive';
+    resumeBtn.dataset.tone = 'gold';
+    resumeBtn.addEventListener('click', () => navigate('adaptive'));
+    resumePanel.append(info, resumeBtn);
+    sec.appendChild(resumePanel);
+  }
+
   const panel = el('section', 'panel');
   panel.dataset.tone = 'gold';
   const figs = el('dl', 'block-figures exam-figures');
@@ -377,9 +493,11 @@ export function renderAdaptiveSetupScreen(container) {
       return;
     }
     activeAdaptivePool = testItems;
-    const session = createAdaptiveSession(testItems);
+    const seenIds = Object.keys(loadStats());
+    const session = createAdaptiveSession(testItems, { seenIds });
     const firstItem = selectNextAdaptiveItem(session, testItems);
     session.currentItem = firstItem;
+    session.currentItemId = firstItem?.id || null;
     saveAdaptive(session);
     setState({ adaptive: session });
     navigate('adaptive');
@@ -392,6 +510,7 @@ export function renderAdaptiveSetupScreen(container) {
 
 // Finalize adaptive CAT session, flush telemetry batch, and show results.
 function finishAdaptiveSession(session, timedOut) {
+  if (!session || session.finished) return;
   clearActiveTimer();
   const summary = finalizeAdaptive(session, timedOut);
   const settings = getSettings();
@@ -405,21 +524,44 @@ function finishAdaptiveSession(session, timedOut) {
     tel.flush();
   }
   clearAdaptive();
+  saveLastResult({ kind: 'adaptive-results', summary, finishedAt: Date.now() });
   setState({ adaptive: { ...session, summary } });
   navigate('adaptive-results');
 }
 
 /**
  * Render the active Adaptive CAT (Beta) screen.
+ * Rehydrates activeAdaptivePool on reload and provides a confirmed End Adaptive button.
  * @param {HTMLElement} container Root screen container.
  */
 export function renderAdaptiveScreen(container) {
   clearActiveTimer();
   container.innerHTML = '';
   const session = state.adaptive;
-  if (!session || !session.currentItem) {
+  if (!session || (!session.currentItem && !session.currentItemId)) {
     navigate('adaptive-setup');
     return;
+  }
+
+  // Rehydrate pool and currentItem after page reload or ID-only storage restore.
+  if (!session.currentItem && session.currentItemId) {
+    container.appendChild(el('p', 'muted', 'Restoring adaptive session…'));
+    ensureAdaptivePool().then((pool) => {
+      if (state.screen !== 'adaptive') return;
+      const found = pool.find((it) => it.id === session.currentItemId)
+        || selectNextAdaptiveItem(session, pool);
+      if (found) {
+        session.currentItem = found;
+        session.currentItemId = found.id;
+        renderAdaptiveScreen(container);
+      } else {
+        navigate('adaptive-setup');
+      }
+    });
+    return;
+  }
+  if (!activeAdaptivePool.length) {
+    ensureAdaptivePool();
   }
 
   const item = session.currentItem;
@@ -429,8 +571,21 @@ export function renderAdaptiveScreen(container) {
   const bar = el('div', 'exam-top sofos-exam-bar');
   const timerEl = el('span', 'exam-clock sofos-timer', '90:00');
   timerEl.setAttribute('role', 'timer');
+  timerEl.setAttribute('aria-label', 'Time remaining');
   bar.appendChild(timerEl);
   bar.appendChild(el('span', 'tag sofos-badge sofos-badge-beta', `Adaptive Beta · Item ${session.n + 1} (${MIN_ITEMS}–${MAX_ITEMS})`));
+  const endBtn = el('button', 'small sofos-btn sofos-btn-danger', 'End Adaptive');
+  endBtn.type = 'button';
+  endBtn.addEventListener('click', () => {
+    confirmDialog({
+      label: `${session.n} ${session.n === 1 ? 'item' : 'items'} completed`,
+      title: 'End adaptive session',
+      text: 'Your current estimate will be scored from the items answered so far. You cannot resume after ending.',
+      action: 'End session',
+      onConfirm: () => finishAdaptiveSession(session, false),
+    });
+  });
+  bar.appendChild(endBtn);
   sec.appendChild(bar);
 
   const cardHost = el('div', '');
@@ -446,7 +601,9 @@ export function renderAdaptiveScreen(container) {
   const submitBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Submit Answer');
   submitBtn.type = 'button';
   submitBtn.dataset.tone = 'violet';
-  submitBtn.addEventListener('click', () => {
+  submitBtn.addEventListener('click', async () => {
+    if (session.finished || submitBtn.disabled) return;
+    submitBtn.disabled = true;
     const resp = ctrl.getResponse() ?? latestResp;
     const result = scoreItem(item, resp);
     const elapsedMs = Math.max(0, Date.now() - (session.itemStartedAt || Date.now()));
@@ -458,12 +615,15 @@ export function renderAdaptiveScreen(container) {
       finishAdaptiveSession(session, check.timedOut);
       return;
     }
-    const nextItem = selectNextAdaptiveItem(session, activeAdaptivePool);
+    const pool = await ensureAdaptivePool();
+    if (session.finished) return;
+    const nextItem = selectNextAdaptiveItem(session, pool);
     if (!nextItem) {
       finishAdaptiveSession(session, false);
       return;
     }
     session.currentItem = nextItem;
+    session.currentItemId = nextItem.id;
     saveAdaptive(session);
     renderAdaptiveScreen(container);
   });
@@ -485,9 +645,10 @@ export function renderAdaptiveScreen(container) {
 export function renderAdaptiveResultsScreen(container) {
   clearActiveTimer();
   container.innerHTML = '';
-  const summary = state.adaptive?.summary;
+  const persisted = loadLastResult();
+  const summary = state.adaptive?.summary || (persisted?.kind === 'adaptive-results' ? persisted.summary : null);
   if (!summary) {
-    navigate('home');
+    navigate('results', {}, { replace: true });
     return;
   }
 

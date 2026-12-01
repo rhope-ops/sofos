@@ -182,9 +182,28 @@ function hasAllowedContentType(request) {
   return base === 'text/plain' || base === 'application/json';
 }
 
-/** Handle POST /v1/batch by validating and upserting daily aggregate counters. */
+const DEFAULT_EXPORT_LIMIT = 5000;
+const MAX_EXPORT_LIMIT = 10000;
+
+/** Return true only when live /v1/batch D1 writes are explicitly enabled via env flag (D-7A). */
+export function isBatchEnabled(env) {
+  return Boolean(env && String(env.TELEMETRY_BATCH_ENABLED || '') === '1');
+}
+
+/** Check whether the D1 database binding is present and usable. */
+function hasDatabaseBinding(env) {
+  return Boolean(env && env.DB && typeof env.DB.prepare === 'function' && typeof env.DB.batch === 'function');
+}
+
+/** Handle POST /v1/batch by enforcing Origin, D-7A pause flag, DB guard, validation, and D1 upserts. */
 async function handleBatch(request, env) {
   if (!isAllowedOrigin(request, env)) return jsonResponse({ error: 'forbidden origin' }, 403);
+  if (!isBatchEnabled(env)) {
+    return jsonResponse({ status: 'paused', message: 'telemetry writes disabled' }, 503);
+  }
+  if (!hasDatabaseBinding(env)) {
+    return jsonResponse({ error: 'database unavailable' }, 503);
+  }
   if (!hasAllowedContentType(request)) return jsonResponse({ error: 'unsupported media type' }, 415);
   const text = await request.text();
   if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) {
@@ -207,7 +226,16 @@ async function handleBatch(request, env) {
   return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
 }
 
-/** Handle GET /v1/export with constant-time bearer auth and optional ?since filter. */
+/** Parse optional non-negative integer query param with bounds. */
+function parseBoundedInt(raw, fallback, min, max) {
+  if (raw === null || raw === '') return fallback;
+  if (!/^\d+$/.test(raw)) return null;
+  const num = Number(raw);
+  if (!Number.isSafeInteger(num) || num < min || num > max) return null;
+  return num;
+}
+
+/** Handle GET /v1/export with constant-time bearer auth, DB guard, ?since filter, and pagination. */
 async function handleExport(request, env) {
   const expected = env && typeof env.EXPORT_TOKEN === 'string' ? env.EXPORT_TOKEN : '';
   const auth = request.headers.get('authorization') || '';
@@ -216,16 +244,32 @@ async function handleExport(request, env) {
   if (!expected || !timingSafeEqualStr(provided, expected)) {
     return jsonResponse({ error: 'unauthorized' }, 401);
   }
+  if (!env || !env.DB || typeof env.DB.prepare !== 'function') {
+    return jsonResponse({ error: 'database unavailable' }, 503);
+  }
   const url = new URL(request.url);
   const since = url.searchParams.get('since');
   if (since !== null && !DAY_RE.test(since)) {
     return jsonResponse({ error: 'invalid since date' }, 400);
   }
+  const limit = parseBoundedInt(url.searchParams.get('limit'), DEFAULT_EXPORT_LIMIT, 1, MAX_EXPORT_LIMIT);
+  const offset = parseBoundedInt(url.searchParams.get('offset'), 0, 0, 10000000);
+  if (limit === null || offset === null) {
+    return jsonResponse({ error: 'invalid pagination parameters' }, 400);
+  }
+  const fetchLimit = limit + 1;
   const stmt = since
-    ? env.DB.prepare('SELECT * FROM item_daily_stats WHERE day_utc >= ? ORDER BY day_utc ASC, item_id ASC').bind(since)
-    : env.DB.prepare('SELECT * FROM item_daily_stats ORDER BY day_utc ASC, item_id ASC');
+    ? env.DB.prepare(
+      'SELECT * FROM item_daily_stats WHERE day_utc >= ? ORDER BY day_utc ASC, item_id ASC LIMIT ? OFFSET ?',
+    ).bind(since, fetchLimit, offset)
+    : env.DB.prepare(
+      'SELECT * FROM item_daily_stats ORDER BY day_utc ASC, item_id ASC LIMIT ? OFFSET ?',
+    ).bind(fetchLimit, offset);
   const result = await stmt.all();
-  return jsonResponse({ rows: result.results || [] }, 200);
+  const allRows = result.results || [];
+  const hasMore = allRows.length > limit;
+  const rows = hasMore ? allRows.slice(0, limit) : allRows;
+  return jsonResponse({ rows, limit, offset, hasMore }, 200);
 }
 
 const worker = {

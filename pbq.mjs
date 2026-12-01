@@ -63,7 +63,7 @@ function scoreOrderPbq(item, response) {
     } else if (i < 6) {
       missMask |= 1 << i;
     }
-    partResults[expected] = { expected, actual, correct: isHit, index: i };
+    partResults[expected] = { expected, actual, chosen: actual ?? '', correct: isHit, index: i };
   }
   return buildScoreResult(correctParts, key.length, partResults, missMask);
 }
@@ -86,7 +86,7 @@ function scoreMappingPbq(item, response) {
     } else if (i < 6) {
       missMask |= 1 << i;
     }
-    partResults[pid] = { expected, actual, correct: isHit, index: i };
+    partResults[pid] = { expected: expected ?? '', actual, chosen: actual ?? '', correct: isHit, index: i };
   }
   return buildScoreResult(correctParts, partIds.length, partResults, missMask);
 }
@@ -166,7 +166,8 @@ function renderMappingWidget(container, item, opts) {
   const isMatch = item.format === 'match';
   const targets = isMatch ? item.left || [] : item.slots || [];
   const rawChips = isMatch ? item.right || [] : item.tokens || [];
-  const chips = shuffleList(rawChips, opts.seed);
+  const seed = opts.seed !== undefined && opts.seed !== null ? opts.seed : (item.id ?? null);
+  const chips = shuffleList(rawChips, seed);
   const chipLabels = buildLabelMap(rawChips);
   const reusable = item.reusable_targets === true;
   const assignments = hydrateMappingResponse(opts.initialResponse, targets, chipLabels, reusable);
@@ -373,16 +374,34 @@ function createMappingApi(container, ctx) {
       ctx.disabled = Boolean(flag);
       syncMappingUi(ctx);
     },
-    // Apply a progressive hint (eliminate unused distractor chips or reveal a part).
+    // Apply a progressive hint (eliminate unused distractor chips or reveal parts).
     applyHint(hint) {
       if (!hint || typeof hint !== 'object') {
         return;
       }
-      for (const cid of Array.isArray(hint.eliminateIds) ? hint.eliminateIds : []) {
+      const elimList = Array.isArray(hint.eliminatedIds)
+        ? hint.eliminatedIds
+        : (Array.isArray(hint.eliminateIds) ? hint.eliminateIds : []);
+      for (const cid of elimList) {
         ctx.eliminated.add(cid);
       }
+      const revealMap = {};
+      if (hint.revealedParts && typeof hint.revealedParts === 'object' && !Array.isArray(hint.revealedParts)) {
+        Object.assign(revealMap, hint.revealedParts);
+      }
       if (hint.revealPart && ctx.item.key && ctx.item.key[hint.revealPart]) {
-        ctx.assignments[hint.revealPart] = ctx.item.key[hint.revealPart];
+        revealMap[hint.revealPart] = ctx.item.key[hint.revealPart];
+      }
+      for (const [slotId, chipId] of Object.entries(revealMap)) {
+        if (!ctx.slotEls.has(slotId) || !chipId) continue;
+        if (!ctx.reusable) {
+          for (const [otherSlot, assigned] of Object.entries(ctx.assignments)) {
+            if (assigned === chipId && otherSlot !== slotId) {
+              delete ctx.assignments[otherSlot];
+            }
+          }
+        }
+        ctx.assignments[slotId] = chipId;
       }
       syncMappingUi(ctx);
     },
@@ -391,12 +410,15 @@ function createMappingApi(container, ctx) {
       const parts = result?.partResults || {};
       const rationales = ctx.item.rationales || {};
       for (const [slotId, entry] of ctx.slotEls.entries()) {
-        const pr = parts[slotId];
-        entry.row.classList.toggle('is-correct', Boolean(pr?.correct));
-        entry.row.classList.toggle('is-wrong', Boolean(pr && !pr.correct));
-        const expText = pr?.expected ? ctx.chipLabels.get(pr.expected) || pr.expected : '';
+        const rawPr = parts[slotId];
+        const isCorrect = typeof rawPr === 'boolean' ? rawPr : Boolean(rawPr?.correct);
+        const hasResult = rawPr !== undefined;
+        entry.row.classList.toggle('is-correct', isCorrect);
+        entry.row.classList.toggle('is-wrong', hasResult && !isCorrect);
+        const expId = (typeof rawPr === 'object' && rawPr?.expected) ? rawPr.expected : ctx.item.key?.[slotId];
+        const expText = expId ? ctx.chipLabels.get(expId) || expId : '';
         const note = rationales[slotId] || '';
-        entry.fb.textContent = pr?.correct ? (note || 'Correct.') : `Expected: ${expText}. ${note}`.trim();
+        entry.fb.textContent = isCorrect ? (note || 'Correct.') : `Expected: ${expText}. ${note}`.trim();
         entry.fb.hidden = false;
       }
     },
@@ -408,7 +430,7 @@ function createMappingApi(container, ctx) {
 }
 
 // Resolve initial step order from opts.initialResponse if it contains all valid step IDs.
-function resolveInitialOrder(steps, stepLabels, opts, key) {
+function resolveInitialOrder(steps, stepLabels, opts, key, itemId) {
   const init = opts.initialResponse;
   if (Array.isArray(init) && init.length === steps.length) {
     const seen = new Set(init);
@@ -416,7 +438,8 @@ function resolveInitialOrder(steps, stepLabels, opts, key) {
       return init.slice();
     }
   }
-  let order = shuffleList(steps.map((s) => s.id), opts.seed);
+  const seed = opts.seed !== undefined && opts.seed !== null ? opts.seed : (itemId ?? null);
+  let order = shuffleList(steps.map((s) => s.id), seed);
   if (order.length > 1 && Array.isArray(key) && order.every((id, i) => id === key[i])) {
     order = order.slice(1).concat(order[0]);
   }
@@ -428,7 +451,7 @@ function renderOrderWidget(container, item, opts) {
   const doc = container.ownerDocument;
   const steps = Array.isArray(item.steps) ? item.steps : [];
   const stepLabels = buildLabelMap(steps);
-  const order = resolveInitialOrder(steps, stepLabels, opts, item.key);
+  const order = resolveInitialOrder(steps, stepLabels, opts, item.key, item.id);
   const ctx = {
     doc, item, stepLabels, order, selectedIdx: null,
     disabled: Boolean(opts.disabled), onChange: opts.onChange,
@@ -476,7 +499,7 @@ function buildMoveBtn(ctx, idx, delta, text, atEdge) {
     'aria-label': `Move "${text}" ${dir}`,
   }, delta < 0 ? '↑' : '↓');
   btn.disabled = ctx.disabled || atEdge;
-  btn.addEventListener('click', () => moveOrderStep(ctx, idx, idx + delta));
+  btn.addEventListener('click', () => moveOrderStep(ctx, idx, idx + delta, dir));
   return btn;
 }
 
@@ -497,11 +520,11 @@ function handleOrderTap(ctx, idx) {
   }
   const prev = ctx.selectedIdx;
   ctx.selectedIdx = null;
-  moveOrderStep(ctx, prev, idx);
+  moveOrderStep(ctx, prev, idx, null);
 }
 
-// Swap two positions in the order PBQ list and notify onChange.
-function moveOrderStep(ctx, fromIdx, toIdx) {
+// Swap two positions in the order PBQ list, preserve keyboard focus, and notify onChange.
+function moveOrderStep(ctx, fromIdx, toIdx, focusDir = null) {
   if (ctx.disabled || toIdx < 0 || toIdx >= ctx.order.length) {
     return;
   }
@@ -510,6 +533,21 @@ function moveOrderStep(ctx, fromIdx, toIdx) {
   ctx.order[toIdx] = tmp;
   ctx.selectedIdx = null;
   renderOrderRows(ctx);
+  const targetRow = ctx.listEl.children?.[toIdx] || null;
+  if (targetRow && typeof targetRow.querySelector === 'function') {
+    let focusTarget = null;
+    if (focusDir === 'up' || focusDir === 'down') {
+      const sameBtn = targetRow.querySelector(`.pbq-move-${focusDir}`);
+      const oppBtn = targetRow.querySelector(`.pbq-move-${focusDir === 'up' ? 'down' : 'up'}`);
+      focusTarget = (sameBtn && !sameBtn.disabled) ? sameBtn
+        : ((oppBtn && !oppBtn.disabled) ? oppBtn : targetRow.querySelector('.pbq-order-btn'));
+    } else {
+      focusTarget = targetRow.querySelector('.pbq-order-btn');
+    }
+    if (focusTarget && typeof focusTarget.focus === 'function') {
+      focusTarget.focus();
+    }
+  }
   if (typeof ctx.onChange === 'function') {
     ctx.onChange(ctx.order.slice());
   }
@@ -542,16 +580,38 @@ function createOrderApi(container, ctx) {
       ctx.disabled = Boolean(flag);
       renderOrderRows(ctx);
     },
-    // Apply a progressive hint (place the first unplaced key step into position).
+    // Apply a progressive hint (place revealed key steps into their positions).
     applyHint(hint) {
       if (!hint || !Array.isArray(ctx.item.key)) {
         return;
       }
-      if (hint.revealIndex !== undefined && ctx.item.key[hint.revealIndex]) {
-        const targetId = ctx.item.key[hint.revealIndex];
+      const placements = [];
+      if (Array.isArray(hint.revealedParts)) {
+        hint.revealedParts.forEach((targetId, idx) => placements.push([idx, targetId]));
+      } else if (hint.revealedParts && typeof hint.revealedParts === 'object') {
+        Object.entries(hint.revealedParts)
+          .map(([k, v]) => [Number(k), v])
+          .filter(([idx]) => Number.isInteger(idx) && idx >= 0 && idx < ctx.order.length)
+          .sort((a, b) => a[0] - b[0])
+          .forEach((pair) => placements.push(pair));
+      } else if (hint.revealIndex !== undefined && ctx.item.key[hint.revealIndex]) {
+        placements.push([Number(hint.revealIndex), ctx.item.key[hint.revealIndex]]);
+      }
+      let changed = false;
+      for (const [targetIdx, targetId] of placements) {
         const curIdx = ctx.order.indexOf(targetId);
-        if (curIdx >= 0 && curIdx !== hint.revealIndex) {
-          moveOrderStep(ctx, curIdx, hint.revealIndex);
+        if (curIdx >= 0 && curIdx !== targetIdx) {
+          const tmp = ctx.order[curIdx];
+          ctx.order[curIdx] = ctx.order[targetIdx];
+          ctx.order[targetIdx] = tmp;
+          changed = true;
+        }
+      }
+      if (changed) {
+        ctx.selectedIdx = null;
+        renderOrderRows(ctx);
+        if (typeof ctx.onChange === 'function') {
+          ctx.onChange(ctx.order.slice());
         }
       }
     },

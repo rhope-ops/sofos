@@ -1,19 +1,56 @@
 /**
- * Two-tier offline Service Worker for Sofos (`sofos-assets-1` core precache and
- * `sofos-release-1` on-demand shards) with flat-path safety and prefetch progress broadcasts.
+ * Two-tier offline Service Worker for Sofos (`sofos-assets-1` core/hashed assets and
+ * `sofos-release-1` on-demand shards & build metadata) with `#release-files` SHA-256
+ * verification, monotonic `<meta name="sofos-build">` floor, flat-path safety, and
+ * full Offline Pack prefetch progress broadcasts.
  */
 
 const ASSETS = 'sofos-assets-1';
 const RELEASE = 'sofos-release-1';
 const FLAT_NAME_RE = /^[\w.-]+$/;
+const HASH_RE = /^[0-9a-f]{12}$/;
 const SHARD_RE = /^(?:bank-[LT]-D[1-5]|glossary|scholar-D[1-5])\.json$/;
-const CORE_PRECACHE = ['./', './index.html', './styles.css', './manifest.json', './sofos-emblem-full.svg'];
+const FONT_ASSETS = [
+  'font-body-400.woff2',
+  'font-body-500.woff2',
+  'font-body-600.woff2',
+  'font-body-700.woff2',
+  'font-body-italic-400.woff2',
+  'font-display-500.woff2',
+  'font-display-600.woff2',
+  'font-display-700.woff2',
+  'font-display-italic-500.woff2',
+];
+const PWA_ASSETS = [
+  'manifest.webmanifest',
+  'favicon.svg',
+  'favicon.ico',
+  'icon-192.png',
+  'icon-512.png',
+  'icon-512-maskable.png',
+  'apple-touch-icon.png',
+  'sofos-emblem-full.svg',
+];
+const CORE_PRECACHE = [
+  './',
+  './index.html',
+  './styles.css',
+  './manifest.json',
+  './manifest.webmanifest',
+  './favicon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './sofos-emblem-full.svg',
+  ...FONT_ASSETS.map((f) => `./${f}`),
+];
 const DEFAULT_SHARDS = [
   'bank-L-D1.json', 'bank-L-D2.json', 'bank-L-D3.json', 'bank-L-D4.json', 'bank-L-D5.json',
   'bank-T-D1.json', 'bank-T-D2.json', 'bank-T-D3.json', 'bank-T-D4.json', 'bank-T-D5.json',
   'glossary.json',
   'scholar-D1.json', 'scholar-D2.json', 'scholar-D3.json', 'scholar-D4.json', 'scholar-D5.json',
 ];
+
+let seenFloor = 0;
 
 /** Validate that a filename is a safe flat root name without traversal segments. */
 function isFlatName(name) {
@@ -48,6 +85,135 @@ function isOnDemandShard(name) {
   return SHARD_RE.test(name);
 }
 
+/** Extract the monotonic build number from `<meta name="sofos-build" content="N">`. */
+function buildNumber(html) {
+  if (typeof html !== 'string') return 0;
+  const m = html.match(/<meta\s+name="sofos-build"\s+content="(\d{1,15})"/i);
+  return m ? Number(m[1]) : 0;
+}
+
+/** Validate a `#release-files` JSON map `{ [flatName]: 12-hex-hash }`. */
+function validFiles(files) {
+  if (!files || typeof files !== 'object' || Array.isArray(files) || !files['app.mjs']) return false;
+  return Object.entries(files).every(([name, hash]) => isFlatName(name) && typeof hash === 'string' && HASH_RE.test(hash));
+}
+
+/** Parse `#release-files` from an `index.html` document string; returns null if missing or invalid. */
+function listedFiles(html) {
+  if (typeof html !== 'string') return null;
+  const found = html.match(/<script\s+type="application\/json"\s+id="release-files">([\s\S]*?)<\/script>/i);
+  if (!found) return null;
+  try {
+    const files = JSON.parse(found[1]);
+    return validFiles(files) ? files : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Compute lower-case SHA-256 hex digest of an ArrayBuffer, or null when WebCrypto is unavailable. */
+async function sha256Hex(buffer) {
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle || typeof subtle.digest !== 'function') return null;
+  const hashBuf = await subtle.digest('SHA-256', buffer);
+  return [...new Uint8Array(hashBuf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** Read the stored monotonic build floor from `sofos-release-1`. */
+async function readFloor() {
+  let stored = 0;
+  try {
+    const cache = await caches.open(RELEASE);
+    const hit = await cache.match(new URL('__sofos_floor__', self.registration.scope).href);
+    if (hit && typeof hit.json === 'function') {
+      const data = await hit.json();
+      const val = Number(data?.build || 0);
+      if (Number.isFinite(val)) stored = val;
+    }
+  } catch {
+    // Ignore storage read errors.
+  }
+  return Math.max(seenFloor, stored);
+}
+
+/** Raise the monotonic build floor in memory and in `sofos-release-1`. */
+async function raiseFloor(build) {
+  if (!Number.isFinite(build) || build <= 0) return;
+  seenFloor = Math.max(seenFloor, build);
+  if (typeof Response === 'undefined') return;
+  try {
+    const current = await readFloor();
+    if (seenFloor >= current) {
+      const cache = await caches.open(RELEASE);
+      await cache.put(
+        new URL('__sofos_floor__', self.registration.scope).href,
+        new Response(JSON.stringify({ build: seenFloor }), { headers: { 'content-type': 'application/json' } }),
+      );
+    }
+  } catch {
+    // Keep in-memory floor even if storage fails.
+  }
+}
+
+/** Read cached `#release-files` map from `sofos-release-1`, or null if absent. */
+async function readReleaseFiles() {
+  try {
+    const cache = await caches.open(RELEASE);
+    const hit = await cache.match(new URL('__sofos_release_files__', self.registration.scope).href);
+    if (hit && typeof hit.json === 'function') {
+      const parsed = await hit.json();
+      return validFiles(parsed) ? parsed : null;
+    }
+  } catch {
+    // Ignore storage read errors.
+  }
+  return null;
+}
+
+/** Persist `#release-files` map in `sofos-release-1`. */
+async function writeReleaseFiles(files) {
+  if (!validFiles(files) || typeof Response === 'undefined') return;
+  try {
+    const cache = await caches.open(RELEASE);
+    await cache.put(
+      new URL('__sofos_release_files__', self.registration.scope).href,
+      new Response(JSON.stringify(files), { headers: { 'content-type': 'application/json' } }),
+    );
+  } catch {
+    // Ignore storage write errors.
+  }
+}
+
+/** Verify response bytes against an expected 12-hex SHA-256 prefix before caching. */
+async function verifyAndCache(cache, cacheKey, resp, expectedHash) {
+  if (!resp || !resp.ok) return { ok: false, response: resp };
+  if (!expectedHash || !HASH_RE.test(expectedHash) || typeof resp.arrayBuffer !== 'function' || !globalThis.crypto?.subtle) {
+    await cache.put(cacheKey, resp.clone());
+    return { ok: true, response: resp };
+  }
+  const buf = await resp.clone().arrayBuffer();
+  const hex = await sha256Hex(buf);
+  if (hex && hex.startsWith(expectedHash)) {
+    await cache.put(cacheKey, resp.clone());
+    return { ok: true, response: resp };
+  }
+  // Hash mismatch (stale host asset): serve once with no-store and do not cache.
+  if (typeof Response !== 'undefined') {
+    const headers = {};
+    if (resp.headers && typeof resp.headers.forEach === 'function') {
+      resp.headers.forEach((v, k) => {
+        if (k !== 'content-encoding' && k !== 'content-length') headers[k] = v;
+      });
+    }
+    headers['cache-control'] = 'no-store';
+    return {
+      ok: false,
+      response: new Response(buf, { status: resp.status, statusText: resp.statusText, headers }),
+    };
+  }
+  return { ok: false, response: resp };
+}
+
 /** Broadcast a JSON message object to all controlled window clients. */
 async function broadcastClients(payload) {
   const list = await self.clients.matchAll({ includeUncontrolled: true, type: 'window' });
@@ -60,13 +226,54 @@ async function broadcastClients(payload) {
   }
 }
 
-/** Collect all flat shard filenames listed in `manifest.json`, falling back to defaults. */
-async function resolveShardList(explicitFiles) {
-  if (Array.isArray(explicitFiles) && explicitFiles.length > 0) {
-    return explicitFiles.filter((f) => isFlatName(f));
-  }
+/** Fetch `index.html` to extract `#release-files` (and update monotonic build floor). */
+async function fetchReleaseFilesFromIndex() {
   try {
     const scope = self.registration.scope;
+    const resp = await fetch(new URL('index.html', scope).href, { cache: 'no-cache' });
+    if (resp && resp.ok && typeof resp.text === 'function') {
+      const html = await resp.text();
+      const b = buildNumber(html);
+      if (b > 0) await raiseFloor(b);
+      const files = listedFiles(html);
+      if (files) {
+        await writeReleaseFiles(files);
+        return files;
+      }
+    }
+  } catch {
+    // Fall through to cached release-files.
+  }
+  return readReleaseFiles();
+}
+
+/** Collect all assets & shards to download for a complete Offline Pack. */
+async function resolveOfflinePackEntries(explicitFiles) {
+  const scope = self.registration.scope;
+  if (Array.isArray(explicitFiles) && explicitFiles.length > 0) {
+    return explicitFiles
+      .filter((f) => isFlatName(f))
+      .map((name) => ({ name, hash: null, url: new URL(name, scope).href, cacheName: isOnDemandShard(name) ? RELEASE : ASSETS }));
+  }
+  const releaseFiles = await fetchReleaseFilesFromIndex();
+  if (releaseFiles) {
+    const entries = [];
+    const seen = new Set();
+    for (const [name, hash] of Object.entries(releaseFiles)) {
+      if (name === 'sw.js' || name === 'refresh.html') continue;
+      const url = new URL(`${name}?v=${hash}`, scope).href;
+      seen.add(name);
+      entries.push({ name, hash, url, cacheName: isOnDemandShard(name) ? RELEASE : ASSETS });
+    }
+    for (const extra of [...FONT_ASSETS, ...PWA_ASSETS, 'index.html']) {
+      if (seen.has(extra)) continue;
+      seen.add(extra);
+      entries.push({ name: extra, hash: null, url: new URL(extra, scope).href, cacheName: ASSETS });
+    }
+    return entries;
+  }
+  // Fallback when index.html has no #release-files (e.g. minimal manifest-only environments).
+  try {
     const resp = await fetch(new URL('manifest.json', scope).href, { cache: 'no-cache' });
     if (resp && resp.ok) {
       const manifest = await resp.json();
@@ -77,55 +284,95 @@ async function resolveShardList(explicitFiles) {
       }
       if (typeof shards.glossary === 'string') collected.push(shards.glossary);
       const valid = [...new Set(collected)].filter((f) => isFlatName(f));
-      if (valid.length > 0) return valid;
+      if (valid.length > 0) {
+        return valid.map((name) => ({ name, hash: null, url: new URL(name, scope).href, cacheName: RELEASE }));
+      }
     }
   } catch {
     // Fall back to default shard filenames when manifest is unreachable.
   }
-  return DEFAULT_SHARDS;
+  return DEFAULT_SHARDS.map((name) => ({ name, hash: null, url: new URL(name, scope).href, cacheName: RELEASE }));
 }
 
-/** Download all on-demand shards into `sofos-release-1` and broadcast progress updates. */
+/** Download all Offline Pack assets and shards and broadcast live progress updates. */
 async function prefetchAllShards(explicitFiles) {
-  const files = await resolveShardList(explicitFiles);
-  const cache = await caches.open(RELEASE);
-  const scope = self.registration.scope;
+  const entries = await resolveOfflinePackEntries(explicitFiles);
+  const assetsCache = await caches.open(ASSETS);
+  const releaseCache = await caches.open(RELEASE);
   let done = 0;
   let failed = 0;
-  for (const name of files) {
+  for (const entry of entries) {
     try {
-      const targetUrl = new URL(name, scope).href;
-      const resp = await fetch(targetUrl, { cache: 'no-cache' });
-      if (resp && resp.ok) await cache.put(targetUrl, resp.clone());
-      else failed += 1;
+      const targetCache = entry.cacheName === RELEASE ? releaseCache : assetsCache;
+      const hit = await targetCache.match(entry.url);
+      if (!hit) {
+        const resp = await fetch(entry.url, { cache: 'no-cache' });
+        const res = await verifyAndCache(targetCache, entry.url, resp, entry.hash);
+        if (!res.ok) failed += 1;
+      }
     } catch {
       failed += 1;
     }
     done += 1;
-    await broadcastClients({ type: 'prefetch-progress', done, total: files.length, current: name, failed });
+    await broadcastClients({
+      type: 'prefetch-progress',
+      done,
+      total: entries.length,
+      current: entry.name,
+      failed,
+    });
   }
-  await broadcastClients({ type: 'prefetch-complete', done, total: files.length, failed });
+  await broadcastClients({ type: 'prefetch-complete', done, total: entries.length, failed });
 }
 
-/** Handle navigation requests with network-first fallback to cached `index.html`. */
+/** Handle navigation requests with network-first fallback guarded by the monotonic build floor. */
 async function handleNavigation(request) {
   const cache = await caches.open(ASSETS);
+  const indexUrl = new URL('index.html', self.registration.scope).href;
   try {
     const resp = await fetch(request, { cache: 'no-cache' });
-    if (resp && resp.ok) await cache.put(new URL('index.html', self.registration.scope).href, resp.clone());
+    if (resp && resp.ok) {
+      if (typeof resp.clone === 'function' && typeof resp.text === 'function') {
+        try {
+          const html = await resp.clone().text();
+          const b = buildNumber(html);
+          if (b > 0) await raiseFloor(b);
+          const files = listedFiles(html);
+          if (files) await writeReleaseFiles(files);
+        } catch {
+          // Ignore HTML parse errors on navigation caching.
+        }
+      }
+      await cache.put(indexUrl, resp.clone());
+    }
     return resp;
   } catch (err) {
-    const cached = await cache.match(new URL('index.html', self.registration.scope).href);
-    if (cached) return cached;
+    const cached = await cache.match(indexUrl);
+    if (cached) {
+      const floor = await readFloor();
+      if (floor > 0 && typeof cached.clone === 'function' && typeof cached.text === 'function') {
+        try {
+          const cachedHtml = await cached.clone().text();
+          if (buildNumber(cachedHtml) < floor) throw err;
+        } catch (parseErr) {
+          if (parseErr === err) throw err;
+        }
+      }
+      return cached;
+    }
     throw err;
   }
 }
 
-/** Handle flat static assets and on-demand shards across the two-tier caches. */
+/** Handle flat static assets and on-demand shards with SHA-256 verification on `?v=` URLs. */
 async function handleAsset(request, name) {
   const cacheName = isOnDemandShard(name) ? RELEASE : ASSETS;
   const cache = await caches.open(cacheName);
-  if (name === 'manifest.json') {
+  const parsed = new URL(request.url);
+  const tag = parsed.searchParams.get('v');
+  const expectedHash = tag && HASH_RE.test(tag) ? tag : null;
+
+  if (name === 'manifest.json' && !expectedHash) {
     try {
       const fresh = await fetch(request, { cache: 'no-cache' });
       if (fresh && fresh.ok) await cache.put(request, fresh.clone());
@@ -139,7 +386,10 @@ async function handleAsset(request, name) {
   const hit = await cache.match(request);
   if (hit) return hit;
   const resp = await fetch(request);
-  if (resp && resp.ok) await cache.put(request, resp.clone());
+  if (resp && resp.ok) {
+    const checked = await verifyAndCache(cache, request, resp, expectedHash);
+    return checked.response;
+  }
   return resp;
 }
 

@@ -52,8 +52,9 @@ function scoreChooseN(item, response) {
       missMask |= (1 << idx);
     }
   });
-  const extras = selected.filter((id) => !keySet.has(id)).length;
-  const effective = Math.max(0, hits - extras);
+  const required = Number(item.n) || keyList.length;
+  const over = Math.max(0, selected.length - required);
+  const effective = Math.max(0, hits - over);
   const score = keyList.length ? effective / keyList.length : 0;
   const scoreBp = Math.round(score * 10000);
   return {
@@ -75,8 +76,9 @@ function scoreOrder(item, response) {
   let missMask = 0;
   const partResults = {};
   keyList.forEach((expectedId, idx) => {
-    const ok = arr[idx] === expectedId;
-    partResults[expectedId] = ok;
+    const chosen = arr[idx] ?? '';
+    const ok = chosen === expectedId;
+    partResults[expectedId] = { correct: ok, expected: expectedId, chosen };
     if (ok) {
       hits += 1;
     } else if (idx < 6) {
@@ -108,9 +110,10 @@ function scoreMappingPbq(item, response) {
   let missMask = 0;
   const partResults = {};
   partIds.forEach((partId, idx) => {
-    const expected = keyMap[partId];
-    const ok = expected !== undefined && respObj[partId] === expected;
-    partResults[partId] = ok;
+    const expected = keyMap[partId] !== undefined && keyMap[partId] !== null ? String(keyMap[partId]) : '';
+    const chosen = respObj[partId] !== undefined && respObj[partId] !== null ? String(respObj[partId]) : '';
+    const ok = Boolean(expected && chosen && chosen === expected);
+    partResults[partId] = { correct: ok, expected, chosen };
     if (ok) {
       hits += 1;
     } else if (idx < 6) {
@@ -184,18 +187,24 @@ function getDistractorIds(item) {
 function buildPbqPartialHint(item, count) {
   if (item.format === 'order') {
     const key = Array.isArray(item.key) ? item.key : [];
+    const stepMap = new Map((item.steps || []).map((s) => [String(s.id), s.text || String(s.id)]));
     const cap = Math.min(count, Math.max(1, key.length - 1));
     const revealedOrder = key.slice(0, cap);
+    const labels = revealedOrder.map((id) => stepMap.get(String(id)) || String(id));
     return {
       revealedParts: Object.fromEntries(revealedOrder.map((id, i) => [i, id])),
-      text: `Place step ${revealedOrder.join(', ')} first in sequence.`
+      text: `Place first in sequence: ${labels.join(' -> ')}.`
     };
   }
   const keyMap = item.key && typeof item.key === 'object' ? item.key : {};
+  const leftList = item.format === 'match' ? (item.left || []) : (item.slots || []);
+  const rightList = item.format === 'match' ? (item.right || []) : (item.tokens || []);
+  const leftMap = new Map(leftList.map((x) => [String(x.id), x.text || String(x.id)]));
+  const rightMap = new Map(rightList.map((x) => [String(x.id), x.text || String(x.id)]));
   const entries = Object.entries(keyMap);
   const cap = Math.min(count, Math.max(1, entries.length - 1));
   const slice = entries.slice(0, cap);
-  const pairs = slice.map(([k, v]) => `${k} -> ${v}`).join('; ');
+  const pairs = slice.map(([k, v]) => `${leftMap.get(String(k)) || k} -> ${rightMap.get(String(v)) || v}`).join('; ');
   return {
     revealedParts: Object.fromEntries(slice),
     text: `Confirmed mapping: ${pairs}.`
@@ -306,7 +315,7 @@ function itemPriorityScore(item, stats) {
   }
   const avgBp = (rec.scoreSumBp || 0) / rec.attempts;
   const lastMissed = rec.lastScoreBp !== undefined && rec.lastScoreBp < 10000 ? 1 : 2;
-  return [lastMissed, avgBp, rec.lastAt || 0];
+  return [lastMissed, avgBp, rec.lastSeen ?? rec.lastAt ?? 0];
 }
 
 const SY0801_WEIGHTS = { '1': 0.16, '2': 0.24, '3': 0.19, '4': 0.27, '5': 0.14 };
@@ -412,11 +421,13 @@ export function buildQuizPool(items, stats = {}, config = {}) {
       buckets[d].push(item);
     }
     for (const d of Object.keys(buckets)) {
-      buckets[d] = kind === 'weighted' ? shuffleCopy(buckets[d]) : buckets[d].sort(byPriority);
+      buckets[d] = kind === 'weighted'
+        ? shuffleCopy(buckets[d])
+        : shuffleCopy(buckets[d]).sort(byPriority);
     }
     return drawDomainWeighted(buckets, limit);
   }
 
-  filtered.sort(byPriority);
-  return limit > 0 ? filtered.slice(0, limit) : filtered;
+  const sorted = shuffleCopy(filtered).sort(byPriority);
+  return limit > 0 ? sorted.slice(0, limit) : sorted;
 }

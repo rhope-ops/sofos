@@ -5,6 +5,7 @@
 
 import { setState, state } from './app-state.mjs';
 import { confirmDialog } from './setup-ui.mjs';
+import { loadLastResult } from './storage.mjs';
 
 const LIVE_EXAM_SCREENS = new Set(['exam', 'adaptive']);
 let routeListener = null;
@@ -21,17 +22,66 @@ export function getCurrentRoute() {
 
 // The header section each screen belongs to, as the reference design's SCREEN_OF: setup screens and Scholar sit under Mode,
 // the screens where study happens under Study, and every results screen under Results.
-const SECTION_OF = {
+export const SECTION_OF = {
   home: 'home',
   mode: 'mode', 'quiz-setup': 'mode', 'exam-setup': 'mode', 'adaptive-setup': 'mode', cards: 'mode', scholar: 'mode', exam: 'mode', adaptive: 'mode',
   quiz: 'quiz', glossary: 'quiz',
-  results: 'results', 'exam-results': 'results', 'adaptive-results': 'results',
+  results: 'results', 'exam-results': 'results', 'adaptive-results': 'results', 'missed-review': 'results',
 };
 const RESULT_SCREENS = new Set(['results', 'exam-results', 'adaptive-results']);
+const HASH_ALLOWED_SCREENS = new Set([
+  'welcome', 'home', 'mode', 'quiz-setup', 'quiz', 'results', 'missed-review',
+  'exam-setup', 'exam-results', 'adaptive-setup', 'adaptive-results',
+  'scholar', 'glossary', 'cards', 'settings', 'tutorial',
+]);
 const SWAP_ICON = '<svg class="ico" width="14" height="14" viewBox="1 1 14 14" aria-hidden="true" focusable="false"><path d="M2 4.75H14M11 1.75 14 4.75 11 7.75M14 11.25H2M5 8.25 2 11.25 5 14.25" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+/** Parse a URL hash string (e.g. `#scholar/SG-1.1-01` or `#home`) into `{ screen, params }`, or null if invalid. */
+export function parseHashRoute(hash) {
+  const clean = String(hash || '').replace(/^#\/?/, '').trim();
+  if (!clean) return null;
+  const [rawScreen, ...rest] = clean.split('/');
+  const screen = decodeURIComponent(rawScreen || '').trim();
+  if (!HASH_ALLOWED_SCREENS.has(screen)) return null;
+  const params = {};
+  if (rest.length > 0 && rest[0]) {
+    const slug = decodeURIComponent(rest.join('/'));
+    if (screen === 'scholar') params.guideId = slug;
+    else if (screen === 'glossary') params.termId = slug;
+    else params.id = slug;
+  }
+  return { screen, params };
+}
+
+/** Format a screen name and optional route params into a canonical `#screen[/id]` hash. */
+export function formatHashRoute(screen, params = {}) {
+  const name = String(screen || 'home').trim();
+  const slug = params?.guideId || params?.termId || params?.id || '';
+  if (slug) return `#${encodeURIComponent(name)}/${encodeURIComponent(String(slug))}`;
+  return `#${encodeURIComponent(name)}`;
+}
+
+/** Push or replace browser hash history when running in a window environment. */
+function syncBrowserHash(screen, params, { replace = false, fromPopstate = false } = {}) {
+  if (fromPopstate || typeof globalThis.window === 'undefined') return;
+  const win = globalThis.window;
+  if (!win.history || !win.location) return;
+  const nextHash = formatHashRoute(screen, params);
+  if (win.location.hash === nextHash) return;
+  try {
+    const fn = replace ? win.history.replaceState : win.history.pushState;
+    fn?.call(win.history, { screen, params }, '', nextHash);
+  } catch {
+    // Ignore history errors in restricted origins (e.g. opaque/sandboxed frames).
+  }
+}
+
 /** True while a quiz session is open (started, not ended). */
-const quizOpen = () => Boolean(state.session && !state.session.summary && state.session.items?.length);
+const quizOpen = () => Boolean(
+  state.session
+  && !state.session.summary
+  && (state.session.items?.length || state.session.itemIds?.length),
+);
 
 /** The screen the Study link opens, as the reference studyTarget: the last study screen if it can open, else the open
  * quiz, else the glossary (always available, so the Study link never greys out). */
@@ -41,14 +91,18 @@ export function studyTarget() {
   return quizOpen() ? 'quiz' : 'glossary';
 }
 
-/** The screen the Results link opens: the newest finished result (quiz, exam or adaptive), else null. */
+/** The screen the Results link opens: the newest finished result (in-memory or persisted), else 'results'. */
 export function resultsTarget() {
   const has = { results: Boolean(state.session?.summary), 'exam-results': Boolean(state.exam?.summary), 'adaptive-results': Boolean(state.adaptive?.summary) };
   if (state.lastResults && has[state.lastResults]) return state.lastResults;
-  return Object.keys(has).find((k) => has[k]) || null;
+  const inMemory = Object.keys(has).find((k) => has[k]);
+  if (inMemory) return inMemory;
+  const persisted = loadLastResult();
+  if (persisted?.kind && RESULT_SCREENS.has(persisted.kind)) return persisted.kind;
+  return 'results';
 }
 
-/** Sync the exam lock, the current section, the disabled links (Study, Results) and the header Resume link. */
+/** Sync the exam lock, the current section, the header links, and the header Resume link. */
 function syncHeaderIndicators(screen) {
   if (typeof globalThis.document === 'undefined') return;
   const doc = globalThis.document;
@@ -56,15 +110,14 @@ function syncHeaderIndicators(screen) {
     if (LIVE_EXAM_SCREENS.has(screen)) doc.documentElement.dataset.exam = 'live';
     else delete doc.documentElement.dataset.exam;
   }
-  const available = { quiz: Boolean(studyTarget()), results: Boolean(resultsTarget()) };
-  const why = { results: 'No finished session' };
+  const available = { quiz: Boolean(studyTarget()), results: true };
   for (const btn of doc.querySelectorAll?.('[data-screen-link]') || []) {
     const target = btn.getAttribute('data-screen-link');
     if (SECTION_OF[screen] === target) btn.setAttribute('aria-current', 'page');
     else btn.removeAttribute('aria-current');
     const open = available[target] ?? true;
     btn.setAttribute('aria-disabled', String(!open));
-    btn.title = open ? '' : why[target] || '';
+    btn.title = '';
   }
   // Header Resume link (#context-link): shown while a quiz is open and another screen is on view.
   const ctx = doc.getElementById?.('context-link');
@@ -93,6 +146,7 @@ export function navigate(screen, params = {}, opts = {}) {
   if (RESULT_SCREENS.has(nextScreen)) memory.lastResults = nextScreen;
   setState({ screen: nextScreen, params: nextParams, navHistory: history, ...memory });
   syncHeaderIndicators(nextScreen);
+  syncBrowserHash(nextScreen, nextParams, opts);
   if (routeListener) routeListener(nextScreen, nextParams);
   return getCurrentRoute();
 }
@@ -105,11 +159,12 @@ export function goBack(fallback = 'home') {
   const params = prev ? prev.params : {};
   setState({ screen: target, params, navHistory: history });
   syncHeaderIndicators(target);
+  syncBrowserHash(target, params, { replace: true });
   if (routeListener) routeListener(target, params);
   return getCurrentRoute();
 }
 
-/** Wire header navigation links, settings drawer toggle, and theme switch on the root DOM. */
+/** Wire header navigation links, settings drawer toggle, and hash/popstate routing on the root DOM. */
 export function renderChrome(root, opts = {}) {
   const doc = root || (typeof globalThis.document !== 'undefined' ? globalThis.document : null);
   if (!doc) return () => {};
@@ -163,6 +218,22 @@ export function renderChrome(root, opts = {}) {
       onConfirm: () => opts.onReset?.(),
     });
   });
+
+  if (typeof globalThis.window !== 'undefined') {
+    const handleHashNav = () => {
+      if (LIVE_EXAM_SCREENS.has(state.screen)) {
+        syncBrowserHash(state.screen, state.params, { replace: true });
+        return;
+      }
+      const parsed = parseHashRoute(globalThis.window.location?.hash);
+      if (parsed && parsed.screen !== state.screen) {
+        navigate(parsed.screen, parsed.params, { replace: true, fromPopstate: true });
+      }
+    };
+    bind(globalThis.window, 'popstate', handleHashNav);
+    bind(globalThis.window, 'hashchange', handleHashNav);
+  }
+
   syncHeaderIndicators(state.screen);
   return () => { for (const fn of cleanups) fn(); };
 }
