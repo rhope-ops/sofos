@@ -97,3 +97,30 @@ export function clearFlagDetail(id) {
   saveJson(KEYS.flagDetails, all);
   return true;
 }
+
+/** Update only the personal study note for a flagged item ID, preserving existing flag metadata. */
+export function updateFlagNote(id, note) {
+  const cleanId = String(id || '').trim();
+  if (!cleanId) return null;
+  const existing = getFlagDetail(cleanId) || { questionFlag: true, answerIds: [] };
+  return saveFlagDetail(cleanId, {
+    questionFlag: Boolean(existing.questionFlag),
+    answerIds: Array.isArray(existing.answerIds) ? existing.answerIds : [],
+    note: String(note || ''),
+  });
+}
+
+/** Unflag an item ID and remove its stored personal note/details. */
+export function unflagItem(id) {
+  return clearFlagDetail(id);
+}
+
+/** Return all flagged items joined with their stored flag details ({ id, detail }). */
+export function getFlaggedEntries() {
+  const ids = loadFlags();
+  const details = loadAllFlagDetails();
+  return ids.map((id) => ({
+    id,
+    detail: details[id] || { questionFlag: false, answerIds: [], note: '', updatedAt: 0 },
+  }));
+}

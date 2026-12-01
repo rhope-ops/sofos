@@ -130,6 +130,7 @@ function rehydrateFromStorage() {
 /** Wipe all Sofos local storage keys and return to the Welcome screen. */
 export function resetLocalData() {
   for (const key of Object.values(KEYS)) removeKey(key);
+  for (const key of ['sofos:history', 'sofos:srs', 'sofos:checklist', 'sofos:exam-date']) removeKey(key);
   clearSession();
   clearExam();
   clearAdaptive();
@@ -144,6 +145,7 @@ export function resetLocalData() {
     exam: null,
     adaptive: null,
     lastSummary: null,
+    reviewRun: null,
     nickname: '',
     navHistory: [],
   });
@@ -222,7 +224,9 @@ async function dispatchScreen(main, screen, ctx) {
   if (screen === 'glossary') return (await import('./screens-glossary.mjs')).renderGlossaryScreen(main, ctx);
   if (screen === 'scholar') return (await import('./screens-scholar.mjs')).renderScholarScreen(main, ctx);
   if (screen === 'cards') return (await import('./cards-ui.mjs')).renderCardsScreen(main, ctx);
+  if (screen === 'flagged') return (await import('./screens-flags.mjs')).renderFlaggedScreen(main, ctx);
   if (screen === 'missed-review') return (await import('./screens-review.mjs')).renderMissedReviewScreen(main, ctx);
+  if (screen === 'session-review') return (await import('./screens-review.mjs')).renderSessionReviewScreen(main, ctx);
   if (screen === 'exam-setup') return (await import('./screens-exam.mjs')).renderExamSetupScreen(main, ctx);
   if (screen === 'exam') return (await import('./screens-exam.mjs')).renderExamScreen(main, ctx);
   if (screen === 'exam-results') return (await import('./screens-exam.mjs')).renderExamResultsScreen(main, ctx);

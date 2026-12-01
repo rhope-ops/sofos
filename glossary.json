@@ -481,7 +481,7 @@
   {
     "id": "G-D1-031",
     "term": "3DES (TDEA)",
-    "acronym": null,
+    "acronym": "3DES",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "Triple DES (3DES or TDEA) is a legacy symmetric block cipher that applies the Data Encryption Standard three times per block. NIST has withdrawn SP 800-67 Revision 2, meaning TDEA is no longer approved for protecting new data.",
@@ -497,7 +497,7 @@
   {
     "id": "G-D1-032",
     "term": "AES",
-    "acronym": null,
+    "acronym": "AES",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "The Advanced Encryption Standard (AES) is a widely adopted symmetric block cipher standardized in FIPS 197 for encrypting and decrypting electronic data. It serves as the primary approved symmetric algorithm for protecting sensitive information across government and commercial systems.",
@@ -545,7 +545,7 @@
   {
     "id": "G-D1-035",
     "term": "Certificate authorities",
-    "acronym": null,
+    "acronym": "CA",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "A certificate authority (CA) is a trusted organization or service responsible for validating identities, issuing digital certificates, and revoking them when compromised or expired. Relying parties trust certificates signed by a CA they recognize in their trust store.",
@@ -625,7 +625,7 @@
   {
     "id": "G-D1-040",
     "term": "DES",
-    "acronym": null,
+    "acronym": "DES",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "The Data Encryption Standard (DES) is an obsolete symmetric cipher whose 64-bit key contains only 56 effective random key bits plus 8 parity bits. Because 56-bit keys can be exhausted quickly by modern hardware, NIST withdrew DES and replaced it with AES.",
@@ -641,7 +641,7 @@
   {
     "id": "G-D1-041",
     "term": "Diffie-Hellman (DH/DHE)",
-    "acronym": null,
+    "acronym": "DH/DHE",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "Diffie-Hellman (DH) is a key-agreement protocol that enables two parties to derive a shared secret key over an untrusted network without transmitting the secret itself. Ephemeral Diffie-Hellman (DHE) generates fresh temporary parameters per session to provide forward secrecy.",
@@ -673,7 +673,7 @@
   {
     "id": "G-D1-043",
     "term": "DNSSEC",
-    "acronym": null,
+    "acronym": "DNSSEC",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "DNS Security Extensions (DNSSEC) strengthen the Domain Name System by cryptographically signing DNS records so resolvers can confirm their origin and integrity. This defends clients against forged responses and cache poisoning, though it does not encrypt DNS queries.",
@@ -689,7 +689,7 @@
   {
     "id": "G-D1-044",
     "term": "ECC / ECDSA",
-    "acronym": null,
+    "acronym": "ECC/ECDSA",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "Elliptic Curve Cryptography (ECC) bases public-key security on algebraic properties of elliptic curves, and ECDSA is its NIST-standardized algorithm for creating and verifying digital signatures. ECC achieves high cryptographic strength with much smaller keys and lower computational overhead than RSA.",
@@ -721,7 +721,7 @@
   {
     "id": "G-D1-046",
     "term": "Elliptic Curve Diffie-Hellman (ECDH/ECDHE)",
-    "acronym": null,
+    "acronym": "ECDH/ECDHE",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "Elliptic Curve Diffie-Hellman (ECDH) adapts Diffie-Hellman key agreement to elliptic curve mathematics so two parties can establish a shared secret efficiently. Its ephemeral variant (ECDHE) creates fresh key pairs for each session to protect past traffic if a long-term key is later exposed.",
@@ -769,7 +769,7 @@
   {
     "id": "G-D1-049",
     "term": "Hardware security module (HSM)",
-    "acronym": null,
+    "acronym": "HSM",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "A hardware security module (HSM) is a dedicated, tamper-resistant physical appliance designed to generate, protect, and manage cryptographic keys while performing accelerated crypto operations. Organizations deploy HSMs to keep high-value keys like CA roots isolated from general-purpose servers.",
@@ -785,7 +785,7 @@
   {
     "id": "G-D1-050",
     "term": "HMAC",
-    "acronym": null,
+    "acronym": "HMAC",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "HMAC (Hash-based Message Authentication Code) combines a secret key with a cryptographic hash function to verify both the integrity and authenticity of a message. Only parties possessing the shared secret can generate or validate a matching authentication tag.",
@@ -801,7 +801,7 @@
   {
     "id": "G-D1-051",
     "term": "HTTPS",
-    "acronym": null,
+    "acronym": "HTTPS",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "HTTPS secures standard HTTP web traffic by wrapping it inside an encrypted and authenticated Transport Layer Security (TLS) session. It protects web requests and responses from eavesdropping and tampering between browsers and servers.",
@@ -849,7 +849,7 @@
   {
     "id": "G-D1-054",
     "term": "Key management system (KMS)",
-    "acronym": null,
+    "acronym": "KMS",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "A key management system (KMS) centrally administers cryptographic keys and their associated metadata throughout their entire lifecycle. Its functions span key creation, secure distribution, storage, rotation, backup, recovery, revocation, and final destruction.",
@@ -865,7 +865,7 @@
   {
     "id": "G-D1-055",
     "term": "MD5",
-    "acronym": null,
+    "acronym": "MD5",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "MD5 is a legacy 128-bit cryptographic hash algorithm that suffers from practical collision attacks. Because two different inputs can be crafted to produce the same hash, it is unsuitable for digital signatures or security integrity checks.",
@@ -992,7 +992,7 @@
   {
     "id": "G-D1-063",
     "term": "RC4",
-    "acronym": null,
+    "acronym": "RC4",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "RC4 is a deprecated symmetric stream cipher with well-known statistical biases that weaken its confidentiality. RFC 7465 strictly forbids TLS servers from negotiating RC4 cipher suites even if a client offers them.",
@@ -1040,7 +1040,7 @@
   {
     "id": "G-D1-066",
     "term": "RSA",
-    "acronym": null,
+    "acronym": "RSA",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "RSA is a foundational asymmetric cryptographic algorithm whose security relies on the difficulty of factoring large composite integers. It is widely used for generating and verifying digital signatures under FIPS 186-5 and RFC 8017, as well as for key transport.",
@@ -1088,7 +1088,7 @@
   {
     "id": "G-D1-069",
     "term": "S/MIME",
-    "acronym": null,
+    "acronym": "S/MIME",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "S/MIME (Secure/Multipurpose Internet Mail Extensions) secures email messages using X.509 certificates and public-key cryptography. Digital signatures confirm sender identity, integrity, and non-repudiation, while encryption preserves message confidentiality.",
@@ -1120,7 +1120,7 @@
   {
     "id": "G-D1-071",
     "term": "Secure enclave / trusted execution environment",
-    "acronym": null,
+    "acronym": "TEE",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "A secure enclave or trusted execution environment (TEE) is a hardware-isolated execution region enforced by the system processor. It shields sensitive code and cryptographic secrets from the main operating system and other untrusted software.",
@@ -1168,7 +1168,7 @@
   {
     "id": "G-D1-074",
     "term": "SHA-1",
-    "acronym": null,
+    "acronym": "SHA-1",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "SHA-1 is a cryptographic hash algorithm specified in FIPS 180-4 that outputs a fixed 160-bit digest. Because practical collision attacks have been demonstrated against it, SHA-1 has been deprecated for digital signatures and certificates.",
@@ -1184,7 +1184,7 @@
   {
     "id": "G-D1-075",
     "term": "SHA-256",
-    "acronym": null,
+    "acronym": "SHA-256",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "SHA-256 is a widely trusted member of the SHA-2 cryptographic hash family defined in FIPS 180-4 that generates a 256-bit digest. It is standard across TLS certificates, file integrity verification, and digital signatures.",
@@ -1200,7 +1200,7 @@
   {
     "id": "G-D1-076",
     "term": "SHA-3",
-    "acronym": null,
+    "acronym": "SHA-3",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "SHA-3 is a modern family of cryptographic hash functions standardized in FIPS 202 using the Keccak sponge construction on binary inputs. Its internal design differs completely from SHA-2, providing algorithmic diversity as a backup if weaknesses ever emerge in SHA-2.",
@@ -1216,7 +1216,7 @@
   {
     "id": "G-D1-077",
     "term": "SHA-512",
-    "acronym": null,
+    "acronym": "SHA-512",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "SHA-512 is a high-strength member of the SHA-2 family defined in FIPS 180-4 that outputs a 512-bit digest. It provides stronger collision resistance than SHA-256 and often runs faster on 64-bit processors.",
@@ -1232,7 +1232,7 @@
   {
     "id": "G-D1-078",
     "term": "SSH",
-    "acronym": null,
+    "acronym": "SSH",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "Secure Shell (SSH) is a cryptographic network protocol that enables encrypted remote logins, command execution, and file transfers across untrusted networks. It replaces legacy cleartext tools like Telnet by authenticating hosts and protecting sessions from interception.",
@@ -1248,7 +1248,7 @@
   {
     "id": "G-D1-079",
     "term": "SSL 3.0 / TLS 1.0 / TLS 1.1 (deprecated)",
-    "acronym": null,
+    "acronym": "SSL/TLS",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "SSL 3.0, TLS 1.0, and TLS 1.1 are outdated transport security protocol versions with known cryptographic flaws. IETF RFC 7568 and RFC 8996 formally deprecate these protocols and prohibit their use in modern deployments.",
@@ -1296,7 +1296,7 @@
   {
     "id": "G-D1-082",
     "term": "TLS 1.2",
-    "acronym": null,
+    "acronym": "TLS 1.2",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "TLS 1.2 is an approved Transport Layer Security protocol version that protects network communications with authenticated encryption and strong cipher suites. NIST SP 800-52 Revision 2 requires systems to support TLS 1.2 while recommending that they also enable TLS 1.3.",
@@ -1312,7 +1312,7 @@
   {
     "id": "G-D1-083",
     "term": "TLS 1.3",
-    "acronym": null,
+    "acronym": "TLS 1.3",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "TLS 1.3 is the latest Transport Layer Security standard, defined in RFC 8446 to shield client-server traffic against interception, alteration, and forged messages. It streamlines the handshake for lower latency and removes weak legacy ciphers in favor of forward-secret AEAD suites.",
@@ -1344,7 +1344,7 @@
   {
     "id": "G-D1-085",
     "term": "Trusted Platform Module (TPM)",
-    "acronym": null,
+    "acronym": "TPM",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "A Trusted Platform Module (TPM) is a dedicated, tamper-resistant security chip integrated into a computer motherboard to handle cryptographic tasks like key generation and secure storage. It supports hardware-backed device identity, measured boot, and disk encryption key sealing.",
@@ -1392,7 +1392,7 @@
   {
     "id": "G-D1-088",
     "term": "WPA3",
-    "acronym": null,
+    "acronym": "WPA3",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "WPA3 is the current Wi-Fi security standard mandated for Wi-Fi CERTIFIED devices, strengthening wireless encryption and authentication over WPA2. It introduces dedicated protections for both personal home networks and enterprise environments, including resistance against offline password guessing.",
@@ -1404,6 +1404,38 @@
     ],
     "scholar_id": "SG-1.3-02",
     "category": "port"
+  },
+  {
+    "id": "G-D1-089",
+    "term": "Corrective control",
+    "acronym": null,
+    "domain": "1",
+    "objective": "1.1",
+    "plain_definition": "A security control designed to restore systems, repair damage, and return operations to a secure state after an incident or policy violation occurs, such as patching a vulnerability, isolating a compromised host, or restoring clean backups.",
+    "related_ids": [
+      "G-D1-011",
+      "G-D1-004",
+      "G-D1-002",
+      "G-D1-005"
+    ],
+    "scholar_id": null,
+    "category": "term"
+  },
+  {
+    "id": "G-D1-090",
+    "term": "Directive control",
+    "acronym": null,
+    "domain": "1",
+    "objective": "1.1",
+    "plain_definition": "An administrative or physical security control that directs, mandates, or guides acceptable human behavior to meet security requirements, such as security policies, standard operating procedures, compliance mandates, and posted warning signs.",
+    "related_ids": [
+      "G-D1-011",
+      "G-D1-005",
+      "G-D1-007",
+      "G-D1-089"
+    ],
+    "scholar_id": null,
+    "category": "term"
   },
   {
     "id": "G-D2-001",
@@ -1789,7 +1821,7 @@
   {
     "id": "G-D2-025",
     "term": "Intellectual property",
-    "acronym": null,
+    "acronym": "IP",
     "domain": "2",
     "objective": "2.2",
     "plain_definition": "Intellectual property includes proprietary designs, trade secrets, source code, and research that give an organization competitive value. Industrial espionage campaigns specifically target these assets to steal commercial advantages.",
@@ -2269,7 +2301,7 @@
   {
     "id": "G-D2-055",
     "term": "Malicious Universal Serial Bus (USB)",
-    "acronym": null,
+    "acronym": "USB",
     "domain": "2",
     "objective": "2.3",
     "plain_definition": "A malicious USB drive is a removable storage device loaded with malware or programmed to act as an input device when plugged into a host. Attackers exploit auto-execution features or user curiosity to trigger infection as soon as the media connects.",
@@ -2333,7 +2365,7 @@
   {
     "id": "G-D2-059",
     "term": "Operational technology (OT)-based",
-    "acronym": null,
+    "acronym": "OT",
     "domain": "2",
     "objective": "2.3",
     "plain_definition": "Operational technology (OT) encompasses programmable controllers and industrial devices that directly monitor or manipulate physical equipment and environments. Attacks against OT networks can disrupt manufacturing, utilities, or safety-critical processes.",
@@ -2732,7 +2764,7 @@
   {
     "id": "G-D2-084",
     "term": "Windows Management Instrumentation (WMI)",
-    "acronym": null,
+    "acronym": "WMI",
     "domain": "2",
     "objective": "2.3",
     "plain_definition": "Windows Management Instrumentation (WMI) is a native administrative framework for querying system state and automating tasks across local or remote Windows hosts. Attackers abuse WMI to run fileless payloads, move laterally, and maintain stealthy persistence.",
@@ -2748,7 +2780,7 @@
   {
     "id": "G-D2-085",
     "term": "Bluetooth and Bluetooth Low Energy",
-    "acronym": null,
+    "acronym": "BLE",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Bluetooth and Bluetooth Low Energy (BLE) provide short-range wireless pairing for peripherals, sensors, and mobile devices. Weak pairing modes such as Just Works omit authentication, leaving connections exposed to man-in-the-middle interception.",
@@ -2811,7 +2843,7 @@
   {
     "id": "G-D2-089",
     "term": "FTP - TCP 20/21",
-    "acronym": null,
+    "acronym": "FTP",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "File Transfer Protocol (FTP) moves files between hosts using TCP port 21 for control commands and TCP port 20 for active-mode data transfers. Because standard FTP sends credentials and file contents in cleartext, organizations replace it with encrypted alternatives such as SFTP.",
@@ -2843,7 +2875,7 @@
   {
     "id": "G-D2-091",
     "term": "HTTP - TCP 80",
-    "acronym": null,
+    "acronym": "HTTP",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Hypertext Transfer Protocol (HTTP) carries unencrypted web requests and responses over TCP port 80. Because HTTP provides no encryption or server authentication, network attackers can eavesdrop on or modify traffic in transit.",
@@ -2859,7 +2891,7 @@
   {
     "id": "G-D2-092",
     "term": "HTTPS - TCP 443",
-    "acronym": null,
+    "acronym": "HTTPS",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "HTTP Secure (HTTPS) wraps standard web traffic inside TLS encryption on TCP port 443. It protects confidentiality and integrity between browser and server while authenticating the destination site with digital certificates.",
@@ -2891,7 +2923,7 @@
   {
     "id": "G-D2-094",
     "term": "IMAP - TCP 143",
-    "acronym": null,
+    "acronym": "IMAP",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Internet Message Access Protocol (IMAP) lets email clients synchronize and manage messages stored on a mail server over TCP port 143. Without TLS encryption, standard IMAP exposes account passwords and message contents to interception.",
@@ -2907,7 +2939,7 @@
   {
     "id": "G-D2-095",
     "term": "IMAPS - TCP 993",
-    "acronym": null,
+    "acronym": "IMAPS",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "IMAP Secure (IMAPS) runs the Internet Message Access Protocol inside a dedicated TLS tunnel on TCP port 993. Encrypting the connection protects mailbox credentials and email traffic from passive sniffing and tampering.",
@@ -2971,7 +3003,7 @@
   {
     "id": "G-D2-099",
     "term": "LDAP - TCP 389",
-    "acronym": null,
+    "acronym": "LDAP",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Lightweight Directory Access Protocol (LDAP) queries and updates enterprise directory services over TCP port 389. Unencrypted LDAP sessions expose directory lookups and bind credentials to network eavesdropping.",
@@ -2987,7 +3019,7 @@
   {
     "id": "G-D2-100",
     "term": "LDAPS - TCP 636",
-    "acronym": null,
+    "acronym": "LDAPS",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "LDAP Secure (LDAPS) encapsulates directory queries and authentication traffic inside TLS on TCP port 636. It safeguards directory credentials and user attributes against interception on the wire.",
@@ -3067,7 +3099,7 @@
   {
     "id": "G-D2-105",
     "term": "NTP - UDP 123",
-    "acronym": null,
+    "acronym": "NTP",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Network Time Protocol (NTP) synchronizes system clocks across networked devices using UDP port 123. Accurate timekeeping is vital for log correlation and certificate validation, though misconfigured NTP servers can be abused for reflection DDoS attacks.",
@@ -3099,7 +3131,7 @@
   {
     "id": "G-D2-107",
     "term": "Operating system (OS)-based",
-    "acronym": null,
+    "acronym": "OS",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Operating system-based vulnerabilities are software defects inside a host's core OS kernel, services, or libraries. Attackers exploit these bugs to escalate privileges, bypass isolation, or gain unauthorized remote control of servers and workstations.",
@@ -3115,7 +3147,7 @@
   {
     "id": "G-D2-108",
     "term": "POP3 - TCP 110",
-    "acronym": null,
+    "acronym": "POP3",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Post Office Protocol version 3 (POP3) retrieves email messages from a mail server over TCP port 110. Plain POP3 transmits logins and message bodies unencrypted, exposing them to network sniffing.",
@@ -3131,7 +3163,7 @@
   {
     "id": "G-D2-109",
     "term": "POP3S - TCP 995",
-    "acronym": null,
+    "acronym": "POP3S",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "POP3 Secure (POP3S) protects Post Office Protocol version 3 mail retrieval inside a TLS connection on TCP port 995. Wrapping POP3 in TLS prevents attackers on the network from reading credentials or downloaded emails.",
@@ -3179,7 +3211,7 @@
   {
     "id": "G-D2-112",
     "term": "RADIUS - UDP 1812/1813",
-    "acronym": null,
+    "acronym": "RADIUS",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Remote Authentication Dial-In User Service (RADIUS) centralizes network authentication and authorization on UDP port 1812 and accounting on UDP port 1813. Organizations use it to enforce access policies across Wi-Fi access points, VPNs, and network switches.",
@@ -3195,7 +3227,7 @@
   {
     "id": "G-D2-113",
     "term": "RDP - TCP 3389",
-    "acronym": null,
+    "acronym": "RDP",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Remote Desktop Protocol (RDP) provides graphical remote administration for Windows hosts over TCP port 3389 by default. Leaving port 3389 exposed to the public internet makes systems prime targets for credential stuffing and ransomware intrusions.",
@@ -3227,7 +3259,7 @@
   {
     "id": "G-D2-115",
     "term": "RFID",
-    "acronym": null,
+    "acronym": "RFID",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Radio-frequency identification (RFID) uses electromagnetic fields to identify tagged badges or inventory items. Unencrypted RFID tags are vulnerable to cloning, where an attacker reads a valid tag's identifier and writes it onto a counterfeit card.",
@@ -3307,7 +3339,7 @@
   {
     "id": "G-D2-120",
     "term": "SMB - TCP 445",
-    "acronym": null,
+    "acronym": "SMB",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Server Message Block (SMB) provides Windows file and printer sharing over TCP port 445. Perimeter firewalls should block inbound TCP 445 from the internet to prevent worm propagation, credential capture, and remote exploitation.",
@@ -3323,7 +3355,7 @@
   {
     "id": "G-D2-121",
     "term": "SMTP - TCP 25",
-    "acronym": null,
+    "acronym": "SMTP",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Simple Mail Transfer Protocol (SMTP) routes email messages between mail servers over TCP port 25. Securing port 25 against open relaying and spoofing helps stop spam abuse and phishing delivery.",
@@ -3339,7 +3371,7 @@
   {
     "id": "G-D2-122",
     "term": "SMTP submission - TCP 587",
-    "acronym": null,
+    "acronym": "SMTP",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "SMTP message submission operates on TCP port 587 so email clients can authenticate and hand off outgoing mail to a mail server. Separating client submission from server-to-server relay enables stricter authentication and TLS enforcement.",
@@ -3355,7 +3387,7 @@
   {
     "id": "G-D2-123",
     "term": "SNMP - UDP 161/162",
-    "acronym": null,
+    "acronym": "SNMP",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Simple Network Management Protocol (SNMP) monitors and configures network gear using UDP port 161 for queries and UDP port 162 for asynchronous trap alerts. Legacy versions transmit community strings in cleartext, so SNMPv3 with authentication and encryption is recommended.",
@@ -3371,7 +3403,7 @@
   {
     "id": "G-D2-124",
     "term": "SSH (also SFTP, SCP) - TCP 22",
-    "acronym": null,
+    "acronym": "SSH",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Secure Shell (SSH) provides encrypted remote terminal access and supports secure file transfers via SFTP and SCP over TCP port 22. It replaces insecure cleartext tools like Telnet by encrypting commands, credentials, and transferred files.",
@@ -3387,7 +3419,7 @@
   {
     "id": "G-D2-125",
     "term": "SSL 3.0",
-    "acronym": null,
+    "acronym": "SSL 3.0",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Secure Sockets Layer version 3.0 (SSL 3.0) is an obsolete cryptographic transport protocol plagued by severe weaknesses such as padding oracle attacks. Modern security standards prohibit SSL 3.0 entirely in favor of current TLS versions.",
@@ -3435,7 +3467,7 @@
   {
     "id": "G-D2-128",
     "term": "TFTP - UDP 69",
-    "acronym": null,
+    "acronym": "TFTP",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Trivial File Transfer Protocol (TFTP) performs lightweight, unauthenticated file transfers over UDP port 69, often for booting network devices or loading firmware. Its lack of encryption and access controls makes it unsafe on untrusted networks.",
@@ -3481,7 +3513,7 @@
   {
     "id": "G-D2-131",
     "term": "TLS 1.0 and 1.1",
-    "acronym": null,
+    "acronym": "TLS",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "TLS 1.0 and TLS 1.1 are retired cryptographic transport protocols with outdated cipher suites and known structural flaws. Modern security baselines prohibit both legacy releases in favor of TLS 1.2 or TLS 1.3.",
@@ -3607,7 +3639,7 @@
   {
     "id": "G-D2-139",
     "term": "VNC - TCP 5900",
-    "acronym": null,
+    "acronym": "VNC",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Virtual Network Computing (VNC) uses the Remote Framebuffer (RFB) protocol, with clients connecting to the VNC server on TCP port 5900 by default. Because VNC traffic is not strongly encrypted by default, administrators tunnel it over SSH or a VPN.",
@@ -3623,7 +3655,7 @@
   {
     "id": "G-D2-140",
     "term": "WEP",
-    "acronym": null,
+    "acronym": "WEP",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Wired Equivalent Privacy (WEP) is an obsolete wireless encryption standard undermined by fundamental cryptographic design flaws. Even longer keys cannot fix WEP's weaknesses, allowing attackers to recover the wireless key rapidly.",
@@ -3639,7 +3671,7 @@
   {
     "id": "G-D2-141",
     "term": "Wi-Fi Protected Setup (WPS)",
-    "acronym": null,
+    "acronym": "WPS",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Wi-Fi Protected Setup (WPS) simplifies connecting wireless clients to home or small-office access points using a short PIN or push button. Because its eight-digit PIN design can be brute-forced rapidly, administrators disable WPS on enterprise and hardened networks.",
@@ -3655,7 +3687,7 @@
   {
     "id": "G-D2-142",
     "term": "WPA2",
-    "acronym": null,
+    "acronym": "WPA2",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Wi-Fi Protected Access 2 (WPA2) is the Wi-Fi Alliance certification implementing the IEEE 802.11i wireless security standard with AES-CCMP encryption. Although far stronger than WEP, WPA2 networks still face offline dictionary attacks against weak pre-shared keys and are gradually transitioning to WPA3.",
@@ -3862,7 +3894,7 @@
   {
     "id": "G-D2-155",
     "term": "Cross-site request forgery (CSRF)",
-    "acronym": null,
+    "acronym": "CSRF",
     "domain": "2",
     "objective": "2.5",
     "plain_definition": "Cross-site request forgery (CSRF) tricks an authenticated user's browser into submitting an unintended state-changing request to a trusted web application. Because the site relies solely on automatic session cookies without verifying user intent, the forged action executes with the victim's privileges.",
@@ -3878,7 +3910,7 @@
   {
     "id": "G-D2-156",
     "term": "Cross-site scripting (XSS)",
-    "acronym": null,
+    "acronym": "XSS",
     "domain": "2",
     "objective": "2.5",
     "plain_definition": "Cross-site scripting (XSS) arises when a web application inserts unsanitized user-supplied input directly into rendered HTML or JavaScript. Attackers exploit XSS to run malicious scripts inside another user's browser, stealing session data or altering page content.",
@@ -3985,7 +4017,7 @@
       "G-D2-046"
     ],
     "scholar_id": "SG-2.5-03",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D2-163",
@@ -4006,7 +4038,7 @@
   {
     "id": "G-D2-164",
     "term": "Domain generation algorithm (DGA)",
-    "acronym": null,
+    "acronym": "DGA",
     "domain": "2",
     "objective": "2.5",
     "plain_definition": "A domain generation algorithm (DGA) lets malware dynamically compute large lists of pseudo-random domain names to reach its command-and-control servers. Generating fresh rendezvous domains on the fly helps botnets evade static domain blocklists.",
@@ -4166,7 +4198,7 @@
   {
     "id": "G-D2-174",
     "term": "Internet Protocol (IP) address",
-    "acronym": null,
+    "acronym": "IP",
     "domain": "2",
     "objective": "2.5",
     "plain_definition": "An Internet Protocol (IP) address identifies a networked host and serves as a key indicator for blocking malicious command-and-control or scanning infrastructure. Blocking IP ranges forces adversaries to reallocate hosting providers, creating greater disruption than hash-only blocks.",
@@ -4177,7 +4209,7 @@
       "G-D2-149"
     ],
     "scholar_id": "SG-2.5-05",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D2-175",
@@ -4225,7 +4257,7 @@
       "G-D2-100"
     ],
     "scholar_id": "SG-2.5-06",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D2-178",
@@ -4433,7 +4465,7 @@
       "G-D2-174"
     ],
     "scholar_id": "SG-2.5-03",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D2-191",
@@ -4529,7 +4561,7 @@
       "G-D2-116"
     ],
     "scholar_id": "SG-2.5-03",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D2-197",
@@ -4550,7 +4582,7 @@
   {
     "id": "G-D2-198",
     "term": "Server-side request forgery (SSRF)",
-    "acronym": null,
+    "acronym": "SSRF",
     "domain": "2",
     "objective": "2.5",
     "plain_definition": "Server-side request forgery (SSRF) tricks a web server into fetching an attacker-chosen URL or internal network resource on the attacker's behalf. Attackers exploit SSRF to reach cloud metadata endpoints, internal APIs, or firewalled services.",
@@ -4851,7 +4883,7 @@
   {
     "id": "G-D2-217",
     "term": "XML external entity (XXE)",
-    "acronym": null,
+    "acronym": "XXE",
     "domain": "2",
     "objective": "2.5",
     "plain_definition": "An XML external entity (XXE) vulnerability arises when an XML parser resolves external entity references pointing to local files or remote URIs outside its intended boundary. Attackers abuse XXE to read sensitive server files, perform SSRF, or trigger denial of service.",
@@ -5086,6 +5118,22 @@
     ],
     "scholar_id": "SG-2.6-01",
     "category": "term"
+  },
+  {
+    "id": "G-D2-232",
+    "term": "Exploit Prediction Scoring System",
+    "acronym": "EPSS",
+    "domain": "2",
+    "objective": "2.1",
+    "plain_definition": "A data-driven scoring model that estimates the probability (0% to 100%) that a specific software vulnerability will be exploited in the wild within the next 30 days, helping defenders prioritize remediation alongside CVSS severity.",
+    "related_ids": [
+      "G-D2-002",
+      "G-D2-001",
+      "G-D2-013",
+      "G-D2-010"
+    ],
+    "scholar_id": null,
+    "category": "metric"
   },
   {
     "id": "G-D3-001",
@@ -5535,7 +5583,7 @@
   {
     "id": "G-D3-029",
     "term": "FTP (insecure)",
-    "acronym": null,
+    "acronym": "FTP",
     "domain": "3",
     "objective": "3.2",
     "plain_definition": "File Transfer Protocol (FTP) moves files between hosts but transmits credentials and data in readable plaintext over TCP ports 20 and 21. Because passwords sent via its PASS command are easily sniffed, secure networks replace it with encrypted alternatives.",
@@ -5551,7 +5599,7 @@
   {
     "id": "G-D3-030",
     "term": "FTPS",
-    "acronym": null,
+    "acronym": "FTPS",
     "domain": "3",
     "objective": "3.2",
     "plain_definition": "FTPS wraps traditional File Transfer Protocol sessions inside Transport Layer Security encryption to protect credentials and transferred files. It preserves standard FTP workflows while defending data in transit against interception.",
@@ -5567,7 +5615,7 @@
   {
     "id": "G-D3-031",
     "term": "GRE",
-    "acronym": null,
+    "acronym": "GRE",
     "domain": "3",
     "objective": "3.2",
     "plain_definition": "Generic Routing Encapsulation (GRE) packages packets from one network-layer protocol inside another to form point-to-point tunnels across IP networks. Because GRE itself lacks native encryption, administrators commonly pair it with IPsec for confidentiality.",
@@ -5662,7 +5710,7 @@
   {
     "id": "G-D3-037",
     "term": "L2TP",
-    "acronym": null,
+    "acronym": "L2TP",
     "domain": "3",
     "objective": "3.2",
     "plain_definition": "Layer 2 Tunneling Protocol (L2TP) creates virtual Layer 2 point-to-point links across packet-switched IP networks. Because L2TP provides framing without built-in encryption, deployments typically combine it with IPsec.",
@@ -5726,7 +5774,7 @@
   {
     "id": "G-D3-041",
     "term": "Remote Desktop Protocol (RDP)",
-    "acronym": null,
+    "acronym": "RDP",
     "domain": "3",
     "objective": "3.2",
     "plain_definition": "Remote Desktop Protocol (RDP) streams a remote host's graphical desktop interface to a client endpoint over TCP port 3389. Exposing RDP directly to the internet creates a high-value target, so teams restrict it behind VPNs and multifactor authentication.",
@@ -5742,7 +5790,7 @@
   {
     "id": "G-D3-042",
     "term": "SCP",
-    "acronym": null,
+    "acronym": "SCP",
     "domain": "3",
     "objective": "3.2",
     "plain_definition": "Secure Copy Protocol (SCP) transfers files between networked computers over an encrypted SSH channel. Using SSH underneath protects both authentication credentials and file contents from eavesdropping.",
@@ -5790,7 +5838,7 @@
   {
     "id": "G-D3-045",
     "term": "SFTP",
-    "acronym": null,
+    "acronym": "SFTP",
     "domain": "3",
     "objective": "3.2",
     "plain_definition": "SSH File Transfer Protocol (SFTP) provides interactive file transfer and remote directory management over a single encrypted SSH connection on TCP port 22. It replaces legacy unencrypted FTP with strong authentication and confidentiality.",
@@ -5838,7 +5886,7 @@
   {
     "id": "G-D3-048",
     "term": "TFTP (insecure)",
-    "acronym": null,
+    "acronym": "TFTP",
     "domain": "3",
     "objective": "3.2",
     "plain_definition": "Trivial File Transfer Protocol (TFTP) is a lightweight UDP-based protocol on port 69 used for simple file transfers such as network booting. It offers no built-in user authentication or encryption, so it must stay restricted to isolated local segments.",
@@ -5854,7 +5902,7 @@
   {
     "id": "G-D3-049",
     "term": "TLS (SSL) VPN",
-    "acronym": null,
+    "acronym": "TLS/SSL VPN",
     "domain": "3",
     "objective": "3.2",
     "plain_definition": "A TLS or SSL VPN lets remote users establish encrypted access to internal resources through a standard web browser or lightweight client connecting to VPN gateways. Operating over HTTPS port 443 helps connections pass cleanly through restrictive firewalls.",
@@ -5918,7 +5966,7 @@
   {
     "id": "G-D3-053",
     "term": "CCPA / CPRA",
-    "acronym": null,
+    "acronym": "CCPA/CPRA",
     "domain": "3",
     "objective": "3.3",
     "plain_definition": "The California Consumer Privacy Act (CCPA) and its CPRA expansion grant California residents legal rights over how businesses collect, use, and share personal data. Covered consumers can request deletion of their records and opt out of data sales or sharing.",
@@ -5950,7 +5998,7 @@
   {
     "id": "G-D3-055",
     "term": "COPPA",
-    "acronym": null,
+    "acronym": "COPPA",
     "domain": "3",
     "objective": "3.3",
     "plain_definition": "The Children's Online Privacy Protection Act (COPPA) regulates how websites and online services gather personal information from children younger than 13. Operators must obtain verifiable parental consent and limit data collection for covered minors.",
@@ -6173,7 +6221,7 @@
   {
     "id": "G-D3-069",
     "term": "FERPA",
-    "acronym": null,
+    "acronym": "FERPA",
     "domain": "3",
     "objective": "3.3",
     "plain_definition": "The Family Educational Rights and Privacy Act (FERPA) protects the confidentiality of student education records at covered schools. Institutions generally need signed, dated written permission before releasing personally identifiable student details.",
@@ -6205,7 +6253,7 @@
   {
     "id": "G-D3-071",
     "term": "GDPR",
-    "acronym": null,
+    "acronym": "GDPR",
     "domain": "3",
     "objective": "3.3",
     "plain_definition": "The General Data Protection Regulation (GDPR) is a European Union privacy law governing how organizations collect, store, and process personal data of individuals. It establishes strict consent, transparency, and data-subject rights with substantial penalties for violations.",
@@ -6253,7 +6301,7 @@
   {
     "id": "G-D3-074",
     "term": "Gramm-Leach-Bliley Act (GLBA)",
-    "acronym": null,
+    "acronym": "GLBA",
     "domain": "3",
     "objective": "3.3",
     "plain_definition": "The Gramm-Leach-Bliley Act (GLBA) requires covered financial institutions to safeguard customer financial records through a documented, comprehensive security program. It mandates administrative, technical, and physical protections alongside privacy disclosures.",
@@ -6285,7 +6333,7 @@
   {
     "id": "G-D3-076",
     "term": "HIPAA",
-    "acronym": null,
+    "acronym": "HIPAA",
     "domain": "3",
     "objective": "3.3",
     "plain_definition": "The Health Insurance Portability and Accountability Act (HIPAA) requires healthcare entities and their business associates to safeguard electronic protected health information. Its security rules enforce confidentiality, integrity, and availability across all created, stored, or transmitted health records.",
@@ -6381,7 +6429,7 @@
   {
     "id": "G-D3-082",
     "term": "Sarbanes-Oxley Act (SOX)",
-    "acronym": null,
+    "acronym": "SOX",
     "domain": "3",
     "objective": "3.3",
     "plain_definition": "The Sarbanes-Oxley Act (SOX) requires publicly traded companies to include an internal control report affirming management's duty to maintain reliable financial reporting controls. IT teams support SOX by securing financial systems, audit trails, and change management.",
@@ -6778,7 +6826,7 @@
   {
     "id": "G-D3-107",
     "term": "RAID 0 (striping, no redundancy)",
-    "acronym": null,
+    "acronym": "RAID 0",
     "domain": "3",
     "objective": "3.4",
     "plain_definition": "RAID 0 stripes data blocks across multiple disks to boost read and write throughput without storing any redundant copies. Because it provides zero fault tolerance, losing a single drive destroys the entire array.",
@@ -6794,7 +6842,7 @@
   {
     "id": "G-D3-108",
     "term": "RAID 1 (mirroring)",
-    "acronym": null,
+    "acronym": "RAID 1",
     "domain": "3",
     "objective": "3.4",
     "plain_definition": "RAID 1 writes identical copies of all data simultaneously onto paired drives in a mirror set. If one disk fails, the surviving mirror keeps the system running without data loss.",
@@ -6810,7 +6858,7 @@
   {
     "id": "G-D3-109",
     "term": "RAID 10 (mirrored stripes)",
-    "acronym": null,
+    "acronym": "RAID 10",
     "domain": "3",
     "objective": "3.4",
     "plain_definition": "RAID 10 combines striping and mirroring by duplicating a striped disk array onto a matching secondary striped set. This nested layout delivers high speed alongside strong fault tolerance, requiring at least four drives.",
@@ -6826,7 +6874,7 @@
   {
     "id": "G-D3-110",
     "term": "RAID 5 (striping with parity)",
-    "acronym": null,
+    "acronym": "RAID 5",
     "domain": "3",
     "objective": "3.4",
     "plain_definition": "RAID 5 distributes both data blocks and error-checking parity across all drives in the array, requiring at least three disks. Distributed parity allows the array to rebuild lost contents if any single drive fails.",
@@ -6842,7 +6890,7 @@
   {
     "id": "G-D3-111",
     "term": "RAID 6 (double parity)",
-    "acronym": null,
+    "acronym": "RAID 6",
     "domain": "3",
     "objective": "3.4",
     "plain_definition": "RAID 6 extends striped storage with dual independent parity blocks across disks so an array survives up to two simultaneous drive failures. It trades extra capacity and write overhead for stronger protection on large storage pools.",
@@ -7029,6 +7077,38 @@
     ],
     "scholar_id": "SG-3.4-01",
     "category": "term"
+  },
+  {
+    "id": "G-D3-123",
+    "term": "Maximum Tolerable Downtime",
+    "acronym": "MTD",
+    "domain": "3",
+    "objective": "3.4",
+    "plain_definition": "The maximum total duration a business process or system can remain unavailable before the organization suffers unacceptable operational, financial, or mission impact. Recovery Time Objective (RTO) must always be shorter than MTD.",
+    "related_ids": [
+      "G-D3-113",
+      "G-D3-112",
+      "G-D3-103",
+      "G-D5-025"
+    ],
+    "scholar_id": null,
+    "category": "metric"
+  },
+  {
+    "id": "G-D3-124",
+    "term": "Mean Time to Failure",
+    "acronym": "MTTF",
+    "domain": "3",
+    "objective": "3.4",
+    "plain_definition": "The average expected operating lifespan of a non-repairable component or system before it fails and must be replaced, used to plan hardware refresh cycles and spare inventory.",
+    "related_ids": [
+      "G-D3-102",
+      "G-D3-103",
+      "G-D3-113",
+      "G-D3-123"
+    ],
+    "scholar_id": null,
+    "category": "metric"
   },
   {
     "id": "G-D4-001",
@@ -7833,7 +7913,7 @@
   {
     "id": "G-D4-051",
     "term": "Internet Protocol Address Management (IPAM)",
-    "acronym": null,
+    "acronym": "IPAM",
     "domain": "4",
     "objective": "4.3",
     "plain_definition": "A unified toolset for planning, allocating, tracking, and auditing IP address space alongside DNS and DHCP infrastructure. Central visibility prevents address conflicts and helps identify unauthorized hosts on the network.",
@@ -7844,7 +7924,7 @@
       "G-D4-069"
     ],
     "scholar_id": "SG-4.3-01",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D4-052",
@@ -8179,7 +8259,7 @@
       "G-D3-023"
     ],
     "scholar_id": "SG-4.4-03",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D4-073",
@@ -8195,7 +8275,7 @@
       "G-D4-075"
     ],
     "scholar_id": "SG-4.4-03",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D4-074",
@@ -8488,7 +8568,7 @@
   {
     "id": "G-D4-092",
     "term": "HOTP (counter-based)",
-    "acronym": null,
+    "acronym": "HOTP",
     "domain": "4",
     "objective": "4.5",
     "plain_definition": "An HMAC-based one-time password algorithm that derives each new login code by incrementing a synchronized counter shared between client and server. Codes remain valid until used rather than expiring on a fixed clock.",
@@ -8632,7 +8712,7 @@
   {
     "id": "G-D4-101",
     "term": "OpenID Connect (OIDC)",
-    "acronym": null,
+    "acronym": "OIDC",
     "domain": "4",
     "objective": "4.5",
     "plain_definition": "An identity verification layer built atop OAuth 2.0 that allows applications to confirm a user's identity and retrieve basic profile details via signed ID tokens. It enables modern single sign-on across web and mobile apps.",
@@ -8808,7 +8888,7 @@
   {
     "id": "G-D4-112",
     "term": "TOTP (time-based)",
-    "acronym": null,
+    "acronym": "TOTP",
     "domain": "4",
     "objective": "4.5",
     "plain_definition": "A one-time password algorithm that generates short-lived verification codes derived from a shared secret and the current clock interval. Because codes expire quickly, usually every 30 seconds, replay windows stay very small.",
@@ -9712,7 +9792,7 @@
       "G-D4-170"
     ],
     "scholar_id": "SG-4.8-02",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D4-169",
@@ -9907,6 +9987,22 @@
     "category": "term"
   },
   {
+    "id": "G-D4-181",
+    "term": "Mean Time to Detect",
+    "acronym": "MTTD",
+    "domain": "4",
+    "objective": "4.6",
+    "plain_definition": "The average elapsed time between when a security incident or compromise begins and when security monitoring or analysts identify it. Lower MTTD reduces attacker dwell time and blast radius.",
+    "related_ids": [
+      "G-D3-103",
+      "G-D4-061",
+      "G-D4-116",
+      "G-D3-113"
+    ],
+    "scholar_id": null,
+    "category": "metric"
+  },
+  {
     "id": "G-D5-001",
     "term": "Acceptable use policy",
     "acronym": "AUP",
@@ -10068,7 +10164,7 @@
   {
     "id": "G-D5-011",
     "term": "FIPS 197 (AES)",
-    "acronym": null,
+    "acronym": "FIPS 197",
     "domain": "5",
     "objective": "5.1",
     "plain_definition": "FIPS 197 establishes the Advanced Encryption Standard (AES), a symmetric block cipher approved for protecting electronic records. AES transforms plaintext into unreadable ciphertext and reverses the process using the same secret key.",
@@ -10292,7 +10388,7 @@
   {
     "id": "G-D5-025",
     "term": "Business impact analysis",
-    "acronym": null,
+    "acronym": "BIA",
     "domain": "5",
     "objective": "5.2",
     "plain_definition": "A business impact analysis (BIA) evaluates critical organizational workflows to determine how an outage or disaster would disrupt operations. Its findings guide recovery priorities and acceptable downtime targets for continuity planning.",
@@ -10303,7 +10399,7 @@
       "G-D2-005"
     ],
     "scholar_id": "SG-5.2-03",
-    "category": "term"
+    "category": "metric"
   },
   {
     "id": "G-D5-026",
@@ -10798,7 +10894,7 @@
   {
     "id": "G-D5-057",
     "term": "Service-level agreement (SLA)",
-    "acronym": null,
+    "acronym": "SLA",
     "domain": "5",
     "objective": "5.3",
     "plain_definition": "A service-level agreement (SLA) is a binding commitment between a provider and its customers defining guaranteed service standards such as uptime, response speed, and remedies for shortfalls. It translates operational expectations into enforceable performance benchmarks.",
@@ -10830,7 +10926,7 @@
   {
     "id": "G-D5-059",
     "term": "Service-level objective (SLO)",
-    "acronym": null,
+    "acronym": "SLO",
     "domain": "5",
     "objective": "5.3",
     "plain_definition": "A service-level objective (SLO) is a concrete, quantifiable reliability or performance goal set for a specific workload or application. Engineering teams use SLOs internally to measure health and ensure customer-facing agreements are consistently met.",
@@ -10846,7 +10942,7 @@
   {
     "id": "G-D5-060",
     "term": "SOC 2 Type 1",
-    "acronym": null,
+    "acronym": "SOC 2 Type 1",
     "domain": "5",
     "objective": "5.3",
     "plain_definition": "A SOC 2 Type 1 report evaluates whether a service provider's security and availability controls are suitably designed at a single snapshot date. Unlike Type 2 examinations, it does not test how consistently those controls functioned over an extended window.",
@@ -10862,7 +10958,7 @@
   {
     "id": "G-D5-061",
     "term": "SOC 2 Type 2",
-    "acronym": null,
+    "acronym": "SOC 2 Type 2",
     "domain": "5",
     "objective": "5.3",
     "plain_definition": "A SOC 2 Type 2 report is an independent AICPA-based assurance examination that verifies both the design and sustained operational effectiveness of a service organization's controls across a multi-month audit period. Enterprise buyers rely on it as stronger proof of ongoing vendor discipline than a point-in-time review.",
@@ -11273,7 +11369,7 @@
   {
     "id": "G-D5-087",
     "term": "CMMC (US defense contractors)",
-    "acronym": null,
+    "acronym": "CMMC",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "The Cybersecurity Maturity Model Certification (CMMC) sets mandatory cybersecurity verification tiers for US defense contractors and their subcontractors. It ensures supply-chain companies safeguard Federal Contract Information (FCI) as well as Controlled Unclassified Information (CUI).",
@@ -11369,7 +11465,7 @@
   {
     "id": "G-D5-093",
     "term": "FedRAMP (US federal cloud)",
-    "acronym": null,
+    "acronym": "FedRAMP",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "FedRAMP is a US government program that standardizes security assessment, authorization, and continuous monitoring for cloud services used by federal agencies. Its official marketplace lists authorized cloud offerings, sponsoring agencies, and accredited third-party assessors.",
@@ -11433,7 +11529,7 @@
   {
     "id": "G-D5-097",
     "term": "GDPR (European Union)",
-    "acronym": null,
+    "acronym": "GDPR",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "The General Data Protection Regulation (GDPR) is the European Union's comprehensive privacy law governing how organizations collect, store, and process personal data of natural persons. It enforces strict consent, accountability, breach notification, and individual data-rights mandates.",
@@ -11449,7 +11545,7 @@
   {
     "id": "G-D5-098",
     "term": "HIPAA (United States)",
-    "acronym": null,
+    "acronym": "HIPAA",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "HIPAA is the US federal statute whose Security Rule obligates healthcare covered entities and business associates to safeguard electronic protected health information. Organizations must uphold confidentiality, integrity, and availability across every ePHI record they handle, store, or exchange.",
@@ -11497,7 +11593,7 @@
   {
     "id": "G-D5-101",
     "term": "ISO 31000",
-    "acronym": null,
+    "acronym": "ISO 31000",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "ISO 31000 is an international standard offering universal principles, a governance framework, and structured processes for enterprise risk management. Organizations across industries adapt its guidance to integrate risk decisions into daily operations.",
@@ -11513,7 +11609,7 @@
   {
     "id": "G-D5-102",
     "term": "ISO/IEC 27001",
-    "acronym": null,
+    "acronym": "ISO 27001",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "ISO/IEC 27001 is the globally recognized standard defining formal requirements to build, operate, review, and continually improve an Information Security Management System (ISMS). Organizations can pursue accredited third-party certification against it to demonstrate mature security governance.",
@@ -11529,7 +11625,7 @@
   {
     "id": "G-D5-103",
     "term": "ISO/IEC 27002",
-    "acronym": null,
+    "acronym": "ISO 27002",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "ISO/IEC 27002 serves as a practical companion guide to ISO/IEC 27001, detailing best-practice security controls and implementation advice. Security teams consult it when choosing, tailoring, and managing organizational safeguards.",
@@ -11545,7 +11641,7 @@
   {
     "id": "G-D5-104",
     "term": "ISO/IEC 27017 and 27018",
-    "acronym": null,
+    "acronym": "ISO 27017/27018",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "ISO/IEC 27017 provides cloud-specific security control guidance extending ISO/IEC 27002 for both cloud providers and customers, while ISO/IEC 27018 focuses on protecting personally identifiable information in public clouds. Together they help enterprises govern shared cloud responsibilities and privacy obligations.",
@@ -11561,7 +11657,7 @@
   {
     "id": "G-D5-105",
     "term": "ISO/IEC 27701",
-    "acronym": null,
+    "acronym": "ISO 27701",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "ISO/IEC 27701 builds upon the 27001 and 27002 security standards by adding formal criteria and practical direction for operating a Privacy Information Management System (PIMS). It helps data controllers and processors map security management directly to global privacy laws.",
@@ -11577,7 +11673,7 @@
   {
     "id": "G-D5-106",
     "term": "ISO/IEC 42001",
-    "acronym": null,
+    "acronym": "ISO 42001",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "ISO/IEC 42001 is an international management standard specifying how organizations establish, run, monitor, and continually refine an Artificial Intelligence Management System (AIMS). It provides a structured governance baseline for managing AI risks, ethics, and accountability.",
@@ -11640,7 +11736,7 @@
   {
     "id": "G-D5-110",
     "term": "NIS2 Directive (European Union)",
-    "acronym": null,
+    "acronym": "NIS2",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "The NIS2 Directive (EU) 2022/2555 creates a harmonized European Union legal framework raising cybersecurity resilience and incident reporting across 18 essential and important sectors. It expands oversight and executive accountability for critical infrastructure operators.",
@@ -11656,7 +11752,7 @@
   {
     "id": "G-D5-111",
     "term": "NIST AI Risk Management Framework (United States)",
-    "acronym": null,
+    "acronym": "NIST AI RMF",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "The NIST AI Risk Management Framework (AI RMF 1.0) is a voluntary US guide helping organizations design, deploy, and oversee trustworthy artificial intelligence responsibly. Its core is structured around four continuous functions: Govern, Map, Measure, and Manage.",
@@ -11672,7 +11768,7 @@
   {
     "id": "G-D5-112",
     "term": "NIST Cybersecurity Framework 2.0 (United States)",
-    "acronym": null,
+    "acronym": "NIST CSF",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "NIST Cybersecurity Framework (CSF) 2.0 provides a flexible, outcome-driven taxonomy for managing enterprise cyber risk across six core functions: Govern, Identify, Protect, Detect, Respond, plus Recover. Organizations of any size use it to align technical safeguards with executive strategy.",
@@ -11688,7 +11784,7 @@
   {
     "id": "G-D5-113",
     "term": "NIST SP 800-53 Rev. 5 (US federal)",
-    "acronym": null,
+    "acronym": "NIST SP 800-53",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "NIST SP 800-53 Revision 5 is a comprehensive US federal catalog of security and privacy safeguards designed for both information systems and enterprise governance. Federal agencies and private organizations tailor its control families to protect sensitive operations.",
@@ -11799,7 +11895,7 @@
   {
     "id": "G-D5-120",
     "term": "SOC 2",
-    "acronym": null,
+    "acronym": "SOC 2",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "SOC 2 is an AICPA assurance reporting framework in which certified public accountants evaluate a service provider's system-level controls against Trust Services Criteria. Cloud and SaaS vendors share SOC 2 reports with enterprise customers to verify security, availability, and privacy practices.",
@@ -11991,7 +12087,7 @@
   {
     "id": "G-D5-132",
     "term": "Operational security",
-    "acronym": null,
+    "acronym": "OPSEC",
     "domain": "5",
     "objective": "5.6",
     "plain_definition": "Operational security (OPSEC) is a disciplined analytical practice aimed at preventing outsiders from piecing together sensitive organizational plans, capabilities, or routines. By safeguarding seemingly minor details, teams deny adversaries useful intelligence.",
@@ -12129,6 +12225,38 @@
     ],
     "scholar_id": "SG-5.6-01",
     "category": "term"
+  },
+  {
+    "id": "G-D5-141",
+    "term": "Exposure Factor",
+    "acronym": "EF",
+    "domain": "5",
+    "objective": "5.2",
+    "plain_definition": "The percentage (0% to 100%) of an asset value expected to be lost if a specific threat event occurs. Multiplied by Asset Value (AV) to calculate Single Loss Expectancy: SLE = AV × EF.",
+    "related_ids": [
+      "G-D5-038",
+      "G-D5-021",
+      "G-D5-022",
+      "G-D5-142"
+    ],
+    "scholar_id": null,
+    "category": "metric"
+  },
+  {
+    "id": "G-D5-142",
+    "term": "Asset Value",
+    "acronym": "AV",
+    "domain": "5",
+    "objective": "5.2",
+    "plain_definition": "The monetary worth of a system, facility, or data asset to the organization, including replacement cost and operational value. Used in quantitative risk analysis to compute Single Loss Expectancy: SLE = AV × EF.",
+    "related_ids": [
+      "G-D5-038",
+      "G-D5-141",
+      "G-D5-021",
+      "G-D5-022"
+    ],
+    "scholar_id": null,
+    "category": "metric"
   },
   {
     "id": "G-ACR-001",

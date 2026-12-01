@@ -705,7 +705,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["Asymmetric", "Certificate authorities", "Diffie-Hellman (DH/DHE)", "ECC key sizes: 256 and 384 bits (P-256, P-384)", "Elliptic Curve Diffie-Hellman (ECDH/ECDHE)", "Key escrow", "ML-KEM (post-quantum key encapsulation)", "Private key", "Public key", "RSA key transport", "RSA modulus: 2048 bits minimum, 3072 bits for 128-bit strength", "Security strength: 112 bits minimum, 128 bits preferred", "Third-party"]
+    "cover_terms": ["Asymmetric", "Certificate authorities", "CA", "Diffie-Hellman (DH/DHE)", "DH/DHE", "ECC key sizes: 256 and 384 bits (P-256, P-384)", "Elliptic Curve Diffie-Hellman (ECDH/ECDHE)", "ECDH/ECDHE", "Key escrow", "ML-KEM (post-quantum key encapsulation)", "Private key", "Public key", "RSA key transport", "RSA modulus: 2048 bits minimum, 3072 bits for 128-bit strength", "Security strength: 112 bits minimum, 128 bits preferred", "Third-party"]
   },
   {
     "id": "SG-1.3-02",
@@ -815,7 +815,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["Certificate revocation lists", "CRL", "Certificate signing request generation", "CSR", "DNSSEC", "HTTPS", "Internet Protocol Security (AH, ESP, IKEv2)", "IPSec", "Online Certificate Status Protocol", "OCSP", "Root of trust", "S/MIME", "Self-signed", "SSH", "SSL 3.0 / TLS 1.0 / TLS 1.1 (deprecated)", "TLS 1.2", "TLS 1.3", "Wildcard", "WPA3"]
+    "cover_terms": ["Certificate revocation lists", "CRL", "Certificate signing request generation", "CSR", "DNSSEC", "HTTPS", "Internet Protocol Security (AH, ESP, IKEv2)", "IPSec", "Online Certificate Status Protocol", "OCSP", "Root of trust", "S/MIME", "Self-signed", "SSH", "SSL 3.0 / TLS 1.0 / TLS 1.1 (deprecated)", "SSL/TLS", "TLS 1.2", "TLS 1.3", "Wildcard", "WPA3"]
   },
   {
     "id": "SG-1.3-03",
@@ -929,7 +929,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["3DES (TDEA)", "AES", "AES key sizes: 128, 192, 256 bits", "ChaCha20-Poly1305", "Database", "DES", "File", "Full disk", "Hardware security module (HSM)", "Key management system (KMS)", "Obfuscation", "Partition", "RC4", "Record", "Secure enclave / trusted execution environment", "Symmetric", "Transport/communication", "Trusted Platform Module (TPM)", "Volume"]
+    "cover_terms": ["3DES (TDEA)", "3DES", "AES", "AES key sizes: 128, 192, 256 bits", "ChaCha20-Poly1305", "Database", "DES", "File", "Full disk", "Hardware security module (HSM)", "HSM", "Key management system (KMS)", "KMS", "Obfuscation", "Partition", "RC4", "Record", "Secure enclave / trusted execution environment", "TEE", "Symmetric", "Transport/communication", "Trusted Platform Module (TPM)", "TPM", "Volume"]
   },
   {
     "id": "SG-1.3-04",
@@ -1035,6 +1035,6 @@
         "logit": null
       }
     ],
-    "cover_terms": ["Digital signatures", "ECC / ECDSA", "HMAC", "MD5", "ML-KEM and ML-DSA (post-quantum)", "RSA", "Salting", "SHA-1", "SHA-256", "SHA-3", "SHA-512"]
+    "cover_terms": ["Digital signatures", "ECC / ECDSA", "ECC/ECDSA", "HMAC", "MD5", "ML-KEM and ML-DSA (post-quantum)", "RSA", "Salting", "SHA-1", "SHA-256", "SHA-3", "SHA-512"]
   }
 ]

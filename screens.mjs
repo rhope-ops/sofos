@@ -5,15 +5,15 @@
  */
 
 import { state, setState } from './app-state.mjs';
-import { loadAllBankShards } from './data-load.mjs';
+import { loadAllBankShards, loadBankShard } from './data-load.mjs';
 import { getSettings, saveSettings, applyTheme } from './settings.mjs';
 import { recordStat, loadStats, saveSession, clearSession, saveLastResult, loadLastResult, exportAllState, importAllState, isCardSaved, toggleSavedCard } from './storage.mjs';
-import { toggleFlag, isFlagged, getFlagDetail, saveFlagDetail, clearFlagDetail } from './flags.mjs';
+import { toggleFlag, isFlagged, getFlaggedIds, getFlagDetail, saveFlagDetail, clearFlagDetail } from './flags.mjs';
 import { navigate } from './nav.mjs';
 import { downloadDiagnostics } from './diagnostics.mjs';
 import { computeReadiness, MIN_ATTEMPTS } from './readiness.mjs';
-import { scoreTone, shine } from './analytics.mjs';
-import { computeHint } from './engine.mjs';
+import { scoreTone, shine, objectiveBreakdown } from './analytics.mjs';
+import { computeHint, buildQuizPool } from './engine.mjs';
 import { presentItem } from './presentation.mjs';
 import {
   getCurrentQuizItem,
@@ -34,6 +34,8 @@ import { renderExhibit } from './exhibit.mjs';
 import { applyHardnessCard } from './hardness.mjs';
 import { createTelemetrySession } from './telemetry.mjs';
 import { el, arrowButton, ARROW_BACK, ARROW_NEXT, confirmDialog } from './setup-ui.mjs';
+import { loadHistory, recordRunHistory, buildHistoryTrendWidget } from './history.mjs';
+import { buildExamCountdownWidget, buildObjectiveChecklistWidget } from './checklist.mjs';
 
 // Hub figure tone for each scoreTone class (the tones the block-figures row understands).
 const ACCURACY_TONES = { 'score-gold': 'gold', 'correct-label': 'good', 'incorrect-label': 'bad', muted: '' };
@@ -134,10 +136,75 @@ export function renderWelcomeScreen(container) {
   container.appendChild(sec);
 }
 
+// Pick the weakest attempted SY0-801 objective, or the first unattempted objective if none tried.
+function pickWeakestObjective(stats, manifest) {
+  const list = objectiveBreakdown(stats, manifest).filter((o) => o.learningItems > 0 || o.totalItems > 0);
+  if (!list.length) return { code: '1.1', domain: '1', title: 'Security concepts and controls' };
+  const attempted = list.filter((o) => o.attempts > 0);
+  if (attempted.length) {
+    attempted.sort((a, b) => a.scoreBp - b.scoreBp || a.attempts - b.attempts || a.code.localeCompare(b.code, undefined, { numeric: true }));
+    return attempted[0];
+  }
+  return list[0];
+}
+
+// Launch a 1-tap smart study quiz directly from the Command Hub (Quick 10, Weakest Objective, or Checklist Drill).
+async function launchQuickQuiz({ domains = ['1', '2', '3', '4', '5'], objectives = [], poolSize = 10, source = 'quick', triggerBtn = null } = {}) {
+  if (triggerBtn) triggerBtn.disabled = true;
+  try {
+    const domList = Array.isArray(domains) && domains.length ? domains.map(String) : ['1', '2', '3', '4', '5'];
+    const shards = await Promise.all(domList.map((d) => loadBankShard('learning', d).catch(() => [])));
+    const items = shards.flat();
+    const config = {
+      domains: domList,
+      objectives: Array.isArray(objectives) ? objectives.map(String) : [],
+      poolKind: 'smart',
+      formatFilter: 'all',
+      autoLevel: false,
+      minLevel: 1,
+      maxLevel: 4,
+      onlyMissed: false,
+      onlyFlagged: false,
+      poolSize,
+      source,
+    };
+    const pool = buildQuizPool(items, loadStats(), { ...config, allowFallback: !config.objectives.length });
+    if (!pool.length) {
+      showSaveToast('No matching questions found');
+      return;
+    }
+    const session = createQuizSession(pool, config);
+    saveSession(session);
+    setState({ session });
+    navigate('quiz');
+  } finally {
+    if (triggerBtn) triggerBtn.disabled = false;
+  }
+}
+
+// Persist a completed Study Quiz run into `sofos:history` (excluding standalone missed-retry runs).
+function recordQuizRunHistory(session, summary, missedOnlyRun) {
+  if (missedOnlyRun || !summary || !summary.answered) return;
+  const missedCount = Array.isArray(summary.missed) ? summary.missed.length : (Number(summary.missedCount) || 0);
+  const correct = Math.max(0, summary.answered - missedCount);
+  recordRunHistory({
+    id: session.id,
+    mode: 'quiz',
+    ts: session.finishedAt || Date.now(),
+    scoreBp: summary.scoreBp,
+    percent: Math.round(summary.scoreBp / 100),
+    passed: summary.scoreBp >= 7500,
+    total: summary.total,
+    correct,
+    paused: false,
+    itemCount: summary.answered,
+  });
+}
+
 /**
- * Render the Hub dashboard, laid out like the reference block card: Overall Readiness with the bank facts
- * (Standard Bank, Exam Bank, Domains), the player facts (Seen, Accuracy, Attempts), the "Weak or new"
- * domains line and the bottom-right Mode button; then the Domain Readiness Breakdown bars.
+ * Render the Hub dashboard (Command Hub): Overall Honest Readiness with coverage progress,
+ * 1-tap Quick 10 / Weakest Objective / Flagged Questions actions, Domain Readiness Breakdown,
+ * Score History trend widget, optional Exam Date countdown, and 27-Objective Checklist.
  * Stats are read from storage on every render, so answers given since boot show at once.
  * @param {HTMLElement} container Root screen container.
  */
@@ -153,6 +220,8 @@ export function renderHomeScreen(container) {
     state.session && !state.session.summary && (state.session.items?.length || state.session.itemIds?.length),
   );
   const history = readiness.totalAttempts > 0;
+  const flaggedCount = getFlaggedIds().length;
+  const weakestObj = pickWeakestObjective(stats, state.manifest || {});
   const sec = el('section', 'sofos-screen sofos-home-screen');
 
   const head = el('div', 'page-head');
@@ -185,7 +254,7 @@ export function renderHomeScreen(container) {
   const figures = el('dl', 'block-figures');
   figures.appendChild(figureItem('Standard Bank', counts.learning || '—', 'blue'));
   figures.appendChild(figureItem('Exam Bank', counts.test || '—', 'violet'));
-  figures.appendChild(figureItem('Domains', readiness.domains.length || '—', 'scholar'));
+  figures.appendChild(figureItem('Domains', `${readiness.coverage?.domainsCovered ?? 0}/${readiness.domains.length || 5}`, 'scholar'));
   summaryPanel.appendChild(figures);
 
   // Player facts, as the reference readiness figures: Seen N of T, then Accuracy (toned after MIN_ATTEMPTS answers).
@@ -202,6 +271,11 @@ export function renderHomeScreen(container) {
   facts.appendChild(mine);
   summaryPanel.appendChild(facts);
 
+  if (readiness.coverage?.readyBlockers?.length) {
+    const covLine = el('p', 'readiness-coverage muted', readiness.coverage.readyBlockers[0]);
+    facts.appendChild(covLine);
+  }
+
   const nextLine = el('p', 'readiness-next');
   nextLine.appendChild(el('span', 'label', readiness.fallback ? 'Lowest' : 'Weak or new'));
   const shown = readiness.targets.slice(0, Math.max(NAMED_DOMAINS, readiness.targets.filter((d) => d.attempts > 0).length));
@@ -211,7 +285,37 @@ export function renderHomeScreen(container) {
     : 'Take at least one quiz first'}`);
   if (!history || shown.length) facts.appendChild(nextLine);
 
-  const hubActions = el('div', 'block-actions');
+  const hubActions = el('div', 'block-actions sofos-hub-actions');
+  hubActions.style.display = 'flex';
+  hubActions.style.flexWrap = 'wrap';
+  hubActions.style.gap = '0.5rem';
+
+  const quick10Btn = el('button', 'sofos-btn', 'Quick 10');
+  quick10Btn.type = 'button';
+  quick10Btn.dataset.action = 'quick-10';
+  quick10Btn.addEventListener('click', () => launchQuickQuiz({ poolSize: 10, source: 'quick10', triggerBtn: quick10Btn }));
+
+  const weakestBtn = el('button', 'sofos-btn', `Weakest Objective (${weakestObj.code})`);
+  weakestBtn.type = 'button';
+  weakestBtn.dataset.action = 'weakest-objective';
+  weakestBtn.addEventListener('click', () => launchQuickQuiz({
+    domains: [weakestObj.domain],
+    objectives: [weakestObj.code],
+    poolSize: 10,
+    source: 'weakest',
+    triggerBtn: weakestBtn,
+  }));
+
+  hubActions.append(quick10Btn, weakestBtn);
+
+  if (flaggedCount > 0) {
+    const flaggedBtn = el('button', 'sofos-btn', `Flagged Questions (${flaggedCount})`);
+    flaggedBtn.type = 'button';
+    flaggedBtn.dataset.action = 'flagged';
+    flaggedBtn.addEventListener('click', () => navigate('flagged'));
+    hubActions.appendChild(flaggedBtn);
+  }
+
   const modeBtn = arrowButton('primary', 'Mode');
   modeBtn.addEventListener('click', () => navigate('mode'));
   hubActions.appendChild(modeBtn);
@@ -255,6 +359,23 @@ export function renderHomeScreen(container) {
   }
   domBox.appendChild(bars);
   sec.appendChild(domBox);
+
+  // Mount persistent Score History trend widget (GAP-3).
+  const historyWidget = buildHistoryTrendWidget(loadHistory());
+  if (historyWidget) sec.appendChild(historyWidget);
+
+  // Mount optional SY0-801 Exam Date Countdown and 27-Objective Checklist (F-15).
+  sec.appendChild(buildExamCountdownWidget({ stats, manifest: state.manifest || {} }));
+  sec.appendChild(buildObjectiveChecklistWidget({
+    stats,
+    manifest: state.manifest || {},
+    onDrill: (obj) => launchQuickQuiz({
+      domains: [obj.domain],
+      objectives: [obj.code],
+      poolSize: 10,
+      source: 'checklist',
+    }),
+  }));
 
   container.appendChild(sec);
 }
@@ -900,6 +1021,7 @@ function createQuizHandlers(session, item, getPbqCtrl, selectedSet, rerender) {
       }
       activeQuizTelemetry = null;
       clearSession();
+      recordQuizRunHistory(session, summary, missedOnlyRun);
       saveLastResult({ kind: 'results', summary, isMissedRetryRun: missedOnlyRun, finishedAt: session.finishedAt || Date.now() });
       setState({ session: { ...session, summary }, lastSummary: summary });
       navigate('results');
@@ -1024,6 +1146,7 @@ export function renderQuizScreen(container) {
       }
       activeQuizTelemetry = null;
       clearSession();
+      recordQuizRunHistory(session, summary, missedOnlyRun);
       saveLastResult({ kind: 'results', summary, isMissedRetryRun: missedOnlyRun, finishedAt: session.finishedAt || Date.now() });
       setState({ session: { ...session, summary }, lastSummary: summary });
       navigate('results');

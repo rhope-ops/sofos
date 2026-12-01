@@ -20,11 +20,14 @@ const FILTER_OPTIONS = [
  * Render the glossary search input and domain filter pill bar inside an ICF .panel.
  * @param {object} initialState Current filter state { query, domain }.
  * @param {function(object): void} onFilterChange Callback with updated filter state.
- * @returns {HTMLElement} Toolbar panel element.
+ * @param {object} [opts] Optional settings `{ debounceMs }`.
+ * @returns {HTMLElement} Toolbar panel element (with `.syncFilterState(next)` helper).
  */
-export function buildGlossaryToolbar(initialState, onFilterChange) {
+export function buildGlossaryToolbar(initialState, onFilterChange, opts = {}) {
+  const debounceMs = Number.isFinite(Number(opts.debounceMs)) ? Math.max(0, Number(opts.debounceMs)) : 150;
   const current = { query: initialState.query || '', domain: initialState.domain || 'all' };
   const bar = el('div', 'panel gloss-tools sofos-glossary-toolbar');
+  let debounceTimer = null;
 
   const searchField = el('label', 'field', 'Search');
   const input = document.createElement('input');
@@ -36,7 +39,17 @@ export function buildGlossaryToolbar(initialState, onFilterChange) {
   input.setAttribute('aria-label', 'Search glossary');
   input.addEventListener('input', () => {
     current.query = input.value;
-    onFilterChange({ ...current });
+    if (debounceTimer !== null) {
+      clearTimeout(debounceTimer);
+    }
+    if (debounceMs === 0) {
+      onFilterChange({ ...current });
+    } else {
+      debounceTimer = setTimeout(() => {
+        debounceTimer = null;
+        onFilterChange({ ...current });
+      }, debounceMs);
+    }
   });
   searchField.appendChild(input);
   bar.appendChild(searchField);
@@ -45,6 +58,15 @@ export function buildGlossaryToolbar(initialState, onFilterChange) {
   fs.appendChild(el('legend', 'label', 'Filter by domain'));
   const pills = el('div', 'sofos-pill-row');
   const pillBtns = [];
+
+  function syncPills(domainId) {
+    for (const pb of pillBtns) {
+      const on = pb.dataset.domain === domainId;
+      pb.classList.toggle('active', on);
+      pb.setAttribute('aria-pressed', String(on));
+    }
+  }
+
   for (const opt of FILTER_OPTIONS) {
     const isActive = current.domain === opt.id;
     const btn = el('button', isActive ? 'sofos-pill active' : 'sofos-pill', opt.label);
@@ -53,12 +75,12 @@ export function buildGlossaryToolbar(initialState, onFilterChange) {
     btn.dataset.tone = 'scholar';
     btn.setAttribute('aria-pressed', String(isActive));
     btn.addEventListener('click', () => {
-      current.domain = opt.id;
-      for (const pb of pillBtns) {
-        const on = pb.dataset.domain === opt.id;
-        pb.classList.toggle('active', on);
-        pb.setAttribute('aria-pressed', String(on));
+      if (debounceTimer !== null) {
+        clearTimeout(debounceTimer);
+        debounceTimer = null;
       }
+      current.domain = opt.id;
+      syncPills(opt.id);
       onFilterChange({ ...current });
     });
     pillBtns.push(btn);
@@ -66,18 +88,37 @@ export function buildGlossaryToolbar(initialState, onFilterChange) {
   }
   fs.appendChild(pills);
   bar.appendChild(fs);
+
+  bar.syncFilterState = (next = {}) => {
+    if (debounceTimer !== null) {
+      clearTimeout(debounceTimer);
+      debounceTimer = null;
+    }
+    if (typeof next.query === 'string') {
+      current.query = next.query;
+      input.value = next.query;
+    }
+    if (typeof next.domain === 'string') {
+      current.domain = next.domain;
+      syncPills(next.domain);
+    }
+  };
+
   return bar;
 }
 
 /**
- * Render a single glossary entry card with domain badge, definition, and
- * navigation links to Umbrella Scholar or Quiz practice.
+ * Render a single glossary entry card with domain badge, definition,
+ * clickable related_ids chips, and navigation links to Umbrella Scholar or Quiz practice.
  * @param {object} entry Glossary entry object.
- * @param {object} callbacks { onOpenScholar, onPracticeDomain }.
+ * @param {object} callbacks { onOpenScholar, onPracticeDomain, onSelectRelated, resolveEntry }.
  * @returns {HTMLElement} Article element for the entry.
  */
 export function buildGlossaryEntryCard(entry, callbacks = {}) {
   const card = el('article', 'panel sofos-card sofos-glossary-card');
+  card.dataset.entryId = entry.id;
+  card.id = `glossary-${entry.id}`;
+
   const head = el('div', 'sofos-row-between');
   const heading = entry.acronym && entry.acronym !== entry.term
     ? `${entry.acronym} — ${entry.term}`
@@ -90,6 +131,36 @@ export function buildGlossaryEntryCard(entry, callbacks = {}) {
   head.appendChild(badge);
   card.appendChild(head);
   card.appendChild(el('p', 'sofos-body', entry.plain_definition));
+
+  if (Array.isArray(entry.related_ids) && entry.related_ids.length > 0 && typeof callbacks.onSelectRelated === 'function') {
+    const resolved = [];
+    for (const relId of entry.related_ids) {
+      if (typeof callbacks.resolveEntry === 'function') {
+        const target = callbacks.resolveEntry(relId);
+        if (!target) continue;
+        const label = target.acronym && target.acronym !== target.term
+          ? `${target.acronym} (${target.term})`
+          : target.term;
+        resolved.push({ id: relId, label });
+      } else {
+        resolved.push({ id: relId, label: relId });
+      }
+    }
+    if (resolved.length > 0) {
+      const relRow = el('div', 'sofos-pill-row sofos-related-row');
+      relRow.appendChild(el('span', 'sofos-muted', 'Related:'));
+      for (const rel of resolved) {
+        const chip = el('button', 'sofos-pill', rel.label);
+        chip.type = 'button';
+        chip.dataset.relatedId = rel.id;
+        chip.dataset.tone = 'scholar';
+        chip.setAttribute('aria-label', `Jump to related term: ${rel.label}`);
+        chip.addEventListener('click', () => callbacks.onSelectRelated(rel.id));
+        relRow.appendChild(chip);
+      }
+      card.appendChild(relRow);
+    }
+  }
 
   const actions = el('div', 'actions sofos-action-row');
   if (entry.scholar_id && typeof callbacks.onOpenScholar === 'function') {

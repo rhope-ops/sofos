@@ -679,8 +679,97 @@ footer .disclaimer{font-size:var(--t1);max-width:68ch}
 .review-sheet .sofos-exhibit-wrap{overflow-x:auto}
 .sofos-review-screen .navrow>.sofos-btn{min-width:0;white-space:normal;height:auto}
 @media print{
-  header,footer,.navrow,.actions,.sofos-action-row,.tools-menu,.exam-top,.exam-nav-box,.skip,.save-toast{display:none!important}
+  header,footer,.navrow,.actions,.sofos-action-row,.tools-menu,.exam-top,.exam-nav-box,.skip,.save-toast,.exam-scratchpad,.exam-pause-overlay,.option-strike-btn,.exam-pause-btn,.review-filters,.flagged-toolbar{display:none!important}
   body{background:#fff;color:#000}
   main{max-width:none;padding:0}
   .panel,.sofos-card,.review-item{break-inside:avoid;border:1px solid #999;box-shadow:none;background:#fff}
+}
+
+/* Wave B: Option Strikethrough (Exam, Adaptive, Quiz) */
+.option-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch;min-width:0}
+.answers:has(.back)>.option-row>.item{--why-lines:2;min-height:calc(26px + 1.75rem + var(--why-lines) * var(--t2) * 1.38)}
+@media (max-width:640px){.answers:has(.back)>.option-row>.item{--why-lines:3;min-height:calc(20px + 1.75rem + var(--why-lines) * var(--t2) * 1.38)}}
+.option-strike-btn{min-width:44px;width:44px;min-height:44px;padding:0;border:2px solid var(--control);border-radius:var(--r2);background:var(--sheet);color:var(--muted);font:700 var(--t3)/1 var(--f-display);flex:none}
+@media (hover:hover){.option-strike-btn:hover:not(:disabled){border-color:var(--bad);color:var(--bad)}}
+.option-strike-btn.is-active,.option-strike-btn[aria-pressed="true"]{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.item.is-struck,.sofos-option-btn.is-struck{background:var(--paper);border-style:dashed;border-color:var(--rule)}
+.item.is-struck.picked,.sofos-option-btn.is-struck.selected{border-color:var(--blue);background:var(--blue-soft)}
+.item.is-struck .answer-text,.sofos-option-btn.is-struck .sofos-opt-text{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.item.is-struck .letter,.sofos-option-btn.is-struck .sofos-opt-num{color:var(--muted);border-style:dashed}
+
+/* Wave B: Collapsible Exam/Adaptive Scratchpad */
+.exam-tools-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.exam-scratchpad-toggle[aria-expanded="true"]{border-color:var(--violet);background:var(--violet-soft);color:var(--violet)}
+.exam-scratchpad{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--rule);border-left:4px solid var(--violet);border-radius:var(--r2);background:var(--paper)}
+.exam-scratchpad-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.exam-scratchpad-input{min-height:96px;font:400 var(--t3)/1.45 var(--f-mono);background:var(--sheet);color:var(--ink)}
+
+/* Wave B: Practice Exam Pause Toggle & Overlay */
+.exam-pause-btn[aria-pressed="true"]{border-color:var(--warn);background:var(--gold-soft);color:var(--warn)}
+.exam-clock.is-paused,.sofos-timer.is-paused{background:var(--gold-soft);color:var(--warn)}
+.exam-pause-overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(10,17,28,.88);backdrop-filter:blur(4px)}
+.exam-pause-card{background:var(--sheet);color:var(--ink);border:2px solid var(--violet);border-radius:var(--r3);padding:24px 22px;max-width:28rem;width:100%;display:grid;gap:12px;justify-items:center;text-align:center;box-shadow:var(--shadow)}
+.exam-pause-time{font-size:var(--t4);font-weight:700;color:var(--violet)}
+.exam-paused-badge{color:var(--warn);border-color:var(--warn);background:var(--gold-soft)}
+
+/* Wave B: Flagged Questions & Notes Workbench (F-22) */
+.flagged-screen{--tone:var(--gold);--tone-soft:var(--gold-soft)}
+.flagged-toolbar{display:grid;gap:12px}
+.flagged-filter-bar{display:flex;flex-wrap:wrap;gap:6px}
+.flagged-launch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.flagged-list{display:grid;gap:12px}
+.flagged-card{display:grid;gap:10px}
+.flagged-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.flagged-stem{font-weight:600;font-size:var(--t4);line-height:1.45;color:var(--ink);max-width:none}
+.flagged-note-wrap{display:grid;gap:6px;padding-top:8px;border-top:1px solid var(--rule)}
+.flagged-note-input{min-height:72px;font-size:var(--t3);line-height:1.45}
+.flagged-note-status{font-size:var(--t1);font-weight:600}
+.flagged-empty{display:grid;gap:12px}
+
+/* Wave B: Post-Exam / Post-Adaptive Review Filters */
+.review-filters,.review-filter-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.review-filter-btn{min-height:44px;padding:0 14px;font:700 var(--t3)/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--control);border-radius:var(--r2);background:var(--sheet);color:var(--ink)}
+.review-filter-btn.active,.review-filter-btn[aria-pressed="true"]{border-color:var(--tone);background:var(--tone-soft);color:var(--tone)}
+.review-scholar-link{justify-self:start;min-height:44px;font-size:var(--t3);border-color:var(--scholar);color:var(--scholar)}
+@media (hover:hover){.review-scholar-link:hover{background:var(--scholar-soft)}}
+
+/* Wave B: Persistent Score History Trend Widget */
+.history-trend{display:grid;gap:10px}
+.history-trend-list,.history-trend-chart,.history-list{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.history-row,.history-trend-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--rule);border-radius:var(--r2);background:var(--paper);font-size:var(--t3)}
+.history-sparkline{width:100%;height:auto;display:block}
+.history-trend-bar{position:relative;height:10px;border-radius:5px;background:var(--rule);overflow:hidden}
+.history-trend-bar>i{display:block;height:100%;border-radius:5px;background:var(--tone)}
+.history-trend-empty{color:var(--muted);font-size:var(--t3)}
+
+/* Wave B: SRS Flashcard Pills & Due Counters */
+.srs-pills,.srs-controls,.srs-rate-row,.srs-rating-row,.cards-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.srs-pill,.srs-due-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--rp);border:1px solid var(--tone);background:var(--tone-soft);color:var(--tone);font:700 var(--t1)/1.2 var(--f-display);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.srs-due-count{font-family:var(--f-mono);font-weight:700}
+.srs-rate-row>button,.srs-rating-row>button{flex:1 1 6.5rem;min-height:44px}
+
+/* Wave B: Glossary Related Term Chips & 360px Mobile Wrapping */
+.sofos-glossary-card{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.sofos-glossary-card .sofos-row-between{min-width:0;max-width:100%}
+.sofos-glossary-card .sofos-row-between>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.glossary-related{display:grid;gap:6px;padding-top:6px;border-top:1px solid var(--rule)}
+.related-chips,.sofos-related-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0;max-width:100%}
+.related-chip,.sofos-related-row .sofos-pill{min-height:36px;height:auto;max-width:100%;padding:4px 10px;border:1px solid var(--scholar);border-radius:var(--rp);background:var(--sheet);color:var(--scholar);font:600 var(--t2)/1.25 var(--f-body);letter-spacing:0;text-transform:none;white-space:normal;text-align:left;overflow-wrap:anywhere}
+@media (hover:hover){.related-chip:hover:not(:disabled),.sofos-related-row .sofos-pill:hover:not(:disabled){background:var(--scholar-soft);border-color:var(--scholar)}}
+@media (max-width:640px){.related-chip,.sofos-related-row .sofos-pill{min-height:44px;padding:6px 12px}}
+
+/* Wave B: 27-Objective SY0-801 Checklist & Exam Date */
+.checklist-panel,.sofos-checklist-panel{display:grid;gap:12px;min-width:0;max-width:100%}
+.checklist-exam-date{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--rule);border-radius:var(--r2);background:var(--paper)}
+.checklist-domain{display:grid;gap:8px;padding-top:8px;border-top:1px solid var(--rule)}
+.checklist-domain:first-of-type{padding-top:0;border-top:0}
+.checklist-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.checklist-row,.checklist-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding:8px 10px;border:1px solid var(--rule);border-radius:var(--r2);background:var(--sheet);font-size:var(--t3)}
+.checklist-progress{height:8px;border-radius:4px;background:var(--rule);overflow:hidden}
+.checklist-progress>i{display:block;height:100%;border-radius:4px;background:var(--good)}
+
+@media (forced-colors:active){
+  .exam-pause-card{background:Canvas;color:CanvasText;border-color:CanvasText}
+  .item.is-struck,.sofos-option-btn.is-struck{border-style:dashed}
+  .related-chip,.srs-pill,.srs-due-badge{border-color:CanvasText;color:CanvasText}
 }

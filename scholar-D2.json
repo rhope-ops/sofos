@@ -405,7 +405,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["Espionage", "Extortion", "Fear/chaos", "Financial", "Intellectual property", "Notoriety"]
+    "cover_terms": ["Espionage", "Extortion", "Fear/chaos", "Financial", "Intellectual property", "IP", "Notoriety"]
   },
   {
     "id": "SG-2.2-03",
@@ -821,7 +821,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["Built-in tools", "certutil", "Malicious Universal Serial Bus (USB)", "Mobile devices", "PowerShell", "PsExec", "Scheduled tasks / cron", "Servers", "Windows Command Shell (cmd)", "Windows Management Instrumentation (WMI)"]
+    "cover_terms": ["Built-in tools", "certutil", "Malicious Universal Serial Bus (USB)", "USB", "Mobile devices", "PowerShell", "PsExec", "Scheduled tasks / cron", "Servers", "Windows Command Shell (cmd)", "Windows Management Instrumentation (WMI)", "WMI"]
   },
   {
     "id": "SG-2.3-04",
@@ -1030,7 +1030,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["Access passes", "Access vestibule", "Bluetooth", "Cameras", "Lock and key", "Near-field communications", "NFC", "Operational technology (OT)-based", "Printers", "Radio frequency", "RF", "Sensors"]
+    "cover_terms": ["Access passes", "Access vestibule", "Bluetooth", "Cameras", "Lock and key", "Near-field communications", "NFC", "Operational technology (OT)-based", "OT", "Printers", "Radio frequency", "RF", "Sensors"]
   },
   {
     "id": "SG-2.4-01",
@@ -1135,7 +1135,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["Misconfiguration", "Obsolete systems", "Operating system (OS)-based", "Rogue devices", "Shadow IT", "Unmanaged systems", "Unmanaged/stale credentials", "Unpatched systems", "Unsupported products", "Zero-day"]
+    "cover_terms": ["Misconfiguration", "Obsolete systems", "Operating system (OS)-based", "OS", "Rogue devices", "Shadow IT", "Unmanaged systems", "Unmanaged/stale credentials", "Unpatched systems", "Unsupported products", "Zero-day"]
   },
   {
     "id": "SG-2.4-02",
@@ -1245,7 +1245,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["Dynamic Host Configuration Protocol (UDP 67/68)", "DHCP", "Domain Name System (UDP/TCP 53)", "DNS", "FTP - TCP 20/21", "HTTP - TCP 80", "HTTPS - TCP 443", "IMAP - TCP 143", "IMAPS - TCP 993", "NTP - UDP 123", "POP3 - TCP 110", "POP3S - TCP 995", "SMTP - TCP 25", "SMTP submission - TCP 587", "SSH (also SFTP, SCP) - TCP 22", "Telnet - TCP 23", "TFTP - UDP 69"]
+    "cover_terms": ["Dynamic Host Configuration Protocol (UDP 67/68)", "DHCP", "Domain Name System (UDP/TCP 53)", "DNS", "FTP - TCP 20/21", "FTP", "HTTP - TCP 80", "HTTP", "HTTPS - TCP 443", "HTTPS", "IMAP - TCP 143", "IMAP", "IMAPS - TCP 993", "IMAPS", "NTP - UDP 123", "NTP", "POP3 - TCP 110", "POP3", "POP3S - TCP 995", "POP3S", "SMTP - TCP 25", "SMTP", "SMTP submission - TCP 587", "SSH (also SFTP, SCP) - TCP 22", "SSH", "Telnet - TCP 23", "TFTP - UDP 69", "TFTP"]
   },
   {
     "id": "SG-2.4-03",
@@ -1350,7 +1350,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["Kerberos - TCP/UDP 88", "LDAP - TCP 389", "LDAPS - TCP 636", "Microsoft SQL Server - TCP 1433", "RADIUS - UDP 1812/1813", "RDP - TCP 3389", "SMB - TCP 445", "SNMP - UDP 161/162", "Syslog - UDP 514", "VNC - TCP 5900"]
+    "cover_terms": ["Kerberos - TCP/UDP 88", "LDAP - TCP 389", "LDAP", "LDAPS - TCP 636", "LDAPS", "Microsoft SQL Server - TCP 1433", "RADIUS - UDP 1812/1813", "RADIUS", "RDP - TCP 3389", "RDP", "SMB - TCP 445", "SMB", "SNMP - UDP 161/162", "SNMP", "Syslog - UDP 514", "VNC - TCP 5900", "VNC"]
   },
   {
     "id": "SG-2.4-04",
@@ -1560,7 +1560,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["Collision attack", "MD5 collisions", "SHA-1 collisions / deprecation", "SSL 3.0", "TLS 1.0 and 1.1"]
+    "cover_terms": ["Collision attack", "MD5 collisions", "SHA-1 collisions / deprecation", "SSL 3.0", "TLS 1.0 and 1.1", "TLS"]
   },
   {
     "id": "SG-2.4-06",
@@ -1664,7 +1664,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["Bluetooth and Bluetooth Low Energy", "Jailbreaking / rooting", "RFID", "Sideloading", "WEP", "Wi-Fi Protected Setup (WPS)", "WPA2", "Zigbee"]
+    "cover_terms": ["Bluetooth and Bluetooth Low Energy", "BLE", "Jailbreaking / rooting", "RFID", "Sideloading", "WEP", "Wi-Fi Protected Setup (WPS)", "WPS", "WPA2", "Zigbee"]
   },
   {
     "id": "SG-2.5-01",
@@ -1981,7 +1981,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["Application-layer exhaustion", "ARP spoofing / poisoning", "Cache poisoning", "Direct network (volumetric) flood", "DNS tunneling", "Domain generation algorithm (DGA)", "Domain hijacking", "Email sender spoofing", "Evil twin", "IP address spoofing", "MAC address spoofing", "On-path", "Protocol downgrade", "Reflection / amplification", "Rogue access point", "Rogue DHCP server", "Sniffing", "SYN flood"]
+    "cover_terms": ["Application-layer exhaustion", "ARP spoofing / poisoning", "Cache poisoning", "Direct network (volumetric) flood", "DNS tunneling", "Domain generation algorithm (DGA)", "DGA", "Domain hijacking", "Email sender spoofing", "Evil twin", "IP address spoofing", "MAC address spoofing", "On-path", "Protocol downgrade", "Reflection / amplification", "Rogue access point", "Rogue DHCP server", "Sniffing", "SYN flood"]
   },
   {
     "id": "SG-2.5-04",
@@ -2191,7 +2191,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["Account lockout", "Concurrent sessions", "Domain", "Excessive resource consumption", "File system artifacts", "Hash", "Impossible travel", "Internet Protocol (IP) address", "Log manipulation", "Malicious processes", "Plaintext strings", "Timestamp"]
+    "cover_terms": ["Account lockout", "Concurrent sessions", "Domain", "Excessive resource consumption", "File system artifacts", "Hash", "Impossible travel", "Internet Protocol (IP) address", "IP", "Log manipulation", "Malicious processes", "Plaintext strings", "Timestamp"]
   },
   {
     "id": "SG-2.5-06",
@@ -2301,7 +2301,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["Buffer overflow", "Code injection", "Cross-site request forgery (CSRF)", "Cross-site scripting (XSS)", "Directory traversal", "DLL / process injection", "LDAP injection", "NoSQL injection", "OS command injection", "Privilege escalation", "Replay", "Server-side request forgery (SSRF)", "SQL injection", "XML external entity (XXE)", "XML injection"]
+    "cover_terms": ["Buffer overflow", "Code injection", "Cross-site request forgery (CSRF)", "CSRF", "Cross-site scripting (XSS)", "XSS", "Directory traversal", "DLL / process injection", "LDAP injection", "NoSQL injection", "OS command injection", "Privilege escalation", "Replay", "Server-side request forgery (SSRF)", "SSRF", "SQL injection", "XML external entity (XXE)", "XXE", "XML injection"]
   },
   {
     "id": "SG-2.5-07",

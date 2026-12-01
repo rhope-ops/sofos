@@ -11,6 +11,48 @@ const FALLBACK_DOMAINS = [
   { id: '5', code: 'D5', name: 'Security Program Management and Oversight', weight: 0.14 }
 ];
 
+const MS_PER_DAY = 86400000;
+const RECENCY_GRACE_DAYS = 7;
+const RECENCY_HALF_LIFE_DAYS = 42;
+const RECENCY_FLOOR = 0.5;
+const STALE_THRESHOLD_DAYS = 14;
+const ASSISTED_CREDIT_WEIGHT = 0.5;
+
+/**
+ * Compute a 0.5..1.0 recency decay multiplier for a stat timestamp.
+ * Full credit within 7 days; gradual exponential decay over subsequent weeks (floor 0.5).
+ * Legacy records without a timestamp return 1.0.
+ * @param {number} lastSeen Timestamp in ms (0 or missing for legacy records).
+ * @param {number} [nowMs] Reference current time in ms.
+ * @returns {number} Multiplier in [0.5, 1.0].
+ */
+export function recencyFactor(lastSeen, nowMs = Date.now()) {
+  const ts = Number(lastSeen);
+  if (!Number.isFinite(ts) || ts <= 0) return 1;
+  const ageDays = Math.max(0, (nowMs - ts) / MS_PER_DAY);
+  if (ageDays <= RECENCY_GRACE_DAYS) return 1;
+  const decayed = Math.pow(0.5, (ageDays - RECENCY_GRACE_DAYS) / RECENCY_HALF_LIFE_DAYS);
+  return Math.max(RECENCY_FLOOR, Math.min(1, decayed));
+}
+
+/**
+ * Compute a 0.5..1.0 unassisted weighting multiplier for a stat record.
+ * Unassisted attempts earn full credit (1.0); hint-assisted attempts are discounted (0.5).
+ * Legacy records lacking assisted/unassisted counters return 1.0.
+ * @param {object} rec Per-item stat record.
+ * @returns {number} Multiplier in [0.5, 1.0].
+ */
+export function unassistedFactor(rec) {
+  if (!rec || typeof rec !== 'object') return 1;
+  const attempts = Math.max(0, Math.floor(Number(rec.attempts) || 0));
+  const assisted = Math.max(0, Math.floor(Number(rec.assistedAttempts) || 0));
+  const unassisted = Math.max(0, Math.floor(Number(rec.unassistedAttempts) || 0));
+  if (attempts === 0 || (assisted === 0 && unassisted === 0)) return 1;
+  const totalTracked = Math.max(attempts, assisted + unassisted);
+  const assistedShare = Math.min(1, assisted / totalTracked);
+  return 1 - (1 - ASSISTED_CREDIT_WEIGHT) * assistedShare;
+}
+
 /**
  * Map elapsed item duration in milliseconds to a coarse telemetry bucket:
  * 0 (<15s), 1 (15-45s), 2 (45-90s), 3 (>=90s).
@@ -62,12 +104,15 @@ function getDomainList(manifest) {
 }
 
 /**
- * Compute per-domain attempt counts, coverage, and integer basis-point scores.
+ * Compute per-domain attempt counts, coverage, integer basis-point scores,
+ * and honest-readiness weighted metrics (unassisted weighting + recency decay).
  * @param {object} stats Local stats map keyed by item ID.
  * @param {object} manifest Public manifest with domains and items index.
+ * @param {object} [opts] Optional { nowMs } reference clock for deterministic testing.
  * @returns {Array<object>} Per-domain analytics entries.
  */
-export function domainBreakdown(stats = {}, manifest = {}) {
+export function domainBreakdown(stats = {}, manifest = {}, opts = {}) {
+  const nowMs = Number.isFinite(Number(opts?.nowMs)) ? Number(opts.nowMs) : Date.now();
   const domains = getDomainList(manifest);
   const itemIndex = manifest?.items || {};
   const buckets = {};
@@ -79,8 +124,13 @@ export function domainBreakdown(stats = {}, manifest = {}) {
       name: d.name || `Domain ${id}`,
       weight: Number(d.weight) || 0,
       attempts: 0,
+      unassistedAttempts: 0,
+      assistedAttempts: 0,
       scoreSumBp: 0,
+      effectiveSumBp: 0,
       uniqueSeen: 0,
+      staleItems: 0,
+      higherLevelSeen: 0,
       totalItems: Number(d.learningCount || 0) + Number(d.testCount || 0)
     };
   }
@@ -92,27 +142,127 @@ export function domainBreakdown(stats = {}, manifest = {}) {
     }
     const attempts = Math.max(0, Math.floor(Number(rec?.attempts) || 0));
     if (attempts > 0) {
-      buckets[domId].attempts += attempts;
-      buckets[domId].scoreSumBp += Math.max(0, Math.round(Number(rec?.scoreSumBp) || 0));
-      buckets[domId].uniqueSeen += 1;
+      const b = buckets[domId];
+      const sumBp = Math.max(0, Math.round(Number(rec?.scoreSumBp) || 0));
+      const assisted = Math.max(0, Math.floor(Number(rec?.assistedAttempts) || 0));
+      const unassisted = Number.isFinite(Number(rec?.unassistedAttempts))
+        ? Math.max(0, Math.floor(Number(rec.unassistedAttempts)))
+        : Math.max(0, attempts - assisted);
+      const uFactor = unassistedFactor(rec);
+      const rFactor = recencyFactor(rec?.lastSeen, nowMs);
+      b.attempts += attempts;
+      b.unassistedAttempts += unassisted;
+      b.assistedAttempts += assisted;
+      b.scoreSumBp += sumBp;
+      b.effectiveSumBp += sumBp * uFactor * rFactor;
+      b.uniqueSeen += 1;
+      if (Number(meta?.level) >= 2) {
+        b.higherLevelSeen += 1;
+      }
+      const ts = Number(rec?.lastSeen);
+      if (Number.isFinite(ts) && ts > 0 && (nowMs - ts) > STALE_THRESHOLD_DAYS * MS_PER_DAY) {
+        b.staleItems += 1;
+      }
     }
   }
   return domains.map((d) => {
     const b = buckets[String(d.id)];
     const scoreBp = b.attempts > 0 ? Math.min(10000, Math.round(b.scoreSumBp / b.attempts)) : 0;
+    const effectiveScoreBp = b.attempts > 0 ? Math.min(10000, Math.round(b.effectiveSumBp / b.attempts)) : 0;
+    const tracked = b.unassistedAttempts + b.assistedAttempts;
+    const unassistedRatio = tracked > 0 ? b.unassistedAttempts / tracked : (b.attempts > 0 ? 1 : null);
     return {
       id: b.id,
       code: b.code,
       name: b.name,
       weight: b.weight,
       attempts: b.attempts,
+      unassistedAttempts: b.unassistedAttempts,
+      assistedAttempts: b.assistedAttempts,
+      unassistedRatio,
       scoreSumBp: b.scoreSumBp,
       uniqueSeen: b.uniqueSeen,
+      staleItems: b.staleItems,
+      higherLevelSeen: b.higherLevelSeen,
       totalItems: b.totalItems,
       scoreBp,
-      accuracyPct: Math.round(scoreBp / 100)
+      effectiveScoreBp,
+      accuracyPct: Math.round(scoreBp / 100),
+      effectivePct: Math.round(effectiveScoreBp / 100)
     };
   });
+}
+
+/**
+ * Compute per-objective attempt counts, coverage, and accuracy from local stats and manifest.
+ * @param {object} stats Local stats map keyed by item ID.
+ * @param {object} manifest Public manifest with domains[].objectives and items index.
+ * @returns {Array<object>} Ordered per-objective analytics entries.
+ */
+export function objectiveBreakdown(stats = {}, manifest = {}) {
+  const itemIndex = manifest?.items || {};
+  const map = new Map();
+
+  for (const dom of getDomainList(manifest)) {
+    const domId = String(dom.id);
+    const objs = Array.isArray(dom.objectives) ? dom.objectives : [];
+    for (const obj of objs) {
+      const code = String(obj.code || '').trim();
+      if (!code || map.has(code)) continue;
+      map.set(code, {
+        code,
+        domain: domId,
+        title: String(obj.title || `Objective ${code}`),
+        totalItems: 0,
+        learningItems: 0,
+        uniqueSeen: 0,
+        attempts: 0,
+        scoreSumBp: 0,
+        missedCount: 0,
+      });
+    }
+  }
+
+  for (const [itemId, meta] of Object.entries(itemIndex)) {
+    const code = meta?.objective ? String(meta.objective).trim() : '';
+    if (!code) continue;
+    if (!map.has(code)) {
+      map.set(code, {
+        code,
+        domain: String(meta.domain || code.split('.')[0] || '1'),
+        title: `Objective ${code}`,
+        totalItems: 0,
+        learningItems: 0,
+        uniqueSeen: 0,
+        attempts: 0,
+        scoreSumBp: 0,
+        missedCount: 0,
+      });
+    }
+    const entry = map.get(code);
+    entry.totalItems += 1;
+    if (meta.bank !== 'test') entry.learningItems += 1;
+    const rec = stats?.[itemId];
+    const attempts = Math.max(0, Math.floor(Number(rec?.attempts) || 0));
+    if (attempts > 0) {
+      entry.uniqueSeen += 1;
+      entry.attempts += attempts;
+      entry.scoreSumBp += Math.max(0, Math.round(Number(rec?.scoreSumBp) || 0));
+      const lastBp = rec?.lastScoreBp !== undefined ? Number(rec.lastScoreBp) : (Number(rec?.scoreSumBp) || 0) / attempts;
+      if (lastBp < 10000) entry.missedCount += 1;
+    }
+  }
+
+  return Array.from(map.values())
+    .sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true }))
+    .map((e) => {
+      const scoreBp = e.attempts > 0 ? Math.min(10000, Math.round(e.scoreSumBp / e.attempts)) : 0;
+      return {
+        ...e,
+        scoreBp,
+        accuracyPct: e.attempts > 0 ? Math.round(scoreBp / 100) : null,
+      };
+    });
 }
 
 /**

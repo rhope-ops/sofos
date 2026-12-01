@@ -1,6 +1,7 @@
 /**
- * Domain-weighted SY0-801 readiness computation (16/24/19/27/14%) for Sofos.
- * Aggregates local domain accuracy into a 0..100 readiness indicator and label.
+ * Domain-weighted SY0-801 Honest Readiness computation (16/24/19/27/14%) for Sofos.
+ * Combines minimum domain coverage across all 5 SY0-801 domains, unassisted attempt
+ * weighting, and recency decay so short L1 or hint-assisted streaks cannot claim "Exam ready".
  */
 
 import { domainBreakdown } from './analytics.mjs';
@@ -13,42 +14,87 @@ export const READINESS_WEIGHTS = {
   '5': 0.14
 };
 
-// Map numeric readiness score and attempt volume to a concise status label.
-function readinessLabel(score, totalAttempts) {
-  if (totalAttempts < 10) {
+// Minimum unique questions seen per domain for full domain coverage.
+export const MIN_DOMAIN_UNIQUE = 10;
+// Minimum share of unassisted attempts required for "Exam ready".
+export const MIN_UNASSISTED_RATIO = 0.7;
+
+// Compute the minimum unique items required for a single domain (capped by domain size if smaller).
+function domainCoverageTarget(dom) {
+  if (dom.totalItems > 0) {
+    return Math.min(MIN_DOMAIN_UNIQUE, dom.totalItems);
+  }
+  return MIN_DOMAIN_UNIQUE;
+}
+
+// Map numeric readiness score, coverage, and quality gates to an honest status label.
+function readinessLabel(score, totalAttempts, uniqueSeen, coverage) {
+  if (totalAttempts < 10 || uniqueSeen < 10) {
     return 'Just starting';
   }
-  if (score >= 80) {
+  const allCovered = coverage.totalDomains > 0 && coverage.domainsCovered >= coverage.totalDomains;
+  const unassistedOk = coverage.unassistedRatio === null || coverage.unassistedRatio >= MIN_UNASSISTED_RATIO;
+  const levelOk = !coverage.hasHigherLevelBank || coverage.higherLevelSeen > 0;
+
+  if (score >= 80 && allCovered && unassistedOk && levelOk) {
     return 'Exam ready';
   }
-  if (score >= 70) {
+  if (score >= 70 && coverage.domainsCovered >= Math.ceil(coverage.totalDomains * 0.6)) {
     return 'Approaching ready';
   }
-  if (score >= 50) {
+  if (score >= 45 || (coverage.rawAccuracy !== null && coverage.rawAccuracy >= 0.7 && !allCovered)) {
     return 'Building foundation';
   }
   return 'Needs focus';
 }
 
 /**
- * Compute domain-weighted SY0-801 readiness score (0..100) from local stats.
+ * Compute honest domain-weighted SY0-801 readiness score (0..100) from local stats.
  * @param {object} stats Local stats map keyed by item ID.
  * @param {object} manifest Public manifest with domains and items index.
- * @returns {object} Readiness summary with score, label, totalAttempts, uniqueSeen, totalItems, accuracy
- *   (0..1 or null), targets and fallback (see readinessTargets), and domains.
+ * @param {object} [opts] Optional { nowMs } reference clock for deterministic recency decay.
+ * @returns {object} Readiness summary with score, label, totalAttempts, uniqueSeen, totalItems,
+ *   accuracy (0..1 or null), coverage metrics, targets/fallback, and domains.
  */
-export function computeReadiness(stats = {}, manifest = {}) {
-  const domains = domainBreakdown(stats, manifest);
+export function computeReadiness(stats = {}, manifest = {}, opts = {}) {
+  const domains = domainBreakdown(stats, manifest, opts);
   let weightedSum = 0;
   let weightTotal = 0;
   let totalAttempts = 0;
+  let totalUnassisted = 0;
+  let totalAssisted = 0;
+  let totalStale = 0;
+  let higherLevelSeen = 0;
+  let domainsCovered = 0;
+  let itemsRemainingForCoverage = 0;
+  const uncoveredDomains = [];
 
   for (const dom of domains) {
     const w = dom.weight > 0 ? dom.weight : (READINESS_WEIGHTS[dom.id] || 0);
-    const pct = dom.attempts > 0 ? (dom.scoreBp / 100) : 0;
-    weightedSum += w * pct;
+    const minUnique = domainCoverageTarget(dom);
+    const covRatio = minUnique > 0 ? Math.min(1, dom.uniqueSeen / minUnique) : 1;
+    const effPct = dom.attempts > 0 ? (dom.effectiveScoreBp / 100) : 0;
+    const domReadiness = effPct * covRatio;
+
+    dom.coverageTarget = minUnique;
+    dom.coverageRatio = covRatio;
+    dom.coveragePct = Math.round(covRatio * 100);
+    dom.isCovered = dom.uniqueSeen >= minUnique;
+
+    if (dom.isCovered) {
+      domainsCovered += 1;
+    } else {
+      itemsRemainingForCoverage += Math.max(0, minUnique - dom.uniqueSeen);
+      uncoveredDomains.push(dom.code);
+    }
+
+    weightedSum += w * domReadiness;
     weightTotal += w;
     totalAttempts += dom.attempts;
+    totalUnassisted += dom.unassistedAttempts || 0;
+    totalAssisted += dom.assistedAttempts || 0;
+    totalStale += dom.staleItems || 0;
+    higherLevelSeen += dom.higherLevelSeen || 0;
   }
 
   const score = weightTotal > 0
@@ -57,14 +103,52 @@ export function computeReadiness(stats = {}, manifest = {}) {
   const uniqueSeen = domains.reduce((sum, d) => sum + d.uniqueSeen, 0);
   const totalItems = domains.reduce((sum, d) => sum + d.totalItems, 0);
   const scoreSumBp = domains.reduce((sum, d) => sum + d.scoreSumBp, 0);
+  const rawAccuracy = totalAttempts > 0 ? scoreSumBp / totalAttempts / 10000 : null;
+
+  const trackedAttempts = totalUnassisted + totalAssisted;
+  const unassistedRatio = trackedAttempts > 0
+    ? totalUnassisted / trackedAttempts
+    : (totalAttempts > 0 ? 1 : null);
+
+  const manifestItems = manifest?.items || {};
+  const hasHigherLevelBank = Object.values(manifestItems).some((m) => Number(m?.level) >= 2);
+
+  const readyBlockers = [];
+  if (domainsCovered < domains.length) {
+    readyBlockers.push(`Cover all ${domains.length} domains (${domainsCovered}/${domains.length} covered; ${itemsRemainingForCoverage} more unique questions needed in ${uncoveredDomains.join(', ')})`);
+  }
+  if (unassistedRatio !== null && unassistedRatio < MIN_UNASSISTED_RATIO) {
+    readyBlockers.push(`Answer at least ${Math.round(MIN_UNASSISTED_RATIO * 100)}% of questions without hints (currently ${Math.round(unassistedRatio * 100)}%)`);
+  }
+  if (hasHigherLevelBank && uniqueSeen > 0 && higherLevelSeen === 0) {
+    readyBlockers.push('Practice Level 2–4 scenario questions beyond Level 1 recall');
+  }
+  if (totalStale > 0 && score < 80) {
+    readyBlockers.push(`Refresh ${totalStale} older ${totalStale === 1 ? 'question' : 'questions'} (>14 days since last seen)`);
+  }
+
+  const coverage = {
+    domainsCovered,
+    totalDomains: domains.length,
+    minPerDomain: MIN_DOMAIN_UNIQUE,
+    itemsRemainingForCoverage,
+    uncoveredDomains,
+    unassistedRatio,
+    staleItems: totalStale,
+    higherLevelSeen,
+    hasHigherLevelBank,
+    rawAccuracy,
+    readyBlockers
+  };
 
   return {
     score,
-    label: readinessLabel(score, totalAttempts),
+    label: readinessLabel(score, totalAttempts, uniqueSeen, coverage),
     totalAttempts,
     uniqueSeen,
     totalItems,
-    accuracy: totalAttempts > 0 ? scoreSumBp / totalAttempts / 10000 : null,
+    accuracy: rawAccuracy,
+    coverage,
     ...readinessTargets(domains),
     domains
   };

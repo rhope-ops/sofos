@@ -2638,10 +2638,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "TLS",
       "TLS 1.2",
       "TLS 1.3",
-      "Server"
+      "TLS",
+      "Server",
+      "AES",
+      "RSA"
     ]
   },
   {
@@ -2873,6 +2875,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "HTTP",
       "TLS",
       "Communication"
     ]
@@ -2924,8 +2927,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Sensitive",
       "S/MIME",
+      "Sensitive",
       "Email"
     ]
   },
@@ -3017,8 +3020,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "RFC",
       "DNSSEC",
+      "RFC",
       "Domain"
     ]
   },
@@ -3947,6 +3950,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "FIPS 197",
+      "AES",
       "Encryption"
     ]
   },
@@ -3992,6 +3997,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "3DES",
       "Encryption"
     ]
   },
@@ -4035,7 +4041,10 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "DES"
+    ]
   },
   {
     "id": "L10101",
@@ -4128,6 +4137,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "RSA",
       "RFC"
     ]
   },
@@ -4266,6 +4276,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "FIPS 197",
       "Encryption"
     ]
   },
@@ -4307,7 +4318,10 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "RSA"
+    ]
   },
   {
     "id": "L10108",
@@ -4347,7 +4361,10 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "RSA"
+    ]
   },
   {
     "id": "L10109",
@@ -4695,6 +4712,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "NIST SP 800-53",
       "Obfuscation"
     ]
   },
@@ -4827,9 +4845,9 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "SHA-1",
       "Compliance",
       "Service",
-      "SHA-1",
       "Hash"
     ]
   },
@@ -4875,8 +4893,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Length",
-      "SHA-1"
+      "SHA-1",
+      "Length"
     ]
   },
   {
@@ -4921,6 +4939,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "MD5",
       "RFC"
     ]
   },
@@ -5051,9 +5070,9 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "HMAC",
       "Microservices",
-      "Public",
-      "HMAC"
+      "Public"
     ]
   },
   {
@@ -5150,6 +5169,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "NIST SP 800-53",
       "HR"
     ]
   },
@@ -5286,8 +5306,8 @@
     "logit": null,
     "key_terms": [
       "DNS",
-      "RFC",
-      "TLS"
+      "TLS",
+      "RFC"
     ]
   },
   {
@@ -5333,9 +5353,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "RFC",
-      "TLS",
       "TLS 1.3",
+      "RSA",
+      "TLS",
+      "RFC",
       "Public"
     ]
   },
@@ -5424,11 +5445,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "DNSSEC",
       "RFC",
       "Extensions",
       "Network",
-      "Passive",
-      "DNSSEC"
+      "Passive"
     ]
   },
   {
@@ -5821,8 +5842,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "RFC",
-      "TLS"
+      "TLS",
+      "RFC"
     ]
   }
 ]
