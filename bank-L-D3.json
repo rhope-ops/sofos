@@ -191,28 +191,30 @@
     "level": 2,
     "setting": "neutral",
     "stem": "An architect stores declarative template files in version control so an automation engine builds subnets, gateways, and compute instances as defined resources. Which practice is the architect applying?",
-    "enemies": [],
+    "enemies": [
+      "T30069"
+    ],
     "ref_label": "NIST SP 800-204C Implementation of DevSecOps for a Microservices-based Application with Service Mesh — Section on types of code and CI/CD pipelines (infrastructure as code)",
     "answers": [
       {
         "id": "A",
         "text": "Manual console provisioning",
-        "rationale": "Manual console workflows rely on interactive clicks rather than declarative templates parsed by an automation engine."
+        "rationale": "Manual console workflows rely on interactive clicks without declarative templates parsed by automation."
       },
       {
         "id": "B",
         "text": "Runtime binary instrumentation",
-        "rationale": "Binary instrumentation inspects or modifies executing programs instead of modeling platform resources in declarative files."
+        "rationale": "Binary instrumentation inspects or modifies executing programs during runtime analysis."
       },
       {
         "id": "C",
-        "text": "Infrastructure as code",
-        "rationale": "Infrastructure as code uses a declarative language to model platform environments as a series of versioned resources."
+        "text": "Automated infrastructure as code",
+        "rationale": "NIST SP 800-204C explains that infrastructure as code uses a declarative language to model platform environments as a series of resources. Storing those templates in version control lets automation build consistent subnets, gateways, and compute nodes."
       },
       {
         "id": "D",
         "text": "Dynamic application profiling",
-        "rationale": "Application profiling measures runtime performance metrics rather than describing and building underlying platform resources."
+        "rationale": "Application profiling measures runtime performance metrics on running workloads."
       }
     ],
     "key": [
@@ -282,8 +284,8 @@
     "answers": [
       {
         "id": "A",
-        "text": "On-premises facility",
-        "rationale": "An in-house computing center lets the organization structure its environment and know in detail where records are stored."
+        "text": "Dedicated on-premises facility",
+        "rationale": "An in-house computing center lets the defense contractor structure every architectural layer and know precisely where sensitive records reside. Direct physical custody satisfies strict visibility and structural control requirements."
       },
       {
         "id": "B",
@@ -319,7 +321,7 @@
     "term_id": "T3.1-007",
     "point": "T3.1-007.app",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "rush",
     "stem": "MSgt Rush reviews the facility network diagram for a manufacturing site. Based on the topology, which controller zone can no longer rely on traditional air-gap isolation to protect against cyber attacks?",
     "enemies": [
@@ -427,7 +429,7 @@
             "from": "hist",
             "to": "zb",
             "label": "Active TCP/IP",
-            "style": "alert"
+            "style": "solid"
           },
           {
             "from": "zc",
@@ -454,7 +456,7 @@
       {
         "id": "B",
         "text": "Zone B",
-        "rationale": "Because this segment has an active TCP/IP path to the corporate network via the historian bridge, relying on traditional air-gap isolation is no longer enough to protect it."
+        "rationale": "This controller segment maintains an active TCP/IP path through the historian bridge and firewall to the corporate LAN. Because that live connectivity breaks physical isolation, NIST SP 800-82 Revision 3 warns that traditional air-gap reliance is no longer sufficient."
       },
       {
         "id": "C",
@@ -464,7 +466,7 @@
       {
         "id": "D",
         "text": "Zone D",
-        "rationale": "This segment uses manual offline media transfers rather than a live routed connection to the corporate LAN."
+        "rationale": "This segment relies solely on manual offline media transfers with no live routed connection to the corporate LAN."
       }
     ],
     "key": [
@@ -485,33 +487,34 @@
     "term_id": "T3.1-008",
     "point": "T3.1-008.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "An application is decomposed into independent mini-applications, each carrying its own business logic and adapters for storage and messaging. Which design pattern does this describe?",
     "enemies": [
-      "L30011"
+      "L30011",
+      "T30070"
     ],
     "ref_label": "NIST SP 800-204 Security Strategies for Microservices-based Application Systems — Section 2 Microservices-based Application Systems",
     "answers": [
       {
         "id": "A",
-        "text": "Monolithic kernel architecture",
+        "text": "Monolithic kernel design",
         "rationale": "A monolithic design bundles all functions into one tightly coupled unit instead of independent mini-applications."
       },
       {
         "id": "B",
         "text": "Two-tier client-server layout",
-        "rationale": "A two-tier model splits presentation from a central database without decomposing business logic into autonomous components."
+        "rationale": "A two-tier model splits presentation from a central database without decomposing business logic into autonomous services."
       },
       {
         "id": "C",
-        "text": "Microservices architecture",
-        "rationale": "In a microservices architecture, each component is a small application with its own business logic and resource adapters."
+        "text": "Microservices-based architecture",
+        "rationale": "NIST SP 800-204 defines a microservice as an independent mini-application carrying its own business logic and adapters for storage and messaging. This modular decomposition enables independent deployment and scaling of each function."
       },
       {
         "id": "D",
         "text": "Mainframe batch processing",
-        "rationale": "Batch processing runs sequential scheduled jobs on a central host rather than autonomous service components."
+        "rationale": "Batch processing runs sequential scheduled jobs on a central host with tightly coupled scheduling."
       }
     ],
     "key": [
@@ -542,23 +545,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Dependence on a single runtime process for application modules",
-        "rationale": "Running modules inside one shared process characterizes a monolithic design rather than distributed service components."
+        "text": "Dependence on one shared runtime process",
+        "rationale": "Running modules inside one shared process characterizes a monolithic design."
       },
       {
         "id": "B",
-        "text": "Reliance on a shared host kernel across isolated runtime instances",
-        "rationale": "Kernel sharing is a containerization trade-off rather than the direct consequence of multiplying service interfaces."
+        "text": "Reliance on a shared host operating kernel",
+        "rationale": "Kernel sharing is a containerization trade-off inherent to OS-level virtualization."
       },
       {
         "id": "C",
-        "text": "Limited administrative visibility into provider-managed function hosts",
-        "rationale": "Reduced host-layer control is associated with serverless platforms rather than splitting an application into many services."
+        "text": "Reduced visibility into provider function hosts",
+        "rationale": "Reduced host-layer control is associated with serverless execution platforms."
       },
       {
         "id": "D",
-        "text": "Exposure of a larger overall attack surface",
-        "rationale": "Operating multiple distinct service components expands the number of interfaces and creates a larger attack surface."
+        "text": "Exposure of a significantly larger overall attack surface",
+        "rationale": "NIST SP 800-204 warns that operating multiple distinct microservices exposes a large attack surface across distributed APIs. Each added network interface requires authentication, authorization, and monitoring controls."
       }
     ],
     "key": [
@@ -581,28 +584,30 @@
     "level": 2,
     "setting": "neutral",
     "stem": "An architect places stateful inspection firewalls and unidirectional gateways between corporate offices and plant control subnets. Which segmentation approach is being implemented?",
-    "enemies": [],
+    "enemies": [
+      "T30067"
+    ],
     "ref_label": "NIST SP 800-82 Rev. 3 Guide to Operational Technology (OT) Security — Section 5 (OT cybersecurity architecture, network architecture practices)",
     "answers": [
       {
         "id": "A",
-        "text": "Logical separation",
-        "rationale": "Placing stateful inspection firewalls or unidirectional gateways between corporate and plant networks establishes logical separation."
+        "text": "Logical network separation",
+        "rationale": "NIST SP 800-82 Revision 3 identifies stateful inspection firewalls and unidirectional gateways as mechanisms providing logical separation between corporate and OT networks. Separating these zones restricts lateral movement from business IT hosts into plant control subnets."
       },
       {
         "id": "B",
         "text": "Geographic dispersion",
-        "rationale": "Geographic dispersion distributes sites across physical regions rather than enforcing policy boundaries between adjacent subnets."
+        "rationale": "Geographic dispersion distributes facilities across physical regions for disaster resilience."
       },
       {
         "id": "C",
         "text": "Hardware virtualization",
-        "rationale": "Hardware virtualization abstracts physical compute into virtual guests rather than inserting boundary gateways between corporate and plant zones."
+        "rationale": "Hardware virtualization abstracts physical compute into virtual guests on shared hosts."
       },
       {
         "id": "D",
         "text": "Wireless spectrum hopping",
-        "rationale": "Spectrum hopping changes radio frequencies to resist interference instead of separating corporate and industrial networks."
+        "rationale": "Spectrum hopping shifts radio frequencies to resist wireless jamming and interference."
       }
     ],
     "key": [
@@ -622,7 +627,7 @@
     "term_id": "T3.1-010",
     "point": "T3.1-010.app",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
     "stem": "An engineer audits the facility switch topology for a chemical plant to verify physical separation of high-criticality safety devices. Based on the diagram, which switch requires moving its safety controllers onto physically separate switching hardware?",
     "enemies": [
@@ -722,7 +727,7 @@
             "from": "sw3",
             "to": "saf",
             "label": "VLAN 30",
-            "style": "alert"
+            "style": "solid"
           },
           {
             "from": "sw4",
@@ -743,12 +748,12 @@
       {
         "id": "B",
         "text": "Switch SW-02",
-        "rationale": "This switch serves only engineering laptops rather than mixing safety controllers with lower-criticality devices."
+        "rationale": "This switch serves only engineering laptops and isolates no safety controllers alongside general office devices."
       },
       {
         "id": "C",
         "text": "Switch SW-03",
-        "rationale": "High-criticality safety controllers share this single switch chassis with office printers and should be moved onto physically separate switches."
+        "rationale": "High-criticality safety controllers share this single switch chassis with office printers using only VLAN separation. NIST SP 800-82 Revision 3 recommends physically separate switching hardware for safety-critical devices."
       },
       {
         "id": "D",
@@ -903,23 +908,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "The external cloud provider alone",
-        "rationale": "While the provider operates the platform, ultimate compliance accountability does not transfer away from the data owner."
+        "text": "The external hosting vendor",
+        "rationale": "While the vendor operates the underlying platform, ultimate compliance accountability never transfers away from the data owner."
       },
       {
         "id": "B",
-        "text": "The customer organization",
-        "rationale": "Organizations remain ultimately accountable for the security and privacy of records held by a cloud provider on their behalf."
+        "text": "The customer organization holding ownership",
+        "rationale": "NIST SP 800-144 states that organizations remain ultimately accountable for the security and privacy of data held by a cloud provider on their behalf. Outsourcing hosting operations does not delegate legal or regulatory ownership of patient records."
       },
       {
         "id": "C",
-        "text": "The regional internet transit carrier",
+        "text": "The regional internet carrier",
         "rationale": "Transit carriers route encrypted packets without holding governance accountability for hosted customer records."
       },
       {
         "id": "D",
         "text": "The independent compliance auditor",
-        "rationale": "Auditors assess control adherence independently but do not assume legal ownership or accountability for customer records."
+        "rationale": "Auditors assess control adherence independently and do not assume legal ownership of customer records."
       }
     ],
     "key": [
@@ -994,23 +999,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Shared compute hardware introduces multi-tenant boundary isolation concerns",
-        "rationale": "Multi-tenant isolation is a technical virtualization risk rather than the primary reason geographic residency verification is obscured."
+        "text": "Shared hardware introduces multi-tenant boundary isolation concerns",
+        "rationale": "Multi-tenant isolation is a technical virtualization concern that does not itself obscure geographic storage location."
       },
       {
         "id": "B",
-        "text": "Rapid self-service provisioning increases configuration drift across workloads",
-        "rationale": "Configuration drift complicates baseline enforcement rather than preventing an organization from verifying where records physically reside."
+        "text": "Self-service provisioning increases configuration drift on workloads",
+        "rationale": "Configuration drift complicates baseline enforcement without concealing where files physically reside."
       },
       {
         "id": "C",
-        "text": "Provider-managed hypervisors restrict direct host-level forensic image capture",
-        "rationale": "Limited low-level forensic access affects incident investigation rather than obscuring national data residency."
+        "text": "Provider hypervisors restrict low-level forensic image capture",
+        "rationale": "Limited low-level forensic access affects incident investigation without hiding national data residency."
       },
       {
         "id": "D",
-        "text": "Detailed storage location information is unavailable or undisclosed",
-        "rationale": "When detailed information about where records reside is unavailable or undisclosed to consumers, verifying jurisdictional compliance becomes difficult."
+        "text": "Detailed physical storage location information is unavailable or undisclosed",
+        "rationale": "NIST SP 800-144 notes that verifying jurisdictional compliance becomes difficult when detailed information about where records reside is unavailable or undisclosed. Without confirmed geographic placement, organizations cannot prove adherence to national residency laws."
       }
     ],
     "key": [
@@ -1084,22 +1089,22 @@
       {
         "id": "A",
         "text": "Logical access controls",
-        "rationale": "Logical access controls govern user authentication and permissions rather than facility climate regulation."
+        "rationale": "Logical access controls govern user authentication and resource permissions."
       },
       {
         "id": "B",
-        "text": "Environmental controls",
-        "rationale": "Environmental controls maintain acceptable ambient conditions within the facility where the computing equipment resides."
+        "text": "Ambient environmental controls",
+        "rationale": "NIST SP 800-53 PE-14 defines environmental controls as safeguards maintaining acceptable ambient temperature and humidity levels where systems reside. Automated sensors and HVAC regulation prevent hardware degradation and thermal outages."
       },
       {
         "id": "C",
         "text": "Cryptographic key controls",
-        "rationale": "Cryptographic controls protect confidentiality and integrity of electronic records rather than room temperature or humidity."
+        "rationale": "Cryptographic controls protect confidentiality and integrity of electronic records."
       },
       {
         "id": "D",
         "text": "Configuration change controls",
-        "rationale": "Change controls track software and firmware modifications instead of regulating physical facility conditions."
+        "rationale": "Change controls track software and firmware modifications across system baselines."
       }
     ],
     "key": [
@@ -1128,23 +1133,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Rapid elasticity",
-        "rationale": "Rapid elasticity allows capabilities to be provisioned and released, often automatically, to scale outward and inward with demand."
+        "text": "Automated rapid elasticity",
+        "rationale": "NIST SP 800-145 defines rapid elasticity as the ability to provision and release capabilities, often automatically, to scale outward and inward with demand. Dynamically matching compute capacity to holiday surges maintains performance without permanent over-provisioning."
       },
       {
         "id": "B",
         "text": "Broad network access",
-        "rationale": "Broad network access ensures services are reachable over standard client mechanisms rather than scaling compute up and down."
+        "rationale": "Broad network access ensures services are reachable over standard client mechanisms."
       },
       {
         "id": "C",
         "text": "Measured service billing",
-        "rationale": "Measured service tracks and reports resource consumption for transparency instead of automatically expanding and shrinking capacity."
+        "rationale": "Measured service tracks and reports resource consumption for usage transparency."
       },
       {
         "id": "D",
         "text": "Static resource pinning",
-        "rationale": "Pinning allocates fixed hardware permanently rather than dynamically adding and releasing capacity as demand fluctuates."
+        "rationale": "Pinning allocates fixed hardware permanently without scaling capacity up or down."
       }
     ],
     "key": [
@@ -1307,7 +1312,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "A network architect is designing intrusion monitoring across four segments with competing uptime and inspection constraints. Match each operational scenario to the IDPS sensor deployment mode it requires.",
+    "stem": "A network architect is designing intrusion monitoring across four segments with competing uptime and inspection constraints. Match each operational scenario to the specific NIST SP 800-94 IDPS sensor deployment method it requires.",
     "enemies": [
       "L30025",
       "T30023"
@@ -1316,49 +1321,56 @@
     "left": [
       {
         "id": "1",
-        "text": "A perimeter web tier routes all inbound client flows directly through a dual-power bypass appliance so every monitored packet traverses the inspection engine before reaching servers."
+        "text": "A perimeter web tier routes all inbound client flows directly through a dual-power bypass appliance so traffic continues flowing if the inspection engine loses power."
       },
       {
         "id": "2",
-        "text": "A clinical imaging segment forbids any inspection appliance in the forwarding path during power events, so engineers feed a duplicated stream from a switch port to the analyzer."
+        "text": "A clinical imaging segment forbids any inspection appliance in the forwarding path, so engineers mirror a duplicated frame stream from a switch port to an off-path analyzer."
       },
       {
         "id": "3",
-        "text": "An enterprise gateway inserts a dedicated inspection bridge between the edge router and core switch so live production frames must pass through the sensor."
+        "text": "An enterprise gateway inserts a dedicated inspection bridge directly between the edge router and core switch so every live production packet must traverse the sensor for active blocking."
       },
       {
         "id": "4",
-        "text": "A low-latency trading backbone cannot tolerate added hop delay, so operators attach a fiber splitter to send a copy of actual network traffic to an out-of-band sensor."
+        "text": "A low-latency trading backbone cannot tolerate switch port-mirroring load or added hop delay, so operators attach a physical fiber splitter to copy live traffic to an out-of-band sensor."
       }
     ],
     "right": [
       {
         "id": "A",
-        "text": "Inline sensor"
+        "text": "Inline sensor with hardware bypass switch"
       },
       {
         "id": "B",
-        "text": "Passive sensor"
+        "text": "Passive sensor via switch SPAN port"
+      },
+      {
+        "id": "C",
+        "text": "Dedicated inline inspection bridge"
+      },
+      {
+        "id": "D",
+        "text": "Passive sensor via optical network TAP"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
       "1": "A",
       "2": "B",
-      "3": "A",
-      "4": "B"
+      "3": "C",
+      "4": "D"
     },
     "rationales": {
-      "1": "Routing live client flows directly through the appliance so monitored traffic must pass through it describes an inline sensor.",
-      "2": "Analyzing a duplicated stream from a switch port without placing the device in the forwarding path describes a passive sensor.",
-      "3": "Inserting a bridge between router and switch so production frames must pass through the appliance defines an inline sensor.",
-      "4": "Feeding a fiber-split copy of actual network traffic to an out-of-band analyzer defines a passive sensor."
+      "1": "Routing live client flows through a dual-power bypass appliance places the sensor inline so monitored traffic must pass through it. Adding a hardware bypass switch preserves perimeter forwarding continuity if the inspection engine fails or loses power.",
+      "2": "Mirroring frames from a switch port feeds a copy of actual network traffic to an off-path passive sensor. This SPAN-based deployment avoids inserting any inspection device into the clinical forwarding path.",
+      "3": "Inserting a dedicated bridge between the edge router and core switch forces all live production packets to pass directly through the sensor. NIST SP 800-94 defines this in-path placement as an inline sensor capable of stopping malicious traffic.",
+      "4": "Attaching a physical fiber splitter delivers an exact copy of live traffic to an out-of-band passive sensor. Using an optical network TAP avoids switch CPU overhead and introduces zero forwarding hop delay on the trading backbone."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Operational",
-      "Network"
+      "Operational"
     ]
   },
   {
@@ -1426,23 +1438,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Enforcing role-based access control on engineering workstations",
-        "rationale": "Restricting user privileges on operator hosts strengthens identity governance rather than serving as the architectural prerequisite for boundary hardware."
+        "text": "Enforcing role-based access on operator hosts",
+        "rationale": "Restricting user privileges on operator hosts strengthens identity governance without defining boundary topology."
       },
       {
         "id": "B",
-        "text": "Deploying passive network monitoring sensors on control links",
-        "rationale": "Passive traffic visibility supports intrusion detection rather than establishing the structural layout needed before placing isolation devices."
+        "text": "Deploying passive sensors on control links",
+        "rationale": "Passive traffic visibility supports intrusion detection after network zones are laid out."
       },
       {
         "id": "C",
-        "text": "Grouping components into logical levels, tiers, or zones",
-        "rationale": "NIST SP 800-82 Revision 3 identifies grouping components into levels, tiers, or zones as the precursor activity before applying isolation devices."
+        "text": "Grouping system components into logical levels, tiers, or zones",
+        "rationale": "NIST SP 800-82 Revision 3 identifies grouping components into logical levels, tiers, or zones as the precursor activity before applying isolation devices. Defining those architectural trust boundaries first guides where firewalls and unidirectional gateways must sit."
       },
       {
         "id": "D",
-        "text": "Hardening programmable logic controller firmware baselines",
-        "rationale": "Securing individual controller configurations reduces host exposure rather than defining the segmentation architecture ahead of boundary enforcement."
+        "text": "Hardening controller firmware baselines",
+        "rationale": "Securing individual controller configurations reduces host exposure without defining inter-zone segmentation."
       }
     ],
     "key": [
@@ -1578,23 +1590,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "To contain lateral movement by isolating compromised network zones from core assets",
-        "rationale": "Containing lateral movement between zones is the primary purpose of network segmentation rather than removing unused host services."
+        "text": "To contain lateral movement between isolated network zones",
+        "rationale": "Containing lateral movement between zones is the primary objective of network segmentation."
       },
       {
         "id": "B",
-        "text": "To lower risk by giving adversaries less opportunity to exploit weaknesses",
-        "rationale": "Attack surface reduction lowers organizational risk by leaving attackers fewer exposed weaknesses or deficiencies to exploit."
+        "text": "To reduce organizational risk by giving adversaries less opportunity to exploit weaknesses",
+        "rationale": "NIST SP 800-53 SA-15(5) defines attack surface reduction as lowering risk by giving attackers less opportunity to exploit weaknesses or deficiencies. Disabling unused services and interfaces removes unnecessary entry points before deployment."
       },
       {
         "id": "C",
-        "text": "To sustain service availability during hardware failures or unexpected traffic spikes",
-        "rationale": "Sustaining uptime through faults or demand surges is the goal of redundancy and elasticity rather than interface removal."
+        "text": "To sustain uptime during hardware faults or traffic spikes",
+        "rationale": "Sustaining uptime through faults or demand surges is the goal of redundancy and elasticity."
       },
       {
         "id": "D",
-        "text": "To verify message integrity and prevent unauthorized payload disclosure in transit",
-        "rationale": "Protecting payload integrity and confidentiality in transit is achieved through transport encryption rather than disabling unused services."
+        "text": "To verify message integrity and prevent transit disclosure",
+        "rationale": "Protecting payload integrity and confidentiality in transit is achieved through transport encryption."
       }
     ],
     "key": [
@@ -1729,23 +1741,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Established at perimeter sign-in through federated single sign-on tokens",
-        "rationale": "Relying solely on an initial perimeter sign-in reflects boundary-based session trust rather than dynamic per-resource enforcement."
+        "text": "Established once at perimeter sign-in via federated tokens",
+        "rationale": "Relying solely on an initial perimeter sign-in reflects static boundary-based session trust."
       },
       {
         "id": "B",
-        "text": "Enforced at network ingress through port-based admission and segment assignment",
-        "rationale": "Port-based network admission controls initial link connectivity rather than dynamically authorizing each resource request."
+        "text": "Enforced at ingress through port-based segment assignment",
+        "rationale": "Port-based network admission controls initial link connectivity at the switch layer."
       },
       {
         "id": "C",
-        "text": "Evaluated dynamically and strictly enforced prior to granting access",
-        "rationale": "Zero trust tenet 6 states that all resource authentication and authorization are dynamic and strictly enforced before access is allowed."
+        "text": "Evaluated dynamically and strictly enforced prior to granting entry",
+        "rationale": "NIST SP 800-207 zero trust tenet 6 states that all resource authentication and authorization are dynamic and strictly enforced before access is allowed. Continuous policy evaluation ensures every request is verified regardless of network location."
       },
       {
         "id": "D",
-        "text": "Provisioned through role-based directory groups during account onboarding",
-        "rationale": "Static role provisioning assigns baseline group memberships at onboarding rather than dynamically verifying access before each request."
+        "text": "Provisioned via directory groups during account onboarding",
+        "rationale": "Static role provisioning assigns baseline group memberships at onboarding without per-request verification."
       }
     ],
     "key": [
@@ -1776,22 +1788,22 @@
       {
         "id": "A",
         "text": "Evaluate the device's current security posture during the request",
-        "rationale": "Zero trust treats no asset as inherently trusted and checks the asset's security posture when evaluating every resource request."
+        "rationale": "NIST SP 800-207 treats no asset as inherently trusted based solely on physical or network location. The policy engine must assess the laptop's current security posture during every request before permitting payroll database access."
       },
       {
         "id": "B",
-        "text": "Verify the switch port's machine certificate before assigning a network segment",
-        "rationale": "Port-based admission authenticates the link attachment at the switch rather than verifying current endpoint health for a resource request."
+        "text": "Verify the switch port certificate for segment assignment",
+        "rationale": "Port-based admission authenticates the link attachment at the switch layer."
       },
       {
         "id": "C",
-        "text": "Confirm the user's directory group membership for payroll read access",
-        "rationale": "Checking directory group membership validates user role authorization rather than assessing the endpoint's current security state."
+        "text": "Confirm directory group membership for payroll read rights",
+        "rationale": "Checking directory group membership validates user role authorization without assessing endpoint health."
       },
       {
         "id": "D",
-        "text": "Enforce transport encryption between the client workstation and database listener",
-        "rationale": "Encrypting the network channel protects data in transit rather than verifying the endpoint's security health prior to access."
+        "text": "Enforce transport encryption to the database listener",
+        "rationale": "Encrypting the network channel protects data in transit without verifying the device's current posture."
       }
     ],
     "key": [
@@ -1812,7 +1824,7 @@
     "term_id": "T3.2-007",
     "point": "T3.2-007.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
     "stem": "Which foundational capability does NIST SP 800-207 name as a key requirement for operating a zero trust architecture across managed and unmanaged endpoints?",
     "enemies": [],
@@ -1820,23 +1832,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Enforcing perimeter ingress filtering with stateful packet firewalls",
-        "rationale": "Perimeter packet filtering inspects boundary traffic rather than providing the asset visibility requirement named in Section 7.3.2."
+        "text": "Enforcing perimeter ingress filtering with stateful firewalls",
+        "rationale": "Perimeter packet filtering inspects boundary traffic and does not provide enterprise-wide asset tracking."
       },
       {
         "id": "B",
-        "text": "Segmenting legacy data centers into isolated physical broadcast domains",
-        "rationale": "Physical broadcast separation supports traditional network isolation rather than being the endpoint-tracking requirement highlighted in Section 7.3.2."
+        "text": "Segmenting data centers into isolated broadcast domains",
+        "rationale": "Physical broadcast separation supports traditional network isolation without inventorying endpoints."
       },
       {
         "id": "C",
-        "text": "Archiving immutable audit logs in an offsite compliance repository",
-        "rationale": "Offsite log retention supports forensic and compliance review rather than serving as the endpoint visibility prerequisite."
+        "text": "Archiving immutable audit logs in an offsite repository",
+        "rationale": "Offsite log retention supports forensic and compliance review after events occur."
       },
       {
         "id": "D",
-        "text": "Maintaining the ability to identify and manage enterprise devices",
-        "rationale": "NIST SP 800-207 states that identifying and managing devices is a key requirement for enforcing zero trust policies."
+        "text": "Maintaining the ongoing ability to identify and manage devices",
+        "rationale": "NIST SP 800-207 Section 7.3.2 names the ability to identify and manage devices as a key requirement of zero trust architecture. Accurate device visibility lets policy engines distinguish managed endpoints from unmanaged assets during access decisions."
       }
     ],
     "key": [
@@ -1864,23 +1876,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Enforce phishing-resistant multifactor authentication before issuing a session token",
-        "rationale": "Strong authentication verifies the contractor's identity rather than defining the scope of permissions granted for the session."
+        "text": "Enforce phishing-resistant MFA before issuing tokens",
+        "rationale": "Strong authentication verifies the contractor's identity and does not define session authorization scope."
       },
       {
         "id": "B",
-        "text": "Grant minimal privileges needed to complete that single upload task",
-        "rationale": "Zero trust tenet 3 specifies that access is granted with the least privileges needed to complete the task."
+        "text": "Grant the least privileges needed to complete that single upload task",
+        "rationale": "NIST SP 800-207 zero trust tenet 3 specifies that per-session access is granted with the least privileges needed to complete the task. Limiting the contractor strictly to that single tax-report folder prevents unauthorized browsing or modification elsewhere."
       },
       {
         "id": "C",
-        "text": "Encrypt the uploaded tax reports using customer-managed storage keys",
-        "rationale": "Storage encryption protects report confidentiality at rest rather than scoping the contractor's session authorization rights."
+        "text": "Encrypt uploaded reports with customer-managed keys",
+        "rationale": "Storage encryption protects report confidentiality at rest without bounding session permissions."
       },
       {
         "id": "D",
-        "text": "Forward document service audit events to a centralized log collector",
-        "rationale": "Centralized logging records session activity for review rather than bounding what permissions the contractor receives."
+        "text": "Forward document audit events to a central collector",
+        "rationale": "Centralized logging records session activity for review without restricting granted access rights."
       }
     ],
     "key": [
@@ -2008,22 +2020,22 @@
       {
         "id": "A",
         "text": "Content delivery network",
-        "rationale": "A content delivery network caches public web assets near clients rather than creating a protected private tunnel."
+        "rationale": "A content delivery network caches public web assets near clients to reduce latency."
       },
       {
         "id": "B",
         "text": "Network address translation",
-        "rationale": "Address translation rewrites IP headers without providing cryptographic tunneling or a dedicated-line equivalent."
+        "rationale": "Address translation rewrites IP headers without providing cryptographic tunneling."
       },
       {
         "id": "C",
         "text": "Dynamic host configuration",
-        "rationale": "Dynamic host configuration assigns IP parameters to local clients rather than tunneling traffic securely across networks."
+        "rationale": "Dynamic host configuration assigns IP parameters to local clients on a subnet."
       },
       {
         "id": "D",
-        "text": "Virtual private network",
-        "rationale": "A virtual private network creates a protected link through tunneling and security controls that emulates a dedicated line."
+        "text": "Virtual private network path",
+        "rationale": "CNSSI 4009 defines a virtual private network as a protected link using tunneling, security controls, and endpoint address translation. This combination gives users the functional security impression of a dedicated private line over shared infrastructure."
       }
     ],
     "key": [
@@ -2048,29 +2060,30 @@
     "stem": "Which protocol is designed for secure remote login and other protected services across an untrusted path?",
     "enemies": [
       "L10071",
-      "L30042"
+      "L30042",
+      "T30066"
     ],
     "ref_label": "RFC 4251 The Secure Shell (SSH) Protocol Architecture — Section 1 Introduction",
     "answers": [
       {
         "id": "A",
         "text": "SNMP protocol",
-        "rationale": "SNMP is used for monitoring and managing device metrics rather than interactive remote shell login."
+        "rationale": "SNMP monitors and manages network device metrics and does not provide interactive remote shell login."
       },
       {
         "id": "B",
-        "text": "SSH protocol",
-        "rationale": "RFC 4251 defines this protocol for secure remote login and other secure network services over an insecure network."
+        "text": "SSH encrypted shell protocol",
+        "rationale": "RFC 4251 defines Secure Shell as a protocol for secure remote login and other protected network services over an insecure network. It encrypts administrative sessions and authenticates endpoints across untrusted paths."
       },
       {
         "id": "C",
         "text": "NTP protocol",
-        "rationale": "NTP synchronizes system clocks across hosts rather than providing remote login sessions."
+        "rationale": "NTP synchronizes system clocks across hosts and does not establish interactive remote login sessions."
       },
       {
         "id": "D",
         "text": "BGP protocol",
-        "rationale": "BGP exchanges routing reachability between autonomous systems rather than securing remote logins."
+        "rationale": "BGP exchanges routing reachability between autonomous systems and does not secure remote shell access."
       }
     ],
     "key": [
@@ -2187,7 +2200,7 @@
     "term_id": "T3.2-010-M03",
     "point": "T3.2-010-M03.app",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
     "stem": "An operations engineer audits a Linux file host that accepts department document uploads, forwards audit records to a central collector, and listens on TCP port 23 for legacy terminal sessions. All administrators already connect through an encrypted shell on TCP port 22 from a dedicated management subnet. Under NIST SP 800-123 Section 4.2.1, which hardening step removes the weakly protected interactive access risk?",
     "enemies": [
@@ -2197,23 +2210,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Enforce TLS on centralized audit forwarding",
-        "rationale": "Protecting log transport secures telemetry in transit rather than removing an unencrypted interactive remote-access daemon."
+        "text": "Enforce TLS on audit forwarding",
+        "rationale": "Protecting log transport secures telemetry in transit without removing an unencrypted remote-access daemon."
       },
       {
         "id": "B",
-        "text": "Disable the unencrypted Telnet service",
-        "rationale": "NIST SP 800-123 Section 4.2.1 directs removing or disabling unnecessary remote access programs that lack strong encryption, such as Telnet."
+        "text": "Disable the unencrypted Telnet remote service",
+        "rationale": "NIST SP 800-123 Section 4.2.1 directs administrators to remove or disable unnecessary remote access programs that lack strong encryption. Disabling Telnet eliminates cleartext credential and session exposure on port 23 since SSH is already deployed."
       },
       {
         "id": "C",
-        "text": "Restrict SSH access to management subnets",
-        "rationale": "Limiting source addresses for the encrypted administrative shell narrows network reachability without removing the cleartext daemon on port 23."
+        "text": "Restrict SSH to management subnets",
+        "rationale": "Limiting source addresses for the encrypted shell narrows SSH reachability while leaving the cleartext port 23 daemon open."
       },
       {
         "id": "D",
-        "text": "Apply strict permissions on upload shares",
-        "rationale": "Tightening directory access controls protects stored department files rather than eliminating an unencrypted remote terminal service."
+        "text": "Tighten permissions on upload shares",
+        "rationale": "Tightening directory access controls protects stored department files without disabling the legacy terminal daemon."
       }
     ],
     "key": [
@@ -2239,14 +2252,15 @@
     "setting": "neutral",
     "stem": "Which term designates a special-purpose computer on a perimeter segment specifically built and hardened to withstand direct attacks?",
     "enemies": [
-      "L30205"
+      "L30205",
+      "T30064"
     ],
     "ref_label": "NIST CSRC Glossary: bastion host (source CNSSI 4009-2022) — Glossary entry",
     "answers": [
       {
         "id": "A",
         "text": "Syslog relay",
-        "rationale": "A syslog relay forwards event logs between segments rather than serving as a hardened defensive gateway."
+        "rationale": "A syslog relay forwards event logs between segments and is not a hardened defensive gateway."
       },
       {
         "id": "B",
@@ -2260,8 +2274,8 @@
       },
       {
         "id": "D",
-        "text": "Bastion host",
-        "rationale": "CNSSI 4009 defines this as a special-purpose computer specifically designed and configured to withstand attacks."
+        "text": "Dedicated bastion host",
+        "rationale": "CNSSI 4009 defines a bastion host as a special-purpose computer specifically designed and configured to withstand attacks. Placing it on a perimeter segment concentrates defensive hardening on the single exposed entry point."
       }
     ],
     "key": [
@@ -2288,23 +2302,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "An SA applied to an IP tunnel with access controls on the headers",
-        "rationale": "RFC 4301 defines a tunnel mode SA as an SA applied to an IP tunnel with access controls applied to the headers."
+        "text": "An encapsulated SA applied to an IP pathway with header access rules",
+        "rationale": "RFC 4301 defines a tunnel mode security association as an SA applied to an IP tunnel with access controls applied to the headers. Encapsulating the original packet inside a new IP header protects internal routing details across untrusted transit paths."
       },
       {
         "id": "B",
-        "text": "A VLAN frame tagging scheme that separates broadcast domains on a switch",
-        "rationale": "Layer 2 VLAN tagging operates at the data link layer rather than as an IPsec tunnel mode security association."
+        "text": "A VLAN frame tagging scheme separating switch broadcast domains",
+        "rationale": "Layer 2 VLAN tagging operates at the data link layer and does not establish an IPsec security association."
       },
       {
         "id": "C",
-        "text": "A TLS certificate pinning rule that binds a domain to one public key",
-        "rationale": "Certificate pinning validates TLS server keys at the application layer rather than defining an IPsec tunnel SA."
+        "text": "A TLS certificate pinning rule binding a domain to one key",
+        "rationale": "Certificate pinning validates TLS server keys at the application layer."
       },
       {
         "id": "D",
-        "text": "A BGP peering session that exchanges autonomous system tunnel prefixes",
-        "rationale": "Routing peering exchanges path tables rather than establishing a cryptographic IP tunnel association."
+        "text": "A BGP peering session exchanging autonomous system prefixes",
+        "rationale": "Routing peering exchanges path tables between routers without creating a cryptographic tunnel SA."
       }
     ],
     "key": [
@@ -2326,7 +2340,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "An infrastructure team deploys IPsec ESP across four enterprise links with distinct network and packet-handling constraints. Match each operational requirement to the NIST SP 800-77 Revision 1 operating mode that satisfies it.",
+    "stem": "An infrastructure team deploys IPsec ESP across four enterprise links with distinct network and packet-handling constraints. Match each operational requirement to the NIST SP 800-77 Revision 1 deployment profile that satisfies it.",
     "enemies": [
       "L30047",
       "T30031"
@@ -2339,39 +2353,47 @@
       },
       {
         "id": "2",
-        "text": "Securing host-to-host database replication inside a flat data-center VLAN with no NAT and strict overhead limits"
+        "text": "Securing host-to-host database replication inside a flat data-center VLAN with no NAT and strict header-overhead limits"
       },
       {
         "id": "3",
-        "text": "Protecting traveling employees' remote-access sessions while concealing internal source and destination addresses"
+        "text": "Protecting traveling employees' remote-access sessions while concealing internal source and destination IP addresses"
       },
       {
         "id": "4",
-        "text": "Encrypting payloads directly between two internal Linux VMs on a local network while keeping the original IP header"
+        "text": "Encrypting payloads directly between two internal Linux VMs on a local subnet while keeping the original IP header"
       }
     ],
     "right": [
       {
         "id": "A",
-        "text": "ESP transport mode"
+        "text": "ESP transport mode (host-to-host data-center low overhead)"
       },
       {
         "id": "B",
-        "text": "ESP tunnel mode"
+        "text": "ESP tunnel mode (gateway-to-gateway with NAT traversal)"
+      },
+      {
+        "id": "C",
+        "text": "ESP tunnel mode (remote-access VPN concealing inner IPs)"
+      },
+      {
+        "id": "D",
+        "text": "ESP transport mode (local VM-to-VM retaining original header)"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
       "1": "B",
       "2": "A",
-      "3": "B",
-      "4": "A"
+      "3": "C",
+      "4": "D"
     },
     "rationales": {
-      "1": "NIST SP 800-77 Revision 1 states that ESP tunnel mode is used for gateway-to-gateway deployments and is required when IPsec traffic traverses a NAT.",
-      "2": "NIST SP 800-77 Revision 1 notes that ESP transport mode is used for host-to-host deployments within data centers without NAT and incurs lower header overhead.",
-      "3": "NIST SP 800-77 Revision 1 specifies ESP tunnel mode for remote access VPNs and notes that encrypting the original IP header conceals internal addresses.",
-      "4": "NIST SP 800-77 Revision 1 explains that ESP transport mode is used for local virtual-machine host-to-host links and retains the original IP header."
+      "1": "NIST SP 800-77 Revision 1 specifies ESP tunnel mode for gateway-to-gateway deployments connecting branch sites. Tunnel mode is also required whenever IPsec traffic must traverse a NAT device on the carrier path.",
+      "2": "NIST SP 800-77 Revision 1 notes that ESP transport mode fits host-to-host deployments inside data centers without NAT. Because transport mode avoids creating a new outer IP header, it satisfies strict overhead budgets.",
+      "3": "NIST SP 800-77 Revision 1 designates ESP tunnel mode for remote-access VPN clients connecting over untrusted networks. Encapsulating the original IP header encrypts and conceals internal source and destination addresses.",
+      "4": "NIST SP 800-77 Revision 1 identifies ESP transport mode for local virtual-machine host-to-host links where no NAT is present. It protects the upper-layer payload while reusing the original IP header for internal routing."
     },
     "hardness": null,
     "logit": null,
@@ -2400,12 +2422,12 @@
       {
         "id": "A",
         "text": "Site-to-site GRE tunnel",
-        "rationale": "GRE encapsulates router-to-router packets without encryption and does not provide browser-based remote client access."
+        "rationale": "GRE encapsulates router-to-router packets without encryption or browser-based client access."
       },
       {
         "id": "B",
-        "text": "SSL tunnel VPN",
-        "rationale": "NIST SP 800-113 describes this option as allowing a user with a typical web browser to reach multiple internal services securely over an SSL tunnel."
+        "text": "Clientless SSL tunnel VPN",
+        "rationale": "NIST SP 800-113 describes an SSL tunnel VPN as enabling a user with a standard web browser to reach multiple internal services securely. Because it requires no dedicated IPsec client installation, it fits remote workers on unmanaged kiosks."
       },
       {
         "id": "C",
@@ -2415,7 +2437,7 @@
       {
         "id": "D",
         "text": "Local serial console port",
-        "rationale": "A serial console requires physical or dedicated terminal-server access rather than a remote web browser."
+        "rationale": "A serial console requires physical or dedicated terminal-server attachment on site."
       }
     ],
     "key": [
@@ -3452,28 +3474,30 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Which failure mode in MITRE CWE-636 occurs when a product encounters an error and falls back to a less secure state?",
-    "enemies": [],
+    "enemies": [
+      "T30065"
+    ],
     "ref_label": "CWE-636 Not Failing Securely (Failing Open) — Description",
     "answers": [
       {
         "id": "A",
-        "text": "Fail-open",
-        "rationale": "CWE-636 defines this condition as falling back to a less secure state when a product encounters an error or failure."
+        "text": "Fail-open behavior",
+        "rationale": "MITRE CWE-636 defines failing open as falling back to a less secure state when a product encounters an error or failure. That insecure fallback can allow unauthorized access or bypass security enforcement during faults."
       },
       {
         "id": "B",
         "text": "Fail-closed",
-        "rationale": "Failing closed denies access on error rather than falling back to a less secure state."
+        "rationale": "Failing closed denies access on error to keep protected resources in a secure state."
       },
       {
         "id": "C",
         "text": "Fail-over",
-        "rationale": "Fail-over switches traffic to a redundant standby component rather than describing an insecure error fallback."
+        "rationale": "Fail-over switches traffic to a redundant standby component to sustain availability."
       },
       {
         "id": "D",
         "text": "Fail-back",
-        "rationale": "Fail-back restores operations to a primary node after recovery rather than entering a less secure state on error."
+        "rationale": "Fail-back restores operations to a primary node once recovery is complete."
       }
     ],
     "key": [
@@ -3496,28 +3520,30 @@
     "level": 2,
     "setting": "neutral",
     "stem": "What outcome does NIST SP 800-53 SC-7(18) require when a boundary protection appliance experiences an operational failure?",
-    "enemies": [],
+    "enemies": [
+      "T30063"
+    ],
     "ref_label": "NIST SP 800-53 Rev. 5 — SC-7(18) Boundary Protection | Fail Secure",
     "answers": [
       {
         "id": "A",
-        "text": "Rerouting inbound connections through an alternate load-balanced gateway",
-        "rationale": "Traffic failover preserves service continuity rather than defining the fail-secure boundary requirement in SC-7(18)."
+        "text": "Rerouting inbound connections through an alternate gateway",
+        "rationale": "Traffic failover preserves service continuity and does not define the fail-secure boundary requirement in SC-7(18)."
       },
       {
         "id": "B",
-        "text": "Preserving uninterrupted network availability by passing traffic during faults",
-        "rationale": "Passing traffic unfiltered during a fault describes fail-open behavior rather than preventing unsecure states."
+        "text": "Passing traffic unfiltered to preserve uptime during faults",
+        "rationale": "Passing traffic unfiltered during a fault describes fail-open behavior and violates fail-secure design."
       },
       {
         "id": "C",
-        "text": "Notifying security analysts automatically whenever interface utilization spikes",
-        "rationale": "Capacity alerting monitors network throughput rather than controlling device failure states."
+        "text": "Alerting analysts whenever interface utilization spikes",
+        "rationale": "Capacity alerting monitors network throughput and does not govern device failure states."
       },
       {
         "id": "D",
         "text": "Preventing protected systems from entering unsecure states during faults",
-        "rationale": "SC-7(18) Fail Secure requires preventing systems from entering unsecure states if a boundary protection device fails operationally."
+        "rationale": "NIST SP 800-53 SC-7(18) requires preventing systems from entering unsecure states in the event of a boundary device failure. Enforcing fail-secure behavior blocks unauthorized transit even when the appliance malfunctions."
       }
     ],
     "key": [
@@ -7321,7 +7347,9 @@
     "level": 4,
     "setting": "neutral",
     "stem": "An operator tests four backup archives before offsite rotation using the commands shown in the terminal output. Which archive passed both media reliability and information integrity verification?",
-    "enemies": [],
+    "enemies": [
+      "T30068"
+    ],
     "exhibit": {
       "kind": "terminal",
       "alt": "Terminal output running sha256sum -c manifest.sha256 showing b-app.tgz FAILED, b-cfg.tgz OK, b-db.tgz OK, b-pki.tgz FAILED with 2 checksum warnings, followed by a tar -tzf readability loop printing OK only for b-app.tgz and b-cfg.tgz.",
@@ -7337,7 +7365,7 @@
       {
         "id": "B",
         "text": "b-cfg.tgz",
-        "rationale": "Only b-cfg.tgz passed both the SHA-256 digest check for information integrity and the tar listing check for archive reliability."
+        "rationale": "Only b-cfg.tgz passed both the SHA-256 digest verification for information integrity and the tar listing check for archive readability. NIST SP 800-53 CP-9(1) requires testing backups for both media reliability and data integrity before relying on them."
       },
       {
         "id": "C",

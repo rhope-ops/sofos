@@ -18,22 +18,22 @@
       {
         "id": "A",
         "text": "Bare-metal colocation",
-        "rationale": "Bare-metal colocation places dedicated physical hardware under customer maintenance rather than delegating server administration to cloud infrastructure."
+        "rationale": "Bare-metal colocation places dedicated physical hardware under customer maintenance and keeps server administration in-house."
       },
       {
         "id": "B",
-        "text": "Serverless computing",
-        "rationale": "Serverless computing lets the cloud infrastructure supply up-to-date runtime resources without requiring the customer to deploy or maintain servers."
+        "text": "Serverless function computing",
+        "rationale": "Serverless computing lets the cloud provider supply and scale runtime resources automatically on demand. Eliminating host server administration removes routine OS patching and capacity management from the customer team."
       },
       {
         "id": "C",
         "text": "Dedicated virtualization",
-        "rationale": "Dedicated virtualization still leaves guest operating system deployment and ongoing virtual machine maintenance with the customer team."
+        "rationale": "Dedicated virtualization leaves guest operating system deployment and ongoing virtual machine maintenance with the customer."
       },
       {
         "id": "D",
         "text": "Container orchestration",
-        "rationale": "Container orchestration coordinates clustered workloads across managed nodes rather than removing underlying server infrastructure from the customer."
+        "rationale": "Container orchestration coordinates clustered workloads across managed nodes while still exposing underlying cluster infrastructure."
       }
     ],
     "key": [
@@ -96,7 +96,7 @@
     "term_id": "T3.1-007",
     "point": "T3.1-007.app",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
     "stem": "A utility architect inspects a municipal water plant where several pump bays gained remote telemetry links. Using the layout shown, which bay needs stronger safeguards than standalone offline separation?",
     "enemies": [
@@ -204,19 +204,19 @@
             "from": "b3",
             "to": "gw3",
             "label": "Ethernet",
-            "style": "alert"
+            "style": "solid"
           },
           {
             "from": "gw3",
             "to": "fw3",
             "label": "Routed TCP/IP",
-            "style": "alert"
+            "style": "solid"
           },
           {
             "from": "fw3",
             "to": "erp",
             "label": "Active IT link",
-            "style": "alert"
+            "style": "solid"
           },
           {
             "from": "b4",
@@ -248,7 +248,7 @@
       {
         "id": "C",
         "text": "Bay 3",
-        "rationale": "Bay 3 has an active routed TCP/IP connection to the enterprise ERP LAN, so relying on traditional air-gap measures is no longer enough to protect it."
+        "rationale": "Bay 3 connects its Filtration PLC through an OT gateway and firewall to the enterprise ERP LAN over an active routed TCP/IP path. Under NIST SP 800-82 Revision 3, relying on traditional air-gap separation is insufficient once that active IT connectivity exists."
       },
       {
         "id": "D",
@@ -274,7 +274,8 @@
     "setting": "neutral",
     "stem": "An aviation carrier refactors its single-binary reservation engine into dozens of independent microservices communicating over an internal service mesh. Which security risk directly increases when adopting this distributed design?",
     "enemies": [
-      "L30011"
+      "L30011",
+      "T30070"
     ],
     "ref_label": "NIST SP 800-204 Security Strategies for Microservices-based Application Systems — Executive Summary",
     "answers": [
@@ -286,17 +287,17 @@
       {
         "id": "B",
         "text": "Mandatory physical hardware isolation",
-        "rationale": "Microservices typically run on shared container or cloud hosts rather than requiring dedicated physical hardware for every module."
+        "rationale": "Microservices typically run on shared container or cloud hosts without requiring dedicated physical hardware for every module."
       },
       {
         "id": "C",
         "text": "Elimination of network-layer encryption",
-        "rationale": "Service-to-service communication increases reliance on transport encryption rather than eliminating it."
+        "rationale": "Service-to-service communication increases reliance on transport encryption across internal links."
       },
       {
         "id": "D",
         "text": "Expanded application attack surface",
-        "rationale": "Splitting an application into multiple microservices exposes a large attack surface across its distributed interfaces."
+        "rationale": "Splitting a monolithic application into multiple microservices exposes a large attack surface across its distributed interfaces. NIST SP 800-204 highlights this expanded exposure as a primary security concern requiring service-level controls."
       }
     ],
     "key": [
@@ -317,7 +318,7 @@
     "term_id": "T3.1-010",
     "point": "T3.1-010.app",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
     "stem": "A transit reviewer examines layer-2 racks inside an automated rail yard hosting mission-critical interlocks. Using the map shown, which chassis should isolate its emergency shutoff gear onto dedicated standalone equipment?",
     "enemies": [
@@ -422,8 +423,8 @@
           {
             "from": "cd",
             "to": "nd2",
-            "label": "VLAN 90 (shared)",
-            "style": "alert"
+            "label": "VLAN 90",
+            "style": "solid"
           }
         ]
       }
@@ -448,7 +449,7 @@
       {
         "id": "D",
         "text": "Chassis D",
-        "rationale": "Chassis D combines emergency shutoff PLCs and office printers on one switch using only VLANs, whereas safety systems warrant physically separate switches."
+        "rationale": "Chassis D combines emergency shutoff PLCs and office printers on one physical switch separated only by VLANs. NIST SP 800-82 Revision 3 recommends placing high-criticality safety systems on physically separate switching hardware."
       }
     ],
     "key": [
@@ -590,9 +591,9 @@
     "term_id": "T3.1-013",
     "point": "T3.1-013.dis",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "An engineering director weighs community-maintained open-source libraries versus closed commercial packages for an internal payment proxy. What key benefit favors the public-license alternative?",
+    "stem": "A software architect evaluates community-maintained utilities against closed commercial packages for a payment gateway. Which primary security advantage distinguishes the publicly licensed model?",
     "enemies": [
       "L30203"
     ],
@@ -600,33 +601,30 @@
     "answers": [
       {
         "id": "A",
-        "text": "Binary signature validation",
-        "rationale": "Validating compiled signatures confirms publisher origin and release integrity for packaged builds rather than supplying open-source reviewability."
+        "text": "Compiled binary signature checking",
+        "rationale": "Validating release signatures confirms publisher authenticity for packaged builds under either licensing model."
       },
       {
         "id": "B",
-        "text": "Runtime sandbox confinement",
-        "rationale": "Isolating executing processes limits blast radius at runtime regardless of whether the software is distributed as open or proprietary."
+        "text": "Isolated runtime process sandboxing",
+        "rationale": "Confining executing processes limits blast radius at runtime regardless of how the software is licensed."
       },
       {
         "id": "C",
-        "text": "Direct code inspection",
-        "rationale": "Open-source software provides organizations with the ability to examine the source code for flaws or unwanted behavior."
+        "text": "Direct organizational source-code inspection",
+        "rationale": "NIST SP 800-53 CM-10(1) identifies the ability to examine source code as the major advantage of open-source software. Direct inspection lets defenders audit logic for vulnerabilities or hidden behavior before deployment."
       },
       {
         "id": "D",
-        "text": "Third-party SLA enforcement",
-        "rationale": "Contractual service-level agreements govern vendor response timelines for commercial products rather than defining open-source security."
+        "text": "Contractual vendor response guarantees",
+        "rationale": "Service-level agreements define commercial support timelines and are not an inherent property of public-license software."
       }
     ],
     "key": [
       "C"
     ],
     "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Public"
-    ]
+    "logit": null
   },
   {
     "id": "T30008",
@@ -636,9 +634,9 @@
     "term_id": "T3.1-017",
     "point": "T3.1-017.pur",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A facilities manager deploys an uninterruptible power supply in a regional hospital server room to prepare for municipal grid outages. Which operational outcome does this safeguard support when utility electricity fails?",
+    "stem": "A facilities engineer installs an uninterruptible power supply inside a regional hospital server closet before storm season. Which operational safeguard does this hardware provide during a municipal grid outage?",
     "enemies": [
       "L30020"
     ],
@@ -646,23 +644,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Traffic failover to a remote standby site",
-        "rationale": "Redirecting workloads to a distant recovery facility relies on geographic replication and routing rather than local emergency batteries."
+        "text": "Automatic failover to a remote standby facility",
+        "rationale": "Shifting workloads to a distant recovery site depends on wide-area replication and traffic routing."
       },
       {
         "id": "B",
-        "text": "Orderly shutdown or generator transfer",
-        "rationale": "An uninterruptible power supply facilitates an orderly system shutdown or transition to long-term alternate power during a primary power loss."
+        "text": "Orderly system shutdown or transition to backup generators",
+        "rationale": "NIST SP 800-53 PE-11 states that an uninterruptible power supply facilitates an orderly shutdown or transition to long-term alternate power during a primary power loss. Short-term battery bridging prevents sudden storage corruption while generators spin up."
       },
       {
         "id": "C",
-        "text": "Automated fire suppression in server racks",
-        "rationale": "Suppressing flames inside equipment enclosures requires dedicated detection sensors and clean-agent discharge systems rather than battery backup."
+        "text": "Clean-agent fire suppression inside server racks",
+        "rationale": "Extinguishing rack fires requires dedicated thermal detectors and chemical discharge cylinders."
       },
       {
         "id": "D",
-        "text": "Thermal regulation via cold-aisle containment",
-        "rationale": "Controlling intake temperatures depends on HVAC airflow management and aisle barriers rather than emergency battery hardware."
+        "text": "Cold-aisle airflow containment for thermal control",
+        "rationale": "Regulating equipment intake temperatures relies on HVAC cooling and physical aisle barriers."
       }
     ],
     "key": [
@@ -673,6 +671,7 @@
     "key_terms": [
       "Uninterruptible power supply",
       "Operational",
+      "Hardware",
       "Server"
     ]
   },
@@ -858,23 +857,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "It relies on a shared secret key to unlock the original file",
-        "rationale": "Requiring a shared secret key to recover plaintext describes symmetric encryption rather than a keyless digest operation."
+        "text": "It requires a shared secret key to decrypt files",
+        "rationale": "Requiring a shared secret key to recover plaintext characterizes symmetric encryption."
       },
       {
         "id": "B",
-        "text": "It is infeasible to find an input matching a target output",
-        "rationale": "An approved hash function is one-way because finding an input that maps to a pre-specified output is computationally infeasible."
+        "text": "It is computationally infeasible to find an input matching a target digest",
+        "rationale": "An approved cryptographic hash function is one-way, making it computationally infeasible to find an input that maps to a given output. That irreversibility distinguishes integrity verification digests from reversible encryption ciphers."
       },
       {
         "id": "C",
-        "text": "It requires paired public and private keys to transform each block",
-        "rationale": "Using asymmetric key pairs to transform files describes public-key cryptography rather than a one-way digest."
+        "text": "It uses paired public and private keys per block",
+        "rationale": "Using asymmetric key pairs to transform data describes public-key cryptography."
       },
       {
         "id": "D",
-        "text": "It expands plaintext proportionally to the length of the source file",
-        "rationale": "Producing output proportional to input length characterizes ciphers rather than fixed-length digest functions."
+        "text": "It scales output size proportionally with input length",
+        "rationale": "Producing ciphertext proportional to plaintext length characterizes encryption ciphers, while hash digests have fixed length."
       }
     ],
     "key": [
@@ -907,22 +906,22 @@
     "answers": [
       {
         "id": "A",
-        "text": "During post-deployment annual compliance audits",
+        "text": "During annual post-deployment audits",
         "rationale": "Waiting until post-deployment audits leaves active endpoints without governed recovery or retirement procedures."
       },
       {
         "id": "B",
-        "text": "Immediately after the first lost-device incident",
-        "rationale": "Reacting after a device loss risks permanent unavailability and ad-hoc recovery handling."
+        "text": "Right after the first lost-device ticket",
+        "rationale": "Reacting after a device loss risks permanent data unavailability and ad-hoc recovery handling."
       },
       {
         "id": "C",
-        "text": "Prior to deploying storage encryption tools",
-        "rationale": "NIST guidance directs organizations to complete extensive key-management planning before implementing storage encryption technologies."
+        "text": "Prior to implementing storage encryption technologies",
+        "rationale": "NIST guidance directs organizations to complete extensive key-management planning before implementing storage encryption technologies. Establishing generation, escrow, and retirement workflows upfront prevents irreversible data loss across the tablet fleet."
       },
       {
         "id": "D",
-        "text": "Concurrently with endpoint hardware decommissioning",
+        "text": "During endpoint hardware decommissioning",
         "rationale": "Planning only at decommissioning ignores key generation, active operational use, and mid-lifecycle recovery."
       }
     ],
@@ -1074,23 +1073,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Prior written authorization",
-        "rationale": "GDPR Article 28 bars a processor from engaging another processor without prior specific or general written authorization of the controller."
+        "text": "Prior specific or general written authorization",
+        "rationale": "GDPR Article 28 prohibits a processor from engaging another processor without prior specific or general written authorization of the controller. Securing that written approval first ensures the controller retains oversight over every downstream subprocessor."
       },
       {
         "id": "B",
         "text": "Data protection impact assessment",
-        "rationale": "Controllers perform impact assessments for high-risk processing operations rather than issuing them as subcontractor onboarding permission."
+        "rationale": "Controllers conduct impact assessments for high-risk processing operations and do not issue them as subcontractor permission."
       },
       {
         "id": "C",
         "text": "Supervisory authority notification",
-        "rationale": "Notifying the national regulator applies to qualifying personal data breaches rather than routine downstream processor engagement."
+        "rationale": "Notifying the national regulator applies to qualifying personal data breaches during incident response."
       },
       {
         "id": "D",
         "text": "Standard contractual clauses",
-        "rationale": "Standardized transfer clauses safeguard cross-border data exports to third countries rather than granting permission to add a subprocessor."
+        "rationale": "Standardized transfer clauses safeguard cross-border exports to third countries and do not grant subprocessor approval."
       }
     ],
     "key": [
@@ -1202,9 +1201,9 @@
     "term_id": "T3.3-036",
     "point": "T3.3-036.pla",
     "format": "single",
-    "level": 1,
+    "level": 3,
     "setting": "neutral",
-    "stem": "A regional credit union updates its drive retirement standard for decommissioned servers and leased teller workstations. Prior to which lifecycle event must those storage devices undergo sanitization?",
+    "stem": "A regional credit union reviews four scheduled maintenance tickets affecting branch teller servers that store unencrypted customer account ledgers. Under NIST SP 800-53 MP-6, which storage action requires formal media sanitization before it can proceed?",
     "enemies": [
       "L30209",
       "T40010",
@@ -1214,23 +1213,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Initial hardware procurement and intake",
-        "rationale": "Receiving newly purchased drives establishes asset inventory baselines before sensitive operational records have ever been written."
+        "text": "Burning in newly delivered spare solid-state drives",
+        "rationale": "Testing factory-fresh hardware occurs before any sensitive customer or operational data has been written to the media."
       },
       {
         "id": "B",
-        "text": "Routine production backup archiving",
-        "rationale": "Copying active records onto scheduled archives preserves operational continuity without retiring or transferring the underlying drive."
+        "text": "Cloning nightly snapshots to an internal backup vault",
+        "rationale": "Replicating active records inside the organization's own controlled infrastructure keeps the underlying drives in service."
       },
       {
         "id": "C",
-        "text": "Release outside organizational control",
-        "rationale": "NIST SP 800-53 MP-6 requires sanitizing system media prior to disposal, release out of organizational control, or release for reuse."
+        "text": "Shipping a failed array disk to the vendor for warranty swap",
+        "rationale": "Returning a faulty disk to an external hardware vendor releases storage media outside organizational control. NIST SP 800-53 MP-6 mandates sanitizing media prior to disposal, release out of organizational control, or release for reuse to prevent data remanence."
       },
       {
         "id": "D",
-        "text": "Scheduled operating system patching",
-        "rationale": "Applying vendor security updates maintains active hosts in service rather than removing storage media from organizational custody."
+        "text": "Applying controller firmware patches during maintenance",
+        "rationale": "Updating storage controller firmware maintains active production drives without transferring physical custody."
       }
     ],
     "key": [
@@ -1239,7 +1238,9 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Servers"
+      "NIST SP 800-53",
+      "Servers",
+      "Reviews"
     ]
   },
   {
@@ -1615,7 +1616,7 @@
     "format": "place",
     "level": 3,
     "setting": "neutral",
-    "stem": "A municipal utility is assigning packet-analysis probes across four operational zones with differing wiring and uptime rules. Place the appropriate NIST SP 800-94 probe category into each zone slot.",
+    "stem": "A municipal utility assigns packet-analysis probes across four facility links that enforce different cabling and continuity policies. Drag the fitting probe architecture into each facility slot.",
     "enemies": [
       "L30026",
       "T30022"
@@ -1624,11 +1625,11 @@
     "slots": [
       {
         "id": "1",
-        "text": "Maritime port telemetry link where a hardware tap splits a duplicate frame stream to an analyzer without touching the live wire path"
+        "text": "Maritime port telemetry link where a physical hardware splitter copies live frames to an off-path analyzer without touching the wire forwarding path"
       },
       {
         "id": "2",
-        "text": "Retail payment gateway where all checkout traffic is wired through a fail-open inspection appliance before entering the cardholder zone"
+        "text": "Retail payment gateway where all checkout traffic passes through a fail-open inspection appliance before entering the cardholder zone"
       },
       {
         "id": "3",
@@ -1636,37 +1637,46 @@
       },
       {
         "id": "4",
-        "text": "University research ingress link where every packet between the external router and campus core must traverse the inspection sensor"
+        "text": "University research ingress link where every packet between the external router and campus core must traverse an active blocking sensor"
       }
     ],
     "tokens": [
       {
         "id": "A",
-        "text": "Inline sensor"
+        "text": "Dedicated inline blocking sensor"
       },
       {
         "id": "B",
-        "text": "Passive sensor"
+        "text": "Passive sensor on hardware network TAP"
+      },
+      {
+        "id": "C",
+        "text": "Inline sensor with fail-open bypass"
+      },
+      {
+        "id": "D",
+        "text": "Passive sensor on switch SPAN port"
+      },
+      {
+        "id": "E",
+        "text": "Host-based log forwarding agent"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
       "1": "B",
-      "2": "A",
-      "3": "B",
+      "2": "C",
+      "3": "D",
       "4": "A"
     },
     "rationales": {
-      "1": "Splitting a duplicate frame stream via a tap so the analyzer inspects a copy of actual network traffic requires a passive sensor.",
-      "2": "Wiring all checkout traffic through the inspection appliance so monitored packets must pass through it requires an inline sensor.",
-      "3": "Using port mirroring to feed copied traffic to an off-path collector without entering the forwarding path requires a passive sensor.",
-      "4": "Requiring every packet between the external router and campus core to traverse the sensor defines an inline sensor."
+      "1": "Splitting a duplicate frame stream through a hardware tap delivers a copy of actual network traffic to an off-path passive sensor. This physical tap placement avoids introducing latency or a failure point into the maritime telemetry wire path.",
+      "2": "Wiring checkout traffic through an inspection appliance places the sensor inline so all monitored packets pass through it. The fail-open bypass mechanism keeps retail transactions moving if the appliance experiences a hardware fault.",
+      "3": "Configuring switch port mirroring sends copied frames to an off-path passive collector without entering the forwarding path. NIST SP 800-94 classifies this SPAN-fed monitoring as passive because it inspects a traffic copy.",
+      "4": "Requiring every packet between the external router and campus core to traverse the device defines a dedicated inline sensor. Inline placement lets the appliance actively inspect and drop malicious flows before they reach internal hosts."
     },
     "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Operational"
-    ]
+    "logit": null
   },
   {
     "id": "T30024",
@@ -1978,29 +1988,30 @@
     "setting": "neutral",
     "stem": "A cloud platform architect isolates twelve internal analytics databases from an untrusted partner transit link. Budget constraints prohibit dedicating intensive hardening effort across all twelve database nodes, while compliance requires funneling inbound partner sessions through a single externally reachable entry point. Which perimeter design component best meets these competing constraints?",
     "enemies": [
-      "L30205"
+      "L30205",
+      "T30064"
     ],
     "ref_label": "RFC 4949, Internet Security Glossary, Version 2 — bastion host",
     "answers": [
       {
         "id": "A",
         "text": "Web application firewall",
-        "rationale": "Filtering HTTP application payloads inspects web requests rather than serving as the single strongly hardened gateway host for general external access."
+        "rationale": "Filtering HTTP payloads inspects web traffic and does not act as the sole strongly hardened general-access perimeter host."
       },
       {
         "id": "B",
-        "text": "Bastion host",
-        "rationale": "RFC 4949 defines a bastion host as the single exposed perimeter node so only that one host can be directly attacked and needs very strong protection."
+        "text": "Dedicated hardened bastion host",
+        "rationale": "RFC 4949 defines a bastion host as the single exposed perimeter node so only that one host can be directly attacked. Concentrating external reachability there allows teams to focus intensive hardening on one gateway instead of twelve databases."
       },
       {
         "id": "C",
         "text": "Network load balancer",
-        "rationale": "Distributing inbound sessions across a pool of servers optimizes availability rather than concentrating external reachability onto one hardened host."
+        "rationale": "Distributing inbound sessions across a server pool optimizes availability without isolating databases behind one hardened gateway."
       },
       {
         "id": "D",
         "text": "Intrusion detection sensor",
-        "rationale": "Passively analyzing copied network traffic generates security alerts rather than acting as the sole externally exposed perimeter gateway."
+        "rationale": "Passively analyzing copied network traffic generates alerts and does not serve as the sole externally exposed perimeter gateway."
       }
     ],
     "key": [
@@ -2024,7 +2035,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "A hospital security specialist selects packet-encapsulation settings for four clinical VPN connections with different routing and address-translation layouts. Pair each clinic connection with the suitable Encapsulating Security Payload option.",
+    "stem": "A hospital security specialist selects packet-encapsulation settings for four clinical VPN connections with different routing and address-translation layouts. Pair each clinic connection with the suitable NIST SP 800-77 Revision 1 encapsulation profile.",
     "enemies": [
       "L30048"
     ],
@@ -2050,25 +2061,37 @@
     "right": [
       {
         "id": "A",
-        "text": "ESP transport mode"
+        "text": "ESP transport mode (data-center host-to-host low overhead)"
       },
       {
         "id": "B",
-        "text": "ESP tunnel mode"
+        "text": "ESP tunnel mode (site-to-site gateway traversing NAT)"
+      },
+      {
+        "id": "C",
+        "text": "ESP tunnel mode (remote-access client full header encryption)"
+      },
+      {
+        "id": "D",
+        "text": "ESP transport mode (local VM-to-VM keeping original header)"
+      },
+      {
+        "id": "E",
+        "text": "Unencrypted GRE tunnel (routing encapsulation only)"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
       "1": "B",
       "2": "A",
-      "3": "B",
-      "4": "A"
+      "3": "C",
+      "4": "D"
     },
     "rationales": {
-      "1": "NIST SP 800-77 Revision 1 specifies ESP tunnel mode for gateway-to-gateway deployments and requires it whenever IPsec traffic traverses a NAT.",
-      "2": "NIST SP 800-77 Revision 1 notes that ESP transport mode suits host-to-host data-center deployments without NAT and has lower header overhead.",
-      "3": "NIST SP 800-77 Revision 1 designates ESP tunnel mode for remote access VPNs and notes that it encrypts and protects both the data and original IP header.",
-      "4": "NIST SP 800-77 Revision 1 states that ESP transport mode fits host-to-host local virtual machine deployments and uses the original IP header."
+      "1": "NIST SP 800-77 Revision 1 designates ESP tunnel mode for gateway-to-gateway clinic links crossing external carriers. Tunnel mode is specifically required whenever IPsec traffic traverses a NAT boundary.",
+      "2": "NIST SP 800-77 Revision 1 recommends ESP transport mode for host-to-host data-center transfers where no NAT exists. Omitting a new outer IP header reduces packet overhead to satisfy tight bandwidth budgets.",
+      "3": "NIST SP 800-77 Revision 1 specifies ESP tunnel mode for remote-access VPN clients operating over untrusted networks. Encapsulating the packet encrypts both the clinical payload and the original IP header.",
+      "4": "NIST SP 800-77 Revision 1 notes that ESP transport mode fits host-to-host virtual-machine links on a local subnet. It encrypts the payload directly while preserving the original IP header for internal delivery."
     },
     "hardness": null,
     "logit": null,
@@ -2325,7 +2348,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "An internal audit team documents four access-control safeguards across procurement, software release, and server administration teams. Match each operational safeguard to the NIST SP 800-12 Revision 1 principle it implements.",
+    "stem": "An internal audit team documents four access-control safeguards across procurement, software release, backup operations, and server administration teams. Match each operational safeguard to the specific access-control design pattern it enforces.",
     "enemies": [
       "L30058",
       "L30060",
@@ -2335,7 +2358,7 @@
     "left": [
       {
         "id": "1",
-        "text": "A code repository requires one developer to submit a pull request and an independent maintainer to merge it so no single insider can push unreviewed code alone"
+        "text": "A code repository requires one developer to submit a pull request and an independent maintainer to approve and merge it before production deployment"
       },
       {
         "id": "2",
@@ -2343,7 +2366,7 @@
       },
       {
         "id": "3",
-        "text": "A procurement system splits vendor onboarding and invoice disbursement across two distinct roles to prevent fraudulent payouts without collusion"
+        "text": "A procurement system splits vendor onboarding and invoice disbursement across two distinct finance roles to prevent fraudulent payouts without collusion"
       },
       {
         "id": "4",
@@ -2353,25 +2376,37 @@
     "right": [
       {
         "id": "A",
-        "text": "Least privilege"
+        "text": "Least privilege for non-interactive service accounts"
       },
       {
         "id": "B",
-        "text": "Separation of duties"
+        "text": "Separation of duties across financial workflows"
+      },
+      {
+        "id": "C",
+        "text": "Dual-person review for code promotion"
+      },
+      {
+        "id": "D",
+        "text": "Role-scoped administrative privilege minimization"
+      },
+      {
+        "id": "E",
+        "text": "Discretionary owner-managed file sharing"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
-      "1": "B",
+      "1": "C",
       "2": "A",
       "3": "B",
-      "4": "A"
+      "4": "D"
     },
     "rationales": {
-      "1": "Requiring two independent people to submit and merge code reduces malevolent activity without collusion, which defines separation of duties.",
-      "2": "Limiting a backup process strictly to read-only access on one directory needed for its assigned task implements least privilege.",
-      "3": "Splitting vendor onboarding and disbursement across distinct roles prevents single-user fraud without collusion, implementing separation of duties.",
-      "4": "Restricting help-desk rights exclusively to the workstation tasks assigned to that role exemplifies least privilege."
+      "1": "Requiring an independent maintainer to review and merge a developer's pull request enforces two-person separation on code promotion. This prevents any single insider from pushing unreviewed changes into production without collusion.",
+      "2": "Restricting the backup daemon to read-only access on one archive directory applies least privilege to a non-interactive process. Removing shell and configuration permissions limits blast radius if the service account is compromised.",
+      "3": "Splitting vendor onboarding and invoice disbursement across separate finance roles enforces separation of duties on high-risk transactions. NIST SP 800-12 Revision 1 notes that dividing critical functions reduces malevolent activity without collusion.",
+      "4": "Limiting help-desk privileges strictly to regional workstation password resets implements role-scoped least privilege. Blocking domain schema and server admin rights ensures the analyst holds only permissions needed for assigned tasks."
     },
     "hardness": null,
     "logit": null,
@@ -2607,9 +2642,9 @@
     "term_id": "T3.2-003",
     "point": "T3.2-003.pur",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "What primary risk-management benefit does NIST SP 800-53 SA-15(5) ascribe to stripping extraneous packages and disabling idle ports on a system?",
+    "stem": "Before promoting an internet-facing billing container image to production, a DevSecOps engineer strips debugging compilers, removes unused administrative endpoints, and disables dormant network listeners. From a risk-management standpoint, which security outcome does this hardening step directly achieve?",
     "enemies": [
       "L30029",
       "L30031",
@@ -2619,23 +2654,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "It ensures continuous uptime when redundant power modules fail",
-        "rationale": "Hardware redundancy sustains availability during component outages rather than limiting exploitable software exposure."
+        "text": "It preserves service uptime during dual power-module failures",
+        "rationale": "Hardware power redundancy sustains facility availability during electrical faults and does not alter exposed software components."
       },
       {
         "id": "B",
-        "text": "It proves packet authenticity across untrusted internet transit hops",
-        "rationale": "Cryptographic authentication protects transit integrity rather than reducing the count of reachable system weaknesses."
+        "text": "It verifies packet authenticity across untrusted internet hops",
+        "rationale": "Cryptographic transport authentication protects data in transit and does not remove reachable software interfaces."
       },
       {
         "id": "C",
-        "text": "It gives attackers less opportunity to exploit system weaknesses",
-        "rationale": "NIST SP 800-53 SA-15(5) defines attack surface reduction as reducing organizational risk by giving attackers less opportunity to exploit weaknesses or deficiencies."
+        "text": "It curbs exposure by giving adversaries fewer exploitable entry points",
+        "rationale": "Removing unnecessary compilers, endpoints, and listeners shrinks the container's attack surface prior to release. NIST SP 800-53 SA-15(5) defines attack surface reduction as reducing organizational risk by giving attackers less opportunity to exploit weaknesses or deficiencies."
       },
       {
         "id": "D",
-        "text": "It accelerates forensic timeline reconstruction after an intrusion",
-        "rationale": "Centralized time-synchronized logging supports incident investigation rather than serving as the core goal of attack surface reduction."
+        "text": "It guarantees complete forensic timeline reconstruction after compromise",
+        "rationale": "Post-incident timeline reconstruction relies on centralized, time-synchronized logging and audit retention."
       }
     ],
     "key": [
@@ -2644,7 +2679,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "NIST SP 800-53"
+      "Hardening",
+      "Network"
     ]
   },
   {
@@ -2655,9 +2691,9 @@
     "term_id": "T3.2-004",
     "point": "T3.2-004.pur",
     "format": "single",
-    "level": 1,
+    "level": 3,
     "setting": "neutral",
-    "stem": "A cloud service provider runs two distinct operating systems across paired DNS resolvers following NIST SP 800-53 SC-29. Which resilience objective does this platform diversity primarily serve?",
+    "stem": "After a zero-day kernel defect crashes every identical recursive DNS resolver in a regional cluster simultaneously, a resilience architect redesigns each active-active pair to run two distinct operating systems and resolver daemons. Which architectural failure class does this heterogeneous design specifically counter?",
     "enemies": [
       "L30032"
     ],
@@ -2665,23 +2701,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Mitigating common mode failures",
-        "rationale": "NIST SP 800-53 SC-29 explains that technology heterogeneity reduces single-technology exploit impact and protects against common mode failures."
+        "text": "Common mode failures across uniform technology stacks",
+        "rationale": "Running distinct operating systems and resolver software prevents a single-platform defect or exploit from taking down every node at once. NIST SP 800-53 SC-29 explicitly notes that technology diversity reduces single-technology exploit impact and protects against common mode failures."
       },
       {
         "id": "B",
-        "text": "Minimizing wide-area latency spikes",
-        "rationale": "Reducing transit delay relies on edge caching or anycast routing rather than running distinct operating systems on paired resolvers."
+        "text": "Transcontinental latency spikes on long-haul routes",
+        "rationale": "Lowering geographic query delay depends on edge caching or anycast routing across regional points of presence."
       },
       {
         "id": "C",
-        "text": "Simplifying golden-image configuration",
-        "rationale": "Maintaining a single uniform baseline reduces administrative variation whereas deploying heterogeneous platforms intentionally increases stack diversity."
+        "text": "Configuration drift across golden-image baselines",
+        "rationale": "Maintaining a single uniform image simplifies configuration management, while heterogeneous stacks intentionally introduce platform diversity."
       },
       {
         "id": "D",
-        "text": "Balancing concurrent session throughput",
-        "rationale": "Distributing query volume evenly across nodes is a load-balancing function rather than the security rationale for heterogeneous platforms."
+        "text": "Uneven query distribution during peak traffic bursts",
+        "rationale": "Spreading concurrent client requests evenly across backend nodes is handled by load balancing."
       }
     ],
     "key": [
@@ -2690,11 +2726,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "NIST SP 800-53",
       "DNS",
       "Resilience",
-      "Diversity",
-      "Service"
+      "Zero-day",
+      "Active"
     ]
   },
   {
@@ -2705,33 +2740,34 @@
     "term_id": "T3.2-010-M01",
     "point": "T3.2-010-M01.pur",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A systems administrator enables Secure Shell on branch Linux servers to harden administrative console logins over an untrusted LAN. Which core guarantee is delivered by this protocol's lower layer?",
+    "stem": "A network engineer migrates branch router and Linux server administration off plaintext telnet onto Secure Shell across a shared colocation transit segment where an on-path adversary can sniff or spoof traffic. Which built-in protection does the SSH transport layer itself deliver to counter server impersonation before user credentials are sent?",
     "enemies": [
-      "L30042"
+      "L30042",
+      "T30066"
     ],
     "ref_label": "RFC 4253 The Secure Shell (SSH) Transport Layer Protocol — Section 1 Introduction",
     "answers": [
       {
         "id": "A",
-        "text": "Certificate revocation publishing",
-        "rationale": "Distributing revoked certificate lists is a PKI certificate authority service rather than a function of the SSH transport layer."
+        "text": "Automated certificate revocation list publishing",
+        "rationale": "Publishing revoked certificate status is a public-key infrastructure authority function outside the SSH transport layer."
       },
       {
         "id": "B",
-        "text": "Cryptographic host authentication",
-        "rationale": "RFC 4253 specifies that the SSH transport layer provides strong encryption, cryptographic host authentication, and integrity protection."
+        "text": "Cryptographic host authentication and packet integrity",
+        "rationale": "RFC 4253 specifies that the SSH transport layer provides strong encryption, cryptographic host authentication, and integrity protection. Verifying the server's host key before login prevents on-path impersonation over the untrusted transit segment."
       },
       {
         "id": "C",
-        "text": "Endpoint malware signature inspection",
-        "rationale": "Scanning host files against threat indicators is performed by endpoint protection agents rather than the SSH transport protocol."
+        "text": "Real-time endpoint malware signature inspection",
+        "rationale": "Scanning host binaries against malicious indicators is performed by endpoint protection agents."
       },
       {
         "id": "D",
-        "text": "Role-based directory federation",
-        "rationale": "Propagating enterprise identity assertions across domains is an IAM federation service rather than an SSH transport-layer guarantee."
+        "text": "Cross-domain identity federation token issuance",
+        "rationale": "Issuing federated identity assertions across enterprise domains is handled by directory and SSO services."
       }
     ],
     "key": [
@@ -2740,8 +2776,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "LAN",
-      "Servers"
+      "SSH",
+      "Impersonation",
+      "On-path",
+      "Network",
+      "Server",
+      "User"
     ]
   },
   {
@@ -3433,12 +3473,6 @@
             "label": "App D (MTBF 810h)",
             "value": "RTO 45m/MTTR 62m | RPO 15m/Loss 9m"
           }
-        ],
-        "panels": [
-          {
-            "title": "Targets vs Observed",
-            "body": "Compare MTTR to RTO and Data Loss to RPO"
-          }
         ]
       }
     },
@@ -3447,7 +3481,7 @@
       {
         "id": "A",
         "text": "App A",
-        "rationale": "Its observed restoration time of 30 minutes met the 45-minute RTO, whereas its 18-minute data loss exceeded the 10-minute RPO."
+        "rationale": "Its observed restoration time of 30 minutes met the 45-minute RTO, while its 18-minute data loss exceeded the 10-minute RPO."
       },
       {
         "id": "B",
@@ -3462,7 +3496,7 @@
       {
         "id": "D",
         "text": "App D",
-        "rationale": "Its 9-minute data loss stayed within the 15-minute RPO ceiling, while its 62-minute MTTR exceeded the 45-minute RTO target."
+        "rationale": "Its 9-minute observed data loss stayed within the 15-minute RPO ceiling, satisfying the permissible data-loss requirement. However, its 62-minute MTTR exceeded the 45-minute RTO commitment, leaving restoration time out of compliance."
       }
     ],
     "key": [
@@ -3789,9 +3823,9 @@
     "term_id": "T3.4-029",
     "point": "T3.4-029.dis",
     "format": "single",
-    "level": 1,
+    "level": 3,
     "setting": "neutral",
-    "stem": "A disaster recovery architect separates the recovery point objective from maximum tolerable downtime calculations. What operational exposure does the recovery point objective measure instead?",
+    "stem": "During a business impact analysis for a regional logistics hub, a junior planner adds the 15-minute database replication interval directly into the 6-hour maximum tolerable downtime calculation alongside the 4-hour recovery time objective. Why must the architect exclude the recovery point objective from that downtime sum?",
     "enemies": [
       "L30174"
     ],
@@ -3799,23 +3833,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Total outage window a mission process can endure",
-        "rationale": "Total allowable outage duration defines maximum tolerable downtime rather than the separate data-loss metric."
+        "text": "It measures total outage duration a mission can endure",
+        "rationale": "Total acceptable service outage duration defines maximum tolerable downtime and is already represented by the 6-hour ceiling."
       },
       {
         "id": "B",
-        "text": "Amount of data loss a business process can bear",
-        "rationale": "Unlike RTO, RPO is excluded from MTD and reflects how much data loss a mission or business process can tolerate."
+        "text": "It quantifies acceptable data loss separately from outage time",
+        "rationale": "NIST SP 800-34 Revision 1 states that unlike RTO, RPO is not considered part of maximum tolerable downtime. Instead, RPO expresses how much data loss a business process can bear, governing backup or replication frequency."
       },
       {
         "id": "C",
-        "text": "Average interval between unexpected host faults",
-        "rationale": "The mean interval between failures describes MTBF reliability rather than permissible data loss."
+        "text": "It tracks average elapsed intervals between hardware faults",
+        "rationale": "The mean elapsed interval between consecutive failures describes MTBF reliability metrics."
       },
       {
         "id": "D",
-        "text": "Elapsed duration required to repair failed nodes",
-        "rationale": "Average component repair duration corresponds to MTTR rather than acceptable transaction or record loss."
+        "text": "It records average hands-on time needed to repair nodes",
+        "rationale": "Average component repair duration corresponds to MTTR maintenance tracking."
       }
     ],
     "key": [
@@ -3826,9 +3860,547 @@
     "key_terms": [
       "Maximum Tolerable Downtime",
       "Recovery point objective",
-      "Disaster recovery",
-      "Operational",
-      "Downtime"
+      "Business impact analysis",
+      "Recovery time objective",
+      "Impact analysis",
+      "Replication"
+    ]
+  },
+  {
+    "id": "T30063",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-021-M02",
+    "point": "T3.2-021-M02.def",
+    "format": "order",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A perimeter engineer audits the nftables input chain shown in the exhibit and discovers two defects: the chain uses a fail-open accept policy, and an unrestricted SSH allow rule shadows the block against 198.51.100.0/24. Order the four corrected input-chain elements from first evaluated to last evaluated so authorized sessions work, 198.51.100.0/24 is blocked on port 22, and unmatched traffic fails securely.",
+    "enemies": [
+      "L30074"
+    ],
+    "exhibit": {
+      "kind": "config",
+      "alt": "nftables inet filter input chain with policy accept and an unconditional tcp dport 22 accept rule placed before the 198.51.100.0/24 tcp dport 22 drop rule, shadowing the block.",
+      "text": "$ nft list ruleset\ntable inet filter {\n  chain input {\n    type filter hook input priority filter; policy accept;\n    ct state established,related accept\n    tcp dport 22 accept\n    ip saddr 198.51.100.0/24 tcp dport 22 drop\n    tcp dport 443 accept\n  }\n}"
+    },
+    "ref_label": "NIST SP 800-53 Rev. 5 — SC-7(18) Boundary Protection | Fail Secure",
+    "steps": [
+      {
+        "id": "S1",
+        "text": "ip saddr 198.51.100.0/24 tcp dport 22 drop"
+      },
+      {
+        "id": "S2",
+        "text": "Default chain verdict: policy drop"
+      },
+      {
+        "id": "S3",
+        "text": "ct state established,related accept"
+      },
+      {
+        "id": "S4",
+        "text": "tcp dport { 22, 443 } accept"
+      }
+    ],
+    "key": [
+      "S3",
+      "S1",
+      "S4",
+      "S2"
+    ],
+    "rationales": {
+      "S3": "Evaluating stateful return traffic first permits established and related connections without repeatedly scanning lower rules. Placing connection-tracking acceptance at the top preserves active sessions before new-connection filters run.",
+      "S1": "Placing the specific SSH drop rule for 198.51.100.0/24 ahead of broader service allows prevents first-match shadowing. Packets from the blocked subnet are discarded immediately before reaching any general port-22 acceptance rule.",
+      "S4": "Permitting authorized TCP ports 22 and 443 after explicit source blocks allows legitimate administration and web traffic from non-blocked sources. Evaluating this rule below the subnet drop guarantees blocked hosts never match it.",
+      "S2": "Enforcing a default drop policy at the end of the chain ensures unmatched traffic fails securely. Under NIST SP 800-53 SC-7(18), boundary protection must prevent systems from entering unsecure states when traffic is not explicitly authorized."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "SSH",
+      "Fail-open"
+    ]
+  },
+  {
+    "id": "T30064",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-010-M04",
+    "point": "T3.2-010-M04.def",
+    "format": "place",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A perimeter engineer verifies the iptables INPUT table on a hardened perimeter jump server. Note that the first ACCEPT entry is scoped to the local loopback interface (omitted by -n without -v). Place the resulting firewall disposition into each inbound traffic scenario slot.",
+    "enemies": [
+      "L30046",
+      "T30030"
+    ],
+    "exhibit": {
+      "kind": "table",
+      "alt": "iptables -L INPUT -n table showing policy DROP, ACCEPT for RELATED,ESTABLISHED, ACCEPT for TCP dpt:22 restricted to 192.0.2.0/24, and ACCEPT for TCP dpt:443 from 0.0.0.0/0.",
+      "text": "$ iptables -L INPUT -n\nChain INPUT (policy DROP)\ntarget  prot opt source  destination\nACCEPT  0  --  0.0.0.0/0  0.0.0.0/0\nACCEPT  0  --  0.0.0.0/0  0.0.0.0/0  ctstate RELATED,ESTABLISHED\nACCEPT  6  --  192.0.2.0/24  0.0.0.0/0  tcp dpt:22\nACCEPT  6  --  0.0.0.0/0  0.0.0.0/0  tcp dpt:443"
+    },
+    "ref_label": "NIST CSRC Glossary: bastion host (source CNSSI 4009-2022) — Glossary entry",
+    "slots": [
+      {
+        "id": "1",
+        "text": "New SSH connection to TCP port 22 originating from management jump host 192.0.2.44"
+      },
+      {
+        "id": "2",
+        "text": "New SSH connection to TCP port 22 originating from external address 203.0.113.19"
+      },
+      {
+        "id": "3",
+        "text": "Return packets arriving on an active outbound package-update session initiated by the host"
+      },
+      {
+        "id": "4",
+        "text": "New HTTPS request to TCP port 443 originating from external client 198.51.100.77"
+      }
+    ],
+    "tokens": [
+      {
+        "id": "A",
+        "text": "Permitted by the stateful RELATED,ESTABLISHED rule"
+      },
+      {
+        "id": "B",
+        "text": "Permitted by the management-subnet SSH rule"
+      },
+      {
+        "id": "C",
+        "text": "Dropped silently by the default INPUT policy"
+      },
+      {
+        "id": "D",
+        "text": "Permitted by the unrestricted HTTPS port 443 rule"
+      },
+      {
+        "id": "E",
+        "text": "Rejected with an ICMP administratively prohibited message"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "B",
+      "2": "C",
+      "3": "A",
+      "4": "D"
+    },
+    "rationales": {
+      "1": "Source 192.0.2.44 falls inside the 192.0.2.0/24 CIDR range authorized for TCP destination port 22. Restricting remote administration to a management subnet hardens the perimeter server against internet-wide SSH scanning.",
+      "2": "Source 203.0.113.19 does not match the 192.0.2.0/24 SSH rule or any other INPUT entry. Because the INPUT chain enforces policy DROP, unsolicited external SSH attempts are silently discarded.",
+      "3": "Return packets belonging to an already-initiated outbound session match the ctstate RELATED,ESTABLISHED rule. Stateful tracking lets the perimeter server receive replies to its own connections without opening static inbound ports.",
+      "4": "The final rule permits TCP destination port 443 from 0.0.0.0/0, matching external HTTPS requests from 198.51.100.77. Exposing only the required public web service keeps the server's external surface minimal."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Server",
+      "Local"
+    ]
+  },
+  {
+    "id": "T30065",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-021-M01",
+    "point": "T3.2-021-M01.def",
+    "format": "place",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A database security engineer inspects the iptables -S INPUT output on a Linux PostgreSQL host after a compliance scan flags an exposed database port. Place the accurate technical finding or remediation action into each audit slot.",
+    "enemies": [
+      "L30073"
+    ],
+    "exhibit": {
+      "kind": "config",
+      "alt": "iptables -S INPUT output showing an unrestricted TCP dport 5432 ACCEPT rule placed ahead of a 198.51.100.0/24 TCP dport 5432 DROP rule.",
+      "text": "$ iptables -S INPUT\n-P INPUT DROP\n-A INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT\n-A INPUT -p tcp -m tcp --dport 5432 -j ACCEPT\n-A INPUT -s 198.51.100.0/24 -p tcp -m tcp --dport 5432 -j DROP"
+    },
+    "ref_label": "CWE-636 Not Failing Securely (Failing Open) — Description",
+    "slots": [
+      {
+        "id": "1",
+        "text": "Actual disposition of new TCP port 5432 packets arriving from 198.51.100.25 under the current ruleset"
+      },
+      {
+        "id": "2",
+        "text": "Rule-ordering fix required so 198.51.100.0/24 is blocked from PostgreSQL without breaking other rules"
+      },
+      {
+        "id": "3",
+        "text": "Disposition of unsolicited inbound TCP port 22 traffic under the -P INPUT DROP policy"
+      },
+      {
+        "id": "4",
+        "text": "Function of the conntrack --ctstate RELATED,ESTABLISHED rule at the top of the chain"
+      }
+    ],
+    "tokens": [
+      {
+        "id": "A",
+        "text": "Allows return packets for already-established host sessions"
+      },
+      {
+        "id": "B",
+        "text": "Accepted because the broad port 5432 rule shadows the DROP rule"
+      },
+      {
+        "id": "C",
+        "text": "Silently discarded because no rule permits port 22"
+      },
+      {
+        "id": "D",
+        "text": "Insert the 198.51.100.0/24 DROP rule above the port 5432 ACCEPT rule"
+      },
+      {
+        "id": "E",
+        "text": "Switch the chain default policy from DROP to ACCEPT"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "B",
+      "2": "D",
+      "3": "C",
+      "4": "A"
+    },
+    "rationales": {
+      "1": "iptables evaluates rules sequentially on a first-match basis, so the unrestricted TCP 5432 ACCEPT rule matches 198.51.100.25 before the DROP rule is ever reached. Leaving an unintended open path mirrors a fail-open exposure under CWE-636.",
+      "2": "Placing the specific 198.51.100.0/24 DROP rule ahead of the general port 5432 ACCEPT rule eliminates rule shadowing. Traffic from the untrusted subnet is dropped first while remaining authorized database clients still match the lower allow rule.",
+      "3": "Because no rule in the INPUT chain authorizes TCP port 22, packets reach the end of the chain and hit -P INPUT DROP. Unmatched traffic is silently discarded, preserving fail-closed behavior.",
+      "4": "The conntrack rule permits return packets belonging to established or related connections initiated by the server. Placing it at the top maintains stateful network operations under a default-DROP policy."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Remediation",
+      "Compliance",
+      "Database",
+      "Audit"
+    ]
+  },
+  {
+    "id": "T30066",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-010-M01",
+    "point": "T3.2-010-M01.def",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A Linux systems engineer reviews effective sshd -T directives on a hardened remote-administration server. Match each SSH daemon directive from the exhibit to the primary security risk it mitigates.",
+    "enemies": [
+      "L30041",
+      "T30044"
+    ],
+    "exhibit": {
+      "kind": "config",
+      "alt": "Effective sshd -T output showing permitrootlogin no, passwordauthentication no, allowgroups ops, clientaliveinterval 300, clientalivecountmax 2, maxauthtries 3, and allowagentforwarding no.",
+      "text": "$ sshd -T -f /etc/ssh/sshd_config  # selected settings\nmaxauthtries 3\nclientaliveinterval 300\nclientalivecountmax 2\npermitrootlogin no\npasswordauthentication no\nallowagentforwarding no\nallowgroups ops"
+    },
+    "ref_label": "RFC 4251 The Secure Shell (SSH) Protocol Architecture — Section 1 Introduction",
+    "left": [
+      {
+        "id": "1",
+        "text": "permitrootlogin no"
+      },
+      {
+        "id": "2",
+        "text": "passwordauthentication no"
+      },
+      {
+        "id": "3",
+        "text": "allowagentforwarding no"
+      },
+      {
+        "id": "4",
+        "text": "clientaliveinterval 300 with clientalivecountmax 2"
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Prevents credential-stuffing and password brute-force logins"
+      },
+      {
+        "id": "B",
+        "text": "Blocks direct remote authentication into the superuser account"
+      },
+      {
+        "id": "C",
+        "text": "Disconnects unresponsive or abandoned remote sessions after timeout"
+      },
+      {
+        "id": "D",
+        "text": "Stops attackers on a compromised jump host from hijacking forwarded key sockets"
+      },
+      {
+        "id": "E",
+        "text": "Restricts daemon socket binding exclusively to the loopback interface"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "B",
+      "2": "A",
+      "3": "D",
+      "4": "C"
+    },
+    "rationales": {
+      "1": "Disabling direct root login forces administrators to authenticate as named non-privileged accounts before elevating. This improves individual accountability and blocks automated attacks targeting the predictable root username.",
+      "2": "Turning off password authentication requires asymmetric key-based or certificate login over SSH. Eliminating interactive passwords removes the surface for remote password spraying and brute-force guessing.",
+      "3": "Disabling SSH agent forwarding prevents the server from exposing a local authentication-agent socket for downstream hops. If an intermediate host is compromised, an attacker cannot abuse that socket to authenticate laterally.",
+      "4": "Sending keepalive probes every 300 seconds and disconnecting after two missed responses automatically terminates dead or idle sessions. Enforcing session timeouts limits exposure from unattended administrative terminals."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "SSH",
+      "Reviews",
+      "Server"
+    ]
+  },
+  {
+    "id": "T30067",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.1",
+    "term_id": "T3.1-009",
+    "point": "T3.1-009.def",
+    "format": "place",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A network architect verifies dual-homed interface addressing and routing isolation on a Linux gateway separating corporate transit (eth0) from a segmented OT management subnet (eth1). Place the exact forwarding path into each destination slot based on the exhibit.",
+    "enemies": [
+      "L30012"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "ip -br addr and ip route output showing eth0 on 10.20.10.5/24 with default gateway 10.20.10.1 and eth1 on 10.20.99.5/24 with a static route to 192.168.50.0/24 via 10.20.99.1.",
+      "text": "$ ip -br addr\nlo  UNKNOWN  127.0.0.1/8 ::1/128\neth0  UP  10.20.10.5/24\neth1  UP  10.20.99.5/24\n$ ip route\ndefault via 10.20.10.1 dev eth0\n10.20.10.0/24 dev eth0 proto kernel scope link src 10.20.10.5\n10.20.99.0/24 dev eth1 proto kernel scope link src 10.20.99.5\n192.168.50.0/24 via 10.20.99.1 dev eth1"
+    },
+    "ref_label": "NIST SP 800-82 Rev. 3 Guide to Operational Technology (OT) Security — Section 5 (OT cybersecurity architecture, network architecture practices)",
+    "slots": [
+      {
+        "id": "1",
+        "text": "Packets destined for segmented OT controller 192.168.50.40"
+      },
+      {
+        "id": "2",
+        "text": "Packets destined for external patch repository 203.0.113.10"
+      },
+      {
+        "id": "3",
+        "text": "Packets destined for peer jump host 10.20.99.22 on the management segment"
+      },
+      {
+        "id": "4",
+        "text": "Packets destined for local monitoring agent 127.0.0.1"
+      }
+    ],
+    "tokens": [
+      {
+        "id": "A",
+        "text": "Forwarded out eth0 via default gateway 10.20.10.1"
+      },
+      {
+        "id": "B",
+        "text": "Forwarded out eth1 via static next hop 10.20.99.1"
+      },
+      {
+        "id": "C",
+        "text": "Delivered directly on eth1 using link-scope routing"
+      },
+      {
+        "id": "D",
+        "text": "Handled internally on loopback interface lo"
+      },
+      {
+        "id": "E",
+        "text": "Dropped with network-unreachable error due to missing route"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "B",
+      "2": "A",
+      "3": "C",
+      "4": "D"
+    },
+    "rationales": {
+      "1": "The routing table contains an explicit /24 static route for 192.168.50.0/24 via 10.20.99.1 out eth1. Longest-prefix matching directs segmented OT controller traffic through the dedicated eth1 boundary instead of the corporate default route.",
+      "2": "Destination 203.0.113.10 matches no connected or static prefix, so the kernel selects the default route via 10.20.10.1 on eth0. Keeping general external egress on eth0 separates corporate transit from internal OT management.",
+      "3": "Address 10.20.99.22 lies inside the directly connected 10.20.99.0/24 kernel link route on eth1. The host delivers frames directly across that local segment without traversing an intermediate router hop.",
+      "4": "Address 127.0.0.1 belongs to the 127.0.0.1/8 prefix bound to loopback interface lo. Traffic to local sockets never leaves the host or crosses either physical network segment."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "OT",
+      "Network"
+    ]
+  },
+  {
+    "id": "T30068",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-021",
+    "point": "T3.4-021.pur",
+    "format": "order",
+    "level": 3,
+    "setting": "rush",
+    "stem": "MSgt Rush drafts a repeatable Linux configuration-archiving runbook from the shell transcript below. Arrange the four procedural stages from earliest to latest to satisfy NIST SP 800-53 CP-9(1) soundness checks.",
+    "enemies": [
+      "L30160"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "Terminal output creating compressed archive cfg-20261129.tar.gz from etc/app.conf and etc/roles.json, generating a SHA-256 manifest, and confirming cfg-20261129.tar.gz: OK.",
+      "text": "$ tar -czvf cfg-20261129.tar.gz etc\netc/\netc/app.conf\netc/roles.json\n$ sha256sum cfg-20261129.tar.gz > cfg-20261129.sha256\n$ sha256sum -c cfg-20261129.sha256\ncfg-20261129.tar.gz: OK"
+    },
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control CP-9 System Backup, enhancement (1) Testing for Reliability and Integrity",
+    "steps": [
+      {
+        "id": "S1",
+        "text": "Validate the archive against the recorded SHA-256 manifest file"
+      },
+      {
+        "id": "S2",
+        "text": "Create the compressed configuration archive from the target directory"
+      },
+      {
+        "id": "S3",
+        "text": "Transfer the verified archive and checksum manifest to offsite storage"
+      },
+      {
+        "id": "S4",
+        "text": "Compute and store the SHA-256 digest of the newly built archive"
+      }
+    ],
+    "key": [
+      "S2",
+      "S4",
+      "S1",
+      "S3"
+    ],
+    "rationales": {
+      "S2": "Packaging and compressing the configuration directory with tar creates the backup artifact first. No cryptographic digest or verification check can run until the archive file exists on disk.",
+      "S4": "Generating a SHA-256 digest immediately after archive creation establishes a tamper-evident baseline for the exact backup bytes. Saving the hash into a manifest file enables repeatable integrity validation.",
+      "S1": "Running sha256sum -c against the manifest confirms media readability and bit-level integrity before rotation. NIST SP 800-53 CP-9(1) requires testing backup information to verify reliability and integrity.",
+      "S3": "Moving the verified archive and its manifest offsite happens last once integrity has been confirmed locally. Rotating only validated backups prevents storing silently corrupted recovery copies."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "NIST SP 800-53",
+      "Archiving",
+      "Roles"
+    ]
+  },
+  {
+    "id": "T30069",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.1",
+    "term_id": "T3.1-004",
+    "point": "T3.1-004.def",
+    "format": "single",
+    "level": 2,
+    "setting": "rush",
+    "stem": "After manual console edits cause production firewall rules and subnet routes to drift from staging, MSgt Rush's platform team replaces ad-hoc clicks with peer-reviewed declarative definitions pushed through a CI/CD pipeline. Which architectural methodology models cloud networks and servers as repeatable software artifacts?",
+    "enemies": [
+      "L30005"
+    ],
+    "ref_label": "NIST SP 800-204C Implementation of DevSecOps for a Microservices-based Application with Service Mesh — Section on types of code and CI/CD pipelines (infrastructure as code)",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Manual baseline hardening",
+        "rationale": "Applying ad-hoc host hardening checklists by hand leaves environments vulnerable to undocumented drift."
+      },
+      {
+        "id": "B",
+        "text": "Infrastructure as code (IaC)",
+        "rationale": "NIST SP 800-204C explains that infrastructure as code uses a declarative language to model infrastructure as a series of resources. Managing those templates in version control and deploying via CI/CD eliminates manual console drift across environments."
+      },
+      {
+        "id": "C",
+        "text": "Software-defined perimeter",
+        "rationale": "A software-defined perimeter brokers identity-based network access and does not define resource provisioning templates."
+      },
+      {
+        "id": "D",
+        "text": "Physical hardware air-gapping",
+        "rationale": "Air-gapping physically isolates network segments and does not automate repeatable cloud resource provisioning."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "CI/CD",
+      "Servers"
+    ]
+  },
+  {
+    "id": "T30070",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.1",
+    "term_id": "T3.1-008",
+    "point": "T3.1-008.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "An online retailer splits a legacy checkout monolith into autonomous billing, inventory, and fulfillment units, where each standalone service maintains its own domain rules, database driver, and queue connector. Which software topology is the engineering team adopting?",
+    "enemies": [
+      "L30010",
+      "T30004"
+    ],
+    "ref_label": "NIST SP 800-204 Security Strategies for Microservices-based Application Systems — Section 2 Microservices-based Application Systems",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Active-passive failover cluster",
+        "rationale": "Failover clustering duplicates an entire standby node for availability without decomposing business logic into independent services."
+      },
+      {
+        "id": "B",
+        "text": "Bare-metal hypervisor hosting",
+        "rationale": "A bare-metal hypervisor partitions physical server hardware into virtual machines without specifying modular application design."
+      },
+      {
+        "id": "C",
+        "text": "Microservices-based architecture",
+        "rationale": "NIST SP 800-204 describes each microservice as an independent mini-application carrying its own business logic and adapters for database access and messaging. Decomposing the monolith lets teams isolate faults and scale individual retail functions independently."
+      },
+      {
+        "id": "D",
+        "text": "Centralized mainframe batching",
+        "rationale": "Mainframe batch processing consolidates workloads onto one tightly coupled platform with shared scheduling."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Inventory",
+      "Database",
+      "Service",
+      "Domain"
     ]
   }
 ]

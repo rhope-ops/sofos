@@ -91,8 +91,29 @@ function orderUnseenFirst(list, seenSet, rng) {
 
 // Pick the best eligible item from candidates matching target level or nearest level (E3),
 // preferring unseen items over previously seen items when seenSet is provided (D-5A).
-function pickWithNearestLevel(candidates, targetLevel, usedIds, excludedIds, seenSet = null) {
+// When opts.exactLevelFirst is true (used for scarce L4/L1 cells), exact-level matches
+// (unseen first, then seen) are checked before falling back to dist = 1..3.
+function pickWithNearestLevel(candidates, targetLevel, usedIds, excludedIds, seenSet = null, opts = {}) {
   const passes = seenSet && seenSet.size > 0 ? [true, false] : [false];
+  if (opts.exactLevelFirst && passes.length > 1) {
+    for (let dist = 0; dist <= 3; dist += 1) {
+      for (const onlyUnseen of passes) {
+        for (const item of candidates) {
+          if (!canAddCandidate(item, usedIds, excludedIds)) {
+            continue;
+          }
+          if (onlyUnseen && seenSet.has(item.id)) {
+            continue;
+          }
+          const lvl = Number(item.level) || 2;
+          if (Math.abs(lvl - targetLevel) === dist) {
+            return item;
+          }
+        }
+      }
+    }
+    return null;
+  }
   for (const onlyUnseen of passes) {
     for (let dist = 0; dist <= 3; dist += 1) {
       for (const item of candidates) {
@@ -127,15 +148,33 @@ function nextTargetLevel(levelQuotas, levelCounts) {
 }
 
 // Select 4-5 PBQs first while honoring domain quotas, unseen-first priority, and A3 enemies.
+// Prefer unseen scarce-level (L4, L1) PBQs when their level quota still has deficit so scarce
+// PBQs are utilized instead of starved by L3's larger initial deficit.
 function selectInitialPbqs(pbqPool, targetPbqs, domQuotas, levelQuotas, state, seenSet) {
   const picked = [];
   const { usedIds, excludedIds, domainCounts, levelCounts } = state;
   while (picked.length < targetPbqs) {
-    const targetLevel = nextTargetLevel(levelQuotas, levelCounts);
     const preferred = pbqPool.filter((it) => (domainCounts[String(it.domain)] || 0) < (domQuotas[String(it.domain)] || 0));
-    let choice = pickWithNearestLevel(preferred, targetLevel, usedIds, excludedIds, seenSet);
+    let choice = null;
+    for (const scarceLvl of [4, 1]) {
+      if ((levelCounts[String(scarceLvl)] || 0) >= (levelQuotas[String(scarceLvl)] || 0)) {
+        continue;
+      }
+      choice = preferred.find((it) => (
+        Number(it.level) === scarceLvl
+        && canAddCandidate(it, usedIds, excludedIds)
+        && (!seenSet || !seenSet.has(it.id))
+      )) || null;
+      if (choice) {
+        break;
+      }
+    }
     if (!choice) {
-      choice = pickWithNearestLevel(pbqPool, targetLevel, usedIds, excludedIds, seenSet);
+      const targetLevel = nextTargetLevel(levelQuotas, levelCounts);
+      choice = pickWithNearestLevel(preferred, targetLevel, usedIds, excludedIds, seenSet);
+      if (!choice) {
+        choice = pickWithNearestLevel(pbqPool, targetLevel, usedIds, excludedIds, seenSet);
+      }
     }
     if (!choice) {
       break;
@@ -146,8 +185,97 @@ function selectInitialPbqs(pbqPool, targetPbqs, domQuotas, levelQuotas, state, s
   return picked;
 }
 
+// Count eligible MC candidates per domain and level (both unseen and total).
+function computeDomainLevelSupply(byDomain, usedIds, excludedIds, seenSet) {
+  const domains = ['1', '2', '3', '4', '5'];
+  const unseen = {};
+  const total = {};
+  for (const d of domains) {
+    unseen[d] = { '1': 0, '2': 0, '3': 0, '4': 0 };
+    total[d] = { '1': 0, '2': 0, '3': 0, '4': 0 };
+    for (const item of byDomain[d] || []) {
+      if (!canAddCandidate(item, usedIds, excludedIds)) {
+        continue;
+      }
+      const l = String(item.level || 2);
+      if (!(l in total[d])) {
+        continue;
+      }
+      total[d][l] += 1;
+      if (!seenSet || !seenSet.has(item.id)) {
+        unseen[d][l] += 1;
+      }
+    }
+  }
+  return { unseen, total };
+}
+
+// Redistribute scarce-level deficit to donor domains with spare supply and L3/L2 slack.
+function distributeDeficit(matrix, domains, l, fbOrder, cap, deficit) {
+  let rem = deficit;
+  while (rem > 0) {
+    const donors = domains
+      .filter((d) => matrix[d][l] < cap[d] && fbOrder.some((fb) => matrix[d][fb] > 0))
+      .sort((a, b) => (cap[b] - matrix[b][l]) - (cap[a] - matrix[a][l]));
+    if (donors.length === 0) {
+      break;
+    }
+    for (const donor of donors) {
+      if (rem <= 0) break;
+      const fb = fbOrder.find((lvl) => matrix[donor][lvl] > 0);
+      if (!fb) continue;
+      matrix[donor][l] += 1;
+      matrix[donor][fb] -= 1;
+      rem -= 1;
+    }
+  }
+}
+
+// Rebalance scarce levels (L4, L1) against per-domain unseen supply first, then total supply
+// for any remaining deficit, while keeping every domain row sum exact.
+function rebalanceScarceLevels(matrix, levelRemaining, supply) {
+  const domains = ['1', '2', '3', '4', '5'];
+  for (const l of ['4', '1']) {
+    const fbOrder = l === '4' ? ['3', '2'] : ['2', '3'];
+    const targetCol = Math.max(0, levelRemaining[l] || 0);
+    const unseenCap = {};
+    const totalCap = {};
+    let unseenSum = 0;
+    let totalSum = 0;
+    for (const d of domains) {
+      unseenCap[d] = supply.unseen[d][l] || 0;
+      totalCap[d] = supply.total[d][l] || 0;
+      unseenSum += unseenCap[d];
+      totalSum += totalCap[d];
+    }
+
+    // Phase 1: Cap over-allocated domains to unseen supply and shift excess to nearest fallback.
+    for (const d of domains) {
+      if (matrix[d][l] > unseenCap[d]) {
+        const excess = matrix[d][l] - unseenCap[d];
+        matrix[d][l] -= excess;
+        matrix[d][fbOrder[0]] += excess;
+      }
+    }
+
+    // Phase 1b: Allocate all available unseen supply first across donor domains.
+    const wantUnseen = Math.min(targetCol, unseenSum);
+    let colSum = domains.reduce((s, d) => s + matrix[d][l], 0);
+    if (colSum < wantUnseen) {
+      distributeDeficit(matrix, domains, l, fbOrder, unseenCap, wantUnseen - colSum);
+    }
+
+    // Phase 2: Cover any remaining deficit (targetCol - unseenSum) from total supply.
+    const wantTotal = Math.min(targetCol, totalSum);
+    colSum = domains.reduce((s, d) => s + matrix[d][l], 0);
+    if (colSum < wantTotal) {
+      distributeDeficit(matrix, domains, l, fbOrder, totalCap, wantTotal - colSum);
+    }
+  }
+}
+
 // Build a 2D domain×level allocation table matching remaining domain quotas and global level mix.
-function allocateDomainLevelMatrix(domRemaining, levelRemaining) {
+function allocateDomainLevelMatrix(domRemaining, levelRemaining, supply = null) {
   const domains = ['1', '2', '3', '4', '5'];
   const levels = ['1', '2', '3', '4'];
   const totalRem = domains.reduce((sum, d) => sum + Math.max(0, domRemaining[d] || 0), 0);
@@ -172,6 +300,9 @@ function allocateDomainLevelMatrix(domRemaining, levelRemaining) {
       matrix[d] = allocateQuotas(EXAM_LEVEL_MIX, need);
     }
   }
+  if (supply) {
+    rebalanceScarceLevels(matrix, levelRemaining, supply);
+  }
   return matrix;
 }
 
@@ -195,17 +326,26 @@ function fillMcSlots(mcPool, targetTotal, pbqCount, domQuotas, levelQuotas, stat
   for (const l of ['1', '2', '3', '4']) {
     levelRemaining[l] = Math.max(0, (levelQuotas[l] || 0) - (levelCounts[l] || 0));
   }
-  const matrix = allocateDomainLevelMatrix(domRemaining, levelRemaining);
+  const supply = computeDomainLevelSupply(byDomain, usedIds, excludedIds, seenSet);
+  const matrix = allocateDomainLevelMatrix(domRemaining, levelRemaining, supply);
   const domainOrder = shuffleList(['1', '2', '3', '4', '5'], rng);
 
   // Fill scarcest levels first (L4, L1, L2, L3) across domains so no domain starves L1/L4.
   for (const lvl of [4, 1, 2, 3]) {
     const lKey = String(lvl);
+    const exactLevelFirst = lvl === 4 || lvl === 1;
     for (const dom of domainOrder) {
       const cellNeed = matrix[dom][lKey] || 0;
       for (let k = 0; k < cellNeed && pbqCount + picked.length < targetTotal; k += 1) {
         if ((domainCounts[dom] || 0) >= (domQuotas[dom] || 0)) break;
-        const choice = pickWithNearestLevel(byDomain[dom], lvl, usedIds, excludedIds, seenSet);
+        const choice = pickWithNearestLevel(
+          byDomain[dom],
+          lvl,
+          usedIds,
+          excludedIds,
+          seenSet,
+          { exactLevelFirst }
+        );
         if (!choice) break;
         markSelected(choice, usedIds, excludedIds, domainCounts, levelCounts);
         picked.push(choice);
