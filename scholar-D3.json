@@ -612,7 +612,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["GRE", "IPsec tunnel mode", "Jump server / bastion host", "L2TP", "Remote Desktop Protocol (RDP)", "SSH tunneling (port forwarding)", "Telnet (insecure)", "TLS (SSL) VPN", "WireGuard"]
+    "cover_terms": ["GRE", "IPsec tunnel mode", "Jump server / bastion host", "L2TP", "Remote Desktop Protocol (RDP)", "RDP", "SSH tunneling (port forwarding)", "Telnet (insecure)", "TLS (SSL) VPN", "TLS/SSL VPN", "WireGuard"]
   },
   {
     "id": "SG-3.2-04",
@@ -717,7 +717,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["End-to-end encrypted messaging", "FTP (insecure)", "FTPS", "Out-of-band management", "SCP", "Security Service Edge", "SSE", "SFTP", "TFTP (insecure)", "User management"]
+    "cover_terms": ["End-to-end encrypted messaging", "FTP (insecure)", "FTP", "FTPS", "Out-of-band management", "SCP", "Security Service Edge", "SSE", "SFTP", "TFTP (insecure)", "TFTP", "User management"]
   },
   {
     "id": "SG-3.3-01",
@@ -1136,7 +1136,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["CCPA / CPRA", "COPPA", "FERPA", "GDPR", "GDPR Article 8", "Gramm-Leach-Bliley Act (GLBA)", "HIPAA", "PCI DSS", "Sarbanes-Oxley Act (SOX)"]
+    "cover_terms": ["CCPA / CPRA", "CCPA/CPRA", "COPPA", "FERPA", "GDPR", "GDPR Article 8", "Gramm-Leach-Bliley Act (GLBA)", "GLBA", "HIPAA", "PCI DSS", "Sarbanes-Oxley Act (SOX)", "SOX"]
   },
   {
     "id": "SG-3.4-01",
@@ -1447,7 +1447,7 @@
         "logit": null
       }
     ],
-    "cover_terms": ["Immutability", "RAID 0 (striping, no redundancy)", "RAID 1 (mirroring)", "RAID 10 (mirrored stripes)", "RAID 5 (striping with parity)", "RAID 6 (double parity)", "Replication", "Restoration testing"]
+    "cover_terms": ["Immutability", "RAID 0 (striping, no redundancy)", "RAID 0", "RAID 1 (mirroring)", "RAID 1", "RAID 10 (mirrored stripes)", "RAID 10", "RAID 5 (striping with parity)", "RAID 5", "RAID 6 (double parity)", "RAID 6", "Replication", "Restoration testing"]
   },
   {
     "id": "SG-3.4-04",

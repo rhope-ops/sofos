@@ -330,7 +330,71 @@ function shuffleCopy(list) {
   return arr;
 }
 
-// Draw up to limit items proportionally across selected domains by SY0-801 exam weights.
+// Return true when an item format is a PBQ (order, match, or place).
+function isPbqFormat(format) {
+  return format === 'order' || format === 'match' || format === 'place';
+}
+
+// Return true when a stat record indicates the item was missed on its most recent attempt.
+function isItemMissed(rec) {
+  if (!rec || !rec.attempts) return false;
+  if (rec.lastScoreBp !== undefined) return Number(rec.lastScoreBp) < 10000;
+  return (Number(rec.scoreSumBp) || 0) / rec.attempts < 10000;
+}
+
+// Interleave fresh unseen items with due/missed items (2 unseen : 1 missed cadence)
+// while keeping Wave A's shuffleCopy pre-shuffle and rec.lastSeen staleness ordering.
+function orderSmartBucket(list, stats) {
+  const mixed = shuffleCopy(list);
+  const unseen = [];
+  const dueMissed = [];
+  const seenMastered = [];
+
+  for (const item of mixed) {
+    const rec = stats?.[item.id];
+    if (!rec || !rec.attempts) {
+      unseen.push(item);
+    } else if (isItemMissed(rec)) {
+      dueMissed.push(item);
+    } else {
+      seenMastered.push(item);
+    }
+  }
+
+  dueMissed.sort((a, b) => {
+    const ra = stats[a.id];
+    const rb = stats[b.id];
+    const avgA = (ra.scoreSumBp || 0) / ra.attempts;
+    const avgB = (rb.scoreSumBp || 0) / rb.attempts;
+    if (avgA !== avgB) return avgA - avgB;
+    return (ra.lastSeen ?? ra.lastAt ?? 0) - (rb.lastSeen ?? rb.lastAt ?? 0);
+  });
+
+  seenMastered.sort((a, b) => {
+    const ra = stats[a.id];
+    const rb = stats[b.id];
+    const avgA = (ra.scoreSumBp || 0) / ra.attempts;
+    const avgB = (rb.scoreSumBp || 0) / rb.attempts;
+    if (avgA !== avgB) return avgA - avgB;
+    return (ra.lastSeen ?? ra.lastAt ?? 0) - (rb.lastSeen ?? rb.lastAt ?? 0);
+  });
+
+  const out = [];
+  let u = 0;
+  let m = 0;
+  while (u < unseen.length && m < dueMissed.length) {
+    out.push(unseen[u++]);
+    if (u < unseen.length) out.push(unseen[u++]);
+    out.push(dueMissed[m++]);
+  }
+  while (u < unseen.length) out.push(unseen[u++]);
+  while (m < dueMissed.length) out.push(dueMissed[m++]);
+  for (const item of seenMastered) out.push(item);
+  return out;
+}
+
+// Draw up to limit items proportionally across selected domains by SY0-801 exam weights,
+// interleaving domains round-robin so multi-domain quizzes do not clump all D1 before D2.
 function drawDomainWeighted(buckets, limit) {
   const activeDoms = Object.keys(buckets).filter((d) => buckets[d].length > 0);
   if (!activeDoms.length) return [];
@@ -338,33 +402,55 @@ function drawDomainWeighted(buckets, limit) {
   const target = limit > 0 ? Math.min(limit, totalAvail) : totalAvail;
   const weightSum = activeDoms.reduce((s, d) => s + (SY0801_WEIGHTS[d] || 0.2), 0);
 
-  const out = [];
+  const selectedByDom = {};
   const cursors = Object.fromEntries(activeDoms.map((d) => [d, 0]));
+  let count = 0;
   for (const d of activeDoms) {
     const share = Math.floor((target * (SY0801_WEIGHTS[d] || 0.2)) / weightSum);
     const take = Math.min(share, buckets[d].length);
-    for (let i = 0; i < take; i += 1) out.push(buckets[d][i]);
+    selectedByDom[d] = buckets[d].slice(0, take);
     cursors[d] = take;
+    count += take;
   }
-  while (out.length < target) {
+  while (count < target) {
     let added = false;
     for (const d of activeDoms) {
-      if (out.length >= target) break;
+      if (count >= target) break;
       if (cursors[d] < buckets[d].length) {
-        out.push(buckets[d][cursors[d]]);
+        selectedByDom[d].push(buckets[d][cursors[d]]);
         cursors[d] += 1;
+        count += 1;
         added = true;
       }
     }
     if (!added) break;
+  }
+
+  // Round-robin interleave across selected domains (single-domain order is unchanged).
+  if (activeDoms.length === 1) {
+    return selectedByDom[activeDoms[0]];
+  }
+  const out = [];
+  const domOrder = shuffleCopy(activeDoms);
+  const pos = Object.fromEntries(domOrder.map((d) => [d, 0]));
+  while (out.length < count) {
+    let progressed = false;
+    for (const d of domOrder) {
+      if (pos[d] < selectedByDom[d].length) {
+        out.push(selectedByDom[d][pos[d]]);
+        pos[d] += 1;
+        progressed = true;
+      }
+    }
+    if (!progressed) break;
   }
   return out;
 }
 
 /**
  * Build a filtered and prioritized study quiz pool supporting domain/objective
- * filters, poolKind ('weighted' | 'random' | 'smart'), D16 manual [minLevel, maxLevel],
- * and autoLevel from past stats.
+ * filters, format/PBQ and missed-only filters, poolKind ('weighted' | 'random' | 'smart'),
+ * D16 manual [minLevel, maxLevel], and autoLevel from past stats.
  * @param {Array<object>} items Available learning items.
  * @param {object} stats Local stats map.
  * @param {object} config Quiz setup options.
@@ -376,6 +462,8 @@ export function buildQuizPool(items, stats = {}, config = {}) {
     ? new Set(config.objectives.map(String))
     : null;
   const flaggedSet = config.onlyFlagged && Array.isArray(config.flaggedIds) ? new Set(config.flaggedIds) : null;
+  const onlyMissed = Boolean(config.onlyMissed);
+  const formatFilter = config.onlyPbq ? 'pbq' : String(config.formatFilter || 'all');
   const [minL, maxL] = config.autoLevel
     ? computeAutoLevelRange(stats)
     : [Math.max(1, Number(config.minLevel) || 1), Math.min(4, Number(config.maxLevel) || 4)];
@@ -386,6 +474,10 @@ export function buildQuizPool(items, stats = {}, config = {}) {
     if (domains && !domains.has(String(item.domain))) return false;
     if (objectives && !objectives.has(String(item.objective))) return false;
     if (flaggedSet && !flaggedSet.has(item.id)) return false;
+    if (onlyMissed && !isItemMissed(stats?.[item.id])) return false;
+    if (formatFilter === 'pbq' && !isPbqFormat(item.format)) return false;
+    if (formatFilter === 'mc' && isPbqFormat(item.format)) return false;
+    if (formatFilter !== 'all' && formatFilter !== 'pbq' && formatFilter !== 'mc' && item.format !== formatFilter) return false;
     return true;
   });
 
@@ -423,7 +515,7 @@ export function buildQuizPool(items, stats = {}, config = {}) {
     for (const d of Object.keys(buckets)) {
       buckets[d] = kind === 'weighted'
         ? shuffleCopy(buckets[d])
-        : shuffleCopy(buckets[d]).sort(byPriority);
+        : orderSmartBucket(buckets[d], stats);
     }
     return drawDomainWeighted(buckets, limit);
   }

@@ -10,8 +10,16 @@ import { renderPbq } from './pbq.mjs';
 import { renderExhibit } from './exhibit.mjs';
 import { el, arrowButton } from './setup-ui.mjs';
 import { renderQuizMc, startMissedRetry } from './screens.mjs';
+import { loadScholarShard } from './data-load.mjs';
+import { loadAllScholarGuides } from './scholar-data.mjs';
 
 const PBQ_FORMATS = new Set(['order', 'match', 'place']);
+const REVIEW_FILTERS = Object.freeze([
+  { id: 'all', label: 'All' },
+  { id: 'missed', label: 'Missed' },
+  { id: 'flagged', label: 'Flagged' },
+  { id: 'pbq', label: 'PBQs' },
+]);
 
 // Normalize PBQ partResults into the aligned { [partId]: { correct, expected, chosen } } object shape.
 function normalizePbqReviewResult(item, result, response) {
@@ -60,6 +68,63 @@ function normalizePbqReviewResult(item, result, response) {
     }
   }
   return { ...result, partResults: normalized };
+}
+
+/**
+ * Find the best matching Umbrella Scholar guide for an item using its `term_id`,
+ * `key_terms`, and `objective`.
+ * @param {object} item Public question item.
+ * @param {Array<object>} guides Loaded Umbrella Scholar guides.
+ * @returns {object|null} Matching Scholar guide or null.
+ */
+export function findScholarGuideForItem(item, guides = []) {
+  if (!item || !Array.isArray(guides) || !guides.length) {
+    return null;
+  }
+  const termId = String(item.term_id || '').trim();
+  if (termId) {
+    const byCover = guides.find((g) => Array.isArray(g.covers) && g.covers.includes(termId));
+    if (byCover) return byCover;
+  }
+
+  const keyTerms = Array.isArray(item.key_terms)
+    ? item.key_terms.map((t) => String(t || '').trim().toLowerCase()).filter(Boolean)
+    : [];
+  const itemObj = String(item.objective || '').trim();
+  const itemDom = String(item.domain || '').trim();
+
+  if (keyTerms.length) {
+    let best = null;
+    let bestScore = 0;
+    for (const guide of guides) {
+      const hayTerms = [
+        ...(Array.isArray(guide.cover_terms) ? guide.cover_terms : []),
+        guide.title || '',
+      ].map((s) => String(s).toLowerCase());
+      let hits = 0;
+      for (const kt of keyTerms) {
+        if (hayTerms.some((h) => h === kt || h.includes(kt) || kt.includes(h))) {
+          hits += 1;
+        }
+      }
+      if (hits > 0) {
+        const objBonus = itemObj && String(guide.objective || '') === itemObj ? 10 : 0;
+        const domBonus = itemDom && String(guide.domain || '') === itemDom ? 2 : 0;
+        const score = hits + objBonus + domBonus;
+        if (score > bestScore) {
+          bestScore = score;
+          best = guide;
+        }
+      }
+    }
+    if (best) return best;
+  }
+
+  if (itemObj) {
+    const byObj = guides.find((g) => String(g.objective || '') === itemObj);
+    if (byObj) return byObj;
+  }
+  return null;
 }
 
 /**
@@ -134,3 +199,288 @@ export function renderMissedReviewScreen(container) {
   sec.appendChild(actions);
   container.appendChild(sec);
 }
+
+/** Return true if a response value is blank/unanswered. */
+function isBlankResponse(response) {
+  if (response === undefined || response === null || response === '') return true;
+  if (Array.isArray(response)) return response.length === 0;
+  if (typeof response === 'object') {
+    return Object.values(response).filter((v) => v !== undefined && v !== null && v !== '').length === 0;
+  }
+  return false;
+}
+
+/** Determine whether a review entry matches a filter pill (`all`, `missed`, `flagged`, `pbq`). */
+function matchesReviewFilter(entry, filterId) {
+  if (filterId === 'missed') return !entry?.result?.correct;
+  if (filterId === 'flagged') return Boolean(entry?.flagged);
+  if (filterId === 'pbq') return PBQ_FORMATS.has(entry?.item?.format);
+  return true;
+}
+
+/** Resolve a review run from `state.reviewRun`, with fallbacks to finished `exam` or `session`. */
+function resolveReviewRun(appState) {
+  if (appState?.reviewRun && Array.isArray(appState.reviewRun.entries) && appState.reviewRun.entries.length) {
+    return appState.reviewRun;
+  }
+  if (appState?.exam && Array.isArray(appState.exam.items) && appState.exam.items.length) {
+    const exam = appState.exam;
+    return {
+      id: exam.id || 'exam',
+      mode: 'exam',
+      title: 'SY0-801 Practice Exam Review',
+      backScreen: 'exam-results',
+      initialFilter: 'all',
+      paused: Boolean(exam.paused),
+      summary: exam.summary || null,
+      entries: exam.items.map((item, idx) => ({
+        item,
+        result: exam.results?.[item.id] || { correct: false, scoreBp: 0, partial: false },
+        response: exam.responses?.[item.id],
+        flagged: Boolean(exam.flagged?.[item.id]),
+        number: idx + 1,
+      })),
+    };
+  }
+  return null;
+}
+
+/** Build a clickable Scholar deep-link footer row when a matching Scholar guide exists. */
+function buildScholarLinkRow(guide, go) {
+  const wrap = el('div', 'review-scholar-row');
+  const link = el('a', 'sofos-btn small scholar-deep-link', `Study in Scholar: ${guide.title}`);
+  link.href = `#scholar/${encodeURIComponent(guide.id)}`;
+  link.dataset.guideId = guide.id;
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    go('scholar', { guideId: guide.id });
+  });
+  wrap.appendChild(link);
+  return wrap;
+}
+
+/** Build one read-only full review card for Exam or Adaptive question review. */
+function buildSessionReviewCard(entry, totalItems, sessionId, guides, go) {
+  const { item, result, response, flagged, number } = entry;
+  const seed = `${sessionId}-${item.id}`;
+  const isPbq = PBQ_FORMATS.has(item.format);
+  const isCorrect = Boolean(result?.correct);
+  const isPartial = Boolean(result?.partial);
+  const unanswered = isBlankResponse(response);
+
+  const card = el('article', 'panel q-sheet sofos-card sofos-question-card review-sheet');
+  card.dataset.itemId = item.id;
+
+  const head = el('section', 'question-focus');
+  const heading = el('div', 'question-heading');
+  const qnum = el('p', 'qnum', `#${number} `);
+  qnum.appendChild(el('small', '', `of ${totalItems}`));
+
+  const metaWrap = el('span', 'review-meta-badges');
+  metaWrap.appendChild(el('span', 'unit-label', `D${item.domain} · ${item.objective || 'SY0-801'}`));
+  if (isPbq) {
+    const pbqTag = el('span', 'tag', 'PBQ');
+    pbqTag.dataset.tone = 'violet';
+    metaWrap.appendChild(pbqTag);
+  }
+  if (flagged) {
+    const flagTag = el('span', 'tag', 'Flagged');
+    flagTag.dataset.tone = 'gold';
+    metaWrap.appendChild(flagTag);
+  }
+  const statusTag = el(
+    'span',
+    'tag',
+    isCorrect ? 'Correct' : (isPartial ? `Partial ${Math.round((result?.scoreBp || 0) / 100)}%` : (unanswered ? 'Unanswered' : 'Missed'))
+  );
+  statusTag.dataset.tone = isCorrect ? 'good' : 'bad';
+  metaWrap.appendChild(statusTag);
+
+  heading.append(qnum, metaWrap);
+  head.appendChild(heading);
+  head.appendChild(el('h2', 'stem sofos-stem', item.stem));
+  card.appendChild(head);
+
+  if (item.exhibit) {
+    const exWrap = el('div', 'sofos-exhibit-wrap');
+    renderExhibit(exWrap, item.exhibit, { mode: 'quiz' });
+    card.appendChild(exWrap);
+  }
+
+  const body = el('div', 'sofos-answer-body');
+  card.appendChild(body);
+  const effectiveResult = result || { correct: false, scoreBp: 0, partial: false };
+  if (isPbq) {
+    const ctrl = renderPbq(body, item, { initialResponse: response, seed });
+    ctrl?.setDisabled?.(true);
+    ctrl?.showFeedback?.(normalizePbqReviewResult(item, effectiveResult, response));
+  } else {
+    const picked = new Set(Array.isArray(response) ? response.map(String) : (response ? [String(response)] : []));
+    renderQuizMc(body, item, presentItem(item, seed), null, effectiveResult, picked, () => {});
+  }
+
+  const feedbackText = isCorrect
+    ? 'Correct.'
+    : isPartial
+      ? `Partial credit: ${Math.round((effectiveResult.scoreBp || 0) / 100)}%.`
+      : unanswered
+        ? 'Unanswered (scored 0%).'
+        : 'Incorrect.';
+  card.appendChild(el('p', isCorrect ? 'sofos-feedback is-correct' : 'sofos-feedback is-wrong', feedbackText));
+
+  const scholarSlot = el('div', 'review-scholar-slot');
+  const matchedGuide = findScholarGuideForItem(item, guides);
+  if (matchedGuide) {
+    scholarSlot.appendChild(buildScholarLinkRow(matchedGuide, go));
+  }
+  card.appendChild(scholarSlot);
+  return { card, scholarSlot, item };
+}
+
+/**
+ * Render the full post-Exam / post-Adaptive question-by-question review screen (F-05 / GAP-3).
+ * Supports `All`, `Missed`, `Flagged`, and `PBQs` filter pills with counts, full exhibits,
+ * aligned PBQ `partResults` feedback, MC rationales, and clickable Umbrella Scholar deep-links.
+ *
+ * Compatible with both `(container, state, nav)` and `(container, ctx)` calling signatures.
+ * @param {HTMLElement} container Root screen container.
+ * @param {object} [stateArg] Global app state (or screen `ctx` object).
+ * @param {object} [navArg] Optional nav helper (`{ go(screen, params) }` or `{ navigate }`).
+ */
+export function renderSessionReviewScreen(container, stateArg = state, navArg = null) {
+  const isCtx = Boolean(stateArg && stateArg.state && typeof stateArg.navigate === 'function');
+  const appState = isCtx ? stateArg.state : (stateArg || state);
+  const go = (screen, params = {}) => {
+    if (isCtx) return stateArg.navigate(screen, params);
+    if (typeof navArg?.go === 'function') return navArg.go(screen, params);
+    if (typeof navArg?.navigate === 'function') return navArg.navigate(screen, params);
+    return navigate(screen, params);
+  };
+
+  container.innerHTML = '';
+  const run = resolveReviewRun(appState);
+  if (!run || !run.entries.length) {
+    const emptySec = el('section', 'sofos-screen sofos-review-screen');
+    emptySec.append(
+      el('h1', 'sofos-h1', 'Question Review'),
+      el('p', 'muted sofos-lead', 'No completed Exam or Adaptive session is loaded for question review.')
+    );
+    const backBtn = arrowButton('sofos-btn', 'Return Home', 'back');
+    backBtn.addEventListener('click', () => go('home'));
+    emptySec.appendChild(backBtn);
+    container.appendChild(emptySec);
+    return;
+  }
+
+  const entries = run.entries;
+  const totalItems = entries.length;
+  const backScreen = run.backScreen || (run.mode === 'adaptive' ? 'adaptive-results' : 'exam-results');
+  const counts = {
+    all: totalItems,
+    missed: entries.filter((e) => matchesReviewFilter(e, 'missed')).length,
+    flagged: entries.filter((e) => matchesReviewFilter(e, 'flagged')).length,
+    pbq: entries.filter((e) => matchesReviewFilter(e, 'pbq')).length,
+  };
+
+  let activeFilter = REVIEW_FILTERS.some((f) => f.id === run.initialFilter) ? run.initialFilter : 'all';
+  let loadedGuides = [];
+  let mountedSlots = [];
+
+  const sec = el('section', 'sofos-screen sofos-review-screen sofos-session-review');
+  const head = el('div', 'page-head');
+  const labelRow = el('p', 'label', run.mode === 'adaptive' ? 'Adaptive Practice Review' : 'SY0-801 Practice Exam Review');
+  const modeTag = el('span', 'tag', run.mode === 'adaptive' ? 'Adaptive' : 'Exam');
+  modeTag.dataset.tone = run.mode === 'adaptive' ? 'gold' : 'violet';
+  labelRow.appendChild(modeTag);
+  if (run.paused) {
+    labelRow.appendChild(el('span', 'tag', 'Paused'));
+  }
+  head.append(
+    labelRow,
+    el('h1', 'sofos-h1', run.title || 'Question Review'),
+    el('p', 'lede sofos-lead', `${totalItems} ${totalItems === 1 ? 'question' : 'questions'} · ${counts.missed} missed · ✓ marks the correct answer, ✕ marks your answer.`)
+  );
+  sec.appendChild(head);
+
+  const topNav = el('div', 'navrow actions review-top-actions');
+  const topBack = arrowButton('sofos-btn', 'Back to Results', 'back');
+  topBack.addEventListener('click', () => go(backScreen));
+  topNav.appendChild(topBack);
+  sec.appendChild(topNav);
+
+  const pillBar = el('div', 'sofos-pill-row review-filter-bar');
+  pillBar.setAttribute('role', 'group');
+  pillBar.setAttribute('aria-label', 'Filter reviewed questions');
+  const pillButtons = new Map();
+
+  for (const f of REVIEW_FILTERS) {
+    const btn = el('button', f.id === activeFilter ? 'sofos-pill active' : 'sofos-pill', `${f.label} (${counts[f.id]})`);
+    btn.type = 'button';
+    btn.dataset.filter = f.id;
+    btn.setAttribute('aria-pressed', String(f.id === activeFilter));
+    btn.addEventListener('click', () => {
+      activeFilter = f.id;
+      for (const [id, pb] of pillButtons.entries()) {
+        const on = id === activeFilter;
+        pb.classList.toggle('active', on);
+        pb.setAttribute('aria-pressed', String(on));
+      }
+      renderList();
+    });
+    pillButtons.set(f.id, btn);
+    pillBar.appendChild(btn);
+  }
+  sec.appendChild(pillBar);
+
+  const listHost = el('div', 'review-cards-list');
+  sec.appendChild(listHost);
+
+  /** Render the filtered question review cards into `listHost`. */
+  function renderList() {
+    listHost.innerHTML = '';
+    mountedSlots = [];
+    const filtered = entries.filter((e) => matchesReviewFilter(e, activeFilter));
+    if (!filtered.length) {
+      const empty = el('section', 'panel review-empty');
+      empty.appendChild(el('p', 'muted', 'No questions match this filter.'));
+      listHost.appendChild(empty);
+      return;
+    }
+    for (const entry of filtered) {
+      const built = buildSessionReviewCard(entry, totalItems, run.id || 'review', loadedGuides, go);
+      mountedSlots.push({ slot: built.scholarSlot, item: built.item });
+      listHost.appendChild(built.card);
+    }
+  }
+
+  renderList();
+
+  const bottomActions = el('div', 'navrow actions');
+  const backBtn = arrowButton('sofos-btn', 'Back to Results', 'back');
+  backBtn.addEventListener('click', () => go(backScreen));
+  const homeBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Return Home');
+  homeBtn.type = 'button';
+  homeBtn.addEventListener('click', () => go('home'));
+  bottomActions.append(backBtn, homeBtn);
+  sec.appendChild(bottomActions);
+  container.appendChild(sec);
+  globalThis.scrollTo?.(0, 0);
+
+  // Lazy-load Scholar guides (cached after first fetch) and hydrate deep-link slots without blocking initial render.
+  loadAllScholarGuides(loadScholarShard)
+    .then((guides) => {
+      if (!Array.isArray(guides) || !guides.length) return;
+      loadedGuides = guides;
+      for (const { slot, item } of mountedSlots) {
+        if (!slot || slot.childElementCount > 0) continue;
+        const matched = findScholarGuideForItem(item, loadedGuides);
+        if (matched) {
+          slot.appendChild(buildScholarLinkRow(matched, go));
+        }
+      }
+    })
+    .catch(() => {
+      // Keep review screen functional if Scholar shards are unavailable offline.
+    });
+}
+

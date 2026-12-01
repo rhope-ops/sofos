@@ -67,24 +67,34 @@ export function createExamSession(drawn, opts = {}) {
     startedAt: nowMs,
     durationMs: EXAM_MINUTES * 60 * 1000,
     itemStartedAt: nowMs,
+    paused: false,
+    isPaused: false,
+    pausedAt: null,
+    pausedTotalMs: 0,
     finished: false,
     timedOut: false
   };
 }
 
-// Compute remaining exam time in milliseconds (>= 0).
+// Compute remaining exam time in milliseconds (>= 0), frozen while paused.
 export function remainingExamMs(exam, nowMs = Date.now()) {
-  const elapsed = Math.max(0, nowMs - (exam?.startedAt || nowMs));
+  const pausedTotal = Number(exam?.pausedTotalMs) || 0;
+  const activePause = exam?.isPaused && exam?.pausedAt ? Math.max(0, nowMs - exam.pausedAt) : 0;
+  const elapsed = Math.max(0, nowMs - (exam?.startedAt || nowMs) - pausedTotal - activePause);
   return Math.max(0, (exam?.durationMs || EXAM_MINUTES * 60 * 1000) - elapsed);
 }
 
-// Return true if the 90-minute exam countdown has expired.
+// Return true if the 90-minute exam countdown has expired (never expires while paused).
 export function isExamExpired(exam, nowMs = Date.now()) {
+  if (exam?.isPaused) return false;
   return remainingExamMs(exam, nowMs) <= 0;
 }
 
 // Accumulate active time spent on the current item before switching or saving.
 function touchCurrentItemTime(exam, nowMs) {
+  if (!exam || exam.isPaused) {
+    return;
+  }
   const current = exam.items[exam.index];
   if (!current) {
     return;
@@ -92,6 +102,60 @@ function touchCurrentItemTime(exam, nowMs) {
   const delta = Math.max(0, nowMs - (exam.itemStartedAt || nowMs));
   exam.elapsedByItem[current.id] = (exam.elapsedByItem[current.id] || 0) + delta;
   exam.itemStartedAt = nowMs;
+}
+
+/**
+ * Pause an active practice exam, freezing countdown timing and marking `exam.paused = true`
+ * so results distinguish paused runs from strict timed runs.
+ * @param {object} exam Active exam session.
+ * @param {number} nowMs Current timestamp in ms.
+ * @returns {boolean} True if transitioned to paused.
+ */
+export function pauseExam(exam, nowMs = Date.now()) {
+  if (!exam || exam.finished || exam.isPaused) {
+    return false;
+  }
+  touchCurrentItemTime(exam, nowMs);
+  exam.isPaused = true;
+  exam.paused = true;
+  exam.pausedAt = nowMs;
+  return true;
+}
+
+/**
+ * Resume a paused practice exam, accumulating paused time so the countdown resumes cleanly.
+ * @param {object} exam Paused exam session.
+ * @param {number} nowMs Current timestamp in ms.
+ * @returns {boolean} True if transitioned to running.
+ */
+export function resumeExam(exam, nowMs = Date.now()) {
+  if (!exam || exam.finished || !exam.isPaused) {
+    return false;
+  }
+  const pausedSpan = exam.pausedAt ? Math.max(0, nowMs - exam.pausedAt) : 0;
+  exam.pausedTotalMs = (Number(exam.pausedTotalMs) || 0) + pausedSpan;
+  exam.isPaused = false;
+  exam.pausedAt = null;
+  exam.itemStartedAt = nowMs;
+  return true;
+}
+
+/**
+ * Toggle pause/resume on an active practice exam and return the new `isPaused` boolean.
+ * @param {object} exam Active exam session.
+ * @param {number} nowMs Current timestamp in ms.
+ * @returns {boolean} Current `isPaused` state after toggle.
+ */
+export function toggleExamPause(exam, nowMs = Date.now()) {
+  if (!exam || exam.finished) {
+    return false;
+  }
+  if (exam.isPaused) {
+    resumeExam(exam, nowMs);
+  } else {
+    pauseExam(exam, nowMs);
+  }
+  return Boolean(exam.isPaused);
 }
 
 /**
@@ -153,6 +217,9 @@ export function examProgressCounts(exam) {
  * @returns {object} Final exam summary with scoreBp, passed, domainStats, and events.
  */
 export function finalizeExam(exam, nowMs = Date.now(), timedOut = false) {
+  if (exam.isPaused) {
+    resumeExam(exam, nowMs);
+  }
   touchCurrentItemTime(exam, nowMs);
   exam.finished = true;
   exam.timedOut = Boolean(timedOut);
@@ -201,6 +268,7 @@ export function finalizeExam(exam, nowMs = Date.now(), timedOut = false) {
 
   const passed = scoreBp >= EXAM_PASS_BP;
   const percent = passed ? Math.round(scoreBp / 100) : Math.min(74, Math.round(scoreBp / 100));
+  const pausedTotalMs = Number(exam.pausedTotalMs) || 0;
 
   return {
     total: exam.items.length,
@@ -208,7 +276,9 @@ export function finalizeExam(exam, nowMs = Date.now(), timedOut = false) {
     percent,
     passed,
     timedOut: exam.timedOut,
-    elapsedMs: Math.max(0, nowMs - exam.startedAt),
+    paused: Boolean(exam.paused),
+    pausedTotalMs,
+    elapsedMs: Math.max(0, nowMs - exam.startedAt - pausedTotalMs),
     domains,
     missed,
     telemetryEvents

@@ -227,6 +227,150 @@ export function buildPoolSizePicker(selectedSize, onChange) {
   return seg;
 }
 
+const FORMAT_OPTIONS = [
+  { id: 'all', label: 'All Formats' },
+  { id: 'mc', label: 'Multiple Choice' },
+  { id: 'pbq', label: 'PBQs Only' },
+];
+
+/**
+ * Render the connected segmented control for item format filtering (All / MC / PBQs Only).
+ * @param {string} selectedFormat Active format filter ('all' | 'mc' | 'pbq').
+ * @param {function(string): void} onChange Callback on format change.
+ * @returns {HTMLElement} Segmented control element.
+ */
+export function buildFormatPicker(selectedFormat, onChange) {
+  const seg = el('div', 'seg');
+  seg.setAttribute('role', 'group');
+  seg.setAttribute('aria-label', 'Question format filter');
+  const current = FORMAT_OPTIONS.find((f) => f.id === selectedFormat) ? selectedFormat : 'all';
+
+  for (const opt of FORMAT_OPTIONS) {
+    const isOn = opt.id === current;
+    const btn = el('button', isOn ? 'active' : '', opt.label);
+    btn.type = 'button';
+    btn.setAttribute('aria-pressed', String(isOn));
+    btn.addEventListener('click', () => {
+      seg.querySelectorAll('button').forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      onChange(opt.id);
+    });
+    seg.appendChild(btn);
+  }
+  return seg;
+}
+
+/**
+ * Render a collapsible objective picker scoped to the currently selected SY0-801 domains.
+ * @param {object} manifest Public manifest with `domains[].objectives`.
+ * @param {Array<string>} selectedDomains Active domain IDs.
+ * @param {Array<string>} selectedObjectives Initially selected objective codes.
+ * @param {function(Array<string>): void} onChange Callback with updated objective codes.
+ * @returns {{ element: HTMLElement, updateDomains: function(Array<string>): void }}
+ */
+export function buildObjectivePicker(manifest, selectedDomains, selectedObjectives, onChange) {
+  const selected = new Set((selectedObjectives || []).map(String));
+  const details = document.createElement('details');
+  details.className = 'sofos-objective-details';
+  if (selected.size > 0) details.open = true;
+
+  const summary = document.createElement('summary');
+  summary.style.cursor = 'pointer';
+  summary.style.padding = '0.35rem 0';
+  summary.style.fontWeight = '600';
+  details.appendChild(summary);
+
+  const body = el('div', 'stack sofos-objective-list');
+  details.appendChild(body);
+
+  const allObjectives = [];
+  if (Array.isArray(manifest?.domains)) {
+    for (const dom of manifest.domains) {
+      const domId = String(dom.id);
+      for (const obj of (dom.objectives || [])) {
+        if (obj?.code) {
+          allObjectives.push({ domain: domId, code: String(obj.code), title: String(obj.title || `Objective ${obj.code}`) });
+        }
+      }
+    }
+  }
+
+  let currentDomains = new Set((selectedDomains || ['1', '2', '3', '4', '5']).map(String));
+
+  const updateSummary = () => {
+    summary.textContent = selected.size > 0
+      ? `Objectives (${selected.size} selected)`
+      : 'Objectives (All in selected domains)';
+  };
+
+  const renderList = () => {
+    body.innerHTML = '';
+    const visible = allObjectives.filter((o) => currentDomains.size === 0 || currentDomains.has(o.domain));
+    const visibleCodes = new Set(visible.map((o) => o.code));
+    let pruned = false;
+    for (const code of Array.from(selected)) {
+      if (!visibleCodes.has(code)) {
+        selected.delete(code);
+        pruned = true;
+      }
+    }
+    updateSummary();
+    if (pruned) onChange(Array.from(selected));
+
+    if (!visible.length) {
+      body.appendChild(el('p', 'muted', 'Select at least one domain to filter by objective.'));
+      return;
+    }
+
+    if (selected.size > 0) {
+      const clearBtn = el('button', 'small sofos-btn', 'Clear objective filter');
+      clearBtn.type = 'button';
+      clearBtn.addEventListener('click', () => {
+        selected.clear();
+        renderList();
+        onChange([]);
+      });
+      body.appendChild(clearBtn);
+    }
+
+    const grid = el('div', 'units sofos-objective-grid');
+    for (const obj of visible) {
+      const lbl = el('label', 'card row sofos-check-card');
+      lbl.dataset.tone = 'blue';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.value = obj.code;
+      cb.checked = selected.has(obj.code);
+      cb.addEventListener('change', () => {
+        if (cb.checked) selected.add(obj.code);
+        else selected.delete(obj.code);
+        updateSummary();
+        onChange(Array.from(selected));
+      });
+      const wrap = el('span', 'sofos-check-title');
+      wrap.appendChild(el('span', 'unit-number', obj.code));
+      wrap.appendChild(document.createTextNode(obj.title));
+      lbl.append(cb, wrap);
+      grid.appendChild(lbl);
+    }
+    body.appendChild(grid);
+  };
+
+  renderList();
+
+  return {
+    element: details,
+    updateDomains(nextDomains) {
+      currentDomains = new Set((nextDomains || []).map(String));
+      renderList();
+    },
+  };
+}
+
 /**
  * Ask before an action that loses work, with the reference design's confirm dialog: a small label over the title, one line of
  * text, then the action (danger fill) and Close. Without <dialog> support the action runs after window.confirm.

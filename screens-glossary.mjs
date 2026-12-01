@@ -52,10 +52,49 @@ export async function renderGlossaryScreen(container, ctx = {}) {
   section.append(toolbarHost, countLine, listHost);
   container.appendChild(section);
 
-  toolbarHost.appendChild(buildGlossaryToolbar(filterState, (next) => {
+  const entryById = new Map(entries.map((e) => [e.id, e]));
+  let highlightedId = ctx?.params?.entryId || null;
+
+  const toolbarEl = buildGlossaryToolbar(filterState, (next) => {
     filterState = next;
     sync();
-  }));
+  }, { debounceMs: 150 });
+  toolbarHost.appendChild(toolbarEl);
+
+  function applyHighlight(entryId) {
+    const prev = listHost.querySelector('.sofos-glossary-card.is-highlighted');
+    if (prev) {
+      prev.classList.remove('is-highlighted');
+      prev.style.outline = '';
+      prev.style.outlineOffset = '';
+    }
+    highlightedId = entryId;
+    if (!entryId) return null;
+    const targetEl = listHost.querySelector(`[data-entry-id="${entryId}"]`);
+    if (targetEl) {
+      targetEl.classList.add('is-highlighted');
+      targetEl.style.outline = '2px solid var(--blue)';
+      targetEl.style.outlineOffset = '2px';
+    }
+    return targetEl;
+  }
+
+  function jumpToEntry(relId) {
+    if (!entryById.has(relId)) return;
+    let targetEl = listHost.querySelector(`[data-entry-id="${relId}"]`);
+    if (!targetEl) {
+      filterState = { query: '', domain: 'all' };
+      toolbarEl.syncFilterState?.(filterState);
+      sync();
+      targetEl = listHost.querySelector(`[data-entry-id="${relId}"]`);
+    }
+    const elNode = applyHighlight(relId) || targetEl;
+    if (elNode) {
+      elNode.tabIndex = -1;
+      elNode.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+      elNode.focus?.({ preventScroll: true });
+    }
+  }
 
   // Re-render filtered entries whenever search query or domain pill changes.
   function sync() {
@@ -67,13 +106,23 @@ export async function renderGlossaryScreen(container, ctx = {}) {
       listHost.appendChild(el('p', 'panel muted sofos-empty', 'No glossary entries match this filter.'));
       return;
     }
+    const frag = document.createDocumentFragment();
     for (const entry of matches) {
-      listHost.appendChild(buildGlossaryEntryCard(entry, {
+      frag.appendChild(buildGlossaryEntryCard(entry, {
         onOpenScholar: (scholarId) => navigate('scholar', { guideId: scholarId }),
-        onPracticeDomain: (domId) => navigate('quiz-setup', { domains: [domId] })
+        onPracticeDomain: (domId) => navigate('quiz-setup', { domains: [domId] }),
+        onSelectRelated: (relId) => jumpToEntry(relId),
+        resolveEntry: (id) => entryById.get(id) || null
       }));
+    }
+    listHost.appendChild(frag);
+    if (highlightedId) {
+      applyHighlight(highlightedId);
     }
   }
 
   sync();
+  if (highlightedId) {
+    jumpToEntry(highlightedId);
+  }
 }

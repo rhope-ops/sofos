@@ -5,8 +5,25 @@
  * without any separate cards.json asset.
  */
 
-const PORT_PROTOCOL_RE = /\b(port|tcp|udp|protocol|https?|ssh|rdp|dns|dhcp|snmp|ldap|kerberos|tls|ipsec|smb|smtp|imap|pop3|ntp|syslog|radius|tacacs|sftp|ftps|icmp|bgp|ospf|sip|srtp|mqtt)\b/i;
-const METRIC_RE = /\b(rto|rpo|mttr|mtbf|mttf|mttd|ale|sle|aro|ef|bia|sla|slo|cvss|epss|kpi|kri|roi|tco|exposure factor|annualized|recovery time|recovery point)\b/i;
+const PORT_NUMBER_RE = /\b(?:tcp|udp)\s*(?:\/\s*(?:tcp|udp)\s*)?(?:ports?\s*)?\d{1,5}\b|\bports?\s+\d{1,5}\b/i;
+const METRIC_RE = /\b(rto|rpo|mttr|mtbf|mttf|mttd|mtd|ale|sle|aro|ef|av|bia|sla|slo|cvss|epss|kpi|kri|roi|tco|exposure factor|asset value|annualized|recovery time|recovery point|maximum tolerable downtime)\b/i;
+
+const TRAILING_DASH_PORT_RE = /\s+[-–—]\s+(?:(?:tcp|udp)(?:\s*\/\s*(?:tcp|udp))?\s+)?(?:ports?\s+)?\d{1,5}(?:\s*[/,–-]\s*\d{1,5})*\s*$/i;
+const TRAILING_PAREN_PORT_RE = /\s*\((?:(?:tcp|udp)(?:\s*\/\s*(?:tcp|udp))?\s+)?(?:ports?\s*)?\d{1,5}(?:\s*[/,–-]\s*\d{1,5})*\)\s*$/i;
+
+/**
+ * Strip trailing port numbers (e.g. "SSH (22)", "HTTPS - TCP 443",
+ * "DHCP (UDP 67/68)") from flashcard front text so fronts do not spoil answers.
+ * @param {string} text Raw term or card front text.
+ * @returns {string} Front text without trailing port numbers.
+ */
+export function stripPortFromFront(text) {
+  let out = String(text || '').trim();
+  if (!out) return '';
+  out = out.replace(TRAILING_DASH_PORT_RE, '').trim();
+  out = out.replace(TRAILING_PAREN_PORT_RE, '').trim();
+  return out || String(text || '').trim();
+}
 
 const DOMAIN_LABELS = {
   '1': 'Domain 1: General Security Concepts',
@@ -18,20 +35,35 @@ const DOMAIN_LABELS = {
 
 // Convert a glossary entry into a flip-card object.
 function toFlashcard(entry, preferAcronymFront = false) {
-  const hasAcronym = Boolean(entry.acronym && entry.acronym.trim());
-  const front = preferAcronymFront && hasAcronym
-    ? entry.acronym.trim()
-    : (hasAcronym && entry.term !== entry.acronym ? `${entry.acronym} — ${entry.term}` : entry.term);
-  const back = preferAcronymFront && hasAcronym
-    ? `${entry.term}: ${entry.plain_definition}`
-    : entry.plain_definition;
+  const rawTerm = String(entry.term || '').trim();
+  const cleanTerm = stripPortFromFront(rawTerm);
+  const portStripped = cleanTerm !== rawTerm;
+  const acronym = entry.acronym ? String(entry.acronym).trim() : '';
+  const hasAcronym = Boolean(acronym);
+  const sameAsAcronym = hasAcronym && cleanTerm.toLowerCase() === acronym.toLowerCase();
+
+  const rawFront = preferAcronymFront && hasAcronym
+    ? acronym
+    : (hasAcronym && !sameAsAcronym ? `${acronym} — ${cleanTerm}` : cleanTerm);
+  const front = stripPortFromFront(rawFront);
+
+  const def = String(entry.plain_definition || '').trim();
+  let back;
+  if (preferAcronymFront && hasAcronym && !sameAsAcronym) {
+    back = `${rawTerm}: ${def}`;
+  } else if (portStripped && !def.toLowerCase().includes(rawTerm.toLowerCase())) {
+    back = `${rawTerm} — ${def}`;
+  } else {
+    back = def;
+  }
+
   return {
     id: `card-${entry.id}`,
     glossaryId: entry.id,
     front,
     back,
-    acronym: entry.acronym || null,
-    term: entry.term,
+    acronym: acronym || null,
+    term: rawTerm,
     domain: entry.domain ?? null,
     objective: entry.objective ?? null,
     scholarId: entry.scholar_id ?? null
@@ -48,8 +80,8 @@ function isPortEntry(entry) {
   if (entry.category === 'port') {
     return true;
   }
-  const text = `${entry.term || ''} ${entry.acronym || ''} ${entry.plain_definition || ''}`;
-  return PORT_PROTOCOL_RE.test(text);
+  const text = `${entry.term || ''} ${entry.plain_definition || ''}`;
+  return PORT_NUMBER_RE.test(text);
 }
 
 // Return true when a glossary entry belongs in the Recovery & Risk Metrics deck.

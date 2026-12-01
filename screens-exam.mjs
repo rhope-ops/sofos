@@ -24,6 +24,8 @@ import { timeBucket } from './analytics.mjs';
 import { createTelemetrySession, buildBatchPayload, sendTelemetryBatch } from './telemetry.mjs';
 import { el, arrowButton, ARROW_BACK, ARROW_NEXT, confirmDialog } from './setup-ui.mjs';
 import { formatCountdown, startCountdown, buildExamNavigator, renderAssessmentCard } from './exam-ui.mjs';
+import { recordRunHistory } from './history.mjs';
+import { renderSessionReviewScreen } from './screens-review.mjs';
 
 let activeExamCleanup = null;
 let activeAdaptivePool = [];
@@ -197,26 +199,115 @@ export function renderExamSetupScreen(container) {
   container.appendChild(sec);
 }
 
-// Finalize exam, record local stats, flush telemetry batch, and navigate to results.
+// Build a full review-run descriptor for a completed Practice Exam.
+function buildExamReviewRun(exam, initialFilter = 'all') {
+  if (!exam || !Array.isArray(exam.items) || !exam.items.length) return null;
+  return {
+    id: exam.id || 'exam',
+    mode: 'exam',
+    title: 'SY0-801 Practice Exam Review',
+    backScreen: 'exam-results',
+    initialFilter,
+    paused: Boolean(exam.paused),
+    summary: exam.summary || null,
+    entries: exam.items.map((item, idx) => ({
+      item,
+      result: exam.results?.[item.id] || { correct: false, scoreBp: 0, partial: false },
+      response: exam.responses?.[item.id],
+      flagged: Boolean(exam.flagged?.[item.id]),
+      number: idx + 1,
+    })),
+  };
+}
+
+// Build a full review-run descriptor for a completed Adaptive CAT session.
+function buildAdaptiveReviewRun(session, pool = [], initialFilter = 'all') {
+  const hist = Array.isArray(session?.history) ? session.history : [];
+  if (!hist.length) return null;
+  const byId = new Map();
+  for (const it of pool || []) {
+    if (it?.id) byId.set(it.id, it);
+  }
+  const entries = [];
+  hist.forEach((h, idx) => {
+    const item = byId.get(h.itemId);
+    if (!item) return;
+    entries.push({
+      item,
+      result: h.result || { correct: Number(h.score) >= 1, scoreBp: Math.round((Number(h.score) || 0) * 10000), partial: Number(h.score) > 0 && Number(h.score) < 1 },
+      response: h.response,
+      flagged: Boolean(session.flagged?.[h.itemId]),
+      number: idx + 1,
+    });
+  });
+  if (!entries.length) return null;
+  return {
+    id: session.id || 'adaptive',
+    mode: 'adaptive',
+    title: 'Adaptive Practice Review (Beta)',
+    backScreen: 'adaptive-results',
+    initialFilter,
+    paused: Boolean(session.paused),
+    summary: session.summary || null,
+    entries,
+  };
+}
+
+// Mount renderSessionReviewScreen in-place while storing state.reviewRun for router compatibility.
+function openSessionReview(container, reviewRun, returnRenderer) {
+  if (!reviewRun || !reviewRun.entries?.length) return;
+  setState({ reviewRun });
+  renderSessionReviewScreen(container, state, {
+    go: (scr, params = {}) => {
+      if (scr === reviewRun.backScreen) {
+        returnRenderer(container);
+      } else {
+        navigate(scr, params);
+      }
+    },
+  });
+}
+
+// Finalize exam, record local stats & history, flush telemetry batch, and navigate to results.
 function completeExamAndFlush(exam, timedOut) {
   // Run once only: the timer and the Submit dialog can both end the exam.
   if (exam.finished) return;
   clearActiveTimer();
-  const summary = finalizeExam(exam, Date.now(), timedOut);
+  const finishedAt = Date.now();
+  const summary = finalizeExam(exam, finishedAt, timedOut);
+  const paused = Boolean(exam.paused);
+  const finalSummary = { ...summary, paused };
+  let correct = 0;
   for (const item of exam.items) {
     const res = exam.results[item.id];
     if (res) {
+      if (res.correct) correct += 1;
       recordStat(item.id, { scoreBp: res.scoreBp, assisted: false, mode: 'exam' });
     }
   }
+  recordRunHistory({
+    id: exam.id,
+    mode: 'exam',
+    ts: finishedAt,
+    scoreBp: finalSummary.scoreBp,
+    percent: finalSummary.percent,
+    passed: Boolean(finalSummary.passed),
+    total: finalSummary.total,
+    correct,
+    paused,
+    domainBreakdown: finalSummary.domains,
+    itemCount: finalSummary.total,
+  });
   const settings = getSettings();
-  if (settings.telemetryOptIn && summary.telemetryEvents.length) {
-    const payload = buildBatchPayload('exam', summary.telemetryEvents);
+  if (settings.telemetryOptIn && finalSummary.telemetryEvents.length) {
+    const payload = buildBatchPayload('exam', finalSummary.telemetryEvents);
     sendTelemetryBatch(payload, { telemetryOptIn: true });
   }
   clearExam();
-  saveLastResult({ kind: 'exam-results', summary, finishedAt: Date.now() });
-  setState({ exam: { ...exam, summary } });
+  const finishedExam = { ...exam, summary: finalSummary };
+  const reviewRun = buildExamReviewRun(finishedExam, 'all');
+  saveLastResult({ kind: 'exam-results', summary: finalSummary, finishedAt });
+  setState({ exam: finishedExam, reviewRun });
   navigate('exam-results');
 }
 
@@ -385,6 +476,12 @@ export function renderExamResultsScreen(container) {
   const vTag = el('span', 'tag verdict-tag', summary.passed ? 'Pass' : 'Not Passing');
   vTag.dataset.tone = summary.passed ? 'good' : 'bad';
   vRow.appendChild(vTag);
+  const wasPaused = Boolean(summary.paused || state.exam?.paused);
+  if (wasPaused) {
+    const pBadge = el('span', 'tag exam-paused-badge', 'Paused');
+    pBadge.dataset.tone = 'warn';
+    vRow.appendChild(pBadge);
+  }
   verdict.appendChild(vRow);
   const status = summary.timedOut ? ' · Time expired' : '';
   const missedCount = Array.isArray(summary.missed) ? summary.missed.length : (Number(summary.missedCount) || 0);
@@ -414,8 +511,36 @@ export function renderExamResultsScreen(container) {
   domPanel.appendChild(bars);
   sec.appendChild(domPanel);
 
+  const reviewRun = (state.reviewRun?.mode === 'exam' && state.reviewRun.entries?.length)
+    ? state.reviewRun
+    : buildExamReviewRun(state.exam, 'all');
+
+  if (reviewRun && reviewRun.entries.length > 0) {
+    const reviewRow = el('div', 'navrow actions sofos-action-row review-cta-row');
+    const reviewAllBtn = el('button', 'primary sofos-btn sofos-btn-primary', `Review all questions (${reviewRun.entries.length})`);
+    reviewAllBtn.id = 'exam-review-all';
+    reviewAllBtn.type = 'button';
+    reviewAllBtn.dataset.tone = 'violet';
+    reviewAllBtn.addEventListener('click', () => {
+      openSessionReview(container, { ...reviewRun, initialFilter: 'all' }, renderExamResultsScreen);
+    });
+    reviewRow.appendChild(reviewAllBtn);
+
+    const reviewMissedCount = reviewRun.entries.filter((e) => !e.result?.correct).length;
+    if (reviewMissedCount > 0) {
+      const reviewMissedBtn = el('button', 'sofos-btn', `Review missed (${reviewMissedCount})`);
+      reviewMissedBtn.id = 'exam-review-missed';
+      reviewMissedBtn.type = 'button';
+      reviewMissedBtn.addEventListener('click', () => {
+        openSessionReview(container, { ...reviewRun, initialFilter: 'missed' }, renderExamResultsScreen);
+      });
+      reviewRow.appendChild(reviewMissedBtn);
+    }
+    sec.appendChild(reviewRow);
+  }
+
   const actions = el('div', 'navrow actions sofos-action-row');
-  const homeBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Return Home');
+  const homeBtn = el('button', reviewRun ? 'sofos-btn' : 'primary sofos-btn sofos-btn-primary', 'Return Home');
   homeBtn.type = 'button';
   homeBtn.addEventListener('click', () => navigate('home'));
   const retryBtn = el('button', 'sofos-btn', 'New Exam');
@@ -508,15 +633,54 @@ export function renderAdaptiveSetupScreen(container) {
   container.appendChild(sec);
 }
 
-// Finalize adaptive CAT session, flush telemetry batch, and show results.
+// Finalize adaptive CAT session, record score history, flush telemetry batch, and show results.
 function finishAdaptiveSession(session, timedOut) {
   if (!session || session.finished) return;
   clearActiveTimer();
+  const finishedAt = Date.now();
   const summary = finalizeAdaptive(session, timedOut);
+  const hist = Array.isArray(session.history) ? session.history : [];
+  const total = summary.itemsTaken || hist.length;
+  let scoreSumBp = 0;
+  let correct = 0;
+  const domAgg = {};
+  for (const h of hist) {
+    const bp = Math.round((Number(h.score) || 0) * 10000);
+    scoreSumBp += bp;
+    if (h.result?.correct || Number(h.score) >= 1) correct += 1;
+    const dom = String(h.domain || '');
+    if (dom) {
+      if (!domAgg[dom]) domAgg[dom] = { domain: dom, total: 0, scoreSumBp: 0 };
+      domAgg[dom].total += 1;
+      domAgg[dom].scoreSumBp += bp;
+    }
+  }
+  const scoreBp = total > 0 ? Math.round(scoreSumBp / total) : 0;
+  const percent = Math.round(scoreBp / 100);
+  const domainBreakdown = Object.values(domAgg).map((d) => ({
+    domain: d.domain,
+    total: d.total,
+    scoreBp: d.total ? Math.round(d.scoreSumBp / d.total) : 0,
+  }));
+  recordRunHistory({
+    id: session.id,
+    mode: 'adaptive',
+    ts: finishedAt,
+    scoreBp,
+    percent,
+    passed: Boolean(summary.passed),
+    total,
+    correct,
+    paused: Boolean(session.paused),
+    domainBreakdown,
+    itemCount: total,
+    scaledScore: summary.scaledScore,
+  });
+
   const settings = getSettings();
-  if (settings.telemetryOptIn && session.history.length) {
+  if (settings.telemetryOptIn && hist.length) {
     const tel = createTelemetrySession('adaptive', { telemetryOptIn: true });
-    for (const h of session.history) {
+    for (const h of hist) {
       if (h.result) {
         tel.record({ id: h.itemId, format: h.format }, h.result, { assisted: false, elapsedMs: h.elapsedMs });
       }
@@ -524,8 +688,10 @@ function finishAdaptiveSession(session, timedOut) {
     tel.flush();
   }
   clearAdaptive();
-  saveLastResult({ kind: 'adaptive-results', summary, finishedAt: Date.now() });
-  setState({ adaptive: { ...session, summary } });
+  const finishedSession = { ...session, summary };
+  const reviewRun = buildAdaptiveReviewRun(finishedSession, activeAdaptivePool, 'all');
+  saveLastResult({ kind: 'adaptive-results', summary, finishedAt });
+  setState({ adaptive: finishedSession, reviewRun });
   navigate('adaptive-results');
 }
 
@@ -609,6 +775,10 @@ export function renderAdaptiveScreen(container) {
     const elapsedMs = Math.max(0, Date.now() - (session.itemStartedAt || Date.now()));
     recordStat(item.id, { scoreBp: result.scoreBp, assisted: false, mode: 'adaptive' });
     recordAdaptiveAnswer(session, item, result.score, { result, elapsedMs, tb: timeBucket(elapsedMs) });
+    const latestHistory = session.history[session.history.length - 1];
+    if (latestHistory) {
+      latestHistory.response = resp;
+    }
 
     const check = shouldStopAdaptive(session, Date.now());
     if (check.stop) {
@@ -639,7 +809,7 @@ export function renderAdaptiveScreen(container) {
 
 /**
  * Render the Adaptive CAT (Beta) Results screen with 100-900 score, Beta badge,
- * notFinished warning on timeout, and R29 disclaimer.
+ * notFinished warning on timeout, R29 disclaimer, and post-session question review.
  * @param {HTMLElement} container Root screen container.
  */
 export function renderAdaptiveResultsScreen(container) {
@@ -661,13 +831,60 @@ export function renderAdaptiveResultsScreen(container) {
 
   const verdict = el('section', 'panel exam-verdict');
   verdict.dataset.tone = 'gold';
-  verdict.appendChild(el('p', 'verdict-score sofos-score-big', `${summary.scaledScore} / 900`));
+  const vRow = el('div', 'verdict-row');
+  vRow.appendChild(el('strong', 'verdict-score sofos-score-big', `${summary.scaledScore} / 900`));
+  if (!summary.notFinished && typeof summary.passed === 'boolean') {
+    const vTag = el('span', 'tag verdict-tag', summary.passed ? 'Pass' : 'Not Passing');
+    vTag.dataset.tone = summary.passed ? 'good' : 'bad';
+    vRow.appendChild(vTag);
+  }
+  verdict.appendChild(vRow);
   verdict.appendChild(el('p', 'lede sofos-lead', `95% CI: ${summary.ciLow}–${summary.ciHigh} · ${summary.itemsTaken} items completed`));
   verdict.appendChild(el('p', 'sofos-disclaimer', summary.disclaimer || R29_DISCLAIMER));
   sec.appendChild(verdict);
 
+  const reviewRun = (state.reviewRun?.mode === 'adaptive' && state.reviewRun.entries?.length)
+    ? state.reviewRun
+    : buildAdaptiveReviewRun(state.adaptive, activeAdaptivePool, 'all');
+  const hasAdaptiveHistory = Boolean(reviewRun?.entries?.length || state.adaptive?.history?.length);
+
+  if (hasAdaptiveHistory) {
+    const totalCount = reviewRun?.entries?.length || state.adaptive.history.length;
+    const missedCount = reviewRun
+      ? reviewRun.entries.filter((e) => !e.result?.correct).length
+      : state.adaptive.history.filter((h) => !(h.result?.correct || Number(h.score) >= 1)).length;
+
+    const launchReview = async (filterId) => {
+      let readyRun = reviewRun;
+      if (!readyRun) {
+        const pool = await ensureAdaptivePool();
+        readyRun = buildAdaptiveReviewRun(state.adaptive, pool, filterId);
+      }
+      if (readyRun) {
+        openSessionReview(container, { ...readyRun, initialFilter: filterId }, renderAdaptiveResultsScreen);
+      }
+    };
+
+    const reviewRow = el('div', 'navrow actions sofos-action-row review-cta-row');
+    const reviewAllBtn = el('button', 'primary sofos-btn sofos-btn-primary', `Review all questions (${totalCount})`);
+    reviewAllBtn.id = 'adaptive-review-all';
+    reviewAllBtn.type = 'button';
+    reviewAllBtn.dataset.tone = 'gold';
+    reviewAllBtn.addEventListener('click', () => { launchReview('all'); });
+    reviewRow.appendChild(reviewAllBtn);
+
+    if (missedCount > 0) {
+      const reviewMissedBtn = el('button', 'sofos-btn', `Review missed (${missedCount})`);
+      reviewMissedBtn.id = 'adaptive-review-missed';
+      reviewMissedBtn.type = 'button';
+      reviewMissedBtn.addEventListener('click', () => { launchReview('missed'); });
+      reviewRow.appendChild(reviewMissedBtn);
+    }
+    sec.appendChild(reviewRow);
+  }
+
   const actions = el('div', 'navrow actions sofos-action-row');
-  const homeBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Return Home');
+  const homeBtn = el('button', hasAdaptiveHistory ? 'sofos-btn' : 'primary sofos-btn sofos-btn-primary', 'Return Home');
   homeBtn.type = 'button';
   homeBtn.addEventListener('click', () => navigate('home'));
   const againBtn = el('button', 'sofos-btn', 'New Adaptive Session');
