@@ -17,7 +17,7 @@
       "T5.1-009-M01",
       "T5.1-009-M02"
     ],
-    "summary": "Security guidelines and standards turn broad governance goals into clear technical rules. Guidelines recommend proven configurations and best practices. Standards set required bars for passwords, physical badges, protocols, and encryption. Together, these references keep security baselines consistent across vendors.",
+    "summary": "Security governance moves from broad leadership intent down to daily technical tasks. Policies set mandatory direction, standards enforce measurable baselines, procedures give step-by-step actions, and guidelines recommend proven practices. External benchmarks, advisories, and cryptographic standards keep configurations consistent across vendors.",
     "how_it_works": "Benchmarks capture expert consensus on secure setup. CIS Benchmarks give prescriptive configuration advice across more than 25 vendor product families. CIS Critical Security Controls prioritize simplified best practices to strengthen overall security posture. Security advisories alert teams to active threats and help maintain situational awareness. DISA STIGs are implementation guides tied to Department of Defense policy for a specific product and version. A reference architecture defines what capabilities a service must provide rather than how to build it. A control baseline gathers the safeguards a system needs to meet legal, regulatory, or policy rules. Under NIST SP 800-63B-4, single-factor passwords need at least 15 characters. Passwords used strictly inside multi-factor authentication need at least 8 characters. That standard also drops timed password changes unless evidence shows compromise. Physical security standards align items such as enterprise ID badges to ease staff mobility and automated entry. The Request for Comments (RFC) series archives Internet technical specifications, though not every RFC is a standard. For encryption, FIPS 140-3 defines four increasing security levels for cryptographic modules. FIPS 197 defines AES as a symmetric block cipher using 128-, 192-, or 256-bit keys on 128-bit blocks.",
     "on_the_job": "A systems engineer prepares a new enterprise server fleet for launch. The team applies a CIS Benchmark and a product-specific DISA STIG to meet the control baseline. Identity staff apply NIST SP 800-63B-4 rules to portal logins. Storage engineers confirm that hardware modules hold FIPS 140-3 validation and run AES. Operations analysts also review daily advisories for newly reported threats.",
     "how_the_exam_asks": "Questions describe a governance need and ask which benchmark, guideline, or standard fits best. Separate service capability blueprints (reference architecture) from product hardening lists (DISA STIGs and CIS Benchmarks). Know the NIST SP 800-63B-4 length rules and the four FIPS 140-3 security tiers. Remember that not every published RFC carries official Internet standard status.",
@@ -34,6 +34,7 @@
         "setting": "neutral",
         "stem": "A cloud planning board publishes a high-level blueprint that defines what hosted services must provide without prescribing how to build them. Which governance artifact describes this blueprint?",
         "enemies": [],
+        "ref_label": "NIST SP 500-292 — Section 1",
         "answers": [
           {
             "id": "A",
@@ -74,6 +75,7 @@
         "setting": "neutral",
         "stem": "An agency deploys hardware security keys alongside account passphrases on its employee portal. Per NIST SP 800-63B-4, which rule sets the shortest allowed secret in this two-step sign-in setup?",
         "enemies": [],
+        "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management (July 2025) — Section 3.1.1.2, Password Verifiers",
         "answers": [
           {
             "id": "A",
@@ -103,6 +105,94 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Document",
+        "Mandatory?",
+        "Primary Role",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Policy",
+          "Yes",
+          "States high-level management intent and scope",
+          "Information Security Policy"
+        ],
+        [
+          "Standard",
+          "Yes",
+          "Sets specific, measurable baseline rules",
+          "NIST SP 800-63B-4 password floor; FIPS 140-3"
+        ],
+        [
+          "Procedure",
+          "Yes",
+          "Gives ordered, repeatable steps for a task",
+          "Certificate rotation SOP"
+        ],
+        [
+          "Guideline",
+          "No (advisory)",
+          "Recommends flexible best practices",
+          "CIS hardening tips or cloud design advice"
+        ]
+      ],
+      "title": "Governance document hierarchy"
+    },
+    "worked_example": {
+      "scenario": "A systems team prepares 40 Linux web servers for a customer portal that must meet federal baseline rules and strong authentication standards.",
+      "steps": [
+        "Confirm the organization's Information Security Policy mandates hardened baselines and validated encryption.",
+        "Select a product-specific DISA STIG and CIS Benchmark to translate the control baseline into exact OS settings.",
+        "Configure portal logins to enforce NIST SP 800-63B-4: at least 8 characters when paired with MFA (or 15 characters single-factor) and no timed rotation.",
+        "Verify cryptographic modules hold FIPS 140-3 validation and use FIPS 197 AES with 128-bit or 256-bit keys."
+      ],
+      "takeaway": "Policies state what must happen, standards and benchmarks define measurable bars, and procedures show staff how to apply them.",
+      "title": "Hardening a new enterprise server fleet"
+    },
+    "key_takeaways": [
+      "Policy, standard, and procedure are mandatory; a guideline is recommended advice.",
+      "A reference architecture defines what capabilities a service provides, not how to build it.",
+      "NIST SP 800-63B-4 requires 15+ characters for single-factor passwords and 8+ characters inside MFA, with no routine timed rotation.",
+      "FIPS 140-3 defines four cryptographic module security levels; FIPS 197 defines AES (128/192/256-bit keys, 128-bit blocks)."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Four-layer governance document hierarchy showing Policy at the top as mandatory intent, Standard below as mandatory rules, Procedure next as step-by-step tasks, and Guideline at the base as recommended practices.",
+      "scene": {
+        "layout": "layers",
+        "viewBox": "0 0 620 350",
+        "title": "Governance Document Hierarchy",
+        "caption": "Top three tiers are mandatory; guidelines offer flexible best-practice advice.",
+        "layers": [
+          {
+            "badge": "Policy",
+            "label": "High-level leadership intent",
+            "detail": "Mandatory; broad rules and accountability",
+            "tone": "blue"
+          },
+          {
+            "badge": "Standard",
+            "label": "Measurable technical baselines",
+            "detail": "Mandatory; e.g., FIPS 140-3, NIST SP 800-63B-4",
+            "tone": "scholar"
+          },
+          {
+            "badge": "Procedure",
+            "label": "Step-by-step task instructions",
+            "detail": "Mandatory; repeatable SOPs and checklists",
+            "tone": "violet"
+          },
+          {
+            "badge": "Guideline",
+            "label": "Recommended best practices",
+            "detail": "Optional; flexible advice when no standard fits",
+            "tone": "good"
+          }
+        ]
+      }
+    },
     "cover_terms": ["Advisories", "Baselines", "CIS Critical Security Controls", "FIPS 140-3", "FIPS 197 (AES)", "FIPS 197", "NIST SP 800-63B (Digital Identity Guidelines: Authentication)", "Physical security", "Reference architecture", "Request for comments", "RFC"]
   },
   {
@@ -133,6 +223,7 @@
         "setting": "neutral",
         "stem": "A logistics firm drafts a strategy so payroll, dispatch, and customer fulfillment keep running throughout a regional outage and afterward. Which document focuses on sustaining those mission functions?",
         "enemies": [],
+        "ref_label": "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems (May 2010) — Section 2.2.1, Business Continuity Plan (BCP)",
         "answers": [
           {
             "id": "A",
@@ -173,6 +264,7 @@
         "setting": "rush",
         "stem": "After severe flooding shuts down a base data center for weeks, MSgt Rush directs airmen to rebuild the scheduling application and host infrastructure at a backup facility. Which plan scope does this work execute?",
         "enemies": [],
+        "ref_label": "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems (May 2010) — Section 2.2.6, Disaster Recovery Plan (DRP)",
         "answers": [
           {
             "id": "A",
@@ -201,6 +293,52 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Document",
+        "Executed By",
+        "Primary Scope"
+      ],
+      "rows": [
+        [
+          "SOP",
+          "Human staff",
+          "Detailed repeatable steps for routine security tasks"
+        ],
+        [
+          "Runbook",
+          "Automation / ops tools",
+          "Ordered technical actions executed on managed hosts"
+        ],
+        [
+          "BCP",
+          "Business & leadership",
+          "Sustains core mission processes during and after a disruption"
+        ],
+        [
+          "DRP",
+          "IT & infrastructure",
+          "Restores damaged systems and apps at an alternate site"
+        ]
+      ],
+      "title": "Procedures and continuity plans compared"
+    },
+    "worked_example": {
+      "scenario": "Flooding knocks out a company's primary data center and regional office for ten days.",
+      "steps": [
+        "Leadership activates the BCP so customer billing, dispatch, and payroll continue from unaffected sites.",
+        "Infrastructure engineers execute the DRP to restore core database and scheduling servers at the alternate facility.",
+        "Cloud engineers trigger an automated runbook to stand up managed instances and verify health checks in sequence.",
+        "Security staff follow the certificate-rotation SOP to issue fresh TLS credentials for the restored endpoints."
+      ],
+      "takeaway": "BCP keeps the business mission running, DRP rebuilds damaged IT systems at a backup site, and SOPs/runbooks drive repeatable execution.",
+      "title": "Responding to a severe regional storm outage"
+    },
+    "key_takeaways": [
+      "An SOP gives human staff detailed steps for recurring security tasks; a runbook automates ordered steps on managed hosts.",
+      "A BCP focuses on sustaining mission and business processes during and after a disruption.",
+      "A DRP is an IT-focused plan to restore target applications and infrastructure at an alternate site."
     ],
     "cover_terms": ["Runbooks"]
   },
@@ -238,6 +376,7 @@
         "setting": "neutral",
         "stem": "Leadership approves a governance document setting broad rules on how entry to internal records is managed and which roles may view files under given conditions. Which policy serves this role?",
         "enemies": [],
+        "ref_label": "NIST Computer Security Resource Center Glossary, term \"access control policy\" — Glossary entry",
         "answers": [
           {
             "id": "A",
@@ -278,26 +417,27 @@
         "setting": "neutral",
         "stem": "Before donating retired workstation drives to a local school, a clinic applies a disposal process to the storage hardware. What outcome is that process designed to achieve?",
         "enemies": [],
+        "ref_label": "NIST SP 800-88 Rev. 1, Guidelines for Media Sanitization (December 2014) — Abstract",
         "answers": [
           {
             "id": "A",
-            "text": "Assign low impact tiers to records",
-            "rationale": "Impact tiers categorize how severely a breach affects operations rather than preventing retrieval from donated drives."
+            "text": "Archive drive images for statutory retention",
+            "rationale": "Preserving full disk copies fulfills legal retention schedules rather than preventing data retrieval on donated hardware."
           },
           {
             "id": "B",
-            "text": "Publish a reporting channel for new flaws",
-            "rationale": "A public reporting channel helps external researchers submit software defects rather than protecting retired hardware."
+            "text": "Classify stored files by sensitivity tier",
+            "rationale": "Assigning impact tiers labels data sensitivity rather than clearing records from retired drives before release."
           },
           {
             "id": "C",
             "text": "Make target data recovery infeasible",
-            "rationale": "Sanitizing storage hardware prior to release renders access to target records infeasible for a given level of effort."
+            "rationale": "Media sanitization renders access to target data on retired storage infeasible for a given level of effort prior to release."
           },
           {
             "id": "D",
-            "text": "Keep paper files inside locked cabinets",
-            "rationale": "Locking paper files inside cabinets enforces clean desk rules rather than protecting data on retired digital drives."
+            "text": "Restrict physical access inside locked rooms",
+            "rationale": "Securing hardware inside locked facilities protects active assets rather than clearing drives donated to an outside school."
           }
         ],
         "key": [
@@ -306,6 +446,63 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Policy",
+        "Primary Target",
+        "Key Requirement"
+      ],
+      "rows": [
+        [
+          "AUP / User Agreement",
+          "All staff & contractors",
+          "Signed acknowledgment of rules of behavior before access"
+        ],
+        [
+          "BYOD Policy",
+          "Personal mobile devices",
+          "Uses MAM to protect work data while respecting user privacy"
+        ],
+        [
+          "Clean Desk Policy",
+          "Physical workspaces",
+          "Stores sensitive paper files in folders inside locked cabinets"
+        ],
+        [
+          "Access Control Policy",
+          "Accounts & records",
+          "High-level rules on who may access data and under what conditions"
+        ],
+        [
+          "Retention & Disposal",
+          "Data & retired media",
+          "Retains records per law; sanitizes media before release or reuse"
+        ],
+        [
+          "Vulnerability Disclosure",
+          "External researchers",
+          "Provides a safe, authorized channel to report discovered flaws"
+        ]
+      ],
+      "title": "Core organizational security policies"
+    },
+    "worked_example": {
+      "scenario": "A clinic hires a new analyst who uses a personal phone for work email, while IT retires ten older workstation drives.",
+      "steps": [
+        "Collect a signed AUP rules-of-behavior acknowledgment before provisioning the analyst's account.",
+        "Enroll the analyst's personal phone in mobile application management (MAM) under the BYOD policy.",
+        "Require printed patient forms to be locked in cabinets at shift end under the clean desk policy.",
+        "Sanitize all ten retired workstation drives under the data disposal policy so target data recovery is infeasible before donation."
+      ],
+      "takeaway": "Policies translate legal and privacy duties into concrete rules across onboarding, daily handling, and final media disposal.",
+      "title": "Enforcing lifecycle policies during onboarding and hardware retirement"
+    },
+    "key_takeaways": [
+      "Staff sign an AUP acknowledgment before receiving system access.",
+      "MAM supports BYOD privacy concerns better than full-device MDM while still protecting corporate app data.",
+      "Media sanitization makes recovering target data infeasible prior to disposal, external release, or reuse.",
+      "An incident response policy sets purpose, scope, roles, management commitment, coordination, and compliance."
     ],
     "cover_terms": ["Acceptable use policy", "AUP", "Access control", "Bring your own device", "BYOD", "Clean desk", "Data classification and retention", "Data disposal", "Incident response", "Information security", "Vulnerability disclosure"]
   },
@@ -342,6 +539,7 @@
         "setting": "neutral",
         "stem": "A hospital logs a newly discovered database weakness in its central tracking register. Which assigned party stays answerable for keeping that finding within approved corporate limits?",
         "enemies": [],
+        "ref_label": "NIST IR 8286, Integrating Cybersecurity and Enterprise Risk Management (ERM) (October 2020) — Table 2, Descriptions of Notional Cybersecurity Risk Register Template Elements",
         "answers": [
           {
             "id": "A",
@@ -382,21 +580,22 @@
         "setting": "neutral",
         "stem": "A retail chain estimates outage losses in exact currency figures so budget planners can compare those totals directly with revenue targets. Which evaluation method produces values that keep their mathematical meaning beyond the study?",
         "enemies": [],
+        "ref_label": "NIST Computer Security Resource Center Glossary, term \"quantitative assessment\" — Glossary entry",
         "answers": [
           {
             "id": "A",
             "text": "Qualitative risk grading",
-            "rationale": "Nonnumerical tiers label severity broadly without preserving exact mathematical ratios outside the review."
+            "rationale": "Nonnumerical tiers label severity broadly without preserving exact mathematical ratios outside the study."
           },
           {
             "id": "B",
-            "text": "Descriptive tier scoring",
-            "rationale": "Text labels group findings into relative bands rather than producing portable numeric totals."
+            "text": "Compliance gap analysis",
+            "rationale": "Comparing current controls against a target profile identifies missing safeguards rather than portable monetary ratios."
           },
           {
             "id": "C",
-            "text": "Ordinal priority ranking",
-            "rationale": "Ordered rankings show relative priority without maintaining consistent proportional meaning across financial reports."
+            "text": "Threat actor profiling",
+            "rationale": "Cataloging adversary motives and capabilities guides defense planning rather than generating proportional currency totals."
           },
           {
             "id": "D",
@@ -410,6 +609,53 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Dimension",
+        "Qualitative Analysis",
+        "Quantitative Analysis"
+      ],
+      "rows": [
+        [
+          "Scale used",
+          "Nonnumerical tiers (Low, Medium, High)",
+          "Exact numbers (dollars, percentages, annual rates)"
+        ],
+        [
+          "Speed & effort",
+          "Faster; relies on expert judgment",
+          "Slower; requires asset values and historical data"
+        ],
+        [
+          "Portability",
+          "Meaning is tied to the local scale",
+          "Values and ratios hold meaning outside the study"
+        ],
+        [
+          "Best use case",
+          "Rapid triage across many findings",
+          "Cost-benefit justification for budgets and controls"
+        ]
+      ],
+      "title": "Qualitative vs. quantitative risk analysis"
+    },
+    "worked_example": {
+      "scenario": "An analyst finds an unpatched web service on a payment server that already sits behind MFA and a network firewall.",
+      "steps": [
+        "Confirm the server's mission priority in the asset inventory and name the department lead as the designated risk owner.",
+        "Estimate impact (high financial and compliance harm) and likelihood, accounting for existing MFA and firewall mitigations.",
+        "Assign a qualitative tier (High) for rapid register triage and consolidate related findings under one category.",
+        "Run quantitative dollar estimates so finance can weigh remediation cost against expected outage loss."
+      ],
+      "takeaway": "Qualitative tiers speed triage while quantitative numbers justify budgets, and active safeguards lower susceptibility.",
+      "title": "Assessing a newly discovered payment-server weakness"
+    },
+    "key_takeaways": [
+      "Asset identification comes first so systems are protected in line with mission importance.",
+      "The risk owner is responsible and accountable for keeping a tracked risk within enterprise limits.",
+      "Risk scoring combines likelihood and impact while factoring in current mitigations that lower susceptibility.",
+      "Qualitative analysis uses nonnumerical tiers; quantitative analysis uses portable numbers and ratios."
     ],
     "cover_terms": ["Asset identification", "Categorization", "Current mitigations", "Likelihood/probability", "Owner", "Qualitative vs. quantitative", "Scoring", "Stakeholder ownership"]
   },
@@ -443,6 +689,7 @@
         "setting": "neutral",
         "stem": "A municipal utility retires an unsupported remote telemetry service because keeping it active poses too much danger. Which risk treatment removes the underlying technology or activity altogether?",
         "enemies": [],
+        "ref_label": "SP 800-39 — Risk response, \"Risk Avoidance\"",
         "answers": [
           {
             "id": "A",
@@ -483,6 +730,7 @@
         "setting": "rush",
         "stem": "MSgt Rush signs a base agreement placing complete legal duty for card processing outages on an outside clearinghouse. Which treatment approach assigns total obligation to an external party?",
         "enemies": [],
+        "ref_label": "NIST SP 800-39, Managing Information Security Risk (March 2011) — Section 3.3, Responding to Risk, Risk Sharing or Transfer",
         "answers": [
           {
             "id": "A",
@@ -512,6 +760,99 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Treatment",
+        "What It Does",
+        "When to Choose It"
+      ],
+      "rows": [
+        [
+          "Avoid",
+          "Eliminates the risky activity or system",
+          "Exposure exceeds tolerance and the service can be retired"
+        ],
+        [
+          "Mitigate",
+          "Adds controls to lower likelihood or impact",
+          "Core service must stay online and risk must drop"
+        ],
+        [
+          "Transfer",
+          "Shifts full liability to another party",
+          "Cyber insurance or full contractual indemnification"
+        ],
+        [
+          "Share",
+          "Splits a portion of liability with a partner",
+          "Joint cloud hosting or shared-responsibility contract"
+        ],
+        [
+          "Accept",
+          "Tolerates current exposure without new controls",
+          "Risk sits inside approved organizational tolerance"
+        ]
+      ],
+      "title": "Core risk treatment options"
+    },
+    "worked_example": {
+      "scenario": "A manufacturing plant reviews four risk register entries with executive leadership during a quarterly ERM meeting.",
+      "steps": [
+        "An unsupported remote telemetry tool has high likelihood and high impact; leadership retires it (Avoid).",
+        "A core factory controller cannot be shut down, so engineers isolate it on a segmented VLAN (Mitigate).",
+        "Catastrophic breach recovery costs exceed cash reserves, so finance buys a cyber insurance policy (Transfer).",
+        "A lobby label printer outage has low likelihood and low impact inside tolerance; management logs it as tolerated (Accept)."
+      ],
+      "takeaway": "Each risk register entry maps to a deliberate treatment based on likelihood, impact, and organizational tolerance.",
+      "title": "Choosing treatments from a quarterly risk register"
+    },
+    "key_takeaways": [
+      "A risk register is a living communication channel that matures through regular reviews.",
+      "Avoid removes the activity; mitigate lowers exposure with controls while keeping the system running.",
+      "Transfer shifts full liability to another party; sharing shifts only a portion.",
+      "Accept applies only when exposure stays within approved organizational risk tolerance."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Three-by-three risk matrix crossing Low, Medium, and High Likelihood against Low, Medium, and High Impact, showing treatment priorities from Accept in the low corner to Avoid or Mitigate in the high corner.",
+      "scene": {
+        "layout": "matrix",
+        "viewBox": "0 0 620 236",
+        "title": "Likelihood x Impact Risk Matrix & Treatment",
+        "caption": "Higher likelihood and impact drive avoidance, mitigation, or transfer.",
+        "columns": [
+          "Low Impact",
+          "Medium Impact",
+          "High Impact"
+        ],
+        "rows": [
+          {
+            "label": "High Likelihood",
+            "cells": [
+              "Medium: Mitigate",
+              "High: Mitigate",
+              "Critical: Avoid / Mitigate"
+            ]
+          },
+          {
+            "label": "Medium Likelihood",
+            "cells": [
+              "Low: Accept / Monitor",
+              "Medium: Mitigate",
+              "High: Mitigate / Transfer"
+            ]
+          },
+          {
+            "label": "Low Likelihood",
+            "cells": [
+              "Low: Accept",
+              "Low: Accept / Monitor",
+              "Medium: Transfer / Mitigate"
+            ]
+          }
+        ]
+      }
+    },
     "cover_terms": ["Accepting", "Avoiding", "Mitigating", "Reviews", "Transferring"]
   },
   {
@@ -529,10 +870,10 @@
       "T5.2-023",
       "T5.2-024"
     ],
-    "summary": "Business-level risk work ties security choices to mission priorities, legal duties, and expected financial loss. Senior leaders set risk appetite, consider stakeholder needs, and use oversight to refine strategy. Analysts support those choices with business impact analysis, residual risk measures, and dollar loss metrics.",
-    "how_it_works": "A business impact analysis examines operational functions and links each system to the critical services it supports. Senior leadership sets risk appetite to define the types and amount of risk acceptable while pursuing value. Residual risk is the portion of exposure left after security safeguards are in place, distinct from inherent baseline risk. Stakeholder involvement means identifying internal and external groups and considering their security needs and expectations. Management oversight uses results from organization-wide risk activities to inform, improve, and adjust strategy. Teams also track regulatory, legal, and contractual obligations alongside business goals. For monetary estimates, single loss expectancy (SLE) states the expected cost from one adverse event. Annualized loss expectancy (ALE) captures the total expected loss for that risk over a full year.",
-    "on_the_job": "A clinic runs a business impact analysis to connect its scheduling database to patient care. Executives set a low risk appetite for health records while weighing regulatory duties and partner needs. After encryption goes live, the security lead reports the smaller residual risk to senior oversight. Finance then compares single loss expectancy and annualized loss expectancy to judge backup costs.",
-    "how_the_exam_asks": "Questions present a governance task or cost estimate and ask which business concept applies. Separate risk appetite set by executives from residual risk left after safeguards operate. Check the time frame: single loss expectancy covers one event, while annualized loss expectancy covers one year. Other scenarios link systems to vital services during a business impact analysis or adjust strategy through oversight.",
+    "summary": "Business-level risk work ties security choices to mission priorities, legal duties, and expected financial loss. Senior leaders set risk appetite, weigh stakeholder needs, and use oversight to refine strategy. Analysts support those choices with business impact analysis, residual risk measures, and quantitative formulas: SLE = AV × EF and ALE = SLE × ARO.",
+    "how_it_works": "A business impact analysis (BIA) examines operational functions and links each system to the critical services it supports. Senior leadership sets risk appetite to define the types and amount of risk acceptable while pursuing value. Residual risk is the portion of exposure left after security safeguards are in place, distinct from inherent baseline risk. Stakeholder involvement identifies internal and external groups and weighs their security needs and expectations. Management oversight uses results from organization-wide risk activities to inform, improve, and adjust strategy, while tracking legal, regulatory, and contractual duties. Quantitative risk analysis translates exposure into dollar figures using five linked terms. Asset Value (AV) is the monetary worth of an asset. Exposure Factor (EF) is the percentage of that asset's value lost in a single incident, written as a decimal (for example, 40% = 0.40). Single Loss Expectancy (SLE) is the expected monetary cost from one adverse event, calculated as SLE = AV × EF. Annualized Rate of Occurrence (ARO) is the expected number of times that event happens per year (for example, 0.25 means once every four years). Annualized Loss Expectancy (ALE) is the total expected yearly loss for that risk, calculated as ALE = SLE × ARO. Teams compare ALE before and after a safeguard against the safeguard's annual cost to verify whether the control is cost-effective.",
+    "on_the_job": "A clinic runs a business impact analysis to connect its scheduling database to patient care. Executives set a low risk appetite for health records while weighing regulatory duties and partner needs. After encryption goes live, the security lead reports the smaller residual risk to senior oversight. Finance values the database at AV = $200,000, estimates EF = 0.40 for ransomware (SLE = $80,000), and sets ARO = 0.25 (ALE = $20,000 per year) to justify a $12,000 annual backup control.",
+    "how_the_exam_asks": "Questions present a governance task or numeric cost scenario and ask which concept or formula result applies. Separate executive risk appetite from residual risk left after safeguards run. Memorize both quantitative equations: SLE = AV × EF for a single incident, and ALE = SLE × ARO for one full year. Watch for fractional ARO values such as once every four years (ARO = 0.25) and convert EF percentages to decimals before multiplying.",
     "guided_questions": [
       {
         "id": "S50011",
@@ -546,6 +887,7 @@
         "setting": "neutral",
         "stem": "A logistics team enables disk encryption and firewall rules on a dispatch server, yet some chance of service disruption still persists. Which label describes the leftover exposure after controls are operating?",
         "enemies": [],
+        "ref_label": "NIST Computer Security Resource Center Glossary, term \"residual risk\" — Glossary entry",
         "answers": [
           {
             "id": "A",
@@ -586,6 +928,7 @@
         "setting": "neutral",
         "stem": "A warehouse insurer estimates that a loading dock outage costs twenty thousand dollars per incident and occurs three times each year. Which metric expresses the combined expected dollar cost across a full year?",
         "enemies": [],
+        "ref_label": "NIST IR 8286A, Identifying and Estimating Cybersecurity Risk for Enterprise Risk Management (November 2021) — Section 2.2.4",
         "answers": [
           {
             "id": "A",
@@ -605,7 +948,7 @@
           {
             "id": "D",
             "text": "Annualized loss expectancy",
-            "rationale": "This metric captures the total expected monetary loss for a given risk across an annual period."
+            "rationale": "This metric captures the total expected monetary loss for a given risk across an annual period. Multiplying the twenty-thousand-dollar single loss by three occurrences per year yields sixty thousand dollars."
           }
         ],
         "key": [
@@ -615,6 +958,110 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Metric",
+        "Definition",
+        "Formula / Unit",
+        "Sample Value"
+      ],
+      "rows": [
+        [
+          "AV (Asset Value)",
+          "Monetary worth of the protected asset",
+          "Dollars ($)",
+          "$200,000"
+        ],
+        [
+          "EF (Exposure Factor)",
+          "Share of asset value lost in one event",
+          "Percentage / decimal",
+          "40% (0.40)"
+        ],
+        [
+          "SLE (Single Loss Expectancy)",
+          "Expected cost of one adverse incident",
+          "SLE = AV × EF",
+          "$80,000"
+        ],
+        [
+          "ARO (Annualized Rate of Occurrence)",
+          "Expected incidents per year",
+          "Events / year",
+          "0.25 (1 in 4 yrs)"
+        ],
+        [
+          "ALE (Annualized Loss Expectancy)",
+          "Expected total loss over one year",
+          "ALE = SLE × ARO",
+          "$20,000 / year"
+        ]
+      ],
+      "title": "Quantitative risk metrics at a glance"
+    },
+    "worked_example": {
+      "scenario": "A regional logistics center operates a dispatch server valued at AV = $200,000. A ransomware event would disable 40% of the server's value (EF = 0.40) and is expected once every four years (ARO = 0.25).",
+      "steps": [
+        "Compute Single Loss Expectancy: SLE = AV × EF = $200,000 × 0.40 = $80,000 per incident.",
+        "Compute Annualized Loss Expectancy: ALE = SLE × ARO = $80,000 × 0.25 = $20,000 per year.",
+        "Evaluate an immutable backup service costing $10,000 per year that lowers EF to 5% (new SLE = $10,000; new ALE = $2,500).",
+        "Compare annual savings ($20,000 − $2,500 = $17,500) against the $10,000 cost: net benefit is $7,500 per year."
+      ],
+      "takeaway": "A safeguard is financially justified when the drop in ALE exceeds its annual cost.",
+      "title": "Calculating SLE and ALE for a dispatch server"
+    },
+    "key_takeaways": [
+      "SLE = AV × EF measures expected dollar loss from a single incident.",
+      "ALE = SLE × ARO measures expected total dollar loss across one full year.",
+      "Convert EF from a percentage to a decimal and express multi-year ARO as a fraction (once in 4 years = 0.25).",
+      "Residual risk is the exposure remaining after controls operate; risk appetite is the executive threshold set at the top."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Quantitative risk formula diagram showing ALE equals SLE times ARO and SLE equals AV times EF, with five variable cards defining AV ($200k), EF (0.40), SLE ($80k), ARO (0.25/yr), and ALE ($20k/yr).",
+      "scene": {
+        "layout": "formula",
+        "viewBox": "0 0 620 306",
+        "title": "Quantitative Risk Formulas: SLE & ALE",
+        "caption": "Worked example: $200k x 0.40 = $80k SLE; $80k x 0.25 = $20k/yr ALE.",
+        "formula": {
+          "lhs": "ALE",
+          "rhs": "SLE × ARO   (where SLE = AV × EF)",
+          "parts": [
+            {
+              "symbol": "AV",
+              "label": "Asset Value",
+              "example": "e.g., $200,000",
+              "tone": "blue"
+            },
+            {
+              "symbol": "EF",
+              "label": "Exposure Factor",
+              "example": "e.g., 40% (0.40)",
+              "tone": "scholar"
+            },
+            {
+              "symbol": "SLE",
+              "label": "Single Loss Expectancy",
+              "example": "AV × EF = $80,000",
+              "tone": "violet"
+            },
+            {
+              "symbol": "ARO",
+              "label": "Annual Rate of Occurrence",
+              "example": "e.g., 0.25 / yr",
+              "tone": "amber"
+            },
+            {
+              "symbol": "ALE",
+              "label": "Annual Loss Expectancy",
+              "example": "SLE × ARO = $20k/yr",
+              "tone": "good"
+            }
+          ]
+        }
+      }
+    },
     "cover_terms": ["Annualized loss expectancy", "ALE", "Business impact analysis", "BIA", "Management oversight", "Regulatory", "Residual risk", "Risk appetite", "Single loss expectancy", "SLE", "Stakeholder involvement"]
   },
   {
@@ -635,10 +1082,10 @@
       "T5.3-011",
       "T5.3-013"
     ],
-    "summary": "Selecting an external vendor starts with structured market inquiries and careful risk checks. Formal agreements then define service levels, shared duties, funding terms, confidentiality limits, and work deliverables. Clear contracts prevent misunderstandings before an outside partner handles sensitive data or critical services.",
-    "how_it_works": "Buyers use three main solicitation documents during procurement. A request for information gathers price, delivery, and market details when the buyer does not yet plan to award a contract. A request for proposal communicates formal requirements in negotiated acquisitions and invites competitive proposals. A request for quote collects price quotations for simplified purchases, and those replies are quotations rather than binding offers. Before awarding work, due diligence evaluates each bidder's responsibility and cybersecurity risk posture. Procurement teams also screen for any conflict of interest where outside relationships could impair impartial advice. Once a vendor is selected, written agreements set exact terms. A service-level agreement records a provider's formal commitment on service quality, especially when downtime brings moderate or high impact. A service-level objective sets a specific measurable target for workload performance and reliability. A memorandum of understanding states shared partnership goals and intent to cooperate. A memorandum of agreement defines financial responsibilities and formal obligations between the parties. A non-disclosure agreement identifies sensitive records or knowledge that signatories must not release to outsiders. A statement of work specifies the exact tasks and deliverables a contractor must complete.",
-    "on_the_job": "A regional hospital plans to replace its backup storage vendor next year. The procurement team first issues a request for information to learn current market pricing and delivery timelines. Next, staff check shortlisted bidders for supply-chain risk and conflicts of interest through pre-award due diligence. Before sharing network diagrams, both sides sign a non-disclosure agreement to protect internal designs. Legal counsel then pairs a statement of work with a service-level agreement containing clear uptime objectives.",
-    "how_the_exam_asks": "Questions describe a procurement phase or partnership need and ask which document fits best. Match early market research with no award plan to an RFI. Match formal requirement bids to an RFP and non-binding price replies to an RFQ. Agreement questions often test subtle pairs. An MOU states shared intent, while an MOA sets financial obligations. An NDA restricts disclosure of sensitive materials, and an SOW lists required deliverables. An SLA states the formal service commitment, whereas an SLO sets a specific measurable performance target.",
+    "summary": "Selecting an external vendor starts with structured market inquiries and careful risk checks. Formal agreements then establish overarching terms (MSA), service commitments (SLA and SLO), partnership intent (MOU and MOA), confidentiality limits (NDA), and project deliverables (SOW). Clear contracts prevent misunderstandings before an outside partner handles sensitive data or critical services.",
+    "how_it_works": "Buyers use three main solicitation documents during procurement. A request for information (RFI) gathers price, delivery, and market details when the buyer does not yet plan to award a contract. A request for proposal (RFP) communicates formal requirements in negotiated acquisitions and invites competitive proposals. A request for quote (RFQ) collects price quotations for simplified purchases, and those replies are quotations rather than binding offers. Before awarding work, due diligence evaluates each bidder's responsibility and cybersecurity risk posture, while screening for any conflict of interest where outside relationships could impair impartial advice. Once a vendor is selected, written agreements set exact terms. A master service agreement (MSA) establishes the overarching legal, liability, confidentiality, and governance terms that govern multiple future projects so parties do not renegotiate baseline contract clauses for every engagement. A statement of work (SOW) sits beneath the MSA and specifies the exact tasks, schedules, and deliverables for one project. A service-level agreement (SLA) records a provider's formal commitment on service quality, especially when downtime brings moderate or high impact, while a service-level objective (SLO) sets a specific measurable target for workload performance and reliability. A memorandum of understanding (MOU) states shared partnership goals and intent to cooperate, whereas a memorandum of agreement (MOA) defines financial responsibilities and formal obligations between the parties. A business partners agreement (BPA) defines roles, responsibilities, and how partners share risks and rewards. A non-disclosure agreement (NDA) identifies sensitive records or knowledge that signatories must not release to outsiders.",
+    "on_the_job": "A regional hospital plans to replace its backup storage vendor next year. The procurement team first issues an RFI to learn market pricing, then checks shortlisted bidders for supply-chain risk and conflicts of interest through pre-award due diligence. Before sharing network diagrams, both sides sign an NDA to protect internal designs. Legal counsel signs one overarching MSA for the multi-year relationship, then attaches a project-specific SOW and an SLA with clear uptime SLOs.",
+    "how_the_exam_asks": "Questions describe a procurement phase or partnership need and ask which document fits best. Match early market research with no award plan to an RFI, formal requirement bids to an RFP, and non-binding price replies to an RFQ. Agreement questions test subtle pairs: an MSA sets overarching legal terms across multiple projects, while an SOW lists one project's deliverables. An MOU states shared intent, an MOA sets financial obligations, an NDA restricts disclosure, an SLA states the formal service commitment, and an SLO sets a specific measurable target.",
     "guided_questions": [
       {
         "id": "S50013",
@@ -652,6 +1099,7 @@
         "setting": "neutral",
         "stem": "Before sharing proprietary hardware blueprints with an external design firm, a manufacturing company requires both sides to sign a contract barring release of those schematics to outside parties. Which agreement serves this purpose?",
         "enemies": [],
+        "ref_label": "NIST Computer Security Resource Center Glossary, term \"non disclosure agreement\" — Glossary entry",
         "answers": [
           {
             "id": "A",
@@ -692,6 +1140,7 @@
         "setting": "neutral",
         "stem": "A cloud operations team sets a 99.95 percent uptime threshold and a 200-millisecond response cap to track customer portal availability. Which operational benchmark represents this quantified goal?",
         "enemies": [],
+        "ref_label": "Azure Well-Architected Framework — Reliability Metrics",
         "answers": [
           {
             "id": "A",
@@ -721,6 +1170,112 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Agreement",
+        "Binding?",
+        "Primary Purpose"
+      ],
+      "rows": [
+        [
+          "MSA",
+          "Yes",
+          "Overarching legal & governance terms across multiple future SOWs"
+        ],
+        [
+          "SOW",
+          "Yes",
+          "Specific project tasks, milestones, and deliverables under an MSA"
+        ],
+        [
+          "SLA",
+          "Yes",
+          "Formal provider commitment on uptime, support, and service quality"
+        ],
+        [
+          "SLO",
+          "Metric",
+          "Specific measurable performance target inside an SLA (e.g., 99.95%)"
+        ],
+        [
+          "MOU",
+          "Usually no",
+          "Shared partnership goals and intent to cooperate"
+        ],
+        [
+          "MOA",
+          "Yes",
+          "Formal financial duties and obligations between parties"
+        ],
+        [
+          "BPA",
+          "Yes",
+          "Partner roles, shared responsibilities, and profit/risk split"
+        ],
+        [
+          "NDA",
+          "Yes",
+          "Bars signatories from releasing confidential materials to outsiders"
+        ]
+      ],
+      "title": "Third-party agreements compared"
+    },
+    "worked_example": {
+      "scenario": "A hospital plans three separate storage migrations with one cloud provider over two years.",
+      "steps": [
+        "Issue an RFI for market research, then an RFP to evaluate formal technical proposals and perform due diligence.",
+        "Sign an NDA before sharing internal network diagrams and clinical data flows with finalists.",
+        "Execute one MSA covering liability, breach notice, and jurisdiction across all future engagements.",
+        "Sign a separate SOW for Phase 1 migration and an SLA specifying 99.95% uptime SLO and 1-hour incident response."
+      ],
+      "takeaway": "One MSA anchors the long-term legal relationship while individual SOWs and SLAs govern each project and service target.",
+      "title": "Onboarding a multi-year cloud storage vendor"
+    },
+    "key_takeaways": [
+      "RFI gathers market info with no award plan; RFP solicits formal proposals; RFQ collects non-binding price quotes.",
+      "An MSA sets overarching legal terms for multiple projects; an SOW defines one project's deliverables.",
+      "An SLA is the formal service commitment; an SLO is the specific measurable numeric target.",
+      "An MOU expresses shared intent, an MOA sets financial obligations, a BPA defines partner roles, and an NDA protects secrets."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Three-column comparison of third-party agreements grouping MSA, SLA, and SOW under Service and Scope; MOU, BPA, and MOA under Partnership Terms; and NDA under Confidentiality.",
+      "scene": {
+        "layout": "compare",
+        "viewBox": "0 0 620 240",
+        "title": "Third-Party Agreements: MSA, SLA, MOU, BPA & NDA",
+        "caption": "Match the document to whether parties need overarching terms, uptime, partnership intent, or secrecy.",
+        "columns": [
+          {
+            "title": "Service & Scope",
+            "tone": "blue",
+            "items": [
+              "MSA: overarching legal terms across SOWs",
+              "SLA: formal uptime & response commitment",
+              "SOW: project tasks and deliverables"
+            ]
+          },
+          {
+            "title": "Partnership Terms",
+            "tone": "scholar",
+            "items": [
+              "MOU: non-binding shared goals & intent",
+              "BPA: partner roles & risk/profit split",
+              "MOA: formal financial obligations"
+            ]
+          },
+          {
+            "title": "Confidentiality",
+            "tone": "violet",
+            "items": [
+              "NDA: bars releasing sensitive records",
+              "Signed before sharing designs or data",
+              "Protects trade secrets & diagrams"
+            ]
+          }
+        ]
+      }
+    },
     "cover_terms": ["Conflict of interest", "Due diligence", "Memorandum of agreement", "MOA", "Memorandum of understanding", "MOU", "Non-disclosure agreement", "NDA", "Request for information", "RFI", "Request for proposal", "RFP", "Request for quote", "RFQ", "Service-level agreement (SLA)", "SLA", "Service-level objective (SLO)", "SLO", "Statement of work", "SOW"]
   },
   {
@@ -755,6 +1310,7 @@
         "setting": "neutral",
         "stem": "A retail bank hires outside specialists who follow written boundaries while actively trying to bypass firewall and authentication defenses on its staging portal. Which evaluation method are these specialists performing?",
         "enemies": [],
+        "ref_label": "NIST Computer Security Resource Center Glossary, term \"penetration testing\" — Glossary entry",
         "answers": [
           {
             "id": "A",
@@ -795,6 +1351,7 @@
         "setting": "rush",
         "stem": "MSgt Rush reviews a draft cloud hosting contract to confirm the unit or an outside examiner can inspect the vendor's storage facilities and receive assistance during compliance checks. Which contract clause secures this access?",
         "enemies": [],
+        "ref_label": "Regulation (EU) 2016/679 (GDPR) — Article 28(3)(h)",
         "answers": [
           {
             "id": "A",
@@ -823,6 +1380,12 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "key_takeaways": [
+      "A vendor registry maintains an inventory of at least tier-one suppliers; service-level monitoring tracks ongoing control compliance.",
+      "A right-to-audit clause obligates a processor to allow and assist with customer or independent inspections.",
+      "Geography and jurisdiction determine whether data may cross borders and which laws continue to apply after transfer.",
+      "Platform-independent design reduces vendor lock-in; written rules of engagement define testing boundaries before a pentest begins."
     ],
     "cover_terms": ["Geography/jurisdiction", "Penetration testing", "Right to audit", "Rules of engagement", "Service-level monitoring", "Vendor assessment", "Vendor lock-in", "Vendor registry"]
   },
@@ -858,6 +1421,7 @@
         "setting": "neutral",
         "stem": "After an external reviewer verifies that a payment processor met every security control on its checklist, the reviewer issues a signed statement confirming those requirements are satisfied. Which compliance record is this statement?",
         "enemies": [],
+        "ref_label": "NIST Computer Security Resource Center Glossary, term \"attestation\" — Glossary entry",
         "answers": [
           {
             "id": "A",
@@ -898,11 +1462,12 @@
         "setting": "neutral",
         "stem": "A sales director at a publicly traded technology issuer authorizes an off-book cash transfer to a foreign ministry official to secure an upcoming software contract. Which compliance standard directly prohibits this corrupt payment?",
         "enemies": [],
+        "ref_label": "15 U.S.C. 78dd-1, Prohibited foreign trade practices by issuers (U.S. Code 2023 edition) — 15 U.S.C. 78dd-1(a)",
         "answers": [
           {
             "id": "A",
-            "text": "Data handling training",
-            "rationale": "This instructional program teaches personnel how to operate privacy and transparency controls rather than outlawing foreign payoffs."
+            "text": "Role-based privacy rules",
+            "rationale": "Privacy controls govern lawful handling of personally identifiable records rather than banning corrupt payments to foreign officials."
           },
           {
             "id": "B",
@@ -911,13 +1476,13 @@
           },
           {
             "id": "C",
-            "text": "Personnel sanctions",
-            "rationale": "This internal disciplinary process enforces company security policies rather than defining statutory bans on foreign commercial payoffs."
+            "text": "Anti-money laundering rules",
+            "rationale": "Banking transaction rules focus on detecting disguised illicit funds rather than directly barring payoffs to foreign officials."
           },
           {
             "id": "D",
-            "text": "Rules acknowledgment",
-            "rationale": "This signed user record confirms acceptance of acceptable system behavior rather than prohibiting illicit transfers to government officials."
+            "text": "Records retention statutes",
+            "rationale": "Archiving laws set mandatory storage periods for business documents rather than prohibiting corrupt foreign contract payments."
           }
         ],
         "key": [
@@ -926,6 +1491,11 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "key_takeaways": [
+      "An attestation formally certifies that specified requirements were met; an acknowledgment records a user's agreement to rules of behavior.",
+      "Role-based training prepares PII handlers, AML/CTF training covers financial institutions, and anti-bribery laws bar corrupt foreign payments.",
+      "Non-compliance triggers civil money penalties, lasting reputational damage, and internal personnel sanctions."
     ],
     "cover_terms": ["Acknowledgements", "Anti-bribery", "Anti-money laundering/counter-terrorism financing", "AML/CTF", "Attestations", "Data handling", "Reputational damage", "Sanctions"]
   },
@@ -963,6 +1533,7 @@
         "setting": "neutral",
         "stem": "A finance agency appoints one senior executive to define safeguards for payroll files from initial creation through secure archiving and final destruction. Which official bears this lifecycle accountability?",
         "enemies": [],
+        "ref_label": "NIST Computer Security Resource Center Glossary, term \"information owner\" — Glossary entry",
         "answers": [
           {
             "id": "A",
@@ -1003,6 +1574,7 @@
         "setting": "neutral",
         "stem": "Counsel notifies technology operations that a former supplier has filed a contract lawsuit and instructs staff to suspend scheduled deletion of project emails immediately. Which compliance step prevents the loss of electronically stored evidence?",
         "enemies": [],
+        "ref_label": "Federal Rules of Civil Procedure, Rule 37 (U.S. Code 2023 edition, Title 28 Appendix) — Rule 37(e), Failure to Preserve Electronically Stored Information",
         "answers": [
           {
             "id": "A",
@@ -1032,6 +1604,68 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Term",
+        "Category",
+        "Core Meaning"
+      ],
+      "rows": [
+        [
+          "Right to be forgotten",
+          "Privacy right",
+          "Requires controller to erase personal data without undue delay"
+        ],
+        [
+          "Opt-out",
+          "Privacy right",
+          "Stops disclosure of nonpublic personal data to nonaffiliated third parties"
+        ],
+        [
+          "Data correction",
+          "Privacy right",
+          "Allows individuals to amend inaccurate personal or health records"
+        ],
+        [
+          "Data controller",
+          "Governance role",
+          "Determines the purposes and means of personal data processing"
+        ],
+        [
+          "Data processor",
+          "Governance role",
+          "Processes personal data on behalf of the controller"
+        ],
+        [
+          "Information owner",
+          "Governance role",
+          "Holds authority to set controls across a dataset's full lifecycle"
+        ],
+        [
+          "Legal hold",
+          "Legal duty",
+          "Suspends routine deletion to preserve ESI for anticipated or active litigation"
+        ]
+      ],
+      "title": "Privacy rights, governance roles, and legal duties"
+    },
+    "worked_example": {
+      "scenario": "A healthcare network (data controller) uses an external billing firm (processor) while a supplier files a contract lawsuit.",
+      "steps": [
+        "Verify the assigned information owner enforces the six-year HIPAA documentation retention schedule.",
+        "Process a patient's request to fix an incorrect address under data correction rights.",
+        "Issue a legal hold immediately so IT pauses automatic deletion on mailboxes tied to the supplier dispute.",
+        "When a court order arrives for one month of lab records, disclose only the exact date range authorized by the order."
+      ],
+      "takeaway": "Privacy rights empower individuals, roles clarify accountability, and legal holds override routine deletion during litigation.",
+      "title": "Handling privacy requests alongside a litigation hold"
+    },
+    "key_takeaways": [
+      "The data controller decides why and how data is processed; the processor acts on the controller's behalf.",
+      "An information owner sets controls across generation, collection, processing, dissemination, and disposal.",
+      "A legal hold preserves electronically stored information when litigation is anticipated or underway.",
+      "Right to be forgotten erases data, opt-out blocks third-party sharing, and data correction fixes inaccurate records."
+    ],
     "cover_terms": ["Controller vs. processor", "Data correction", "Data retention requirements", "Legal hold", "Legal orders", "Opt-in or opt-out", "Processing prevention", "Processing restrictions", "Right to be forgotten"]
   },
   {
@@ -1053,10 +1687,10 @@
       "T5.5-017",
       "T5.5-018"
     ],
-    "summary": "Security audits verify whether system controls work as intended and match organizational policies. Assessors gather evidence through sampling, questionnaires, and interviews while referencing shared threat models. Scoping defines review frequency, gap analysis, and whether internal teams or independent auditors perform the check.",
-    "how_it_works": "Data gathering collects proof about how controls operate in practice. Sampling selects a representative subset of records or systems for analysis instead of inspecting every item. Questionnaires and surveys present a structured sequence of written prompts to determine a state or condition. Interviews hold live discussions with staff to clarify procedures and locate supporting evidence. Teams also map findings against shared reference sources. MITRE ATT&CK organizes adversary behavior across the attack lifecycle, where tactics explain why an attacker acts. The Cyber Kill Chain breaks an intrusion into seven sequential steps an adversary must complete. Audit scoping sets how often controls are checked, known as assessment frequency. Gap analysis compares a current security profile against a target profile to build a prioritized action plan. Compliance audits perform an independent review of records and activities against established policies and procedures. An audit committee is a board-level group that oversees accounting and financial reporting processes. Self-assessments let an internal team review its own controls, though those results cannot replace a check that requires greater independence. Independent third-party audits bring in impartial assessors who have no conflict of interest with the system team. Benchmarking measures system configurations against prescriptive hardening guides such as CIS Benchmarks.",
-    "on_the_job": "An audit lead plans a yearly review of a billing platform and defines the scope with the audit committee. The team samples server logs, sends short questionnaires to branch leads, and interviews database engineers to find change tickets. Analysts map alert coverage to MITRE ATT&CK tactics and Cyber Kill Chain stages during a gap analysis. Because the engagement requires external assurance, last quarter's self-assessment stays separate from the independent third-party audit. Engineers also benchmark Linux servers against CIS guidance before the compliance sign-off.",
-    "how_the_exam_asks": "Questions describe an audit step or governance scenario and ask which method, model, or engagement type applies. Match subset review to sampling, written prompts to questionnaires, and live staff talks to interviews. Contrast MITRE ATT&CK adversary behavior catalogs with the seven-step Cyber Kill Chain sequence. Watch for independence clues: a recent self-assessment cannot be reused when an assessment demands an independent third-party assessor.",
+    "summary": "Security audits verify whether system controls work as intended and match organizational policies. An audit charter grants formal authority, scope, and independence, while assessors gather evidence through sampling, questionnaires, and interviews. Scoping defines review frequency, gap analysis, and whether internal teams or independent auditors perform the check.",
+    "how_it_works": "An audit charter is a formal document approved by the board or audit committee that defines the internal audit function's purpose, authority, scope, independence, and unrestricted right of access to records, personnel, and physical properties. An audit committee is a board-level group that oversees accounting, financial reporting, and audit governance. During an engagement, data gathering collects proof about how controls operate in practice. Sampling selects a representative subset of records or systems for analysis instead of inspecting every item. Questionnaires and surveys present a structured sequence of written prompts to determine a state or condition. Interviews hold live discussions with staff to clarify procedures and locate supporting evidence. Teams also map findings against shared reference sources: MITRE ATT&CK organizes adversary behavior across the attack lifecycle, while the Cyber Kill Chain breaks an intrusion into seven sequential steps. Audit scoping sets assessment frequency and uses gap analysis to compare a current security profile against a target profile for a prioritized action plan. Compliance audits perform an independent review of records and activities against established policies and procedures. Self-assessments let an internal team review its own controls, though those results cannot replace a check that requires greater independence. Independent third-party audits bring in impartial assessors with no conflict of interest, and benchmarking measures configurations against prescriptive guides such as CIS Benchmarks.",
+    "on_the_job": "Before an annual billing platform review begins, the audit committee approves the updated audit charter granting assessors access to production logs and staff. The team samples server logs, sends short questionnaires to branch leads, and interviews database engineers to find change tickets. Analysts map alert coverage to MITRE ATT&CK tactics and Cyber Kill Chain stages during a gap analysis. Because the engagement requires external assurance, last quarter's self-assessment stays separate from the independent third-party audit, and engineers benchmark Linux servers against CIS guidance.",
+    "how_the_exam_asks": "Questions describe an audit step or governance scenario and ask which document, method, or engagement type applies. Match board-approved audit authority and access rights to an audit charter, and board-level oversight to an audit committee. Match subset review to sampling, written prompts to questionnaires, and live staff talks to interviews. Watch for independence clues: a recent self-assessment cannot be reused when an assessment demands an independent third-party assessor.",
     "guided_questions": [
       {
         "id": "S50021",
@@ -1070,6 +1704,7 @@
         "setting": "neutral",
         "stem": "A compliance lead meets face-to-face with payroll managers to understand how exception tickets are approved and discover where signed forms are filed. Which evidence-collection technique is underway?",
         "enemies": [],
+        "ref_label": "NIST Computer Security Resource Center Glossary, term \"interview\" — Glossary entry",
         "answers": [
           {
             "id": "A",
@@ -1110,6 +1745,7 @@
         "setting": "neutral",
         "stem": "An engineering unit evaluated its own firewall controls three months ago with no external oversight. A fresh compliance review now demands an impartial outside evaluator, so how should the audit lead handle those earlier findings?",
         "enemies": [],
+        "ref_label": "NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls in Information Systems and Organizations (January 2022) — Section 3.2.3.5",
         "answers": [
           {
             "id": "A",
@@ -1123,7 +1759,7 @@
           },
           {
             "id": "C",
-            "text": "Run a new check that meets the independence bar",
+            "text": "Run a new independent control check",
             "rationale": "Prior self-assessment results are not appropriate to reuse when a current engagement requires a greater degree of assessor independence."
           },
           {
@@ -1138,6 +1774,63 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Element",
+        "Category",
+        "What It Provides"
+      ],
+      "rows": [
+        [
+          "Audit charter",
+          "Governance doc",
+          "Formal purpose, authority, scope, and access rights"
+        ],
+        [
+          "Audit committee",
+          "Board body",
+          "Executive oversight of audit independence and reporting"
+        ],
+        [
+          "Self-assessment",
+          "Internal check",
+          "Team reviews own controls; not a substitute for independent audit"
+        ],
+        [
+          "Independent audit",
+          "External check",
+          "Impartial third-party review with no conflict of interest"
+        ],
+        [
+          "Sampling",
+          "Evidence method",
+          "Inspects a representative subset of logs or assets"
+        ],
+        [
+          "Interview",
+          "Evidence method",
+          "Live staff discussion to clarify workflow and locate proof"
+        ]
+      ],
+      "title": "Audit governance roles and evidence methods"
+    },
+    "worked_example": {
+      "scenario": "A retail group prepares for an external compliance audit after completing an internal self-assessment three months earlier.",
+      "steps": [
+        "Verify the board-approved audit charter grants assessors read access to firewall configs, logs, and staff interviews.",
+        "Keep the 3-month-old self-assessment separate because an independent engagement cannot reuse non-independent results.",
+        "Collect evidence by sampling 10% of change tickets, sending branch questionnaires, and interviewing database engineers.",
+        "Run a gap analysis comparing the current control profile against the target baseline and prioritize remediation."
+      ],
+      "takeaway": "Formal charter authority and assessor independence determine whether audit findings stand up to external scrutiny.",
+      "title": "Scoping an annual payment-platform compliance audit"
+    },
+    "key_takeaways": [
+      "An audit charter formally defines audit purpose, authority, scope, independence, and access rights.",
+      "Sampling reviews a subset, questionnaires collect written answers, and interviews hold live discussions.",
+      "Gap analysis compares Current vs Target profiles to build a prioritized action plan.",
+      "Never reuse a non-independent self-assessment when an engagement requires independent assurance."
     ],
     "cover_terms": ["Audit committee", "Benchmarking", "Compliance", "Cyber Kill Chain", "Frequency", "Gap analysis", "Independent third-party audits", "Interviews", "MITRE ATT&CK", "Questionnaires/surveys", "Sampling", "Self-assessments"]
   },
@@ -1174,6 +1867,7 @@
         "setting": "neutral",
         "stem": "Testers begin an application review with one standard login and an outline of core server roles, but without source code or full diagrams. Which testing scope matches this setup?",
         "enemies": [],
+        "ref_label": "NIST Computer Security Resource Center Glossary, term \"gray box testing\" — Glossary entry",
         "answers": [
           {
             "id": "A",
@@ -1214,6 +1908,7 @@
         "setting": "rush",
         "stem": "MSgt Rush asks an airman to catalog active clinic workstations by capturing traffic on a network tap without transmitting frames toward the endpoints. Which assessment style honors this constraint?",
         "enemies": [],
+        "ref_label": "NIST Computer Security Resource Center Glossary, term \"passive security testing\" — Glossary entry",
         "answers": [
           {
             "id": "A",
@@ -1232,7 +1927,7 @@
           },
           {
             "id": "D",
-            "text": "Passive testing",
+            "text": "Passive security testing",
             "rationale": "This testing category observes target activity without sending packets or interacting directly with hosts."
           }
         ],
@@ -1243,6 +1938,102 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Approach / Role",
+        "Prior Knowledge or Stance",
+        "Primary Goal"
+      ],
+      "rows": [
+        [
+          "Known (White-Box)",
+          "Full source code, diagrams, credentials",
+          "Deep, thorough flaw discovery in less time"
+        ],
+        [
+          "Partially Known (Gray-Box)",
+          "Limited info (e.g., one user login, map)",
+          "Simulate an insider or breached user account"
+        ],
+        [
+          "Unknown (Black-Box)",
+          "Zero internal details given up front",
+          "Simulate an external attacker with no inside view"
+        ],
+        [
+          "Red Team",
+          "Authorized offensive emulation",
+          "Test detection and response against realistic attacks"
+        ],
+        [
+          "Blue Team",
+          "Defensive monitoring and protection",
+          "Defend systems and maintain posture against exercises"
+        ],
+        [
+          "Passive vs Active",
+          "Observe only vs send packets directly",
+          "Map targets silently vs probe open ports/services"
+        ]
+      ],
+      "title": "Penetration test knowledge levels and team roles"
+    },
+    "worked_example": {
+      "scenario": "A clinic hires an external red team to test its patient portal while the internal blue team monitors live alerts.",
+      "steps": [
+        "Provide the testers one standard patient account and a high-level service map (partially known / gray-box scope).",
+        "Testers begin with passive traffic observation on an authorized tap before launching active service probes.",
+        "The blue team tracks alert telemetry and blocks lateral movement attempts during the exercise.",
+        "After developers patch a booking flaw, QA runs functional testing to verify appointments still save cleanly."
+      ],
+      "takeaway": "Knowledge level (known/partially known/unknown), team role (red/blue), and interaction style (passive/active) are independent test dimensions.",
+      "title": "Running a partially known portal penetration test"
+    },
+    "key_takeaways": [
+      "Known (white-box) gives full internals; partially known (gray-box) gives limited access; unknown (black-box) gives zero internals.",
+      "Red teams emulate offensive attacks; blue teams defend systems and maintain security posture.",
+      "Passive testing observes without sending packets to targets; active testing interacts directly with target hosts.",
+      "Physical testing probes locks and badges; functional testing verifies that implemented features work as designed."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Three-column comparison of Known (White-Box), Partially Known (Gray-Box), and Unknown (Black-Box) penetration testing environments, contrasting prior knowledge, threat model, and trade-offs.",
+      "scene": {
+        "layout": "compare",
+        "viewBox": "0 0 620 227",
+        "title": "Penetration Testing: Known vs Partially Known vs Unknown",
+        "caption": "More prior knowledge speeds deep coverage; less knowledge mirrors an outside attacker.",
+        "columns": [
+          {
+            "title": "Known (White-Box)",
+            "tone": "blue",
+            "items": [
+              "Full diagrams & source code",
+              "Admin/test credentials shared",
+              "Deepest code & config review"
+            ]
+          },
+          {
+            "title": "Partially Known (Gray-Box)",
+            "tone": "scholar",
+            "items": [
+              "Limited map or user login",
+              "Mirrors insider or phished user",
+              "Balances realism and speed"
+            ]
+          },
+          {
+            "title": "Unknown (Black-Box)",
+            "tone": "violet",
+            "items": [
+              "Zero internal details given",
+              "Mirrors external threat actor",
+              "Tests outer defenses & recon"
+            ]
+          }
+        ]
+      }
+    },
     "cover_terms": ["Active", "Defensive", "Functional testing", "Known environment", "Offensive", "Partially known environment", "Passive", "Unknown environment"]
   },
   {
@@ -1266,10 +2057,10 @@
       "T5.5-030-M09",
       "T5.5-030-M10"
     ],
-    "summary": "Compliance frameworks and security standards set clear control baselines by sector or jurisdiction. Industry standards target payment cards, service providers, cloud platforms, and general enterprise hardening. Regional laws and federal frameworks govern privacy, healthcare, defense supply chains, critical sectors, and artificial intelligence.",
-    "how_it_works": "Industry frameworks focus on specific business sectors and technical domains. PCI DSS sets technical and operational baseline controls to protect payment account data. SOC 2 is part of an AICPA service suite where certified public accountants evaluate system-level controls at service organizations. CIS Critical Security Controls provide a prescriptive, prioritized set of best practices to harden enterprise environments. The Cloud Security Alliance Cloud Controls Matrix (CSA CCM) organizes 197 control objectives across 17 cloud domains. Region-specific standards apply based on geography or government contracts. GDPR is the European Union regulation protecting natural persons during personal data processing. CCPA and CPRA grant California consumers rights such as knowing what personal information a business collects. The HIPAA Security Rule requires covered entities and business associates to protect electronic health records. NIST Cybersecurity Framework 2.0 organizes outcomes under six core functions: Govern, Identify, Protect, Detect, Respond, and Recover. NIST SP 800-53 Revision 5 publishes a comprehensive catalog of security and privacy controls for federal systems and organizations. NIST AI Risk Management Framework 1.0 uses four core functions (Govern, Map, Measure, and Manage), with Govern cutting across all work. FedRAMP provides a federal program and searchable marketplace of authorized cloud services and recognized assessors. CMMC under 32 CFR Part 170 requires defense contractors to safeguard Federal Contract Information and Controlled Unclassified Information. The EU NIS2 Directive establishes a unified cybersecurity framework across 18 critical sectors. The EU AI Act lays down harmonized legal obligations for artificial intelligence systems across member states.",
-    "on_the_job": "A software vendor builds a cloud analytics service for hospitals, retailers, and defense suppliers. Retail clients ask for PCI DSS evidence on checkout gateways and a SOC 2 report for hosted controls. Hospital customers require HIPAA Security Rule safeguards, while federal agencies check the FedRAMP marketplace. Defense subcontractors map controls to NIST SP 800-53 Revision 5 and CMMC rules. Before launching in Europe and California, legal and engineering teams align privacy flows with GDPR, CCPA, NIS2, and the EU AI Act.",
-    "how_the_exam_asks": "Questions name a sector, data type, or region and ask which standard or law applies. Link payment cards to PCI DSS, CPA service-organization reports to SOC 2, and cloud control domains to CSA CCM. Match European privacy to GDPR, California rights to CCPA or CPRA, and electronic health records to HIPAA. Distinguish federal cloud authorization under FedRAMP from defense contractor rules under CMMC, and separate NIST AI RMF guidance from the binding EU AI Act.",
+    "summary": "Compliance frameworks and international standards set clear control baselines by sector, service model, or jurisdiction. Industry and international standards cover payment cards (PCI DSS), service-organization assurance (SOC 2 Type 1 and Type 2), information security management (ISO/IEC 27001), AI management (ISO/IEC 42001), and cloud controls (CSA CCM). Regional laws and federal frameworks govern privacy, healthcare, defense supply chains, critical sectors, and artificial intelligence.",
+    "how_it_works": "Industry and international frameworks focus on specific sectors and management systems. PCI DSS sets technical and operational baseline controls to protect payment account data. SOC 2 is part of an AICPA suite where certified public accountants evaluate service-organization controls against Trust Services Criteria (security, availability, processing integrity, confidentiality, and privacy). A SOC 2 Type 1 report evaluates whether controls are suitably designed at a single point in time, whereas a SOC 2 Type 2 report tests both design and operating effectiveness over a defined review period (typically three to twelve months). ISO/IEC 27001 specifies requirements for establishing, implementing, maintaining, and continually improving an Information Security Management System (ISMS). ISO/IEC 42001 specifies requirements for an Artificial Intelligence Management System (AIMS) to govern responsible AI development, risk, and compliance. CIS Critical Security Controls provide prioritized hardening practices, and the Cloud Security Alliance Cloud Controls Matrix (CSA CCM) organizes 197 control objectives across 17 cloud domains. Region-specific standards apply by geography or government contract. GDPR is the European Union regulation protecting natural persons during personal data processing, and CCPA/CPRA grant California consumers personal data rights. The HIPAA Security Rule requires covered entities and business associates to protect electronic protected health information (ePHI). NIST CSF 2.0 organizes outcomes under six functions (Govern, Identify, Protect, Detect, Respond, Recover), NIST SP 800-53 Rev. 5 catalogs federal security and privacy controls, and NIST AI RMF 1.0 uses four functions (Govern, Map, Measure, Manage). FedRAMP provides a federal marketplace of authorized cloud services, CMMC (32 CFR Part 170) requires defense contractors to safeguard FCI and CUI, EU NIS2 sets cybersecurity rules across 18 critical sectors, and the EU AI Act establishes binding AI legal duties across member states.",
+    "on_the_job": "A software vendor builds a cloud analytics platform for hospitals, retailers, and defense suppliers. Retail clients ask for PCI DSS evidence on checkout gateways and a SOC 2 Type 2 report proving controls operated effectively over the past year rather than a point-in-time Type 1 snapshot. Global enterprise buyers check ISO/IEC 27001 certification for the vendor's ISMS and ISO/IEC 42001 alignment for its AI features. Hospital customers require HIPAA Security Rule safeguards, federal agencies check the FedRAMP marketplace, defense subcontractors follow NIST SP 800-53 and CMMC, and European and California launches align with GDPR, CCPA, NIS2, and the EU AI Act.",
+    "how_the_exam_asks": "Questions name a sector, management system, or region and ask which standard or law applies. Link payment cards to PCI DSS, point-in-time CPA service reports to SOC 2 Type 1, and over-time operating effectiveness reports to SOC 2 Type 2. Match an Information Security Management System (ISMS) to ISO/IEC 27001 and an AI Management System (AIMS) to ISO/IEC 42001. Match European privacy to GDPR, California rights to CCPA/CPRA, health records to HIPAA, federal cloud authorization to FedRAMP, defense contracts to CMMC, and binding EU AI rules to the EU AI Act.",
     "guided_questions": [
       {
         "id": "S50025",
@@ -1283,6 +2074,7 @@
         "setting": "neutral",
         "stem": "A retail chain handles customer card transactions across web storefronts and point-of-sale kiosks. Which industry standard specifies safeguards for those cardholder accounts?",
         "enemies": [],
+        "ref_label": "PCI Security Standards Council, PCI Data Security Standard (PCI DSS) (web page) — PCI Data Security Standard (PCI DSS), introduction",
         "answers": [
           {
             "id": "A",
@@ -1323,6 +2115,7 @@
         "setting": "neutral",
         "stem": "A manufacturing firm bids on a federal military supply contract that involves handling sensitive engineering drawings and contract records. Which regulatory requirement sets the cybersecurity standards for this defense vendor?",
         "enemies": [],
+        "ref_label": "32 CFR Part 170 (eCFR, 2026-11-16) — 32 CFR 170.1(a)",
         "answers": [
           {
             "id": "A",
@@ -1351,6 +2144,68 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Standard / Law",
+        "Scope",
+        "Core Focus"
+      ],
+      "rows": [
+        [
+          "PCI DSS",
+          "Industry",
+          "Technical and operational safeguards for payment card data"
+        ],
+        [
+          "SOC 2 Type 1 / Type 2",
+          "Service orgs",
+          "CPA report on control design (point-in-time) vs operation (over time)"
+        ],
+        [
+          "ISO/IEC 27001",
+          "International",
+          "Requirements for an Information Security Management System (ISMS)"
+        ],
+        [
+          "ISO/IEC 42001",
+          "International",
+          "Requirements for an Artificial Intelligence Management System (AIMS)"
+        ],
+        [
+          "HIPAA Security Rule",
+          "U.S. healthcare",
+          "Confidentiality, integrity, and availability of ePHI"
+        ],
+        [
+          "GDPR / CCPA-CPRA",
+          "Regional privacy",
+          "EU natural-person data protection / California consumer data rights"
+        ],
+        [
+          "FedRAMP / CMMC",
+          "U.S. federal",
+          "Authorized cloud marketplace / defense contractor FCI and CUI rules"
+        ]
+      ],
+      "title": "Key compliance frameworks and international standards"
+    },
+    "worked_example": {
+      "scenario": "A cloud analytics vendor with an AI assistant wants to sell to U.S. hospitals, European banks, and a defense subcontractor.",
+      "steps": [
+        "Commission a SOC 2 Type 2 audit to prove service controls operated effectively over six months (stronger than a point-in-time Type 1).",
+        "Align the corporate security program to ISO/IEC 27001 (ISMS) and AI governance to ISO/IEC 42001 (AIMS) plus the EU AI Act.",
+        "Implement HIPAA Security Rule safeguards and business associate terms for hospital ePHI.",
+        "Enforce GDPR privacy controls for EU users and CMMC safeguards for defense contractor CUI."
+      ],
+      "takeaway": "One platform often satisfies several overlapping frameworks: match each requirement to its data type, sector, and jurisdiction.",
+      "title": "Mapping customer compliance demands for a multi-sector SaaS app"
+    },
+    "key_takeaways": [
+      "SOC 2 Type 1 checks control design at a single point in time; SOC 2 Type 2 tests operating effectiveness over a period.",
+      "ISO/IEC 27001 governs an Information Security Management System (ISMS); ISO/IEC 42001 governs an AI Management System (AIMS).",
+      "PCI DSS protects payment account data; HIPAA protects ePHI; GDPR and CCPA/CPRA govern personal privacy rights.",
+      "FedRAMP authorizes federal cloud services, while CMMC (32 CFR Part 170) governs defense contractors handling FCI and CUI."
     ],
     "cover_terms": ["CCPA / CPRA (California)", "Cloud Controls Matrix (CSA CCM)", "CMMC (US defense contractors)", "CMMC", "EU AI Act", "FedRAMP (US federal cloud)", "FedRAMP", "GDPR (European Union)", "GDPR", "HIPAA (United States)", "HIPAA", "NIS2 Directive (European Union)", "NIS2", "NIST AI Risk Management Framework (United States)", "NIST AI RMF", "NIST Cybersecurity Framework 2.0 (United States)", "NIST CSF", "NIST SP 800-53 Rev. 5 (US federal)", "NIST SP 800-53", "SOC 2"]
   },
@@ -1389,6 +2244,7 @@
         "setting": "neutral",
         "stem": "A training coordinator needs one central platform to distribute awareness lessons, enroll staff automatically, and archive course completion records for audits. Which tool serves this role?",
         "enemies": [],
+        "ref_label": "NIST SP 800-50 Rev. 1, Building a Cybersecurity and Privacy Learning Program (September 2024) — Section 2.10.1",
         "answers": [
           {
             "id": "A",
@@ -1429,6 +2285,7 @@
         "setting": "rush",
         "stem": "MSgt Rush moves an airman from general help-desk support into a privileged firewall administration billet. When must role-specific instruction finish under federal training controls?",
         "enemies": [],
+        "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations (September 2020, updated December 2020) — Control AT-3, Role-based Training",
         "answers": [
           {
             "id": "A",
@@ -1458,6 +2315,89 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Training Type",
+        "When It Runs",
+        "Primary Audience"
+      ],
+      "rows": [
+        [
+          "Initial / Onboarding",
+          "At hire, before routine access",
+          "All new employees and contractors"
+        ],
+        [
+          "Role-Based / Targeted",
+          "Before elevated access or new duties",
+          "Privileged admins, developers, PII handlers"
+        ],
+        [
+          "Ongoing / Refresher",
+          "Recurring schedule or after system changes",
+          "All active personnel"
+        ],
+        [
+          "Corrective / Remedial",
+          "After failed phishing drills or policy slips",
+          "Users or teams showing specific gaps"
+        ]
+      ],
+      "title": "Security awareness training types and triggers"
+    },
+    "worked_example": {
+      "scenario": "A training manager runs an LMS for 600 employees while an operations analyst transfers into a privileged firewall role.",
+      "steps": [
+        "Enroll every new hire in initial onboarding lessons through the LMS and archive completion records.",
+        "Require the transferring analyst to finish targeted role-based training before authorizing firewall admin access.",
+        "Deliver self-service web modules for shift staff, live one-to-many workshops for engineers, and one-to-one mentoring for new leads.",
+        "After a phishing simulation flags repeat clicks in one branch, assign corrective training and brief leadership with quantitative and qualitative metrics."
+      ],
+      "takeaway": "Matching training type to the career trigger and tracking completion in an LMS turns awareness into measurable risk reduction.",
+      "title": "Tracking an awareness program across staffing changes"
+    },
+    "key_takeaways": [
+      "Role-based training must finish before authorizing elevated system access or assigned duties.",
+      "An LMS centralizes lesson delivery, registration, and auditable completion records.",
+      "Quantitative metrics track numbers (click rates, completion %); qualitative metrics capture interviews and observations.",
+      "Corrective training follows failed drills or weak areas, while managerial reports keep leadership informed."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Four-step horizontal flow diagram of a security awareness training lifecycle: Step 1 Initial at hire, Step 2 Role-Based before privileged access, Step 3 Ongoing on schedule or system change, and Step 4 Corrective after failed drills.",
+      "scene": {
+        "layout": "flow",
+        "viewBox": "0 0 620 179",
+        "title": "Security Awareness Training Lifecycle",
+        "caption": "Tracked centrally in an LMS with quantitative and qualitative metrics.",
+        "steps": [
+          {
+            "badge": "1. Hire",
+            "label": "Initial",
+            "sub": "Core rules at onboarding",
+            "tone": "blue"
+          },
+          {
+            "badge": "2. Duty",
+            "label": "Role-Based",
+            "sub": "Before elevated access",
+            "tone": "scholar"
+          },
+          {
+            "badge": "3. Cycle",
+            "label": "Ongoing",
+            "sub": "Scheduled & post-change",
+            "tone": "violet"
+          },
+          {
+            "badge": "4. Gap",
+            "label": "Corrective",
+            "sub": "After failed drills",
+            "tone": "amber"
+          }
+        ]
+      }
+    },
     "cover_terms": ["Corrective", "Initial/onboarding", "Learning management system", "LMS", "Managerial reports", "Metrics", "One-to-many", "One-to-one", "Ongoing", "Personnel behavior risk scoring", "Self-service portals", "Targeted"]
   },
   {
@@ -1493,6 +2433,7 @@
         "setting": "neutral",
         "stem": "An attacker impersonates a chief financial officer's mailbox and instructs an accounting clerk to wire funds to a new supplier account. Which awareness topic prepares staff for this fraud?",
         "enemies": [],
+        "ref_label": "MITRE ATT&CK — T1684.001 Impersonation",
         "answers": [
           {
             "id": "A",
@@ -1501,17 +2442,17 @@
           },
           {
             "id": "B",
-            "text": "Removable storage media handling",
+            "text": "Removable media handling",
             "rationale": "Media rules stop unowned portable drives from connecting to workstations rather than catching fraudulent payment requests."
           },
           {
             "id": "C",
-            "text": "Password manager compatibility",
+            "text": "Password manager policy",
             "rationale": "Credential guidance supports strong passphrases and autofill helpers rather than spotting executive wire scams."
           },
           {
             "id": "D",
-            "text": "Remote telework network defense",
+            "text": "Remote telework defense",
             "rationale": "Telework policies harden connections on hostile networks rather than detecting deceptive finance messages."
           }
         ],
@@ -1533,6 +2474,7 @@
         "setting": "neutral",
         "stem": "Field engineers want to read corporate project files on personally owned smartphones during travel. Under federal mobile security guidance, how must the enterprise treat those handsets by default?",
         "enemies": [],
+        "ref_label": "NIST SP 800-124 Rev. 2, Guidelines for Managing the Security of Mobile Devices in the Enterprise (May 2023) — Section 3.1.7, Use of Untrusted Mobile Devices",
         "answers": [
           {
             "id": "A",
@@ -1561,6 +2503,12 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "key_takeaways": [
+      "Business email compromise (BEC) uses impersonation to trick victims into wiring funds or revealing records.",
+      "NIST SP 800-63B-4 requires verifiers to allow password managers and autofill helpers.",
+      "Telework assumes external networks are hostile; BYOD treats mobile devices as untrusted until secured and continuously monitored.",
+      "Removable media rules bar connecting unowned portable drives; OPSEC denies adversaries details of capabilities and intentions."
     ],
     "cover_terms": ["Business email compromise", "BEC", "Emerging security topics", "Operational security", "OPSEC", "Password and credential management", "Remote work/teleworking/hybrid", "Removable media and cables", "Situational awareness", "Social engineering"]
   }

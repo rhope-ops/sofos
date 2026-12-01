@@ -6,7 +6,14 @@
 
 import { el } from './setup-ui.mjs';
 import { loadScholarShard } from './data-load.mjs';
-import { loadAllScholarGuides, filterScholarGuides, getGuideById } from './scholar-data.mjs';
+import {
+  loadAllScholarGuides,
+  filterScholarGuides,
+  getGuideById,
+  loadScholarReadIds,
+  markGuideRead,
+  toggleGuideRead,
+} from './scholar-data.mjs';
 import { buildScholarList, buildScholarGuideDetail } from './scholar-ui.mjs';
 import { navigate } from './nav.mjs';
 
@@ -57,13 +64,27 @@ export async function renderScholarScreen(container, ctx = {}) {
   const guides = await loadAllScholarGuides(loadScholarShard);
   let filterState = { domain: ctx?.params?.domain || 'all', query: '' };
 
-  // Display a single 6-part Umbrella Category Guide.
+  // Display a single Umbrella Category Guide with read tracking and prev/next navigation.
   function showGuide(guide) {
+    markGuideRead(guide.id);
+    const idx = guides.findIndex((g) => g.id === guide.id);
+    const prevGuide = idx > 0 ? guides[idx - 1] : null;
+    const nextGuide = idx >= 0 && idx < guides.length - 1 ? guides[idx + 1] : null;
+
     container.innerHTML = '';
     const sec = el('section', 'sofos-screen sofos-scholar-screen');
     sec.appendChild(buildScholarGuideDetail(guide, {
       onBack: () => showDirectory(),
-      onPracticeDomain: (domId) => navigate('quiz-setup', { domains: [domId] })
+      onPracticeObjective: (domId, objective) => navigate(
+        'quiz-setup',
+        objective ? { domains: [domId], objectives: [objective] } : { domains: [domId] }
+      ),
+      onPracticeDomain: (domId) => navigate('quiz-setup', { domains: [domId] }),
+      isRead: true,
+      onToggleRead: (guideId) => toggleGuideRead(guideId).read,
+      prevGuide,
+      nextGuide,
+      onOpenGuide: (neighbor) => showGuide(neighbor),
     }));
     container.appendChild(sec);
     globalThis.scrollTo?.(0, 0);
@@ -73,7 +94,13 @@ export async function renderScholarScreen(container, ctx = {}) {
   function showDirectory() {
     container.innerHTML = '';
     const sec = el('section', 'sofos-screen sofos-scholar-screen');
-    sec.appendChild(el('h1', 'sofos-h1', 'Umbrella Scholar Guides'));
+    const headRow = el('div', 'sofos-row-between');
+    headRow.appendChild(el('h1', 'sofos-h1', 'Umbrella Scholar Guides'));
+    const cheatBtn = el('button', 'sofos-btn small', 'SY0-801 Cheat Sheets');
+    cheatBtn.type = 'button';
+    cheatBtn.addEventListener('click', () => navigate('cheatsheets'));
+    headRow.appendChild(cheatBtn);
+    sec.appendChild(headRow);
     sec.appendChild(el('p', 'sofos-lead', 'Concise topic guides with diagrams and ungraded practice checks.'));
 
     const barHost = el('div', '');
@@ -87,10 +114,11 @@ export async function renderScholarScreen(container, ctx = {}) {
       sync();
     }));
 
-    // Re-filter and render matching guides.
+    // Re-filter and render matching guides with current Read status badges.
     function sync() {
+      const readIds = new Set(loadScholarReadIds());
       listHost.innerHTML = '';
-      listHost.appendChild(buildScholarList(filterScholarGuides(guides, filterState), showGuide));
+      listHost.appendChild(buildScholarList(filterScholarGuides(guides, filterState), showGuide, { readIds }));
     }
 
     sync();

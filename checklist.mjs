@@ -228,10 +228,6 @@ export function buildExamCountdownWidget({ stats = {}, manifest = {}, onChange }
   const remainingItems = Math.max(0, learningTotal - seenLearning);
 
   const controls = el('div', 'sofos-countdown-controls');
-  controls.style.display = 'flex';
-  controls.style.flexWrap = 'wrap';
-  controls.style.alignItems = 'flex-end';
-  controls.style.gap = '0.75rem';
 
   const field = el('label', 'field', 'Target exam date (optional)');
   const input = document.createElement('input');
@@ -326,29 +322,17 @@ export function buildObjectiveChecklistWidget({ stats = {}, manifest = {}, onDri
     if (domId === '1') details.open = true;
 
     const sum = document.createElement('summary');
-    sum.style.cursor = 'pointer';
-    sum.style.padding = '0.5rem 0';
-    sum.style.fontWeight = '600';
-    const sumCount = el('span', 'muted mono', ` (${domChecked}/${list.length})`);
-    sum.append(el('span', 'unit-number', `D${domId}`), document.createTextNode(` ${DOMAIN_NAMES[domId] || `Domain ${domId}`}`), sumCount);
+    const sumTitle = el('span', 'sofos-checklist-domain-title', DOMAIN_NAMES[domId] || `Domain ${domId}`);
+    const sumCount = el('span', 'muted mono sofos-checklist-count', `(${domChecked}/${list.length})`);
+    sum.append(el('span', 'unit-number', `D${domId}`), sumTitle, sumCount);
     details.appendChild(sum);
 
     const rows = el('div', 'stack sofos-checklist-rows');
     for (const obj of list) {
-      const row = el('div', 'card row sofos-checklist-row');
+      const row = el('div', 'sofos-checklist-row');
       row.dataset.objective = obj.code;
-      row.style.display = 'flex';
-      row.style.alignItems = 'center';
-      row.style.justifyContent = 'space-between';
-      row.style.gap = '0.75rem';
-      row.style.flexWrap = 'wrap';
 
       const left = el('label', 'sofos-checklist-label');
-      left.style.display = 'flex';
-      left.style.alignItems = 'flex-start';
-      left.style.gap = '0.5rem';
-      left.style.flex = '1 1 220px';
-      left.style.cursor = 'pointer';
 
       const cb = document.createElement('input');
       cb.type = 'checkbox';
@@ -358,7 +342,7 @@ export function buildObjectiveChecklistWidget({ stats = {}, manifest = {}, onDri
         obj.checked = toggleObjectiveChecked(obj.code);
         cb.checked = obj.checked;
         const nowChecked = list.filter((o) => o.checked).length;
-        sumCount.textContent = ` (${nowChecked}/${list.length})`;
+        sumCount.textContent = `(${nowChecked}/${list.length})`;
         refreshSummaryLine();
       });
 
@@ -368,9 +352,6 @@ export function buildObjectiveChecklistWidget({ stats = {}, manifest = {}, onDri
       left.append(cb, titleWrap);
 
       const right = el('div', 'sofos-checklist-actions');
-      right.style.display = 'flex';
-      right.style.alignItems = 'center';
-      right.style.gap = '0.5rem';
 
       const ratio = obj.accuracyPct !== null ? obj.scoreBp / 10000 : null;
       const masteryTag = el(

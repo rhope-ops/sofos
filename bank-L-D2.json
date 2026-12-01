@@ -19,6 +19,7 @@
       "alt": "Web server access log showing 192.0.2.77 generating repeated 401 responses on /admin plus 403-blocked directory traversal (/dl/../../etc/passwd) and OR 1=1 SQL injection probes, while 192.0.2.15 receives 200 OK.",
       "text": "192.0.2.15 [29/Nov/2026:14:10:01Z] \"GET /\" 200\n192.0.2.77 [29/Nov/2026:14:10:02Z] \"GET /admin\" 401\n192.0.2.77 [29/Nov/2026:14:10:03Z] \"GET /admin\" 401\n192.0.2.77 [29/Nov/2026:14:10:04Z] \"GET /admin\" 401\n192.0.2.77 [29/Nov/2026:14:10:05Z] \"GET /dl/../../etc/passwd\" 403\n192.0.2.77 [29/Nov/2026:14:10:06Z] \"GET /item?id=1%20OR%201=1\" 403\n192.0.2.15 [29/Nov/2026:14:10:07Z] \"GET /robots.txt\" 404\n192.0.2.15 [29/Nov/2026:14:10:08Z] \"GET /\" 200\n192.0.2.77 [29/Nov/2026:14:10:09Z] \"GET /admin\" 401"
     },
+    "ref_label": "SP 800-150 Guide to Cyber Threat Information Sharing — Section 2.2 Types of threat information",
     "answers": [
       {
         "id": "A",
@@ -63,6 +64,7 @@
     "setting": "neutral",
     "stem": "Which term describes a weighted factor based on a subjective estimate of the probability that a specific threat can exploit a specific vulnerability?",
     "enemies": [],
+    "ref_label": "CSRC Glossary, likelihood — Definition (source SP 800-30 Rev. 1)",
     "answers": [
       {
         "id": "A",
@@ -105,6 +107,7 @@
     "enemies": [
       "L52005"
     ],
+    "ref_label": "CSRC Glossary, impact — Definition (source FIPS 199, adapted)",
     "answers": [
       {
         "id": "A",
@@ -150,6 +153,7 @@
     "enemies": [
       "L20343"
     ],
+    "ref_label": "SP 800-150 Guide to Cyber Threat Information Sharing — Section 2.2 Types of threat information",
     "answers": [
       {
         "id": "A",
@@ -195,6 +199,7 @@
       "L20344",
       "T20004"
     ],
+    "ref_label": "Common Vulnerability Scoring System version 4.0: Specification Document — Section 6 Qualitative severity rating scale, Table 22",
     "answers": [
       {
         "id": "A",
@@ -244,6 +249,7 @@
       "L20010",
       "L20344"
     ],
+    "ref_label": "Common Vulnerability Scoring System version 4.0: Specification Document — Introduction",
     "answers": [
       {
         "id": "A",
@@ -289,6 +295,7 @@
       "L20344",
       "T20005"
     ],
+    "ref_label": "Common Vulnerability Scoring System version 4.0: Specification Document — Abstract",
     "answers": [
       {
         "id": "A",
@@ -336,6 +343,7 @@
       "L20013",
       "T20007"
     ],
+    "ref_label": "Common Vulnerability Scoring System version 4.0: Specification Document — Section 1.2 Scoring",
     "answers": [
       {
         "id": "A",
@@ -391,6 +399,7 @@
       "L20012",
       "T20008"
     ],
+    "ref_label": "Exploit Prediction Scoring System (EPSS) page — Overview",
     "answers": [
       {
         "id": "A",
@@ -437,6 +446,7 @@
     "setting": "neutral",
     "stem": "Which weakness occurs when software fails to verify that supplied values have the properties needed for safe and accurate processing?",
     "enemies": [],
+    "ref_label": "MITRE CWE-20 Improper Input Validation — Description",
     "answers": [
       {
         "id": "A",
@@ -477,6 +487,7 @@
     "setting": "neutral",
     "stem": "Which memory-safety flaw occurs when a program stores bytes past the end or before the beginning of the intended buffer?",
     "enemies": [],
+    "ref_label": "MITRE CWE-787 Out-of-bounds Write — Description",
     "answers": [
       {
         "id": "A",
@@ -517,6 +528,7 @@
     "setting": "neutral",
     "stem": "Which weakness occurs when an actor claims an identity and the product insufficiently proves that the claim is genuine?",
     "enemies": [],
+    "ref_label": "MITRE CWE-287 Improper Authentication — Description",
     "answers": [
       {
         "id": "A",
@@ -557,6 +569,7 @@
     "setting": "neutral",
     "stem": "Which weakness occurs when an application omits a permission check before allowing an actor to reach a resource or perform an action?",
     "enemies": [],
+    "ref_label": "MITRE CWE-862 Missing Authorization — Description",
     "answers": [
       {
         "id": "A",
@@ -600,6 +613,7 @@
     "setting": "neutral",
     "stem": "Which weakness describes a product that ships with unchanged factory passwords or cryptographic keys for critical management functions?",
     "enemies": [],
+    "ref_label": "MITRE CWE-1392 Use of Default Credentials — Description",
     "answers": [
       {
         "id": "A",
@@ -640,6 +654,7 @@
     "setting": "neutral",
     "stem": "Which weakness occurs when a program continues to reference a previously released memory allocation?",
     "enemies": [],
+    "ref_label": "MITRE CWE-416 Use After Free — Description",
     "answers": [
       {
         "id": "A",
@@ -682,6 +697,7 @@
     "enemies": [
       "L20298"
     ],
+    "ref_label": "MITRE CWE-502 Deserialization of Untrusted Data — Description",
     "answers": [
       {
         "id": "A",
@@ -725,6 +741,7 @@
     "setting": "neutral",
     "stem": "Which public catalog assigns each known security flaw an identification number, a description, and at least one public reference?",
     "enemies": [],
+    "ref_label": "CSRC Glossary, Common Vulnerabilities and Exposures — Definition (source CNSSI 4009-2022, from MITRE CVE)",
     "answers": [
       {
         "id": "A",
@@ -768,6 +785,7 @@
     "setting": "neutral",
     "stem": "Which category of threat actor primarily targets computer systems for monetary gain?",
     "enemies": [],
+    "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, criminal groups",
     "answers": [
       {
         "id": "A",
@@ -808,6 +826,7 @@
     "setting": "neutral",
     "stem": "Which threat actor category seeks to destroy, incapacitate, or exploit critical infrastructures to threaten national security?",
     "enemies": [],
+    "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, terrorists",
     "answers": [
       {
         "id": "A",
@@ -848,6 +867,7 @@
     "setting": "neutral",
     "stem": "How can a low-skill adversary still carry out intrusions against victim sites?",
     "enemies": [],
+    "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, attackers",
     "answers": [
       {
         "id": "A",
@@ -891,6 +911,7 @@
       "L20027",
       "T20010"
     ],
+    "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.2 Insider threat",
     "answers": [
       {
         "id": "A",
@@ -937,6 +958,7 @@
     "enemies": [
       "L20026"
     ],
+    "ref_label": "CSRC Glossary, insider — Definition (source RFC 4949, SP 800-82 Rev. 3)",
     "answers": [
       {
         "id": "A",
@@ -977,6 +999,7 @@
     "setting": "neutral",
     "stem": "In the NIST SP 800-30 Revision 1 taxonomy, which threat source category consists of erroneous actions taken by individuals while carrying out their everyday responsibilities?",
     "enemies": [],
+    "ref_label": "SP 800-30 Rev. 1 Guide for Conducting Risk Assessments — Appendix D, Table D-2 Taxonomy of threat sources, accidental",
     "answers": [
       {
         "id": "A",
@@ -1017,6 +1040,7 @@
     "setting": "neutral",
     "stem": "In the NIST SP 800-30 Revision 1 adversarial threat source taxonomy, which subtype belongs under the Organization category alongside supplier, partner, and customer?",
     "enemies": [],
+    "ref_label": "SP 800-30 Rev. 1 Guide for Conducting Risk Assessments — Appendix D, Table D-2 Taxonomy of threat sources, adversarial",
     "answers": [
       {
         "id": "A",
@@ -1057,6 +1081,7 @@
     "setting": "neutral",
     "stem": "Which threat actor uses cyber tools as part of state-directed information gathering and espionage operations?",
     "enemies": [],
+    "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, foreign intelligence services",
     "answers": [
       {
         "id": "A",
@@ -1102,6 +1127,7 @@
     "enemies": [
       "L54025"
     ],
+    "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.1 Fraud and theft",
     "answers": [
       {
         "id": "A",
@@ -1144,6 +1170,7 @@
     "enemies": [
       "L30124"
     ],
+    "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, industrial spies",
     "answers": [
       {
         "id": "A",
@@ -1187,6 +1214,7 @@
     "setting": "neutral",
     "stem": "According to NIST SP 800-12 Revision 1, what informal social reward motivates some individual attackers to break into networks?",
     "enemies": [],
+    "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, attackers",
     "answers": [
       {
         "id": "A",
@@ -1227,6 +1255,7 @@
     "setting": "neutral",
     "stem": "According to NIST SP 800-12 Revision 1, why do foreign state agencies sometimes target unclassified systems?",
     "enemies": [],
+    "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, foreign intelligence services",
     "answers": [
       {
         "id": "A",
@@ -1267,6 +1296,7 @@
     "setting": "neutral",
     "stem": "According to NIST SP 800-12 Revision 1, which TWO outcomes are goals of terrorist cyber attacks against critical infrastructure? (Choose two.)",
     "enemies": [],
+    "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, terrorists",
     "answers": [
       {
         "id": "A",
@@ -1317,6 +1347,7 @@
     "setting": "neutral",
     "stem": "In the NIST SP 800-30 Revision 1 adversary capability scale, which rating describes an adversary with limited resources, expertise, and opportunities to support a successful attack?",
     "enemies": [],
+    "ref_label": "SP 800-30 Rev. 1 Guide for Conducting Risk Assessments — Appendix D, Table D-3 Characteristics of adversary capability",
     "answers": [
       {
         "id": "A",
@@ -1357,6 +1388,7 @@
     "setting": "neutral",
     "stem": "In NIST SP 800-30 Revision 1, which capability profile describes a very sophisticated, well-resourced adversary able to sustain multiple continuous and coordinated attacks?",
     "enemies": [],
+    "ref_label": "SP 800-30 Rev. 1 Guide for Conducting Risk Assessments — Appendix D, Table D-3 Characteristics of adversary capability",
     "answers": [
       {
         "id": "A",
@@ -1397,6 +1429,7 @@
     "setting": "neutral",
     "stem": "Which adversarial ML attack directly alters a trained machine learning artifact to inject malicious functionality into it?",
     "enemies": [],
+    "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Section 2.3.4 Model poisoning",
     "answers": [
       {
         "id": "A",
@@ -1439,6 +1472,7 @@
     "enemies": [
       "L20042"
     ],
+    "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Section 2.1.1 Stages of learning, training-time attacks",
     "answers": [
       {
         "id": "A",
@@ -1484,6 +1518,7 @@
     "enemies": [
       "L20041"
     ],
+    "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Section 2.1.1 Stages of learning, training-time attacks",
     "answers": [
       {
         "id": "A",
@@ -1553,6 +1588,7 @@
         "caption": "Session #4812 audit record, 14:22 UTC."
       }
     },
+    "ref_label": "NIST AI 600-1, Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile — Section 2.2 Information Security",
     "answers": [
       {
         "id": "A",
@@ -1602,6 +1638,7 @@
       "L20045",
       "L20192"
     ],
+    "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Glossary, prompt injection",
     "answers": [
       {
         "id": "A",
@@ -1650,6 +1687,7 @@
       "L20319",
       "T20046"
     ],
+    "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Glossary, indirect prompt injection",
     "answers": [
       {
         "id": "A",
@@ -1693,6 +1731,7 @@
       "L20340",
       "T20047"
     ],
+    "ref_label": "NIST AI 600-1, Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile — Section 2.7 Human-AI Configuration",
     "answers": [
       {
         "id": "A",
@@ -1738,6 +1777,7 @@
     "enemies": [
       "L20050"
     ],
+    "ref_label": "NIST AI 100-1 Artificial Intelligence Risk Management Framework (AI RMF 1.0) — Section 3.5 Explainable and interpretable",
     "answers": [
       {
         "id": "A",
@@ -1781,6 +1821,7 @@
       "L20049",
       "T20048"
     ],
+    "ref_label": "NIST AI 100-1 Artificial Intelligence Risk Management Framework (AI RMF 1.0) — Section 3.5 Explainable and interpretable",
     "answers": [
       {
         "id": "A",
@@ -1823,6 +1864,7 @@
     "enemies": [
       "L20052"
     ],
+    "ref_label": "NIST AI 600-1 AI RMF: Generative Artificial Intelligence Profile — Section 2 Overview of risks unique to or exacerbated by GAI, item 2 Confabulation",
     "answers": [
       {
         "id": "A",
@@ -1896,6 +1938,7 @@
         ]
       }
     },
+    "ref_label": "NIST AI 600-1, Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile — Section 5.2.2 Confabulation",
     "answers": [
       {
         "id": "A",
@@ -1941,6 +1984,7 @@
     "enemies": [
       "L20341"
     ],
+    "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Glossary, jailbreak",
     "answers": [
       {
         "id": "A",
@@ -1983,6 +2027,7 @@
     "enemies": [
       "L20056"
     ],
+    "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Section 2.2 Evasion attacks and mitigations",
     "answers": [
       {
         "id": "A",
@@ -2025,6 +2070,7 @@
     "enemies": [
       "L20055"
     ],
+    "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Section 2.1.1 Stages of learning, deployment-time attacks",
     "answers": [
       {
         "id": "A",
@@ -2070,6 +2116,7 @@
     "enemies": [
       "L51034"
     ],
+    "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Section 2.1.2 Attacker goals and objectives, privacy compromise",
     "answers": [
       {
         "id": "A",
@@ -2114,6 +2161,7 @@
     "setting": "neutral",
     "stem": "An AI governance board is establishing operational guardrails aligned with NIST AI 100-1 Section 2. Which set of dimensions does the framework designate for AI operational boundaries?",
     "enemies": [],
+    "ref_label": "NIST AI 100-1 (AI RMF 1.0) — Section 2 (Audience)",
     "answers": [
       {
         "id": "A",
@@ -2160,6 +2208,7 @@
     "enemies": [
       "L20342"
     ],
+    "ref_label": "OWASP Session Management Cheat Sheet — Session Hijacking",
     "answers": [
       {
         "id": "A",
@@ -2203,6 +2252,7 @@
     "setting": "neutral",
     "stem": "According to NIST AI 100-2 E2025, what severe consequence can occur when an adversary hijacks a tool-using AI agent?",
     "enemies": [],
+    "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Section 3.5 Security of agents",
     "answers": [
       {
         "id": "A",
@@ -2245,6 +2295,7 @@
     "enemies": [
       "L20063"
     ],
+    "ref_label": "CSRC Glossary, advanced persistent threat — Definition (source SP 800-39)",
     "answers": [
       {
         "id": "A",
@@ -2288,6 +2339,7 @@
       "L20062",
       "T20012"
     ],
+    "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.4 Malicious code, advanced persistent threat",
     "answers": [
       {
         "id": "A",
@@ -2333,6 +2385,7 @@
     "enemies": [
       "L20065"
     ],
+    "ref_label": "ATT&CK T1566 Phishing — Technique description",
     "answers": [
       {
         "id": "A",
@@ -2377,6 +2430,7 @@
       "L20248",
       "T20013"
     ],
+    "ref_label": "ATT&CK T1566 Phishing — Technique description",
     "answers": [
       {
         "id": "A",
@@ -2417,6 +2471,7 @@
     "setting": "neutral",
     "stem": "Which attack delivers deceptive text messages over cellular SMS from compromised handsets to lure targets?",
     "enemies": [],
+    "ref_label": "ATT&CK T1660 Phishing (Mobile) — Technique description",
     "answers": [
       {
         "id": "A",
@@ -2460,6 +2515,7 @@
     "setting": "neutral",
     "stem": "Which mobile messaging platform lets business agents interact with recipients through interactive cards, media, events, and suggested replies?",
     "enemies": [],
+    "ref_label": "Google for Developers — How RCS for Business Works — Overview",
     "answers": [
       {
         "id": "A",
@@ -2500,6 +2556,7 @@
     "setting": "rush",
     "stem": "MSgt Rush reviews MITRE ATT&CK sub-technique T1566.003 (Phishing via Service). What characterizes this delivery vector?",
     "enemies": [],
+    "ref_label": "ATT&CK T1566.003 Phishing: Spearphishing via Service — Technique description",
     "answers": [
       {
         "id": "A",
@@ -2549,6 +2606,7 @@
       "L20301",
       "T20014"
     ],
+    "ref_label": "ATT&CK T1213.005 Data from Information Repositories: Messaging Applications — Technique description",
     "answers": [
       {
         "id": "A",
@@ -2594,6 +2652,7 @@
     "enemies": [
       "L20249"
     ],
+    "ref_label": "ATT&CK T1660 Phishing (Mobile) — Technique description",
     "answers": [
       {
         "id": "A",
@@ -2634,6 +2693,7 @@
     "setting": "neutral",
     "stem": "Which concealment method embeds hidden payloads or messages inside digital images, audio tracks, video clips, or text files?",
     "enemies": [],
+    "ref_label": "ATT&CK T1027.003 Obfuscated Files or Information: Steganography — Technique description",
     "answers": [
       {
         "id": "A",
@@ -2674,6 +2734,7 @@
     "setting": "neutral",
     "stem": "A deceptive web page displays a bogus verification challenge telling visitors to open the Windows Run dialog and run a clipboard string. Which execution vector is being abused?",
     "enemies": [],
+    "ref_label": "ATT&CK T1204.004 User Execution: Malicious Copy and Paste — Technique description",
     "answers": [
       {
         "id": "A",
@@ -2717,6 +2778,7 @@
     "setting": "neutral",
     "stem": "How does a malicious productivity suite base template achieve repeated code execution on a compromised workstation?",
     "enemies": [],
+    "ref_label": "ATT&CK T1137.001 Office Application Startup: Office Template Macros — Technique description",
     "answers": [
       {
         "id": "A",
@@ -2760,6 +2822,7 @@
     "setting": "neutral",
     "stem": "Which technique abuses a control word inside an .rtf file to conceal and retrieve remote malicious code when the document is opened?",
     "enemies": [],
+    "ref_label": "ATT&CK T1221 Template Injection — Technique description",
     "answers": [
       {
         "id": "A",
@@ -2803,6 +2866,7 @@
     "setting": "neutral",
     "stem": "An attacker delivers a weaponized .pdf invoice expecting the recipient to open it so embedded code runs. Which initial-access technique does this represent?",
     "enemies": [],
+    "ref_label": "ATT&CK T1204.002 User Execution: Malicious File — Technique description",
     "answers": [
       {
         "id": "A",
@@ -2845,6 +2909,7 @@
     "enemies": [
       "L20078"
     ],
+    "ref_label": "ATT&CK T1176.001 Software Extensions: Browser Extensions — Technique description",
     "answers": [
       {
         "id": "A",
@@ -2888,6 +2953,7 @@
       "L20077",
       "T20103"
     ],
+    "ref_label": "ATT&CK T1176.001 Software Extensions: Browser Extensions — Technique description",
     "answers": [
       {
         "id": "A",
@@ -2933,6 +2999,7 @@
     "setting": "neutral",
     "stem": "Which widely supported client-side scripting language do adversaries abuse across browser and host engines to execute malicious code?",
     "enemies": [],
+    "ref_label": "ATT&CK T1059.007 Command and Scripting Interpreter: JavaScript — Technique description",
     "answers": [
       {
         "id": "A",
@@ -2976,6 +3043,7 @@
       "L04138",
       "L04139"
     ],
+    "ref_label": "ATT&CK T1555.005 Credentials from Password Stores: Password Managers — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3023,6 +3091,7 @@
       "L20082",
       "T20016"
     ],
+    "ref_label": "Session Management Cheat Sheet — HttpOnly Attribute",
     "answers": [
       {
         "id": "A",
@@ -3068,6 +3137,7 @@
     "enemies": [
       "L20081"
     ],
+    "ref_label": "ATT&CK T1539 Steal Web Session Cookie — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3115,6 +3185,7 @@
       "L20302",
       "T20017"
     ],
+    "ref_label": "Session Management Cheat Sheet — Introduction",
     "answers": [
       {
         "id": "A",
@@ -3158,6 +3229,7 @@
     "setting": "neutral",
     "stem": "Which technique involves compromising perimeter routers or internal segmentation appliances to bypass traffic separation between zones?",
     "enemies": [],
+    "ref_label": "ATT&CK T1599 Network Boundary Bridging — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3201,6 +3273,7 @@
     "setting": "neutral",
     "stem": "Which technique occurs when an adversary breaks out of an isolated container or virtual machine to gain access to the underlying physical server?",
     "enemies": [],
+    "ref_label": "ATT&CK T1611 Escape to Host — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3247,6 +3320,7 @@
     "enemies": [
       "T20019"
     ],
+    "ref_label": "RFC 8446 The Transport Layer Security (TLS) Protocol Version 1.3 — Appendix E.1 Handshake, security properties",
     "answers": [
       {
         "id": "A",
@@ -3293,6 +3367,7 @@
     "setting": "rush",
     "stem": "An airman reviews logs showing an attacker used valid credentials to open an interactive Windows graphical session on a target host and act as the logged-on user. Which service did the attacker use?",
     "enemies": [],
+    "ref_label": "ATT&CK T1021.001 Remote Services: Remote Desktop Protocol — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3340,6 +3415,7 @@
     "enemies": [
       "L20090"
     ],
+    "ref_label": "ATT&CK T1021.005 Remote Services: VNC — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3383,6 +3459,7 @@
       "L20089",
       "T20020"
     ],
+    "ref_label": "ATT&CK T1021.005 Remote Services: VNC — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3433,6 +3510,7 @@
       "L30039",
       "L30040"
     ],
+    "ref_label": "ATT&CK T1133 External Remote Services — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3478,6 +3556,7 @@
     "enemies": [
       "T20021"
     ],
+    "ref_label": "SP 800-124 Rev. 2 Guidelines for Managing the Security of Mobile Devices in the Enterprise — Section 3.1 Threats to the mobile enterprise, device loss and theft",
     "answers": [
       {
         "id": "A",
@@ -3518,6 +3597,7 @@
     "setting": "neutral",
     "stem": "Which initial-access technique targets a software weakness in an Internet-exposed host or system to enter a corporate network?",
     "enemies": [],
+    "ref_label": "ATT&CK T1190 Exploit Public-Facing Application — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3563,6 +3643,7 @@
     "enemies": [
       "T20022"
     ],
+    "ref_label": "ATT&CK T1218 System Binary Proxy Execution — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3606,6 +3687,7 @@
     "setting": "neutral",
     "stem": "Which built-in Windows object-oriented scripting engine and administrative task-automation framework do adversaries frequently abuse to execute commands and scripts?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1059.001 PowerShell — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3649,6 +3731,7 @@
     "setting": "neutral",
     "stem": "Which legacy built-in Microsoft text-based interpreter do adversaries abuse to run batch files and administrative utilities?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1059.003 Windows Command Shell — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3689,6 +3772,7 @@
     "setting": "neutral",
     "stem": "Which native Microsoft administrative infrastructure allows local or remote querying of system state and is abused by attackers to execute malicious commands and payloads?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1047 Windows Management Instrumentation — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3734,6 +3818,7 @@
     "enemies": [
       "L20303"
     ],
+    "ref_label": "MITRE ATT&CK T1053 Scheduled Task/Job — Technique description; sub-techniques T1053.003 Cron, T1053.005 Scheduled Task",
     "answers": [
       {
         "id": "A",
@@ -3778,6 +3863,7 @@
     "setting": "neutral",
     "stem": "Which native Windows administrative utility do adversaries frequently abuse during ingress tool transfer to download remote payloads onto a compromised host?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1105 Ingress Tool Transfer — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3818,6 +3904,7 @@
     "setting": "neutral",
     "stem": "Which administrative tool do adversaries use to run commands or payloads on a remote Windows host by creating a temporary service through the Service Control Manager API?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1569.002 System Services: Service Execution — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3861,6 +3948,7 @@
     "setting": "rush",
     "stem": "MSgt Rush briefs leadership on why an attacker targeted a partner integration link instead of attacking the public web portal directly. What makes a trusted relationship attractive to adversaries?",
     "enemies": [],
+    "ref_label": "ATT&CK T1199 Trusted Relationship — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3905,6 +3993,7 @@
     "setting": "neutral",
     "stem": "Why does compromising a managed service provider frequently give an adversary wide reach into customer environments?",
     "enemies": [],
+    "ref_label": "ATT&CK T1199 Trusted Relationship — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3948,6 +4037,7 @@
     "setting": "neutral",
     "stem": "Which attack tampers with a software package, hardware component, or distribution mechanism before the final customer receives it?",
     "enemies": [],
+    "ref_label": "ATT&CK T1195 Supply Chain Compromise — Technique description",
     "answers": [
       {
         "id": "A",
@@ -3991,6 +4081,7 @@
     "setting": "neutral",
     "stem": "Which cloud service model provides consumers with vendor-hosted applications running on cloud infrastructure without requiring the consumer to manage the underlying platform?",
     "enemies": [],
+    "ref_label": "NIST SP 800-145 — Service Models",
     "answers": [
       {
         "id": "A",
@@ -4031,6 +4122,7 @@
     "setting": "neutral",
     "stem": "How can malware spread onto isolated workstations when an employee plugs in an infected USB flash drive?",
     "enemies": [],
+    "ref_label": "ATT&CK T1091 Replication Through Removable Media — Technique description",
     "answers": [
       {
         "id": "A",
@@ -4076,6 +4168,7 @@
     "enemies": [
       "L20251"
     ],
+    "ref_label": "ATT&CK T1660 Phishing (Mobile) — Technique description",
     "answers": [
       {
         "id": "A",
@@ -4121,6 +4214,7 @@
     "enemies": [
       "T20025"
     ],
+    "ref_label": "SP 800-53 Rev. 5 — PE-3 Physical Access Control, control item d",
     "left": [
       {
         "id": "1",
@@ -4181,6 +4275,7 @@
     "setting": "neutral",
     "stem": "Which attack compromises legitimate websites frequently visited by members of a specific target group in order to infect those visitors?",
     "enemies": [],
+    "ref_label": "CSRC Glossary, watering hole attack — Definition (source CNSSI 4009-2022)",
     "answers": [
       {
         "id": "A",
@@ -4221,6 +4316,7 @@
     "setting": "neutral",
     "stem": "Which collection technique abuses integrated laptop webcams or conferencing applications to record visual footage for intelligence gathering?",
     "enemies": [],
+    "ref_label": "ATT&CK T1125 Video Capture — Technique description",
     "answers": [
       {
         "id": "A",
@@ -4266,6 +4362,7 @@
     "enemies": [
       "T20027"
     ],
+    "ref_label": "SP 800-53 Rev. 5 — SC-42 Sensor Capability and Data, discussion",
     "answers": [
       {
         "id": "A",
@@ -4312,6 +4409,7 @@
     "enemies": [
       "T20028"
     ],
+    "ref_label": "SP 800-53 Rev. 5 — PE-5 Access Control for Output Devices",
     "left": [
       {
         "id": "1",
@@ -4372,6 +4470,7 @@
     "setting": "neutral",
     "stem": "Which term describes programmable systems or devices that directly interact with or manage equipment in the physical environment?",
     "enemies": [],
+    "ref_label": "CSRC Glossary, operational technology — Definition (source SP 800-37 Rev. 2)",
     "answers": [
       {
         "id": "A",
@@ -4417,6 +4516,7 @@
     "enemies": [
       "T20029"
     ],
+    "ref_label": "SP 800-53 Rev. 5 — PE-3 Physical Access Control, control item g",
     "left": [
       {
         "id": "1",
@@ -4480,6 +4580,7 @@
     "enemies": [
       "L20119"
     ],
+    "ref_label": "SP 800-53 Rev. 5 — PE-3(8) Access control vestibules, discussion",
     "answers": [
       {
         "id": "A",
@@ -4527,6 +4628,7 @@
       "L20118",
       "T20030"
     ],
+    "ref_label": "SP 800-53 Rev. 5 — PE-3(8) Access control vestibules, discussion",
     "answers": [
       {
         "id": "A",
@@ -4571,6 +4673,7 @@
     "setting": "rush",
     "stem": "MSgt Rush updates the facility physical access authorization checklist for a secure operations building. Which TWO items are explicitly classified as physical authorization credentials?",
     "enemies": [],
+    "ref_label": "SP 800-53 Rev. 5 — PE-2 Physical Access Authorizations, discussion",
     "answers": [
       {
         "id": "A",
@@ -4624,6 +4727,7 @@
       "L20122",
       "L20318"
     ],
+    "ref_label": "SP 800-121 Rev. 2 Guide to Bluetooth Security — Section 4.2 Bluetooth threats, bluejacking",
     "answers": [
       {
         "id": "A",
@@ -4670,6 +4774,7 @@
       "L20121",
       "T20031"
     ],
+    "ref_label": "SP 800-121 Rev. 2 Guide to Bluetooth Security — Section 4.2 Bluetooth threats, bluesnarfing",
     "answers": [
       {
         "id": "A",
@@ -4713,6 +4818,7 @@
     "setting": "neutral",
     "stem": "Which contactless, close-proximity radio technology builds upon RFID for short-range taps such as mobile payments?",
     "enemies": [],
+    "ref_label": "CSRC Glossary, near field communication — Definition (source SP 800-101 Rev. 1)",
     "answers": [
       {
         "id": "A",
@@ -4759,6 +4865,7 @@
       "L20130",
       "T20034"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5 — SA-3(3) System Development Life Cycle | Technology Refresh",
     "answers": [
       {
         "id": "A",
@@ -4801,6 +4908,7 @@
     "enemies": [
       "L20129"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5 — SA-3(3) System Development Life Cycle | Technology Refresh, Discussion",
     "answers": [
       {
         "id": "A",
@@ -4845,6 +4953,7 @@
     "setting": "neutral",
     "stem": "Which term describes an endpoint inside the assessment boundary that is unauthorized or has no assigned administrator?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary: unmanaged device (source NISTIR 8011 Vol. 1) — Glossary entry \"unmanaged device\"",
     "answers": [
       {
         "id": "A",
@@ -4888,6 +4997,7 @@
     "setting": "neutral",
     "stem": "An engineer reviews firewall rules for legacy File Transfer Protocol (FTP) traffic. Which TWO TCP ports are assigned in the IANA registry for default data and control channels?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry rows 20/tcp, 21/tcp",
     "answers": [
       {
         "id": "A",
@@ -4940,6 +5050,7 @@
     "setting": "neutral",
     "stem": "Which standard port and transport protocol does Secure Shell (SSH) use in the IANA registry?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry row 22/tcp",
     "answers": [
       {
         "id": "A",
@@ -4985,6 +5096,7 @@
     "enemies": [
       "L20312"
     ],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry row 23/tcp",
     "answers": [
       {
         "id": "A",
@@ -5025,6 +5137,7 @@
     "setting": "neutral",
     "stem": "Which standard port and transport protocol does Simple Mail Transfer Protocol (SMTP) use for server-to-server mail relay?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry row 25/tcp",
     "answers": [
       {
         "id": "A",
@@ -5069,6 +5182,7 @@
     "setting": "neutral",
     "stem": "A firewall policy must allow standard Domain Name System (DNS) resolution. Which TWO port-and-transport combinations are registered in IANA for this service?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry rows 53/udp, 53/tcp",
     "answers": [
       {
         "id": "A",
@@ -5121,6 +5235,7 @@
     "setting": "neutral",
     "stem": "Which TWO UDP ports are used by Dynamic Host Configuration Protocol (DHCP) for client-to-server and server-to-client messages?",
     "enemies": [],
+    "ref_label": "RFC 2131 Dynamic Host Configuration Protocol — Section 4.1 Constructing and sending DHCP messages",
     "answers": [
       {
         "id": "A",
@@ -5172,6 +5287,7 @@
     "setting": "neutral",
     "stem": "Which port and transport protocol does Trivial File Transfer Protocol (TFTP) use according to the IANA registry?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry row 69/udp",
     "answers": [
       {
         "id": "A",
@@ -5216,6 +5332,7 @@
     "setting": "neutral",
     "stem": "Which standard port and transport protocol is registered for unencrypted Hypertext Transfer Protocol (HTTP)?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry row 80/tcp",
     "answers": [
       {
         "id": "A",
@@ -5259,6 +5376,7 @@
     "setting": "neutral",
     "stem": "Which port number and transport protocols are registered in IANA for Kerberos authentication?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry rows 88/tcp, 88/udp",
     "answers": [
       {
         "id": "A",
@@ -5302,6 +5420,7 @@
     "setting": "neutral",
     "stem": "Which standard port and transport protocol does cleartext Post Office Protocol version 3 (POP3) use?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry row 110/tcp",
     "answers": [
       {
         "id": "A",
@@ -5345,6 +5464,7 @@
     "setting": "neutral",
     "stem": "Which port and transport protocol does Network Time Protocol (NTP) use for clock synchronization?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry row 123/udp",
     "answers": [
       {
         "id": "A",
@@ -5391,6 +5511,7 @@
     "enemies": [
       "L20145"
     ],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry row 143/tcp",
     "answers": [
       {
         "id": "A",
@@ -5437,6 +5558,7 @@
       "L20144",
       "T20105"
     ],
+    "ref_label": "RFC 9051 — Section 2.1 Link Level",
     "answers": [
       {
         "id": "A",
@@ -5481,6 +5603,7 @@
     "setting": "neutral",
     "stem": "A monitoring server collects SNMP metrics and receives asynchronous SNMP traps from switches. Which TWO UDP ports must the firewall permit?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry rows 161/udp, 162/udp",
     "answers": [
       {
         "id": "A",
@@ -5533,6 +5656,7 @@
     "setting": "neutral",
     "stem": "Which standard port and transport protocol does cleartext Lightweight Directory Access Protocol (LDAP) use?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry row 389/tcp",
     "answers": [
       {
         "id": "A",
@@ -5577,6 +5701,7 @@
     "setting": "neutral",
     "stem": "Which standard port and transport protocol is assigned to encrypted web traffic over TLS (HTTPS)?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry row 443/tcp",
     "answers": [
       {
         "id": "A",
@@ -5621,6 +5746,7 @@
     "setting": "neutral",
     "stem": "Which TCP port should perimeter firewalls block inbound from the internet to prevent external Server Message Block (SMB) access?",
     "enemies": [],
+    "ref_label": "Microsoft Learn: Secure SMB Traffic in Windows Server — Block inbound SMB access",
     "answers": [
       {
         "id": "A",
@@ -5665,6 +5791,7 @@
     "setting": "neutral",
     "stem": "Which standard port and transport protocol is registered in IANA for classic Syslog event forwarding?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry row 514/udp",
     "answers": [
       {
         "id": "A",
@@ -5708,6 +5835,7 @@
     "setting": "neutral",
     "stem": "Which standard port and transport protocol is registered in IANA for authenticated SMTP message submission?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry row 587/tcp",
     "answers": [
       {
         "id": "A",
@@ -5751,6 +5879,7 @@
     "setting": "neutral",
     "stem": "Which standard port and transport protocol is assigned to LDAP over TLS (LDAPS)?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry row 636/tcp",
     "answers": [
       {
         "id": "A",
@@ -5796,6 +5925,7 @@
     "setting": "neutral",
     "stem": "Which standard port and transport protocol is registered in IANA for IMAP over TLS (IMAPS)?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry row 993/tcp",
     "answers": [
       {
         "id": "A",
@@ -5841,6 +5971,7 @@
     "setting": "neutral",
     "stem": "Which standard port and transport protocol is registered in IANA for POP3 over TLS (POP3S)?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry row 995/tcp",
     "answers": [
       {
         "id": "A",
@@ -5886,6 +6017,7 @@
     "setting": "neutral",
     "stem": "Which standard port and transport protocol is registered in IANA for Microsoft SQL Server?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry row 1433/tcp",
     "answers": [
       {
         "id": "A",
@@ -5930,6 +6062,7 @@
     "setting": "neutral",
     "stem": "A network access switch forwards both RADIUS authentication requests and accounting records to a central server. Which TWO UDP ports are registered in IANA for these functions?",
     "enemies": [],
+    "ref_label": "IANA Service Name and Transport Protocol Port Number Registry (IETF protocol registry, RFC 6335) — Registry rows 1812/udp, 1813/udp",
     "answers": [
       {
         "id": "A",
@@ -5983,6 +6116,7 @@
     "setting": "neutral",
     "stem": "On which default port does the Windows RDP service listen for incoming connections?",
     "enemies": [],
+    "ref_label": "Microsoft Learn: Change the listening port for Remote Desktop on your computer — Introduction",
     "answers": [
       {
         "id": "A",
@@ -6027,6 +6161,7 @@
     "setting": "neutral",
     "stem": "Which standard port and transport protocol does a Virtual Network Computing client use to contact a Remote Framebuffer (RFB) server?",
     "enemies": [],
+    "ref_label": "RFC 6143 The Remote Framebuffer Protocol — Abstract; Section 2 Initial Connection",
     "answers": [
       {
         "id": "A",
@@ -6072,6 +6207,7 @@
     "setting": "neutral",
     "stem": "A service verifies a file path is safe, and moments later an attacker swaps the path with a symbolic link before the service opens it. Which weakness does this sequence illustrate?",
     "enemies": [],
+    "ref_label": "CWE-367 Time-of-check Time-of-use (TOCTOU) Race Condition — Description",
     "answers": [
       {
         "id": "A",
@@ -6116,6 +6252,7 @@
     "setting": "neutral",
     "stem": "Why does relying on a prior permission validation create a security flaw when a shared resource can change?",
     "enemies": [],
+    "ref_label": "CWE-367 Time-of-check Time-of-use (TOCTOU) Race Condition — Description",
     "answers": [
       {
         "id": "A",
@@ -6156,6 +6293,7 @@
     "setting": "neutral",
     "stem": "An adversary tricks an automated patching agent into downloading and installing trojanized binaries disguised as a routine vendor release. Which attack pattern does this describe?",
     "enemies": [],
+    "ref_label": "CAPEC-186 Malicious Software Update — Description",
     "answers": [
       {
         "id": "A",
@@ -6196,6 +6334,7 @@
     "setting": "neutral",
     "stem": "During a source-code audit, reviewers find a production database password and API key embedded directly inside a compiled binary. Which vulnerability is present?",
     "enemies": [],
+    "ref_label": "CWE-798 Use of Hard-coded Credentials — Description",
     "answers": [
       {
         "id": "A",
@@ -6242,6 +6381,7 @@
     "enemies": [
       "L20313"
     ],
+    "ref_label": "CWE-755 Improper Handling of Exceptional Conditions — Description",
     "answers": [
       {
         "id": "A",
@@ -6285,6 +6425,7 @@
     "setting": "neutral",
     "stem": "How do attackers leverage software defects in a kernel or underlying OS platform on an exposed machine?",
     "enemies": [],
+    "ref_label": "NIST SP 800-123 Guide to General Server Security — Section 2.1 Server Vulnerabilities, Threats, and Environments",
     "answers": [
       {
         "id": "A",
@@ -6328,6 +6469,7 @@
     "setting": "neutral",
     "stem": "In virtualization security, which term refers to breaking out of a guest operating system to access the hypervisor or underlying host?",
     "enemies": [],
+    "ref_label": "NIST SP 800-125 — Section 3.1 Guest OS Isolation",
     "answers": [
       {
         "id": "A",
@@ -6372,6 +6514,7 @@
     "setting": "neutral",
     "stem": "Why does uncontrolled proliferation of virtual machine images increase security risk across a virtualization cluster?",
     "enemies": [],
+    "ref_label": "NIST SP 800-125 — Section 3.3 Image and Snapshot Management",
     "answers": [
       {
         "id": "A",
@@ -6415,6 +6558,7 @@
     "setting": "neutral",
     "stem": "What security risk arises when memory buffers or storage blocks previously allocated to one tenant are reassigned without clearing residual contents?",
     "enemies": [],
+    "ref_label": "NIST SP 800-53 Rev. 5 — SC-4 Information in Shared System Resources",
     "answers": [
       {
         "id": "A",
@@ -6455,6 +6599,7 @@
     "setting": "neutral",
     "stem": "Which term names an exploit targeting a hardware, firmware, or software weakness that was previously unknown?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary: zero-day attack (source CNSSI 4009-2022) — Glossary entry \"zero-day attack\"",
     "answers": [
       {
         "id": "A",
@@ -6501,6 +6646,7 @@
       "L20172",
       "T20106"
     ],
+    "ref_label": "NIST SP 800-131A Rev. 2 — Section 9 Hash Functions, Table 8",
     "left": [
       {
         "id": "L1",
@@ -6564,6 +6710,7 @@
     "enemies": [
       "L20171"
     ],
+    "ref_label": "NIST SP 800-131A Rev. 2 — Section 9 Hash Functions",
     "answers": [
       {
         "id": "A",
@@ -6610,6 +6757,7 @@
     "enemies": [
       "L10099"
     ],
+    "ref_label": "NIST FIPS 46-3 (archived, withdrawn) — Archived publication notice (first page)",
     "answers": [
       {
         "id": "A",
@@ -6656,6 +6804,7 @@
     "enemies": [
       "L10138"
     ],
+    "ref_label": "RFC 7465 Prohibiting RC4 Cipher Suites — Section 1 Introduction; Section 2 Changes to TLS",
     "answers": [
       {
         "id": "A",
@@ -6701,6 +6850,7 @@
     "setting": "neutral",
     "stem": "Which transport security protocol does RFC 7568 declare insufficiently secure and prohibit from use?",
     "enemies": [],
+    "ref_label": "RFC 7568 Deprecating Secure Sockets Layer Version 3.0 — Abstract; Section 3 Do Not Use SSL Version 3.0",
     "answers": [
       {
         "id": "A",
@@ -6744,6 +6894,7 @@
     "setting": "neutral",
     "stem": "A hardening policy follows RFC 8996 to disable retired transport protocols on web gateways. Which TWO protocol versions are formally deprecated by that RFC?",
     "enemies": [],
+    "ref_label": "RFC 8996 Deprecating TLS 1.0 and TLS 1.1 — Abstract; Section 4 Do Not Use TLS 1.0",
     "answers": [
       {
         "id": "A",
@@ -6795,6 +6946,7 @@
     "setting": "neutral",
     "stem": "What is the objective of a malicious preparer conducting a collision attack against a cryptographic hash function?",
     "enemies": [],
+    "ref_label": "NIST SP 800-107 Rev. 1 — Section 5.2.3 Randomized Hashing for Digital Signatures",
     "answers": [
       {
         "id": "A",
@@ -6841,6 +6993,7 @@
     "enemies": [
       "L10098"
     ],
+    "ref_label": "NIST SP 800-131A Rev. 2 — Section 2, Table 1",
     "answers": [
       {
         "id": "A",
@@ -6886,6 +7039,7 @@
     "setting": "neutral",
     "stem": "During a wireless sweep, technicians discover a consumer access point plugged into a conference room wall jack without approval. Which term matches this unauthorized node?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary: rogue device (source NIST SP 800-115) — Glossary entry \"rogue device\"",
     "answers": [
       {
         "id": "A",
@@ -6928,6 +7082,7 @@
     "enemies": [
       "T20107"
     ],
+    "ref_label": "Microsoft Learn — Defender for Cloud Apps — Discovered apps",
     "answers": [
       {
         "id": "A",
@@ -6971,6 +7126,7 @@
     "setting": "neutral",
     "stem": "Why does Wired Equivalent Privacy (WEP) remain vulnerable even when configured with 104-bit keying?",
     "enemies": [],
+    "ref_label": "NIST SP 800-97 — Section 3.2.2 Encryption",
     "answers": [
       {
         "id": "A",
@@ -7015,6 +7171,7 @@
     "setting": "neutral",
     "stem": "Which wireless security certification represents the Wi-Fi Alliance interoperable implementation of IEEE 802.11i?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary: wi-fi protected access-2 (WPA2) (source CNSSI 4009-2022) — Glossary entry",
     "answers": [
       {
         "id": "A",
@@ -7059,6 +7216,7 @@
       "L20317",
       "T20041"
     ],
+    "ref_label": "Wi-Fi security page — WPA3",
     "left": [
       {
         "id": "L1",
@@ -7120,6 +7278,7 @@
     "enemies": [
       "T20042"
     ],
+    "ref_label": "Wi-Fi Alliance: Access — Wi-Fi Protected Setup",
     "answers": [
       {
         "id": "A",
@@ -7165,6 +7324,7 @@
     "enemies": [
       "L20318"
     ],
+    "ref_label": "NIST SP 800-121 Rev. 2 (upd1) — Section 3.1.1.2 Secure Simple Pairing",
     "answers": [
       {
         "id": "A",
@@ -7208,6 +7368,7 @@
     "setting": "neutral",
     "stem": "An attacker walks near an employee badge with a handheld reader, captures the tag data, and writes it onto a blank fob to impersonate the employee. Which RFID threat is this?",
     "enemies": [],
+    "ref_label": "NIST SP 800-98 — Section 4.1 Business Process Risk",
     "answers": [
       {
         "id": "A",
@@ -7251,6 +7412,7 @@
     "setting": "neutral",
     "stem": "Which lightweight wireless personal area network protocol based on IEEE 802.15.4 is commonly deployed in monitoring and control products?",
     "enemies": [],
+    "ref_label": "NIST SP 800-97 — Section 2.1.3 Other Wireless Standards",
     "answers": [
       {
         "id": "A",
@@ -7297,6 +7459,7 @@
       "L20044",
       "L20319"
     ],
+    "ref_label": "NIST CSRC Glossary: prompt injection (source NIST AI 100-2e2025) — Glossary entry \"prompt injection\"",
     "answers": [
       {
         "id": "A",
@@ -7340,6 +7503,7 @@
     "setting": "neutral",
     "stem": "In a federated authentication transaction, which party generates an assertion for the subscriber and transmits it to the relying party?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary: identity provider (source NIST SP 800-63-4) — Glossary entry \"identity provider\"",
     "answers": [
       {
         "id": "A",
@@ -7383,6 +7547,7 @@
     "setting": "neutral",
     "stem": "An employee bypasses the official mobile app store and enables installation from unknown sources to load a third-party utility. Which practice is this?",
     "enemies": [],
+    "ref_label": "NIST SP 800-124 Rev. 2 — Section 3.1.9 Mobile Malware",
     "answers": [
       {
         "id": "A",
@@ -7426,6 +7591,7 @@
     "setting": "neutral",
     "stem": "What is the primary security effect of running a rooted or jailbroken corporate mobile phone?",
     "enemies": [],
+    "ref_label": "NIST SP 800-124 Rev. 2 — Section 3.1.7 Use of Untrusted Mobile Devices",
     "answers": [
       {
         "id": "A",
@@ -7466,6 +7632,7 @@
     "setting": "neutral",
     "stem": "Under NIST SP 800-128, which term describes an incorrect or suboptimal setting of a system or component that may lead to vulnerabilities?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary: misconfiguration (source NIST SP 800-128) — Glossary entry \"misconfiguration\"",
     "answers": [
       {
         "id": "A",
@@ -7506,6 +7673,7 @@
     "setting": "neutral",
     "stem": "How do adversaries use public code repositories during reconnaissance under MITRE ATT&CK T1593.003?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1593.003 Search Open Websites/Domains: Code Repositories — Technique description",
     "answers": [
       {
         "id": "A",
@@ -7549,6 +7717,7 @@
     "setting": "neutral",
     "stem": "What improper security setting most commonly exposes sensitive files in cloud object storage under MITRE ATT&CK T1530?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1530 Data from Cloud Storage — Technique description",
     "answers": [
       {
         "id": "A",
@@ -7595,6 +7764,7 @@
     "enemies": [
       "L20320"
     ],
+    "ref_label": "MITRE ATT&CK T1486 Data Encrypted for Impact — Technique description",
     "answers": [
       {
         "id": "A",
@@ -7635,6 +7805,7 @@
     "setting": "neutral",
     "stem": "Under NIST SP 800-83, which malware class is a self-contained program that appears benign while hiding a malicious purpose?",
     "enemies": [],
+    "ref_label": "NIST SP 800-83 Rev. 1 — Section 2.1 Forms of Malware",
     "answers": [
       {
         "id": "A",
@@ -7677,6 +7848,7 @@
     "enemies": [
       "L20204"
     ],
+    "ref_label": "NIST SP 800-83 Rev. 1 — Section 2.1 Forms of Malware",
     "answers": [
       {
         "id": "A",
@@ -7720,6 +7892,7 @@
       "L20203",
       "T20051"
     ],
+    "ref_label": "NIST SP 800-83 Rev. 1 — Section 2.1 Forms of Malware",
     "left": [
       {
         "id": "1",
@@ -7776,6 +7949,7 @@
     "setting": "neutral",
     "stem": "Which class of software is covertly placed on a host to collect details about people or groups without their awareness?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary: spyware (source CNSSI 4009-2022) — Glossary entry",
     "answers": [
       {
         "id": "A",
@@ -7816,6 +7990,7 @@
     "setting": "neutral",
     "stem": "Which form of malicious code reproduces by embedding copies of itself inside host programs or data files?",
     "enemies": [],
+    "ref_label": "NIST SP 800-83 Rev. 1 — Section 2.1 Forms of Malware",
     "answers": [
       {
         "id": "A",
@@ -7858,6 +8033,7 @@
     "enemies": [
       "L20322"
     ],
+    "ref_label": "NIST SP 800-83 Rev. 1 — Section 2.1 Forms of Malware",
     "answers": [
       {
         "id": "A",
@@ -7903,6 +8079,7 @@
     "enemies": [
       "L20211"
     ],
+    "ref_label": "NIST SP 800-83 Rev. 1 — Section 2.1 Forms of Malware",
     "answers": [
       {
         "id": "A",
@@ -7946,6 +8123,7 @@
       "L20210",
       "T20053"
     ],
+    "ref_label": "MITRE ATT&CK T1056.001 Input Capture: Keylogging — Technique description",
     "answers": [
       {
         "id": "A",
@@ -7986,6 +8164,7 @@
     "setting": "neutral",
     "stem": "Which term describes code deliberately planted inside software to trigger a harmful action once specific conditions occur?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary: logic bomb (source CNSSI 4009-2022) — Glossary entry",
     "answers": [
       {
         "id": "A",
@@ -8028,6 +8207,7 @@
     "enemies": [
       "L20214"
     ],
+    "ref_label": "MITRE ATT&CK T1027.011 Obfuscated Files or Information: Fileless Storage — Technique description",
     "answers": [
       {
         "id": "A",
@@ -8106,6 +8286,7 @@
         ]
       }
     },
+    "ref_label": "MITRE ATT&CK T1027.011 Obfuscated Files or Information: Fileless Storage — Technique description",
     "left": [
       {
         "id": "1",
@@ -8164,6 +8345,7 @@
     "enemies": [
       "T20055"
     ],
+    "ref_label": "NIST SP 800-116 Rev. 1 — Section on authentication in context (perimeter access points)",
     "answers": [
       {
         "id": "A",
@@ -8209,6 +8391,7 @@
     "setting": "neutral",
     "stem": "Which attack involves directly watching an unaware person type passwords, view a monitor, or speak privately to steal sensitive details?",
     "enemies": [],
+    "ref_label": "CAPEC-508 Shoulder Surfing — Description",
     "answers": [
       {
         "id": "A",
@@ -8252,6 +8435,7 @@
     "setting": "neutral",
     "stem": "An intruder carries a concealed handheld reader through a crowded transit area to capture data from contactless tags without the owners realizing it. Which attack is occurring?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary: skimming (source NIST SP 800-98) — Glossary entry",
     "answers": [
       {
         "id": "A",
@@ -8294,6 +8478,7 @@
     "enemies": [
       "L20220"
     ],
+    "ref_label": "MITRE ATT&CK T1498.002 Network Denial of Service: Reflection Amplification — Technique description",
     "answers": [
       {
         "id": "A",
@@ -8343,6 +8528,7 @@
       "L20219",
       "T20056"
     ],
+    "ref_label": "CAPEC-490 Amplification — Description",
     "left": [
       {
         "id": "1",
@@ -8404,6 +8590,7 @@
     "setting": "neutral",
     "stem": "A botnet transmits massive volumes of packets straight from compromised hosts to an organization's public web gateway to exhaust its link capacity. Which denial-of-service method is occurring?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1498.001 Network Denial of Service: Direct Network Flood — Technique description",
     "answers": [
       {
         "id": "A",
@@ -8451,6 +8638,7 @@
       "L20223",
       "T20057"
     ],
+    "ref_label": "RFC 4987 TCP SYN Flooding Attacks and Common Mitigations — Section 3.6 SYN Cookies",
     "slots": [
       {
         "id": "1",
@@ -8522,6 +8710,7 @@
     "enemies": [
       "L20222"
     ],
+    "ref_label": "RFC 4987 TCP SYN Flooding Attacks and Common Mitigations — Section 1 Introduction",
     "answers": [
       {
         "id": "A",
@@ -8565,6 +8754,7 @@
     "setting": "neutral",
     "stem": "An attacker targets a billing API server directly to degrade or block availability of that application for legitimate customers. Which ATT&CK technique describes this attack?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1499 Endpoint Denial of Service — Technique description",
     "answers": [
       {
         "id": "A",
@@ -8611,6 +8801,7 @@
     "setting": "neutral",
     "stem": "An attacker exploits backward compatibility during session negotiation to push a server into an older, weaker operating mode. Which attack is this?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1689 Downgrade Attack — Technique description",
     "answers": [
       {
         "id": "A",
@@ -8655,6 +8846,7 @@
     "setting": "neutral",
     "stem": "An intruder plugs an unauthorized wireless device into a conference-room Ethernet jack and configures it to look like corporate Wi-Fi, creating a backdoor into the wired LAN. What has been deployed?",
     "enemies": [],
+    "ref_label": "NIST SP 800-153 — Section 3.1.1 Attack Monitoring",
     "answers": [
       {
         "id": "A",
@@ -8701,6 +8893,7 @@
     "enemies": [
       "L20324"
     ],
+    "ref_label": "MITRE ATT&CK T1557.004 Adversary-in-the-Middle: Evil Twin — Technique description",
     "answers": [
       {
         "id": "A",
@@ -8744,6 +8937,7 @@
     "setting": "neutral",
     "stem": "An attacker connects a device to an office LAN to answer address-lease broadcasts and hand out an attacker-controlled gateway address. Which threat component is operating on the LAN?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1557.003 Adversary-in-the-Middle: DHCP Spoofing — Technique description",
     "answers": [
       {
         "id": "A",
@@ -8791,6 +8985,7 @@
       "L20232",
       "L20325"
     ],
+    "ref_label": "MITRE ATT&CK T1040 Network Sniffing — Technique description",
     "answers": [
       {
         "id": "A",
@@ -8870,6 +9065,7 @@
         ]
       }
     },
+    "ref_label": "ATT&CK T1040 Network Sniffing — Technique description",
     "answers": [
       {
         "id": "A",
@@ -8914,6 +9110,7 @@
     "setting": "neutral",
     "stem": "An attacker broadcasts falsified MAC-to-IP mapping updates on a local Ethernet segment to intercept traffic flowing between a workstation and its default gateway. Which technique is being used?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1557.002 Adversary-in-the-Middle: ARP Cache Poisoning — Technique description",
     "answers": [
       {
         "id": "A",
@@ -8960,6 +9157,7 @@
     "enemies": [
       "T20061"
     ],
+    "ref_label": "RFC 2827 (BCP 38) Network Ingress Filtering — Abstract",
     "answers": [
       {
         "id": "A",
@@ -9005,6 +9203,7 @@
     "setting": "neutral",
     "stem": "Why does NIST SP 800-97 warn that relying solely on a wireless adapter’s burned-in hardware identifier for access control is weak?",
     "enemies": [],
+    "ref_label": "NIST SP 800-97 — Section 3.2.1 Access Control and Authentication",
     "answers": [
       {
         "id": "A",
@@ -9049,6 +9248,7 @@
     "setting": "neutral",
     "stem": "An attacker alters SMTP message headers so an external message appears to originate from the company’s finance director. Which technique is this?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1684.002 Social Engineering: Email Spoofing — Technique description",
     "answers": [
       {
         "id": "A",
@@ -9094,6 +9294,7 @@
     "enemies": [
       "L20326"
     ],
+    "ref_label": "NIST CSRC Glossary: man in the middle attack (source NIST SP 800-63-3) — Glossary entry",
     "answers": [
       {
         "id": "A",
@@ -9134,6 +9335,7 @@
     "setting": "neutral",
     "stem": "Malware inside a segmented subnet exchanges command-and-control messages by encoding payloads inside name-resolution queries so the traffic blends in with normal lookups. Which technique is this?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1071.004 Application Layer Protocol: DNS — Technique description",
     "answers": [
       {
         "id": "A",
@@ -9174,6 +9376,7 @@
     "setting": "neutral",
     "stem": "An adversary gains unauthorized control over an organization’s existing registered DNS namespace or zone to reuse its reputation during targeting. Which technique is this?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1584.001 Compromise Infrastructure: Domains — Technique description",
     "answers": [
       {
         "id": "A",
@@ -9218,6 +9421,7 @@
     "setting": "neutral",
     "stem": "Instead of hardcoding static C2 server addresses that defenders can easily blocklist, a bot periodically computes fresh destination hostnames. Which mechanism does the bot use?",
     "enemies": [],
+    "ref_label": "RFC 9424 Indicators of Compromise (IoCs) and Their Role in Attack Defence — Section 2 Terminology",
     "answers": [
       {
         "id": "A",
@@ -9261,6 +9465,7 @@
     "setting": "neutral",
     "stem": "An adversary corrupts a public name resolver’s stored records so that requests for portal.example.com resolve to an attacker-specified IP address. Which attack occurred?",
     "enemies": [],
+    "ref_label": "CAPEC-142 DNS Cache Poisoning — Description",
     "answers": [
       {
         "id": "A",
@@ -9305,6 +9510,7 @@
     "setting": "neutral",
     "stem": "Which social engineering variant initiates a deceptive lure through a mobile text or SMS message rather than email?",
     "enemies": [],
+    "ref_label": "CAPEC-164 Mobile Phishing — Description",
     "answers": [
       {
         "id": "A",
@@ -9350,6 +9556,7 @@
     "setting": "neutral",
     "stem": "Which social engineering variant initiates a deceptive solicitation through a live or recorded telephone voice call instead of email?",
     "enemies": [],
+    "ref_label": "CAPEC-656 Voice Phishing — Description",
     "answers": [
       {
         "id": "A",
@@ -9394,6 +9601,7 @@
     "setting": "neutral",
     "stem": "Which technique attempts to collect sensitive details via a fraudulent email or web solicitation while masquerading as a reputable person or business?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary: phishing (source NIST SP 800-12 Rev. 1, from IETF RFC 4949) — Glossary entry",
     "answers": [
       {
         "id": "A",
@@ -9440,6 +9648,7 @@
     "enemies": [
       "L20247"
     ],
+    "ref_label": "NIST SP 800-83 Rev. 1 — Section 2.3",
     "answers": [
       {
         "id": "A",
@@ -9487,6 +9696,7 @@
       "L20246",
       "L20248"
     ],
+    "ref_label": "CAPEC-163 Spear Phishing — Description",
     "answers": [
       {
         "id": "A",
@@ -9577,6 +9787,7 @@
         ]
       }
     },
+    "ref_label": "MITRE ATT&CK T1566 Phishing — Technique description",
     "left": [
       {
         "id": "1",
@@ -9639,6 +9850,7 @@
       "L20071",
       "L20250"
     ],
+    "ref_label": "MITRE ATT&CK (Mobile) T1660 Phishing — Technique description",
     "answers": [
       {
         "id": "A",
@@ -9743,6 +9955,7 @@
         ]
       }
     },
+    "ref_label": "MITRE ATT&CK (Mobile) T1660 Phishing — Technique description",
     "answers": [
       {
         "id": "A",
@@ -9788,6 +10001,7 @@
     "enemies": [
       "L20107"
     ],
+    "ref_label": "MITRE ATT&CK T1684.001 Social Engineering: Impersonation — Technique description",
     "answers": [
       {
         "id": "A",
@@ -9831,6 +10045,7 @@
     "setting": "neutral",
     "stem": "Which category of synthetic audiovisual content and photorealistic images can multimodal AI models generate to fuel disinformation?",
     "enemies": [],
+    "ref_label": "NIST AI 600-1 — Section 2.8 Information Integrity",
     "answers": [
       {
         "id": "A",
@@ -9873,6 +10088,7 @@
     "enemies": [
       "L20327"
     ],
+    "ref_label": "RFC 9424 Indicators of Compromise (IoCs) and Their Role in Attack Defence — Section 3.1 IoC Types and the Pyramid of Pain",
     "answers": [
       {
         "id": "A",
@@ -9913,6 +10129,7 @@
     "setting": "neutral",
     "stem": "Compared with blocking cryptographic digests, why does blocking an adversary's IP address create greater operational disruption?",
     "enemies": [],
+    "ref_label": "RFC 9424 Indicators of Compromise (IoCs) and Their Role in Attack Defence — Section 3.1 IoC Types and the Pyramid of Pain",
     "answers": [
       {
         "id": "A",
@@ -9957,6 +10174,7 @@
     "setting": "neutral",
     "stem": "Why is a domain name indicator slightly harder for an adversary to replace than an IP address indicator?",
     "enemies": [],
+    "ref_label": "RFC 9424 Indicators of Compromise (IoCs) and Their Role in Attack Defence — Section 3.1 IoC Types and the Pyramid of Pain",
     "answers": [
       {
         "id": "A",
@@ -10038,6 +10256,7 @@
         ]
       }
     },
+    "ref_label": "RFC 9424 Indicators of Compromise (IoCs) and Their Role in Attack Defence — Section 3.1 IoC Types and the Pyramid of Pain",
     "answers": [
       {
         "id": "A",
@@ -10082,6 +10301,7 @@
     "setting": "neutral",
     "stem": "Why do adversaries selectively delete or modify host artifacts such as log entries and command histories after gaining access?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1070 Indicator Removal — Technique description",
     "answers": [
       {
         "id": "A",
@@ -10125,6 +10345,7 @@
       "L20332",
       "T20071"
     ],
+    "ref_label": "CAPEC-2 Inducing Account Lockout — Description",
     "answers": [
       {
         "id": "A",
@@ -10167,6 +10388,7 @@
     "enemies": [
       "T20074"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5 — AC-10 Concurrent Session Control",
     "slots": [
       {
         "id": "S1",
@@ -10226,6 +10448,7 @@
     "setting": "neutral",
     "stem": "Which weakness occurs when an application builds a relational database statement from external input without neutralizing special syntax characters?",
     "enemies": [],
+    "ref_label": "CWE-89 Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') — Description",
     "answers": [
       {
         "id": "A",
@@ -10270,6 +10493,7 @@
     "setting": "neutral",
     "stem": "Which vulnerability arises when a web application places user-controllable input directly into HTML output served as a web page without proper neutralization?",
     "enemies": [],
+    "ref_label": "CWE-79 Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') — Description",
     "answers": [
       {
         "id": "A",
@@ -10314,6 +10538,7 @@
     "setting": "neutral",
     "stem": "A web utility appends an unvalidated hostname parameter directly into a system ping invocation, allowing a semicolon and extra instructions to run on the server. Which vulnerability is present?",
     "enemies": [],
+    "ref_label": "CWE-78 Improper Neutralization of Special Elements used in an OS Command — Description",
     "answers": [
       {
         "id": "A",
@@ -10357,6 +10582,7 @@
     "setting": "neutral",
     "stem": "Which injection weakness occurs when an application builds a directory service filter from external input without neutralizing special query elements?",
     "enemies": [],
+    "ref_label": "CWE-90 Improper Neutralization of Special Elements used in an LDAP Query — Description",
     "answers": [
       {
         "id": "A",
@@ -10401,6 +10627,7 @@
     "setting": "neutral",
     "stem": "Which weakness allows attackers to alter the syntax, content, or commands of a structured markup document because special tags are left unneutralized?",
     "enemies": [],
+    "ref_label": "CWE-91 XML Injection (aka Blind XPath Injection) — Description",
     "answers": [
       {
         "id": "A",
@@ -10444,6 +10671,7 @@
     "setting": "neutral",
     "stem": "Which vulnerability occurs when a parser processes structured documents containing remote URI references that resolve to files outside the intended trust boundary?",
     "enemies": [],
+    "ref_label": "CWE-611 Improper Restriction of XML External Entity Reference — Description",
     "answers": [
       {
         "id": "A",
@@ -10487,6 +10715,7 @@
     "setting": "neutral",
     "stem": "Which weakness occurs when software builds an executable script or program segment from external input without neutralizing special syntax elements?",
     "enemies": [],
+    "ref_label": "CWE-94 Improper Control of Generation of Code ('Code Injection') — Description",
     "answers": [
       {
         "id": "A",
@@ -10527,6 +10756,7 @@
     "setting": "neutral",
     "stem": "Malware forces a trusted running Windows service to load an external shared-code module into its address space to evade process-based defenses and potentially elevate privileges. Which technique is this?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1055.001 Process Injection: Dynamic-link Library Injection — Technique description",
     "answers": [
       {
         "id": "A",
@@ -10570,6 +10800,7 @@
     "setting": "neutral",
     "stem": "What is the common alternate name for improper neutralization of special elements in non-relational data query logic?",
     "enemies": [],
+    "ref_label": "CWE-943 Improper Neutralization of Special Elements in Data Query Logic — Alternate Terms",
     "answers": [
       {
         "id": "A",
@@ -10612,6 +10843,7 @@
     "enemies": [
       "L20334"
     ],
+    "ref_label": "NIST CSRC Glossary: buffer overflow (source CNSSI 4009-2022) — Glossary entry",
     "answers": [
       {
         "id": "A",
@@ -10654,6 +10886,7 @@
     "enemies": [
       "L20290"
     ],
+    "ref_label": "CAPEC-60 Reusing Session IDs (aka Session Replay) — Description",
     "answers": [
       {
         "id": "A",
@@ -10697,6 +10930,7 @@
     "setting": "neutral",
     "stem": "Which attack occurs when an adversary exploits a weakness to raise their access level and perform actions they are not authorized to run?",
     "enemies": [],
+    "ref_label": "CAPEC-233 Privilege Escalation — Description",
     "answers": [
       {
         "id": "A",
@@ -10737,6 +10971,7 @@
     "setting": "neutral",
     "stem": "Which web vulnerability exists when an application cannot sufficiently verify whether an incoming state-changing request was intentionally submitted by the authenticated user?",
     "enemies": [],
+    "ref_label": "CWE-352 Cross-Site Request Forgery (CSRF) — Description",
     "answers": [
       {
         "id": "A",
@@ -10781,6 +11016,7 @@
     "setting": "neutral",
     "stem": "Which vulnerability occurs when a backend web host accepts a URL from an upstream component and retrieves the contents of that destination on the attacker's behalf?",
     "enemies": [],
+    "ref_label": "CWE-918 Server-Side Request Forgery (SSRF) — Description",
     "answers": [
       {
         "id": "A",
@@ -10823,6 +11059,7 @@
     "enemies": [
       "L20335"
     ],
+    "ref_label": "CWE-22 Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') — Description",
     "answers": [
       {
         "id": "A",
@@ -10868,6 +11105,7 @@
     "enemies": [
       "L20336"
     ],
+    "ref_label": "MITRE ATT&CK T1110.003 Brute Force: Password Spraying — Technique description",
     "answers": [
       {
         "id": "A",
@@ -10913,6 +11151,7 @@
     "enemies": [
       "L20287"
     ],
+    "ref_label": "CAPEC-49 Password Brute Forcing — Description",
     "answers": [
       {
         "id": "A",
@@ -10959,6 +11198,7 @@
       "L20286",
       "T20078"
     ],
+    "ref_label": "MITRE ATT&CK T1110 Brute Force — Technique description",
     "left": [
       {
         "id": "1",
@@ -11017,6 +11257,7 @@
     "enemies": [
       "L20337"
     ],
+    "ref_label": "MITRE ATT&CK T1087 Account Discovery — Technique description",
     "answers": [
       {
         "id": "A",
@@ -11062,6 +11303,7 @@
     "enemies": [
       "L20278"
     ],
+    "ref_label": "NIST CSRC Glossary: replay attack (source NIST SP 800-53 Rev. 5) — Glossary entry",
     "answers": [
       {
         "id": "A",
@@ -11105,6 +11347,7 @@
     "setting": "neutral",
     "stem": "Which technique continuously repeats login attempts to flood a target's device with push approvals, SMS alerts, or phone calls until the target accepts one?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1621 Multi-Factor Authentication Request Generation — Technique description",
     "answers": [
       {
         "id": "A",
@@ -11149,6 +11392,7 @@
     "setting": "neutral",
     "stem": "Which attack transfers a victim's mobile telephone number onto a subscriber module and handset controlled by the adversary?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK (Mobile) T1451 SIM Card Swap — Technique description",
     "answers": [
       {
         "id": "A",
@@ -11189,6 +11433,7 @@
     "setting": "neutral",
     "stem": "Which interception setup forces a victim's device to route its traffic through an attacker-controlled host so the attacker can collect credentials or alter exchanges?",
     "enemies": [],
+    "ref_label": "MITRE ATT&CK T1557 Adversary-in-the-Middle — Technique description",
     "answers": [
       {
         "id": "A",
@@ -11234,6 +11479,7 @@
     "enemies": [
       "L20338"
     ],
+    "ref_label": "MITRE ATT&CK T1539 Steal Web Session Cookie — Technique description",
     "answers": [
       {
         "id": "A",
@@ -11279,6 +11525,7 @@
     "enemies": [
       "T20003"
     ],
+    "ref_label": "NIST SP 800-161 Rev. 1 (Upd. 1) — Section 1.7 (Key Takeaways)",
     "answers": [
       {
         "id": "A",
@@ -11322,6 +11569,7 @@
       "L20021",
       "T20009"
     ],
+    "ref_label": "CWE-502 Deserialization of Untrusted Data — Potential Mitigations",
     "answers": [
       {
         "id": "A",
@@ -11365,6 +11613,7 @@
     "setting": "neutral",
     "stem": "A criminal group threatens to launch a cyber attack and encrypt corporate systems unless the victim pays money. Which activity does this describe?",
     "enemies": [],
+    "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, criminal groups",
     "answers": [
       {
         "id": "A",
@@ -11407,6 +11656,7 @@
     "enemies": [
       "T20011"
     ],
+    "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.1 Fraud and theft",
     "answers": [
       {
         "id": "A",
@@ -11449,6 +11699,7 @@
     "enemies": [
       "L20070"
     ],
+    "ref_label": "ATT&CK T1534 Internal Spearphishing — Technique description",
     "answers": [
       {
         "id": "A",
@@ -11498,6 +11749,7 @@
       "L20338",
       "T20018"
     ],
+    "ref_label": "ATT&CK T1550.004 Use Alternate Authentication Material: Web Session Cookie — Technique description",
     "answers": [
       {
         "id": "A",
@@ -11544,6 +11796,7 @@
       "L20098",
       "T20023"
     ],
+    "ref_label": "ATT&CK T1053 Scheduled Task/Job — Technique description",
     "answers": [
       {
         "id": "A",
@@ -11629,6 +11882,7 @@
         ]
       }
     },
+    "ref_label": "ATT&CK T1199 Trusted Relationship — Technique description",
     "answers": [
       {
         "id": "A",
@@ -11675,6 +11929,7 @@
     "enemies": [
       "L20306"
     ],
+    "ref_label": "SP 800-63B Digital Identity Guidelines: Authentication and Lifecycle Management — Section 5.2.3 Use of biometrics",
     "answers": [
       {
         "id": "A",
@@ -11721,6 +11976,7 @@
       "L20305",
       "T20026"
     ],
+    "ref_label": "SP 800-63B Digital Identity Guidelines: Authentication and Lifecycle Management — Section 5.2.3 Use of biometrics",
     "answers": [
       {
         "id": "A",
@@ -11765,6 +12021,7 @@
     "setting": "neutral",
     "stem": "According to NIST SP 800-53 Rev. 5, which set of outcomes can result from exploiting the signal parameters of wireless links?",
     "enemies": [],
+    "ref_label": "SP 800-53 Rev. 5 — SC-40 Wireless Link Protection, discussion",
     "answers": [
       {
         "id": "A",
@@ -11811,6 +12068,7 @@
       "L20309",
       "T20104"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5 — SA-22 Unsupported System Components, Discussion",
     "answers": [
       {
         "id": "A",
@@ -11856,6 +12114,7 @@
     "enemies": [
       "L20308"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5 — SA-22 Unsupported System Components, Discussion",
     "answers": [
       {
         "id": "A",
@@ -11901,6 +12160,7 @@
     "enemies": [
       "L20346"
     ],
+    "ref_label": "NIST SP 800-40 Rev. 4 — Section 2 (risk response, testing versus speed of deployment)",
     "answers": [
       {
         "id": "A",
@@ -11947,6 +12207,7 @@
       "L20135",
       "T20035"
     ],
+    "ref_label": "SP 800-123 — Body text, passage on remote administration",
     "answers": [
       {
         "id": "A",
@@ -12037,6 +12298,7 @@
         ]
       }
     },
+    "ref_label": "CWE-209 Generation of Error Message Containing Sensitive Information — Description",
     "answers": [
       {
         "id": "A",
@@ -12082,6 +12344,7 @@
     "enemies": [
       "L10123"
     ],
+    "ref_label": "RFC 6151 — Section 2 Security Considerations",
     "answers": [
       {
         "id": "A",
@@ -12129,6 +12392,7 @@
       "L20316",
       "T20039"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5 — AC-2(3) Account Management | Disable Accounts",
     "answers": [
       {
         "id": "A",
@@ -12175,6 +12439,7 @@
     "enemies": [
       "L20315"
     ],
+    "ref_label": "MITRE ATT&CK T1078 Valid Accounts — Technique description",
     "answers": [
       {
         "id": "A",
@@ -12221,6 +12486,7 @@
       "L10074",
       "L20185"
     ],
+    "ref_label": "Wi-Fi Alliance: Security — WPA3",
     "answers": [
       {
         "id": "A",
@@ -12268,6 +12534,7 @@
       "L20188",
       "T20108"
     ],
+    "ref_label": "NIST SP 800-121 Rev. 2 (upd1) — Section 4.2 Bluetooth Threats",
     "answers": [
       {
         "id": "A",
@@ -12317,6 +12584,7 @@
       "L20192",
       "T20044"
     ],
+    "ref_label": "NIST CSRC Glossary: indirect prompt injection (source NIST AI 100-2e2025) — Glossary entry \"indirect prompt injection\"",
     "answers": [
       {
         "id": "A",
@@ -12403,6 +12671,7 @@
         ]
       }
     },
+    "ref_label": "MITRE ATT&CK T1486 Data Encrypted for Impact — Technique description",
     "answers": [
       {
         "id": "A",
@@ -12449,6 +12718,7 @@
     "setting": "neutral",
     "stem": "How does NIST SP 800-53 Rev. 5 classify unwanted tracking software and some forms of adware in its glossary?",
     "enemies": [],
+    "ref_label": "NIST SP 800-53 Rev. 5 — Appendix B (Glossary: malicious code)",
     "answers": [
       {
         "id": "A",
@@ -12539,6 +12809,7 @@
         ]
       }
     },
+    "ref_label": "MITRE ATT&CK T1014 Rootkit — Technique description",
     "answers": [
       {
         "id": "A",
@@ -12582,6 +12853,7 @@
     "setting": "neutral",
     "stem": "Which set of hands-on methods does CAPEC-391 identify for defeating keyed physical entry hardware?",
     "enemies": [],
+    "ref_label": "CAPEC-391 Bypassing Physical Locks — Description",
     "answers": [
       {
         "id": "A",
@@ -12672,6 +12944,7 @@
         ]
       }
     },
+    "ref_label": "MITRE ATT&CK T1557.004 Adversary-in-the-Middle: Evil Twin — Technique description",
     "answers": [
       {
         "id": "A",
@@ -12790,6 +13063,7 @@
         ]
       }
     },
+    "ref_label": "MITRE ATT&CK T1040 Network Sniffing — Technique description",
     "answers": [
       {
         "id": "A",
@@ -12838,6 +13112,7 @@
       "L20237",
       "T20062"
     ],
+    "ref_label": "MITRE ATT&CK T1557 Adversary-in-the-Middle — Technique description",
     "answers": [
       {
         "id": "A",
@@ -12928,6 +13203,7 @@
         ]
       }
     },
+    "ref_label": "RFC 9424 Indicators of Compromise (IoCs) and Their Role in Attack Defence — Section 3.1 IoC Types and the Pyramid of Pain",
     "answers": [
       {
         "id": "A",
@@ -13018,6 +13294,7 @@
         ]
       }
     },
+    "ref_label": "MITRE ATT&CK T1036 Masquerading — Technique description",
     "answers": [
       {
         "id": "A",
@@ -13094,6 +13371,7 @@
         ]
       }
     },
+    "ref_label": "MITRE ATT&CK T1070.006 Indicator Removal: Timestomp — Technique description",
     "answers": [
       {
         "id": "A",
@@ -13179,6 +13457,7 @@
         ]
       }
     },
+    "ref_label": "MITRE ATT&CK T1496 Resource Hijacking — Technique description",
     "answers": [
       {
         "id": "A",
@@ -13269,6 +13548,7 @@
         ]
       }
     },
+    "ref_label": "MITRE ATT&CK Technique T1027 (Obfuscated Files or Information) — Description",
     "answers": [
       {
         "id": "A",
@@ -13355,6 +13635,7 @@
         ]
       }
     },
+    "ref_label": "MITRE ATT&CK T1110 Brute Force — Mitigations, M1036 Account Use Policies",
     "answers": [
       {
         "id": "A",
@@ -13445,6 +13726,7 @@
         ]
       }
     },
+    "ref_label": "Microsoft Learn: Create Defender for Cloud Apps anomaly detection policies — Impossible travel",
     "answers": [
       {
         "id": "A",
@@ -13531,6 +13813,7 @@
         ]
       }
     },
+    "ref_label": "NIST CSRC Glossary: buffer overflow (source CNSSI 4009-2022) — Glossary entry",
     "answers": [
       {
         "id": "A",
@@ -13582,6 +13865,7 @@
       "alt": "Web server access log showing 192.0.2.77 generating repeated 401 responses on /admin plus 403-blocked directory traversal (/dl/../../etc/passwd) and OR 1=1 SQL injection probes, while 192.0.2.15 receives 200 OK.",
       "text": "192.0.2.15 [29/Nov/2026:14:10:01Z] \"GET /\" 200\n192.0.2.77 [29/Nov/2026:14:10:02Z] \"GET /admin\" 401\n192.0.2.77 [29/Nov/2026:14:10:03Z] \"GET /admin\" 401\n192.0.2.77 [29/Nov/2026:14:10:04Z] \"GET /admin\" 401\n192.0.2.77 [29/Nov/2026:14:10:05Z] \"GET /dl/../../etc/passwd\" 403\n192.0.2.77 [29/Nov/2026:14:10:06Z] \"GET /item?id=1%20OR%201=1\" 403\n192.0.2.15 [29/Nov/2026:14:10:07Z] \"GET /robots.txt\" 404\n192.0.2.15 [29/Nov/2026:14:10:08Z] \"GET /\" 200\n192.0.2.77 [29/Nov/2026:14:10:09Z] \"GET /admin\" 401"
     },
+    "ref_label": "CAPEC-126 Path Traversal — Description",
     "answers": [
       {
         "id": "A",
@@ -13672,6 +13956,7 @@
         ]
       }
     },
+    "ref_label": "MITRE ATT&CK T1110.003 Brute Force: Password Spraying — Technique description",
     "answers": [
       {
         "id": "A",
@@ -13763,6 +14048,7 @@
         ]
       }
     },
+    "ref_label": "CWE-204 Observable Response Discrepancy — Modes of Introduction",
     "answers": [
       {
         "id": "A",
@@ -13811,6 +14097,7 @@
       "L20302",
       "T20080"
     ],
+    "ref_label": "ATT&CK T1550.004 Use Alternate Authentication Material: Web Session Cookie — Technique description",
     "answers": [
       {
         "id": "A",
@@ -13854,6 +14141,7 @@
     "setting": "neutral",
     "stem": "According to NIST AI 100-2 E2025, what can an attacker obtain through direct prompting against a language model?",
     "enemies": [],
+    "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Section 3.3 Direct prompting attacks and mitigations",
     "answers": [
       {
         "id": "A",
@@ -13896,6 +14184,7 @@
     "enemies": [
       "L20047"
     ],
+    "ref_label": "NIST AI 100-1 Artificial Intelligence Risk Management Framework (AI RMF 1.0) — Section 3.7 Fair - with harmful bias managed",
     "answers": [
       {
         "id": "A",
@@ -13985,6 +14274,7 @@
         ]
       }
     },
+    "ref_label": "NIST AI 600-1, Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile — Section 2.2 Risks Unique to or Exacerbated by GAI",
     "answers": [
       {
         "id": "A",
@@ -14031,6 +14321,7 @@
       "L20060",
       "T20110"
     ],
+    "ref_label": "OWASP Session Management Cheat Sheet — Built-In Session Management Implementations and Expiration",
     "answers": [
       {
         "id": "A",
@@ -14077,6 +14368,7 @@
       "L20005",
       "T20002"
     ],
+    "ref_label": "SP 800-150 Guide to Cyber Threat Information Sharing — Section 3.2 Identify internal sources of cyber threat information",
     "answers": [
       {
         "id": "A",
@@ -14165,6 +14457,7 @@
         ]
       }
     },
+    "ref_label": "Common Vulnerability Scoring System version 4.0: Specification Document — Section 1.1 Metrics, Threat metric group",
     "answers": [
       {
         "id": "A",
@@ -14212,6 +14505,7 @@
     "enemies": [
       "L20002"
     ],
+    "ref_label": "SP 800-150 Guide to Cyber Threat Information Sharing — Executive summary, recommendations",
     "answers": [
       {
         "id": "A",
@@ -14255,6 +14549,7 @@
       "L20311",
       "T20033"
     ],
+    "ref_label": "SP 800-40 Rev. 4 — Section 3.5 Maintenance plans, text before 3.5.2",
     "answers": [
       {
         "id": "A",

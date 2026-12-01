@@ -33,6 +33,7 @@
         "setting": "neutral",
         "stem": "An engineering team writes declarative files that model routers, virtual hosts, and storage buckets as repeatable resource definitions. Which design approach matches this workflow?",
         "enemies": [],
+        "ref_label": "NIST SP 800-204C Implementation of DevSecOps for a Microservices-based Application with Service Mesh — Section on types of code and CI/CD pipelines (infrastructure as code)",
         "answers": [
           {
             "id": "A",
@@ -73,6 +74,7 @@
         "setting": "neutral",
         "stem": "A power utility connects high-criticality safety devices to the same core switching gear as routine monitoring hosts. Which architectural change directly isolates those high-criticality systems from the shared switch?",
         "enemies": [],
+        "ref_label": "NIST SP 800-82 Rev. 3 Guide to Operational Technology (OT) Security — Appendix E.1 Network Segmentation and Isolation",
         "answers": [
           {
             "id": "A",
@@ -102,6 +104,158 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Approach",
+        "How It Isolates or Hosts",
+        "Primary Trade-Off"
+      ],
+      "rows": [
+        [
+          "Logical segmentation",
+          "Stateful firewalls, VLANs, or unidirectional gateways between zones",
+          "Shares underlying switching gear unless paired with hardware separation"
+        ],
+        [
+          "Physical segmentation",
+          "Dedicated switches and cabling for high-criticality safety systems",
+          "Higher hardware and maintenance cost than VLANs"
+        ],
+        [
+          "Air-gapped boundary",
+          "No physical link and no automated logical connection",
+          "Manual media transfers can still carry malware if unchecked"
+        ],
+        [
+          "Infrastructure as Code",
+          "Declarative files define networks and hosts as repeatable resources",
+          "Misconfigurations in templates replicate across every deployment"
+        ],
+        [
+          "On-premises vs Multicloud",
+          "In-house center gives exact data location; multicloud spans 2+ providers",
+          "On-premises adds hardware upkeep; multicloud adds cross-provider complexity"
+        ]
+      ],
+      "title": "Segmentation and Hosting Models"
+    },
+    "worked_example": {
+      "scenario": "A municipal water utility connects public billing servers, corporate workstations, and plant valve controllers on the same campus.",
+      "steps": [
+        "Place public web servers inside a DMZ behind an outer firewall so external users never reach internal subnets directly.",
+        "Put an inner firewall between the DMZ and corporate databases to restrict traffic to approved API calls.",
+        "Move programmable safety controllers onto physically separate switches behind a unidirectional gateway instead of sharing corporate switches."
+      ],
+      "takeaway": "Match isolation strength to asset criticality: use a DMZ for public services and physically separate switches for safety-critical OT.",
+      "title": "Isolating a Plant Safety Network"
+    },
+    "key_takeaways": [
+      "Infrastructure as Code models infrastructure as repeatable resources through declarative files.",
+      "On-premises centers give exact control over hardware and data location, while multicloud spans two or more providers.",
+      "Logical segmentation uses firewalls or unidirectional gateways; physical segmentation puts critical safety devices on separate switches.",
+      "An air gap removes physical links and automated logical paths, but it is not a complete defense on its own."
+    ],
+    "picture": {
+      "kind": "topology",
+      "alt": "Enterprise network topology showing external users passing through an outer firewall to a public web server in the DMZ, then through an inner firewall to an internal database and a physically separated operational technology safety switch behind a one-way gateway.",
+      "scene": {
+        "title": "Enterprise DMZ and Network Segmentation",
+        "viewBox": "0 0 620 300",
+        "zones": [
+          {
+            "x": 180,
+            "y": 55,
+            "w": 170,
+            "h": 175,
+            "label": "DMZ / Screened Subnet"
+          },
+          {
+            "x": 400,
+            "y": 55,
+            "w": 190,
+            "h": 175,
+            "label": "Internal & OT Zones"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "inet",
+            "label": "External Users",
+            "type": "cloud",
+            "x": 75,
+            "y": 110
+          },
+          {
+            "id": "fw_ext",
+            "label": "Outer Firewall",
+            "type": "firewall",
+            "x": 75,
+            "y": 215
+          },
+          {
+            "id": "web",
+            "label": "Public Web",
+            "type": "server",
+            "x": 265,
+            "y": 110
+          },
+          {
+            "id": "fw_int",
+            "label": "Inner Firewall",
+            "type": "firewall",
+            "x": 265,
+            "y": 215
+          },
+          {
+            "id": "app_db",
+            "label": "Internal DB",
+            "type": "db",
+            "x": 495,
+            "y": 110
+          },
+          {
+            "id": "ot_sw",
+            "label": "OT Safety Switch",
+            "type": "switch",
+            "x": 495,
+            "y": 215
+          }
+        ],
+        "edges": [
+          {
+            "from": "inet",
+            "to": "fw_ext",
+            "label": "TLS 443",
+            "style": "encrypted"
+          },
+          {
+            "from": "fw_ext",
+            "to": "web",
+            "label": "Filtered",
+            "style": "solid"
+          },
+          {
+            "from": "web",
+            "to": "fw_int",
+            "label": "API",
+            "style": "solid"
+          },
+          {
+            "from": "fw_int",
+            "to": "app_db",
+            "label": "SQL",
+            "style": "encrypted"
+          },
+          {
+            "from": "fw_int",
+            "to": "ot_sw",
+            "label": "1-Way GW",
+            "style": "dashed"
+          }
+        ],
+        "caption": "Outer and inner firewalls isolate the DMZ; safety OT stays on separate hardware."
+      }
+    },
     "cover_terms": ["Air-gapped network", "Deployment models (Hybrid, Private, Public, Community)", "Infrastructure as Code", "IaC", "Logical segmentation", "Microservices", "Multicloud", "On-premises infrastructure", "Operational Technology", "OT", "Physical segmentation", "Serverless"]
   },
   {
@@ -134,6 +288,7 @@
         "setting": "neutral",
         "stem": "An architect designs a platform to prepare for shifting operating conditions, withstand unexpected failures, and recover quickly after an outage. Which technical attribute describes this capability?",
         "enemies": [],
+        "ref_label": "NIST CSRC Glossary: resilience (source CNSSI 4009-2022, from PPD-21) — Glossary entry",
         "answers": [
           {
             "id": "A",
@@ -174,6 +329,7 @@
         "setting": "neutral",
         "stem": "A logistics hub adds an uninterruptible power supply between its wall circuit and core database racks. Which immediate outcome does this hardware support if main electrical service cuts out?",
         "enemies": [],
+        "ref_label": "NIST SP 800-53 Rev. 5 — PE-11 Emergency Power",
         "answers": [
           {
             "id": "A",
@@ -182,13 +338,13 @@
           },
           {
             "id": "B",
-            "text": "Auditing open-source firmware code before scheduled reboots",
-            "rationale": "Examining source code addresses software transparency rather than protecting running servers during an electrical drop."
+            "text": "Conditioning utility voltage without holding backup charge",
+            "rationale": "Surge suppression conditions incoming voltage spikes rather than supplying stored battery energy after main service cuts out."
           },
           {
             "id": "C",
-            "text": "Shifting legal data accountability to the electrical vendor",
-            "rationale": "Emergency electrical hardware maintains physical stability instead of transferring organizational accountability for stored records."
+            "text": "Failing over active queries to an offsite generator cluster",
+            "rationale": "Cross-site workload failover shifts processing remotely rather than keeping local database racks powered through a brief outage."
           },
           {
             "id": "D",
@@ -202,6 +358,57 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Consideration",
+        "Core Focus",
+        "Exam Cue"
+      ],
+      "rows": [
+        [
+          "Availability",
+          "Timely and reliable access to information",
+          "Measured against overall workload business target"
+        ],
+        [
+          "Resilience",
+          "Adapt, withstand failures, and recover rapidly",
+          "Surviving changing conditions or disruptions"
+        ],
+        [
+          "Open-source vs Proprietary",
+          "Direct examination of source code",
+          "Auditing software internals before rollout"
+        ],
+        [
+          "Usability",
+          "Effective, efficient, satisfactory use by staff",
+          "Security controls that users can follow without workarounds"
+        ],
+        [
+          "Responsibility",
+          "Customer remains ultimately accountable for hosted data",
+          "Cloud provider runs infrastructure, not legal accountability"
+        ]
+      ],
+      "title": "Technical Architecture Considerations"
+    },
+    "worked_example": {
+      "scenario": "An agency plans to move payroll processing to a public cloud vendor and select a web proxy for branch offices.",
+      "steps": [
+        "Confirm the agency remains ultimately accountable for data security and privacy even when the vendor hosts the servers.",
+        "Select an open-source proxy where security analysts can inspect the source code prior to deployment.",
+        "Protect local branch network racks with an uninterruptible power supply so devices shut down cleanly or transfer to a generator during power loss."
+      ],
+      "takeaway": "Cloud hosting shares operational tasks but never transfers ultimate data accountability away from the organization.",
+      "title": "Evaluating a Cloud Payroll Migration"
+    },
+    "key_takeaways": [
+      "Availability delivers timely, reliable access; resilience focuses on adapting to and recovering rapidly from disruptions.",
+      "The main security advantage of open-source software is the ability to inspect its source code directly.",
+      "Organizations remain ultimately accountable for the security and privacy of data held by a cloud provider.",
+      "An uninterruptible power supply bridges primary power loss for an orderly shutdown or generator switchover."
     ],
     "cover_terms": ["Availability", "Power requirements", "Proprietary vs. open source", "Resilience", "Responsibility", "Usability"]
   },
@@ -233,6 +440,7 @@
         "setting": "neutral",
         "stem": "A legal office attaches persistent sensitivity tags to every document repository so staff handle each file according to its value. Which business practice does this tagging program represent?",
         "enemies": [],
+        "ref_label": "NIST IR 8496 (initial public draft) Data Classification Concepts and Considerations for Improving Data Protection — Abstract",
         "answers": [
           {
             "id": "A",
@@ -273,6 +481,7 @@
         "setting": "neutral",
         "stem": "A regional bank evaluates a public cloud vendor for regulated account files that need to stay within national borders. Which operational constraint creates a direct residency risk in that arrangement?",
         "enemies": [],
+        "ref_label": "NIST SP 800-144 Guidelines on Security and Privacy in Public Cloud Computing — Section 4.3 Compliance, Data Location",
         "answers": [
           {
             "id": "A",
@@ -301,6 +510,52 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Factor",
+        "What It Governs",
+        "Risk When Ignored"
+      ],
+      "rows": [
+        [
+          "Data sovereignty",
+          "Geographic location and national laws over stored data",
+          "Non-compliance when a cloud vendor hides storage regions"
+        ],
+        [
+          "Data classification",
+          "Persistent sensitivity labels on data assets",
+          "Inconsistent handling and over- or under-protection"
+        ],
+        [
+          "Environmental controls",
+          "Temperature, humidity, and airflow inside facilities",
+          "Overheating, static discharge, or hardware failure"
+        ],
+        [
+          "Scalability",
+          "Elastic provisioning outward and inward with demand",
+          "Service outages during spikes or wasted idle capacity"
+        ]
+      ],
+      "title": "Business Architecture Considerations"
+    },
+    "worked_example": {
+      "scenario": "A regional retailer launches an online order portal subject to national data-residency rules and holiday traffic surges.",
+      "steps": [
+        "Require contractual region pinning so the public cloud vendor cannot store customer records outside the country.",
+        "Apply persistent classification labels to payment and order tables so staff and tools enforce matching controls.",
+        "Configure automatic elastic scaling so compute capacity grows during peak demand and releases when traffic drops."
+      ],
+      "takeaway": "Align geographic residency, persistent labels, and elastic capacity before moving regulated workloads to a shared cloud.",
+      "title": "Preparing a Seasonal Cloud Portal"
+    },
+    "key_takeaways": [
+      "Data sovereignty is put at risk when a public cloud provider does not disclose exact data storage locations.",
+      "Data classification applies persistent labels to data assets so staff and automated tools manage them properly.",
+      "Environmental requirements keep temperature and humidity within safe facility levels.",
+      "Scalability elastically provisions and releases capacity outward and inward to match changing demand."
     ],
     "cover_terms": ["Data classification", "Data sovereignty", "Environmental requirements", "Scalability"]
   },
@@ -335,6 +590,7 @@
         "setting": "neutral",
         "stem": "An architect deploys firewalls from two distinct vendors across perimeter and internal tiers so a single platform flaw cannot take down both layers. Which design principle does this choice apply?",
         "enemies": [],
+        "ref_label": "NIST SP 800-53 Rev. 5 — SC-29 Heterogeneity, Discussion",
         "answers": [
           {
             "id": "A",
@@ -375,6 +631,7 @@
         "setting": "neutral",
         "stem": "A manufacturing plant configures emergency shutoff controllers so an unexpected power fault halts machinery in a predetermined manner that prevents worker injury or equipment destruction. Which failure mode does this configuration implement?",
         "enemies": [],
+        "ref_label": "NIST SP 800-53 Rev. 5 — SC-24 Fail in Known State, Discussion",
         "answers": [
           {
             "id": "A",
@@ -403,6 +660,57 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Control or Mode",
+        "Behavior",
+        "Primary Use Case"
+      ],
+      "rows": [
+        [
+          "Inline IPS sensor",
+          "Sits directly in the traffic path and drops bad packets",
+          "Active blocking at perimeter or zone boundaries"
+        ],
+        [
+          "Passive IDS sensor",
+          "Monitors a span or tap copy of traffic and alerts",
+          "Visibility without risking inline latency or drops"
+        ],
+        [
+          "Fail-open",
+          "Falls back to a less secure state on error",
+          "High-availability links where outage outweighs bypass risk"
+        ],
+        [
+          "Fail-closed (fail-secure)",
+          "Blocks traffic so boundaries stay out of unsecure states",
+          "Security boundary firewalls protecting sensitive zones"
+        ],
+        [
+          "Fail in known safe state",
+          "Halts or transitions to a safe condition on fault",
+          "Safety controllers and doors preventing injury or damage"
+        ]
+      ],
+      "title": "Failure Modes and Sensor Placement"
+    },
+    "worked_example": {
+      "scenario": "An organization hosts an external web portal backed by internal databases and physical plant controls.",
+      "steps": [
+        "Place public web servers in a DMZ and disable unused ports to shrink the exposed attack surface.",
+        "Deploy an inline intrusion prevention sensor at the perimeter so malicious packets are blocked immediately, and choose two distinct firewall vendors across outer and inner tiers to prevent common mode failures.",
+        "Configure network boundary firewalls to fail-closed while setting plant safety shutoff controllers to fail in a known safe state."
+      ],
+      "takeaway": "Match sensor placement, vendor diversity, and failure modes to whether the priority is blocking attacks, avoiding single-vendor outages, or protecting physical safety.",
+      "title": "Hardening a Multi-Tier Web Architecture"
+    },
+    "key_takeaways": [
+      "Inline sensors sit in the traffic path to block attacks; passive sensors observe a traffic copy to alert.",
+      "A DMZ isolates public-facing hosts logically between external and internal networks.",
+      "Technology diversity reduces the blast radius of a single-vendor flaw and guards against common mode failures.",
+      "Fail-open lowers security during faults, fail-closed blocks unsecure states, and failing in a known safe state prevents injury or property damage."
     ],
     "cover_terms": ["Attack surface", "Device placement", "Diversity", "Fail in known state / fail-safe", "Fail-closed (fail secure)", "Fail-open", "Security zones"]
   },
@@ -437,6 +745,7 @@
         "setting": "neutral",
         "stem": "A Windows engineering team wants to cut manual credential maintenance across several background services running on domain-joined servers. Which identity option lets the operating system handle password management automatically?",
         "enemies": [],
+        "ref_label": "Microsoft Learn: Group Managed Service Accounts overview — Feature description",
         "answers": [
           {
             "id": "A",
@@ -477,6 +786,7 @@
         "setting": "neutral",
         "stem": "Before granting session access, a policy gateway inspects patch levels and endpoint protection status on a corporate laptop reaching an internal database. Which architecture principle drives this inspection?",
         "enemies": [],
+        "ref_label": "NIST SP 800-207 Zero Trust Architecture — Section 2.1 Tenets of Zero Trust, tenet 5",
         "answers": [
           {
             "id": "A",
@@ -506,6 +816,92 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Control",
+        "What It Enforces",
+        "Problem It Prevents"
+      ],
+      "rows": [
+        [
+          "Device inventory & health",
+          "Identifies enterprise devices and checks posture per request",
+          "Untrusted or unpatched endpoints reaching internal resources"
+        ],
+        [
+          "Per-session authorization",
+          "Evaluates trust dynamically before opening each resource session",
+          "Lateral movement based on implicit network location trust"
+        ],
+        [
+          "Non-privileged daily account",
+          "Restricts administrators to standard accounts for routine work",
+          "Phishing or browser exploits inheriting elevated privileges"
+        ],
+        [
+          "gMSA (Group Managed Service Account)",
+          "Lets Windows rotate and manage service passwords automatically",
+          "Stale, shared, or manually tracked service credentials"
+        ],
+        [
+          "Periodic privilege review",
+          "Reassigns or removes unneeded permissions as roles change",
+          "Privilege creep accumulating across department transfers"
+        ]
+      ],
+      "title": "Zero Trust and Identity Hygiene Controls"
+    },
+    "worked_example": {
+      "scenario": "A remote analyst attempts to open the payroll portal from a corporate laptop after returning from travel.",
+      "steps": [
+        "The Policy Enforcement Point intercepts the request and holds the session until the Policy Engine returns a decision.",
+        "The Policy Engine verifies phishing-resistant authentication, confirms the laptop appears in corporate device inventory, and checks endpoint patch posture.",
+        "Only after every check passes does the gateway grant least-privilege, per-session access to the payroll application alone."
+      ],
+      "takeaway": "Zero Trust replaces implicit network trust with continuous per-session verification of identity, device inventory, and security posture.",
+      "title": "Enforcing Zero Trust for an Internal Payroll App"
+    },
+    "key_takeaways": [
+      "Zero Trust authenticates and authorizes every resource request dynamically on a per-session basis.",
+      "No asset is inherently trusted; the enterprise evaluates device inventory and security posture before granting access.",
+      "Administrators should use non-privileged accounts for routine nonsecurity tasks like email and web browsing.",
+      "gMSAs automate Windows service password management, and periodic privilege reviews eliminate privilege creep."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Four-step Zero Trust flow diagram: a user and device send identity and posture to the Policy Enforcement Point, which queries the Policy Engine and Policy Administrator to check MFA, inventory, health, and least privilege before granting per-session resource access.",
+      "scene": {
+        "layout": "flow",
+        "title": "Zero Trust Policy Engine and Enforcement Path",
+        "steps": [
+          {
+            "badge": "1. Request",
+            "label": "User & Device",
+            "sub": "Identity and endpoint posture sent to gateway",
+            "tone": "blue"
+          },
+          {
+            "badge": "2. PEP",
+            "label": "Policy Enforcement",
+            "sub": "Holds session until access decision arrives",
+            "tone": "scholar"
+          },
+          {
+            "badge": "3. PE / PA",
+            "label": "Policy Engine",
+            "sub": "Checks MFA, inventory, health, least privilege",
+            "tone": "violet"
+          },
+          {
+            "badge": "4. Grant",
+            "label": "Per-Session Access",
+            "sub": "Opens one resource; revokes if posture drops",
+            "tone": "good"
+          }
+        ],
+        "caption": "Zero Trust verifies identity and device posture on every session before allowing access."
+      }
+    },
     "cover_terms": ["Application access control", "Group Managed Service Accounts", "gMSA", "Health", "Inventory", "Least privilege access accounts", "Privilege creep", "User authentication"]
   },
   {
@@ -541,28 +937,29 @@
         "format": "single",
         "level": 1,
         "setting": "neutral",
-        "stem": "A network engineer deploys L2TP to carry Layer 2 circuits across an external packet network and reviews its built-in safeguards. Which characteristic describes the L2TP data channel on its own?",
+        "stem": "A network engineer reviews an L2TPv3 link carrying Layer 2 frames across a public carrier path. Which architectural property describes the L2TP data channel on its own?",
         "enemies": [],
+        "ref_label": "RFC 3931 Layer Two Tunneling Protocol - Version 3 (L2TPv3) — Section 4.1.3 L2TP and IPsec",
         "answers": [
           {
             "id": "A",
-            "text": "Built-in certificate authentication",
-            "rationale": "Certificate validation requires an added layer because this protocol offers neither native encryption nor key exchange."
+            "text": "Encrypts payloads natively but requires external peer verification",
+            "rationale": "Payload encryption must come from an outer protocol such as IPsec because this base tunnel does not encrypt frames."
           },
           {
             "id": "B",
-            "text": "Automatic symmetric frame encryption",
-            "rationale": "Frame encryption must come from an outer protocol such as IPsec because this tunnel leaves payloads unprotected."
+            "text": "Checks packet integrity natively but sends payloads in cleartext",
+            "rationale": "Integrity checks must be supplied externally because this base channel transmits frames without message authentication."
           },
           {
             "id": "C",
-            "text": "Absence of cryptographic protection",
-            "rationale": "The L2TP data channel provides no cryptographic security of any kind on its own and must be paired with an encryption layer."
+            "text": "Provides no native cryptographic security without an outer tunnel",
+            "rationale": "The L2TP data channel does not provide cryptographic security of any kind on its own. Engineers pair it with an outer encrypted tunnel such as IPsec to protect confidentiality and integrity."
           },
           {
             "id": "D",
-            "text": "Native packet integrity verification",
-            "rationale": "Packet integrity verification must be added externally because this base tunnel carries frames without message authentication."
+            "text": "Negotiates session keys natively but omits frame replay protection",
+            "rationale": "Session key negotiation is not built into the data channel and must be handled by a separate security protocol."
           }
         ],
         "key": [
@@ -583,6 +980,7 @@
         "setting": "neutral",
         "stem": "Field engineers frequently switch between cellular hotspots and office wireless links and need a lightweight encrypted tunnel that stays active as endpoint addresses change. Which option best fits this need?",
         "enemies": [],
+        "ref_label": "WireGuard Official Documentation — Conceptual Overview",
         "answers": [
           {
             "id": "A",
@@ -612,6 +1010,98 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Protocol or Tool",
+        "Native Encryption",
+        "Best Fit"
+      ],
+      "rows": [
+        [
+          "IPsec (Tunnel / Transport)",
+          "Yes (ESP encryption + integrity)",
+          "Site-to-site VPNs (tunnel) or host-to-host links (transport)"
+        ],
+        [
+          "SSL / TLS VPN",
+          "Yes (TLS over TCP 443)",
+          "Clientless browser access to internal web services"
+        ],
+        [
+          "WireGuard",
+          "Yes (modern public-key crypto)",
+          "Lightweight roaming VPN across changing IP addresses"
+        ],
+        [
+          "SSH / Bastion host",
+          "Yes (encrypted shell & port forwarding)",
+          "Hardened administrative access replacing cleartext Telnet"
+        ],
+        [
+          "L2TP / GRE",
+          "No (must pair with IPsec)",
+          "Encapsulating Layer 2 or routing packets inside an outer tunnel"
+        ]
+      ],
+      "title": "Remote Access and Tunneling Protocols"
+    },
+    "worked_example": {
+      "scenario": "A company supports mobile field technicians on cellular hotspots, contractors needing internal web portals, and branch routers linked over carrier circuits.",
+      "steps": [
+        "Deploy WireGuard for mobile technicians so tunnels roam automatically when cellular IP addresses change.",
+        "Provide contractors a browser-based TLS VPN portal so they reach approved web tools without full network routing.",
+        "Wrap branch L2TP or GRE links inside IPsec tunnel mode because neither L2TP nor GRE provides native cryptographic protection."
+      ],
+      "takeaway": "Verify whether a tunneling protocol encrypts natively before deploying it across untrusted networks.",
+      "title": "Selecting VPN Modes for a Hybrid Workforce"
+    },
+    "key_takeaways": [
+      "IPsec tunnel mode protects the entire original IP packet for VPN gateways; transport mode protects only the payload between hosts.",
+      "Full-tunnel VPNs route all traffic through corporate controls; split-tunnel VPNs send general internet traffic directly.",
+      "L2TP and GRE provide encapsulation without built-in encryption and must be paired with IPsec.",
+      "WireGuard supports automatic IP address roaming, while TLS VPNs enable secure browser-based access."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Three-column comparison diagram contrasting IPsec tunnel versus transport mode, full-tunnel VPN routing all traffic through the corporate gateway for central inspection, and split-tunnel VPN routing only corporate subnets through the tunnel.",
+      "scene": {
+        "layout": "compare",
+        "title": "IPsec Modes and VPN Tunnel Routing",
+        "columns": [
+          {
+            "title": "IPsec Tunnel vs Transport",
+            "tone": "blue",
+            "items": [
+              "Tunnel: encrypts full IP packet with new outer header",
+              "Tunnel: used for site-to-site and remote VPN gateways",
+              "Transport: encrypts payload only; keeps original IP header",
+              "Transport: used for host-to-host internal links"
+            ]
+          },
+          {
+            "title": "Full-Tunnel VPN",
+            "tone": "scholar",
+            "items": [
+              "Routes all client traffic through corporate gateway",
+              "Enforces central firewall, DNS, and DLP inspection",
+              "Prevents direct internet bypass on untrusted Wi-Fi",
+              "Higher gateway bandwidth and latency load"
+            ]
+          },
+          {
+            "title": "Split-Tunnel VPN",
+            "tone": "violet",
+            "items": [
+              "Routes only corporate subnets through the VPN",
+              "Sends general web traffic directly via local ISP",
+              "Lowers VPN gateway load and improves web speed",
+              "Requires endpoint controls for direct internet risk"
+            ]
+          }
+        ],
+        "caption": "Pair tunnel mode with IPsec for VPN gateways; choose full or split routing by inspection needs."
+      }
+    },
     "cover_terms": ["GRE", "IPsec tunnel mode", "Jump server / bastion host", "L2TP", "Remote Desktop Protocol (RDP)", "RDP", "SSH tunneling (port forwarding)", "Telnet (insecure)", "TLS (SSL) VPN", "TLS/SSL VPN", "WireGuard"]
   },
   {
@@ -648,6 +1138,7 @@
         "setting": "neutral",
         "stem": "A data center team installs dedicated serial consoles and a physically isolated link so engineers can still configure core routers during a production network outage. Which control does this design implement?",
         "enemies": [],
+        "ref_label": "NIST SP 800-53 Rev. 5 — SC-37 Out-of-Band Channels, Discussion",
         "answers": [
           {
             "id": "A",
@@ -686,8 +1177,9 @@
         "format": "single",
         "level": 2,
         "setting": "neutral",
-        "stem": "A banking partner keeps its legacy batch upload workflow but requires certificate-based TLS encryption instead of moving to an SSH subsystem. Which standard fits this deployment?",
+        "stem": "A banking partner keeps its legacy batch file-transfer server and adds certificate-based TLS encryption for the control and data channels. Which standard fits this deployment?",
         "enemies": [],
+        "ref_label": "RFC 4217 Securing FTP with TLS — Title; Section 1 Introduction",
         "answers": [
           {
             "id": "A",
@@ -716,6 +1208,57 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Protocol or Control",
+        "Transport / Mechanism",
+        "Security Posture"
+      ],
+      "rows": [
+        [
+          "SFTP / SCP",
+          "Encrypted SSH transport (TCP 22)",
+          "Protects credentials and files over a single SSH channel"
+        ],
+        [
+          "FTPS",
+          "FTP secured with TLS certificates",
+          "Encrypts legacy FTP workflows without switching to SSH"
+        ],
+        [
+          "FTP / TFTP",
+          "Cleartext TCP (FTP) or UDP (TFTP)",
+          "FTP sends cleartext passwords; TFTP lacks user authentication"
+        ],
+        [
+          "Out-of-band management",
+          "Local serial console or physically separate path",
+          "Keeps admin access working during production network outages"
+        ],
+        [
+          "Security Service Edge (SSE)",
+          "Identity-aware, cloud-delivered network perimeter",
+          "Secures distributed remote users without backhauling to HQ"
+        ]
+      ],
+      "title": "File Transfer and Access Controls"
+    },
+    "worked_example": {
+      "scenario": "An operations team discovers automated scripts uploading nightly reports over standard FTP while engineers configure core switches over the production LAN.",
+      "steps": [
+        "Migrate automated uploads from cleartext FTP to SFTP over SSH, or to FTPS if a partner requires certificate-based TLS.",
+        "Move switch administration to an out-of-band serial console network physically separated from operational traffic.",
+        "Connect remote staff through an identity-aware Security Service Edge perimeter and enforce least privilege on every account."
+      ],
+      "takeaway": "Eliminate cleartext transfer protocols and isolate administrative channels from production traffic.",
+      "title": "Replacing Legacy File Transfers and Admin Paths"
+    },
+    "key_takeaways": [
+      "SFTP and SCP run over encrypted SSH; FTPS secures legacy FTP with TLS.",
+      "Standard FTP sends passwords in clear text, and TFTP lacks user authentication.",
+      "Out-of-band management uses local non-network consoles or physically separate paths apart from operational traffic.",
+      "End-to-end encryption keeps message content readable only by endpoints, while routing metadata remains visible."
     ],
     "cover_terms": ["End-to-end encrypted messaging", "FTP (insecure)", "FTP", "FTPS", "Out-of-band management", "SCP", "Security Service Edge", "SSE", "SFTP", "TFTP (insecure)", "TFTP", "User management"]
   },
@@ -753,6 +1296,7 @@
         "setting": "neutral",
         "stem": "A defense planner evaluates a satellite maneuver memo and concludes that leaking its details would cause serious harm to the nation's defense posture. Which classification label matches that level of harm?",
         "enemies": [],
+        "ref_label": "eCFR 22 CFR Part 9, Security Information Regulations — § 9.4 Original classification, (b) Classification levels",
         "answers": [
           {
             "id": "A",
@@ -793,6 +1337,7 @@
         "setting": "neutral",
         "stem": "A security team tries to build automated flow-filtering rules for a shared folder of scanned notes and free-form memos, but the files lack a consistent layout that supports rule sets. Which data type is the team trying to filter?",
         "enemies": [],
+        "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control AC-4 Information Flow Enforcement, enhancement (8) Security and Privacy Policy Filters, discussion",
         "answers": [
           {
             "id": "A",
@@ -822,6 +1367,96 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Classification Tier",
+        "Scope",
+        "Unauthorized Disclosure Impact"
+      ],
+      "rows": [
+        [
+          "Public",
+          "Records intentionally disclosed to everyone",
+          "No confidentiality restriction"
+        ],
+        [
+          "Sensitive",
+          "Non-public agency or federal program data",
+          "Could adversely affect national interest or federal programs"
+        ],
+        [
+          "Confidential",
+          "National security information",
+          "Reasonably expected to cause damage to national security"
+        ],
+        [
+          "Secret",
+          "National security information",
+          "Reasonably expected to cause serious damage to national security"
+        ],
+        [
+          "Top secret (highest tier)",
+          "National security information",
+          "Reasonably expected to cause exceptionally grave damage"
+        ]
+      ],
+      "title": "Data Classification and Harm Levels"
+    },
+    "worked_example": {
+      "scenario": "An agency stores structured case tables in a database and unstructured scanned memos in a file share accessed by remote staff.",
+      "steps": [
+        "Apply full-disk and database encryption with centralized key management to protect stored tables and memos at rest.",
+        "Enforce TLS 1.3 between browsers, application servers, and storage links to protect records in transit.",
+        "Enable client-side field encryption and role-based masking for active queries so sensitive values stay protected in use."
+      ],
+      "takeaway": "Storage encryption alone leaves data exposed on the wire and in memory; pair controls to each state.",
+      "title": "Protecting a Case Management Platform Across All Three States"
+    },
+    "key_takeaways": [
+      "Structured data uses a consistent format applications can parse; unstructured data lacks a layout that supports automated rule sets.",
+      "Data at rest sits on storage media, data in transit moves over links, and data in use is actively viewed, modified, or synchronized.",
+      "National security tiers scale by harm: Confidential (damage), Secret (serious damage), and Top Secret (exceptionally grave damage)."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Matrix diagram mapping three data states (at rest, in transit, and in use) across where data lives, primary exposure risks, and core technical controls including disk encryption, TLS and IPsec, and client-side encryption with masking.",
+      "scene": {
+        "layout": "matrix",
+        "title": "Data States and Matching Technical Controls",
+        "columns": [
+          "Where Data Lives",
+          "Primary Risk",
+          "Core Controls"
+        ],
+        "rows": [
+          {
+            "label": "At Rest",
+            "cells": [
+              "Disks, SANs, backups, cloud buckets",
+              "Stolen drives or exposed storage",
+              "Full-disk encryption, key mgmt, ACLs"
+            ]
+          },
+          {
+            "label": "In Transit",
+            "cells": [
+              "LAN, WAN, client-server, API links",
+              "Sniffing or on-path tampering",
+              "TLS 1.3, IPsec, SSH/SFTP, mTLS"
+            ]
+          },
+          {
+            "label": "In Use",
+            "cells": [
+              "RAM, CPU, active views and queries",
+              "Memory scraping or admin exposure",
+              "Client-side encryption, enclaves, masking"
+            ]
+          }
+        ],
+        "caption": "Match encryption and access controls to each operational state across the data life cycle."
+      }
+    },
     "cover_terms": ["Confidential", "Data at rest", "Data in transit", "Data in use", "Public", "Secret", "Sensitive", "Structured", "Top secret", "Unstructured"]
   },
   {
@@ -856,6 +1491,7 @@
         "setting": "neutral",
         "stem": "An e-commerce checkout service substitutes each buyer's card digits with an unrelated placeholder mapped in a separate vault index. Which method protects those card numbers?",
         "enemies": [],
+        "ref_label": "PCI Security Standards Council Glossary — Index Token",
         "answers": [
           {
             "id": "A",
@@ -896,6 +1532,7 @@
         "setting": "neutral",
         "stem": "A platform team needs a one-way mathematical function for record verification so finding any input that maps to a pre-specified output is computationally infeasible. Which method satisfies this requirement?",
         "enemies": [],
+        "ref_label": "NIST CSRC Glossary, term \"hash function\" — Definitions",
         "answers": [
           {
             "id": "A",
@@ -924,6 +1561,57 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Method",
+        "Reversible?",
+        "How It Protects Data"
+      ],
+      "rows": [
+        [
+          "Encryption",
+          "Yes (with key)",
+          "Turns plaintext into ciphertext using cryptographic keys"
+        ],
+        [
+          "Hashing",
+          "No (one-way)",
+          "Computes a representative numeric digest for integrity checks"
+        ],
+        [
+          "Tokenization",
+          "Yes (via vault)",
+          "Replaces a sensitive PAN with a random value in a lookup table"
+        ],
+        [
+          "Masking",
+          "Display only",
+          "Hides part of a displayed or printed field when full view is unneeded"
+        ],
+        [
+          "Deidentification",
+          "Depends on method",
+          "Removes the association between identifying fields and the data subject"
+        ]
+      ],
+      "title": "Data Protection Techniques Compared"
+    },
+    "worked_example": {
+      "scenario": "A retail billing team processes card payments, answers support calls, and exports purchase trends for analysts.",
+      "steps": [
+        "Use tokenization at checkout so the order database stores random vault tokens instead of raw card numbers.",
+        "Apply masking on support screens so agents see only the last four digits when verifying a caller.",
+        "Run deidentification and data transpose on analytics exports so analysts study trends without linking records to individuals."
+      ],
+      "takeaway": "Combine tokenization for storage, masking for display, and deidentification for analytics rather than relying on one control.",
+      "title": "Securing Payment and Research Records"
+    },
+    "key_takeaways": [
+      "Encryption is reversible with a key and requires key life-cycle planning; one-way hashing is irreversible.",
+      "Tokenization maps a sensitive account number to a random value stored in a protected lookup table.",
+      "Masking hides parts of displayed or printed values when staff have no business need to view the full number.",
+      "Deidentification breaks the link to a data subject, while content filtering inspects data crossing a boundary against policy."
     ],
     "cover_terms": ["Data transpose", "Deidentification", "Encryption", "Filtering", "Hashing", "Masking", "Tokenization"]
   },
@@ -961,6 +1649,7 @@
         "setting": "neutral",
         "stem": "Under European privacy law, a retail company decides why customer records are collected and which platforms will handle them. Which role describes this company?",
         "enemies": [],
+        "ref_label": "Regulation (EU) 2016/679 (GDPR) — Article 4(7)",
         "answers": [
           {
             "id": "A",
@@ -1001,6 +1690,7 @@
         "setting": "neutral",
         "stem": "A systems engineer configures a document platform to attach machine-readable sensitivity attributes inside internal file structures so software can enforce handling rules, separate from printed page banners. Which practice describes those internal attributes?",
         "enemies": [],
+        "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control PE-22 Component Marking, discussion",
         "answers": [
           {
             "id": "A",
@@ -1029,6 +1719,57 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Role or Control",
+        "Primary Responsibility",
+        "Key Distinction"
+      ],
+      "rows": [
+        [
+          "Data owner",
+          "Sets controls from collection through disposal",
+          "Holds statutory or operational authority for the data"
+        ],
+        [
+          "Data custodian",
+          "Maintains and protects stored records day to day",
+          "Implements technical controls chosen by the owner"
+        ],
+        [
+          "Data steward",
+          "Enforces policies, audits classification, checks aggregation",
+          "Focuses on data quality and compliance governance"
+        ],
+        [
+          "Data controller",
+          "Determines purposes and means of personal data processing",
+          "GDPR role; must authorize subprocessors in writing"
+        ],
+        [
+          "Marking vs Labeling",
+          "Marking is human-readable; labeling is internal system metadata",
+          "Printed banners vs machine-enforced file attributes"
+        ]
+      ],
+      "title": "Data Protection Roles and Handling Controls"
+    },
+    "worked_example": {
+      "scenario": "A clinic moves patient scheduling archives to a cloud processor that wants to subcontract storage to a third-party vendor.",
+      "steps": [
+        "Require the processor to obtain prior written authorization from the data controller before engaging any subprocessor.",
+        "Have the data owner set retention rules and geographic limits, while the data steward reviews classification criteria to stop risky aggregation.",
+        "Instruct system custodians to apply internal security labels on active files and run media sanitization before retiring old arrays."
+      ],
+      "takeaway": "Clear separation between owner, custodian, steward, and controller prevents governance gaps across the data life cycle.",
+      "title": "Governing a Cloud Archive Migration"
+    },
+    "key_takeaways": [
+      "Data owners set controls, custodians maintain technical safeguards, and stewards enforce policy and prevent aggregation risks.",
+      "Under GDPR, the controller sets processing purposes and means, and a processor needs prior written authorization to add a subprocessor.",
+      "Security marking uses human-readable attributes; security labeling binds attributes inside internal system data structures.",
+      "Media sanitization is required prior to disposal, release outside organizational control, or reuse."
     ],
     "cover_terms": ["Data controller", "Data custodian", "Data location", "Data owner", "Data steward", "Data subprocessor", "Disposal", "Geofencing", "Marking and labeling", "Retention"]
   },
@@ -1067,6 +1808,7 @@
         "setting": "neutral",
         "stem": "A university registrar must obtain signed and dated written consent from a parent or eligible student before releasing personally identifiable details from academic files. Which regulation establishes this requirement?",
         "enemies": [],
+        "ref_label": "eCFR 34 CFR Part 99, Family Educational Rights and Privacy — § 99.30 Under what conditions is prior consent required to disclose information?",
         "answers": [
           {
             "id": "A",
@@ -1107,11 +1849,12 @@
         "setting": "neutral",
         "stem": "A cloud hosting vendor handling European customer records discovers an unauthorized export of personal files from a client tenant. Under European privacy law, which action must this processor take first after becoming aware of the breach?",
         "enemies": [],
+        "ref_label": "General Data Protection Regulation (EU) 2016/679 — Article 33(2)",
         "answers": [
           {
             "id": "A",
-            "text": "Delete the affected tenant records immediately",
-            "rationale": "Destroying records right away can erase forensic evidence and does not fulfill breach reporting duties."
+            "text": "File a breach notice with the regulator first",
+            "rationale": "Reporting to the supervisory authority is the controller's duty rather than the processor's immediate statutory obligation."
           },
           {
             "id": "B",
@@ -1125,8 +1868,8 @@
           },
           {
             "id": "D",
-            "text": "Wait until an annual internal control audit ends",
-            "rationale": "Delaying disclosure until a yearly financial control review violates timely breach escalation duties."
+            "text": "Send a summary report after forensic closure",
+            "rationale": "Waiting until full forensic closure delays required escalation after the processor becomes aware of a breach."
           }
         ],
         "key": [
@@ -1135,6 +1878,62 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Standard or Law",
+        "Regulated Scope",
+        "Key Requirement"
+      ],
+      "rows": [
+        [
+          "PCI DSS",
+          "Payment account data",
+          "Technical and operational baseline for cardholder data"
+        ],
+        [
+          "HIPAA",
+          "Electronic protected health info (ePHI)",
+          "Protect CIA across covered entities and business associates"
+        ],
+        [
+          "GDPR",
+          "EU personal data of natural persons",
+          "Processor notifies controller without undue delay; child consent age 16"
+        ],
+        [
+          "CCPA / CPRA",
+          "California consumer personal records",
+          "Right to delete, correct, and opt out of sale or sharing"
+        ],
+        [
+          "SOX vs GLBA",
+          "Public companies (SOX) vs finance (GLBA)",
+          "SOX: annual internal control report; GLBA: written security program"
+        ],
+        [
+          "COPPA vs FERPA",
+          "Children under 13 (COPPA) vs students (FERPA)",
+          "COPPA: verifiable parental consent; FERPA: signed written consent"
+        ]
+      ],
+      "title": "Major Data Compliance Standards and Regulations"
+    },
+    "worked_example": {
+      "scenario": "A state university runs an online clinic portal that accepts card payments, stores medical charts, links student transcripts, and enrolls 11-year-old summer campers.",
+      "steps": [
+        "Apply HIPAA safeguards to electronic medical charts and PCI DSS controls to card payment workflows.",
+        "Enforce FERPA signed and dated written consent before disclosing personally identifiable student education records.",
+        "Add COPPA verifiable parental consent before collecting personal information from campers under age 13."
+      ],
+      "takeaway": "A single platform often falls under multiple regulations at once; map each record type to its binding rule.",
+      "title": "Mapping Multiple Laws on a Campus Health Portal"
+    },
+    "key_takeaways": [
+      "PCI DSS covers payment account data, HIPAA covers ePHI, and FERPA requires signed written consent for student records.",
+      "SOX mandates annual internal control reports for public companies; GLBA requires a written customer security program for financial institutions.",
+      "Under GDPR, processors must notify the controller without undue delay after becoming aware of a personal data breach.",
+      "COPPA requires verifiable parental consent for children under 13, while GDPR Article 8 sets a baseline age of 16."
     ],
     "cover_terms": ["CCPA / CPRA", "CCPA/CPRA", "COPPA", "FERPA", "GDPR", "GDPR Article 8", "Gramm-Leach-Bliley Act (GLBA)", "GLBA", "HIPAA", "PCI DSS", "Sarbanes-Oxley Act (SOX)", "SOX"]
   },
@@ -1169,6 +1968,7 @@
         "setting": "neutral",
         "stem": "A leased building supplies power, cooling, and floor space for computing equipment, while teams wait to ship and install servers during an outage. Which alternate location type describes this facility?",
         "enemies": [],
+        "ref_label": "NIST CSRC Glossary, term \"cold site\" — Definitions",
         "answers": [
           {
             "id": "A",
@@ -1209,6 +2009,7 @@
         "setting": "neutral",
         "stem": "An architecture group wants to run several distinct operating systems and application stacks on shared servers so a single platform flaw harms fewer services. Which approach directly supports this heterogeneous rollout?",
         "enemies": [],
+        "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control SC-29 Heterogeneity, enhancement (1) Virtualization Techniques",
         "answers": [
           {
             "id": "A",
@@ -1237,6 +2038,47 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Site Type",
+        "Pre-Installed Assets",
+        "Cost vs Recovery Speed"
+      ],
+      "rows": [
+        [
+          "Hot site",
+          "Full hardware, software, telecom, and live synchronized data",
+          "Highest cost; fastest failover for full production load"
+        ],
+        [
+          "Warm site",
+          "Power, telecom, and partial or full hardware without live data",
+          "Moderate cost; requires loading recent backups before cutover"
+        ],
+        [
+          "Cold site",
+          "Electrical power, cooling, and floor space only",
+          "Lowest cost; slowest recovery while shipping and installing gear"
+        ]
+      ],
+      "title": "Alternate Recovery Sites Compared"
+    },
+    "worked_example": {
+      "scenario": "An enterprise runs a real-time payment ledger with strict uptime targets alongside an internal historical archive with a multi-day recovery window.",
+      "steps": [
+        "Pair the real-time payment ledger with a hot site holding synchronized data so operations continue immediately during a regional outage.",
+        "Lease a cold site for the historical archive to keep annual costs low because staff have time to procure and install servers.",
+        "Use vendor diversity and virtualization across production hosts so a single operating-system or hardware flaw cannot disable every tier."
+      ],
+      "takeaway": "Match alternate site cost to workload criticality and use platform diversity to limit single-flaw blast radius.",
+      "title": "Choosing Sites and Diversity for Two Workloads"
+    },
+    "key_takeaways": [
+      "Hot sites keep synchronized production-ready gear; warm sites hold partial gear; cold sites provide power and space with no IT equipment.",
+      "Environmental safeguards shield technology assets during both normal and adverse conditions.",
+      "Technology diversity across vendors and hardware reduces the impact of a single-product compromise.",
+      "Virtualization supports deploying diverse operating systems and applications on shared infrastructure."
     ],
     "cover_terms": ["Cold", "Environmental", "Hardware", "Hot", "Vendor platform", "Virtualization", "Warm"]
   },
@@ -1274,6 +2116,7 @@
         "setting": "neutral",
         "stem": "A database chassis contains dual hot-swappable converter modules plugged into one wall circuit so a single module fault keeps the host running. Which hardware feature is installed in this server?",
         "enemies": [],
+        "ref_label": "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems — Section 5.1.6 High Availability",
         "answers": [
           {
             "id": "A",
@@ -1314,6 +2157,7 @@
         "setting": "rush",
         "stem": "MSgt Rush asks an airman to forecast future processing, telecommunications, and support service needs so operations survive threats that reduce available infrastructure. Which practice is the airman carrying out?",
         "enemies": [],
+        "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control CP-2 Contingency Plan, enhancement (2) Capacity Planning, discussion",
         "answers": [
           {
             "id": "A",
@@ -1342,6 +2186,57 @@
         "hardness": null,
         "logit": null
       }
+    ],
+    "contrast_table": {
+      "columns": [
+        "Control",
+        "Failure or Need Addressed",
+        "Limitation"
+      ],
+      "rows": [
+        [
+          "Redundant power supply",
+          "Internal server power-supply hardware fault",
+          "Does not protect against a utility power outage"
+        ],
+        [
+          "UPS (battery backup)",
+          "Short-term utility outage for clean shutdown or switchover",
+          "Limited runtime; cannot power a facility for days"
+        ],
+        [
+          "Fuel generator",
+          "Extended multi-hour or multi-day utility blackout",
+          "Needs UPS bridge during startup and fuel supply"
+        ],
+        [
+          "Load balancing vs Clustering",
+          "Spreads incoming requests vs automatic node failover",
+          "Does not replace forward-looking capacity planning"
+        ],
+        [
+          "Autoscaling",
+          "Adds or removes compute nodes dynamically with load",
+          "Requires capacity limits and cost guardrails"
+        ]
+      ],
+      "title": "Power Protection and Compute Redundancy"
+    },
+    "worked_example": {
+      "scenario": "An operations center runs critical dispatch servers that must survive a failed server power module, a brief grid blink, and a 48-hour storm outage.",
+      "steps": [
+        "Equip each dispatch server with dual redundant power supplies so a failed internal module does not drop the host.",
+        "Connect racks to an uninterruptible power supply so servers stay live while the building transfers to a diesel generator for the 48-hour outage.",
+        "Place web tiers behind a load balancer with failover clustering and run capacity planning to ensure spare headroom under degraded links."
+      ],
+      "takeaway": "Each power layer solves a different failure: redundant PSUs for hardware faults, UPS for brief gaps, and generators for long outages.",
+      "title": "Layering Power and Compute Resilience"
+    },
+    "key_takeaways": [
+      "A redundant power supply survives an internal hardware fault, not a utility power loss.",
+      "A UPS provides short-term battery power; gasoline or diesel generators provide long-term backup electricity.",
+      "Load balancing distributes traffic, failover clustering transfers workloads from failed nodes, and autoscaling adjusts compute with demand.",
+      "Capacity planning forecasts processing, telecom, and support needs before threats degrade available resources."
     ],
     "cover_terms": ["Autoscaling", "Capacity planning", "Clustering", "High availability", "Load balancing", "Multicloud systems", "Power generator", "Redundant power supply", "RPS", "Surge protector", "Uninterruptible power supply", "UPS"]
   },
@@ -1378,6 +2273,7 @@
         "setting": "neutral",
         "stem": "An analytics cluster relies on parity across its drive chassis so critical tables stay intact if any two disks go offline before technicians swap either unit. Which volume layout provides that protection?",
         "enemies": [],
+        "ref_label": "SNIA Online Dictionary — RAID 6",
         "answers": [
           {
             "id": "A",
@@ -1418,6 +2314,7 @@
         "setting": "neutral",
         "stem": "An archive vault seals every finished backup snapshot upon write so ransomware or stray scripts can neither change nor erase older versions. Which backup safeguard protects these snapshots?",
         "enemies": [],
+        "ref_label": "NIST SP 800-209, Security Guidelines for Storage Infrastructure — Section 2.11.5 Data Protection",
         "answers": [
           {
             "id": "A",
@@ -1447,6 +2344,101 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Level or Method",
+        "Fault Tolerance / Behavior",
+        "Key Trade-Off"
+      ],
+      "rows": [
+        [
+          "RAID 0 (Striping)",
+          "0 failed drives (no redundancy)",
+          "Fastest throughput, but any drive loss destroys the volume"
+        ],
+        [
+          "RAID 1 (Mirroring)",
+          "1 failed drive per mirrored pair",
+          "50% usable capacity; faster reads, slower writes"
+        ],
+        [
+          "RAID 5 (Single parity)",
+          "Any 1 failed drive via distributed parity",
+          "Good capacity efficiency; second failure during rebuild loses data"
+        ],
+        [
+          "RAID 6 (Double parity)",
+          "Any 2 failed drives via dual parity",
+          "Higher write parity overhead; safer on large-drive rebuilds"
+        ],
+        [
+          "RAID 10 (1+0)",
+          "1 failed drive per mirrored pair",
+          "High performance and fast rebuilds; 50% capacity overhead"
+        ],
+        [
+          "Immutable backups + testing",
+          "Locks archives after write; verifies restores on schedule",
+          "Protects against ransomware and silent media corruption"
+        ]
+      ],
+      "title": "RAID Levels and Backup Protection"
+    },
+    "worked_example": {
+      "scenario": "A finance database needs high disk uptime during drive rebuilds and guaranteed clean recovery points if ransomware encrypts production shares.",
+      "steps": [
+        "Host the active database on RAID 6 or RAID 10 so disk faults do not interrupt service, and replicate copies to a secondary location.",
+        "Schedule full and incremental backups based on data criticality and update frequency, then lock snapshots with storage immutability.",
+        "Run scheduled restoration tests to an isolated host to confirm backup media reliability and information integrity."
+      ],
+      "takeaway": "RAID keeps disks online during hardware faults, while immutable and tested backups enable recovery from corruption or ransomware.",
+      "title": "Designing Storage and Ransomware-Safe Backups"
+    },
+    "key_takeaways": [
+      "RAID 0 offers speed with zero redundancy; RAID 1 mirrors pairs; RAID 5 survives one drive failure; RAID 6 survives any two drive failures.",
+      "RAID 10 mirrors a striped array onto a second identical striped set for speed and fault tolerance.",
+      "Immutability locks backup data after creation so ransomware or scripts cannot alter or delete prior versions.",
+      "Scheduled restoration testing verifies both backup media reliability and information integrity."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Three-column comparison diagram contrasting full, differential, and incremental backups with immutability, RAID 0, 1, and 10 striping and mirroring levels, and RAID 5 single parity versus RAID 6 double parity fault tolerance.",
+      "scene": {
+        "layout": "compare",
+        "title": "Backup Strategies and RAID Fault Tolerance",
+        "columns": [
+          {
+            "title": "Full vs Diff vs Inc",
+            "tone": "blue",
+            "items": [
+              "Full: copies all data; slowest write, fastest restore",
+              "Differential: changes since last full; needs Full + last Diff",
+              "Incremental: changes since last backup; fastest write, longest restore",
+              "Immutability locks copies against ransomware edits"
+            ]
+          },
+          {
+            "title": "RAID 0, 1, and 10",
+            "tone": "scholar",
+            "items": [
+              "RAID 0: striping only; fast I/O, 0-disk fault tolerance",
+              "RAID 1: mirroring; survives 1 drive loss, 50% capacity",
+              "RAID 10: striped mirrors; fast I/O, 1 loss per mirror"
+            ]
+          },
+          {
+            "title": "RAID 5 and RAID 6",
+            "tone": "violet",
+            "items": [
+              "RAID 5: single distributed parity; survives any 1 drive",
+              "RAID 6: double distributed parity; survives any 2 drives",
+              "RAID protects uptime, not deletions (still need backups)"
+            ]
+          }
+        ],
+        "caption": "Use RAID for disk fault tolerance and immutable tested backups for point-in-time recovery."
+      }
+    },
     "cover_terms": ["Immutability", "RAID 0 (striping, no redundancy)", "RAID 0", "RAID 1 (mirroring)", "RAID 1", "RAID 10 (mirrored stripes)", "RAID 10", "RAID 5 (striping with parity)", "RAID 5", "RAID 6 (double parity)", "RAID 6", "Replication", "Restoration testing"]
   },
   {
@@ -1482,6 +2474,7 @@
         "setting": "neutral",
         "stem": "Executives assemble an enterprise strategy aimed at keeping customer billing, payroll, and shipping operations running when a regional emergency strikes. Which plan serves this enterprise-wide purpose?",
         "enemies": [],
+        "ref_label": "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems — Section 2.2.1 Business Continuity Plan (BCP)",
         "answers": [
           {
             "id": "A",
@@ -1522,6 +2515,7 @@
         "setting": "neutral",
         "stem": "A retail accounting group determines that its order database can absorb at most fifteen minutes of lost transactions after a sudden crash before causing unacceptable financial harm. Which target defines this loss tolerance?",
         "enemies": [],
+        "ref_label": "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems — Section 3.2.1 Determine Business Processes and Recovery Criticality",
         "answers": [
           {
             "id": "A",
@@ -1551,6 +2545,92 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Concept",
+        "What It Measures or Does",
+        "Exam Distinction"
+      ],
+      "rows": [
+        [
+          "BCP vs DRP",
+          "BCP sustains business processes; DRP restores IT systems",
+          "Enterprise mission continuity vs technical site restoration"
+        ],
+        [
+          "Simulation vs Parallel test",
+          "Models an emergency vs runs recovery alongside production",
+          "Neither takes live production services offline"
+        ],
+        [
+          "RPO (Recovery Point Objective)",
+          "Point in time to which data must be restored",
+          "Driven by tolerable data loss; looks backward before fault"
+        ],
+        [
+          "RTO (Recovery Time Objective)",
+          "Max allowed time components stay in recovery",
+          "Must stay shorter than Maximum Tolerable Downtime (MTD)"
+        ],
+        [
+          "MTTR vs MTBF",
+          "Average time to repair vs average uptime between faults",
+          "Repair speed after detection vs operational reliability"
+        ]
+      ],
+      "title": "Plans, Exercises, and Recovery Metrics"
+    },
+    "worked_example": {
+      "scenario": "An order platform sets a 15-minute RPO, a 1-hour RTO, and a 2-hour MTD, while tracking an actual MTTR of 40 minutes.",
+      "steps": [
+        "Configure transaction-log shipping every 15 minutes so a sudden crash never loses more than the 15-minute RPO window.",
+        "Maintain automated failover and recovery runbooks so actual restoration (MTTR of 40 minutes) finishes inside the 1-hour RTO and 2-hour MTD.",
+        "Validate the sequence with a parallel test at the alternate site so operators compare outputs without halting live orders."
+      ],
+      "takeaway": "RPO dictates backup frequency (backward data loss), while RTO and MTTR govern restoration speed (forward downtime).",
+      "title": "Translating Recovery Targets into Backup and Failover Design"
+    },
+    "key_takeaways": [
+      "A BCP sustains mission and business processes during and after a disruption; a DRP restores IT systems at an alternate site.",
+      "RPO measures tolerable data loss backward to the last clean backup; RTO caps forward recovery time below MTD.",
+      "MTTR measures average elapsed time to repair a failed component; MTBF measures average uninterrupted operating time.",
+      "Simulations and parallel tests validate recovery plans without interrupting live production operations."
+    ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Four-step recovery timeline diagram showing the last backup point governing RPO before a fault, outage detection at T=0, the MTTR actual repair window, and the RTO maximum allowed recovery target staying shorter than MTD.",
+      "scene": {
+        "layout": "timeline",
+        "title": "Recovery Timeline: RPO, RTO, and MTTR",
+        "steps": [
+          {
+            "time": "Before Fault",
+            "label": "Last Backup",
+            "detail": "RPO caps max data loss from here to outage",
+            "tone": "blue"
+          },
+          {
+            "time": "T = 0",
+            "label": "Outage Hits",
+            "detail": "Failure detected; downtime clock starts",
+            "tone": "bad"
+          },
+          {
+            "time": "During Fix",
+            "label": "MTTR Window",
+            "detail": "Actual average time to repair and restore",
+            "tone": "violet"
+          },
+          {
+            "time": "Target End",
+            "label": "RTO Limit",
+            "detail": "Max allowed recovery time (< MTD)",
+            "tone": "good"
+          }
+        ],
+        "caption": "RPO looks backward at tolerable data loss; RTO and MTTR measure forward recovery time."
+      }
+    },
     "cover_terms": ["Business continuity", "Disaster recovery", "Failover", "Mean time between failures", "MTBF", "Mean time to repair", "MTTR", "Parallel processing", "Recovery point objective", "RPO", "Recovery time objective", "RTO", "Simulation"]
   }
 ]

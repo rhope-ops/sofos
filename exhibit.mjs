@@ -17,6 +17,7 @@ const KIND_LABELS = {
   table: 'Table',
   topology: 'Topology',
   dashboard: 'Dashboard',
+  diagram: 'Diagram',
 };
 
 // Build a bordered <pre> block with non-selectable line numbers and tap-line highlight.
@@ -237,7 +238,7 @@ function buildExhibitBody(doc, exhibit, bodyOpts = {}) {
   } else if (svg) {
     wrap.appendChild(svg);
   }
-  if (!bodyOpts.inDialog && exhibit.kind === 'topology') {
+  if (!bodyOpts.inDialog && (exhibit.kind === 'topology' || exhibit.kind === 'diagram')) {
     wrap.appendChild(createEl(doc, 'div', { class: 'exhibit-zoom-hint', 'aria-hidden': 'true' }, 'Tap Expand to zoom & pan'));
   }
   return wrap;

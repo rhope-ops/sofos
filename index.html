@@ -29,46 +29,47 @@ const apply=()=>{const resolved=choice==='auto'?(media.matches?'dark':'light'):c
 window.sofosTheme={defaultChoice,get choice(){return choice;},set(value){choice=choices.includes(value)?value:defaultChoice;apply();}};
 apply();media.addEventListener('change',()=>{if(choice==='auto')apply();});})();
 </script>
-<meta name="sofos-build" content="3">
-<script type="application/json" id="release-files">{"adaptive.mjs": "c4b8f9dc9450", "analytics.mjs": "fd1cf7237d0e", "app-state.mjs": "da9bdef29ec5", "app.mjs": "47444df81cc0", "bank-L-D1.json": "1ec9f174054b", "bank-L-D2.json": "2706a282d427", "bank-L-D3.json": "46f18ed27507", "bank-L-D4.json": "919565beba5c", "bank-L-D5.json": "50111c0d3187", "bank-T-D1.json": "95c7baec153c", "bank-T-D2.json": "6bb10f490fd5", "bank-T-D3.json": "e95330abba0d", "bank-T-D4.json": "21114b8affb8", "bank-T-D5.json": "7262f43c6896", "cards-ui.mjs": "9a1e51598afc", "checklist.mjs": "015ee4410e98", "data-load.mjs": "909968ed10e8", "diagnostics.mjs": "e517d6e79c3a", "engine.mjs": "4fcadcd3a93f", "exam-draw.mjs": "c2e36226fb46", "exam-ui.mjs": "99e6025b483e", "exam.mjs": "b2c6f1af7b04", "exhibit.mjs": "16e949f8851d", "flags.mjs": "98efdeaf117e", "flashcards.mjs": "d13e8c5978ac", "glossary-ui.mjs": "1d702d018f90", "glossary.json": "dc3daaf3d62f", "glossary.mjs": "51bb4fb6671f", "hardness.mjs": "dc86c7950141", "history.mjs": "5fc95913295d", "manifest.json": "8f6fc85b8d7e", "nav.mjs": "d62d8f088584", "pagecount.mjs": "1b03b35797ad", "pbq.mjs": "0ead705a87e1", "pictures-svg.mjs": "4ab1397f3f23", "pictures.mjs": "5c04efbe1b9f", "presentation.mjs": "b1eb00c63a8c", "readiness.mjs": "7faa9014afaf", "scholar-D1.json": "ab2a29b60896", "scholar-D2.json": "d99833d5e2b8", "scholar-D3.json": "00f8db23a334", "scholar-D4.json": "508c9f004587", "scholar-D5.json": "722c25d479aa", "scholar-data.mjs": "112c13b633ae", "scholar-ui.mjs": "08e3d9db159b", "scholar.mjs": "846d167abf9a", "screens-exam.mjs": "bf42c534044c", "screens-flags.mjs": "4417ea27ab62", "screens-glossary.mjs": "63079f4bdca6", "screens-review.mjs": "ae4dae0214df", "screens-scholar.mjs": "dc984889c6bd", "screens-setup.mjs": "077a9a12a6d0", "screens.mjs": "8055fe24f68d", "session.mjs": "d2f19d0b3807", "settings.mjs": "f0cafc4105e0", "setup-ui.mjs": "687684beb62d", "srs.mjs": "28cd65337942", "storage-migrate.mjs": "0a8353048b67", "storage.mjs": "706fb4348196", "study-ui.mjs": "ed5b167892df", "styles.css": "c6f173304649", "sw.js": "513ec4ba5d78", "telemetry.mjs": "fccc15ade5d7", "tutorial.mjs": "df1261edc5d2"}</script>
+<meta name="sofos-build" content="4">
+<script type="application/json" id="release-files">{"adaptive.mjs": "c4b8f9dc9450", "analytics.mjs": "fd1cf7237d0e", "app-state.mjs": "da9bdef29ec5", "app.mjs": "d29ecef58451", "bank-L-D1.json": "36bfb9acff32", "bank-L-D2.json": "7872f0d39bd7", "bank-L-D3.json": "c07eab068cf9", "bank-L-D4.json": "3c5ba7f35ba0", "bank-L-D5.json": "eed9e76fd971", "bank-T-D1.json": "beba8f0ad01a", "bank-T-D2.json": "0358ac51fa86", "bank-T-D3.json": "c7be95072ad7", "bank-T-D4.json": "ee0d864de34c", "bank-T-D5.json": "1deb821be273", "cards-ui.mjs": "9a1e51598afc", "cheatsheets.mjs": "61efc788a841", "checklist.mjs": "890a8cb4be96", "data-load.mjs": "909968ed10e8", "diagnostics.mjs": "e517d6e79c3a", "engine.mjs": "4fcadcd3a93f", "exam-draw.mjs": "c2e36226fb46", "exam-ui.mjs": "99e6025b483e", "exam.mjs": "b2c6f1af7b04", "exhibit.mjs": "50c024d04a51", "flags.mjs": "98efdeaf117e", "flashcards.mjs": "d13e8c5978ac", "glossary-ui.mjs": "1d702d018f90", "glossary.json": "dc3daaf3d62f", "glossary.mjs": "51bb4fb6671f", "hardness.mjs": "dc86c7950141", "history.mjs": "5fc95913295d", "manifest.json": "8f6fc85b8d7e", "nav.mjs": "66dd107192cf", "pagecount.mjs": "1b03b35797ad", "pbq.mjs": "0ead705a87e1", "pictures-svg.mjs": "f28587e03453", "pictures.mjs": "fc2bb7822273", "presentation.mjs": "b1eb00c63a8c", "readiness.mjs": "7faa9014afaf", "scholar-D1.json": "88d0cff64271", "scholar-D2.json": "d0414f010f60", "scholar-D3.json": "d7a863d177b5", "scholar-D4.json": "9c302bd51af9", "scholar-D5.json": "01c8dc740810", "scholar-data.mjs": "20972b138f18", "scholar-ui.mjs": "88e6a54bb5d7", "scholar.mjs": "846d167abf9a", "screens-exam.mjs": "bf42c534044c", "screens-flags.mjs": "4417ea27ab62", "screens-glossary.mjs": "63079f4bdca6", "screens-review.mjs": "e809b51ee8b7", "screens-scholar.mjs": "a1270ed8f0d6", "screens-setup.mjs": "077a9a12a6d0", "screens.mjs": "7e1baf9ff833", "session.mjs": "d2f19d0b3807", "settings.mjs": "f0cafc4105e0", "setup-ui.mjs": "687684beb62d", "srs.mjs": "28cd65337942", "storage-migrate.mjs": "0a8353048b67", "storage.mjs": "706fb4348196", "study-ui.mjs": "ed5b167892df", "styles.css": "1a3915ec3d62", "sw.js": "513ec4ba5d78", "telemetry.mjs": "fccc15ade5d7", "tutorial.mjs": "df1261edc5d2"}</script>
 <script type="importmap">{
   "imports": {
     "./adaptive.mjs": "./adaptive.mjs?v=c4b8f9dc9450",
     "./analytics.mjs": "./analytics.mjs?v=fd1cf7237d0e",
     "./app-state.mjs": "./app-state.mjs?v=da9bdef29ec5",
-    "./app.mjs": "./app.mjs?v=47444df81cc0",
+    "./app.mjs": "./app.mjs?v=d29ecef58451",
     "./cards-ui.mjs": "./cards-ui.mjs?v=9a1e51598afc",
-    "./checklist.mjs": "./checklist.mjs?v=015ee4410e98",
+    "./cheatsheets.mjs": "./cheatsheets.mjs?v=61efc788a841",
+    "./checklist.mjs": "./checklist.mjs?v=890a8cb4be96",
     "./data-load.mjs": "./data-load.mjs?v=909968ed10e8",
     "./diagnostics.mjs": "./diagnostics.mjs?v=e517d6e79c3a",
     "./engine.mjs": "./engine.mjs?v=4fcadcd3a93f",
     "./exam-draw.mjs": "./exam-draw.mjs?v=c2e36226fb46",
     "./exam-ui.mjs": "./exam-ui.mjs?v=99e6025b483e",
     "./exam.mjs": "./exam.mjs?v=b2c6f1af7b04",
-    "./exhibit.mjs": "./exhibit.mjs?v=16e949f8851d",
+    "./exhibit.mjs": "./exhibit.mjs?v=50c024d04a51",
     "./flags.mjs": "./flags.mjs?v=98efdeaf117e",
     "./flashcards.mjs": "./flashcards.mjs?v=d13e8c5978ac",
     "./glossary-ui.mjs": "./glossary-ui.mjs?v=1d702d018f90",
     "./glossary.mjs": "./glossary.mjs?v=51bb4fb6671f",
     "./hardness.mjs": "./hardness.mjs?v=dc86c7950141",
     "./history.mjs": "./history.mjs?v=5fc95913295d",
-    "./nav.mjs": "./nav.mjs?v=d62d8f088584",
+    "./nav.mjs": "./nav.mjs?v=66dd107192cf",
     "./pagecount.mjs": "./pagecount.mjs?v=1b03b35797ad",
     "./pbq.mjs": "./pbq.mjs?v=0ead705a87e1",
-    "./pictures-svg.mjs": "./pictures-svg.mjs?v=4ab1397f3f23",
-    "./pictures.mjs": "./pictures.mjs?v=5c04efbe1b9f",
+    "./pictures-svg.mjs": "./pictures-svg.mjs?v=f28587e03453",
+    "./pictures.mjs": "./pictures.mjs?v=fc2bb7822273",
     "./presentation.mjs": "./presentation.mjs?v=b1eb00c63a8c",
     "./readiness.mjs": "./readiness.mjs?v=7faa9014afaf",
-    "./scholar-data.mjs": "./scholar-data.mjs?v=112c13b633ae",
-    "./scholar-ui.mjs": "./scholar-ui.mjs?v=08e3d9db159b",
+    "./scholar-data.mjs": "./scholar-data.mjs?v=20972b138f18",
+    "./scholar-ui.mjs": "./scholar-ui.mjs?v=88e6a54bb5d7",
     "./scholar.mjs": "./scholar.mjs?v=846d167abf9a",
     "./screens-exam.mjs": "./screens-exam.mjs?v=bf42c534044c",
     "./screens-flags.mjs": "./screens-flags.mjs?v=4417ea27ab62",
     "./screens-glossary.mjs": "./screens-glossary.mjs?v=63079f4bdca6",
-    "./screens-review.mjs": "./screens-review.mjs?v=ae4dae0214df",
-    "./screens-scholar.mjs": "./screens-scholar.mjs?v=dc984889c6bd",
+    "./screens-review.mjs": "./screens-review.mjs?v=e809b51ee8b7",
+    "./screens-scholar.mjs": "./screens-scholar.mjs?v=a1270ed8f0d6",
     "./screens-setup.mjs": "./screens-setup.mjs?v=077a9a12a6d0",
-    "./screens.mjs": "./screens.mjs?v=8055fe24f68d",
+    "./screens.mjs": "./screens.mjs?v=7e1baf9ff833",
     "./session.mjs": "./session.mjs?v=d2f19d0b3807",
     "./settings.mjs": "./settings.mjs?v=f0cafc4105e0",
     "./setup-ui.mjs": "./setup-ui.mjs?v=687684beb62d",
@@ -84,12 +85,12 @@ apply();media.addEventListener('change',()=>{if(choice==='auto')apply();});})();
 <link rel="preload" href="./font-display-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./font-display-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./font-body-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./styles.css?v=c6f173304649">
+<link rel="stylesheet" href="./styles.css?v=1a3915ec3d62">
 </head>
 <body>
 <a class="skip" href="#main">Skip to study content</a>
 <header id="app-header">
-<a href="#home" id="home" aria-label="SOFOS home">
+<a href="#welcome" id="home" aria-label="SOFOS home">
 <span class="mark" id="mark"><svg class="mark-el-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M96 0 H416 C469.0193 0 512 42.9807 512 96 V416 C512 469.0193 469.0193 512 416 512 H96 C42.9807 512 0 469.0193 0 416 V96 C0 42.9807 42.9807 0 96 0 Z" fill="#FFFFFF"></path><path d="M96 0 H416 C469.0193 0 512 42.9807 512 96 V416 C512 469.0193 469.0193 512 416 512 H96 C42.9807 512 0 469.0193 0 416 V96 C0 42.9807 42.9807 0 96 0 Z" fill="none" stroke="#C9D2DD" stroke-width="12"></path><g transform="translate(256 256) scale(1.13) translate(-256 -256)"><g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M 243.67 95.01 L 145.53 303.09 L 128.51 350.90 L 132.13 352.61 L 158.19 309.06 L 256.33 100.99 Z"></path><path d="M 255.67 100.99 L 353.81 309.06 L 379.87 352.61 L 383.49 350.90 L 366.47 303.09 L 268.33 95.01 Z"></path><circle cx="256" cy="94" r="16"></circle><rect x="250" y="64" width="12" height="18" rx="3"></rect></g><g fill="none" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round" data-key="1"><path d="M 271.78 126.36 A 36 36 0 0 1 240.22 126.36" stroke-width="20.0"></path></g><g fill="#00539F"><path d="M 243.67 95.01 L 145.53 303.09 L 128.51 350.90 L 132.13 352.61 L 158.19 309.06 L 256.33 100.99 Z"></path><path d="M 255.67 100.99 L 353.81 309.06 L 379.87 352.61 L 383.49 350.90 L 366.47 303.09 L 268.33 95.01 Z"></path><circle cx="256" cy="94" r="16"></circle><rect x="250" y="64" width="12" height="18" rx="3"></rect></g><g fill="none" stroke="#00539F" stroke-linejoin="round" stroke-linecap="round"><path d="M 271.78 126.36 A 36 36 0 0 1 240.22 126.36" stroke-width="12"></path></g><path transform="translate(256 256) scale(0.42463 -0.42463) translate(-219 -225.5)" d="M47 340Q47 400 99.0 430.5Q151 461 216 461Q239 461 263.5 457.5Q288 454 315.0 446.0Q342 438 359.0 420.5Q376 403 376 378Q376 362 366.5 351.5Q357 341 341 341Q322 341 308.5 356.0Q295 371 288.5 389.0Q282 407 264.5 422.0Q247 437 221 437Q179 437 159.0 408.5Q139 380 139 337Q139 305 156.5 278.5Q174 252 205 252Q225 252 249.5 264.0Q274 276 285 276Q299 276 308.5 266.5Q318 257 318 243Q318 228 308.5 219.0Q299 210 284 210Q272 210 249.0 219.0Q226 228 213 228Q177 228 154.5 202.0Q132 176 132 139Q132 88 162.0 57.0Q192 26 243 26Q333 26 373 119L398 108Q355 -10 210 -10Q143 -10 91.5 24.5Q40 59 40 123Q40 169 75.5 201.5Q111 234 158 241V243Q116 247 81.5 273.5Q47 300 47 340Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="56.5" stroke-linejoin="round"></path><path transform="translate(256 256) scale(0.42463 -0.42463) translate(-219 -225.5)" d="M47 340Q47 400 99.0 430.5Q151 461 216 461Q239 461 263.5 457.5Q288 454 315.0 446.0Q342 438 359.0 420.5Q376 403 376 378Q376 362 366.5 351.5Q357 341 341 341Q322 341 308.5 356.0Q295 371 288.5 389.0Q282 407 264.5 422.0Q247 437 221 437Q179 437 159.0 408.5Q139 380 139 337Q139 305 156.5 278.5Q174 252 205 252Q225 252 249.5 264.0Q274 276 285 276Q299 276 308.5 266.5Q318 257 318 243Q318 228 308.5 219.0Q299 210 284 210Q272 210 249.0 219.0Q226 228 213 228Q177 228 154.5 202.0Q132 176 132 139Q132 88 162.0 57.0Q192 26 243 26Q333 26 373 119L398 108Q355 -10 210 -10Q143 -10 91.5 24.5Q40 59 40 123Q40 169 75.5 201.5Q111 234 158 241V243Q116 247 81.5 273.5Q47 300 47 340Z" fill="#00308F" stroke="#00308F" stroke-width="18.8" stroke-linejoin="round"></path></g></svg><svg class="mark-el-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M96 0 H416 C469.0193 0 512 42.9807 512 96 V416 C512 469.0193 469.0193 512 416 512 H96 C42.9807 512 0 469.0193 0 416 V96 C0 42.9807 42.9807 0 96 0 Z" fill="#00308F"></path><g transform="translate(256 256) scale(1.13) translate(-256 -256)"><g fill="#00308F" stroke="#00308F" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M 243.67 95.01 L 145.53 303.09 L 128.51 350.90 L 132.13 352.61 L 158.19 309.06 L 256.33 100.99 Z"></path><path d="M 255.67 100.99 L 353.81 309.06 L 379.87 352.61 L 383.49 350.90 L 366.47 303.09 L 268.33 95.01 Z"></path><circle cx="256" cy="94" r="16"></circle><rect x="250" y="64" width="12" height="18" rx="3"></rect></g><g fill="none" stroke="#00308F" stroke-linejoin="round" stroke-linecap="round" data-key="1"><path d="M 271.78 126.36 A 36 36 0 0 1 240.22 126.36" stroke-width="20.0"></path></g><g fill="#FFCD00"><path d="M 243.67 95.01 L 145.53 303.09 L 128.51 350.90 L 132.13 352.61 L 158.19 309.06 L 256.33 100.99 Z"></path><path d="M 255.67 100.99 L 353.81 309.06 L 379.87 352.61 L 383.49 350.90 L 366.47 303.09 L 268.33 95.01 Z"></path><circle cx="256" cy="94" r="16"></circle><rect x="250" y="64" width="12" height="18" rx="3"></rect></g><g fill="none" stroke="#FFCD00" stroke-linejoin="round" stroke-linecap="round"><path d="M 271.78 126.36 A 36 36 0 0 1 240.22 126.36" stroke-width="12"></path></g><path transform="translate(256 256) scale(0.42463 -0.42463) translate(-219 -225.5)" d="M47 340Q47 400 99.0 430.5Q151 461 216 461Q239 461 263.5 457.5Q288 454 315.0 446.0Q342 438 359.0 420.5Q376 403 376 378Q376 362 366.5 351.5Q357 341 341 341Q322 341 308.5 356.0Q295 371 288.5 389.0Q282 407 264.5 422.0Q247 437 221 437Q179 437 159.0 408.5Q139 380 139 337Q139 305 156.5 278.5Q174 252 205 252Q225 252 249.5 264.0Q274 276 285 276Q299 276 308.5 266.5Q318 257 318 243Q318 228 308.5 219.0Q299 210 284 210Q272 210 249.0 219.0Q226 228 213 228Q177 228 154.5 202.0Q132 176 132 139Q132 88 162.0 57.0Q192 26 243 26Q333 26 373 119L398 108Q355 -10 210 -10Q143 -10 91.5 24.5Q40 59 40 123Q40 169 75.5 201.5Q111 234 158 241V243Q116 247 81.5 273.5Q47 300 47 340Z" fill="#00308F" stroke="#00308F" stroke-width="56.5" stroke-linejoin="round"></path><path transform="translate(256 256) scale(0.42463 -0.42463) translate(-219 -225.5)" d="M47 340Q47 400 99.0 430.5Q151 461 216 461Q239 461 263.5 457.5Q288 454 315.0 446.0Q342 438 359.0 420.5Q376 403 376 378Q376 362 366.5 351.5Q357 341 341 341Q322 341 308.5 356.0Q295 371 288.5 389.0Q282 407 264.5 422.0Q247 437 221 437Q179 437 159.0 408.5Q139 380 139 337Q139 305 156.5 278.5Q174 252 205 252Q225 252 249.5 264.0Q274 276 285 276Q299 276 308.5 266.5Q318 257 318 243Q318 228 308.5 219.0Q299 210 284 210Q272 210 249.0 219.0Q226 228 213 228Q177 228 154.5 202.0Q132 176 132 139Q132 88 162.0 57.0Q192 26 243 26Q333 26 373 119L398 108Q355 -10 210 -10Q143 -10 91.5 24.5Q40 59 40 123Q40 169 75.5 201.5Q111 234 158 241V243Q116 247 81.5 273.5Q47 300 47 340Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="18.8" stroke-linejoin="round"></path></g></svg><svg class="mark-hc" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path class="mark-tile" d="M96 0 H416 C469.0193 0 512 42.9807 512 96 V416 C512 469.0193 469.0193 512 416 512 H96 C42.9807 512 0 469.0193 0 416 V96 C0 42.9807 42.9807 0 96 0 Z"/><path class="mark-ring" d="M96 0 H416 C469.0193 0 512 42.9807 512 96 V416 C512 469.0193 469.0193 512 416 512 H96 C42.9807 512 0 469.0193 0 416 V96 C0 42.9807 42.9807 0 96 0 Z"/><g transform="translate(256.0 256.0) scale(1.6151) translate(-256.00 -256.00)"><path class="mark-eps" transform="translate(256 256) scale(0.42463 -0.42463) translate(-219 -225.5)" d="M47 340Q47 400 99.0 430.5Q151 461 216 461Q239 461 263.5 457.5Q288 454 315.0 446.0Q342 438 359.0 420.5Q376 403 376 378Q376 362 366.5 351.5Q357 341 341 341Q322 341 308.5 356.0Q295 371 288.5 389.0Q282 407 264.5 422.0Q247 437 221 437Q179 437 159.0 408.5Q139 380 139 337Q139 305 156.5 278.5Q174 252 205 252Q225 252 249.5 264.0Q274 276 285 276Q299 276 308.5 266.5Q318 257 318 243Q318 228 308.5 219.0Q299 210 284 210Q272 210 249.0 219.0Q226 228 213 228Q177 228 154.5 202.0Q132 176 132 139Q132 88 162.0 57.0Q192 26 243 26Q333 26 373 119L398 108Q355 -10 210 -10Q143 -10 91.5 24.5Q40 59 40 123Q40 169 75.5 201.5Q111 234 158 241V243Q116 247 81.5 273.5Q47 300 47 340Z" stroke-width="18.8" stroke-linejoin="round"/></g></svg></span>
 <strong>SOFOS</strong>
 </a>
@@ -98,7 +99,6 @@ apply();media.addEventListener('change',()=>{if(choice==='auto')apply();});})();
 <button type="button" data-screen-link="mode">Mode</button>
 <button type="button" data-screen-link="quiz">Study</button>
 <button type="button" data-screen-link="results">Results</button>
-<button type="button" id="context-link" class="context-link" hidden></button>
 </nav>
 <button id="tools-toggle" class="tools-toggle" type="button" aria-controls="tools-panel" aria-expanded="false" aria-label="Settings menu">
 <svg class="gear" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.4 7.4 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 2.6-1.5l2.4 1 2-3.4Z"/></svg>
@@ -126,7 +126,7 @@ apply();media.addEventListener('change',()=>{if(choice==='auto')apply();});})();
 <p id="answer-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
 <p id="storage-notice" class="status" role="status"></p>
 <footer>
-<span id="app-version">Sofos · v1.1.1 · 1 Dec 2026</span>
+<span id="app-version">Sofos · v1.3 · 1 Dec 2026</span>
 <p class="disclaimer">Sofos holds original questions; no real exam content. Not affiliated with or endorsed by CompTIA; no CompTIA logo.</p>
 </footer>
 <dialog id="dialog" aria-labelledby="dialog-title"></dialog>

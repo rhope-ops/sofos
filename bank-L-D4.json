@@ -11,6 +11,7 @@
     "setting": "neutral",
     "stem": "Which security process decides whether to grant or deny specific requests to obtain and use processing services?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary, term \"access control\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -51,6 +52,7 @@
     "setting": "neutral",
     "stem": "Which two hardening actions directly eliminate means of attack on a new Linux server? (Choose two.)",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary, term \"hardening\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -101,6 +103,7 @@
     "setting": "neutral",
     "stem": "Which security model executes an application inside a controlled environment that limits the operations it can perform?",
     "enemies": [],
+    "ref_label": "NIST SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling for Desktops and Laptops — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -146,6 +149,7 @@
     "enemies": [
       "L04006"
     ],
+    "ref_label": "RFC 4949, Internet Security Glossary, Version 2 — Definition of \"honey pot\"",
     "answers": [
       {
         "id": "A",
@@ -193,6 +197,7 @@
       "L04005",
       "L04007"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control SC-26 Decoys, discussion",
     "answers": [
       {
         "id": "A",
@@ -238,6 +243,7 @@
     "enemies": [
       "L04006"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control SC-26 Decoys, discussion",
     "answers": [
       {
         "id": "A",
@@ -283,6 +289,7 @@
     "setting": "neutral",
     "stem": "Which deception artifact is a document placed on a share to mislead an intruder while enabling access monitoring?",
     "enemies": [],
+    "ref_label": "MITRE D3FEND — D3-DF Decoy File",
     "answers": [
       {
         "id": "A",
@@ -323,6 +330,7 @@
     "setting": "neutral",
     "stem": "Which deception control consists of fabricated canary credentials planted to mislead an adversary?",
     "enemies": [],
+    "ref_label": "NIST SP 800-160 Vol. 2 Rev. 1, Developing Cyber-Resilient Systems — Appendix D, cyber resiliency approaches table: Deception, Disinformation examples",
     "answers": [
       {
         "id": "A",
@@ -363,6 +371,7 @@
     "setting": "neutral",
     "stem": "Which administrative platform centrally manages smartphones, tablets, and laptops across an enterprise?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary, term \"mobile device management\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -403,6 +412,7 @@
     "setting": "neutral",
     "stem": "Which control maintains a catalog of software and components explicitly authorized to run on corporate endpoints?",
     "enemies": [],
+    "ref_label": "NIST SP 800-167, Guide to Application Whitelisting — Abstract",
     "answers": [
       {
         "id": "A",
@@ -443,6 +453,7 @@
     "setting": "neutral",
     "stem": "Which control records hosts or programs previously linked to malicious activity so they can be denied?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary, term \"blacklist\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -485,6 +496,7 @@
     "enemies": [
       "L04016"
     ],
+    "ref_label": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS) — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -532,6 +544,7 @@
       "L04015",
       "T40019"
     ],
+    "ref_label": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS) — Executive Summary",
     "left": [
       {
         "id": "P1",
@@ -592,6 +605,7 @@
     "setting": "neutral",
     "stem": "Which IDPS type watches the characteristics of an individual endpoint and the events occurring inside it?",
     "enemies": [],
+    "ref_label": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS) — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -635,6 +649,7 @@
     "setting": "neutral",
     "stem": "Which IDPS type inspects radio-transmitted frames specifically for suspicious activity involving 802.11 protocols themselves?",
     "enemies": [],
+    "ref_label": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS) — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -678,6 +693,7 @@
       "L04020",
       "T40002"
     ],
+    "ref_label": "SP 800-41 Rev. 1 — Section 4 (before 4.5 Summary of Recommendations), policies based on network activity",
     "answers": [
       {
         "id": "A",
@@ -727,6 +743,7 @@
     "enemies": [
       "L04019"
     ],
+    "ref_label": "Microsoft Learn, Rate limiting for Azure Web Application Firewall on Azure Application Gateway — Introduction",
     "answers": [
       {
         "id": "A",
@@ -770,6 +787,7 @@
     "setting": "neutral",
     "stem": "Which specialized appliance sits directly in front of an HTTP server to inspect requests and detect layer-7 exploits?",
     "enemies": [],
+    "ref_label": "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy — Section 2.1.9 Web Application Firewalls",
     "answers": [
       {
         "id": "A",
@@ -816,6 +834,7 @@
     "enemies": [
       "L04260"
     ],
+    "ref_label": "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy — Section 2.1.8 Unified Threat Management (UTM)",
     "answers": [
       {
         "id": "A",
@@ -861,6 +880,7 @@
     "enemies": [
       "T40020"
     ],
+    "ref_label": "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy — Sections 2.1.1 Packet Filtering and 2.1.3 Application Firewalls",
     "answers": [
       {
         "id": "A",
@@ -907,6 +927,7 @@
     "enemies": [
       "L04085"
     ],
+    "ref_label": "NIST CSRC Glossary, term \"data loss prevention\" — Definitions",
     "slots": [
       {
         "id": "S1",
@@ -970,6 +991,7 @@
     "setting": "neutral",
     "stem": "A remote workforce carries corporate laptops between branch offices, home routers, and hotel Wi-Fi. Which capability enforces category-based website restrictions on those managed devices regardless of location?",
     "enemies": [],
+    "ref_label": "Microsoft Learn — Web Content Filtering in Defender for Endpoint — Overview",
     "answers": [
       {
         "id": "A",
@@ -1010,6 +1032,7 @@
     "setting": "neutral",
     "stem": "Which intermediary component sits between a client and a server to mediate communication and related services?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary, term \"proxy\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -1054,6 +1077,7 @@
     "setting": "neutral",
     "stem": "A SOC lead wants a workstation security capability that delivers near real-time, actionable alerts for advanced attacks. Which capability directly matches this requirement?",
     "enemies": [],
+    "ref_label": "Microsoft Learn, Overview of endpoint detection and response capabilities (Microsoft Defender for Endpoint) — Introduction",
     "answers": [
       {
         "id": "A",
@@ -1097,6 +1121,7 @@
     "setting": "neutral",
     "stem": "A security architect evaluates an extended detection and response platform for a hybrid enterprise. Which set of operational domains does an XDR platform natively coordinate detection, prevention, investigation, and response across?",
     "enemies": [],
+    "ref_label": "Microsoft Learn, What is Microsoft Defender XDR? — Introduction",
     "answers": [
       {
         "id": "A",
@@ -1147,6 +1172,7 @@
       "L04084",
       "T40004"
     ],
+    "ref_label": "NIST SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling for Desktops and Laptops — Section 3.4.1 Antivirus Software",
     "answers": [
       {
         "id": "A",
@@ -1193,6 +1219,7 @@
       "L04031",
       "L04084"
     ],
+    "ref_label": "NIST CSRC Glossary, term \"antivirus software\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -1236,6 +1263,7 @@
     "setting": "neutral",
     "stem": "Which access mechanism lets a guest device attach voluntarily while restricting broader connectivity until specified requirements are met?",
     "enemies": [],
+    "ref_label": "RFC 8952, Captive Portal Architecture — Section 1 Introduction",
     "answers": [
       {
         "id": "A",
@@ -1282,6 +1310,7 @@
       "L04035",
       "T40005"
     ],
+    "ref_label": "SP 800-97 — Body text, recommendation on IEEE 802.1X instead of pre-shared keys",
     "answers": [
       {
         "id": "A",
@@ -1328,6 +1357,7 @@
     "enemies": [
       "L04034"
     ],
+    "ref_label": "RFC 3580, IEEE 802.1X Remote Authentication Dial In User Service (RADIUS) Usage Guidelines — Section 1 Introduction",
     "answers": [
       {
         "id": "A",
@@ -1374,6 +1404,7 @@
       "L04261",
       "T40006"
     ],
+    "ref_label": "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy — Section 2.1.7 Network Access Control",
     "answers": [
       {
         "id": "A",
@@ -1420,6 +1451,7 @@
     "setting": "neutral",
     "stem": "Which repository security capability inspects full Git commit history across every branch to locate hardcoded credentials?",
     "enemies": [],
+    "ref_label": "GitHub Docs — Secret Scanning — How secret scanning protects your code",
     "answers": [
       {
         "id": "A",
@@ -1460,6 +1492,7 @@
     "setting": "neutral",
     "stem": "A web application adds the Secure attribute to its session cookie header. How does a compliant browser change its handling of that cookie?",
     "enemies": [],
+    "ref_label": "RFC 6265, HTTP State Management Mechanism — Section 4.1.2.5 The Secure Attribute",
     "answers": [
       {
         "id": "A",
@@ -1503,6 +1536,7 @@
     "setting": "neutral",
     "stem": "A development team integrates static analysis into its pre-release build pipeline. What primary purpose does this technique serve?",
     "enemies": [],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control SA-11 Developer Testing and Evaluation, enhancement (1) Static Code Analysis, discussion",
     "answers": [
       {
         "id": "A",
@@ -1548,6 +1582,7 @@
       "alt": "dig +short TXT output for example.com showing v=spf1 -all and for _dmarc.example.com showing v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s.",
       "text": "$ dig +short TXT example.com\n\"v=spf1 -all\"\n$ dig +short TXT _dmarc.example.com\n\"v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s\""
     },
+    "ref_label": "RFC 7489, Domain-based Message Authentication, Reporting, and Conformance (DMARC) — Abstract",
     "answers": [
       {
         "id": "A",
@@ -1594,6 +1629,7 @@
     "setting": "neutral",
     "stem": "An email administrator wants to publish a DNS record that explicitly lists which outbound mail hosts are permitted to send using the corporate domain name. Which standard provides this capability?",
     "enemies": [],
+    "ref_label": "RFC 7208, Sender Policy Framework (SPF) for Authorizing Use of Domains in Email, Version 1 — Abstract",
     "answers": [
       {
         "id": "A",
@@ -1640,6 +1676,7 @@
     "setting": "neutral",
     "stem": "Which email authentication standard allows a domain owner to attach a cryptographic signature that associates the domain with a message and claims responsibility for it?",
     "enemies": [],
+    "ref_label": "RFC 6376, DomainKeys Identified Mail (DKIM) Signatures — Abstract",
     "answers": [
       {
         "id": "A",
@@ -1687,6 +1724,7 @@
     "setting": "neutral",
     "stem": "Which email specification enables mail clients to display verified brand logos next to properly authenticated messages?",
     "enemies": [],
+    "ref_label": "draft-brand-indicators-for-message-identification — Abstract",
     "answers": [
       {
         "id": "A",
@@ -1730,6 +1768,7 @@
     "setting": "neutral",
     "stem": "Which Windows Server feature provides centralized management and configuration of operating systems, applications, and account settings?",
     "enemies": [],
+    "ref_label": "Microsoft Learn, Group Policy overview for Windows Server — What is a Group Policy",
     "answers": [
       {
         "id": "A",
@@ -1773,6 +1812,7 @@
     "setting": "neutral",
     "stem": "Which MAC kernel technology strengthens process control and container isolation?",
     "enemies": [],
+    "ref_label": "NIST SP 800-190, Application Container Security Guide — Section 4.4 (container countermeasures)",
     "answers": [
       {
         "id": "A",
@@ -1813,6 +1853,7 @@
     "setting": "neutral",
     "stem": "Which discipline manages hardware, software, services, and digital records across their entire operational life cycles?",
     "enemies": [],
+    "ref_label": "NIST CSWP 29, The NIST Cybersecurity Framework (CSF) 2.0 — CSF Core, IDENTIFY (ID), Asset Management (ID.AM)",
     "answers": [
       {
         "id": "A",
@@ -1859,6 +1900,7 @@
     "enemies": [
       "T40008"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control SA-4 Acquisition Process",
     "answers": [
       {
         "id": "A",
@@ -1906,6 +1948,7 @@
       "L04053",
       "T40009"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control CM-8 System Component Inventory",
     "answers": [
       {
         "id": "A",
@@ -1961,6 +2004,7 @@
       "L04052",
       "T40023"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control PE-20 Asset Monitoring and Tracking, discussion",
     "answers": [
       {
         "id": "A",
@@ -2008,6 +2052,7 @@
     "enemies": [
       "L04307"
     ],
+    "ref_label": "NIST CSRC Glossary, term \"sanitization\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -2050,6 +2095,7 @@
     "enemies": [
       "L04075"
     ],
+    "ref_label": "NIST CSRC Glossary, term \"vulnerability scanning\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -2093,6 +2139,7 @@
     "setting": "neutral",
     "stem": "Which integrated tool suite enables end-to-end planning, deploying, managing, and monitoring of an address infrastructure?",
     "enemies": [],
+    "ref_label": "Microsoft Learn, IP Address Management (IPAM) in Windows Server — Introduction",
     "answers": [
       {
         "id": "A",
@@ -2133,6 +2180,7 @@
     "setting": "neutral",
     "stem": "Which capability provides continuous visibility into the security state of cloud assets and workloads?",
     "enemies": [],
+    "ref_label": "Microsoft Learn, What is Cloud Security Posture Management (CSPM) (Microsoft Defender for Cloud) — What is Cloud Security Posture Management (CSPM)",
     "answers": [
       {
         "id": "A",
@@ -2178,6 +2226,7 @@
       "L04062",
       "T40011"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control SA-11 Developer Testing and Evaluation, enhancement (4) Manual Code Reviews, discussion",
     "answers": [
       {
         "id": "A",
@@ -2226,6 +2275,7 @@
       "L04061",
       "L04062"
     ],
+    "ref_label": "SP 800-115 — Passage on application security testing and examination",
     "answers": [
       {
         "id": "A",
@@ -2275,6 +2325,7 @@
       "L04062",
       "T40012"
     ],
+    "ref_label": "SP 800-115 — Passage on application security testing and examination",
     "answers": [
       {
         "id": "A",
@@ -2323,6 +2374,7 @@
       "L04061",
       "T40024"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control SA-11 Developer Testing and Evaluation, enhancement (4) Manual Code Reviews, discussion",
     "answers": [
       {
         "id": "A",
@@ -2367,6 +2419,7 @@
       "L04065",
       "T40014"
     ],
+    "ref_label": "Common Vulnerability Scoring System v3.1: Specification Document — Section 5 Qualitative Severity Rating Scale, Table 14",
     "answers": [
       {
         "id": "A",
@@ -2414,6 +2467,7 @@
       "L04063",
       "L04065"
     ],
+    "ref_label": "NIST CSRC Glossary, term \"common vulnerability scoring system\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -2458,6 +2512,7 @@
       "L04064",
       "T40013"
     ],
+    "ref_label": "Common Vulnerability Scoring System v3.1: Specification Document — Section 1 Introduction",
     "answers": [
       {
         "id": "A",
@@ -2511,6 +2566,7 @@
     "enemies": [
       "L04267"
     ],
+    "ref_label": "NIST CSRC Glossary, term \"remediation\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -2554,6 +2610,7 @@
     "setting": "neutral",
     "stem": "Which program compensates external individuals for reporting software errors or flaws that could permit security exploitation?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary, term \"bug bounty\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -2597,6 +2654,7 @@
       "L04072",
       "T40016"
     ],
+    "ref_label": "NIST SP 800-216, Recommendations for Federal Vulnerability Disclosure Guidelines — Section 3.2.1 (vulnerability report acceptance policy)",
     "answers": [
       {
         "id": "A",
@@ -2643,6 +2701,7 @@
     "enemies": [
       "L04071"
     ],
+    "ref_label": "OWASP Cheat Sheet Series, Vulnerability Disclosure Cheat Sheet — Responsible or Coordinated Disclosure",
     "answers": [
       {
         "id": "A",
@@ -2686,6 +2745,7 @@
     "setting": "neutral",
     "stem": "What condition triggers system-generated security alerts to designated personnel or roles?",
     "enemies": [],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control SI-4 System Monitoring, enhancement (5) System-Generated Alerts",
     "answers": [
       {
         "id": "A",
@@ -2731,6 +2791,7 @@
     "enemies": [
       "L04056"
     ],
+    "ref_label": "NIST CSRC Glossary, term \"vulnerability scanning\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -2773,6 +2834,7 @@
     "enemies": [
       "L04077"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management — Section 3.2 Functions",
     "answers": [
       {
         "id": "A",
@@ -2816,6 +2878,7 @@
       "L04076",
       "T40026"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management — Section 3.2 Functions",
     "answers": [
       {
         "id": "A",
@@ -2862,6 +2925,7 @@
     "enemies": [
       "L04270"
     ],
+    "ref_label": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS) — Section 2.2 Key Functions of IDPS Technologies",
     "answers": [
       {
         "id": "A",
@@ -2909,6 +2973,7 @@
       "L51001",
       "L55013"
     ],
+    "ref_label": "CIS Benchmarks list page — Page intro",
     "answers": [
       {
         "id": "A",
@@ -2951,6 +3016,7 @@
     "enemies": [
       "L51004"
     ],
+    "ref_label": "NIST SP 800-70 Rev. 4, National Checklist Program for IT Products: Guidelines for Checklist Users and Developers — Section 2.1 Security Configuration Checklists",
     "answers": [
       {
         "id": "A",
@@ -2993,6 +3059,7 @@
     "enemies": [
       "T40027"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management — Section 3.4 Security Information and Event Management Software",
     "answers": [
       {
         "id": "A",
@@ -3036,6 +3103,7 @@
     "setting": "neutral",
     "stem": "Which application gathers security records from multiple components and presents actionable findings through a single interface?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary, term \"security information and event management tool\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -3079,6 +3147,7 @@
       "L04031",
       "L04032"
     ],
+    "ref_label": "NIST CSRC Glossary, term \"antivirus software\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -3124,6 +3193,7 @@
     "enemies": [
       "L04026"
     ],
+    "ref_label": "NIST CSRC Glossary, term \"data loss prevention\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -3167,6 +3237,7 @@
     "setting": "neutral",
     "stem": "Beyond listing reachable hosts and services, what distinguishes a vulnerability scanner from a basic port probe?",
     "enemies": [],
+    "ref_label": "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment — Section 4.3 Vulnerability Scanning",
     "answers": [
       {
         "id": "A",
@@ -3209,6 +3280,7 @@
     "enemies": [
       "T40028"
     ],
+    "ref_label": "Microsoft Learn — Sentinel Playbooks — Overview",
     "answers": [
       {
         "id": "A",
@@ -3254,6 +3326,7 @@
     "setting": "neutral",
     "stem": "Which software reassembles communication streams from individual packets and decodes traffic across multiple network standards?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary, term \"protocol analyzer\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -3298,6 +3371,7 @@
     "setting": "neutral",
     "stem": "How does NetFlow version 9 provide flexible, extensible visibility into traffic traversing routers and switches?",
     "enemies": [],
+    "ref_label": "RFC 3954, Cisco Systems NetFlow Services Export Version 9 — Abstract",
     "answers": [
       {
         "id": "A",
@@ -3341,6 +3415,7 @@
     "setting": "neutral",
     "stem": "Which management protocol conveys device management details between managers and agents?",
     "enemies": [],
+    "ref_label": "RFC 3410, Introduction and Applicability Statements for Internet-Standard Management Framework — Section 2.1 Basic Structure and Components",
     "answers": [
       {
         "id": "A",
@@ -3384,6 +3459,7 @@
     "setting": "neutral",
     "stem": "Which specification suite standardizes the format and naming used to communicate software flaw and configuration details to machines and humans?",
     "enemies": [],
+    "ref_label": "NIST SP 800-126 Rev. 3, The Technical Specification for the Security Content Automation Protocol (SCAP): SCAP Version 1.3 — Abstract",
     "answers": [
       {
         "id": "A",
@@ -3424,6 +3500,7 @@
     "setting": "neutral",
     "stem": "How does event-driven alerting support continuous oversight during inappropriate or anomalous activity?",
     "enemies": [],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control SI-4 System Monitoring, enhancement (12) Automated Organization-Generated Alerts",
     "answers": [
       {
         "id": "A",
@@ -3469,6 +3546,7 @@
     "enemies": [
       "L04272"
     ],
+    "ref_label": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS) — Section 4.2.2 Network Architectures and Sensor Locations",
     "answers": [
       {
         "id": "A",
@@ -3514,6 +3592,7 @@
     "enemies": [
       "L04227"
     ],
+    "ref_label": "NIST SP 800-137, Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations — Section 2.1 Organization-Wide View of ISCM",
     "answers": [
       {
         "id": "A",
@@ -3557,6 +3636,7 @@
     "setting": "neutral",
     "stem": "What does RFC 3411 define for the Simple Network Management Protocol?",
     "enemies": [],
+    "ref_label": "RFC 3411 — Title / Abstract",
     "answers": [
       {
         "id": "A",
@@ -3605,6 +3685,7 @@
       "L04308",
       "T40030"
     ],
+    "ref_label": "OWASP Authentication Cheat Sheet — Authentication and Error Messages",
     "answers": [
       {
         "id": "A",
@@ -3649,6 +3730,7 @@
     "setting": "neutral",
     "stem": "Which term describes the processes used to collect, validate, and verify information about a subject to establish assurance in a claimed identity?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary, term \"identity proofing\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -3691,6 +3773,7 @@
     "enemies": [
       "L04103"
     ],
+    "ref_label": "OpenID Connect Core 1.0 incorporating errata set 2 — Abstract",
     "answers": [
       {
         "id": "A",
@@ -3737,6 +3820,7 @@
       "L04102",
       "T40051"
     ],
+    "ref_label": "OpenID Connect Core 1.0 incorporating errata set 2 — Abstract",
     "answers": [
       {
         "id": "A",
@@ -3780,6 +3864,7 @@
     "setting": "neutral",
     "stem": "Which protocol uses XML-based request and response message formats to exchange security assertions about subjects?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary, term \"security assertion markup language\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -3820,6 +3905,7 @@
     "setting": "neutral",
     "stem": "Which Internet protocol accesses distributed directory services that follow X.500 data and service models?",
     "enemies": [],
+    "ref_label": "RFC 4510, Lightweight Directory Access Protocol (LDAP): Technical Specification Road Map — Abstract",
     "answers": [
       {
         "id": "A",
@@ -3864,6 +3950,7 @@
     "setting": "neutral",
     "stem": "A calendar integration at sync.example.org needs scoped access to a cloud mailbox API without receiving the account holder's login secret. Which specification is specifically designed to let a third-party application obtain limited access to an HTTP service?",
     "enemies": [],
+    "ref_label": "RFC 6749, The OAuth 2.0 Authorization Framework — Abstract",
     "answers": [
       {
         "id": "A",
@@ -3911,6 +3998,7 @@
     "setting": "neutral",
     "stem": "Under the NIST CSRC Glossary, which term refers to an individual or a process authorized to access an information system?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary, term \"user\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -3951,6 +4039,7 @@
     "setting": "neutral",
     "stem": "Which built-in Microsoft Entra ID role can manage all aspects of the tenant directory and connected Microsoft cloud services?",
     "enemies": [],
+    "ref_label": "Microsoft Entra Built-in Roles — Global Administrator",
     "answers": [
       {
         "id": "A",
@@ -3991,6 +4080,7 @@
     "setting": "neutral",
     "stem": "Which default Windows account type is intended for managing the operating system on a single workstation or standalone server?",
     "enemies": [],
+    "ref_label": "Microsoft Learn — Default User Accounts — Local Administrator",
     "answers": [
       {
         "id": "A",
@@ -4035,6 +4125,7 @@
     "setting": "neutral",
     "stem": "Which Windows Server account type is created explicitly to provide a security context for background daemons?",
     "enemies": [],
+    "ref_label": "Microsoft Learn, Service accounts (Windows Server) — Introduction",
     "answers": [
       {
         "id": "A",
@@ -4082,6 +4173,7 @@
       "L04114",
       "T40032"
     ],
+    "ref_label": "SP 800-53 Rev. 5 — AC-2(2) Automated Temporary and Emergency Account Management, Discussion",
     "slots": [
       {
         "id": "1",
@@ -4169,6 +4261,7 @@
       "L04112",
       "L04114"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control AC-2 Account Management, discussion",
     "answers": [
       {
         "id": "A",
@@ -4215,6 +4308,7 @@
       "L04112",
       "L04113"
     ],
+    "ref_label": "Microsoft Learn, Manage emergency access accounts in Microsoft Entra ID — Introduction",
     "answers": [
       {
         "id": "A",
@@ -4260,6 +4354,7 @@
     "enemies": [
       "L04116"
     ],
+    "ref_label": "OWASP Cheat Sheet Series, Multifactor Authentication Cheat Sheet — Hardware OTP Tokens",
     "answers": [
       {
         "id": "A",
@@ -4305,6 +4400,7 @@
     "enemies": [
       "L04115"
     ],
+    "ref_label": "OWASP Cheat Sheet Series, Multifactor Authentication Cheat Sheet — Hardware OTP Tokens, Pros",
     "answers": [
       {
         "id": "A",
@@ -4351,6 +4447,7 @@
       "L04118",
       "T40034"
     ],
+    "ref_label": "OWASP Credential Stuffing Prevention Cheat Sheet — Multi-Factor Authentication",
     "answers": [
       {
         "id": "A",
@@ -4398,6 +4495,7 @@
       "L04117",
       "T40033"
     ],
+    "ref_label": "OWASP Cheat Sheet Series, Multifactor Authentication Cheat Sheet — Software OTP Tokens",
     "answers": [
       {
         "id": "A",
@@ -4445,6 +4543,7 @@
       "L04120",
       "T40035"
     ],
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.2.3 Use of Biometrics",
     "left": [
       {
         "id": "1",
@@ -4506,6 +4605,7 @@
     "enemies": [
       "L04119"
     ],
+    "ref_label": "NIST CSRC Glossary, term \"biometrics\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -4548,6 +4648,7 @@
     "enemies": [
       "L04122"
     ],
+    "ref_label": "RFC 4226, HOTP: An HMAC-Based One-Time Password Algorithm — Abstract",
     "answers": [
       {
         "id": "A",
@@ -4595,6 +4696,7 @@
     "enemies": [
       "L04121"
     ],
+    "ref_label": "RFC 4226, HOTP: An HMAC-Based One-Time Password Algorithm — Section 5.2 Description",
     "answers": [
       {
         "id": "A",
@@ -4640,6 +4742,7 @@
     "enemies": [
       "L04124"
     ],
+    "ref_label": "RFC 6238, TOTP: Time-Based One-Time Password Algorithm — Abstract",
     "answers": [
       {
         "id": "A",
@@ -4686,6 +4789,7 @@
       "L04123",
       "T40052"
     ],
+    "ref_label": "RFC 6238, TOTP: Time-Based One-Time Password Algorithm — Section 4.1 Notations",
     "answers": [
       {
         "id": "A",
@@ -4730,6 +4834,7 @@
     "setting": "neutral",
     "stem": "When an employee enrolls a new phone-based second factor, the portal prompts them to print and store backup strings for device loss. Which OWASP-recommended MFA fallback mechanism is being provisioned?",
     "enemies": [],
+    "ref_label": "OWASP Cheat Sheet Series, Multifactor Authentication Cheat Sheet — Resetting MFA",
     "answers": [
       {
         "id": "A",
@@ -4776,6 +4881,7 @@
     "enemies": [
       "L04259"
     ],
+    "ref_label": "NISTIR 7316, Assessment of Access Control Systems — Section 3.5 Rule-Based Access Control (RuBAC) and Limitations",
     "answers": [
       {
         "id": "A",
@@ -4816,6 +4922,7 @@
     "setting": "neutral",
     "stem": "Which authorization model binds permitted actions on resources to organizational job functions?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary, term \"role based access control\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -4856,6 +4963,7 @@
     "setting": "neutral",
     "stem": "In NISTIR 7316, which term describes formal access policy statements that enforce time-based restrictions on reaching resources?",
     "enemies": [],
+    "ref_label": "NISTIR 7316, Assessment of Access Control Systems — Section 2.2.2.3 Temporal constraints",
     "answers": [
       {
         "id": "A",
@@ -4899,6 +5007,7 @@
     "setting": "neutral",
     "stem": "Which authorization model places policy decisions exclusively under a central authority so individual object owners cannot alter access rights?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary, term \"mandatory access control\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -4939,6 +5048,7 @@
     "setting": "neutral",
     "stem": "Which authorization model allows an object's owner or another authorized delegate to determine who may use that object?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary, term \"discretionary access control\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -4986,6 +5096,7 @@
       "L04298",
       "L10004"
     ],
+    "ref_label": "NIST CSRC Glossary, term \"authentication\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -5031,6 +5142,7 @@
     "enemies": [
       "L10013"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5 — Control AC-3",
     "answers": [
       {
         "id": "A",
@@ -5077,6 +5189,7 @@
     "enemies": [
       "L10014"
     ],
+    "ref_label": "NIST CSRC Glossary — management controls",
     "answers": [
       {
         "id": "A",
@@ -5119,6 +5232,7 @@
     "enemies": [
       "T40054"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control AC-6 Least Privilege, enhancement (7) Review of User Privileges",
     "answers": [
       {
         "id": "A",
@@ -5165,6 +5279,7 @@
     "enemies": [
       "L04137"
     ],
+    "ref_label": "OWASP Cheat Sheet Series, Multifactor Authentication Cheat Sheet — Passkeys",
     "answers": [
       {
         "id": "A",
@@ -5217,6 +5332,7 @@
     "enemies": [
       "L04136"
     ],
+    "ref_label": "Microsoft Learn, Authentication methods in Microsoft Entra ID - passkeys (FIDO2) — Introduction",
     "answers": [
       {
         "id": "A",
@@ -5272,6 +5388,7 @@
       "L20080",
       "T40091"
     ],
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers",
     "slots": [
       {
         "id": "1",
@@ -5331,6 +5448,7 @@
       "L04138",
       "L20080"
     ],
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers",
     "answers": [
       {
         "id": "A",
@@ -5371,6 +5489,7 @@
     "setting": "neutral",
     "stem": "Which phishing-resistant FIDO2 credential type provides strong sign-in protection along with verifier impersonation resistance?",
     "enemies": [],
+    "ref_label": "Microsoft Entra Passwordless Authentication — Passkeys (FIDO2)",
     "answers": [
       {
         "id": "A",
@@ -5418,6 +5537,7 @@
       "L04142",
       "T40038"
     ],
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers, requirement 1",
     "answers": [
       {
         "id": "A",
@@ -5466,6 +5586,7 @@
       "L04141",
       "T40037"
     ],
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers, requirement 1",
     "left": [
       {
         "id": "1",
@@ -5528,6 +5649,7 @@
     "setting": "neutral",
     "stem": "An e-commerce site uses email addresses as login identifiers and sees automated account takeovers shortly after an external forum breach. Why is this login design especially vulnerable to credential stuffing according to OWASP?",
     "enemies": [],
+    "ref_label": "OWASP Credential Stuffing Prevention Cheat Sheet — Introduction",
     "answers": [
       {
         "id": "A",
@@ -5571,6 +5693,7 @@
     "setting": "neutral",
     "stem": "Which Windows policy setting determines how many days a secret can be used before the operating system requires a change?",
     "enemies": [],
+    "ref_label": "Microsoft Learn — Maximum Password Age — Overview",
     "answers": [
       {
         "id": "A",
@@ -5617,6 +5740,7 @@
     "enemies": [
       "T40041"
     ],
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers",
     "answers": [
       {
         "id": "A",
@@ -5668,6 +5792,7 @@
     "setting": "neutral",
     "stem": "Which cloud capability lets a consumer unilaterally allocate server time and network storage automatically on demand?",
     "enemies": [],
+    "ref_label": "NIST SP 800-145 — Essential Characteristics (On-demand self-service)",
     "answers": [
       {
         "id": "A",
@@ -5712,6 +5837,7 @@
     "setting": "neutral",
     "stem": "An engineering group separates the written specification of an application environment from the execution engine that enforces it. Which configuration approach does this describe?",
     "enemies": [],
+    "ref_label": "Microsoft Learn, Microsoft Desired State Configuration overview — Introduction",
     "answers": [
       {
         "id": "A",
@@ -5755,6 +5881,7 @@
     "setting": "neutral",
     "stem": "Which monitoring method compares profiles of normal behavior against observed events to spot significant deviations?",
     "enemies": [],
+    "ref_label": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS) — Section 2.3.2 Anomaly-Based Detection",
     "answers": [
       {
         "id": "A",
@@ -5797,6 +5924,7 @@
     "enemies": [
       "L04281"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide — Section 3.1.1 Preparing to Handle Incidents",
     "answers": [
       {
         "id": "A",
@@ -5842,6 +5970,7 @@
     "enemies": [
       "T40055"
     ],
+    "ref_label": "Microsoft Learn — Azure AI Foundry Responsible AI Overview — Mitigate",
     "answers": [
       {
         "id": "A",
@@ -5885,6 +6014,7 @@
     "setting": "neutral",
     "stem": "Which emerging computing paradigm refers to autonomous systems increasingly enabled by large language models?",
     "enemies": [],
+    "ref_label": "OWASP Agentic AI Threats and Mitigations — About",
     "answers": [
       {
         "id": "A",
@@ -5930,6 +6060,7 @@
     "enemies": [
       "T40056"
     ],
+    "ref_label": "Microsoft Learn — Microsoft Sentinel UEBA — Overview",
     "answers": [
       {
         "id": "A",
@@ -5973,6 +6104,7 @@
       "L04282",
       "T40043"
     ],
+    "ref_label": "AWS Systems Manager User Guide — Creating your own runbooks",
     "answers": [
       {
         "id": "A",
@@ -6016,6 +6148,7 @@
     "setting": "neutral",
     "stem": "Which automated workflow moves developer source code through stages such as building, functional testing, security scanning, packaging, and deployment?",
     "enemies": [],
+    "ref_label": "NIST SP 800-204C, Implementation of DevSecOps for a Microservices-based Application with Service Mesh — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -6061,6 +6194,7 @@
     "setting": "neutral",
     "stem": "In an IT plan readiness program, which activity informs staff of their plan duties and teaches the skills needed to perform those duties?",
     "enemies": [],
+    "ref_label": "NIST SP 800-84, Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities (September 2006) — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -6101,6 +6235,7 @@
     "setting": "neutral",
     "stem": "Which evaluation activity uses quantifiable metrics to verify that an IT system or component operates properly in an operational environment?",
     "enemies": [],
+    "ref_label": "NIST SP 800-84, Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities (September 2006) — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -6147,6 +6282,7 @@
     "enemies": [
       "L04166"
     ],
+    "ref_label": "NIST SP 800-84, Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities (September 2006) — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -6193,6 +6329,7 @@
       "L04165",
       "T40057"
     ],
+    "ref_label": "NIST SP 800-84, Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities (September 2006) — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -6237,6 +6374,7 @@
     "setting": "neutral",
     "stem": "Which operational guide supplies actionable steps or tasks for personnel to execute during specific incident scenarios?",
     "enemies": [],
+    "ref_label": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (April 2025) — Section 2.3, Incident Response Policies, Processes, and Procedures",
     "answers": [
       {
         "id": "A",
@@ -6283,6 +6421,7 @@
       "L30163",
       "L30164"
     ],
+    "ref_label": "NIST SP 800-84, Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities (September 2006) — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -6326,6 +6465,7 @@
     "setting": "neutral",
     "stem": "During a major network intrusion, one group is responsible for allocating emergency response funding and overseeing the broader incident response program. Under NIST SP 800-61 Revision 3, which role carries out these duties?",
     "enemies": [],
+    "ref_label": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (April 2025) — Section 2.2, Incident Response Roles and Responsibilities",
     "answers": [
       {
         "id": "A",
@@ -6370,6 +6510,7 @@
     "setting": "neutral",
     "stem": "An intrusion detection sensor alerts on an active SQL injection attempt targeting an organization's public web portal. Under NIST SP 800-61 Revision 2, which category describes this sign?",
     "enemies": [],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 3.2.2, Signs of an Incident",
     "answers": [
       {
         "id": "A",
@@ -6417,6 +6558,7 @@
     "setting": "neutral",
     "stem": "After spotting an active phishing campaign aimed at its workforce, a security team drafts and distributes a warning bulletin to company system owners. Which NIST SP 800-53 SI-5 activity does this represent?",
     "enemies": [],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations (September 2020, updated December 2020) — Control SI-5, Security Alerts, Advisories, and Directives",
     "answers": [
       {
         "id": "A",
@@ -6462,6 +6604,7 @@
     "setting": "neutral",
     "stem": "A vulnerability management team subscribes to ongoing security bulletins and emergency directives published by national cyber agencies and software vendors. Which NIST SP 800-53 SI-5 capability is the team implementing?",
     "enemies": [],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations (September 2020, updated December 2020) — Control SI-5, Security Alerts, Advisories, and Directives",
     "answers": [
       {
         "id": "A",
@@ -6508,6 +6651,7 @@
     "enemies": [
       "L04174"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations (September 2020, updated December 2020) — Control RA-10, Threat Hunting, Discussion",
     "answers": [
       {
         "id": "A",
@@ -6554,6 +6698,7 @@
       "L04173",
       "T40058"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations (September 2020, updated December 2020) — Control RA-10, Threat Hunting, Discussion",
     "answers": [
       {
         "id": "A",
@@ -6601,6 +6746,7 @@
     "enemies": [
       "L04176"
     ],
+    "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -6643,6 +6789,7 @@
     "enemies": [
       "L04175"
     ],
+    "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Section 1.4, Publication Structure",
     "steps": [
       {
         "id": "1",
@@ -6690,6 +6837,7 @@
     "enemies": [
       "L04285"
     ],
+    "ref_label": "NIST Computer Security Resource Center Glossary, term \"coc\" — Glossary entry",
     "answers": [
       {
         "id": "A",
@@ -6730,6 +6878,7 @@
     "setting": "neutral",
     "stem": "During civil litigation, opposing counsel serves a formal Rule 34 demand requiring a company to produce specific emails and database exports. Which legal process does this request initiate?",
     "enemies": [],
+    "ref_label": "Federal Rules of Civil Procedure, Rule 34 (U.S. Code 2023 edition, Title 28 Appendix) — Rule 34(a)",
     "answers": [
       {
         "id": "A",
@@ -6777,6 +6926,7 @@
       "L04286",
       "T40046"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (April 2025) — Section 3, Table 3, RS.AN-07",
     "answers": [
       {
         "id": "A",
@@ -6824,6 +6974,7 @@
     "enemies": [
       "L04183"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (April 2025) — Section 3, Table 3, RS.MI-01",
     "answers": [
       {
         "id": "A",
@@ -6873,6 +7024,7 @@
     "enemies": [
       "L04182"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 3.3.1, Choosing a Containment Strategy",
     "answers": [
       {
         "id": "A",
@@ -6916,6 +7068,7 @@
       "L04186",
       "L04187"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 3.3.4, Eradication and Recovery",
     "answers": [
       {
         "id": "A",
@@ -6967,6 +7120,7 @@
       "L04187",
       "T40059"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 3.3.4, Eradication and Recovery",
     "answers": [
       {
         "id": "A",
@@ -7013,6 +7167,7 @@
       "L04185",
       "L04186"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 3.3.4, Eradication and Recovery",
     "answers": [
       {
         "id": "A",
@@ -7058,6 +7213,7 @@
     "enemies": [
       "L10025"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (April 2025) — Section 3, Table 3, RS.CO-02",
     "answers": [
       {
         "id": "A",
@@ -7101,6 +7257,7 @@
     "setting": "neutral",
     "stem": "After confirming unauthorized disclosure of customer records, a company formally informs affected customers, employees, partners, and regulators. Which response activity does this represent?",
     "enemies": [],
+    "ref_label": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (April 2025) — Section 2.2, Incident Response Roles and Responsibilities",
     "answers": [
       {
         "id": "A",
@@ -7146,6 +7303,7 @@
     "enemies": [
       "L04289"
     ],
+    "ref_label": "Regulation (EU) 2016/679 (GDPR) — Article 33(1)",
     "answers": [
       {
         "id": "A",
@@ -7191,6 +7349,7 @@
     "enemies": [
       "L04290"
     ],
+    "ref_label": "45 CFR Part 164 Subpart D, Notification in the Case of Breach of Unsecured Protected Health Information (eCFR, 2026-11-16) — 45 CFR 164.404(b)",
     "answers": [
       {
         "id": "A",
@@ -7236,6 +7395,7 @@
     "setting": "neutral",
     "stem": "Under SEC final rule 33-11216, within what timeframe must a public registrant file an Item 1.05 Form 8-K after determining a cybersecurity incident is material?",
     "enemies": [],
+    "ref_label": "Cybersecurity Risk Management, Strategy, Governance, and Incident Disclosure, 88 FR 51896 (August 4, 2023) — Section I, summary of the final rules",
     "answers": [
       {
         "id": "A",
@@ -7282,6 +7442,7 @@
     "enemies": [
       "L04291"
     ],
+    "ref_label": "Public Law 117-103, Division Y (March 15, 2022) — Division Y, Sec. 103, new Sec. 2242(a)(1) of the Homeland Security Act",
     "answers": [
       {
         "id": "A",
@@ -7328,6 +7489,7 @@
       "L04199",
       "T40050"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management — Section 2 Continuous Improvement",
     "answers": [
       {
         "id": "A",
@@ -7373,6 +7535,7 @@
     "enemies": [
       "L04198"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -7420,6 +7583,7 @@
     "enemies": [
       "L04201"
     ],
+    "ref_label": "NIST Computer Security Resource Center Glossary, term \"root cause analysis\" — Glossary entry",
     "answers": [
       {
         "id": "A",
@@ -7462,6 +7626,7 @@
     "enemies": [
       "L04200"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (April 2025) — Section 3, Table 3, RS.AN-03",
     "answers": [
       {
         "id": "A",
@@ -7502,6 +7667,7 @@
     "setting": "neutral",
     "stem": "After resolving an intrusion, the response team compiles a formal follow-up report documenting timelines, actions, and artifacts. What dual value does NIST SP 800-61 Revision 2 attribute to this report?",
     "enemies": [],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -7546,6 +7712,7 @@
       "L55017",
       "T40092"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations (September 2020, updated December 2020) — Control PE-6, Monitoring Physical Access",
     "answers": [
       {
         "id": "A",
@@ -7593,6 +7760,7 @@
       "L55017",
       "T40080"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations (September 2020, updated December 2020) — Control PE-6, Monitoring Physical Access, Discussion",
     "answers": [
       {
         "id": "A",
@@ -7636,6 +7804,7 @@
     "setting": "neutral",
     "stem": "When an edge router denies packets under a configured ACL, what level of detail is it typically configured to record?",
     "enemies": [],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.1, Security Software",
     "answers": [
       {
         "id": "A",
@@ -7681,6 +7850,7 @@
     "enemies": [
       "L04294"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.2, Operating Systems",
     "answers": [
       {
         "id": "A",
@@ -7728,6 +7898,7 @@
     "enemies": [
       "L52011"
     ],
+    "ref_label": "NIST SP 800-92 — Section 2.1",
     "answers": [
       {
         "id": "A",
@@ -7768,6 +7939,7 @@
     "setting": "neutral",
     "stem": "A forensic team maps out primary sources of traffic evidence across an enterprise. Which three sources are listed in NIST SP 800-86 for this purpose?",
     "enemies": [],
+    "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Section 6.2, Network Traffic Data Sources",
     "answers": [
       {
         "id": "A",
@@ -7823,6 +7995,7 @@
     "enemies": [
       "L04312"
     ],
+    "ref_label": "NIST Computer Security Resource Center Glossary, term \"metadata\" — Glossary entry",
     "answers": [
       {
         "id": "A",
@@ -7866,6 +8039,7 @@
     "setting": "neutral",
     "stem": "Which two details does vulnerability management software typically record for each monitored host?",
     "enemies": [],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.1, Security Software",
     "answers": [
       {
         "id": "A",
@@ -7911,6 +8085,7 @@
     "enemies": [
       "T40081"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 5.2, Analyzing Log Data",
     "answers": [
       {
         "id": "A",
@@ -7954,6 +8129,7 @@
       "L04223",
       "T40067"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 3.2.3, Table 3-2, Network flows",
     "answers": [
       {
         "id": "A",
@@ -7996,6 +8172,7 @@
     "enemies": [
       "L04222"
     ],
+    "ref_label": "RFC 7011, Specification of the IP Flow Information Export (IPFIX) Protocol for the Exchange of Flow Information (September 2013) — Section 2, Terminology, Flow",
     "answers": [
       {
         "id": "A",
@@ -8042,6 +8219,7 @@
       "L04303",
       "T40068"
     ],
+    "ref_label": "SP 800-92 — Section 2.1.1 Security Software",
     "answers": [
       {
         "id": "A",
@@ -8089,6 +8267,7 @@
       "L04096",
       "T40082"
     ],
+    "ref_label": "NIST SP 800-137, Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations (September 2011) — Section 2.1, Organization-wide View of ISCM",
     "answers": [
       {
         "id": "A",
@@ -8133,6 +8312,7 @@
     "setting": "neutral",
     "stem": "Which tool passively observes wired or wireless network traffic and captures individual datagrams for forensic inspection?",
     "enemies": [],
+    "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Section 6.2.2, Packet Sniffers and Protocol Analyzers",
     "answers": [
       {
         "id": "A",
@@ -8179,6 +8359,7 @@
       "L04230",
       "T40088"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 3.2, Functions",
     "answers": [
       {
         "id": "A",
@@ -8227,6 +8408,7 @@
       "alt": "sha256sum -c SHA256SUMS output reporting app-1.4.tar.gz: OK, schema.sql: FAILED, and a warning that 1 computed checksum did NOT match.",
       "text": "$ sha256sum -c SHA256SUMS\napp-1.4.tar.gz: OK\nschema.sql: FAILED\nsha256sum: WARNING: 1 computed checksum did NOT match"
     },
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 3.2, Functions",
     "answers": [
       {
         "id": "A",
@@ -8273,6 +8455,7 @@
       "L04232",
       "T40070"
     ],
+    "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Section 3.1.2, Acquiring the Data",
     "slots": [
       {
         "id": "S1",
@@ -8334,6 +8517,7 @@
     "enemies": [
       "L04231"
     ],
+    "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Section 5.1.1, Non-Volatile Data",
     "answers": [
       {
         "id": "A",
@@ -8381,6 +8565,7 @@
       "L04235",
       "T40071"
     ],
+    "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Section 4.2.1, Copying Files from Media",
     "left": [
       {
         "id": "1",
@@ -8440,6 +8625,7 @@
       "L04233",
       "L04235"
     ],
+    "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Section 4.2.1, Copying Files from Media",
     "answers": [
       {
         "id": "A",
@@ -8484,6 +8670,7 @@
       "L04234",
       "T40083"
     ],
+    "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Section 4.2.1, Copying Files from Media",
     "answers": [
       {
         "id": "A",
@@ -8528,6 +8715,7 @@
     "setting": "neutral",
     "stem": "Which term refers to a record of a running image's state, typically captured as the differences between a base image and the current state?",
     "enemies": [],
+    "ref_label": "NIST Computer Security Resource Center Glossary, term \"snapshot\" — Glossary entry",
     "answers": [
       {
         "id": "A",
@@ -8573,6 +8761,7 @@
     "enemies": [
       "T40098"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 2.4.4, Dependencies within Organizations",
     "left": [
       {
         "id": "1",
@@ -8635,6 +8824,7 @@
     "enemies": [
       "T40073"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 2.4.4, Dependencies within Organizations",
     "answers": [
       {
         "id": "A",
@@ -8681,6 +8871,7 @@
     "enemies": [
       "L04304"
     ],
+    "ref_label": "IEEE Std 1003.1-2017 (POSIX.1-2017) — DESCRIPTION",
     "answers": [
       {
         "id": "A",
@@ -8723,6 +8914,7 @@
     "enemies": [
       "T40075"
     ],
+    "ref_label": "Microsoft Learn, .NET: Regular Expression Language - Quick Reference — Character classes",
     "answers": [
       {
         "id": "A",
@@ -8770,6 +8962,7 @@
       "L04244",
       "L04305"
     ],
+    "ref_label": "IEEE Std 1003.1-2017 (POSIX.1-2017) — DESCRIPTION",
     "answers": [
       {
         "id": "A",
@@ -8814,6 +9007,7 @@
       "L04305",
       "T40084"
     ],
+    "ref_label": "IEEE Std 1003.1-2017 (POSIX.1-2017) — DESCRIPTION",
     "answers": [
       {
         "id": "A",
@@ -8860,6 +9054,7 @@
       "L04247",
       "L04306"
     ],
+    "ref_label": "IEEE Std 1003.1-2017 (POSIX.1-2017) — DESCRIPTION",
     "answers": [
       {
         "id": "A",
@@ -8904,6 +9099,7 @@
       "L04306",
       "T40085"
     ],
+    "ref_label": "IEEE Std 1003.1-2017 (POSIX.1-2017) — DESCRIPTION",
     "answers": [
       {
         "id": "A",
@@ -8946,6 +9142,7 @@
     "enemies": [
       "L04249"
     ],
+    "ref_label": "IEEE Std 1003.1-2017 (POSIX.1-2017) — DESCRIPTION",
     "answers": [
       {
         "id": "A",
@@ -8989,6 +9186,7 @@
       "L04248",
       "T40086"
     ],
+    "ref_label": "IEEE Std 1003.1-2017 (POSIX.1-2017) — DESCRIPTION",
     "answers": [
       {
         "id": "A",
@@ -9032,6 +9230,7 @@
     "setting": "neutral",
     "stem": "In command-line triage of structured API alert logs, how does a jq program process JSON payloads?",
     "enemies": [],
+    "ref_label": "jq Manual — Basic filters",
     "answers": [
       {
         "id": "A",
@@ -9078,6 +9277,7 @@
       "L04252",
       "T40078"
     ],
+    "ref_label": "Microsoft Learn, PowerShell: Get-WinEvent (Microsoft.PowerShell.Diagnostics) — Examples, Use FilterHashtable to get events from the Application log",
     "answers": [
       {
         "id": "A",
@@ -9125,6 +9325,7 @@
     "enemies": [
       "L04251"
     ],
+    "ref_label": "Microsoft Learn, PowerShell: Get-WinEvent (Microsoft.PowerShell.Diagnostics) — Synopsis",
     "answers": [
       {
         "id": "A",
@@ -9178,6 +9379,7 @@
       "alt": "RFC 5424 syslog message with priority <84> (authpriv.warning), ISO-8601 UTC timestamp, host app01.example.com, app-name sudo, timeQuality structured data, and authentication failure for analyst.",
       "text": "<84>1 2026-11-29T17:15:01.016646+00:00 app01.example.com sudo - -\n  [timeQuality tzKnown=\"1\" isSynced=\"1\" syncAccuracy=\"351500\"]\n  pam_unix(sudo:auth): authentication failure; user=analyst"
     },
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.3.2, Inconsistent Timestamps",
     "answers": [
       {
         "id": "A",
@@ -9228,6 +9430,7 @@
       "L04253",
       "L04255"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 3.2, Functions",
     "answers": [
       {
         "id": "A",
@@ -9272,6 +9475,7 @@
       "L04254",
       "T40087"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 3.2, Functions",
     "answers": [
       {
         "id": "A",
@@ -9312,6 +9516,7 @@
     "setting": "neutral",
     "stem": "An architecture team separates finance workstations from manufacturing controllers inside a campus LAN. Which design approach achieves this isolation through dedicated switches or VLAN configurations?",
     "enemies": [],
+    "ref_label": "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security — Section 6.2.1.3 (network segmentation and isolation)",
     "answers": [
       {
         "id": "A",
@@ -9398,6 +9603,7 @@
         ]
       }
     },
+    "ref_label": "Microsoft Learn, Microsoft Defender for Identity entity tags — Introduction",
     "answers": [
       {
         "id": "A",
@@ -9438,6 +9644,7 @@
     "setting": "neutral",
     "stem": "Which security practice involves continually observing system conditions to detect deviations from required or expected performance levels?",
     "enemies": [],
+    "ref_label": "NIST CSRC Glossary, term \"monitoring\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -9481,6 +9688,7 @@
       "L04126",
       "T40089"
     ],
+    "ref_label": "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -9527,6 +9735,7 @@
     "enemies": [
       "L04024"
     ],
+    "ref_label": "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy — Section 2.1.8 Unified Threat Management (UTM)",
     "answers": [
       {
         "id": "A",
@@ -9573,6 +9782,7 @@
     "enemies": [
       "L04036"
     ],
+    "ref_label": "NIST CSRC Glossary, term \"network access control\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -9620,6 +9830,7 @@
     "enemies": [
       "T40007"
     ],
+    "ref_label": "OWASP Cheat Sheet Series, Input Validation Cheat Sheet — Allowlist vs Denylist",
     "answers": [
       {
         "id": "A",
@@ -9667,6 +9878,7 @@
     "enemies": [
       "T40021"
     ],
+    "ref_label": "NIST Cybersecurity White Paper, Security Considerations for Code Signing (2018) — Abstract",
     "answers": [
       {
         "id": "A",
@@ -9709,6 +9921,7 @@
     "enemies": [
       "T40022"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control CM-8 System Component Inventory, enhancement (4) Accountability Information, discussion",
     "answers": [
       {
         "id": "A",
@@ -9757,6 +9970,7 @@
     "setting": "neutral",
     "stem": "An external assessment team concludes an authorized simulated attack against a corporate web environment. What combination of deliverables does its final report typically include?",
     "enemies": [],
+    "ref_label": "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment — Section 5.2.1 Penetration Testing Phases",
     "answers": [
       {
         "id": "A",
@@ -9800,6 +10014,7 @@
       "L04068",
       "T40015"
     ],
+    "ref_label": "NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning — Section 2.1 Risk Responses",
     "answers": [
       {
         "id": "A",
@@ -9842,6 +10057,7 @@
     "enemies": [
       "T40090"
     ],
+    "ref_label": "NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning — Section 2.2 Software Vulnerability Management Life Cycle, step c",
     "answers": [
       {
         "id": "A",
@@ -9885,6 +10101,7 @@
     "setting": "neutral",
     "stem": "An enterprise routes event streams from firewalls, endpoints, and identity servers into a single analysis platform for unified oversight. Which operational capability does this architecture provide?",
     "enemies": [],
+    "ref_label": "OWASP Logging Cheat Sheet — Centralized Logging",
     "answers": [
       {
         "id": "A",
@@ -9969,6 +10186,7 @@
         ]
       }
     },
+    "ref_label": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS) — Section 2.2 Key Functions of IDPS Technologies",
     "answers": [
       {
         "id": "A",
@@ -10014,6 +10232,7 @@
     "setting": "neutral",
     "stem": "Which standardized protocol is specifically designed to convey event notification messages across networked systems?",
     "enemies": [],
+    "ref_label": "RFC 5424, The Syslog Protocol — Abstract",
     "answers": [
       {
         "id": "A",
@@ -10057,6 +10276,7 @@
       "L04095",
       "T40018"
     ],
+    "ref_label": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS) — Section 4.2.2 Network Architectures and Sensor Locations",
     "answers": [
       {
         "id": "A",
@@ -10103,6 +10323,7 @@
     "enemies": [
       "T40031"
     ],
+    "ref_label": "NIST CSRC Glossary, term \"least privilege\" — Definitions",
     "answers": [
       {
         "id": "A",
@@ -10149,6 +10370,7 @@
     "enemies": [
       "L10057"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5 — Control AC-6(10)",
     "answers": [
       {
         "id": "A",
@@ -10194,6 +10416,7 @@
     "enemies": [
       "T40053"
     ],
+    "ref_label": "Microsoft Learn, What is Microsoft Entra Privileged Identity Management? — What does it do?",
     "answers": [
       {
         "id": "A",
@@ -10236,6 +10459,7 @@
     "enemies": [
       "T40039"
     ],
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers, requirement 5",
     "answers": [
       {
         "id": "A",
@@ -10281,6 +10505,7 @@
     "enemies": [
       "T40040"
     ],
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers, requirement 6",
     "answers": [
       {
         "id": "A",
@@ -10321,6 +10546,7 @@
     "setting": "neutral",
     "stem": "Which identity control automatically records creation, modification, enabling, disabling, and removal actions for compliance review?",
     "enemies": [],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control AC-2 Account Management, enhancement (4) Automated Audit Actions",
     "answers": [
       {
         "id": "A",
@@ -10364,6 +10590,7 @@
     "setting": "neutral",
     "stem": "Which operational capability uses scripted workflows to create, enable, modify, disable, and remove employee identities without manual ticketing?",
     "enemies": [],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control AC-2 Account Management, enhancement (1) Automated System Account Management, discussion",
     "answers": [
       {
         "id": "A",
@@ -10410,6 +10637,7 @@
       "L04154",
       "T40042"
     ],
+    "ref_label": "Microsoft Learn, Automate threat response with playbooks in Microsoft Sentinel — Overview",
     "answers": [
       {
         "id": "A",
@@ -10458,6 +10686,7 @@
     "enemies": [
       "L04158"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control CM-6 Configuration Settings, enhancement (1) Automated Management, Application, and Verification, discussion",
     "answers": [
       {
         "id": "A",
@@ -10547,6 +10776,7 @@
         ]
       }
     },
+    "ref_label": "Microsoft Learn, Automate threat response with playbooks in Microsoft Sentinel — Overview",
     "answers": [
       {
         "id": "A",
@@ -10596,6 +10826,7 @@
     "enemies": [
       "L04283"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control CM-6 Configuration Settings, enhancement (1) Automated Management, Application, and Verification, discussion",
     "answers": [
       {
         "id": "A",
@@ -10685,6 +10916,7 @@
         ]
       }
     },
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 3.3.2, Evidence Gathering and Handling",
     "answers": [
       {
         "id": "A",
@@ -10731,6 +10963,7 @@
     "enemies": [
       "L04180"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 3.3.2, Evidence Gathering and Handling",
     "answers": [
       {
         "id": "A",
@@ -10815,6 +11048,7 @@
         ]
       }
     },
+    "ref_label": "General Data Protection Regulation (EU) 2016/679 — Article 33(1)",
     "answers": [
       {
         "id": "A",
@@ -10902,6 +11136,7 @@
         ]
       }
     },
+    "ref_label": "45 CFR Part 164 Subpart D, Notification in the Case of Breach of Unsecured Protected Health Information (eCFR, 2026-11-16) — 45 CFR 164.406(a)",
     "answers": [
       {
         "id": "A",
@@ -10950,6 +11185,7 @@
       "L04196",
       "T40060"
     ],
+    "ref_label": "Public Law 117-103, Division Y (March 15, 2022) — Division Y, Sec. 103, new Sec. 2242(a)(2) of the Homeland Security Act",
     "answers": [
       {
         "id": "A",
@@ -10998,6 +11234,7 @@
       "alt": "Gateway syslog excerpt showing six failed SSH password attempts from 203.0.113.44 against admin, analyst, deploy, backup, svc-web, and netops, followed by one accepted publickey login for ops from 192.0.2.10.",
       "text": "Nov 29 17:14:59 gw01 sshd: Failed password for admin from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Failed password for analyst from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Failed password for deploy from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Failed password for backup from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Failed password for svc-web from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Failed password for netops from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Accepted publickey for ops from 192.0.2.10"
     },
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.3, Applications",
     "answers": [
       {
         "id": "A",
@@ -11051,6 +11288,7 @@
       "alt": "Systemd journalctl excerpt on srv01: 16:54:03 sudo PAM session opened for root; 16:54:06 session closed; 16:54:06 ops executed /usr/bin/id as root from /opt; 16:54:06 session opened; 16:54:12 session closed.",
       "text": "$ journalctl -q -n 5 --no-pager\nNov 29 16:54:03 srv01 sudo: pam_unix(sudo:session): session opened root\nNov 29 16:54:06 srv01 sudo: pam_unix(sudo:session): session closed root\nNov 29 16:54:06 srv01 sudo: ops : PWD=/opt ; USER=root ; CMD=/usr/bin/id\nNov 29 16:54:06 srv01 sudo: pam_unix(sudo:session): session opened root\nNov 29 16:54:12 srv01 sudo: pam_unix(sudo:session): session closed root"
     },
+    "ref_label": "SP 800-92 — Section 2.1.2 Operating Systems",
     "answers": [
       {
         "id": "A",
@@ -11105,6 +11343,7 @@
       "alt": "HTTP access log with nine entries between 14:10:01Z and 14:10:09Z showing 192.0.2.15 receiving 200 on / and 404 on /robots.txt, and 192.0.2.77 receiving 401 on /admin, 403 at 14:10:05Z on /dl/../../etc/passwd, and 403 at 14:10:06Z on /item?id=1%20OR%201=1.",
       "text": "192.0.2.15 [29/Nov/2026:14:10:01Z] \"GET /\" 200\n192.0.2.77 [29/Nov/2026:14:10:02Z] \"GET /admin\" 401\n192.0.2.77 [29/Nov/2026:14:10:03Z] \"GET /admin\" 401\n192.0.2.77 [29/Nov/2026:14:10:04Z] \"GET /admin\" 401\n192.0.2.77 [29/Nov/2026:14:10:05Z] \"GET /dl/../../etc/passwd\" 403\n192.0.2.77 [29/Nov/2026:14:10:06Z] \"GET /item?id=1%20OR%201=1\" 403\n192.0.2.15 [29/Nov/2026:14:10:07Z] \"GET /robots.txt\" 404\n192.0.2.15 [29/Nov/2026:14:10:08Z] \"GET /\" 200\n192.0.2.77 [29/Nov/2026:14:10:09Z] \"GET /admin\" 401"
     },
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.3, Applications",
     "answers": [
       {
         "id": "A",
@@ -11151,6 +11390,7 @@
     "enemies": [
       "L04295"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.3, Applications",
     "answers": [
       {
         "id": "A",
@@ -11195,6 +11435,7 @@
       "L04298",
       "T40094"
     ],
+    "ref_label": "OWASP Logging Cheat Sheet — Implementation and Testing — Error Handling",
     "answers": [
       {
         "id": "A",
@@ -11242,6 +11483,7 @@
       "L04132",
       "L04297"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.1, Security Software",
     "answers": [
       {
         "id": "A",
@@ -11289,6 +11531,7 @@
     "enemies": [
       "L04294"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.2, Operating Systems",
     "answers": [
       {
         "id": "A",
@@ -11333,6 +11576,7 @@
     "setting": "neutral",
     "stem": "Per NIST SP 800-92 Section 2.1.1, which events does a host antivirus tool typically capture in its logs?",
     "enemies": [],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.1, Security Software",
     "answers": [
       {
         "id": "A",
@@ -11376,6 +11620,7 @@
     "setting": "neutral",
     "stem": "A facility team reviews NIST SP 800-53 Rev 5 PE-6 to select mechanisms that monitor physical entry into a server room. Which trio of physical monitoring examples is cited in PE-6?",
     "enemies": [],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations (September 2020, updated December 2020) — Control PE-6, Monitoring Physical Access, Discussion",
     "answers": [
       {
         "id": "A",
@@ -11424,6 +11669,7 @@
     "enemies": [
       "L04226"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Executive Summary",
     "answers": [
       {
         "id": "A",
@@ -11475,6 +11721,7 @@
       "alt": "Contents of auth-trace.log with seven lines: svc-api OK on one line, svc-web split across two lines with acct=svc-web and detail=bad-token status=FAILED, svc-db split across two lines with acct=svc-db and detail=expired-key status=FAILED, svc-etl OK on one line, and svc-ops FAILED on one line, followed by grep -c 'acct=.*FAILED' auth-trace.log.",
       "text": "$ cat auth-trace.log\n2026-11-29T10:01:02Z host=gw02 acct=svc-api status=OK\n2026-11-29T10:01:08Z host=gw02 acct=svc-web\n  detail=bad-token status=FAILED\n2026-11-29T10:01:14Z host=gw02 acct=svc-db\n  detail=expired-key status=FAILED\n2026-11-29T10:01:21Z host=gw02 acct=svc-etl status=OK\n2026-11-29T10:01:29Z host=gw02 acct=svc-ops status=FAILED\n$ grep -c 'acct=.*FAILED' auth-trace.log"
     },
+    "ref_label": "POSIX.1-2017 Shell and Utilities: grep — DESCRIPTION",
     "answers": [
       {
         "id": "A",
@@ -11527,6 +11774,7 @@
       "alt": "Contents of edge-events.log with five pipe-delimited records: 198.51.100.14 /login 200; 198.51.100.22 /portal 403; 198.51.100.35 /health 200; 198.51.100.48 /export 401; 198.51.100.51 /status 200.",
       "text": "$ cat edge-events.log\n14:02:11|198.51.100.14|/login|200\n14:02:14|198.51.100.22|/portal|403\n14:02:19|198.51.100.35|/health|200\n14:02:23|198.51.100.48|/export|401\n14:02:28|198.51.100.51|/status|200"
     },
+    "ref_label": "POSIX.1-2017 Shell and Utilities: awk — EXTENDED DESCRIPTION",
     "answers": [
       {
         "id": "A",
@@ -11580,6 +11828,7 @@
       "alt": "Contents of status-seq.txt with seven unsorted lines in order: 502, 502, 502, 200, 502, 503, 503.",
       "text": "$ cat status-seq.txt\n502\n502\n502\n200\n502\n503\n503"
     },
+    "ref_label": "POSIX.1-2017 Shell and Utilities: uniq — DESCRIPTION",
     "answers": [
       {
         "id": "A",
@@ -11628,6 +11877,7 @@
       "L51042",
       "T40010"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control MP-6 Media Sanitization",
     "answers": [
       {
         "id": "A",
@@ -11676,6 +11926,7 @@
       "L04099",
       "T40029"
     ],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control AC-2 Account Management, item h",
     "answers": [
       {
         "id": "A",
@@ -11721,6 +11972,7 @@
     "setting": "neutral",
     "stem": "An attack encrypts critical business files across an enterprise and halts operations. According to NIST IR 8374 Section 1, what dilemma does this event pose for management?",
     "enemies": [],
+    "ref_label": "NIST IR 8374 — Section 1",
     "answers": [
       {
         "id": "A",
@@ -11763,6 +12015,7 @@
     "enemies": [
       "T40047"
     ],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 2.3.4.2, Law Enforcement",
     "answers": [
       {
         "id": "A",
@@ -11808,6 +12061,7 @@
     "enemies": [
       "L04293"
     ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.3, Applications",
     "answers": [
       {
         "id": "A",
@@ -11860,6 +12114,7 @@
       "alt": "Terminal output of stat showing Access and Modify UTC timestamps on 2026-11-29 for four files: batch-01.dat Access 09:44:18 Modify 08:12:04; batch-02.dat Access 09:27:35 Modify 08:41:29; batch-03.dat Access 09:38:06 Modify 08:59:12; batch-04.dat Access 09:08:41 Modify 09:21:15.",
       "text": "$ TZ=UTC stat -c '%n  Access:%x  Modify:%y' batch-*.dat\nbatch-01.dat  Access:2026-11-29 09:44:18  Modify:2026-11-29 08:12:04\nbatch-02.dat  Access:2026-11-29 09:27:35  Modify:2026-11-29 08:41:29\nbatch-03.dat  Access:2026-11-29 09:38:06  Modify:2026-11-29 08:59:12\nbatch-04.dat  Access:2026-11-29 09:08:41  Modify:2026-11-29 09:21:15"
     },
+    "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Section 4.2.3, File Modification, Access, and Creation Times",
     "answers": [
       {
         "id": "A",

@@ -8,6 +8,10 @@ import { parseViewBox, renderPictureSvg, buildPictureSvgMarkup } from './picture
 
 const CANONICAL_KEYS = new Set([
   'title', 'viewBox', 'nodes', 'edges', 'zones', 'panels', 'metrics', 'caption',
+  'layout', 'steps', 'layers', 'columns', 'rows', 'actors', 'messages', 'formula', 'items',
+]);
+const DIAGRAM_LAYOUTS = new Set([
+  'flow', 'layers', 'matrix', 'compare', 'timeline', 'formula', 'handshake', 'lifecycle',
 ]);
 const LEGACY_KEYS = new Set(['links', 'tiles']);
 
@@ -126,7 +130,32 @@ function validateDashboard(scene) {
   return errors;
 }
 
-// Validate a canonical or legacy pilot scene object and return an array of error strings.
+// Validate structured diagram template scene payloads.
+function validateDiagram(scene) {
+  const errors = [];
+  const layout = scene.layout;
+  if (!DIAGRAM_LAYOUTS.has(layout)) {
+    return [`diagram scene requires layout in ${[...DIAGRAM_LAYOUTS].join(', ')}`];
+  }
+  if ((layout === 'flow' || layout === 'timeline' || layout === 'lifecycle') && (!Array.isArray(scene.steps) || !scene.steps.length)) {
+    errors.push(`${layout} diagram requires non-empty steps array`);
+  } else if (layout === 'layers' && (!Array.isArray(scene.layers) || !scene.layers.length)) {
+    errors.push('layers diagram requires non-empty layers array');
+  } else if (layout === 'matrix') {
+    if (!Array.isArray(scene.columns) || !scene.columns.length) errors.push('matrix diagram requires non-empty columns array');
+    if (!Array.isArray(scene.rows) || !scene.rows.length) errors.push('matrix diagram requires non-empty rows array');
+  } else if (layout === 'compare' && (!Array.isArray(scene.columns) || scene.columns.length < 2)) {
+    errors.push('compare diagram requires at least 2 columns');
+  } else if (layout === 'formula' && (!scene.formula || typeof scene.formula !== 'object' || !scene.formula.lhs || !scene.formula.rhs)) {
+    errors.push('formula diagram requires formula object with lhs and rhs');
+  } else if (layout === 'handshake') {
+    if (!Array.isArray(scene.actors) || scene.actors.length < 2) errors.push('handshake diagram requires at least 2 actors');
+    if (!Array.isArray(scene.messages) || !scene.messages.length) errors.push('handshake diagram requires non-empty messages array');
+  }
+  return errors;
+}
+
+// Validate a canonical, diagram, or legacy pilot scene object and return an array of error strings.
 export function pictureProblem(scene, kind) {
   if (!scene || typeof scene !== 'object' || Array.isArray(scene)) {
     return ['scene must be an object'];
@@ -162,6 +191,9 @@ export function pictureProblem(scene, kind) {
   }
   if (kind === 'dashboard' && !scene.panels?.length && !scene.metrics?.length && !scene.tiles?.length && !scene.nodes?.length) {
     errors.push('dashboard scene requires panels, metrics, tiles, or nodes');
+  }
+  if (kind === 'diagram' || scene.layout !== undefined) {
+    errors.push(...validateDiagram(scene));
   }
   return errors;
 }

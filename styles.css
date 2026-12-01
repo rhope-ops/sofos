@@ -142,10 +142,6 @@ html[data-exam="live"] #home{pointer-events:none}
 @media (max-width:640px){.screens button{flex:1 1 0;min-width:0;padding:3px 4px 0;font-size:var(--t2)}}
 .screens button:hover:not([aria-disabled="true"]){color:var(--ink);border-bottom-color:var(--control)}
 [data-screen-link][aria-current="page"],.screens button[data-screen-link][aria-current="page"]:hover{color:var(--blue);border-color:var(--blue)}
-.context-link[data-tone]{color:var(--tone);border-bottom-color:transparent}
-.context-link .ctx-arrow{margin-right:1px}
-.context-link .ico{width:14px;height:14px;vertical-align:-2px}
-html[data-exam="live"] .context-link{display:none}
 [data-screen-link][aria-disabled="true"]{opacity:.4}
 html[data-exam="live"] [data-screen-link],html[data-exam="live"] #tools-toggle,html[data-exam="live"] #tools-panel{display:none!important}
 
@@ -486,7 +482,7 @@ dialog::backdrop{background:rgba(10,17,28,.65)}
 .noscript-notice{max-width:var(--col);margin:20px auto;padding:14px 18px;border:2px solid var(--bad);border-radius:var(--r2);background:var(--bad-soft);color:var(--bad);font-weight:600}
 #storage-notice{max-width:var(--col);margin:0 auto;padding:0 16px;color:var(--warn);font-size:var(--t3);font-weight:600}
 #storage-notice:empty{display:none}
-footer{margin-top:auto;text-align:center;padding:18px var(--gutter) max(28px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--rule);background:var(--sheet);color:var(--muted);font-size:var(--t1);display:grid;gap:6px;justify-items:center}
+footer{margin-top:auto;text-align:center;color:var(--muted);font-size:var(--t1);padding:0 16px max(32px,env(safe-area-inset-bottom,0px));display:grid;gap:4px;justify-items:center}
 .disclaimer,.sofos-footer-note,.sofos-disclaimer{font-size:var(--t2);line-height:1.45;color:var(--muted)}
 footer .disclaimer{font-size:var(--t1);max-width:68ch}
 }
@@ -506,12 +502,15 @@ footer .disclaimer{font-size:var(--t1);max-width:68ch}
 .resume-panel{grid-template-columns:1fr 1fr;column-gap:10px;align-items:center}
 .resume-panel>#resume{grid-column:2;width:100%}
 @media (max-width:640px){.resume-panel>div{grid-column:1/-1}}
+.readiness-summary{gap:0}
+.readiness-summary>.block-figures{margin:12px 0 0}
+.readiness-summary>.block-actions{margin-top:12px}
 .readiness{display:grid;gap:8px}
 .readiness p{margin:0}
-.readiness-figures{margin:0;border-top:0}
 .readiness-next .label{margin-right:8px}
 
 .block-figures{display:flex;flex-wrap:wrap;margin:2px 0 4px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.block-figures.readiness-figures{margin:0;border-top:0}
 .block-figures div{padding:8px 16px 8px 0;margin-right:16px;border-right:1px solid var(--rule)}
 .block-figures div:last-child{border-right:0;margin-right:0}
 .block-figures dt{white-space:nowrap}
@@ -519,11 +518,12 @@ footer .disclaimer{font-size:var(--t1);max-width:68ch}
 .block-figures dd small{font-size:var(--t3)}
 .block-figures [data-tone] :is(dt,dd){color:var(--tone)}
 @media (max-width:640px){
-  .block-figures{display:grid;grid-template-columns:repeat(4,minmax(0,max-content));justify-content:space-between;gap:8px;padding:8px 0}
-  .block-figures div{padding:0 8px 0 0;margin:0;border-right:1px solid var(--rule)}
-  .block-figures div:last-child{padding-right:0;border-right:0}
+  .block-figures{display:flex;flex-wrap:nowrap}
+  .block-figures div{flex:0 1 auto;min-width:0;padding:8px 10px 8px 0;margin-right:10px;border-right:1px solid var(--rule)}
+  .block-figures div:last-child{padding-right:0;margin-right:0;border-right:0}
   .block-figures dt{font-size:.75rem;letter-spacing:.05em}
   .block-figures dd{font-size:var(--t6);white-space:nowrap}
+  .block-figures dd small{font-size:var(--t2)}
 }
 
 .block-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
@@ -679,10 +679,14 @@ footer .disclaimer{font-size:var(--t1);max-width:68ch}
 .review-sheet .sofos-exhibit-wrap{overflow-x:auto}
 .sofos-review-screen .navrow>.sofos-btn{min-width:0;white-space:normal;height:auto}
 @media print{
-  header,footer,.navrow,.actions,.sofos-action-row,.tools-menu,.exam-top,.exam-nav-box,.skip,.save-toast,.exam-scratchpad,.exam-pause-overlay,.option-strike-btn,.exam-pause-btn,.review-filters,.flagged-toolbar{display:none!important}
+  header,footer,.navrow,.actions,.sofos-action-row,.tools-menu,.exam-top,.exam-nav-box,.skip,.save-toast,.exam-scratchpad,.exam-pause-overlay,.option-strike-btn,.exam-pause-btn,.review-filters,.flagged-toolbar,.cheatsheet-tabs,.cheatsheet-toolbar,.cheatsheet-filter,.cheatsheet-print-btn,.scholar-prev-next,.scholar-read-toggle{display:none!important}
   body{background:#fff;color:#000}
   main{max-width:none;padding:0}
   .panel,.sofos-card,.review-item{break-inside:avoid;border:1px solid #999;box-shadow:none;background:#fff}
+  .cheatsheet-table-wrap,.scholar-table-wrap{overflow:visible;border:0;background:#fff}
+  .cheatsheet-table,.scholar-contrast-table table{width:100%;border-collapse:collapse;font-size:10pt;color:#000;background:#fff}
+  .cheatsheet-table tr,.scholar-contrast-table tr{break-inside:avoid}
+  .cheatsheet-table th,.cheatsheet-table td,.scholar-contrast-table th,.scholar-contrast-table td{border:1px solid #999;padding:4px 6px;color:#000;background:#fff}
 }
 
 /* Wave B: Option Strikethrough (Exam, Adaptive, Quiz) */
@@ -758,18 +762,73 @@ footer .disclaimer{font-size:var(--t1);max-width:68ch}
 @media (hover:hover){.related-chip:hover:not(:disabled),.sofos-related-row .sofos-pill:hover:not(:disabled){background:var(--scholar-soft);border-color:var(--scholar)}}
 @media (max-width:640px){.related-chip,.sofos-related-row .sofos-pill{min-height:44px;padding:6px 12px}}
 
-/* Wave B: 27-Objective SY0-801 Checklist & Exam Date */
-.checklist-panel,.sofos-checklist-panel{display:grid;gap:12px;min-width:0;max-width:100%}
-.checklist-exam-date{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--rule);border-radius:var(--r2);background:var(--paper)}
-.checklist-domain{display:grid;gap:8px;padding-top:8px;border-top:1px solid var(--rule)}
-.checklist-domain:first-of-type{padding-top:0;border-top:0}
-.checklist-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.checklist-row,.checklist-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding:8px 10px;border:1px solid var(--rule);border-radius:var(--r2);background:var(--sheet);font-size:var(--t3)}
-.checklist-progress{height:8px;border-radius:4px;background:var(--rule);overflow:hidden}
-.checklist-progress>i{display:block;height:100%;border-radius:4px;background:var(--good)}
+/* Wave B/C: 27-Objective SY0-801 Checklist & Exam Date */
+.sofos-countdown-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+.sofos-countdown-controls>.field{flex:1 1 12rem;min-width:0}
+.sofos-checklist-panel{display:grid;gap:12px;min-width:0;max-width:100%}
+.sofos-checklist-domain{display:grid;gap:8px;padding-top:8px;border-top:1px solid var(--rule);min-width:0}
+.sofos-checklist-domain:first-of-type{padding-top:0;border-top:0}
+.sofos-checklist-domain>summary{padding:6px 0;font-weight:600;min-width:0}
+.sofos-checklist-domain-title{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;line-height:1.3}
+.sofos-checklist-count{flex:none;white-space:nowrap}
+.sofos-checklist-rows{display:grid;gap:8px;min-width:0}
+.sofos-checklist-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 12px;padding:10px 12px;border:1px solid var(--rule);border-radius:var(--r2);background:var(--sheet);font-size:var(--t3);min-width:0}
+.sofos-checklist-label{display:flex;align-items:flex-start;gap:10px;min-width:0;cursor:pointer;line-height:1.35}
+.sofos-checklist-label>input[type="checkbox"]{flex:none;margin-top:2px}
+.sofos-checklist-label>span{min-width:0;overflow-wrap:anywhere}
+.sofos-checklist-actions{display:flex;align-items:center;gap:8px;flex:none}
+@media (max-width:640px){
+  .sofos-checklist-row{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px}
+  .sofos-checklist-actions{justify-content:space-between;padding-left:30px;width:100%}
+}
+
+/* Wave C: Post-answer public reference citation label */
+.ref-label{margin:0;font-size:var(--t2);line-height:1.4;color:var(--muted);font-weight:500;overflow-wrap:anywhere}
+.sofos-feedback .ref-label{margin-top:6px;padding-top:6px;border-top:1px solid var(--rule);color:var(--muted);font-weight:500}
+
+/* Wave C: Scholar UI Overhaul (structured blocks, read status, prev/next nav) */
+.sofos-scholar-detail{display:grid;gap:16px;min-width:0;max-width:100%}
+.sofos-scholar-section{display:grid;gap:10px;min-width:0;max-width:100%}
+.sofos-scholar-section .sofos-body+.sofos-body{margin-top:2px}
+.scholar-read-badge{flex:none}
+.scholar-read-toggle[aria-pressed="true"]{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.scholar-keyed-rationale{margin:6px 0 0;font-weight:400;line-height:1.45;color:var(--ink)}
+.scholar-table-wrap,.cheatsheet-table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:var(--r2);background:var(--sheet)}
+.scholar-contrast-table table,.cheatsheet-table{width:100%;border-collapse:collapse;font-size:var(--t3);line-height:1.4;color:var(--ink);text-align:left}
+.scholar-contrast-table th,.scholar-contrast-table td,.cheatsheet-table th,.cheatsheet-table td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top;overflow-wrap:break-word}
+.scholar-contrast-table th:first-child,.scholar-contrast-table td:first-child,.cheatsheet-table th:first-child,.cheatsheet-table td:first-child{overflow-wrap:normal;word-break:normal}
+.scholar-contrast-table thead th,.cheatsheet-table thead th{background:var(--paper);color:var(--ink);font-family:var(--f-display);font-weight:700;font-size:var(--t2);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.scholar-contrast-table tbody th,.cheatsheet-table tbody th{font-weight:700;color:var(--ink)}
+.scholar-contrast-table tbody tr:last-child>*,.cheatsheet-table tbody tr:last-child>*{border-bottom:0}
+.scholar-worked-example{padding:14px 16px;border:1px solid var(--rule);border-left:4px solid var(--scholar);border-radius:var(--r2);background:var(--paper)}
+.scholar-worked-steps{margin:0;padding-left:1.35em;display:grid;gap:6px;font-size:var(--t3);line-height:1.45;color:var(--ink)}
+.scholar-worked-takeaway{padding-top:8px;border-top:1px solid var(--rule);color:var(--ink)}
+.scholar-key-takeaways{padding:14px 16px;border:1px solid var(--rule);border-left:4px solid var(--blue);border-radius:var(--r2);background:var(--sheet)}
+.scholar-takeaway-list{margin:0;padding-left:1.25em;display:grid;gap:6px;font-size:var(--t3);line-height:1.45;color:var(--ink)}
+.scholar-prev-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--rule);min-width:0;max-width:100%}
+.scholar-prev-next>button{width:100%;min-width:0;min-height:48px;height:auto;padding:10px 14px;white-space:normal;line-height:1.25;text-align:left;justify-content:flex-start}
+.scholar-prev-next>.scholar-next-btn{text-align:right;justify-content:flex-end}
+@media (max-width:640px){
+  .scholar-contrast-table th,.scholar-contrast-table td,.cheatsheet-table th,.cheatsheet-table td{padding:7px 9px;font-size:var(--t2)}
+  .scholar-prev-next{grid-template-columns:minmax(0,1fr)}
+  .scholar-prev-next>.scholar-nav-spacer{display:none}
+  .scholar-prev-next>.scholar-next-btn{text-align:left;justify-content:flex-start}
+}
+
+/* Wave C: 6-Tab SY0-801 Cheat Sheet Hub */
+.cheatsheet-tabs{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;min-width:0}
+.cheatsheet-tab{min-height:44px;padding:6px 14px;font:700 var(--t3)/1.15 var(--f-display);letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--control);border-radius:var(--r2);background:var(--sheet);color:var(--ink);white-space:normal;text-align:center}
+.cheatsheet-tab[aria-selected="true"],.cheatsheet-tab.active{border-color:var(--scholar);background:var(--scholar-soft);color:var(--scholar)}
+.cheatsheet-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;max-width:100%;min-width:0}
+.cheatsheet-toolbar .cheatsheet-filter{flex:1 1 14rem;min-width:0}
+.cheatsheet-print-btn{min-height:44px;padding:0 14px;font-size:var(--t3);flex:none}
+@media (max-width:640px){
+  .cheatsheet-tab{flex:1 1 calc(50% - 6px);min-width:0;padding:6px 8px;font-size:var(--t2)}
+  .cheatsheet-print-btn{width:100%}
+}
 
 @media (forced-colors:active){
   .exam-pause-card{background:Canvas;color:CanvasText;border-color:CanvasText}
   .item.is-struck,.sofos-option-btn.is-struck{border-style:dashed}
-  .related-chip,.srs-pill,.srs-due-badge{border-color:CanvasText;color:CanvasText}
+  .related-chip,.srs-pill,.srs-due-badge,.cheatsheet-tab[aria-selected="true"]{border-color:CanvasText;color:CanvasText}
 }

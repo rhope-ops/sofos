@@ -166,6 +166,9 @@ export function buildReviewSheet(entry, index, total, sessionId) {
   }
   const verdict = result?.revealed ? 'Answer shown' : (result?.partial ? `Partial credit: ${Math.round(result.scoreBp / 100)}%` : 'Incorrect');
   card.appendChild(el('p', 'sofos-feedback is-wrong', entry.recovered ? `${verdict} on the first try. Correct on the retry.` : `${verdict} on the first try.`));
+  if (item.ref_label) {
+    card.appendChild(el('p', 'ref-label', `Reference: ${item.ref_label}`));
+  }
   return card;
 }
 
@@ -327,6 +330,9 @@ function buildSessionReviewCard(entry, totalItems, sessionId, guides, go) {
         ? 'Unanswered (scored 0%).'
         : 'Incorrect.';
   card.appendChild(el('p', isCorrect ? 'sofos-feedback is-correct' : 'sofos-feedback is-wrong', feedbackText));
+  if (item.ref_label) {
+    card.appendChild(el('p', 'ref-label', `Reference: ${item.ref_label}`));
+  }
 
   const scholarSlot = el('div', 'review-scholar-slot');
   const matchedGuide = findScholarGuideForItem(item, guides);
