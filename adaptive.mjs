@@ -38,7 +38,7 @@ export function raschP(theta, b) {
 }
 
 /**
- * Solve for the passing ability logit whose weighted expected exam result is 70% (R28)
+ * Solve for the passing ability logit whose weighted expected exam result is 75% (D-2A / R28)
  * using 60-iteration bisection on [-6.0, 6.0], matching scripts/adaptive_sim.py.
  * @param {Array<number>} bArr Item difficulty logits.
  * @param {Array<number>} wArr Corresponding weights summing to 1.
@@ -53,7 +53,7 @@ export function lineAbility(bArr, wArr) {
     for (let i = 0; i < bArr.length; i += 1) {
       expected += wArr[i] * raschP(mid, bArr[i]);
     }
-    if (expected < 0.70) {
+    if (expected < 0.75) {
       lo = mid;
     } else {
       hi = mid;
@@ -89,13 +89,14 @@ export function itemDifficulty(item) {
 /**
  * Initialize a new Adaptive CAT session with Gaussian prior centered at PASS_LINE_LOGIT.
  * @param {Array<object>} items Available test bank items.
- * @param {object} opts Optional { nowMs, lineLogit }.
+ * @param {object} opts Optional { nowMs, lineLogit, seenIds }.
  * @returns {object} Adaptive session state.
  */
 export function createAdaptiveSession(items = [], opts = {}) {
   const nowMs = opts.nowMs ?? Date.now();
   const line = opts.lineLogit ?? PASS_LINE_LOGIT;
   const logpost = GRID.map((g) => -0.5 * ((g - line) / PRIOR_SD) ** 2);
+  const seenIds = opts.seenIds ? Array.from(new Set(Array.from(opts.seenIds, String))) : [];
   return {
     id: `adaptive-${nowMs}`,
     mode: 'adaptive',
@@ -110,6 +111,7 @@ export function createAdaptiveSession(items = [], opts = {}) {
     usedIds: [],
     usedTerms: [],
     excludedIds: [],
+    seenIds,
     history: [],
     poolSize: Array.isArray(items) ? items.length : 0,
     startedAt: nowMs,
@@ -141,7 +143,8 @@ function filterAdaptiveEligible(session, items, enforceTerm) {
 
 /**
  * Select the next adaptive item using minimum |b - est| - DOMAIN_WEIGHT * deficit
- * with random tie-breaking across the top CANDIDATES (5) items.
+ * with cross-session unseen-first exposure control (D-5A) and random tie-breaking
+ * across the top CANDIDATES (5) items.
  * @param {object} session Active adaptive session.
  * @param {Array<object>} items Available bank items.
  * @param {function(): number} rng Optional PRNG function.
@@ -155,13 +158,25 @@ export function selectNextAdaptiveItem(session, items, rng = Math.random) {
   if (!eligible.length) {
     return null;
   }
+  const priorSeen = Array.isArray(session.seenIds) && session.seenIds.length
+    ? new Set(session.seenIds)
+    : null;
+  let candidates = eligible;
+  if (priorSeen) {
+    const unseen = eligible.filter((item) => !priorSeen.has(item.id));
+    if (unseen.length && unseen.some((item) => Math.abs(itemDifficulty(item) - session.est) <= 2.0)) {
+      candidates = unseen;
+    }
+  }
   const nextN = session.n + 1;
-  const scored = eligible.map((item) => {
+  const scored = candidates.map((item) => {
     const dom = String(item.domain);
     const share = DOMAIN_SHARE[dom] ?? 0.2;
     const deficit = share * nextN - (session.seenDomains[dom] || 0);
+    const seenPenalty = priorSeen && priorSeen.has(item.id) ? 0.75 : 0;
     const cost = Math.abs(itemDifficulty(item) - session.est)
       - DOMAIN_WEIGHT * deficit
+      + seenPenalty
       + rng() * 1e-6;
     return { item, cost };
   });
@@ -277,7 +292,9 @@ export function shouldStopAdaptive(session, nowMs = Date.now()) {
 export function finalizeAdaptive(session, timedOut = false) {
   session.finished = true;
   session.notFinished = Boolean(timedOut);
-  const scaledScore = logitToScore(session.est, session.lineLogit);
+  const passed = !session.notFinished && session.est >= session.lineLogit;
+  const rawScaled = logitToScore(session.est, session.lineLogit);
+  const scaledScore = (!session.notFinished && !passed && rawScaled >= 750) ? 749 : rawScaled;
   const ciLow = logitToScore(session.est - 1.96 * session.sd, session.lineLogit);
   const ciHigh = logitToScore(session.est + 1.96 * session.sd, session.lineLogit);
   return {
@@ -291,7 +308,7 @@ export function finalizeAdaptive(session, timedOut = false) {
     scaledScore,
     ciLow,
     ciHigh,
-    passed: !session.notFinished && session.est >= session.lineLogit,
+    passed,
     seenDomains: { ...session.seenDomains },
     history: session.history.slice()
   };

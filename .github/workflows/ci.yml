@@ -1,0 +1,74 @@
+name: publish-integrity
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-dist:
+    name: Verify published static site integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify required entrypoints, .assetsignore, and #release-files SHA-256 parity
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, re, sys
+          from pathlib import Path
+
+          root = Path(".")
+          required = [
+              "index.html",
+              "manifest.webmanifest",
+              "manifest.json",
+              "_headers",
+              ".assetsignore",
+              "favicon.svg",
+          ]
+          missing = [p for p in required if not (root / p).is_file()]
+          if missing:
+              sys.exit(f"Missing required files: {missing}")
+
+          # Verify .assetsignore blocks README.md and .github/ from Cloudflare Pages static serving.
+          ignore_lines = {ln.strip() for ln in (root / ".assetsignore").read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.strip().startswith("#")}
+          if not ({"README.md", "*.md"} & ignore_lines) or ".github/" not in ignore_lines:
+              sys.exit(".assetsignore must block README.md (or *.md) and .github/")
+
+          # Validate JSON entrypoints parse cleanly.
+          json.loads((root / "manifest.webmanifest").read_text(encoding="utf-8"))
+          json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+
+          # Verify #release-files JSON embedded in index.html matches SHA-256 prefixes of every listed file.
+          html = (root / "index.html").read_text(encoding="utf-8")
+          m = re.search(r'<script[^>]*id="release-files"[^>]*>(.*?)</script>', html, re.S)
+          if not m:
+              sys.exit("index.html missing #release-files manifest script")
+          release_files = json.loads(m.group(1))
+          if not isinstance(release_files, dict) or not release_files:
+              sys.exit("#release-files must be a non-empty JSON object")
+
+          errors = []
+          for rel, expected in release_files.items():
+              p = root / rel
+              if not p.is_file():
+                  errors.append(f"missing release file: {rel}")
+                  continue
+              digest = hashlib.sha256(p.read_bytes()).hexdigest()
+              if not digest.startswith(str(expected)):
+                  errors.append(f"hash mismatch for {rel}: expected prefix {expected}, got {digest[:12]}")
+          if errors:
+              sys.exit("\n".join(errors))
+          print(f"OK: verified {len(release_files)} release files, entrypoints, and .assetsignore")
+          PY

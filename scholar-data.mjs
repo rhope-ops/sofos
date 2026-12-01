@@ -57,10 +57,16 @@ export function filterScholarGuides(guides = [], opts = {}) {
       return true;
     }
     const hay = [
+      g.id,
       g.title,
       g.objective,
       g.summary,
-      ...(Array.isArray(g.covers) ? g.covers : [])
+      g.how_it_works,
+      g.on_the_job,
+      g.how_the_exam_asks,
+      ...(Array.isArray(g.covers) ? g.covers : []),
+      ...(Array.isArray(g.cover_terms) ? g.cover_terms : []),
+      ...(Array.isArray(g.key_takeaways) ? g.key_takeaways : [])
     ].join(' ').toLowerCase();
     return hay.includes(q);
   });

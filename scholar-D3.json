@@ -101,7 +101,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Air-gapped network", "Deployment models (Hybrid, Private, Public, Community)", "Infrastructure as Code", "IaC", "Logical segmentation", "Microservices", "Multicloud", "On-premises infrastructure", "Operational Technology", "OT", "Physical segmentation", "Serverless"]
   },
   {
     "id": "SG-3.1-02",
@@ -201,7 +202,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Availability", "Power requirements", "Proprietary vs. open source", "Resilience", "Responsibility", "Usability"]
   },
   {
     "id": "SG-3.1-03",
@@ -299,7 +301,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Data classification", "Data sovereignty", "Environmental requirements", "Scalability"]
   },
   {
     "id": "SG-3.2-01",
@@ -400,7 +403,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Attack surface", "Device placement", "Diversity", "Fail in known state / fail-safe", "Fail-closed (fail secure)", "Fail-open", "Security zones"]
   },
   {
     "id": "SG-3.2-02",
@@ -501,7 +505,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Application access control", "Group Managed Service Accounts", "gMSA", "Health", "Inventory", "Least privilege access accounts", "Privilege creep", "User authentication"]
   },
   {
     "id": "SG-3.2-03",
@@ -606,7 +611,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["GRE", "IPsec tunnel mode", "Jump server / bastion host", "L2TP", "Remote Desktop Protocol (RDP)", "SSH tunneling (port forwarding)", "Telnet (insecure)", "TLS (SSL) VPN", "WireGuard"]
   },
   {
     "id": "SG-3.2-04",
@@ -710,7 +716,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["End-to-end encrypted messaging", "FTP (insecure)", "FTPS", "Out-of-band management", "SCP", "Security Service Edge", "SSE", "SFTP", "TFTP (insecure)", "User management"]
   },
   {
     "id": "SG-3.3-01",
@@ -814,7 +821,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Confidential", "Data at rest", "Data in transit", "Data in use", "Public", "Secret", "Sensitive", "Structured", "Top secret", "Unstructured"]
   },
   {
     "id": "SG-3.3-02",
@@ -916,7 +924,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Data transpose", "Deidentification", "Encryption", "Filtering", "Hashing", "Masking", "Tokenization"]
   },
   {
     "id": "SG-3.3-03",
@@ -1020,7 +1029,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Data controller", "Data custodian", "Data location", "Data owner", "Data steward", "Data subprocessor", "Disposal", "Geofencing", "Marking and labeling", "Retention"]
   },
   {
     "id": "SG-3.3-04",
@@ -1125,7 +1135,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["CCPA / CPRA", "COPPA", "FERPA", "GDPR", "GDPR Article 8", "Gramm-Leach-Bliley Act (GLBA)", "HIPAA", "PCI DSS", "Sarbanes-Oxley Act (SOX)"]
   },
   {
     "id": "SG-3.4-01",
@@ -1226,7 +1237,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Cold", "Environmental", "Hardware", "Hot", "Vendor platform", "Virtualization", "Warm"]
   },
   {
     "id": "SG-3.4-02",
@@ -1330,7 +1342,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Autoscaling", "Capacity planning", "Clustering", "High availability", "Load balancing", "Multicloud systems", "Power generator", "Redundant power supply", "RPS", "Surge protector", "Uninterruptible power supply", "UPS"]
   },
   {
     "id": "SG-3.4-03",
@@ -1433,7 +1446,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Immutability", "RAID 0 (striping, no redundancy)", "RAID 1 (mirroring)", "RAID 10 (mirrored stripes)", "RAID 5 (striping with parity)", "RAID 6 (double parity)", "Replication", "Restoration testing"]
   },
   {
     "id": "SG-3.4-04",
@@ -1536,6 +1550,7 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Business continuity", "Disaster recovery", "Failover", "Mean time between failures", "MTBF", "Mean time to repair", "MTTR", "Parallel processing", "Recovery point objective", "RPO", "Recovery time objective", "RTO", "Simulation"]
   }
 ]

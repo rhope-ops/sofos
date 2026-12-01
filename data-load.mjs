@@ -4,8 +4,38 @@
  */
 
 const FLAT_NAME_RE = /^[\w.-]+$/;
+const HASH_RE = /^[0-9a-f]{12}$/;
 const cache = new Map();
 let manifestCache = null;
+let releaseFilesCache = null;
+
+/** Read and cache the `#release-files` SHA-256 map embedded in `index.html`, if present. */
+export function getReleaseFiles() {
+  if (releaseFilesCache) return releaseFilesCache;
+  if (typeof globalThis.document === 'undefined') return null;
+  const el = globalThis.document.getElementById?.('release-files');
+  if (!el || !el.textContent) return null;
+  try {
+    const parsed = JSON.parse(el.textContent);
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      releaseFilesCache = parsed;
+      return releaseFilesCache;
+    }
+  } catch {
+    // Ignore malformed inline release-files JSON.
+  }
+  return null;
+}
+
+/** Return `./<safe>?v=<hash>` when `#release-files` has a valid 12-hex hash for the file. */
+export function buildAssetUrl(filename, releaseFiles = getReleaseFiles()) {
+  const safe = assertFlatFilename(filename);
+  const hash = releaseFiles?.[safe];
+  if (typeof hash === 'string' && HASH_RE.test(hash)) {
+    return `./${safe}?v=${hash}`;
+  }
+  return `./${safe}`;
+}
 
 /** Validate that a shard filename is a safe flat root filename without traversal. */
 function assertFlatFilename(name) {
@@ -17,13 +47,14 @@ function assertFlatFilename(name) {
 }
 
 /** Fetch and parse a flat JSON asset relative to the site root with in-memory caching. */
-async function fetchCachedJson(filename, fetchImpl = globalThis.fetch) {
+async function fetchCachedJson(filename, fetchImpl = globalThis.fetch, opts = {}) {
   const safe = assertFlatFilename(filename);
   if (cache.has(safe)) return cache.get(safe);
   const fetcher = typeof fetchImpl === 'function' ? fetchImpl : globalThis.fetch;
+  const url = opts.bypassHash ? `./${safe}` : buildAssetUrl(safe);
   // Fetch and parse the flat JSON file once for concurrent callers.
   const pending = (async () => {
-    const resp = await fetcher(`./${safe}`);
+    const resp = await fetcher(url);
     if (!resp || !resp.ok) {
       throw new Error(`Failed to load ${safe} (${resp ? resp.status : 'no response'})`);
     }
@@ -44,7 +75,7 @@ async function fetchCachedJson(filename, fetchImpl = globalThis.fetch) {
 export async function loadManifest(opts = {}) {
   if (manifestCache && !opts.force) return manifestCache;
   if (opts.force) cache.delete('manifest.json');
-  const data = await fetchCachedJson('manifest.json', opts.fetch);
+  const data = await fetchCachedJson('manifest.json', opts.fetch, { bypassHash: Boolean(opts.force) });
   manifestCache = data;
   return data;
 }
@@ -95,4 +126,5 @@ export async function loadScholarShard(domain, opts = {}) {
 export function clearCache() {
   cache.clear();
   manifestCache = null;
+  releaseFilesCache = null;
 }

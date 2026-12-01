@@ -27,8 +27,8 @@ function measureStorageKeys() {
   return sizes;
 }
 
-/** Build a zero-PII diagnostics snapshot for troubleshooting offline or storage issues. */
-export async function buildDiagnostics() {
+/** Build a zero-PII diagnostics snapshot; free-text flag notes are opt-in via `{ includeFlagNotes: true }`. */
+export async function buildDiagnostics(opts = {}) {
   let cachedNames = [];
   if (typeof globalThis.caches !== 'undefined' && globalThis.caches?.keys) {
     try {
@@ -38,7 +38,9 @@ export async function buildDiagnostics() {
       cachedNames = [];
     }
   }
-  return {
+  const flags = loadJson(KEYS.flags, []);
+  const flagDetails = loadJson(KEYS.flagDetails, {});
+  const report = {
     app: 'Sofos',
     build: readBuildNumber(),
     bankVersion: state.manifest?.bankVersion ?? null,
@@ -50,14 +52,19 @@ export async function buildDiagnostics() {
     offlineStatus: { ...state.offlineStatus },
     caches: cachedNames,
     storageBytes: measureStorageKeys(),
-    flagDetails: loadJson(KEYS.flagDetails, {}),
+    flagCount: Array.isArray(flags) ? flags.length : 0,
+    flagNotesCount: flagDetails && typeof flagDetails === 'object' ? Object.keys(flagDetails).length : 0,
     generatedAt: new Date().toISOString(),
   };
+  if (opts?.includeFlagNotes === true) {
+    report.flagDetails = flagDetails;
+  }
+  return report;
 }
 
 /** Trigger a browser download of `sofos-diagnostics.json` and return the report object. */
-export async function downloadDiagnostics() {
-  const report = await buildDiagnostics();
+export async function downloadDiagnostics(opts = {}) {
+  const report = await buildDiagnostics(opts);
   if (typeof globalThis.document === 'undefined' || typeof globalThis.Blob === 'undefined') {
     return report;
   }

@@ -84,3 +84,108 @@ export function applyTheme(theme = 'auto') {
   if (screenSw) screenSw.checked = resolved === 'dark';
   return resolved;
 }
+
+/** Update the global `#offline-pack-bar` and any mounted Settings offline panel with live status. */
+export function syncOfflinePackUi(status, onTrigger) {
+  if (typeof globalThis.document === 'undefined' || !status) return;
+  const doc = globalThis.document;
+  const bar = doc.getElementById?.('offline-pack-bar');
+  const textEl = doc.getElementById?.('offline-pack-text');
+  const progEl = doc.getElementById?.('offline-pack-progress');
+  const retryBtn = doc.getElementById?.('offline-pack-retry');
+  const closeBtn = doc.getElementById?.('offline-pack-close');
+
+  const done = Math.max(0, Number(status.done) || 0);
+  const total = Math.max(0, Number(status.total) || 0);
+  const hasActivity = Boolean(status.downloading || status.ready || status.error);
+
+  let label = 'Offline pack not downloaded yet.';
+  let tone = '';
+  if (status.downloading) {
+    label = total > 0
+      ? `Downloading offline pack: ${done} / ${total} files…`
+      : 'Downloading offline pack…';
+    tone = 'blue';
+  } else if (status.error) {
+    label = `Offline pack error: ${status.error}`;
+    tone = 'bad';
+  } else if (status.ready) {
+    label = total > 0
+      ? `Offline pack ready (${done} / ${total} files cached).`
+      : 'Offline pack ready.';
+    tone = 'good';
+  }
+
+  if (bar) {
+    bar.hidden = !hasActivity;
+    if (tone) bar.dataset.tone = tone;
+    else delete bar.dataset.tone;
+  }
+  if (textEl) textEl.textContent = label;
+  if (progEl) {
+    progEl.max = total > 0 ? total : 1;
+    progEl.value = status.ready ? (total > 0 ? total : 1) : done;
+    progEl.hidden = !status.downloading && !status.ready;
+  }
+  if (retryBtn) {
+    retryBtn.hidden = !status.error;
+    retryBtn.onclick = () => onTrigger?.();
+  }
+  if (closeBtn) {
+    closeBtn.hidden = Boolean(status.downloading);
+    closeBtn.onclick = () => { if (bar) bar.hidden = true; };
+  }
+
+  // Also sync the Settings screen offline panel if currently mounted.
+  const settingsPanel = doc.getElementById?.('settings-offline-panel');
+  if (settingsPanel) {
+    const sText = settingsPanel.querySelector?.('.offline-pack-status');
+    const sProg = settingsPanel.querySelector?.('progress');
+    const sBtn = settingsPanel.querySelector?.('button');
+    if (sText) sText.textContent = label;
+    if (sProg) {
+      sProg.max = total > 0 ? total : 1;
+      sProg.value = status.ready ? (total > 0 ? total : 1) : done;
+      sProg.hidden = !status.downloading && !status.ready;
+    }
+    if (sBtn) {
+      sBtn.disabled = Boolean(status.downloading);
+      sBtn.textContent = status.error ? 'Retry Offline Pack' : (status.ready ? 'Refresh Offline Pack' : 'Download Offline Pack');
+    }
+  }
+}
+
+/** Inject or update the Offline Pack card inside the rendered Settings screen container. */
+export function mountSettingsOfflinePanel(status, onTrigger) {
+  if (typeof globalThis.document === 'undefined') return;
+  const doc = globalThis.document;
+  const screen = doc.querySelector?.('.sofos-settings-screen');
+  if (!screen || doc.getElementById?.('settings-offline-panel')) {
+    syncOfflinePackUi(status, onTrigger);
+    return;
+  }
+  const panel = doc.createElement('section');
+  panel.id = 'settings-offline-panel';
+  panel.className = 'panel';
+  panel.dataset.tone = 'blue';
+  const h2 = doc.createElement('h2');
+  h2.textContent = 'Offline Pack';
+  const p = doc.createElement('p');
+  p.className = 'muted offline-pack-status';
+  p.setAttribute('role', 'status');
+  const prog = doc.createElement('progress');
+  prog.max = 1;
+  prog.value = 0;
+  prog.hidden = true;
+  const actions = doc.createElement('div');
+  actions.className = 'actions sofos-action-row';
+  const btn = doc.createElement('button');
+  btn.type = 'button';
+  btn.className = 'small sofos-btn';
+  btn.textContent = 'Download Offline Pack';
+  btn.addEventListener('click', () => onTrigger?.());
+  actions.appendChild(btn);
+  panel.append(h2, p, prog, actions);
+  screen.appendChild(panel);
+  syncOfflinePackUi(status, onTrigger);
+}

@@ -3,12 +3,18 @@
  * Boots strictly on `manifest.json`, registers `sw.js`, and lazy-renders each screen.
  */
 
-import { setState, state } from './app-state.mjs';
+import { setState, state, subscribe } from './app-state.mjs';
 import { clearCache, loadManifest } from './data-load.mjs';
 import { downloadDiagnostics } from './diagnostics.mjs';
 import { loadFlags } from './flags.mjs';
-import { goBack, navigate, onRouteChange, renderChrome } from './nav.mjs';
-import { applyTheme, loadSettings, saveSettings } from './settings.mjs';
+import { goBack, navigate, onRouteChange, parseHashRoute, renderChrome } from './nav.mjs';
+import {
+  applyTheme,
+  loadSettings,
+  mountSettingsOfflinePanel,
+  saveSettings,
+  syncOfflinePackUi,
+} from './settings.mjs';
 import {
   clearAdaptive,
   clearExam,
@@ -19,6 +25,7 @@ import {
   loadExam,
   loadSession,
   loadStats,
+  onStateImported,
   removeKey,
   validateAgainstManifest,
 } from './storage.mjs';
@@ -37,16 +44,16 @@ export function announce(message) {
 function updateVersionFooter(manifest) {
   const el = globalThis.document?.getElementById('app-version');
   if (!el || !manifest) return;
-  const ver = manifest.version || 'v1.0.0';
+  const ver = manifest.version || 'v1.1.1';
   const rawDate = String(manifest.bankVersion || '').slice(0, 10);
-  let dateStr = '30 Nov 2026';
+  let dateStr = '1 Dec 2026';
   if (/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
     const dt = new Date(`${rawDate}T12:00:00Z`);
     if (!Number.isNaN(dt.getTime())) {
       dateStr = dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
     }
   }
-  el.textContent = `SOFOS · ${ver} · ${dateStr}`;
+  el.textContent = `Sofos · ${ver} · ${dateStr}`;
 }
 
 /** Register `./sw.js` and subscribe to offline pack prefetch progress messages. */
@@ -87,16 +94,37 @@ async function registerServiceWorker() {
   }
 }
 
-/** Request the active Service Worker to download all on-demand study shards. */
+/** Request the active Service Worker to download all app assets and study shards. */
 export function triggerOfflinePack() {
   const worker = swRegistration?.active || globalThis.navigator?.serviceWorker?.controller;
   if (!worker) {
-    setState({ offlineStatus: { ...state.offlineStatus, error: 'Offline service worker unavailable.' } });
+    setState({
+      offlineStatus: {
+        ...state.offlineStatus,
+        downloading: false,
+        error: 'Offline service worker unavailable. Reload the page and try again.',
+      },
+    });
     return false;
   }
-  setState({ offlineStatus: { ready: false, downloading: true, done: 0, total: 16, error: null } });
+  setState({ offlineStatus: { ready: false, downloading: true, done: 0, total: 0, error: null } });
   worker.postMessage({ type: 'prefetch-all' });
   return true;
+}
+
+/** Rehydrate global app state and active theme from localStorage after an import. */
+function rehydrateFromStorage() {
+  const freshSettings = loadSettings();
+  applyTheme(freshSettings.theme);
+  setState({
+    settings: freshSettings,
+    nickname: freshSettings.nickname || '',
+    stats: loadStats(),
+    flags: loadFlags(),
+    session: loadSession(),
+    exam: loadExam(),
+    adaptive: loadAdaptive(),
+  });
 }
 
 /** Wipe all Sofos local storage keys and return to the Welcome screen. */
@@ -115,6 +143,7 @@ export function resetLocalData() {
     session: null,
     exam: null,
     adaptive: null,
+    lastSummary: null,
     nickname: '',
     navHistory: [],
   });
@@ -157,6 +186,9 @@ async function renderRoute(screen, params) {
   try {
     const cleanup = await dispatchScreen(main, screen, ctx);
     if (typeof cleanup === 'function') activeCleanup = cleanup;
+    if (screen === 'settings') {
+      mountSettingsOfflinePanel(state.offlineStatus, triggerOfflinePack);
+    }
   } catch (err) {
     main.innerHTML = '';
     const panel = globalThis.document.createElement('section');
@@ -190,6 +222,7 @@ async function dispatchScreen(main, screen, ctx) {
   if (screen === 'glossary') return (await import('./screens-glossary.mjs')).renderGlossaryScreen(main, ctx);
   if (screen === 'scholar') return (await import('./screens-scholar.mjs')).renderScholarScreen(main, ctx);
   if (screen === 'cards') return (await import('./cards-ui.mjs')).renderCardsScreen(main, ctx);
+  if (screen === 'missed-review') return (await import('./screens-review.mjs')).renderMissedReviewScreen(main, ctx);
   if (screen === 'exam-setup') return (await import('./screens-exam.mjs')).renderExamSetupScreen(main, ctx);
   if (screen === 'exam') return (await import('./screens-exam.mjs')).renderExamScreen(main, ctx);
   if (screen === 'exam-results') return (await import('./screens-exam.mjs')).renderExamResultsScreen(main, ctx);
@@ -228,7 +261,9 @@ export async function bootApp() {
   } catch {
     manifest = { bankVersion: 'offline', build: 1, domains: [], shards: {}, items: {} };
   }
-  validateAgainstManifest(manifest);
+  if (manifest && manifest.bankVersion !== 'offline' && manifest.items && Object.keys(manifest.items).length > 0) {
+    validateAgainstManifest(manifest);
+  }
   updateVersionFooter(manifest);
   setState({
     manifest,
@@ -240,6 +275,8 @@ export async function bootApp() {
     exam: loadExam(),
     adaptive: loadAdaptive(),
   });
+  subscribe((s) => { syncOfflinePackUi(s.offlineStatus, triggerOfflinePack); });
+  onStateImported(() => { rehydrateFromStorage(); });
   onRouteChange((screen, params) => { renderRoute(screen, params); });
   renderChrome(globalThis.document, {
     onOfflinePack: triggerOfflinePack,
@@ -247,8 +284,13 @@ export async function bootApp() {
     onReset: resetLocalData,
   });
   registerServiceWorker();
-  const initialScreen = settings.tutorialSeen ? 'welcome' : 'welcome';
-  navigate(initialScreen, { showTutorialOnStart: !settings.tutorialSeen }, { replace: true });
+  const hashRoute = parseHashRoute(globalThis.window?.location?.hash);
+  if (hashRoute) {
+    navigate(hashRoute.screen, hashRoute.params, { replace: true });
+  } else {
+    const initialScreen = settings.tutorialSeen ? 'home' : 'welcome';
+    navigate(initialScreen, { showTutorialOnStart: !settings.tutorialSeen }, { replace: true });
+  }
 }
 
 if (typeof globalThis.document !== 'undefined') {

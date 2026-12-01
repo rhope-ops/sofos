@@ -1,21 +1,31 @@
 /**
- * Sofos empirical difficulty tier classification, visibility rules, and prism foil card styling.
- * Hides difficulty badges during live Exam and Adaptive modes, reveals post-answer by default
- * in Standard Quiz, and keeps a solid --sheet surface with reduced-motion static fallback.
+ * Sofos empirical difficulty tier classification, visibility rules, and centered pill badge.
+ * Two-tier telemetry visual indicator:
+ *   - "legendary" (golden): only 1 in 3 get it right (accuracy <= 1/3, missRate >= 2/3)
+ *   - "mythic" (darker magenta): only 1 in 4 get it right (accuracy <= 0.25, missRate >= 0.75)
+ * Hides difficulty badges during live Exam and Adaptive modes, and reveals a clean centered
+ * pill post-answer by default in Standard Quiz with no card border or foil strip effects.
  */
 
-export const HARDNESS_TIERS = ['standard', 'challenging', 'hard', 'apex'];
+export const HARDNESS_TIERS = ['standard', 'legendary', 'mythic'];
 
 const TIER_SET = new Set(HARDNESS_TIERS);
 const TIER_LABELS = {
-  challenging: 'Challenging',
-  hard: 'Hard',
-  apex: 'Apex',
+  legendary: 'LEGENDARY',
+  mythic: 'MYTHIC',
+};
+const TIER_ARIA_LABELS = {
+  legendary: 'Legendary hard question',
+  mythic: 'Mythic hard question',
 };
 const MIN_CALIBRATION_N = 50;
+const LEGENDARY_MAX_ACCURACY = 1 / 3;
+const MYTHIC_MAX_ACCURACY = 0.25;
+const LEGENDARY_MIN_MISS = 2 / 3;
+const MYTHIC_MIN_MISS = 0.75;
 
-// Classify an item's empirical hardness metadata into standard, challenging, hard, apex, or null.
-export function classifyHardness(meta) {
+// Classify an item's empirical hardness metadata into standard, legendary, mythic, or null.
+export function classifyHardness(meta, opts = {}) {
   if (!meta) {
     return null;
   }
@@ -26,32 +36,43 @@ export function classifyHardness(meta) {
   if (typeof meta !== 'object') {
     return null;
   }
-  if (typeof meta.n === 'number' && meta.n < MIN_CALIBRATION_N) {
+  if (meta.anomaly === true) {
+    return 'standard';
+  }
+  const minN = typeof opts.minN === 'number' && Number.isFinite(opts.minN) ? opts.minN : MIN_CALIBRATION_N;
+  if (typeof meta.n === 'number' && (!Number.isFinite(meta.n) || meta.n < minN)) {
     return null;
   }
   if (typeof meta.tier === 'string') {
     const lower = meta.tier.trim().toLowerCase();
-    return TIER_SET.has(lower) ? lower : null;
+    if (TIER_SET.has(lower)) {
+      return lower;
+    }
+  }
+  if (typeof meta.accuracy === 'number' && Number.isFinite(meta.accuracy)) {
+    if (meta.accuracy <= MYTHIC_MAX_ACCURACY) {
+      return 'mythic';
+    }
+    if (meta.accuracy <= LEGENDARY_MAX_ACCURACY) {
+      return 'legendary';
+    }
+    return 'standard';
   }
   if (typeof meta.missRate === 'number' && Number.isFinite(meta.missRate)) {
-    if (meta.missRate < 0.30) {
-      return 'standard';
+    if (meta.missRate >= MYTHIC_MIN_MISS) {
+      return 'mythic';
     }
-    if (meta.missRate < 0.50) {
-      return 'challenging';
+    if (meta.missRate >= LEGENDARY_MIN_MISS) {
+      return 'legendary';
     }
-    if (meta.missRate < 0.65) {
-      return 'hard';
-    }
-    const lowerOk = meta.lowerBound === undefined || meta.lowerBound === null || meta.lowerBound >= 0.60;
-    return !meta.anomaly && lowerOk ? 'apex' : 'hard';
+    return 'standard';
   }
   return null;
 }
 
 // Determine whether a difficulty tier badge and foil border may be displayed for the current state.
 export function shouldShowHardness(hardness, opts = {}) {
-  const tier = classifyHardness(hardness);
+  const tier = classifyHardness(hardness, opts);
   if (!tier || tier === 'standard') {
     return false;
   }
@@ -79,7 +100,15 @@ function isReducedMotion() {
 
 // Clear any previous hardness classes, data attributes, and badge pills from a card element.
 function clearHardnessCard(cardEl) {
-  cardEl.classList.remove('hardness-card', 'hardness-challenging', 'hardness-hard', 'hardness-apex', 'hardness-static');
+  cardEl.classList.remove(
+    'hardness-card',
+    'hardness-legendary',
+    'hardness-mythic',
+    'hardness-challenging',
+    'hardness-hard',
+    'hardness-apex',
+    'hardness-static',
+  );
   cardEl.removeAttribute('data-hardness');
   cardEl.removeAttribute('data-hardness-surface');
   cardEl.removeAttribute('data-reduced-motion');
@@ -89,13 +118,13 @@ function clearHardnessCard(cardEl) {
   }
 }
 
-// Apply metallic prism foil border classes and an accessible badge pill to a question card.
+// Apply golden (legendary) or darker-magenta (mythic) centered badge pill to a question card.
 export function applyHardnessCard(cardEl, item, opts = {}) {
   if (!cardEl) {
     return null;
   }
   clearHardnessCard(cardEl);
-  const tier = classifyHardness(item?.hardness);
+  const tier = classifyHardness(item?.hardness, opts);
   if (!shouldShowHardness(tier, opts)) {
     return null;
   }
@@ -108,15 +137,21 @@ export function applyHardnessCard(cardEl, item, opts = {}) {
   cardEl.setAttribute('data-hardness-surface', 'sheet');
   cardEl.setAttribute('data-reduced-motion', String(reduced));
   const doc = cardEl.ownerDocument;
-  const label = TIER_LABELS[tier] || tier;
-  const pct = typeof item?.hardness?.missRate === 'number'
-    ? ` (${Math.round(item.hardness.missRate * 100)}% miss)`
-    : '';
+  const label = TIER_LABELS[tier] || tier.toUpperCase();
+  const ariaLabel = TIER_ARIA_LABELS[tier] || `${label} hard question`;
   const badge = doc.createElement('span');
   badge.className = `hardness-badge hardness-badge--${tier}`;
   badge.setAttribute('role', 'status');
-  badge.setAttribute('aria-label', `Difficulty tier: ${label}${pct}`);
+  badge.setAttribute('aria-label', ariaLabel);
   badge.textContent = label;
-  cardEl.prepend(badge);
+  const heading = cardEl.querySelector('.question-heading');
+  const unitLbl = heading ? heading.querySelector('.unit-label') : null;
+  if (heading && unitLbl && typeof heading.insertBefore === 'function') {
+    heading.insertBefore(badge, unitLbl);
+  } else if (heading) {
+    heading.appendChild(badge);
+  } else {
+    cardEl.prepend(badge);
+  }
   return tier;
 }

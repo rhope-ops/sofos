@@ -6,11 +6,31 @@
 
 export const TELEMETRY_ENDPOINT = '/v1/batch';
 export const VALID_MODES = ['quiz', 'exam', 'adaptive'];
+// D-7A: Live /v1/batch transmission is paused by default until explicitly re-enabled.
+export const TELEMETRY_PAUSED = true;
 
 const VALID_MODE_SET = new Set(VALID_MODES);
 const PUBLIC_ITEM_ID = /^[LT][0-9]{5}$/;
 const VALID_PICKS = new Set(['A', 'B', 'C', 'D']);
 const MAX_BATCH_EVENTS = 90;
+
+// Determine whether telemetry transmission is explicitly enabled for this call.
+function isTelemetryEnabled(opts = {}) {
+  if (opts.enabled !== undefined) {
+    return Boolean(opts.enabled);
+  }
+  if (opts.paused !== undefined) {
+    return !opts.paused;
+  }
+  if (typeof globalThis !== 'undefined' && globalThis.__SOFOS_TELEMETRY_ENABLED__ === true) {
+    return true;
+  }
+  // Allow injected mock beacon functions in isolated unit tests without firing live sendBeacon.
+  if (typeof opts.beaconFn === 'function') {
+    return true;
+  }
+  return !TELEMETRY_PAUSED;
+}
 
 // Convert elapsed milliseconds into the coarse 0..3 time bucket (tb).
 export function computeTimeBucket(elapsedMs) {
@@ -79,6 +99,9 @@ function isSameOriginPath(endpoint) {
 
 // Send a telemetry batch via same-origin navigator.sendBeacon with Content-Type: text/plain.
 export function sendTelemetryBatch(payload, opts = {}) {
+  if (!isTelemetryEnabled(opts)) {
+    return false;
+  }
   if (opts.telemetryOptIn === false) {
     return false;
   }
@@ -145,18 +168,25 @@ export function createTelemetrySession(mode, opts = {}) {
     return true;
   }
 
-  // Flush recorded events once at session completion; no-op when opted out or empty.
+  // Flush recorded events once at session completion; no-op when paused, opted out, or empty.
   function flush() {
     if (flushed) {
       return false;
     }
     flushed = true;
+    if (!isTelemetryEnabled(opts)) {
+      return false;
+    }
     const optedIn = typeof opts.isOptedIn === 'function' ? Boolean(opts.isOptedIn()) : opts.telemetryOptIn !== false;
     if (!optedIn || events.length === 0) {
       return false;
     }
     return sendTelemetryBatch(buildBatchPayload(mode, events), {
-      telemetryOptIn: true, endpoint: opts.endpoint || TELEMETRY_ENDPOINT, beaconFn: opts.beaconFn,
+      telemetryOptIn: true,
+      endpoint: opts.endpoint || TELEMETRY_ENDPOINT,
+      beaconFn: opts.beaconFn,
+      enabled: opts.enabled,
+      paused: opts.paused,
     });
   }
 

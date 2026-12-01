@@ -96,7 +96,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Impact", "Intelligence sources", "Life cycle", "Likelihood", "Threat feeds"]
   },
   {
     "id": "SG-2.1-02",
@@ -200,7 +201,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Common Vulnerabilities and Exposures", "CVE", "Common Vulnerability Scoring System", "CVSS", "Default credentials", "Deserialization of untrusted data", "Improper authentication", "Improper input validation", "Missing authorization / broken access control", "Out-of-bounds write (memory corruption)", "Prioritization", "Use after free"]
   },
   {
     "id": "SG-2.2-01",
@@ -301,7 +303,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Accidental/unintentional", "Competitor", "Crime syndicate/organized crime", "Insider", "State-sponsored", "Terrorist", "Unskilled attacker"]
   },
   {
     "id": "SG-2.2-02",
@@ -401,7 +404,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Espionage", "Extortion", "Fear/chaos", "Financial", "Intellectual property", "Notoriety"]
   },
   {
     "id": "SG-2.2-03",
@@ -498,7 +502,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Internal/external", "Level of sophistication/capability", "Resources/funding"]
   },
   {
     "id": "SG-2.3-01",
@@ -603,7 +608,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Collaboration tools", "Completely Automated Public Turing test to tell Computers and Humans Apart", "CAPTCHA", "Email", "Embedded content", "Embedded macros", "Instant messaging", "Portable Document Formats", "PDF", "Quick response codes", "QR", "Rich Communication Services", "RCS", "Rich Text Format documents", "RTF", "Short Message Service", "SMS"]
   },
   {
     "id": "SG-2.3-02",
@@ -709,7 +715,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Advanced persistent threat", "APT", "Cookies", "Extensions", "Infrastructure devices", "JavaScript", "Password managers", "Remote desktop", "Session keys", "Session tokens", "Virtual Network Computing", "VNC", "Virtual private network", "VPN", "Virtualized devices"]
   },
   {
     "id": "SG-2.3-03",
@@ -813,7 +820,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Built-in tools", "certutil", "Malicious Universal Serial Bus (USB)", "Mobile devices", "PowerShell", "PsExec", "Scheduled tasks / cron", "Servers", "Windows Command Shell (cmd)", "Windows Management Instrumentation (WMI)"]
   },
   {
     "id": "SG-2.3-04",
@@ -916,7 +924,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Biometric", "Contractor", "Impersonation", "Logistic providers", "Managed service providers", "Software as a service providers", "SaaS", "Third-party providers", "Visitor", "Watering hole"]
   },
   {
     "id": "SG-2.3-05",
@@ -1020,7 +1029,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Access passes", "Access vestibule", "Bluetooth", "Cameras", "Lock and key", "Near-field communications", "NFC", "Operational technology (OT)-based", "Printers", "Radio frequency", "RF", "Sensors"]
   },
   {
     "id": "SG-2.4-01",
@@ -1124,7 +1134,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Misconfiguration", "Obsolete systems", "Operating system (OS)-based", "Rogue devices", "Shadow IT", "Unmanaged systems", "Unmanaged/stale credentials", "Unpatched systems", "Unsupported products", "Zero-day"]
   },
   {
     "id": "SG-2.4-02",
@@ -1233,7 +1244,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Dynamic Host Configuration Protocol (UDP 67/68)", "DHCP", "Domain Name System (UDP/TCP 53)", "DNS", "FTP - TCP 20/21", "HTTP - TCP 80", "HTTPS - TCP 443", "IMAP - TCP 143", "IMAPS - TCP 993", "NTP - UDP 123", "POP3 - TCP 110", "POP3S - TCP 995", "SMTP - TCP 25", "SMTP submission - TCP 587", "SSH (also SFTP, SCP) - TCP 22", "Telnet - TCP 23", "TFTP - UDP 69"]
   },
   {
     "id": "SG-2.4-03",
@@ -1337,7 +1349,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Kerberos - TCP/UDP 88", "LDAP - TCP 389", "LDAPS - TCP 636", "Microsoft SQL Server - TCP 1433", "RADIUS - UDP 1812/1813", "RDP - TCP 3389", "SMB - TCP 445", "SNMP - UDP 161/162", "Syslog - UDP 514", "VNC - TCP 5900"]
   },
   {
     "id": "SG-2.4-04",
@@ -1443,7 +1456,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Hardcoded secrets", "Identity providers", "Large language models", "LLM", "Malicious update", "Public object storage", "Public repositories", "Resource reuse", "Time-of-check", "TOC", "Time-of-use", "TOU", "Unsafe exception handling", "VM escape", "VM sprawl"]
   },
   {
     "id": "SG-2.4-05",
@@ -1545,7 +1559,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Collision attack", "MD5 collisions", "SHA-1 collisions / deprecation", "SSL 3.0", "TLS 1.0 and 1.1"]
   },
   {
     "id": "SG-2.4-06",
@@ -1648,7 +1663,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Bluetooth and Bluetooth Low Energy", "Jailbreaking / rooting", "RFID", "Sideloading", "WEP", "Wi-Fi Protected Setup (WPS)", "WPA2", "Zigbee"]
   },
   {
     "id": "SG-2.5-01",
@@ -1752,7 +1768,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Adware", "Fileless malware", "Keylogger", "Logic bomb", "Ransomware", "Rootkit", "Spyware", "Trojan", "Virus", "Worm"]
   },
   {
     "id": "SG-2.5-02",
@@ -1850,7 +1867,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Forced entry", "Shoulder surfing", "Skimming", "Tailgating"]
   },
   {
     "id": "SG-2.5-03",
@@ -1962,7 +1980,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Application-layer exhaustion", "ARP spoofing / poisoning", "Cache poisoning", "Direct network (volumetric) flood", "DNS tunneling", "Domain generation algorithm (DGA)", "Domain hijacking", "Email sender spoofing", "Evil twin", "IP address spoofing", "MAC address spoofing", "On-path", "Protocol downgrade", "Reflection / amplification", "Rogue access point", "Rogue DHCP server", "Sniffing", "SYN flood"]
   },
   {
     "id": "SG-2.5-04",
@@ -2064,7 +2083,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Deepfake", "Phishing", "Quishing", "Smishing", "Spear phishing", "Vishing", "Whaling"]
   },
   {
     "id": "SG-2.5-05",
@@ -2170,7 +2190,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Account lockout", "Concurrent sessions", "Domain", "Excessive resource consumption", "File system artifacts", "Hash", "Impossible travel", "Internet Protocol (IP) address", "Log manipulation", "Malicious processes", "Plaintext strings", "Timestamp"]
   },
   {
     "id": "SG-2.5-06",
@@ -2279,7 +2300,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Buffer overflow", "Code injection", "Cross-site request forgery (CSRF)", "Cross-site scripting (XSS)", "Directory traversal", "DLL / process injection", "LDAP injection", "NoSQL injection", "OS command injection", "Privilege escalation", "Replay", "Server-side request forgery (SSRF)", "SQL injection", "XML external entity (XXE)", "XML injection"]
   },
   {
     "id": "SG-2.5-07",
@@ -2381,7 +2403,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Adversary-in-the-middle phishing proxy", "Brute force", "MFA fatigue (push bombing)", "Password spraying", "Session cookie / token theft", "SIM swapping", "User enumeration"]
   },
   {
     "id": "SG-2.6-01",
@@ -2482,7 +2505,8 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Code execution", "Evasion", "Jailbreaking", "Model manipulation", "Poisoning", "Prompt injection", "Session hijacking"]
   },
   {
     "id": "SG-2.6-02",
@@ -2582,6 +2606,7 @@
         "hardness": null,
         "logit": null
       }
-    ]
+    ],
+    "cover_terms": ["Bias", "Data loss", "Ethical considerations", "Explainability", "Hallucinations", "Privacy"]
   }
 ]

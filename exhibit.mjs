@@ -7,6 +7,7 @@
 
 import { renderPictureSvg } from './pictures.mjs';
 import { createEl } from './pbq.mjs';
+import { state, subscribe } from './app-state.mjs';
 
 const TEXT_KINDS = new Set(['terminal', 'log', 'config', 'table']);
 const KIND_LABELS = {
@@ -66,9 +67,36 @@ function syncScrollShadows(scrollEl) {
   scrollEl.classList.toggle('has-scroll-right', maxScroll - left > 2);
 }
 
+// Disconnect any tracked ResizeObserver instances inside a root container.
+export function disconnectExhibitObservers(root) {
+  if (!root) return;
+  const targets = [];
+  if (root._sofosResizeObserver) targets.push(root);
+  if (typeof root.querySelectorAll === 'function') {
+    for (const node of root.querySelectorAll('.exhibit-scroll')) {
+      if (node._sofosResizeObserver) targets.push(node);
+    }
+  }
+  for (const el of targets) {
+    try {
+      el._sofosResizeObserver.disconnect();
+    } catch {
+      // Ignore observer disconnect errors on detached nodes.
+    }
+    delete el._sofosResizeObserver;
+  }
+}
+
 // Schedule scroll-shadow sync once mounted in DOM and observe container resizes.
 function observeScrollShadows(scrollEl) {
-  const run = () => syncScrollShadows(scrollEl);
+  const run = () => {
+    if (scrollEl.isConnected === false && scrollEl._sofosResizeObserver) {
+      scrollEl._sofosResizeObserver.disconnect();
+      delete scrollEl._sofosResizeObserver;
+      return;
+    }
+    syncScrollShadows(scrollEl);
+  };
   run();
   if (typeof requestAnimationFrame === 'function') {
     requestAnimationFrame(run);
@@ -76,6 +104,7 @@ function observeScrollShadows(scrollEl) {
   if (typeof ResizeObserver === 'function') {
     const ro = new ResizeObserver(run);
     ro.observe(scrollEl);
+    scrollEl._sofosResizeObserver = ro;
   }
 }
 
@@ -284,23 +313,47 @@ function openExpandDialog(doc, figure, exhibit, triggerBtn) {
     'aria-label': 'Close expanded exhibit',
     style: 'min-width:44px;min-height:44px;',
   }, 'Close');
-  // Close and remove the expanded exhibit dialog and restore focus.
-  const closeDialog = () => {
+  const openScreen = state.screen;
+  let closed = false;
+  let unsubRoute = null;
+  const onRouteEvent = () => closeDialog(false);
+  // Close and remove the expanded exhibit dialog, clean up listeners/observers, and optionally restore focus.
+  const closeDialog = (restoreFocus = true) => {
+    if (closed) return;
+    closed = true;
+    if (typeof unsubRoute === 'function') {
+      unsubRoute();
+      unsubRoute = null;
+    }
+    if (typeof window !== 'undefined' && typeof window.removeEventListener === 'function') {
+      window.removeEventListener('hashchange', onRouteEvent);
+      window.removeEventListener('popstate', onRouteEvent);
+    }
+    disconnectExhibitObservers(dialog);
     if (typeof dialog.close === 'function' && dialog.open) {
       dialog.close();
     } else {
       dialog.removeAttribute('open');
     }
     dialog.remove();
-    if (triggerBtn && typeof triggerBtn.focus === 'function') {
+    if (restoreFocus && triggerBtn && typeof triggerBtn.focus === 'function') {
       triggerBtn.focus();
     }
   };
-  closeBtn.addEventListener('click', closeDialog);
-  dialog.addEventListener('cancel', closeDialog);
+  unsubRoute = subscribe((nextState) => {
+    if (nextState.screen !== openScreen) {
+      closeDialog(false);
+    }
+  });
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('hashchange', onRouteEvent);
+    window.addEventListener('popstate', onRouteEvent);
+  }
+  closeBtn.addEventListener('click', () => closeDialog(true));
+  dialog.addEventListener('cancel', () => closeDialog(true));
   dialog.addEventListener('click', (e) => {
     if (e.target === dialog) {
-      closeDialog();
+      closeDialog(true);
     }
   });
   controls.appendChild(closeBtn);
@@ -315,11 +368,26 @@ function openExpandDialog(doc, figure, exhibit, triggerBtn) {
   return dialog;
 }
 
+// Close and remove any open .exhibit-dialog elements in the given document.
+export function closeExhibitDialogs(doc = typeof document !== 'undefined' ? document : null) {
+  if (!doc || typeof doc.querySelectorAll !== 'function') return;
+  for (const dlg of doc.querySelectorAll('dialog.exhibit-dialog')) {
+    disconnectExhibitObservers(dlg);
+    if (typeof dlg.close === 'function' && dlg.open) {
+      dlg.close();
+    } else {
+      dlg.removeAttribute('open');
+    }
+    dlg.remove();
+  }
+}
+
 // Render a text, dashboard, or topology exhibit into container and return the created <figure>.
 export function renderExhibit(container, exhibit, opts = {}) {
   if (!container || !exhibit) {
     throw new Error('renderExhibit requires container and exhibit');
   }
+  disconnectExhibitObservers(container);
   const doc = container.ownerDocument;
   const isText = TEXT_KINDS.has(exhibit.kind);
   const isDash = isHtmlDashboard(exhibit);

@@ -74,10 +74,88 @@ function readRaw(store, key) {
   }
 }
 
+/** Extract all unique item ID strings referenced by a saved session, exam, or adaptive run. */
+export function extractRunItemIds(run) {
+  if (!run || typeof run !== 'object') return [];
+  const ids = new Set();
+  const addEntry = (entry) => {
+    if (typeof entry === 'string' && entry.trim()) ids.add(entry.trim());
+    else if (entry && typeof entry === 'object' && typeof entry.id === 'string' && entry.id.trim()) ids.add(entry.id.trim());
+    else if (entry && typeof entry === 'object' && typeof entry.itemId === 'string' && entry.itemId.trim()) ids.add(entry.itemId.trim());
+  };
+  for (const field of ['itemIds', 'queue', 'items', 'usedIds', 'retryQueue']) {
+    if (Array.isArray(run[field])) {
+      for (const entry of run[field]) addEntry(entry);
+    }
+  }
+  addEntry(run.currentItemId);
+  addEntry(run.currentItem);
+  return [...ids];
+}
+
+/** Convert a session/exam/adaptive payload to an ID-only snapshot suitable for localStorage. */
+export function compactRunPayload(run) {
+  if (!run || typeof run !== 'object') return null;
+  const out = { ...run };
+  if (Array.isArray(out.items)) {
+    const ids = out.items
+      .filter((entry) => !(entry && typeof entry === 'object' && entry.retry))
+      .map((entry) => (typeof entry === 'string' ? entry : entry?.id))
+      .filter((id) => typeof id === 'string' && id.trim().length > 0);
+    if (!Array.isArray(out.itemIds) || out.itemIds.length === 0) out.itemIds = ids;
+    delete out.items;
+  }
+  if (out.currentItem && typeof out.currentItem === 'object') {
+    if (!out.currentItemId && typeof out.currentItem.id === 'string' && out.currentItem.id.trim()) {
+      out.currentItemId = out.currentItem.id.trim();
+    }
+    delete out.currentItem;
+  }
+  if (Array.isArray(out.retryQueue)) {
+    out.retryQueue = out.retryQueue
+      .map((entry) => {
+        if (typeof entry === 'string') {
+          const id = entry.trim();
+          return id ? { id, retry: 1 } : null;
+        }
+        if (entry && typeof entry === 'object') {
+          const id = String(entry.id || entry.itemId || '').trim();
+          if (!id) return null;
+          const retry = Math.max(1, Math.trunc(Number(entry.retry) || 1));
+          return { id, retry };
+        }
+        return null;
+      })
+      .filter(Boolean);
+  }
+  if (out.summary && typeof out.summary === 'object' && Array.isArray(out.summary.missed)) {
+    out.summary = {
+      ...out.summary,
+      missed: out.summary.missed.map((m) => {
+        if (!m || typeof m !== 'object') return m;
+        const { item, ...rest } = m;
+        return item && typeof item === 'object' && item.id ? { ...rest, itemId: item.id } : rest;
+      }),
+    };
+  }
+  return out;
+}
+
 /** Migrate stored Sofos records in place to SCHEMA_VERSION. */
 export function migrateStorage(store) {
   if (!store || typeof store.getItem !== 'function') return { migrated: false, version: SCHEMA_VERSION };
   const current = Number(readRaw(store, 'sofos:schemaVersion') || 0);
+  // Always compact any legacy session/exam/adaptive records that still contain raw item objects.
+  for (const runKey of ['sofos:session', 'sofos:exam', 'sofos:adaptive']) {
+    const rawRun = readRaw(store, runKey);
+    if (rawRun && typeof rawRun === 'object' && (Array.isArray(rawRun.items) || (rawRun.currentItem && typeof rawRun.currentItem === 'object'))) {
+      try {
+        store.setItem(runKey, JSON.stringify(compactRunPayload(rawRun)));
+      } catch {
+        // Ignore quota errors during migration.
+      }
+    }
+  }
   if (current >= SCHEMA_VERSION) return { migrated: false, version: current };
   const rawStats = readRaw(store, 'sofos:stats');
   if (rawStats && typeof rawStats === 'object' && !Array.isArray(rawStats)) {
