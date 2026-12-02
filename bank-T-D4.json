@@ -2240,7 +2240,7 @@
     "right": [
       {
         "id": "R1",
-        "text": "Automatically isolate web02.example.com and block the abused account prior to SOC paging"
+        "text": "Automatically isolate the compromised host and block the abused account prior to SOC paging"
       },
       {
         "id": "R2",
@@ -2252,7 +2252,7 @@
       },
       {
         "id": "R4",
-        "text": "Notify the SOC team with enriched alert context and containment status"
+        "text": "Notify the SOC team with enriched alert context and isolation status"
       }
     ],
     "reusable_targets": false,

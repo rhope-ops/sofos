@@ -539,7 +539,7 @@
     "term_id": "T4.1-014",
     "point": "T4.1-014.dis",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A security architect reviews four defensive sensor behaviors observed across a campus LAN. Match each observed behavior to the specific detection or prevention action it demonstrates.",
     "enemies": [
@@ -568,19 +568,19 @@
     "right": [
       {
         "id": "R1",
-        "text": "Passive alert-only detection (logging without blocking)"
+        "text": "Passive notify-only IDS (logs and signals SOC, no drop)"
       },
       {
         "id": "R2",
-        "text": "Inline active prevention (TCP session reset)"
+        "text": "In-path IPS (terminates TCP session)"
       },
       {
         "id": "R3",
-        "text": "Out-of-band passive detection (SPAN/mirror monitoring)"
+        "text": "Out-of-band IDS (SPAN port monitoring)"
       },
       {
         "id": "R4",
-        "text": "Inline active prevention (pre-delivery packet drop)"
+        "text": "Inline active IPS (pre-delivery frame drop)"
       }
     ],
     "reusable_targets": false,
@@ -600,6 +600,7 @@
     "logit": null,
     "key_terms": [
       "LAN",
+      "Detection",
       "Defensive",
       "Reviews"
     ]
@@ -4570,7 +4571,7 @@
     "term_id": "T4.5-016",
     "point": "T4.5-016.app",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "An identity engineer reviews four proposed sign-in flows using fingerprint or facial recognition against NIST SP 800-63B-4 Section 3.2.3. Match each proposed flow to its exact compliance determination.",
     "enemies": [
@@ -4599,19 +4600,19 @@
     "right": [
       {
         "id": "R1",
-        "text": "Compliant: biometric bound to a physical FIDO2 hardware key"
+        "text": "Compliant: biometric bound to a physical passkey token"
       },
       {
         "id": "R2",
-        "text": "Non-compliant: biometric used as a standalone single factor"
+        "text": "Non-compliant: biometric used as a standalone sole check"
       },
       {
         "id": "R3",
-        "text": "Non-compliant: biometric paired only with a memorized password"
+        "text": "Non-compliant: biometric combined only with a static secret"
       },
       {
         "id": "R4",
-        "text": "Compliant: biometric unlocking a possessed cryptographic smart card"
+        "text": "Compliant: biometric activating a user-held PIV/CAC"
       }
     ],
     "reusable_targets": false,
@@ -5636,7 +5637,7 @@
     "term_id": "T4.5-032",
     "point": "T4.5-032.dis",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "Four internal applications require an authenticator app at every login and enforce different minimum lengths for their memorized secret. Match each application policy to its NIST SP 800-63B-4 disposition.",
     "enemies": [
@@ -5665,19 +5666,19 @@
     "right": [
       {
         "id": "R1",
-        "text": "Non-compliant: 6-character floor is two characters below MFA minimum"
+        "text": "Non-compliant: 6-symbol floor is two short of MFA baseline"
       },
       {
         "id": "R2",
-        "text": "Compliant: meets the exact 8-character MFA minimum floor"
+        "text": "Compliant: meets the exact 8-symbol MFA baseline"
       },
       {
         "id": "R3",
-        "text": "Non-compliant: 7-character floor fails the 8-character MFA minimum"
+        "text": "Non-compliant: 7-symbol floor misses the 8-symbol MFA baseline"
       },
       {
         "id": "R4",
-        "text": "Compliant: 12-character policy exceeds the 8-character MFA floor"
+        "text": "Compliant: 12-symbol rule exceeds the 8-symbol MFA baseline"
       }
     ],
     "reusable_targets": false,
@@ -8636,7 +8637,7 @@
     "term_id": "T4.8-021",
     "point": "T4.8-021.app",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A forensic responder selects media-copy strategies for four distinct operational and investigative requests under NIST SP 800-86. Match each scenario to the appropriate collection method and rationale.",
     "enemies": [
@@ -8666,19 +8667,19 @@
     "right": [
       {
         "id": "R1",
-        "text": "Bit-stream image — preserves exact media for criminal prosecution"
+        "text": "Bit-stream image — preserves exact media for court trial"
       },
       {
         "id": "R2",
-        "text": "Bit-stream image — captures deleted files and unallocated slack space"
+        "text": "Bit-stream image — captures unallocated sectors and remnants"
       },
       {
         "id": "R3",
-        "text": "Logical backup — copies active files for routine operational archiving"
+        "text": "Logical backup — copies live files for daily archiving"
       },
       {
         "id": "R4",
-        "text": "Bit-stream image — preserves forensic integrity for disciplinary action"
+        "text": "Bit-stream image — preserves forensic integrity for HR action"
       }
     ],
     "reusable_targets": false,
@@ -8695,7 +8696,10 @@
       "4": "NIST SP 800-86 explicitly recommends a bit-stream image when evidence may support formal employee disciplinary proceedings. Complete bit-level preservation protects against challenges to artifact completeness."
     },
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Operational"
+    ]
   },
   {
     "id": "L04234",

@@ -2034,7 +2034,7 @@
     "term_id": "T3.2-011-M01",
     "point": "T3.2-011-M01.dis",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A hospital security specialist selects packet-encapsulation settings for four clinical VPN connections with different routing and address-translation layouts. Pair each clinic connection with the suitable NIST SP 800-77 Revision 1 encapsulation profile.",
     "enemies": [
@@ -2062,7 +2062,7 @@
     "right": [
       {
         "id": "A",
-        "text": "ESP transport mode (data-center host-to-host low overhead)"
+        "text": "ESP transport mode (flat VLAN host-to-host low cost)"
       },
       {
         "id": "B",
@@ -2070,11 +2070,11 @@
       },
       {
         "id": "C",
-        "text": "ESP tunnel mode (remote-access client full header encryption)"
+        "text": "ESP tunnel mode (traveling tablet VPN hiding inner IP)"
       },
       {
         "id": "D",
-        "text": "ESP transport mode (local VM-to-VM keeping original header)"
+        "text": "ESP transport mode (flat-LAN VM-to-VM retaining outer IP)"
       },
       {
         "id": "E",
@@ -2095,10 +2095,7 @@
       "4": "NIST SP 800-77 Revision 1 notes that ESP transport mode fits host-to-host virtual-machine links on a local subnet. It encrypts the payload directly while preserving the original IP header for internal delivery."
     },
     "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "VPN"
-    ]
+    "logit": null
   },
   {
     "id": "T30032",
@@ -2347,7 +2344,7 @@
     "term_id": "T3.2-013",
     "point": "T3.2-013.dis",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "An internal audit team documents four access-control safeguards across procurement, software release, backup operations, and server administration teams. Match each operational safeguard to the specific access-control design pattern it enforces.",
     "enemies": [
@@ -2377,11 +2374,11 @@
     "right": [
       {
         "id": "A",
-        "text": "Least privilege for non-interactive service accounts"
+        "text": "Least privilege for non-interactive background accounts"
       },
       {
         "id": "B",
-        "text": "Separation of duties across financial workflows"
+        "text": "Separation of duties in financial workflows"
       },
       {
         "id": "C",

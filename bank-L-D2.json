@@ -4436,7 +4436,7 @@
     "term_id": "T2.3-043",
     "point": "T2.3-043.app",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "rush",
     "stem": "An airman audits physical output device protections across a headquarters building under NIST SP 800-53 PE-5. Match each office setup to its physical output-control assessment.",
     "enemies": [
@@ -4464,19 +4464,19 @@
     "right": [
       {
         "id": "A",
-        "text": "Protected — visual display shielded from corridor view"
+        "text": "Protected — optical filter blocks side-angle sightlines"
       },
       {
         "id": "B",
-        "text": "Protected — physical room access restricted"
+        "text": "Protected — access-controlled secure room"
       },
       {
         "id": "C",
-        "text": "Exposed — unshielded screen visible to waiting visitors"
+        "text": "Exposed — unshielded display visible to guests"
       },
       {
         "id": "D",
-        "text": "Exposed — unattended hardcopy output in public area"
+        "text": "Exposed — unguarded corridor output tray"
       }
     ],
     "reusable_targets": false,
@@ -4496,6 +4496,7 @@
     "logit": null,
     "key_terms": [
       "NIST SP 800-53",
+      "Physical",
       "Device"
     ]
   },
@@ -4551,7 +4552,7 @@
     "term_id": "T2.3-045",
     "point": "T2.3-045.app",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A facilities manager reviews four staffing and physical-security events involving server-room locks under NIST SP 800-53 PE-3(g). Match each event to the required lock-management determination.",
     "enemies": [
@@ -4579,7 +4580,7 @@
     "right": [
       {
         "id": "A",
-        "text": "No change required — no key or combination held"
+        "text": "No change required — no lock or PIN held"
       },
       {
         "id": "B",
@@ -4587,7 +4588,7 @@
       },
       {
         "id": "C",
-        "text": "Change combination — compromised code trigger"
+        "text": "Reset PIN — exposed wall-code trigger"
       },
       {
         "id": "D",
@@ -6688,7 +6689,7 @@
     "term_id": "T2.4-014-M02",
     "point": "T2.4-014-M02.app",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "An auditor reviews four operational SHA-1 deployments against NIST SP 800-131A Rev. 2 Table 8. Match each operational use case on the left to its compliance disposition on the right.",
     "enemies": [
@@ -6721,15 +6722,15 @@
       },
       {
         "id": "B",
-        "text": "Disallowed — new digital signature generation"
+        "text": "Disallowed — issuing fresh code-signing certs"
       },
       {
         "id": "C",
-        "text": "Acceptable — non-signature key derivation application"
+        "text": "Acceptable — generating ephemeral keys via KDF"
       },
       {
         "id": "D",
-        "text": "Legacy use — archived digital signature verification"
+        "text": "Legacy use — checking old 2016 release certs"
       }
     ],
     "reusable_targets": false,
@@ -7268,7 +7269,7 @@
     "term_id": "T2.4-018-M03",
     "point": "T2.4-018-M03.app",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "An engineer audits four wireless access-point profiles against Wi-Fi Alliance WPA3 requirements. Match each profile configuration on the left to its specific compliance verdict on the right.",
     "enemies": [
@@ -7298,11 +7299,11 @@
     "right": [
       {
         "id": "A",
-        "text": "Non-compliant — PMF must be changed from disabled to required"
+        "text": "Non-compliant — PMF must be changed from off to required"
       },
       {
         "id": "B",
-        "text": "Non-compliant — fails both legacy-protocol and mandatory-PMF rules"
+        "text": "Non-compliant — fails both cipher-suite and mandatory-PMF rules"
       },
       {
         "id": "C",
@@ -7310,7 +7311,7 @@
       },
       {
         "id": "D",
-        "text": "Non-compliant — legacy protocol fallback must be removed"
+        "text": "Non-compliant — outdated WEP/TKIP ciphers must be removed"
       }
     ],
     "reusable_targets": false,
@@ -7954,7 +7955,7 @@
     "term_id": "T2.5-003",
     "point": "T2.5-003.dis",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "During a campus-wide malware incident, analysts collect four forensic observations from affected hosts. Match each observation to the malware propagation mechanism it demonstrates.",
     "enemies": [
@@ -7983,19 +7984,19 @@
     "right": [
       {
         "id": "A",
-        "text": "File-infecting virus altering legitimate host utility binaries"
+        "text": "File-infecting virus altering trusted host binaries"
       },
       {
         "id": "B",
-        "text": "Autonomous worm scanning adjacent subnets without user action"
+        "text": "Autonomous worm probing neighboring networks without user action"
       },
       {
         "id": "C",
-        "text": "Macro virus infecting local document templates on file open"
+        "text": "Scripted office-file virus altering startup macros on open"
       },
       {
         "id": "D",
-        "text": "Self-contained worm replicating over SMB without modifying OS files"
+        "text": "Self-contained worm spreading over SMB without modifying OS files"
       }
     ],
     "reusable_targets": false,
@@ -8607,7 +8608,7 @@
     "term_id": "T2.5-015-M01",
     "point": "T2.5-015-M01.dis",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A network defender inspects packet captures and NetFlow records from a volumetric outage against 198.51.100.14. Match each telemetry finding to the specific DDoS attack mechanic it demonstrates.",
     "enemies": [
@@ -8636,19 +8637,19 @@
     "right": [
       {
         "id": "A",
-        "text": "Volumetric bandwidth amplification (120x ingress flood multiplier)"
+        "text": "Volumetric bandwidth amplification (120x ingress surge)"
       },
       {
         "id": "B",
-        "text": "Spoofed-source reflection (unsolicited third-party server replies)"
+        "text": "Spoofed-IP reflection (random third-party server traffic)"
       },
       {
         "id": "C",
-        "text": "Per-packet payload amplification (small query, oversized response)"
+        "text": "Per-packet payload amplification (tiny ask, huge reply)"
       },
       {
         "id": "D",
-        "text": "Direct botnet flood (no third-party reflector or amplification)"
+        "text": "Unreflected botnet flood (no third-party reflector or multiplier)"
       }
     ],
     "reusable_targets": false,
@@ -11318,7 +11319,7 @@
     "term_id": "T2.5-050",
     "point": "T2.5-050.dis",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "During a credential-compromise investigation, responders compile four telemetry findings across campus infrastructure. Match each finding to the specific brute-force execution mode and mechanism it indicates.",
     "enemies": [
@@ -11347,19 +11348,19 @@
     "right": [
       {
         "id": "A",
-        "text": "Offline credential theft — staged Kerberos tickets for local cracking"
+        "text": "Offline credential theft — harvested tickets held for local cracking"
       },
       {
         "id": "B",
-        "text": "Offline hash cracking — local GPU/CPU attacks against copied SAM hive"
+        "text": "Offline hash cracking — local GPU/CPU attack on extracted SAM hive"
       },
       {
         "id": "C",
-        "text": "Online host-login brute force — blocked by IP rate limiting"
+        "text": "Online host-auth brute force — blocked by IP rate limiting"
       },
       {
         "id": "D",
-        "text": "Online service brute force — triggers web account lockouts"
+        "text": "Online service brute force — trips web sign-in thresholds"
       }
     ],
     "reusable_targets": false,

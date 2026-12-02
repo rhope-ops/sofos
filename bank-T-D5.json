@@ -638,7 +638,7 @@
     "term_id": "T5.1-010",
     "point": "T5.1-010.def",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "rush",
     "stem": "MSgt Rush audits a digital forensics team's chain-of-custody procedure for an incident archive using the preservation output shown. Match each procedural verification element on the left to the forensic assurance requirement it satisfies on the right.",
     "enemies": [
@@ -679,7 +679,7 @@
       },
       {
         "id": "C",
-        "text": "Baseline filesystem metadata state prior to custody transfer"
+        "text": "Baseline filesystem metadata state before custody handoff"
       },
       {
         "id": "D",
@@ -3072,7 +3072,7 @@
     "term_id": "T5.4-004",
     "point": "T5.4-004.def",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A compliance officer reviews automated 30-day TLS certificate checks (2,592,000 seconds) prior to signing a quarterly availability attestation. Match each governance artifact or output condition on the left to the correct compliance action on the right.",
     "enemies": [
@@ -3105,7 +3105,7 @@
     "right": [
       {
         "id": "A",
-        "text": "Open a remediation ticket and renew the certificate before sign-off"
+        "text": "Open a remediation ticket and renew the expiring cert before sign-off"
       },
       {
         "id": "B",
@@ -3113,11 +3113,11 @@
       },
       {
         "id": "C",
-        "text": "Issue a formal compliance attestation based on demonstrated fulfillment"
+        "text": "Issue an official attestation based on demonstrated fulfillment"
       },
       {
         "id": "D",
-        "text": "Enforce continuous automated compliance monitoring"
+        "text": "Enforce continuous automated gate monitoring"
       }
     ],
     "reusable_targets": false,
@@ -3138,6 +3138,7 @@
     "key_terms": [
       "TLS",
       "Availability",
+      "Compliance",
       "Reviews"
     ]
   },
