@@ -40,6 +40,28 @@ function handleNumberKey(digit, opts) {
   }
 }
 
+// Wrap an option button in `.option-row` with its 32px strike button (or hidden spacer when inactive).
+function createOptionStrikeRow(doc, parent, btn, letter, isInactive) {
+  const row = doc.createElement('div');
+  row.className = isInactive ? 'option-row is-answered' : 'option-row';
+  parent.insertBefore(row, btn);
+  row.appendChild(btn);
+  const strikeBtn = doc.createElement('button');
+  strikeBtn.type = 'button';
+  strikeBtn.className = 'option-strike-btn';
+  strikeBtn.textContent = '✕';
+  if (isInactive) {
+    strikeBtn.disabled = true;
+    strikeBtn.tabIndex = -1;
+    strikeBtn.setAttribute('aria-hidden', 'true');
+  } else {
+    strikeBtn.title = `Cross out option ${letter} (or right-click)`;
+    strikeBtn.setAttribute('aria-label', `Cross out option ${letter}`);
+  }
+  row.appendChild(strikeBtn);
+  return strikeBtn;
+}
+
 /**
  * Attach right-click (`contextmenu`) and compact accessible strike buttons
  * (`.option-strike-btn`) to MC option buttons inside `container`.
@@ -49,55 +71,26 @@ function handleNumberKey(digit, opts) {
  * @returns {function(): void} Cleanup function.
  */
 export function installOptionStrikethrough(container, opts = {}) {
-  if (!container || typeof container.querySelectorAll !== 'function') {
-    return () => {};
-  }
+  if (!container || typeof container.querySelectorAll !== 'function') return () => {};
   const doc = container.ownerDocument || (typeof document !== 'undefined' ? document : null);
-  if (!doc || typeof doc.createElement !== 'function') {
-    return () => {};
-  }
-
+  if (!doc || typeof doc.createElement !== 'function') return () => {};
   const answered = typeof opts.isAnswered === 'function' && opts.isAnswered();
-  if (answered) {
-    clearQuizStrikethrough();
-    return () => {};
-  }
-
+  if (answered) clearQuizStrikethrough();
   const stemText = container.querySelector?.('.sofos-stem')?.textContent?.trim() || '';
   const questionKey = String(opts.questionKey || stemText || '');
-  if (questionKey && questionKey !== lastQuizStrikeKey) {
+  if (!answered && questionKey && questionKey !== lastQuizStrikeKey) {
     quizStruckSet.clear();
     lastQuizStrikeKey = questionKey;
   }
-
-  const buttons = Array.from(container.querySelectorAll('.sofos-option-btn'));
   const cleanups = [];
-
-  buttons.forEach((btn, idx) => {
-    if (!btn || btn.disabled || btn.classList?.contains('eliminated')) {
-      return;
-    }
-    const parent = btn.parentElement;
-    if (!parent || parent.classList?.contains('option-row')) {
-      return;
-    }
-    const optKey = btn.dataset?.canonicalId
-      || btn.querySelector?.('.answer-text, .sofos-opt-text')?.textContent?.trim()
-      || String(idx);
-    const letter = btn.querySelector?.('.letter, .sofos-opt-num')?.textContent?.trim()
-      || String.fromCharCode(65 + idx);
-
-    const row = doc.createElement('div');
-    row.className = 'option-row';
-    parent.insertBefore(row, btn);
-    row.appendChild(btn);
-
-    const strikeBtn = doc.createElement('button');
-    strikeBtn.type = 'button';
-    strikeBtn.className = 'option-strike-btn';
-    strikeBtn.textContent = '✕';
-    strikeBtn.title = `Cross out option ${letter} (or right-click)`;
-    strikeBtn.setAttribute('aria-label', `Cross out option ${letter}`);
+  Array.from(container.querySelectorAll('.sofos-option-btn')).forEach((btn, idx) => {
+    const parent = btn?.parentElement;
+    if (!btn || !parent || parent.classList?.contains('option-row')) return;
+    const isInactive = answered || btn.disabled || btn.classList?.contains('eliminated');
+    const optKey = btn.dataset?.canonicalId || btn.querySelector?.('.answer-text, .sofos-opt-text')?.textContent?.trim() || String(idx);
+    const letter = btn.querySelector?.('.letter, .sofos-opt-num')?.textContent?.trim() || String.fromCharCode(65 + idx);
+    const strikeBtn = createOptionStrikeRow(doc, parent, btn, letter, isInactive);
+    if (isInactive) return;
 
     // Sync `.is-struck` styling and aria-pressed state for this option.
     const syncStrike = () => {
@@ -125,7 +118,6 @@ export function installOptionStrikethrough(container, opts = {}) {
     syncStrike();
     btn.addEventListener('contextmenu', onToggleStrike);
     strikeBtn.addEventListener('click', onToggleStrike);
-    row.appendChild(strikeBtn);
 
     cleanups.push(() => {
       btn.removeEventListener('contextmenu', onToggleStrike);

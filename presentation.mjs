@@ -162,3 +162,13 @@ export function canonicalizeResponse(item, presentation, response) {
   }
   return response;
 }
+
+/** Parse one or more public reference citations from an item into an array of trimmed strings. */
+export function parseItemReferences(item) {
+  if (Array.isArray(item?.ref_labels) && item.ref_labels.length) {
+    return item.ref_labels.map((r) => String(r || '').trim()).filter(Boolean);
+  }
+  const raw = String(item?.ref_label || '').trim();
+  if (!raw) return [];
+  return raw.split(/\s*;\s*/).map((s) => s.trim()).filter(Boolean);
+}

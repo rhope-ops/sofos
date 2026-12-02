@@ -12,6 +12,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   telemetryOptIn: true,
   hardnessDisplay: 'after',
   autoLevel: true,
+  pinQuestion: false,
 });
 
 const VALID_THEMES = new Set(['light', 'dark', 'auto']);
@@ -34,6 +35,7 @@ function sanitizeSettings(raw) {
     telemetryOptIn: src.telemetryOptIn === undefined ? DEFAULT_SETTINGS.telemetryOptIn : Boolean(src.telemetryOptIn),
     hardnessDisplay,
     autoLevel: src.autoLevel === undefined ? DEFAULT_SETTINGS.autoLevel : Boolean(src.autoLevel),
+    pinQuestion: Boolean(src.pinQuestion),
   };
 }
 
@@ -50,14 +52,26 @@ export function getSettings() {
   return { ...cachedSettings };
 }
 
-/** Merge a settings patch, persist to local storage, and apply theme if updated. */
+/** Merge a settings patch, persist to local storage, and apply theme or pin-question state if updated. */
 export function saveSettings(patch) {
   const next = sanitizeSettings({ ...getSettings(), ...(patch || {}) });
   cachedSettings = next;
   saveJson(KEYS.settings, next);
   if (typeof next.nickname === 'string') saveJson(KEYS.nickname, next.nickname);
   if (patch && 'theme' in patch) applyTheme(next.theme);
+  if (patch && 'pinQuestion' in patch) applyPinQuestion(next.pinQuestion);
   return { ...next };
+}
+
+/** Apply the "Pin question while scrolling" preference to `html[data-pin-question]` and sync its switch. */
+export function applyPinQuestion(enabled = false) {
+  const on = Boolean(enabled);
+  if (typeof globalThis.document === 'undefined') return on;
+  const root = globalThis.document.documentElement;
+  if (root) root.dataset.pinQuestion = on ? 'true' : 'false';
+  const sw = globalThis.document.getElementById?.('settings-pin-question');
+  if (sw) sw.checked = on;
+  return on;
 }
 
 /** Resolve and apply the active theme (`light`, `dark`, or `auto`) to the document. */
