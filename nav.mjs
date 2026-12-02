@@ -153,16 +153,156 @@ export function goBack(fallback = 'home') {
   return getCurrentRoute();
 }
 
-/** Wire header navigation links, settings drawer toggle, and hash/popstate routing on the root DOM. */
+const PHONE_QUERY = '(max-width: 640px)';
+const NARROW_OR_SHORT_QUERY = '(max-width: 640px), (max-height: 520px)';
+const TOP_REVEAL = 48;
+const INTENT_MS = 1000;
+let navScrollState = { lastY: 0, upRun: 0, intentUpAt: 0 };
+
+/** Measure header height and its collapsible top row on phones, storing CSS custom properties on `:root`. */
+export function measureHeaderRows(doc = globalThis.document) {
+  if (!doc) return { headerHeight: 64, topRow: 56 };
+  const header = doc.getElementById?.('app-header') || doc.querySelector?.('header');
+  if (!header) return { headerHeight: 64, topRow: 56 };
+  const h = Math.round(header.getBoundingClientRect?.().height || 64);
+  const screensRow = header.querySelector?.('.screens');
+  const screensH = screensRow ? Math.round(screensRow.getBoundingClientRect?.().height || 44) : 44;
+  const topRow = Math.max(0, h - screensH);
+  const root = doc.documentElement;
+  if (root?.style) {
+    root.style.setProperty('--header-height', `${h}px`);
+    if (topRow > 0) root.style.setProperty('--top-row', `${topRow}px`);
+  }
+  return { headerHeight: h, topRow };
+}
+
+/** Toggle mobile `header.nav-only` (hides the top logo/gear row while keeping screen tabs sticky). */
+export function navOnly(on, doc = globalThis.document) {
+  if (!doc || typeof globalThis.window === 'undefined') return false;
+  const isPhone = Boolean(globalThis.window.matchMedia?.(PHONE_QUERY)?.matches);
+  const header = doc.getElementById?.('app-header') || doc.querySelector?.('header');
+  if (!header) return false;
+  const panel = doc.getElementById?.('tools-panel');
+  const menuOpen = Boolean(panel && !panel.hidden);
+  const liveExam = doc.documentElement?.dataset?.exam === 'live';
+  const next = Boolean(on && isPhone && !menuOpen && !liveExam);
+  measureHeaderRows(doc);
+  header.classList.toggle('nav-only', next);
+  return next;
+}
+
+/** Return the visible sticky header cover height in px (accounting for `header.nav-only` on phones). */
+export function headerCover(doc = globalThis.document) {
+  const { headerHeight, topRow } = measureHeaderRows(doc);
+  const header = doc?.getElementById?.('app-header') || doc?.querySelector?.('header');
+  if (header?.classList?.contains('nav-only')) {
+    return Math.max(0, headerHeight - topRow);
+  }
+  return headerHeight;
+}
+
+/**
+ * Pan the viewport to the active question sheet and its answers:
+ * - On phones/short viewports: collapses the top header row (`navOnly(true)`), resets scroll to 0 before
+ *   measuring so sticky pins never skew the offset, and scrolls `.question-focus` right under the sticky bar.
+ * - On desktop: centers `.q-sheet` through `.navrow` in the space beneath the sticky header.
+ */
+export function positionStudyQuestion(sec, { instant = true } = {}) {
+  if (typeof globalThis.window === 'undefined' || typeof globalThis.document === 'undefined' || !sec) return false;
+  const win = globalThis.window;
+  const doc = globalThis.document;
+  const narrow = Boolean(win.matchMedia?.(NARROW_OR_SHORT_QUERY)?.matches);
+  const liveExam = doc.documentElement?.dataset?.exam === 'live';
+
+  if (narrow) {
+    if (!liveExam) navOnly(true, doc);
+    const focus = sec.querySelector?.('.question-focus') || sec.querySelector?.('.q-sheet');
+    if (!focus) return false;
+    win.scrollTo?.({ top: 0, behavior: 'instant' });
+    const cover = liveExam
+      ? Math.round(sec.querySelector?.('.exam-top')?.getBoundingClientRect?.().height || 0)
+      : headerCover(doc);
+    const top = (focus.getBoundingClientRect?.().top || 0) + (win.scrollY || 0);
+    const targetY = Math.max(0, Math.round(top - cover - 10));
+    win.scrollTo?.({ top: targetY, behavior: 'instant' });
+    if (!liveExam && (win.scrollY || 0) <= measureHeaderRows(doc).topRow) {
+      navOnly(false, doc);
+    }
+    for (const item of sec.querySelectorAll?.('.answers .item') || []) {
+      item.scrollTop = 0;
+    }
+    return true;
+  }
+
+  const sheet = sec.querySelector?.('.q-sheet');
+  const nav = sec.querySelector?.('.navrow') || sheet;
+  if (!sheet) return false;
+  const coverTop = liveExam
+    ? headerCover(doc) + Math.round(sec.querySelector?.('.exam-top')?.getBoundingClientRect?.().height || 0)
+    : headerCover(doc);
+  const sRect = sheet.getBoundingClientRect?.();
+  const nRect = nav?.getBoundingClientRect?.() || sRect;
+  if (!sRect) return false;
+  const space = (win.innerHeight || 800) - coverTop;
+  const height = (nRect?.bottom ?? sRect.bottom) - sRect.top;
+  const gap = 10;
+  const offset = height + 2 * gap <= space ? coverTop + (space - height) / 2 : coverTop + gap;
+  const maxScroll = Math.max(0, (doc.documentElement?.scrollHeight || 0) - (win.innerHeight || 800));
+  const targetY = Math.round(Math.min(Math.max(0, (win.scrollY || 0) + sRect.top - offset), maxScroll));
+  const reduced = Boolean(win.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+  win.scrollTo?.({ top: targetY, behavior: instant || reduced ? 'instant' : 'smooth' });
+  return true;
+}
+
+// Wire mobile scroll-intent auto-hide on the sticky header top row.
+function installMobileHeaderAutoHide(doc, win, bind) {
+  let touchStartY = 0;
+  // Record intentional upward scroll gesture timestamp.
+  const markUpIntent = () => { navScrollState.intentUpAt = Date.now(); };
+  bind(win, 'touchstart', (e) => { touchStartY = e.touches?.[0]?.clientY ?? 0; }, { passive: true });
+  bind(win, 'touchmove', (e) => {
+    const y = e.touches?.[0]?.clientY ?? touchStartY;
+    if (y - touchStartY > 12) markUpIntent();
+  }, { passive: true });
+  bind(win, 'wheel', (e) => { if (e.deltaY < 0) markUpIntent(); }, { passive: true });
+  bind(win, 'scroll', () => {
+    if (!win.matchMedia?.(PHONE_QUERY)?.matches) {
+      navOnly(false, doc);
+      return;
+    }
+    const y = Math.max(0, win.scrollY || 0);
+    const dy = y - navScrollState.lastY;
+    navScrollState.lastY = y;
+    if (y <= measureHeaderRows(doc).topRow) {
+      navScrollState.upRun = 0;
+      navOnly(false, doc);
+      return;
+    }
+    if (dy > 4) {
+      navScrollState.upRun = 0;
+      navOnly(true, doc);
+    } else if (dy < 0 && Date.now() - navScrollState.intentUpAt <= INTENT_MS) {
+      navScrollState.upRun -= dy;
+      if (navScrollState.upRun >= TOP_REVEAL) navOnly(false, doc);
+    }
+  }, { passive: true });
+  bind(win, 'resize', () => {
+    measureHeaderRows(doc);
+    if (!win.matchMedia?.(PHONE_QUERY)?.matches) navOnly(false, doc);
+  }, { passive: true });
+  measureHeaderRows(doc);
+}
+
+/** Wire header navigation links, settings drawer toggle, mobile auto-hide header, and hash/popstate routing. */
 export function renderChrome(root, opts = {}) {
   const doc = root || (typeof globalThis.document !== 'undefined' ? globalThis.document : null);
   if (!doc) return () => {};
   const cleanups = [];
   // Bind an event listener and register its cleanup callback.
-  const bind = (el, evt, fn) => {
+  const bind = (el, evt, fn, options) => {
     if (!el) return;
-    el.addEventListener(evt, fn);
-    cleanups.push(() => el.removeEventListener(evt, fn));
+    el.addEventListener(evt, fn, options);
+    cleanups.push(() => el.removeEventListener(evt, fn, options));
   };
   const toggle = doc.getElementById?.('tools-toggle');
   const panel = doc.getElementById?.('tools-panel');
@@ -171,8 +311,7 @@ export function renderChrome(root, opts = {}) {
     if (panel) panel.hidden = true;
     if (toggle) toggle.setAttribute('aria-expanded', 'false');
   };
-  const homeLink = doc.getElementById?.('home');
-  bind(homeLink, 'click', (e) => {
+  bind(doc.getElementById?.('home'), 'click', (e) => {
     e.preventDefault();
     closeMenu();
     if (!LIVE_EXAM_SCREENS.has(state.screen)) navigate('welcome');
@@ -190,6 +329,7 @@ export function renderChrome(root, opts = {}) {
     const nextOpen = panel.hidden;
     panel.hidden = !nextOpen;
     toggle.setAttribute('aria-expanded', String(nextOpen));
+    if (nextOpen) navOnly(false, doc);
   });
   bind(doc.getElementById?.('menu-settings'), 'click', () => { closeMenu(); navigate('settings'); });
   bind(doc.getElementById?.('menu-tutorial'), 'click', () => { closeMenu(); navigate('tutorial', { replay: true }); });
@@ -207,20 +347,17 @@ export function renderChrome(root, opts = {}) {
   });
 
   if (typeof globalThis.window !== 'undefined') {
+    const win = globalThis.window;
+    // Handle browser back/forward hash navigation outside live exams.
     const handleHashNav = () => {
-      if (LIVE_EXAM_SCREENS.has(state.screen)) {
-        syncBrowserHash(state.screen, state.params, { replace: true });
-        return;
-      }
-      const parsed = parseHashRoute(globalThis.window.location?.hash);
-      if (parsed && parsed.screen !== state.screen) {
-        navigate(parsed.screen, parsed.params, { replace: true, fromPopstate: true });
-      }
+      if (LIVE_EXAM_SCREENS.has(state.screen)) { syncBrowserHash(state.screen, state.params, { replace: true }); return; }
+      const parsed = parseHashRoute(win.location?.hash);
+      if (parsed && parsed.screen !== state.screen) navigate(parsed.screen, parsed.params, { replace: true, fromPopstate: true });
     };
-    bind(globalThis.window, 'popstate', handleHashNav);
-    bind(globalThis.window, 'hashchange', handleHashNav);
+    bind(win, 'popstate', handleHashNav);
+    bind(win, 'hashchange', handleHashNav);
+    installMobileHeaderAutoHide(doc, win, bind);
   }
-
   syncHeaderIndicators(state.screen);
   return () => { for (const fn of cleanups) fn(); };
 }

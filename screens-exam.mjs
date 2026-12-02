@@ -8,7 +8,7 @@ import { state, setState, DOMAIN_NAMES } from './app-state.mjs';
 import { loadAllBankShards } from './data-load.mjs';
 import { saveExam, clearExam, saveAdaptive, clearAdaptive, saveLastResult, loadLastResult, recordStat, loadStats } from './storage.mjs';
 import { getSettings } from './settings.mjs';
-import { navigate } from './nav.mjs';
+import { navigate, positionStudyQuestion } from './nav.mjs';
 import { EXAM_COUNT, EXAM_MINUTES, drawExam } from './exam-draw.mjs';
 import {
   createExamSession, remainingExamMs, saveExamResponse,
@@ -28,14 +28,27 @@ import { recordRunHistory } from './history.mjs';
 import { renderSessionReviewScreen } from './screens-review.mjs';
 
 let activeExamCleanup = null;
+let lastPositionedExamKey = null;
 let activeAdaptivePool = [];
 let adaptivePoolPromise = null;
 
 // Clean up any active countdown timer before re-rendering a screen.
-function clearActiveTimer() {
+function clearActiveTimer({ resetPan = true } = {}) {
   if (typeof activeExamCleanup === 'function') {
     activeExamCleanup();
     activeExamCleanup = null;
+  }
+  if (resetPan) lastPositionedExamKey = null;
+}
+
+// Schedule camera pan to the active assessment question (deduped by panKey when provided).
+function scheduleAssessmentPan(sec, panKey = null) {
+  if (panKey && lastPositionedExamKey === panKey) return;
+  if (panKey) lastPositionedExamKey = panKey;
+  if (typeof globalThis.requestAnimationFrame === 'function') {
+    globalThis.requestAnimationFrame(() => positionStudyQuestion(sec));
+  } else {
+    positionStudyQuestion(sec);
   }
 }
 
@@ -361,7 +374,7 @@ function buildExamActions(exam, item, getResp, rerender) {
  * @param {HTMLElement} container Root screen container.
  */
 export function renderExamScreen(container) {
-  clearActiveTimer();
+  clearActiveTimer({ resetPan: false });
   container.innerHTML = '';
   const exam = state.exam;
   if (!exam || (!exam.items?.length && !exam.itemIds?.length)) {
@@ -453,8 +466,8 @@ export function renderExamScreen(container) {
   });
 
   sec.appendChild(buildExamActions(exam, item, () => ctrl.getResponse(), rerender));
-
   container.appendChild(sec);
+  scheduleAssessmentPan(sec, `${exam.id}:${exam.index}:${item?.id || ''}`);
   activeExamCleanup = startCountdown(
     timerEl,
     () => remainingExamMs(exam, Date.now()),
@@ -816,9 +829,9 @@ export function renderAdaptiveScreen(container) {
     saveAdaptive(session);
     renderAdaptiveScreen(container);
   });
-
   sec.appendChild(el('div', 'sofos-action-row')).appendChild(submitBtn);
   container.appendChild(sec);
+  scheduleAssessmentPan(sec);
   activeExamCleanup = startCountdown(
     timerEl,
     () => Math.max(0, session.durationMs - (Date.now() - session.startedAt)),

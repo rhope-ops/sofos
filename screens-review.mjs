@@ -9,7 +9,7 @@ import { presentItem } from './presentation.mjs';
 import { renderPbq } from './pbq.mjs';
 import { renderExhibit } from './exhibit.mjs';
 import { el, arrowButton } from './setup-ui.mjs';
-import { renderQuizMc, startMissedRetry } from './screens.mjs';
+import { renderQuizMc, startMissedRetry, buildAnswerToolsRow } from './screens.mjs';
 import { loadScholarShard } from './data-load.mjs';
 import { loadAllScholarGuides } from './scholar-data.mjs';
 
@@ -166,9 +166,7 @@ export function buildReviewSheet(entry, index, total, sessionId) {
   }
   const verdict = result?.revealed ? 'Answer shown' : (result?.partial ? `Partial credit: ${Math.round(result.scoreBp / 100)}%` : 'Incorrect');
   card.appendChild(el('p', 'sofos-feedback is-wrong', entry.recovered ? `${verdict} on the first try. Correct on the retry.` : `${verdict} on the first try.`));
-  if (item.ref_label) {
-    card.appendChild(el('p', 'ref-label', `Reference: ${item.ref_label}`));
-  }
+  card.appendChild(buildAnswerToolsRow(item, () => {}));
   return card;
 }
 
@@ -330,9 +328,7 @@ function buildSessionReviewCard(entry, totalItems, sessionId, guides, go) {
         ? 'Unanswered (scored 0%).'
         : 'Incorrect.';
   card.appendChild(el('p', isCorrect ? 'sofos-feedback is-correct' : 'sofos-feedback is-wrong', feedbackText));
-  if (item.ref_label) {
-    card.appendChild(el('p', 'ref-label', `Reference: ${item.ref_label}`));
-  }
+  card.appendChild(buildAnswerToolsRow(item, () => {}));
 
   const scholarSlot = el('div', 'review-scholar-slot');
   const matchedGuide = findScholarGuideForItem(item, guides);

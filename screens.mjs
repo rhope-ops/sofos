@@ -9,12 +9,12 @@ import { loadAllBankShards, loadBankShard } from './data-load.mjs';
 import { getSettings, saveSettings, applyTheme } from './settings.mjs';
 import { recordStat, loadStats, saveSession, clearSession, saveLastResult, loadLastResult, exportAllState, importAllState, isCardSaved, toggleSavedCard } from './storage.mjs';
 import { toggleFlag, isFlagged, getFlaggedIds, getFlagDetail, saveFlagDetail, clearFlagDetail } from './flags.mjs';
-import { navigate } from './nav.mjs';
+import { navigate, positionStudyQuestion } from './nav.mjs';
 import { downloadDiagnostics } from './diagnostics.mjs';
 import { computeReadiness, MIN_ATTEMPTS } from './readiness.mjs';
 import { scoreTone, shine, objectiveBreakdown } from './analytics.mjs';
 import { computeHint, buildQuizPool } from './engine.mjs';
-import { presentItem } from './presentation.mjs';
+import { presentItem, parseItemReferences } from './presentation.mjs';
 import {
   getCurrentQuizItem,
   advanceQuizHint,
@@ -293,9 +293,6 @@ export function renderHomeScreen(container) {
   if (!history || shown.length) facts.appendChild(nextLine);
 
   const hubActions = el('div', 'block-actions sofos-hub-actions');
-  hubActions.style.display = 'flex';
-  hubActions.style.flexWrap = 'wrap';
-  hubActions.style.gap = '0.5rem';
 
   const quick10Btn = el('button', 'sofos-btn', 'Quick 10');
   quick10Btn.type = 'button';
@@ -453,41 +450,19 @@ const ICON_STROKE = 'fill="none" stroke="currentColor" stroke-width="2.25" strok
 const SAVE_SVG = `<svg class="flag-ico" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="flag-cloth" d="M3.5 3.5h10l3 3v10h-13Z" ${ICON_STROKE}/><path class="save-slot" d="M6.5 3.5v3.5h6V3.5M6.5 16.5v-4.5h7v4.5" ${ICON_STROKE}/></svg>`;
 const FLAG_SVG = `<svg class="flag-ico" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="flag-cloth" d="M5 3.5 16 7.75 5 12Z" ${ICON_STROKE}/><path d="M5 2.5V17.5" ${ICON_STROKE}/></svg>`;
 
+const ANSWER_MARKER_OK = '<svg class="answer-marker" data-marker="correct" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l4 4L19 8"/></svg>';
+const ANSWER_MARKER_BAD = '<svg class="answer-marker" data-marker="incorrect" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+
 let lastPositionedQuizKey = null;
 
-// Center the question sheet + navrow in the viewport (desktop) or under the header (mobile) on new question.
+// Pan the viewport to the question sheet + answers on quiz start or question change (ICF parity).
 function positionQuizViewport(sec, session) {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
-  const key = `${session.id}:${session.index}`;
+  const item = getCurrentQuizItem(session);
+  const key = `${session.id}:${session.index}:${item?.id || ''}`;
   if (lastPositionedQuizKey === key) return;
   lastPositionedQuizKey = key;
-  const run = () => {
-    const header = document.getElementById('app-header');
-    const coverTop = header ? header.getBoundingClientRect().height : 64;
-    const narrow = window.matchMedia?.('(max-width: 640px), (max-height: 520px)')?.matches;
-    if (narrow) {
-      const focus = sec.querySelector('.question-focus');
-      if (!focus) return;
-      const top = focus.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: Math.max(0, Math.round(top - coverTop - 10)), behavior: 'instant' });
-      return;
-    }
-    const sheet = sec.querySelector('.q-sheet');
-    const nav = sec.querySelector('.navrow');
-    if (!sheet) return;
-    const sRect = sheet.getBoundingClientRect();
-    const nRect = nav ? nav.getBoundingClientRect() : sRect;
-    const top = sRect.top;
-    const bottom = nRect.bottom;
-    const viewHeight = window.innerHeight;
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - viewHeight);
-    const space = viewHeight - coverTop;
-    const height = bottom - top;
-    const gap = 10;
-    const offset = height + 2 * gap <= space ? coverTop + (space - height) / 2 : coverTop + gap;
-    const targetY = Math.round(Math.min(Math.max(0, window.scrollY + top - offset), maxScroll));
-    window.scrollTo({ top: targetY, behavior: 'instant' });
-  };
+  const run = () => { positionStudyQuestion(sec); };
   if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run);
   else run();
 }
@@ -664,10 +639,39 @@ function getVisibleKeyTerms(item) {
   return raw.filter((t) => typeof t === 'string' && t.trim().length >= 2 && !/^(T\d+\.\d+|Objective\s)/i.test(t.trim()));
 }
 
-// Build the bottom answer tools row inside .q-sheet: [Save bookmark] | [Key Terms N ▾] | [Flag pennant].
-function buildAnswerToolsRow(item, onUpdated) {
+// Build one collapsible dropdown (Key terms or Source) inside `.source-row`.
+function buildToolsDropdown(kind, label, count, unit, bodyEl, onToggle) {
+  const drop = el('div', `drop drop-${kind}`);
+  const toggle = el('button', 'drop-toggle');
+  toggle.type = 'button';
+  toggle.dataset.drop = kind;
+  toggle.setAttribute('aria-expanded', 'false');
+  const lbl = el('span', 'label', `${label} `);
+  const cnt = el('span', 'drop-count', String(count));
+  cnt.appendChild(el('span', 'sr-only', ` ${unit}`));
+  lbl.appendChild(cnt);
+  toggle.appendChild(lbl);
+  const panel = el('div', 'drop-panel');
+  panel.hidden = true;
+  panel.appendChild(bodyEl);
+  toggle.addEventListener('click', () => onToggle(toggle, panel));
+  drop.append(toggle, panel);
+  return drop;
+}
+
+// Sync the Flag button's aria-pressed, aria-label, and title from current flag storage.
+function syncFlagButtonState(btn, itemId) {
+  const on = isFlagged(itemId);
+  btn.setAttribute('aria-pressed', String(on));
+  btn.setAttribute('aria-label', on ? 'Edit question flag' : 'Flag question');
+  btn.title = on ? 'Edit question flag' : 'Flag question';
+}
+
+// Build the 4-column answer tools row inside .q-sheet: [Save] | [Key Terms N ▾] | [Source N ▾] | [Flag].
+export function buildAnswerToolsRow(item, onUpdated) {
   const terms = getVisibleKeyTerms(item);
-  const row = el('div', terms.length ? 'source-row' : 'source-row no-terms');
+  const refs = parseItemReferences(item);
+  const row = el('div', ['source-row', !terms.length && 'no-terms', !refs.length && 'no-source'].filter(Boolean).join(' '));
 
   const saved = isCardSaved(item.id);
   const saveBtn = el('button', 'save-btn');
@@ -685,17 +689,15 @@ function buildAnswerToolsRow(item, onUpdated) {
   });
   row.appendChild(saveBtn);
 
-  if (terms.length) {
-    const drop = el('div', 'drop drop-terms');
-    const toggle = el('button', 'drop-toggle');
-    toggle.type = 'button';
-    toggle.setAttribute('aria-expanded', 'false');
-    const lbl = el('span', 'label', 'Key terms');
-    const cnt = el('span', 'drop-count', String(terms.length));
-    toggle.append(lbl, cnt);
+  // Close sibling dropdown panels in this row so only one full-width panel opens at a time.
+  const toggleExclusive = (toggle, panel) => {
+    const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
+    for (const btn of row.querySelectorAll('.drop-toggle')) btn.setAttribute('aria-expanded', 'false');
+    for (const p of row.querySelectorAll('.drop-panel')) p.hidden = true;
+    if (!wasOpen) { toggle.setAttribute('aria-expanded', 'true'); panel.hidden = false; }
+  };
 
-    const panel = el('div', 'drop-panel');
-    panel.hidden = true;
+  if (terms.length) {
     const ul = el('ul', 'term-list');
     terms.forEach((term) => {
       const li = document.createElement('li');
@@ -705,24 +707,19 @@ function buildAnswerToolsRow(item, onUpdated) {
       li.appendChild(link);
       ul.appendChild(li);
     });
-    panel.appendChild(ul);
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!open));
-      panel.hidden = open;
-    });
-    drop.append(toggle, panel);
-    row.appendChild(drop);
+    row.appendChild(buildToolsDropdown('terms', 'Key terms', terms.length, terms.length === 1 ? 'term' : 'terms', ul, toggleExclusive));
+  }
+  if (refs.length) {
+    const ul = el('ul', 'source-ref-list');
+    refs.forEach((ref) => ul.appendChild(el('li', 'source-ref-item', ref)));
+    row.appendChild(buildToolsDropdown('source', 'Source', refs.length, refs.length === 1 ? 'reference' : 'references', ul, toggleExclusive));
   }
 
-  const flagged = isFlagged(item.id);
   const flagBtn = el('button', 'flag-btn');
   flagBtn.type = 'button';
-  flagBtn.setAttribute('aria-label', flagged ? 'Edit question flag' : 'Flag question');
-  flagBtn.setAttribute('aria-pressed', String(flagged));
-  flagBtn.title = flagged ? 'Edit question flag' : 'Flag question';
   flagBtn.innerHTML = FLAG_SVG;
-  flagBtn.addEventListener('click', () => openFlagDialog(item, onUpdated));
+  syncFlagButtonState(flagBtn, item.id);
+  flagBtn.addEventListener('click', () => openFlagDialog(item, () => { syncFlagButtonState(flagBtn, item.id); onUpdated?.(); }));
   row.appendChild(flagBtn);
   return row;
 }
@@ -788,7 +785,7 @@ function buildQuizLedger(session) {
   return panel;
 }
 
-// Render MC options for Study Quiz with fixed equal-height tiles, A/B/C/D -> ✓/✕, and pending rationales.
+// Render MC options for Study Quiz with fixed equal-height tiles, ICF SVG ✓/✕ markers, and full-width rationales.
 export function renderQuizMc(host, item, pres, hint, result, selectedSet, onPick) {
   const isMulti = item.format === 'choose-n';
   const eliminated = new Set(hint?.eliminatedIds || []);
@@ -804,18 +801,20 @@ export function renderQuizMc(host, item, pres, hint, result, selectedSet, onPick
     btn.classList.toggle('selected', selectedSet.has(ans.id) && !result);
     btn.classList.toggle('picked', selectedSet.has(ans.id) && !result);
     btn.setAttribute('aria-pressed', String(selectedSet.has(ans.id)));
+    const isRight = Boolean(result) && keySet.has(ans.id);
+    const isWrongPick = Boolean(result) && selectedSet.has(ans.id) && !isRight;
     if (result) {
-      const isRight = keySet.has(ans.id);
-      const isWrongPick = selectedSet.has(ans.id) && !isRight;
       btn.classList.toggle('is-correct', isRight);
       btn.classList.toggle('correct', isRight);
       btn.classList.toggle('is-wrong', isWrongPick);
       btn.classList.toggle('wrong', isWrongPick);
     }
-    const marker = result
-      ? (keySet.has(ans.id) ? '✓' : (selectedSet.has(ans.id) ? '✕' : letterChar))
-      : letterChar;
-    btn.appendChild(el('span', 'letter sofos-opt-num', marker));
+    const letterEl = el('span', 'letter sofos-opt-num');
+    letterEl.setAttribute('aria-hidden', 'true');
+    if (isRight) letterEl.innerHTML = ANSWER_MARKER_OK;
+    else if (isWrongPick) letterEl.innerHTML = ANSWER_MARKER_BAD;
+    else letterEl.textContent = letterChar;
+    btn.appendChild(letterEl);
     btn.appendChild(el('span', 'answer-text sofos-opt-text', ans.text));
     const back = el('span', result ? 'back sofos-rationale' : 'back pending sofos-rationale', ans.rationale || '\u00A0');
     if (!result) back.setAttribute('aria-hidden', 'true');
@@ -949,9 +948,6 @@ function buildQuizCard(session, item, pres, selectedSet, settings, callbacks, re
       const sr = el('p', 'sr-only sofos-feedback', label);
       sr.setAttribute('role', 'status');
       card.appendChild(sr);
-    }
-    if (item.ref_label) {
-      card.appendChild(el('p', 'ref-label', `Reference: ${item.ref_label}`));
     }
     card.appendChild(buildAnswerToolsRow(item, rerender));
   }
@@ -1199,7 +1195,6 @@ export function renderQuizScreen(container) {
   sec.appendChild(buildQuizControls(session, item, Boolean(session.results[key]), handlers));
   container.appendChild(sec);
   positionQuizViewport(sec, session);
-
   const hint = session.hints[key] || null;
   activeKeyCleanup = installStudyKeys(sec, {
     format: item.format,
@@ -1223,6 +1218,7 @@ export function renderQuizScreen(container) {
     },
     ...handlers
   });
+  return () => { clearStudyKeys(); lastPositionedQuizKey = null; };
 }
 
 // Build one metric tile for the 4-column .stats strip.

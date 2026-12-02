@@ -9,7 +9,7 @@ import { el } from './setup-ui.mjs';
 import { SCHOLAR_SECTIONS, scoreGuidedQuestion } from './scholar.mjs';
 import { renderPictureSvg } from './pictures.mjs';
 import { renderExhibit } from './exhibit.mjs';
-import { presentItem } from './presentation.mjs';
+import { presentItem, parseItemReferences } from './presentation.mjs';
 import { renderPbq } from './pbq.mjs';
 
 const PBQ_FORMATS = new Set(['match', 'order', 'place']);
@@ -22,10 +22,54 @@ function appendProseParagraphs(container, text, className = 'sofos-body') {
   }
 }
 
-// Build a compact muted public reference citation line when item.ref_label is present.
-function buildRefLabelEl(item) {
-  const label = String(item?.ref_label || '').trim();
-  return label ? el('p', 'ref-label', `Reference: ${label}`) : null;
+const ANSWER_MARKER_OK = '<svg class="answer-marker" data-marker="correct" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l4 4L19 8"/></svg>';
+const ANSWER_MARKER_BAD = '<svg class="answer-marker" data-marker="incorrect" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+
+// Render the SVG check/X marker or fallback option letter inside a guided-check option badge.
+function applyGuidedMarker(letterEl, isKey, isWrongPick, index) {
+  if (isKey) letterEl.innerHTML = ANSWER_MARKER_OK;
+  else if (isWrongPick) letterEl.innerHTML = ANSWER_MARKER_BAD;
+  else letterEl.textContent = String.fromCharCode(65 + index);
+}
+
+// Build a collapsible Source dropdown row containing the item's public reference(s).
+function buildGuidedSourceRow(item) {
+  const refs = parseItemReferences(item);
+  if (!refs.length) return null;
+  const row = el('div', 'source-row no-save no-terms no-flag only-source');
+  const drop = el('div', 'drop drop-source');
+  const toggle = el('button', 'drop-toggle');
+  toggle.type = 'button';
+  toggle.dataset.drop = 'source';
+  toggle.setAttribute('aria-expanded', 'false');
+  const lbl = el('span', 'label', 'Source ');
+  const cnt = el('span', 'drop-count', String(refs.length));
+  cnt.appendChild(el('span', 'sr-only', refs.length === 1 ? ' reference' : ' references'));
+  lbl.appendChild(cnt);
+  toggle.appendChild(lbl);
+
+  const panel = el('div', 'drop-panel');
+  panel.hidden = true;
+  const ul = el('ul', 'source-ref-list');
+  refs.forEach((ref) => ul.appendChild(el('li', 'source-ref-item', ref)));
+  panel.appendChild(ul);
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    panel.hidden = open;
+  });
+  drop.append(toggle, panel);
+  row.appendChild(drop);
+  return row;
+}
+
+// Mount or replace the guided-check Source dropdown right after the feedback banner.
+function mountGuidedSource(card, feedback, item) {
+  card.querySelector('.guided-source-wrap')?.remove();
+  const row = buildGuidedSourceRow(item);
+  if (!row) return;
+  row.classList.add('guided-source-wrap');
+  feedback.after(row);
 }
 
 // Render an accessible horizontally scrollable contrast table for 360px mobile safety.
@@ -163,8 +207,7 @@ function mountPbqGuidedCheck(card, item, feedback) {
         ? `Partial credit: ${Math.round((res.scoreBp || 0) / 100)}%. Review the expected answers above.`
         : 'Not quite. Review the expected answers above.';
     feedback.appendChild(el('strong', '', verdict));
-    const refEl = buildRefLabelEl(item);
-    if (refEl) feedback.appendChild(refEl);
+    mountGuidedSource(card, feedback, item);
     feedback.focus({ preventScroll: true });
   });
   card.appendChild(checkBtn);
@@ -215,7 +258,7 @@ function mountChooseNGuidedCheck(card, item, feedback) {
       b.classList.remove('selected');
       b.classList.toggle('is-correct', isKey);
       b.classList.toggle('is-wrong', isWrongPick);
-      b.querySelector('.letter').textContent = isKey ? '\u2713' : (isWrongPick ? '\u2715' : String.fromCharCode(65 + j));
+      applyGuidedMarker(b.querySelector('.letter'), isKey, isWrongPick, j);
     });
 
     feedback.innerHTML = '';
@@ -247,14 +290,13 @@ function mountChooseNGuidedCheck(card, item, feedback) {
       feedback.appendChild(kaLine);
     }
 
-    const refEl = buildRefLabelEl(item);
-    if (refEl) feedback.appendChild(refEl);
+    mountGuidedSource(card, feedback, item);
     feedback.focus({ preventScroll: true });
   });
   card.appendChild(checkBtn);
 }
 
-// Build interactive single-choice MC guided check body with F-11 wrong-answer keyed rationale + ref_label.
+// Build interactive single-choice MC guided check body with F-11 wrong-answer keyed rationale + Source dropdown.
 function mountSingleGuidedCheck(card, item, feedback) {
   const pres = presentItem(item, `guided-${item.id}`);
   const optsWrap = el('div', 'sofos-options');
@@ -276,7 +318,7 @@ function mountSingleGuidedCheck(card, item, feedback) {
         const isWrongPick = other.id === ans.id && !res.correct;
         b.classList.toggle('is-correct', isKey);
         b.classList.toggle('is-wrong', isWrongPick);
-        b.querySelector('.letter').textContent = isKey ? '\u2713' : (isWrongPick ? '\u2715' : String.fromCharCode(65 + j));
+        applyGuidedMarker(b.querySelector('.letter'), isKey, isWrongPick, j);
       });
       feedback.innerHTML = '';
       feedback.className = res.correct ? 'sofos-feedback is-correct' : 'sofos-feedback is-wrong';
@@ -297,8 +339,7 @@ function mountSingleGuidedCheck(card, item, feedback) {
         }
       }
 
-      const refEl = buildRefLabelEl(item);
-      if (refEl) feedback.appendChild(refEl);
+      mountGuidedSource(card, feedback, item);
       // The options are now disabled, so keep keyboard focus on the result.
       feedback.focus({ preventScroll: true });
     });

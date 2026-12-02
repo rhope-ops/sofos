@@ -9,6 +9,7 @@ import { downloadDiagnostics } from './diagnostics.mjs';
 import { loadFlags } from './flags.mjs';
 import { goBack, navigate, onRouteChange, parseHashRoute, renderChrome } from './nav.mjs';
 import {
+  applyPinQuestion,
   applyTheme,
   loadSettings,
   mountSettingsOfflinePanel,
@@ -116,6 +117,7 @@ export function triggerOfflinePack() {
 function rehydrateFromStorage() {
   const freshSettings = loadSettings();
   applyTheme(freshSettings.theme);
+  applyPinQuestion(freshSettings.pinQuestion);
   setState({
     settings: freshSettings,
     nickname: freshSettings.nickname || '',
@@ -137,6 +139,7 @@ export function resetLocalData() {
   clearCache();
   const freshSettings = loadSettings();
   applyTheme(freshSettings.theme);
+  applyPinQuestion(freshSettings.pinQuestion);
   setState({
     settings: freshSettings,
     stats: {},
@@ -173,6 +176,8 @@ function buildScreenContext(params) {
   };
 }
 
+const CAMERA_PAN_SCREENS = new Set(['quiz', 'exam', 'adaptive']);
+
 /** Resolve and invoke the lazy-loaded renderer for the requested screen name. */
 async function renderRoute(screen, params) {
   const main = globalThis.document?.getElementById('main');
@@ -204,7 +209,9 @@ async function renderRoute(screen, params) {
     panel.append(h2, p);
     main.appendChild(panel);
   }
-  globalThis.scrollTo?.(0, 0);
+  if (!CAMERA_PAN_SCREENS.has(screen)) {
+    globalThis.scrollTo?.(0, 0);
+  }
   main.focus?.({ preventScroll: true });
 }
 
@@ -243,16 +250,25 @@ async function dispatchScreen(main, screen, ctx) {
   return screens.renderHomeScreen(main, ctx);
 }
 
-/** Wire the header dark-theme switch to persist theme changes cleanly. */
+/** Wire the header dark-theme and pin-question switches to persist changes cleanly. */
 function wireThemeSwitch(settings) {
   const input = globalThis.document?.getElementById('settings-dark');
-  if (!input) return;
-  const resolved = applyTheme(settings.theme);
-  input.checked = resolved === 'dark';
-  input.addEventListener('change', () => {
-    const next = saveSettings({ theme: input.checked ? 'dark' : 'light' });
-    setState({ settings: next });
-  });
+  if (input) {
+    const resolved = applyTheme(settings.theme);
+    input.checked = resolved === 'dark';
+    input.addEventListener('change', () => {
+      const next = saveSettings({ theme: input.checked ? 'dark' : 'light' });
+      setState({ settings: next });
+    });
+  }
+  const pinInput = globalThis.document?.getElementById('settings-pin-question');
+  applyPinQuestion(settings.pinQuestion);
+  if (pinInput) {
+    pinInput.addEventListener('change', () => {
+      const next = saveSettings({ pinQuestion: pinInput.checked });
+      setState({ settings: next });
+    });
+  }
 }
 
 /** Boot Sofos on `manifest.json` only, validate stored IDs, and open the initial screen. */
