@@ -311,6 +311,17 @@ function completeExamAndFlush(exam, timedOut) {
   navigate('exam-results');
 }
 
+// Persist active card response unless it is an untouched order PBQ (prevents initial shuffle from counting as answered).
+export function persistActiveExamResponse(exam, item, getResp) {
+  if (!exam || !item || typeof getResp !== 'function') {
+    return;
+  }
+  if (item.format === 'order' && !(item.id in exam.responses)) {
+    return;
+  }
+  saveExamResponse(exam, item.id, getResp());
+}
+
 // Build exam action buttons (Previous, Next in .navrow).
 function buildExamActions(exam, item, getResp, rerender) {
   const navRow = el('div', 'navrow actions');
@@ -320,7 +331,7 @@ function buildExamActions(exam, item, getResp, rerender) {
   prevBtn.innerHTML = `<span class="lbl">${ARROW_BACK}Previous</span>`;
   prevBtn.disabled = exam.index === 0;
   prevBtn.addEventListener('click', () => {
-    saveExamResponse(exam, item.id, getResp());
+    persistActiveExamResponse(exam, item, getResp);
     navigateExam(exam, exam.index - 1);
     saveExam(exam);
     rerender();
@@ -332,7 +343,7 @@ function buildExamActions(exam, item, getResp, rerender) {
   nextBtn.dataset.tone = 'violet';
   nextBtn.disabled = exam.index >= exam.items.length - 1;
   nextBtn.addEventListener('click', () => {
-    saveExamResponse(exam, item.id, getResp());
+    persistActiveExamResponse(exam, item, getResp);
     navigateExam(exam, exam.index + 1);
     saveExam(exam);
     rerender();
@@ -387,7 +398,7 @@ export function renderExamScreen(container) {
 
   let ctrl = null;
   sec.appendChild(buildExamNavigator(exam, (idx) => {
-    if (ctrl) saveExamResponse(exam, item.id, ctrl.getResponse());
+    if (ctrl) persistActiveExamResponse(exam, item, () => ctrl.getResponse());
     navigateExam(exam, idx);
     saveExam(exam);
     rerender();
@@ -417,7 +428,7 @@ export function renderExamScreen(container) {
   });
 
   finishBtn.addEventListener('click', () => {
-    saveExamResponse(exam, item.id, ctrl.getResponse());
+    persistActiveExamResponse(exam, item, () => ctrl.getResponse());
     saveExam(exam);
     // Ask first: a submit cannot be undone.
     const now = examProgressCounts(exam);
@@ -440,7 +451,7 @@ export function renderExamScreen(container) {
     timerEl,
     () => remainingExamMs(exam, Date.now()),
     () => {
-      saveExamResponse(exam, item.id, ctrl.getResponse());
+      persistActiveExamResponse(exam, item, () => ctrl.getResponse());
       completeExamAndFlush(exam, true);
     }
   );

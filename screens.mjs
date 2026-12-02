@@ -1484,9 +1484,17 @@ export function renderSettingsScreen(container) {
   const telCb = document.createElement('input');
   telCb.type = 'checkbox';
   telCb.checked = settings.telemetryOptIn !== false;
-  telCb.addEventListener('change', () => saveSettings({ telemetryOptIn: telCb.checked }));
-  telLabel.append(telCb, el('span', '', 'Share anonymous aggregate question outcomes (currently paused; zero PII, zero cookies)'));
-  privacyPanel.appendChild(telLabel);
+  telCb.addEventListener('change', () => {
+    const updated = saveSettings({ telemetryOptIn: telCb.checked });
+    setState({ settings: updated });
+  });
+  telLabel.append(telCb, el('span', '', 'Share anonymous aggregate question outcomes'));
+  const telNote = el(
+    'p',
+    'muted',
+    'When enabled, Sofos sends anonymous first-try item counters (item ID, mode, score, option or part mask, coarse time bucket, and UTC day) at session end. Zero personal data, cookies, user IDs, or IP logs.'
+  );
+  privacyPanel.append(telLabel, telNote);
   sec.appendChild(privacyPanel);
 
   const dataPanel = el('section', 'panel');
