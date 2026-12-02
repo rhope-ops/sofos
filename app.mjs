@@ -282,6 +282,11 @@ export async function bootApp() {
   });
   subscribe((s) => { syncOfflinePackUi(s.offlineStatus, triggerOfflinePack); });
   onStateImported(() => { rehydrateFromStorage(); });
+  globalThis.window?.addEventListener?.('storage', (e) => {
+    if (!e?.key || String(e.key).startsWith('sofos:')) {
+      rehydrateFromStorage();
+    }
+  });
   onRouteChange((screen, params) => { renderRoute(screen, params); });
   renderChrome(globalThis.document, {
     onOfflinePack: triggerOfflinePack,

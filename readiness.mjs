@@ -1,7 +1,7 @@
 /**
  * Domain-weighted SY0-801 Honest Readiness computation (16/24/19/27/14%) for Sofos.
  * Combines minimum domain coverage across all 5 SY0-801 domains, unassisted attempt
- * weighting, and recency decay so short L1 or hint-assisted streaks cannot claim "Exam ready".
+ * weighting, and recency decay so short L1 or hint-assisted streaks cannot claim "On track".
  */
 
 import { domainBreakdown } from './analytics.mjs';
@@ -16,13 +16,13 @@ export const READINESS_WEIGHTS = {
 
 // Minimum unique questions seen per domain for full domain coverage.
 export const MIN_DOMAIN_UNIQUE = 10;
-// Minimum share of unassisted attempts required for "Exam ready".
+// Minimum share of unassisted attempts required for "On track".
 export const MIN_UNASSISTED_RATIO = 0.7;
 
-// Compute the minimum unique items required for a single domain (capped by domain size if smaller).
+// Compute the minimum unique items required for a single domain (proportional to domain size, >= MIN_DOMAIN_UNIQUE).
 function domainCoverageTarget(dom) {
   if (dom.totalItems > 0) {
-    return Math.min(MIN_DOMAIN_UNIQUE, dom.totalItems);
+    return Math.min(dom.totalItems, Math.max(MIN_DOMAIN_UNIQUE, Math.round(dom.totalItems * 0.15)));
   }
   return MIN_DOMAIN_UNIQUE;
 }
@@ -37,7 +37,7 @@ function readinessLabel(score, totalAttempts, uniqueSeen, coverage) {
   const levelOk = !coverage.hasHigherLevelBank || coverage.higherLevelSeen > 0;
 
   if (score >= 80 && allCovered && unassistedOk && levelOk) {
-    return 'Exam ready';
+    return 'On track';
   }
   if (score >= 70 && coverage.domainsCovered >= Math.ceil(coverage.totalDomains * 0.6)) {
     return 'Approaching ready';

@@ -72,7 +72,9 @@ export function createExamSession(drawn, opts = {}) {
     pausedAt: null,
     pausedTotalMs: 0,
     finished: false,
-    timedOut: false
+    timedOut: false,
+    bankExhausted: Boolean(drawn?.bankExhausted),
+    reusedCount: Number(drawn?.reusedCount) || 0
   };
 }
 
@@ -102,6 +104,20 @@ function touchCurrentItemTime(exam, nowMs) {
   const delta = Math.max(0, nowMs - (exam.itemStartedAt || nowMs));
   exam.elapsedByItem[current.id] = (exam.elapsedByItem[current.id] || 0) + delta;
   exam.itemStartedAt = nowMs;
+}
+
+/**
+ * Reset the active item's start timestamp without accruing away-time (e.g. after page reload).
+ * @param {object} exam Active exam session.
+ * @param {number} nowMs Current timestamp in ms.
+ * @returns {boolean} True if reset.
+ */
+export function resetItemTimer(exam, nowMs = Date.now()) {
+  if (!exam || exam.finished) {
+    return false;
+  }
+  exam.itemStartedAt = nowMs;
+  return true;
 }
 
 /**

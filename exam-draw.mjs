@@ -90,32 +90,11 @@ function orderUnseenFirst(list, seenSet, rng) {
 }
 
 // Pick the best eligible item from candidates matching target level or nearest level (E3),
-// preferring unseen items over previously seen items when seenSet is provided (D-5A).
-// When opts.exactLevelFirst is true (used for scarce L4/L1 cells), exact-level matches
-// (unseen first, then seen) are checked before falling back to dist = 1..3.
-function pickWithNearestLevel(candidates, targetLevel, usedIds, excludedIds, seenSet = null, opts = {}) {
+// Pick the best candidate matching targetLevel (exact level unseen then seen before dist = 1..3).
+function pickWithNearestLevel(candidates, targetLevel, usedIds, excludedIds, seenSet = null) {
   const passes = seenSet && seenSet.size > 0 ? [true, false] : [false];
-  if (opts.exactLevelFirst && passes.length > 1) {
-    for (let dist = 0; dist <= 3; dist += 1) {
-      for (const onlyUnseen of passes) {
-        for (const item of candidates) {
-          if (!canAddCandidate(item, usedIds, excludedIds)) {
-            continue;
-          }
-          if (onlyUnseen && seenSet.has(item.id)) {
-            continue;
-          }
-          const lvl = Number(item.level) || 2;
-          if (Math.abs(lvl - targetLevel) === dist) {
-            return item;
-          }
-        }
-      }
-    }
-    return null;
-  }
-  for (const onlyUnseen of passes) {
-    for (let dist = 0; dist <= 3; dist += 1) {
+  for (let dist = 0; dist <= 3; dist += 1) {
+    for (const onlyUnseen of passes) {
       for (const item of candidates) {
         if (!canAddCandidate(item, usedIds, excludedIds)) {
           continue;
@@ -153,27 +132,54 @@ function nextTargetLevel(levelQuotas, levelCounts) {
 function selectInitialPbqs(pbqPool, targetPbqs, domQuotas, levelQuotas, state, seenSet) {
   const picked = [];
   const { usedIds, excludedIds, domainCounts, levelCounts } = state;
+  const unseenScarceDomCounts = {};
+  if (seenSet && seenSet.size > 0) {
+    for (const it of pbqPool) {
+      const lvl = Number(it.level);
+      if ((lvl === 4 || lvl === 1) && !seenSet.has(it.id)) {
+        const key = `${lvl}:${it.domain}`;
+        unseenScarceDomCounts[key] = (unseenScarceDomCounts[key] || 0) + 1;
+      }
+    }
+  }
+  const scarceCap = (seenSet && seenSet.size > 0) ? targetPbqs : Math.max(1, targetPbqs - 1);
+  let scarcePicked = 0;
   while (picked.length < targetPbqs) {
     const preferred = pbqPool.filter((it) => (domainCounts[String(it.domain)] || 0) < (domQuotas[String(it.domain)] || 0));
+    const hasLevelQuota = (it) => (levelCounts[String(Number(it.level) || 2)] || 0) < (levelQuotas[String(Number(it.level) || 2)] || 0);
     let choice = null;
-    for (const scarceLvl of [4, 1]) {
-      if ((levelCounts[String(scarceLvl)] || 0) >= (levelQuotas[String(scarceLvl)] || 0)) {
-        continue;
+    if (scarcePicked < scarceCap) {
+      for (const scarceLvl of [4, 1]) {
+        if ((levelCounts[String(scarceLvl)] || 0) >= (levelQuotas[String(scarceLvl)] || 0)) {
+          continue;
+        }
+        const unseenMatches = preferred.filter((it) => (
+          Number(it.level) === scarceLvl
+          && canAddCandidate(it, usedIds, excludedIds)
+          && (!seenSet || !seenSet.has(it.id))
+        ));
+        if (unseenMatches.length > 0) {
+          if (seenSet && seenSet.size > 0) {
+            unseenMatches.sort((a, b) => (
+              (unseenScarceDomCounts[`${scarceLvl}:${b.domain}`] || 0)
+              - (unseenScarceDomCounts[`${scarceLvl}:${a.domain}`] || 0)
+            ));
+          }
+          choice = unseenMatches[0];
+          scarcePicked += 1;
+          break;
+        }
       }
-      choice = preferred.find((it) => (
-        Number(it.level) === scarceLvl
-        && canAddCandidate(it, usedIds, excludedIds)
-        && (!seenSet || !seenSet.has(it.id))
-      )) || null;
-      if (choice) {
-        break;
-      }
+    }
+    if (!choice) {
+      choice = preferred.find((it) => canAddCandidate(it, usedIds, excludedIds) && hasLevelQuota(it)) || null;
     }
     if (!choice) {
       const targetLevel = nextTargetLevel(levelQuotas, levelCounts);
       choice = pickWithNearestLevel(preferred, targetLevel, usedIds, excludedIds, seenSet);
       if (!choice) {
-        choice = pickWithNearestLevel(pbqPool, targetLevel, usedIds, excludedIds, seenSet);
+        choice = pbqPool.find((it) => canAddCandidate(it, usedIds, excludedIds) && hasLevelQuota(it))
+          || pickWithNearestLevel(pbqPool, targetLevel, usedIds, excludedIds, seenSet);
       }
     }
     if (!choice) {
@@ -272,6 +278,24 @@ function rebalanceScarceLevels(matrix, levelRemaining, supply) {
       distributeDeficit(matrix, domains, l, fbOrder, totalCap, wantTotal - colSum);
     }
   }
+
+  // Zero-sum unseen swap for L2/L3: preserves both domain row sums and global level column sums.
+  for (const l of ['3', '2']) {
+    const fb = l === '3' ? '2' : '3';
+    for (const dOver of domains) {
+      while (matrix[dOver][l] > (supply.unseen[dOver][l] || 0)) {
+        const dUnder = domains.find((d) => (
+          matrix[d][l] < (supply.unseen[d][l] || 0)
+          && matrix[d][fb] > 0
+        ));
+        if (!dUnder) break;
+        matrix[dOver][l] -= 1;
+        matrix[dOver][fb] += 1;
+        matrix[dUnder][l] += 1;
+        matrix[dUnder][fb] -= 1;
+      }
+    }
+  }
 }
 
 // Build a 2D domain×level allocation table matching remaining domain quotas and global level mix.
@@ -333,7 +357,6 @@ function fillMcSlots(mcPool, targetTotal, pbqCount, domQuotas, levelQuotas, stat
   // Fill scarcest levels first (L4, L1, L2, L3) across domains so no domain starves L1/L4.
   for (const lvl of [4, 1, 2, 3]) {
     const lKey = String(lvl);
-    const exactLevelFirst = lvl === 4 || lvl === 1;
     for (const dom of domainOrder) {
       const cellNeed = matrix[dom][lKey] || 0;
       for (let k = 0; k < cellNeed && pbqCount + picked.length < targetTotal; k += 1) {
@@ -343,8 +366,7 @@ function fillMcSlots(mcPool, targetTotal, pbqCount, domQuotas, levelQuotas, stat
           lvl,
           usedIds,
           excludedIds,
-          seenSet,
-          { exactLevelFirst }
+          seenSet
         );
         if (!choice) break;
         markSelected(choice, usedIds, excludedIds, domainCounts, levelCounts);
@@ -385,7 +407,7 @@ function fillMcSlots(mcPool, targetTotal, pbqCount, domQuotas, levelQuotas, stat
  * and zero A3 enemy pairs.
  * @param {Array<object>} items Available test bank items.
  * @param {object} opts Optional { seed, count, pbqTarget, seenIds }.
- * @returns {object} { items, pbqCount, domainCounts, levelCounts }.
+ * @returns {object} { items, pbqCount, domainCounts, levelCounts, reusedCount, bankExhausted }.
  */
 export function drawExam(items, opts = {}) {
   const rng = opts.seed !== undefined ? createRng(opts.seed) : Math.random;
@@ -421,11 +443,15 @@ export function drawExam(items, opts = {}) {
     pbqs.push(choice);
   }
   const ordered = [...shuffleList(pbqs, rng), ...shuffleList(mcs, rng)];
+  const reusedCount = seenSet ? ordered.filter((it) => seenSet.has(it.id)).length : 0;
+  const bankExhausted = reusedCount > 0 || ordered.length < targetCount;
 
   return {
     items: ordered,
     pbqCount: pbqs.length,
     domainCounts: state.domainCounts,
-    levelCounts: state.levelCounts
+    levelCounts: state.levelCounts,
+    reusedCount,
+    bankExhausted
   };
 }

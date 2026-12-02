@@ -4,6 +4,8 @@
  * and Quiz runs as compact summary records only (never raw item arrays).
  */
 
+import { showStorageNotice } from './storage.mjs';
+
 export const HISTORY_KEY = 'sofos:history';
 export const MAX_HISTORY = 20;
 
@@ -30,8 +32,17 @@ function writeRaw(key, value) {
       globalThis.localStorage.setItem(key, value);
       return true;
     }
-  } catch {
-    // Ignore quota/security errors and store in memory fallback.
+  } catch (err) {
+    const isQuota = err?.name === 'QuotaExceededError'
+      || err?.name === 'NS_ERROR_DOM_QUOTA_REACHED'
+      || err?.code === 22
+      || err?.code === 1014;
+    showStorageNotice(
+      isQuota
+        ? 'Device storage is full. Export your progress or clear space in Settings to keep saving.'
+        : 'Unable to save progress on this device.',
+      'bad',
+    );
   }
   memoryFallback.set(key, value);
   return false;
@@ -165,6 +176,7 @@ export function loadHistory() {
     clean.sort((a, b) => b.ts - a.ts);
     return clean.slice(0, MAX_HISTORY);
   } catch {
+    showStorageNotice('Some saved history could not be read and was reset to defaults.', 'bad');
     return [];
   }
 }
