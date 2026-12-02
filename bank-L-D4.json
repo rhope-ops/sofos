@@ -10,7 +10,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Which security process decides whether to grant or deny specific requests to obtain and use processing services?",
-    "enemies": [],
+    "enemies": [
+      "T40139"
+    ],
     "ref_label": "NIST CSRC Glossary, term \"access control\" — Definitions",
     "answers": [
       {
@@ -7917,7 +7919,8 @@
     "setting": "neutral",
     "stem": "In an operating system log, which entry represents a system event rather than a security audit record?",
     "enemies": [
-      "L04294"
+      "L04294",
+      "T40138"
     ],
     "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.2, Operating Systems",
     "answers": [
@@ -11589,7 +11592,8 @@
     "setting": "neutral",
     "stem": "Under NIST SP 800-92 Section 2.1.2, which set of security events is stored in operating system audit records?",
     "enemies": [
-      "L04294"
+      "L04294",
+      "T40137"
     ],
     "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.2, Operating Systems",
     "answers": [

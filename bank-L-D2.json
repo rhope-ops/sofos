@@ -3704,7 +3704,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Which built-in Windows object-oriented scripting engine and administrative task-automation framework do adversaries frequently abuse to execute commands and scripts?",
-    "enemies": [],
+    "enemies": [
+      "T20148"
+    ],
     "ref_label": "MITRE ATT&CK T1059.001 PowerShell — Technique description",
     "answers": [
       {
@@ -11276,7 +11278,8 @@
     "setting": "neutral",
     "stem": "Which credential attack systematically tries every possible character combination for a secret until one succeeds?",
     "enemies": [
-      "L20287"
+      "L20287",
+      "T20147"
     ],
     "ref_label": "CAPEC-49 Password Brute Forcing — Description",
     "answers": [

@@ -4386,7 +4386,8 @@
     "setting": "neutral",
     "stem": "Threat hunters at a logistics firm uncover four password-guessing artifacts during a post-breach review. Pair each artifact with the exact attack variant and delivery technique it demonstrates under MITRE ATT&CK T1110.",
     "enemies": [
-      "L20287"
+      "L20287",
+      "T20147"
     ],
     "ref_label": "MITRE ATT&CK T1110 Brute Force — Technique description",
     "left": [
@@ -7678,6 +7679,167 @@
       "SOC",
       "Whaling",
       "Active"
+    ]
+  },
+  {
+    "id": "T20147",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.5",
+    "term_id": "T2.5-050",
+    "point": "T2.5-050.def",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A SOC analyst reviews the captured Windows Security log event below during a credential-attack investigation. Using the values recorded in the exhibit, match each log field to the forensic finding it establishes.",
+    "enemies": [
+      "L20286",
+      "L04294",
+      "T20078"
+    ],
+    "exhibit": {
+      "kind": "log",
+      "alt": "Sanitized Windows Security Event 4625 showing a Logon Type 2 authentication failure for user_example with Status 0xC000006D and Sub Status 0xC000006A from 192.0.2.10.",
+      "text": "Log Name: Security | Source: Microsoft-Windows-Security-Auditing\nDate: 2026-11-29T20:40:31Z | Event ID: 4625 | Audit Failure\nComputer: host.example.com | Logon Type: 2\nFailed Account: user_example | Domain: HOST-EXAMPLE\nFailure Reason: Unknown user name or bad password.\nStatus: 0xC000006D | Sub Status: 0xC000006A\nCaller Process: 0x9e0 C:\\Windows\\System32\\svchost.exe\nWorkstation: HOST-EXAMPLE | Source Address: 192.0.2.10 | Port: 0\nLogon Process: User32 | Auth Package: Negotiate | Key Length: 0"
+    },
+    "ref_label": "SP 800-92 — Section 2.1.2 Operating Systems",
+    "left": [
+      {
+        "id": "1",
+        "text": "Line 3 and Line 9"
+      },
+      {
+        "id": "2",
+        "text": "Line 6"
+      },
+      {
+        "id": "3",
+        "text": "Line 2"
+      },
+      {
+        "id": "4",
+        "text": "Line 8"
+      }
+    ],
+    "right": [
+      {
+        "id": "R1",
+        "text": "Confirms a local interactive console sign-in rather than SMB or RDP"
+      },
+      {
+        "id": "R2",
+        "text": "Shows a valid account name paired with an incorrect password"
+      },
+      {
+        "id": "R3",
+        "text": "Records a rejected authentication attempt in Windows Security logs"
+      },
+      {
+        "id": "R4",
+        "text": "Identifies the originating client endpoint and RFC 5737 IP address"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "R1",
+      "2": "R2",
+      "3": "R3",
+      "4": "R4"
+    },
+    "rationales": {
+      "1": "The exhibit shows Logon Type 2 and Logon Process User32, which identify a local interactive console logon rather than a network (Type 3) or RDP (Type 10) logon. Reading these fields separates physical keyboard attempts from remote lateral movement.",
+      "2": "The exhibit records Sub Status 0xC000006A under Status 0xC000006D, indicating the username exists but the password was wrong. Distinguishing 0xC000006A from unknown-user failures helps detect targeted credential guessing.",
+      "3": "Event ID 4625 with Audit Failure logs every rejected authentication attempt on Windows. NIST SP 800-92 states that OS audit records contain security event information such as successful and failed authentication attempts.",
+      "4": "Workstation HOST-EXAMPLE and Source Address 192.0.2.10 identify where the failed logon originated. Correlating source hosts across multiple targets exposes single-source password spraying."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "SOC",
+      "Reviews",
+      "Domain",
+      "Length",
+      "Audit",
+      "User"
+    ]
+  },
+  {
+    "id": "T20148",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.3",
+    "term_id": "T2.3-030-M01",
+    "point": "T2.3-030-M01.def",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A threat hunter reviews the combined PowerShell Operational event and gpresult /r output below after an endpoint alert. Using the evidence in the exhibit, match each artifact section to the appropriate triage finding.",
+    "enemies": [
+      "L20095"
+    ],
+    "exhibit": {
+      "kind": "log",
+      "alt": "Combined sanitized PowerShell Event 4104 showing a dynamic CIM MSFT_NetUDPSetting script block with blank Path alongside gpresult /r showing Standalone Workstation, no applied GPOs, and BUILTIN\\Administrators membership.",
+      "text": "Event 4104 | Warning | host.example.com | user_example\n  $script:ClassName = 'ROOT/StandardCimv2/MSFT_NetUDPSetting'\n  function Get-NetUDPSetting { ... } | Path: (blank)\n  ScriptBlock ID: 00000000-0000-0000-0000-000000000001\n> gpresult /r (HOST-EXAMPLE\\user_example)\n  OS: Standalone Workstation | Applied GPOs: N/A\n  Groups: BUILTIN\\Administrators | High Mandatory Level"
+    },
+    "ref_label": "MITRE ATT&CK T1059.001 PowerShell — Technique description",
+    "left": [
+      {
+        "id": "1",
+        "text": "Line 1"
+      },
+      {
+        "id": "2",
+        "text": "Lines 2 and 3"
+      },
+      {
+        "id": "3",
+        "text": "Line 6"
+      },
+      {
+        "id": "4",
+        "text": "Line 7"
+      }
+    ],
+    "right": [
+      {
+        "id": "R1",
+        "text": "Captures full deobfuscated PowerShell script blocks at execution time"
+      },
+      {
+        "id": "R2",
+        "text": "Shows a benign built-in dynamic CIM module rather than a script file"
+      },
+      {
+        "id": "R3",
+        "text": "Indicates the host is unmanaged with no domain security policies applied"
+      },
+      {
+        "id": "R4",
+        "text": "Confirms the interactive user holds standing local admin privileges"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "R1",
+      "2": "R2",
+      "3": "R3",
+      "4": "R4"
+    },
+    "rationales": {
+      "1": "PowerShell Event ID 4104 records script block text at execution time, giving defenders visibility into obfuscated or fileless PowerShell execution. MITRE ATT&CK T1059.001 notes that adversaries abuse PowerShell commands and scripts for execution.",
+      "2": "Line 2 loads the built-in ROOT/StandardCimv2/MSFT_NetUDPSetting CDXML module and Line 3 has a blank Path typical of dynamic module compilation. Recognizing benign built-in module loads prevents false-positive escalations during hunting.",
+      "3": "Line 6 reports Standalone Workstation with Applied GPOs: N/A, showing the endpoint receives no centralized Active Directory security policies. Unmanaged workstations create audit and hardening blind spots.",
+      "4": "Line 7 lists BUILTIN\\Administrators with High Mandatory Level, confirming standing local administrative privileges. Any malicious PowerShell executed under this user context can disable host defenses."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Operational",
+      "Endpoint",
+      "Reviews",
+      "OS",
+      "Mandatory"
     ]
   }
 ]

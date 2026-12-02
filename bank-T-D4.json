@@ -3180,7 +3180,9 @@
     "setting": "neutral",
     "stem": "A Linux administrator audits the systemd journal excerpt below to verify elevated command activity on `srv01`. Which working directory was recorded when the `ops` user invoked a privileged command?",
     "enemies": [
-      "L04294"
+      "L04294",
+      "T40138",
+      "T40137"
     ],
     "exhibit": {
       "kind": "log",
@@ -7314,6 +7316,240 @@
     "logit": null,
     "key_terms": [
       "Filtering"
+    ]
+  },
+  {
+    "id": "T40137",
+    "bank": "test",
+    "domain": "4",
+    "objective": "4.8",
+    "term_id": "T4.8-008",
+    "point": "T4.8-008.def",
+    "format": "match",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "An incident responder correlates the two Windows Security log events below while triaging a privileged host activity alert. Using the values in the exhibit, match each log element to its forensic conclusion.",
+    "enemies": [
+      "L04299",
+      "L04294",
+      "T40138",
+      "T40063"
+    ],
+    "exhibit": {
+      "kind": "log",
+      "alt": "Correlated sanitized Windows Security Events 4624 and 4672 at 18:47:51Z showing services.exe creating a Logon Type 5 SYSTEM session under Logon ID 0x3E7 with SeDebugPrivilege and SeImpersonatePrivilege.",
+      "text": "Event 4624 | 2026-12-01T18:47:51Z | host.example.com | Success\n  Subject: HOST-EXAMPLE$ | Logon Type: 5 | Elevated Token: Yes\n  New Logon: NT AUTHORITY\\SYSTEM | Logon ID: 0x3E7\n  Process: 0x46c C:\\Windows\\System32\\services.exe\nEvent 4672 | 2026-12-01T18:47:51Z | host.example.com | Success\n  Subject: NT AUTHORITY\\SYSTEM | Logon ID: 0x3E7\n  Privileges: SeAssignPrimaryTokenPrivilege, SeTcbPrivilege,\n    SeLoadDriverPrivilege, SeDebugPrivilege, SeImpersonatePrivilege"
+    },
+    "ref_label": "SP 800-92 — Section 2.1.2 Operating Systems",
+    "left": [
+      {
+        "id": "1",
+        "text": "Line 3 and Line 6"
+      },
+      {
+        "id": "2",
+        "text": "Line 2 and Line 4"
+      },
+      {
+        "id": "3",
+        "text": "Lines 7 and 8"
+      },
+      {
+        "id": "4",
+        "text": "Line 3 (New Logon)"
+      }
+    ],
+    "right": [
+      {
+        "id": "R1",
+        "text": "Correlates the created logon session directly to its privilege token"
+      },
+      {
+        "id": "R2",
+        "text": "Confirms the Service Control Manager authenticated a background service"
+      },
+      {
+        "id": "R3",
+        "text": "Lists high-impact rights that permit process memory or token abuse"
+      },
+      {
+        "id": "R4",
+        "text": "Identifies the built-in local OS account rather than a human user"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "R1",
+      "2": "R2",
+      "3": "R3",
+      "4": "R4"
+    },
+    "rationales": {
+      "1": "Both events share Logon ID 0x3E7 at 18:47:51Z, proving Event 4672 lists the privileges assigned to the Event 4624 session. Correlating logon IDs reconstructs privileged session lifecycles across Windows audit logs.",
+      "2": "Logon Type 5 combined with services.exe confirms the Service Control Manager started a Windows service. Checking logon type and caller process distinguishes routine service startups from interactive or remote logons.",
+      "3": "Event 4672 records sensitive rights including SeDebugPrivilege and SeImpersonatePrivilege that attackers abuse for credential dumping or token impersonation. NIST SP 800-92 identifies OS audit records as primary sources for tracking security-relevant events.",
+      "4": "The New Logon account is NT AUTHORITY\\SYSTEM, the built-in local system identity rather than a human user account. Verifying the principal separates normal OS service activity from compromised domain administrator logons."
+    },
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T40138",
+    "bank": "test",
+    "domain": "4",
+    "objective": "4.8",
+    "term_id": "T4.8-004",
+    "point": "T4.8-004.def",
+    "format": "match",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A detection engineer audits the Windows Security Event 4688 record below while validating process-creation telemetry and EDR baseline rules. Using the exhibit values, match each event field to the security assessment it supports.",
+    "enemies": [
+      "L04208",
+      "T40063",
+      "T40137"
+    ],
+    "exhibit": {
+      "kind": "log",
+      "alt": "Sanitized Windows Security Event 4688 showing wininit.exe creating lsass.exe under SID S-1-5-18 with TokenElevationTypeDefault (1), Mandatory Label S-1-16-16384, and a blank Process Command Line.",
+      "text": "Log Name: Security | Event ID: 4688 | Task: Process Creation\nDate: 2026-11-30T20:08:03Z | Computer: host.example.com\nCreator Subject: SID S-1-5-18 | Logon ID: 0x3E7\nNew Process ID: 0x4c8 | New Process: C:\\Windows\\System32\\lsass.exe\nCreator PID: 0x418 | Creator: C:\\Windows\\System32\\wininit.exe\nToken Elevation Type: TokenElevationTypeDefault (1)\nMandatory Label: S-1-16-16384\nProcess Command Line: (blank)"
+    },
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.2, Operating Systems",
+    "left": [
+      {
+        "id": "1",
+        "text": "Lines 4 and 5"
+      },
+      {
+        "id": "2",
+        "text": "Line 7"
+      },
+      {
+        "id": "3",
+        "text": "Line 6"
+      },
+      {
+        "id": "4",
+        "text": "Line 8"
+      }
+    ],
+    "right": [
+      {
+        "id": "R1",
+        "text": "Matches legitimate Windows boot parent-child hierarchy for LSASS"
+      },
+      {
+        "id": "R2",
+        "text": "Confirms the process executes at System Mandatory integrity level"
+      },
+      {
+        "id": "R3",
+        "text": "Shows a full unfiltered token typical of SYSTEM or service accounts"
+      },
+      {
+        "id": "R4",
+        "text": "Reveals a telemetry gap requiring command-line audit policy enablement"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "R1",
+      "2": "R2",
+      "3": "R3",
+      "4": "R4"
+    },
+    "rationales": {
+      "1": "The exhibit shows wininit.exe spawning C:\\Windows\\System32\\lsass.exe, which is the expected Windows startup parent-child relationship. Validating legitimate OS lineage helps detection rules spot masquerading binaries.",
+      "2": "Mandatory Label S-1-16-16384 represents System Mandatory Level, protecting core OS processes from lower-integrity tampering. NIST SP 800-92 states that OS system events record operational actions performed by core OS components.",
+      "3": "TokenElevationTypeDefault (1) indicates a full unfiltered token rather than a UAC split token, which is normal for SYSTEM and service accounts. Reviewing token elevation types separates service launches from UAC-elevated user runs.",
+      "4": "The Process Command Line field is blank, showing that command-line process auditing is not enabled in policy. Enabling command-line capture is essential to expose encoded script arguments and living-off-the-land flags."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "EDR",
+      "Detection",
+      "Record"
+    ]
+  },
+  {
+    "id": "T40139",
+    "bank": "test",
+    "domain": "4",
+    "objective": "4.1",
+    "term_id": "T4.1-002",
+    "point": "T4.1-002.def",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A systems auditor inspects the icacls output below to confirm whether standard users can modify the Windows hosts file for DNS redirection. Using the permissions in the exhibit, match each principal entry to its access-control effect.",
+    "enemies": [
+      "L04002",
+      "T40099"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "Sanitized icacls output for C:\\Windows\\System32\\drivers\\etc showing TrustedInstaller Full Control (F), SYSTEM and Administrators Modify/inherited Full Control, and BUILTIN\\Users restricted to Read and Execute (RX).",
+      "text": "> icacls C:\\Windows\\System32\\drivers\\etc\nNT SERVICE\\TrustedInstaller:(F)\nNT SERVICE\\TrustedInstaller:(CI)(IO)(F)\nNT AUTHORITY\\SYSTEM:(M)\nNT AUTHORITY\\SYSTEM:(OI)(CI)(IO)(F)\nBUILTIN\\Administrators:(M)\nBUILTIN\\Administrators:(OI)(CI)(IO)(F)\nBUILTIN\\Users:(RX)\nBUILTIN\\Users:(OI)(CI)(IO)(GR,GE)\nCREATOR OWNER:(OI)(CI)(IO)(F)\nALL APPLICATION PACKAGES:(RX)"
+    },
+    "ref_label": "NIST SP 800-53 Rev. 5 — Control AC-3",
+    "left": [
+      {
+        "id": "1",
+        "text": "Line 8"
+      },
+      {
+        "id": "2",
+        "text": "Line 9"
+      },
+      {
+        "id": "3",
+        "text": "Lines 6 and 7"
+      },
+      {
+        "id": "4",
+        "text": "Line 2"
+      }
+    ],
+    "right": [
+      {
+        "id": "R1",
+        "text": "Allows standard users read-only directory access without write rights"
+      },
+      {
+        "id": "R2",
+        "text": "Propagates read-only access to child files and subfolders created inside"
+      },
+      {
+        "id": "R3",
+        "text": "Grants local admins modify access here and full control on child files"
+      },
+      {
+        "id": "R4",
+        "text": "Reserves top-level OS servicing full control for Windows protection"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "R1",
+      "2": "R2",
+      "3": "R3",
+      "4": "R4"
+    },
+    "rationales": {
+      "1": "Line 8 grants BUILTIN\\Users only Read and Execute (RX), allowing hosts-file lookups while blocking edits or deletions. Enforcing read-only permissions aligns with NIST SP 800-53 AC-3 approved logical access authorizations.",
+      "2": "Line 9 uses inheritance flags (OI)(CI)(IO) with (GR,GE) so child files such as hosts inherit read and execute without write access. Checking inherited ACEs confirms standard users cannot tamper with files inside drivers\\etc.",
+      "3": "Lines 6–7 grant BUILTIN\\Administrators Modify (M) on the folder and inherited Full Control (F) on child objects for authorized maintenance. Separating admin write rights from standard-user RX enforces least privilege.",
+      "4": "Line 2 assigns NT SERVICE\\TrustedInstaller Full Control (F) as the Windows Resource Protection owner of system files. Retaining TrustedInstaller ownership safeguards core OS directories against unauthorized tampering."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "DNS",
+      "File",
+      "Application",
+      "Service",
+      "Owner"
     ]
   }
 ]

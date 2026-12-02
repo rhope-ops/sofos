@@ -1,5 +1,5 @@
 {
-  "bankVersion": "2026-12-01.1",
+  "bankVersion": "2026-12-02.1",
   "build": 1,
   "canonicalUrl": "https://sofos.pages.dev",
   "domains": [
@@ -31,7 +31,7 @@
       "name": "Threats, Vulnerabilities, and Mitigations",
       "weight": 0.24,
       "learningCount": 295,
-      "testCount": 112,
+      "testCount": 114,
       "objectives": [
         {
           "code": "2.1",
@@ -65,7 +65,7 @@
       "name": "Security Architecture",
       "weight": 0.19,
       "learningCount": 178,
-      "testCount": 70,
+      "testCount": 71,
       "objectives": [
         {
           "code": "3.1",
@@ -91,7 +91,7 @@
       "name": "Security Operations",
       "weight": 0.27,
       "learningCount": 255,
-      "testCount": 119,
+      "testCount": 122,
       "objectives": [
         {
           "code": "4.1",
@@ -11095,6 +11095,24 @@
       "hardness": null,
       "logit": null
     },
+    "T20147": {
+      "bank": "test",
+      "domain": "2",
+      "objective": "2.5",
+      "level": 3,
+      "format": "match",
+      "hardness": null,
+      "logit": null
+    },
+    "T20148": {
+      "bank": "test",
+      "domain": "2",
+      "objective": "2.3",
+      "level": 3,
+      "format": "match",
+      "hardness": null,
+      "logit": null
+    },
     "T30001": {
       "bank": "test",
       "domain": "3",
@@ -11722,6 +11740,15 @@
       "objective": "3.1",
       "level": 2,
       "format": "single",
+      "hardness": null,
+      "logit": null
+    },
+    "T30071": {
+      "bank": "test",
+      "domain": "3",
+      "objective": "3.2",
+      "level": 3,
+      "format": "match",
       "hardness": null,
       "logit": null
     },
@@ -12793,6 +12820,33 @@
       "objective": "4.1",
       "level": 2,
       "format": "single",
+      "hardness": null,
+      "logit": null
+    },
+    "T40137": {
+      "bank": "test",
+      "domain": "4",
+      "objective": "4.8",
+      "level": 4,
+      "format": "match",
+      "hardness": null,
+      "logit": null
+    },
+    "T40138": {
+      "bank": "test",
+      "domain": "4",
+      "objective": "4.8",
+      "level": 4,
+      "format": "match",
+      "hardness": null,
+      "logit": null
+    },
+    "T40139": {
+      "bank": "test",
+      "domain": "4",
+      "objective": "4.1",
+      "level": 3,
+      "format": "match",
       "hardness": null,
       "logit": null
     },
