@@ -184,6 +184,44 @@ async function writeReleaseFiles(files) {
   }
 }
 
+/** Delete cached ?v= entries in ASSETS/RELEASE that are no longer in the active `#release-files` map (C7). */
+async function pruneStaleAssets(files) {
+  if (!validFiles(files)) return;
+  try {
+    const scope = self.registration.scope;
+    const keepAssets = new Set(CORE_PRECACHE.map((rel) => new URL(rel, scope).href));
+    const keepRelease = new Set([
+      new URL('__sofos_floor__', scope).href,
+      new URL('__sofos_release_files__', scope).href,
+      new URL('manifest.json', scope).href,
+    ]);
+    for (const [name, hash] of Object.entries(files)) {
+      if (name === 'sw.js' || name === 'refresh.html') continue;
+      const versioned = new URL(`${name}?v=${hash}`, scope).href;
+      const bare = new URL(name, scope).href;
+      if (isOnDemandShard(name)) {
+        keepRelease.add(versioned);
+        keepRelease.add(bare);
+      } else {
+        keepAssets.add(versioned);
+        keepAssets.add(bare);
+      }
+    }
+    const assetsCache = await caches.open(ASSETS);
+    const assetKeys = typeof assetsCache.keys === 'function' ? await assetsCache.keys() : [];
+    await Promise.allSettled(
+      assetKeys.filter((req) => !keepAssets.has(req.url)).map((req) => assetsCache.delete(req)),
+    );
+    const releaseCache = await caches.open(RELEASE);
+    const releaseKeys = typeof releaseCache.keys === 'function' ? await releaseCache.keys() : [];
+    await Promise.allSettled(
+      releaseKeys.filter((req) => !keepRelease.has(req.url)).map((req) => releaseCache.delete(req)),
+    );
+  } catch {
+    // Ignore cache pruning errors.
+  }
+}
+
 /** Verify response bytes against an expected 12-hex SHA-256 prefix before caching. */
 async function verifyAndCache(cache, cacheKey, resp, expectedHash) {
   if (!resp || !resp.ok) return { ok: false, response: resp };
@@ -338,7 +376,10 @@ async function handleNavigation(request) {
           const b = buildNumber(html);
           if (b > 0) await raiseFloor(b);
           const files = listedFiles(html);
-          if (files) await writeReleaseFiles(files);
+          if (files) {
+            await writeReleaseFiles(files);
+            await pruneStaleAssets(files);
+          }
         } catch {
           // Ignore HTML parse errors on navigation caching.
         }
@@ -404,6 +445,22 @@ self.addEventListener('install', (event) => {
         if (resp && resp.ok) await cache.put(url, resp);
       }),
     );
+    const releaseFiles = await fetchReleaseFilesFromIndex();
+    if (releaseFiles) {
+      const coreEntries = Object.entries(releaseFiles).filter(
+        ([name]) => !isOnDemandShard(name) && name !== 'sw.js' && name !== 'refresh.html',
+      );
+      await Promise.allSettled(
+        coreEntries.map(async ([name, hash]) => {
+          const url = new URL(`${name}?v=${hash}`, scope).href;
+          const hit = await cache.match(url);
+          if (!hit) {
+            const resp = await fetch(url, { cache: 'no-cache' });
+            await verifyAndCache(cache, url, resp, hash);
+          }
+        }),
+      );
+    }
   })());
 });
 
@@ -415,6 +472,8 @@ self.addEventListener('activate', (event) => {
         .filter((n) => n.startsWith('sofos-') && n !== ASSETS && n !== RELEASE)
         .map((n) => caches.delete(n)),
     );
+    const releaseFiles = await readReleaseFiles();
+    if (releaseFiles) await pruneStaleAssets(releaseFiles);
     await self.clients.claim();
   })());
 });

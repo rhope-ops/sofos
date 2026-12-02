@@ -12,7 +12,7 @@ import { navigate } from './nav.mjs';
 import { EXAM_COUNT, EXAM_MINUTES, drawExam } from './exam-draw.mjs';
 import {
   createExamSession, remainingExamMs, saveExamResponse,
-  toggleExamFlag, navigateExam, examProgressCounts, finalizeExam, EXAM_PASS_BP
+  toggleExamFlag, navigateExam, examProgressCounts, finalizeExam, EXAM_PASS_BP, resetItemTimer
 } from './exam.mjs';
 import {
   MIN_ITEMS, MAX_ITEMS, ADAPTIVE_MINUTES, R29_DISCLAIMER,
@@ -78,6 +78,9 @@ async function hydrateExamItems(exam) {
     }
   }
   exam.items = exam.itemIds.map((id) => byId.get(id)).filter(Boolean);
+  if (!exam.isPaused) {
+    resetItemTimer(exam);
+  }
   return exam;
 }
 
@@ -395,6 +398,11 @@ export function renderExamScreen(container) {
   finishBtn.type = 'button';
   bar.append(timerEl, statusBadge, finishBtn);
   sec.appendChild(bar);
+  if (exam.bankExhausted) {
+    const bankNote = el('p', 'muted sofos-note', 'Bank used up: you have seen all available test-bank questions, so this exam repeats some earlier items.');
+    bankNote.id = 'exam-bank-exhausted-notice';
+    sec.appendChild(bankNote);
+  }
 
   let ctrl = null;
   sec.appendChild(buildExamNavigator(exam, (idx) => {

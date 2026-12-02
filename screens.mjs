@@ -1407,17 +1407,27 @@ function buildProgressTransferRow() {
     if (!file) return;
     try {
       const payload = JSON.parse(await file.text());
-      const res = importAllState(payload, state.manifest);
-      if (res?.ok !== false) {
-        const nextSettings = getSettings();
-        applyTheme(nextSettings.theme);
-        setState({ settings: nextSettings, stats: loadStats() });
-        navigate('home');
-      } else {
-        showSaveToast('Invalid progress file');
-      }
+      confirmDialog({
+        label: 'Overwrite local progress',
+        title: 'Import progress file',
+        text: 'This replaces your current study progress, history, flags, and settings on this device.',
+        action: 'Import progress',
+        onConfirm: () => {
+          const res = importAllState(payload, state.manifest);
+          if (res?.ok !== false) {
+            const nextSettings = getSettings();
+            applyTheme(nextSettings.theme);
+            setState({ settings: nextSettings, stats: loadStats() });
+            navigate('home');
+          } else {
+            showSaveToast(res?.error || 'Invalid progress file');
+          }
+        },
+      });
     } catch {
       showSaveToast('Could not read progress JSON');
+    } finally {
+      importInput.value = '';
     }
   });
   importLabel.appendChild(importInput);

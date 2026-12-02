@@ -25,13 +25,19 @@ export const KEYS = Object.freeze({
   exam: 'sofos:exam',
   adaptive: 'sofos:adaptive',
   lastResult: 'sofos:last-result',
+  history: 'sofos:history',
+  srs: 'sofos:srs',
+  checklist: 'sofos:checklist',
+  examDate: 'sofos:exam-date',
+  scholarRead: 'sofos:scholar-read',
   schemaVersion: 'sofos:schemaVersion',
   nickname: 'sofos:nickname',
 });
 
 const KNOWN_IMPORT_KEYS = new Set([
   'schemaVersion', 'settings', 'stats', 'flags', 'flagDetails',
-  'savedCards', 'session', 'exam', 'adaptive', 'lastResult', 'nickname',
+  'savedCards', 'session', 'exam', 'adaptive', 'lastResult',
+  'history', 'srs', 'checklist', 'examDate', 'scholarRead', 'nickname',
 ]);
 
 const memoryFallback = new Map();
@@ -89,6 +95,7 @@ export function loadJson(key, fallback = null) {
     if (raw === null || raw === undefined) return fallback;
     return JSON.parse(raw);
   } catch {
+    showStorageNotice('Some saved progress could not be read and was reset to defaults.', 'bad');
     return fallback;
   }
 }
@@ -238,7 +245,11 @@ export function clearSession() {
 
 /** Load the active exam state if present. */
 export function loadExam() {
-  return normalizeSessionPayload(loadJson(KEYS.exam, null));
+  const exam = normalizeSessionPayload(loadJson(KEYS.exam, null));
+  if (exam && !exam.finished && !exam.isPaused) {
+    exam.itemStartedAt = Date.now();
+  }
+  return exam;
 }
 
 /** Save the active exam state as an ID-only snapshot. */
@@ -391,6 +402,12 @@ export function exportAllState() {
     session: loadSession(),
     exam: loadExam(),
     adaptive: loadAdaptive(),
+    lastResult: loadLastResult(),
+    history: loadJson(KEYS.history, []),
+    srs: loadJson(KEYS.srs, {}),
+    checklist: loadJson(KEYS.checklist, {}),
+    examDate: loadJson(KEYS.examDate, null),
+    scholarRead: loadJson(KEYS.scholarRead, []),
     nickname: loadJson(KEYS.nickname, ''),
   };
 }
@@ -404,25 +421,46 @@ export function importAllState(payload, manifest = null) {
   if (!hasKnownKey) {
     return { ok: false, error: 'Invalid progress file: unrecognized format.' };
   }
+  let writeOk = true;
+  const checkSave = (res) => { if (res === false) writeOk = false; };
   if (payload.settings && typeof payload.settings === 'object' && !Array.isArray(payload.settings)) {
-    saveJson(KEYS.settings, payload.settings);
+    checkSave(saveJson(KEYS.settings, payload.settings));
   }
   if (payload.stats && typeof payload.stats === 'object' && !Array.isArray(payload.stats)) {
-    saveStats(payload.stats);
+    checkSave(saveStats(payload.stats));
   }
-  if (Array.isArray(payload.flags)) saveJson(KEYS.flags, payload.flags.map(String));
+  if (Array.isArray(payload.flags)) checkSave(saveJson(KEYS.flags, payload.flags.map(String)));
   if (payload.flagDetails && typeof payload.flagDetails === 'object' && !Array.isArray(payload.flagDetails)) {
-    saveJson(KEYS.flagDetails, payload.flagDetails);
+    checkSave(saveJson(KEYS.flagDetails, payload.flagDetails));
   }
-  if (Array.isArray(payload.savedCards)) saveJson(KEYS.savedCards, payload.savedCards);
-  if (payload.session) saveSession(payload.session);
+  if (Array.isArray(payload.savedCards)) checkSave(saveJson(KEYS.savedCards, payload.savedCards));
+  if (payload.session) checkSave(saveSession(payload.session));
   else clearSession();
-  if (payload.exam) saveExam(payload.exam);
+  if (payload.exam) checkSave(saveExam(payload.exam));
   else clearExam();
-  if (payload.adaptive) saveAdaptive(payload.adaptive);
+  if (payload.adaptive) checkSave(saveAdaptive(payload.adaptive));
   else clearAdaptive();
-  if (typeof payload.nickname === 'string') saveJson(KEYS.nickname, payload.nickname);
-  saveJson(KEYS.schemaVersion, SCHEMA_VERSION);
+  if (payload.lastResult && typeof payload.lastResult === 'object' && !Array.isArray(payload.lastResult)) {
+    checkSave(saveJson(KEYS.lastResult, payload.lastResult));
+  }
+  if (Array.isArray(payload.history)) checkSave(saveJson(KEYS.history, payload.history));
+  if (payload.srs && typeof payload.srs === 'object' && !Array.isArray(payload.srs)) {
+    checkSave(saveJson(KEYS.srs, payload.srs));
+  }
+  if (payload.checklist && typeof payload.checklist === 'object' && !Array.isArray(payload.checklist)) {
+    checkSave(saveJson(KEYS.checklist, payload.checklist));
+  }
+  if (typeof payload.examDate === 'string' || payload.examDate === null) {
+    checkSave(saveJson(KEYS.examDate, payload.examDate));
+  }
+  if (Array.isArray(payload.scholarRead)) {
+    checkSave(saveJson(KEYS.scholarRead, payload.scholarRead.map(String)));
+  }
+  if (typeof payload.nickname === 'string') checkSave(saveJson(KEYS.nickname, payload.nickname));
+  checkSave(saveJson(KEYS.schemaVersion, SCHEMA_VERSION));
+  if (!writeOk) {
+    return { ok: false, error: 'Device storage is full. Export your progress or clear space in Settings to keep saving.' };
+  }
   const validation = manifest ? validateAgainstManifest(manifest) : null;
   for (const fn of importListeners) {
     try { fn({ payload, validation }); } catch { /* ignore listener errors */ }
