@@ -1342,19 +1342,19 @@
     "right": [
       {
         "id": "A",
-        "text": "Inline sensor with hardware bypass switch"
+        "text": "Inline fail-open switch with dual-PSU relay"
       },
       {
         "id": "B",
-        "text": "Passive sensor via switch SPAN port"
+        "text": "Passive monitor fed by SPAN port mirroring"
       },
       {
         "id": "C",
-        "text": "Dedicated inline inspection bridge"
+        "text": "In-path bump-in-the-wire filtering appliance"
       },
       {
         "id": "D",
-        "text": "Passive sensor via optical network TAP"
+        "text": "Out-of-band monitor fed by passive optical TAP"
       }
     ],
     "reusable_targets": false,
@@ -1373,7 +1373,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Operational"
+      "Operational",
+      "Network"
     ]
   },
   {
@@ -2342,7 +2343,7 @@
     "term_id": "T3.2-011-M01",
     "point": "T3.2-011-M01.dis",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "An infrastructure team deploys IPsec ESP across four enterprise links with distinct network and packet-handling constraints. Match each operational requirement to the NIST SP 800-77 Revision 1 deployment profile that satisfies it.",
     "enemies": [
@@ -2371,7 +2372,7 @@
     "right": [
       {
         "id": "A",
-        "text": "ESP transport mode (host-to-host data-center low overhead)"
+        "text": "ESP transport mode (flat VLAN host-to-host low cost)"
       },
       {
         "id": "B",
@@ -2379,11 +2380,11 @@
       },
       {
         "id": "C",
-        "text": "ESP tunnel mode (remote-access VPN concealing inner IPs)"
+        "text": "ESP tunnel mode (mobile worker VPN hiding inner IPs)"
       },
       {
         "id": "D",
-        "text": "ESP transport mode (local VM-to-VM retaining original header)"
+        "text": "ESP transport mode (flat-LAN VM-to-VM retaining outer IP)"
       }
     ],
     "reusable_targets": false,

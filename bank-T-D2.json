@@ -1256,7 +1256,7 @@
     "term_id": "T2.3-038",
     "point": "T2.3-038.app",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A research lab audits four guest logs from its clean-room wing against NIST SP 800-53 PE-3(d). Match each log entry on the left to the specific visitor-control determination on the right.",
     "enemies": [
@@ -1284,7 +1284,7 @@
     "right": [
       {
         "id": "A",
-        "text": "Violation — unescorted entry past badge doors"
+        "text": "Violation — lone delivery worker entered secure zone"
       },
       {
         "id": "B",
@@ -1292,11 +1292,11 @@
       },
       {
         "id": "C",
-        "text": "Violation — escort left visitor unsupervised in server aisles"
+        "text": "Violation — escort left visitor alone in rack rows"
       },
       {
         "id": "D",
-        "text": "Compliant — guest confined to designated room under supervision"
+        "text": "Compliant — visitor kept in conference room with escort"
       }
     ],
     "reusable_targets": false,
@@ -1467,7 +1467,7 @@
     "term_id": "T2.3-045",
     "point": "T2.3-045.app",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A hospital custodian reviews four access incidents involving pharmacy vault hardware. Pair each occurrence on the left with the mandatory credential-control response on the right.",
     "enemies": [
@@ -1499,15 +1499,15 @@
       },
       {
         "id": "B",
-        "text": "No change required — custodian role and custody unchanged"
+        "text": "No update required — staff member retains same duty"
       },
       {
         "id": "C",
-        "text": "Rekey vault — physical key lost off-site"
+        "text": "Rekey lock — metal key lost off-site"
       },
       {
         "id": "D",
-        "text": "Change combination — keypad entry code compromised"
+        "text": "Change combination — wall PIN compromised"
       }
     ],
     "reusable_targets": false,
@@ -1892,7 +1892,7 @@
     "term_id": "T2.4-018-M03",
     "point": "T2.4-018-M03.app",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A campus networking team inspects four SSID deployment templates for modern Wi-Fi cryptographic readiness. Pair each template on the left with its exact conformance outcome on the right.",
     "enemies": [
@@ -1928,11 +1928,11 @@
       },
       {
         "id": "C",
-        "text": "Compliant — blocks legacy protocols and enforces mandatory PMF"
+        "text": "Compliant — blocks deprecated ciphers and mandates PMF"
       },
       {
         "id": "D",
-        "text": "Non-compliant — outdated legacy cipher fallback must be removed"
+        "text": "Non-compliant — WEP/TKIP allowance must be removed"
       }
     ],
     "reusable_targets": false,
@@ -2420,7 +2420,7 @@
     "term_id": "T2.5-003",
     "point": "T2.5-003.dis",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "After a hospital network outbreak, triage staff log four endpoint findings from pharmacy kiosks and nursing workstations. Match each finding to the malware propagation behavior it demonstrates.",
     "enemies": [
@@ -2448,19 +2448,19 @@
     "right": [
       {
         "id": "A",
-        "text": "Document-borne virus appending code to local executables"
+        "text": "Document-borne virus appending code to host programs"
       },
       {
         "id": "B",
-        "text": "Self-propagating worm spreading autonomously across clinical VLANs"
+        "text": "Self-propagating worm spreading autonomously over hospital subnets"
       },
       {
         "id": "C",
-        "text": "File-infecting virus injecting routines into workstation binaries"
+        "text": "File-infecting virus injecting payloads into host programs"
       },
       {
         "id": "D",
-        "text": "Network-scanning worm replicating over port 135 without altering files"
+        "text": "Network-scanning worm replicating over port 135 leaving OS files intact"
       }
     ],
     "reusable_targets": false,
@@ -4382,7 +4382,7 @@
     "term_id": "T2.5-050",
     "point": "T2.5-050.dis",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "Threat hunters at a logistics firm uncover four password-guessing artifacts during a post-breach review. Pair each artifact with the exact attack variant and delivery technique it demonstrates under MITRE ATT&CK T1110.",
     "enemies": [
@@ -4411,15 +4411,15 @@
     "right": [
       {
         "id": "A",
-        "text": "Online brute force — automated login flood against web SSO"
+        "text": "Online brute force — distributed auth flood at web SSO"
       },
       {
         "id": "B",
-        "text": "Offline hash cracking — local GPU wordlist run against /etc/shadow"
+        "text": "Offline hash cracking — local GPU wordlist run on password file"
       },
       {
         "id": "C",
-        "text": "Online brute force — scripted PIN guessing against cloud IMAP"
+        "text": "Online brute force — scripted PIN guessing at hosted IMAP"
       },
       {
         "id": "D",
@@ -5058,7 +5058,7 @@
     "term_id": "T2.5-053-M03",
     "point": "T2.5-053-M03.def",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "An incident responder runs OpenSSL s_client against dev.example.com:443 after users report browser trust warnings on a remote portal. Match each handshake observation from the capture to the security risk or remediation it directly indicates.",
     "enemies": [
@@ -5099,7 +5099,7 @@
       },
       {
         "id": "C",
-        "text": "Replace with a certificate issued by a trusted enterprise or public CA"
+        "text": "Replace with a trusted enterprise or public CA-issued cert"
       },
       {
         "id": "D",
@@ -5134,7 +5134,7 @@
     "term_id": "T2.3-016",
     "point": "T2.3-016.def",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A web security engineer inspects the HTTP login response from portal.example.com using curl. Match each configuration weakness visible in the capture to the specific hardening fix that mitigates it.",
     "enemies": [
@@ -5172,15 +5172,15 @@
       },
       {
         "id": "B",
-        "text": "Suppress server version banners to limit software fingerprinting"
+        "text": "Suppress version banners to limit software fingerprinting"
       },
       {
         "id": "C",
-        "text": "Add HttpOnly so client-side scripts cannot read session cookies"
+        "text": "Prevent client-side scripts from reading session cookies"
       },
       {
         "id": "D",
-        "text": "Add Secure so browsers transmit session cookies strictly over HTTPS"
+        "text": "Require browsers to send session cookies strictly over HTTPS"
       }
     ],
     "reusable_targets": false,
@@ -5199,7 +5199,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hardening"
+      "Hardening",
+      "Server"
     ]
   },
   {
@@ -5287,7 +5288,7 @@
     "term_id": "T2.5-002",
     "point": "T2.5-002.def",
     "format": "match",
-    "level": 4,
+    "level": 2,
     "setting": "neutral",
     "stem": "An analyst performs static triage on a suspicious email attachment named invoice_Q4.pdf using file and strings. Match each artifact from the capture to the triage conclusion it supports.",
     "enemies": [
@@ -5324,11 +5325,11 @@
       },
       {
         "id": "B",
-        "text": "Compiled Linux x86-64 binary target environment"
+        "text": "Compiled x86-64 ELF target environment"
       },
       {
         "id": "C",
-        "text": "Trojan masquerading an executable binary behind a PDF extension"
+        "text": "Trojan masquerading a compiled ELF binary behind a PDF extension"
       },
       {
         "id": "D",

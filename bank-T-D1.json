@@ -2182,7 +2182,7 @@
       },
       {
         "id": "C",
-        "text": "Distribute the internal Root CA certificate to managed client trust stores"
+        "text": "Distribute the internal Root CA certificate to managed client stores"
       },
       {
         "id": "D",
@@ -2309,7 +2309,7 @@
     "term_id": "T1.3-025",
     "point": "T1.3-025.pur",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A release security engineer runs GnuPG detached signature verification against two software archives before promoting builds to production. Match each output element to the cryptographic conclusion or operational action it supports.",
     "enemies": [
@@ -2342,11 +2342,11 @@
     "right": [
       {
         "id": "A",
-        "text": "Archive bytes are unmodified and originated from the holder of the signing key"
+        "text": "Archive bytes are unmodified and came from the author key holder"
       },
       {
         "id": "B",
-        "text": "Archive was altered or corrupted after signing and must be quarantined"
+        "text": "Archive was altered or corrupted in transit and must be quarantined"
       },
       {
         "id": "C",
@@ -2389,7 +2389,7 @@
     "term_id": "T1.1-010",
     "point": "T1.1-010.def",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A Linux administrator audits the effective SSH daemon configuration on a bastion host to verify technical preventive controls. Match each directive from the sshd -G output to the security control objective it enforces.",
     "enemies": [
@@ -2422,7 +2422,7 @@
     "right": [
       {
         "id": "A",
-        "text": "Enforces multi-factor authentication requiring both a key and interactive factor"
+        "text": "Enforces multi-factor auth requiring both a key and challenge-response"
       },
       {
         "id": "B",

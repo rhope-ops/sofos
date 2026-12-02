@@ -1504,7 +1504,7 @@
     "term_id": "T1.2-010",
     "point": "T1.2-010.dis",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "An endpoint engineering team is standardizing software execution and change controls across corporate laptops, retail kiosks, and production servers. Match each operational requirement to the NIST SP 800-53 configuration management control it implements.",
     "enemies": [
@@ -1537,7 +1537,7 @@
     "right": [
       {
         "id": "A",
-        "text": "Deny-all, permit-by-exception (allow list)"
+        "text": "Deny-all, allow-by-exception (CM-7)"
       },
       {
         "id": "B",
@@ -1545,7 +1545,7 @@
       },
       {
         "id": "C",
-        "text": "Configuration change control board (CM-3)"
+        "text": "Configuration change control committee (CM-3)"
       },
       {
         "id": "D",
@@ -1553,7 +1553,7 @@
       },
       {
         "id": "E",
-        "text": "Pre-change security impact analysis (CM-4)"
+        "text": "Pre-deployment impact analysis (CM-4)"
       }
     ],
     "reusable_targets": true,
@@ -3230,7 +3230,7 @@
     "term_id": "T1.3-014",
     "point": "T1.3-014.dis",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A platform security engineer selects cryptographic primitives for five backend services. Match each operational requirement to the cryptographic mechanism that satisfies it.",
     "enemies": [
@@ -3271,7 +3271,7 @@
       },
       {
         "id": "C",
-        "text": "Unkeyed cryptographic hash (SHA-256)"
+        "text": "Keyless cryptographic checksum (SHA-256)"
       },
       {
         "id": "D",
@@ -3594,7 +3594,7 @@
     "term_id": "T1.3-018",
     "point": "T1.3-018.dis",
     "format": "match",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "Match each organizational stored-data protection requirement to the storage or database encryption mechanism that satisfies it.",
     "enemies": [
@@ -3639,11 +3639,11 @@
       },
       {
         "id": "D",
-        "text": "Transparent data encryption (TDE)"
+        "text": "Transparent storage-layer ciphering (TDE)"
       },
       {
         "id": "E",
-        "text": "Client-side column encryption (Always Encrypted)"
+        "text": "Application-side column ciphering (Always Encrypted)"
       }
     ],
     "reusable_targets": true,
