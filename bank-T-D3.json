@@ -1692,7 +1692,8 @@
     "enemies": [
       "L30029",
       "L30031",
-      "T30042"
+      "T30042",
+      "T30071"
     ],
     "exhibit": {
       "kind": "table",
@@ -2648,7 +2649,8 @@
     "enemies": [
       "L30029",
       "L30031",
-      "T30024"
+      "T30024",
+      "T30071"
     ],
     "ref_label": "NIST SP 800-53 Rev. 5 — SA-15(5) Development Process, Standards, and Tools | Attack Surface Reduction, Discussion",
     "answers": [
@@ -4401,6 +4403,88 @@
       "Database",
       "Service",
       "Domain"
+    ]
+  },
+  {
+    "id": "T30071",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-003",
+    "point": "T3.2-003.def",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A security architect audits the enabled Windows Defender Firewall rules below on a corporate workstation image after a penetration test exposed local broadcast poisoning and unauthorized remote-control egress. Correlate each rule row with its direction, protocol, and risk to assign the correct host-hardening action.",
+    "enemies": [
+      "L30030",
+      "L04259",
+      "T30024",
+      "T30042"
+    ],
+    "exhibit": {
+      "kind": "table",
+      "alt": "Sanitized table of enabled Windows Defender Firewall rules showing Inbound Allow rules for LLMNR, SSDP/Teredo, Wi-Fi Direct Spooler, and DHCP alongside Outbound Allow rules for Remote Assistance and mDNS.",
+      "text": "Name                            Direction  Action  Protocol/Scope\n------------------------------  ---------  ------  --------------\nNETDIS-LLMNR-In-UDP             Inbound    Allow   LLMNR UDP\nNETDIS-SSDPSrv-In-UDP-Teredo    Inbound    Allow   SSDP/Teredo\nWFDPRINT-SPOOL-In-Active        Inbound    Allow   Wi-Fi Print\nRemoteAssistance-Out-TCP-Active Outbound   Allow   Remote Assist\nMDNS-Out-UDP-Domain-Active      Outbound   Allow   mDNS Domain\nCoreNet-DHCP-In                 Inbound    Allow   DHCP Client"
+    },
+    "ref_label": "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy — Executive Summary",
+    "left": [
+      {
+        "id": "1",
+        "text": "Row 1 rule"
+      },
+      {
+        "id": "2",
+        "text": "Row 2 rule"
+      },
+      {
+        "id": "3",
+        "text": "Row 4 rule"
+      },
+      {
+        "id": "4",
+        "text": "Row 6 rule"
+      }
+    ],
+    "right": [
+      {
+        "id": "R1",
+        "text": "Disable to block local broadcast name-resolution spoofing"
+      },
+      {
+        "id": "R2",
+        "text": "Disable to remove unnecessary SSDP discovery and IPv6 tunneling"
+      },
+      {
+        "id": "R3",
+        "text": "Disable unless help-desk remote sessions are explicitly authorized"
+      },
+      {
+        "id": "R4",
+        "text": "Retain so managed endpoints can lease IP addresses from the subnet"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "R1",
+      "2": "R2",
+      "3": "R3",
+      "4": "R4"
+    },
+    "rationales": {
+      "1": "Row 1 (NETDIS-LLMNR-In-UDP) allows inbound LLMNR traffic, which exposes workstations to on-path name poisoning and NTLMv2 credential capture. Disabling LLMNR reduces the local network attack surface.",
+      "2": "Row 2 (NETDIS-SSDPSrv-In-UDP-Teredo) permits legacy SSDP discovery and Teredo tunneling that are unneeded on corporate workstations. NIST SP 800-41 Revision 1 states that inbound and outbound traffic not expressly permitted by policy should be blocked.",
+      "3": "Row 4 (RemoteAssistance-Out-TCP-Active) opens an outbound remote-control channel that violates default-deny hardening unless formally authorized. Removing unnecessary remote-access rules narrows the boundary attack surface.",
+      "4": "Row 6 (CoreNet-DHCP-In) allows DHCP replies required for managed endpoints to obtain IPv4 leases. Retaining only explicitly required core networking rules maintains availability under least-functionality firewall policy."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Poisoning",
+      "Hardening",
+      "DHCP",
+      "Domain",
+      "Active"
     ]
   }
 ]
