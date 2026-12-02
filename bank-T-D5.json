@@ -19,7 +19,7 @@
       {
         "id": "A",
         "text": "Enforce minimum length thresholds and screen passwords against breached-credential blocklists",
-        "rationale": "Length minimums and breached-password screening strengthen initial password selection rather than eliminating periodic rotation or triggering compromise resets."
+        "rationale": "Length minimums and blocklist screening improve initial password choices rather than ending periodic rotation or triggering compromise resets."
       },
       {
         "id": "B",
@@ -34,7 +34,7 @@
       {
         "id": "D",
         "text": "Support Unicode character sets and permit password-manager paste operations",
-        "rationale": "Supporting broader character sets and paste operations improves password usability rather than ending periodic rotation or forcing compromise-driven resets."
+        "rationale": "Unicode support and password-manager pasting improve usability rather than ending scheduled rotation or requiring compromise-driven resets."
       }
     ],
     "key": [
@@ -301,7 +301,7 @@
     "term_id": "T5.1-008",
     "point": "T5.1-008.dis",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "A junior network engineer assumes every published IETF memo represents a mandatory technical specification. How does RFC 1796 classify this document collection?",
     "enemies": [
@@ -327,7 +327,7 @@
       {
         "id": "D",
         "text": "A curated registry of vendor-authored hardware interoperability profiles",
-        "rationale": "Vendor interoperability registries catalog hardware profiles rather than the community channel carrying both Internet standards and informational RFCs."
+        "rationale": "Vendor registries catalog hardware profiles rather than the community channel carrying both Internet standards and informational RFCs."
       }
     ],
     "key": [
@@ -375,7 +375,7 @@
       {
         "id": "D",
         "text": "AES-192 with 192-bit keys and 128-bit blocks",
-        "rationale": "FIPS 197 defines AES with 128-, 192-, or 256-bit keys and 128-bit blocks, so AES-192 satisfies FIPS 197, exceeds 128-bit key strength, and fits the 192-bit ceiling."
+        "rationale": "FIPS 197 defines AES with 128-, 192-, or 256-bit keys and 128-bit blocks, so AES-192 exceeds 128-bit strength and fits the 192-bit ceiling."
       }
     ],
     "key": [
@@ -520,7 +520,7 @@
     "term_id": "T5.1-014",
     "point": "T5.1-014.app",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
     "stem": "A regional logistics carrier is rolling out a bring-your-own-device mobility program for delivery supervisors who need access to dispatch mail and route tools on their own phones. Leadership must safeguard business records without intruding on private usage. From the deployment comparison shown, which tier meets both objectives?",
     "enemies": [
@@ -565,7 +565,7 @@
       {
         "id": "B",
         "text": "Tier 2",
-        "rationale": "Tier 2 applies MAM app-container controls on staff-owned devices, protecting corporate apps while addressing user privacy concerns per NIST SP 800-124 Revision 2."
+        "rationale": "Tier 2 applies MAM app containers on staff-owned devices, protecting corporate apps while addressing privacy per NIST SP 800-124r2."
       },
       {
         "id": "C",
@@ -606,7 +606,7 @@
       {
         "id": "A",
         "text": "The minimum set of safeguards selected for a system to satisfy legal, regulatory, and policy mandates",
-        "rationale": "The NIST CSRC Glossary defines a control baseline as the set of controls applicable to information or an information system to meet legal, regulatory, or policy requirements. Teams use this starting set before tailoring safeguards for specific operating environments."
+        "rationale": "NIST CSRC Glossary defines a control baseline as the starting set of controls meeting legal, regulatory, or policy mandates before tailoring."
       },
       {
         "id": "B",
@@ -715,7 +715,7 @@
     "term_id": "T5.1-006-M01",
     "point": "T5.1-006-M01.dis",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "An IAM compliance specialist reviews four enterprise verifier settings where secrets serve strictly as one factor inside multi-factor login flows. Based on the dashboard, which setting violates the NIST digital-identity floor for those secrets?",
     "enemies": [
@@ -825,7 +825,7 @@
       {
         "id": "B",
         "text": "Policy 2",
-        "rationale": "Policy 2 permits 6-character passwords even though MFA is required, falling below the mandatory eight-character minimum. NIST SP 800-63B-4 allows MFA-only passwords to be shorter than single-factor passwords but requires a minimum of eight characters."
+        "rationale": "Policy 2 allows 6-character MFA passwords, violating NIST SP 800-63B-4's mandatory 8-character minimum even when MFA is required."
       },
       {
         "id": "C",
@@ -909,7 +909,7 @@
     "term_id": "T5.2-008",
     "point": "T5.2-008.app",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
     "stem": "An assurance lead inspects the application panel below showing external exposure and active controls across four portals. Under SP 800-30, which portal needs an updated rating because its planned or deployed countermeasures were ignored?",
     "enemies": [
@@ -959,7 +959,7 @@
       {
         "id": "C",
         "text": "App-Gamma",
-        "rationale": "App-Gamma has WAF, FIDO2 MFA, and isolation implemented yet remains rated Very High, omitting the safeguards and countermeasures that NIST SP 800-30 Revision 1 requires susceptibility to reflect."
+        "rationale": "App-Gamma has WAF, FIDO2 MFA, and isolation yet stays rated Very High, omitting safeguards that NIST SP 800-30r1 requires susceptibility to reflect."
       },
       {
         "id": "D",
@@ -996,7 +996,7 @@
       {
         "id": "A",
         "text": "A cybersecurity risk register",
-        "rationale": "NISTIR 8286 defines the risk register as a formal communication vehicle for sharing and coordinating cybersecurity risk activities as input to ERM decision makers."
+        "rationale": "NISTIR 8286 defines a risk register as a formal vehicle for sharing and coordinating cybersecurity risk activities for ERM decision makers."
       },
       {
         "id": "B",
@@ -1127,7 +1127,7 @@
       {
         "id": "D",
         "text": "Reducing exposure by implementing compensating technical controls",
-        "rationale": "NIST SP 800-39 states that risk mitigation, or risk reduction, is the appropriate response for the portion of risk that cannot be accepted, avoided, shared, or transferred."
+        "rationale": "NIST SP 800-39 states risk mitigation (reduction) applies to the portion of risk that cannot be accepted, avoided, shared, or transferred."
       }
     ],
     "key": [
@@ -1337,7 +1337,7 @@
       {
         "id": "C",
         "text": "Correlating technical systems with critical mission processes and essential services",
-        "rationale": "NIST SP 800-34 Revision 1 states that the purpose of a Business Impact Analysis is to correlate an information system with critical mission processes and services provided. Establishing this linkage identifies which technical assets must be prioritized for recovery."
+        "rationale": "NIST SP 800-34r1 states a BIA correlates systems with critical mission processes and services to identify which technical assets recover first."
       },
       {
         "id": "D",
@@ -1405,7 +1405,7 @@
       {
         "id": "A",
         "text": "Finding F-11",
-        "rationale": "Finding F-11 carries a composite score of 4, within the organizational tolerance ceiling of 6 under NIST SP 800-39, and has formal risk-owner sign-off with documented justification."
+        "rationale": "Finding F-11 scores 4, within the tolerance ceiling of 6 under NIST SP 800-39, and has formal risk-owner sign-off with justification."
       },
       {
         "id": "B",
@@ -1441,7 +1441,7 @@
     "term_id": "T5.2-017",
     "point": "T5.2-017.pla",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A regional healthcare network's board approves a conservative enterprise risk posture prohibiting unencrypted cloud storage of patient records. Two weeks later, an analytics director proposes bypassing encryption on a new staging bucket to accelerate a quarterly research deadline and asks the CISO to approve a permanent exception. Under NISTIR 8286 governance principles, how should the CISO respond?",
     "enemies": [
@@ -1458,7 +1458,7 @@
       {
         "id": "B",
         "text": "Reject the plaintext exception and align the staging bucket's controls with senior leadership's risk appetite guidepost",
-        "rationale": "NISTIR 8286 states that risk appetite is established by the organization's most senior-level leadership and serves as the guidepost for strategy and operational decisions. Because a unit director cannot unilaterally supersede board-level appetite, the CISO must enforce encryption or escalate for formal executive review."
+        "rationale": "NISTIR 8286 states senior leadership sets risk appetite as a decision guidepost; a unit director cannot override it without executive review."
       },
       {
         "id": "C",
@@ -1489,7 +1489,7 @@
     "term_id": "T5.2-024",
     "point": "T5.2-024.def",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
     "stem": "A manufacturing firm evaluates a warehouse billing outage scenario with an estimated Single Loss Expectancy (SLE) of $240,000 and an Annualized Rate of Occurrence (ARO) of 0.25. A vendor proposes an automated failover cluster costing $45,000 per year that reduces the ARO to 0.05 without changing the SLE. Which financial conclusion is supported by quantitative risk analysis?",
     "enemies": [
@@ -1510,7 +1510,7 @@
       {
         "id": "C",
         "text": "Approve the cluster because reducing ALE from $60,000 to $12,000 yields a $48,000 annual savings that exceeds the $45,000 cost",
-        "rationale": "Multiplying $240,000 by 0.25 produces a baseline Annualized Loss Expectancy (ALE) of $60,000, while the control lowers ALE to $12,000 ($240,000 x 0.05). Because the $48,000 annual risk reduction surpasses the $45,000 yearly safeguard cost by $3,000, the control is cost-effective."
+        "rationale": "Baseline ALE is $60,000 ($240,000 x 0.25) and mitigated ALE is $12,000 ($240,000 x 0.05); the $48,000 savings exceeds the $45,000 cost by $3,000."
       },
       {
         "id": "D",
@@ -1540,7 +1540,7 @@
     "term_id": "T5.2-010",
     "point": "T5.2-010.pur",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "An enterprise risk officer reviews four subsidiary governance practices to determine which subsidiary operates a formal risk ledger fulfilling its NIST IR 8286 executive coordination role. From the governance dashboard, which subsidiary meets that standard?",
     "enemies": [
@@ -1654,7 +1654,7 @@
       {
         "id": "C",
         "text": "Unit 3",
-        "rationale": "Unit 3 operates a formal shared risk register that coordinates cybersecurity risk activities and feeds directly into ERM board decisions. NIST IR 8286 states that a risk register serves as a formal communication vehicle for sharing and coordinating cybersecurity risk activities as an input to ERM decision makers."
+        "rationale": "Unit 3 maintains a formal shared risk register feeding ERM board decisions, matching NISTIR 8286's definition of a risk register."
       },
       {
         "id": "D",
@@ -1734,7 +1734,7 @@
       {
         "id": "A",
         "text": "Inform determinations about a bidder's responsibility",
-        "rationale": "Acquisition due diligence gathers supplier evidence to inform determinations regarding whether a bidder is responsible. NIST SP 800-161 Revision 1 highlights this step as essential before awarding supply-chain contracts."
+        "rationale": "Acquisition due diligence gathers supplier evidence to inform bidder responsibility determinations, highlighted by NIST SP 800-161r1."
       },
       {
         "id": "B",
@@ -1754,7 +1754,7 @@
       {
         "id": "E",
         "text": "Identify and assess a bidder's risk posture",
-        "rationale": "Acquisition due diligence evaluates supplier cybersecurity practices to identify and assess a bidder's risk posture. Performing this assessment early exposes third-party weaknesses before onboarding hardware into rail operations."
+        "rationale": "Acquisition due diligence evaluates supplier cybersecurity practices to assess a bidder's risk posture before onboarding rail hardware."
       }
     ],
     "n": 2,
@@ -1930,7 +1930,7 @@
     "term_id": "T5.3-017",
     "point": "T5.3-017.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "An industrial robotics manufacturer embeds a commercial diagnostic daemon supplied by an outside contractor into factory controllers. Operations leadership wants a recurring governance practice to manage exposure from both the contractor and its delivered software. Which recurring activity satisfies this requirement?",
     "enemies": [
@@ -1956,7 +1956,7 @@
       {
         "id": "D",
         "text": "Assess and review supply chain risks of suppliers and their external system components",
-        "rationale": "NIST SP 800-53 Control SR-6 requires organizations to assess and review supply chain-related risks associated with suppliers or contractors and the components they provide. Conducting these reviews periodically manages ongoing exposure across both the vendor relationship and its embedded software."
+        "rationale": "NIST SP 800-53 SR-6 requires periodically assessing supply chain risks of suppliers and their components across vendors and embedded software."
       }
     ],
     "key": [
@@ -2017,12 +2017,12 @@
       {
         "id": "A",
         "text": "Plan 1",
-        "rationale": "Plan 1 confirms that origin-country statute permits outbound export, but leaves undetermined whether Country X privacy protections continue to apply after transfer."
+        "rationale": "Plan 1 confirms origin statute allows export but leaves undetermined whether Country X privacy protections still apply after transfer."
       },
       {
         "id": "B",
         "text": "Plan 2",
-        "rationale": "Plan 2 confirms both that Country X statute permits the outbound cross-border transfer and that origin-country privacy protections continue to bind the replicated data post transfer under NIST SP 800-144."
+        "rationale": "Plan 2 confirms Country X statute allows outbound transfer and origin privacy protections still bind replicated data per NIST SP 800-144."
       },
       {
         "id": "C",
@@ -2316,7 +2316,7 @@
     "term_id": "T5.3-014",
     "point": "T5.3-014.def",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A European retailer contracts a cloud analytics processor to store EU customer profiles. During contract redlining, the vendor removes on-site inspection language and insists that only its own internal self-attestation summary will be shared once per year. Under GDPR Article 28(3)(h), why must the retailer reject this redline before signing?",
     "enemies": [
@@ -2342,7 +2342,7 @@
       {
         "id": "D",
         "text": "GDPR requires the agreement to obligate the processor to allow and contribute to audits and inspections by the controller or its mandated auditor",
-        "rationale": "GDPR Article 28(3)(h) requires binding processing contracts to obligate the processor to allow for and contribute to audits, including inspections, conducted by the controller or another mandated auditor. Accepting a vendor's unilateral self-attestation in place of an enforceable right-to-audit clause violates statutory processor-contract requirements."
+        "rationale": "GDPR Article 28(3)(h) requires contracts to obligate processors to allow controller or mandated audits; unilateral self-attestation falls short."
       }
     ],
     "key": [
@@ -2359,7 +2359,7 @@
     "term_id": "T5.3-028",
     "point": "T5.3-028.pla",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A security assurance manager audits four third-party penetration-testing engagements to verify which engagement properly sequenced its Rules of Engagement relative to active testing execution under NIST guidance. Based on the engagement timeline dashboard, which vendor followed proper sequencing?",
     "enemies": [
@@ -2479,7 +2479,7 @@
       {
         "id": "D",
         "text": "Vendor 4",
-        "rationale": "Vendor 4 finalized and signed the rules of engagement on May 01, two days before launching active reconnaissance on May 03. The NIST CSRC Glossary specifies that rules of engagement are established before the start of a security test."
+        "rationale": "Vendor 4 signed rules of engagement on May 01 before active recon on May 03, matching NIST CSRC Glossary timing before testing starts."
       }
     ],
     "key": [
@@ -2548,7 +2548,7 @@
     "term_id": "T5.4-005",
     "point": "T5.4-005.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A national research laboratory is creating workstation logins for temporary guest fellows entering a restricted computing enclave. Acceptable-use standards are posted on a wall banner, though prior guests bypassed transfer limits last autumn. What must the lab collect prior to enabling each account?",
     "enemies": [
@@ -2576,7 +2576,7 @@
       {
         "id": "D",
         "text": "Documented acknowledgment agreeing to follow the rules of behavior",
-        "rationale": "Before authorizing access, the organization must receive documented acknowledgment that individuals read, understand, and agree to the rules of behavior."
+        "rationale": "Before authorizing access, the organization must get documented acknowledgment that users read, understand, and agree to rules of behavior."
       }
     ],
     "key": [
@@ -2639,7 +2639,7 @@
     "term_id": "T5.4-012",
     "point": "T5.4-012.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A traveler living in France ends a frequent-flyer membership and withdraws consent for ongoing profile retention. Airline compliance staff verify that the stored traveler records are no longer required for their initial business purpose and no statutory exemption applies. Under European privacy law, which action must the airline take?",
     "enemies": [
@@ -2660,7 +2660,7 @@
       {
         "id": "C",
         "text": "Erase the individual's retained personal data without undue delay",
-        "rationale": "Under GDPR Article 17(1), a controller has an obligation to erase personal data without undue delay when the records are no longer necessary for their original purpose and no exemption applies. Completing deletion promptly honors the traveler's statutory right to erasure."
+        "rationale": "GDPR Article 17(1) obligates controllers to erase personal data without undue delay when no longer needed and no exemption applies."
       },
       {
         "id": "D",
@@ -2688,7 +2688,7 @@
     "term_id": "T5.4-013",
     "point": "T5.4-013.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A residential mortgage lender intends to share borrower financial profiles with an unaffiliated insurance marketer for standalone policy promotions. Under federal financial privacy limits on disclosures, what prerequisite must the lender complete prior to transmitting those records?",
     "enemies": [
@@ -2704,7 +2704,7 @@
       {
         "id": "B",
         "text": "Give each consumer a reasonable opportunity to opt out first",
-        "rationale": "Before disclosing nonpublic personal information to a nonaffiliated third party, the institution must give the consumer a reasonable opportunity to opt out."
+        "rationale": "Before disclosing nonpublic personal information to a nonaffiliated third party, the institution must give consumers a reasonable opt-out chance."
       },
       {
         "id": "C",
@@ -2834,7 +2834,7 @@
       {
         "id": "B",
         "text": "Job 2",
-        "rationale": "Job 2 restricts personally identifiable information processing strictly to its authorized payroll purpose under NIST SP 800-53 PT-2 and retains immutable audit logs."
+        "rationale": "Job 2 limits PII processing strictly to its authorized payroll purpose under NIST SP 800-53 PT-2 and retains immutable audit logs."
       },
       {
         "id": "C",
@@ -2915,7 +2915,7 @@
       {
         "id": "B",
         "text": "Bundle 2",
-        "rationale": "Bundle 2 references verified Case 2026-419, but it appends unrelated therapy notes that fall outside the records expressly authorized by the court order."
+        "rationale": "Bundle 2 references Case 2026-419 but appends unrelated therapy notes outside the records expressly authorized by the court order."
       },
       {
         "id": "C",
@@ -3254,7 +3254,7 @@
       {
         "id": "A",
         "text": "Case 1",
-        "rationale": "Case 1 left automated deletion active after litigation notice arrived, causing permanent loss of relevant electronically stored information. FRCP Rule 37(e) applies when ESI that should have been preserved in the anticipation or conduct of litigation is lost because a party failed to take reasonable steps."
+        "rationale": "Case 1 left auto-deletion active after notice, losing relevant ESI; FRCP Rule 37(e) applies when parties fail to take reasonable preservation steps."
       },
       {
         "id": "B",
@@ -3292,7 +3292,7 @@
     "term_id": "T5.5-009",
     "point": "T5.5-009.app",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
     "stem": "A quarterly hardening audit verifies five Linux bastion packages against mandatory minimums: curl 8.5.0-2ubuntu10.16, gnupg 2.4.4-2ubuntu17.6, openssh-client 1:9.6p1-3ubuntu13.20, openssl 3.0.13-0ubuntu3.18, and sudo 1.9.15p5-3ubuntu5.24.04.4. Based on the inventory export shown, which software component still requires remediation?",
     "enemies": [
@@ -3318,7 +3318,7 @@
       {
         "id": "C",
         "text": "TLS cryptographic package",
-        "rationale": "The installed openssl build 3.0.13-0ubuntu3.16 trails the required 3.0.13-0ubuntu3.18 minimum, showing that patch controls are not yet implemented correctly."
+        "rationale": "Installed openssl 3.0.13-0ubuntu3.16 trails the required 3.0.13-0ubuntu3.18 minimum, showing patch controls are not yet implemented correctly."
       },
       {
         "id": "D",
@@ -3347,7 +3347,7 @@
     "term_id": "T5.5-013",
     "point": "T5.5-013.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A payroll platform completed an internal team review four months ago with zero boundary modifications since then. Leadership now proposes submitting that prior report to satisfy an upcoming compliance cycle that mandates an impartial third-party review. How should the compliance officer respond?",
     "enemies": [
@@ -3358,7 +3358,7 @@
       {
         "id": "A",
         "text": "Commission a new independent assessment across the system scope",
-        "rationale": "NIST SP 800-53A states it is inappropriate to carry forward prior self-assessment results that lacked independence when the new cycle requires greater assessor independence."
+        "rationale": "NIST SP 800-53A bars carrying forward prior self-assessment results that lacked independence when the new cycle requires greater independence."
       },
       {
         "id": "B",
@@ -3630,7 +3630,7 @@
     "term_id": "T5.5-012",
     "point": "T5.5-012.def",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "Internal investigators at a publicly listed corporation uncover unauthorized ledger edits that inflated quarterly earnings, and the CFO instructs staff to keep the anomaly hidden inside treasury until next quarter. To which independent Sarbanes-Oxley oversight group should the security lead report this violation?",
     "enemies": [
@@ -3641,7 +3641,7 @@
       {
         "id": "A",
         "text": "The board's audit committee, which is established among directors to oversee accounting and fiscal reporting processes",
-        "rationale": "Under Title 15, section 7201(3) of the United States Code, the audit committee is established by and among the board of directors specifically to oversee the issuer's accounting and financial reporting processes. Escalating directly to this independent board body bypasses executive conflicts of interest and preserves statutory governance oversight."
+        "rationale": "Under 15 U.S.C. 7201(3), the board's audit committee oversees accounting and financial reporting, bypassing executive conflicts for oversight."
       },
       {
         "id": "B",
@@ -3675,7 +3675,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "A financial firm schedules a five-day engagement to evaluate privilege escalation paths inside its customer portal. To save reconnaissance time without exposing full source code, the firm hands assessors a single standard user login and an API endpoint list. Which assessment methodology is being executed?",
+    "stem": "A financial firm schedules a five-day engagement to evaluate privilege escalation paths inside its customer portal. To focus testing within the time window, the firm supplies assessors with a single standard user login, an API endpoint list, and high-level architecture notes. Which assessment methodology is being executed?",
     "enemies": [
       "L55016"
     ],
@@ -3694,7 +3694,7 @@
       {
         "id": "C",
         "text": "Partially known environment (gray box) testing",
-        "rationale": "The NIST CSRC Glossary defines gray box testing as a methodology that assumes some knowledge of the internal structure and implementation detail of the assessment object. Providing a standard login and API list without full source code matches this focused mid-tier scope."
+        "rationale": "NIST CSRC Glossary defines gray box testing as assuming some internal knowledge; a standard login and API endpoint list fit this scope."
       },
       {
         "id": "D",
@@ -3722,7 +3722,7 @@
     "term_id": "T5.5-028-M02",
     "point": "T5.5-028-M02.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "Prior to moving payroll processing onto a hosted SaaS platform, a purchasing lead demands an independent CPA evaluation of the hosting firm's operational safeguards. Which AICPA reporting portfolio fulfills this procurement need?",
     "enemies": [
@@ -3748,7 +3748,7 @@
       {
         "id": "D",
         "text": "System and Organization Controls (SOC) reports",
-        "rationale": "AICPA defines System and Organization Controls (SOC) as a suite of service offerings CPAs provide in connection with system-level controls of a service organization. Requesting a SOC report gives enterprise buyers independent third-party assurance over a SaaS vendor's control environment."
+        "rationale": "AICPA defines SOC as CPA offerings covering service-organization system controls, giving buyers independent assurance over a SaaS vendor."
       }
     ],
     "key": [
@@ -3780,7 +3780,7 @@
       {
         "id": "A",
         "text": "The process of selecting a subset of items from a population for analysis",
-        "rationale": "The NIST CSRC Glossary defines sampling as the process of taking samples of something for the purpose of analysis. Auditors use this technique to draw conclusions about large log archives or control populations without inspecting every individual record."
+        "rationale": "NIST CSRC Glossary defines sampling as taking a subset for analysis, letting auditors evaluate large log or control populations efficiently."
       },
       {
         "id": "B",
@@ -3924,7 +3924,7 @@
       {
         "id": "B",
         "text": "Env 2",
-        "rationale": "Env 2 safeguards confidentiality with encryption, integrity with signed audit hashes, and availability with tested multi-zone failover across the ePHI lifecycle. Under 45 CFR 164.306(a)(1), covered entities and business associates must ensure the confidentiality, integrity, and availability of all ePHI they create, receive, maintain, or transmit."
+        "rationale": "Env 2 protects confidentiality, integrity, and availability across ePHI via encryption, signed hashes, and failover per 45 CFR 164.306(a)(1)."
       },
       {
         "id": "C",
@@ -4120,29 +4120,29 @@
     "setting": "neutral",
     "stem": "A newly appointed CPLP Manager is selecting a quarterly briefing package for an upcoming executive board review after taking over an existing workforce awareness initiative. Which reporting package fulfills the manager's recurring executive communication duty?",
     "enemies": [
-      "L56037"
+      "L56040"
     ],
     "ref_label": "NIST SP 800-50 Rev. 1, Building a Cybersecurity and Privacy Learning Program (September 2024) — Section 1.6.3, CPLP Manager",
     "answers": [
       {
         "id": "A",
         "text": "Annual funding allocations, license utilization, and contractor renewals",
-        "rationale": "Funding allocations, license utilization, and contractor renewals are financial and procurement tracking records rather than the regular status report content NIST SP 800-50 Revision 1 Section 1.6.3 assigns to the CPLP Manager."
+        "rationale": "Funding, license use, and renewals are financial and procurement records, not the CPLP Manager status report content in NIST SP 800-50r1 1.6.3."
       },
       {
         "id": "B",
         "text": "Accreditation records, inspection findings, and policy waiver requests",
-        "rationale": "Accreditation records, inspection findings, and policy waiver requests belong to compliance and governance oversight rather than the status report elements specified for the CPLP Manager in NIST SP 800-50 Revision 1 Section 1.6.3."
+        "rationale": "Accreditation, inspections, and waivers belong to compliance oversight, not the CPLP Manager status report elements in NIST SP 800-50r1 1.6.3."
       },
       {
         "id": "C",
         "text": "Quarterly course schedules, platform uptime, and instructor workloads",
-        "rationale": "Course schedules, platform uptime, and instructor workloads are operational delivery details rather than the senior-leadership status report content required by NIST SP 800-50 Revision 1 Section 1.6.3."
+        "rationale": "Schedules, uptime, and workloads are operational delivery details, not the senior-leadership status report content in NIST SP 800-50r1 1.6.3."
       },
       {
         "id": "D",
         "text": "Program goals, program objectives, and ongoing performance metrics",
-        "rationale": "NIST SP 800-50 Revision 1 Section 1.6.3 directs the CPLP Manager to provide senior leadership with regular status reports on the CPLP's goals, objectives, and performance metrics."
+        "rationale": "NIST SP 800-50r1 Section 1.6.3 directs the CPLP Manager to report regularly to senior leadership on program goals, objectives, and metrics."
       }
     ],
     "key": [
@@ -4443,7 +4443,7 @@
     "term_id": "T5.6-004",
     "point": "T5.6-004.pur",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "Simulated lure results show that buyers in one procurement branch repeatedly click suspicious messages while other divisions rarely do. Under NIST SP 800-50r1, which program action best addresses this pattern?",
     "enemies": [
@@ -4464,7 +4464,7 @@
       {
         "id": "C",
         "text": "Delivering targeted training to address observed group gaps",
-        "rationale": "NIST SP 800-50r1 notes that assessment tools such as the NIST Phish Scale help determine when more targeted training is needed to address observed gaps."
+        "rationale": "NIST SP 800-50r1 notes tools like the NIST Phish Scale help determine when targeted training is needed to address observed gaps."
       },
       {
         "id": "D",
@@ -4569,7 +4569,7 @@
       {
         "id": "A",
         "text": "Module 1",
-        "rationale": "Module 1 provides workforce-wide literacy training on recognizing and reporting potential and actual instances of social engineering and social mining per NIST SP 800-53 AT-2(3)."
+        "rationale": "Module 1 delivers workforce-wide literacy training on recognizing and reporting social engineering and social mining per NIST SP 800-53 AT-2(3)."
       },
       {
         "id": "B",
@@ -4654,17 +4654,17 @@
       {
         "id": "B",
         "text": "Proposal 2",
-        "rationale": "Proposal 2 strengthens backend digest storage, but that layer is owned by the hosted SaaS vendor rather than within Clinic IT's user credential policy scope."
+        "rationale": "Proposal 2 improves backend digest storage, but that layer is owned by the hosted SaaS vendor outside Clinic IT's credential policy scope."
       },
       {
         "id": "C",
         "text": "Proposal 3",
-        "rationale": "Proposal 3 enforces short 8-character passwords with frequent rotation, which yields predictable patterns and weaker resistance against offline wordlists than longer passphrases."
+        "rationale": "Proposal 3 mandates 8-character passwords with frequent rotation, creating predictable patterns weaker against offline wordlists than passphrases."
       },
       {
         "id": "D",
         "text": "Proposal 4",
-        "rationale": "Proposal 4 uses longer multi-word passphrases managed by Clinic IT on standard shared keyboards, raising the number of guesses an attacker's offline dictionary or wordlist must cover per OWASP."
+        "rationale": "Proposal 4 uses longer multi-word passphrases managed by Clinic IT on shared keyboards, raising offline wordlist guesses required per OWASP."
       }
     ],
     "key": [
@@ -4727,7 +4727,7 @@
       {
         "id": "A",
         "text": "Plan 1",
-        "rationale": "Plan 1 covers both laptops and tablets, but it assumes partner Wi-Fi networks are trustworthy and permits split tunneling instead of planning for hostile external environments."
+        "rationale": "Plan 1 covers laptops and tablets but trusts partner Wi-Fi and allows split tunneling instead of planning for hostile external environments."
       },
       {
         "id": "B",
@@ -4742,7 +4742,7 @@
       {
         "id": "D",
         "text": "Plan 4",
-        "rationale": "Plan 4 covers both laptops and tablets while designing telework policies and controls on the assumption that external environments contain hostile threats, matching NIST SP 800-46 Revision 2."
+        "rationale": "Plan 4 covers laptops and tablets while assuming external environments hold hostile threats in telework controls, matching NIST SP 800-46r2."
       }
     ],
     "key": [
@@ -4778,7 +4778,7 @@
       {
         "id": "B",
         "text": "Place elevated-risk departing staff in a priority user group with more aggressive risk scoring to surface alerts for investigation",
-        "rationale": "Priority user groups apply more aggressive risk scoring to elevated-risk cohorts so high-impact insider anomalies surface rapidly for analyst investigation. Focusing stricter scoring weights on resigning privileged designers reduces alert fatigue while protecting proprietary blueprints."
+        "rationale": "Priority user groups apply stricter risk scoring to departing privileged cohorts so high-impact insider anomalies surface rapidly with less fatigue."
       },
       {
         "id": "C",
@@ -4810,7 +4810,7 @@
     "term_id": "T5.6-020",
     "point": "T5.6-020.def",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A security program manager evaluates four pre-launch initiatives ahead of a sensitive facility relocation to determine which initiative applies NIST SP 800-53 SC-38 Operations Security to deny adversaries visibility into organizational capabilities and intentions. Based on the program dashboard, which initiative fulfills OPSEC?",
     "enemies": [
@@ -4924,7 +4924,7 @@
       {
         "id": "C",
         "text": "Initiative 3",
-        "rationale": "Initiative 3 systematically suppresses observable indicators by scrubbing security-stack disclosures and masking cutover timing from external observers. NIST SP 800-53 SC-38 defines operations security as a systematic process by which potential adversaries can be denied information about organizational capabilities and intentions."
+        "rationale": "Initiative 3 scrubs stack disclosures and masks cutover timing, matching NIST SP 800-53 SC-38 OPSEC to deny adversaries capability and intent data."
       },
       {
         "id": "D",

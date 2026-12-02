@@ -69,7 +69,7 @@
       {
         "id": "A",
         "text": "Likelihood occurrence measure",
-        "rationale": "Under NIST SP 800-30 Revision 1, a likelihood measure is a weighted factor based on a subjective estimate of the probability that a threat event will occur. Security teams pair likelihood with impact to prioritize risk remediation."
+        "rationale": "NIST SP 800-30 Rev. 1 defines likelihood as a weighted probability estimate of a threat event, paired with impact to prioritize risk."
       },
       {
         "id": "B",
@@ -310,7 +310,7 @@
       {
         "id": "C",
         "text": "Base foundational metric group",
-        "rationale": "Under FIRST CVSS v4.0, the Base metric group represents the intrinsic qualities of a vulnerability that are constant over time and across user environments. It forms the foundational severity score before threat or environmental adjustments are applied."
+        "rationale": "FIRST CVSS v4.0 Base metrics capture intrinsic vulnerability qualities constant over time and environments, forming the foundational score."
       },
       {
         "id": "D",
@@ -392,7 +392,7 @@
     "term_id": "T2.1-007",
     "point": "T2.1-007.pur",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "A remediation lead uses the Exploit Prediction Scoring System (EPSS) alongside severity scores during patch triage. What does an EPSS score estimate?",
     "enemies": [
@@ -409,7 +409,7 @@
       {
         "id": "B",
         "text": "The estimated probability of exploitation in the wild within the next 30 days",
-        "rationale": "The Exploit Prediction Scoring System (EPSS) outputs a probability estimate that a specific CVE will be exploited in the wild within the next 30 days. Defenders combine EPSS with CVSS severity to prioritize patching toward actively targeted flaws."
+        "rationale": "EPSS estimates the probability of a CVE being exploited in the wild within 30 days, helping defenders prioritize actively targeted flaws."
       },
       {
         "id": "C",
@@ -509,7 +509,7 @@
       {
         "id": "D",
         "text": "Out-of-bounds write exceeding allocated space",
-        "rationale": "MITRE CWE-787 defines an out-of-bounds write as writing data past the end, or before the beginning, of the intended buffer. This memory-safety flaw frequently leads to data corruption, crashes, or arbitrary code execution."
+        "rationale": "MITRE CWE-787 defines out-of-bounds write as writing past a buffer's boundaries, causing data corruption, crashes, or code execution."
       }
     ],
     "key": [
@@ -678,7 +678,7 @@
       {
         "id": "D",
         "text": "Use after free of deallocated heap blocks",
-        "rationale": "MITRE CWE-416 defines use after free as referencing or reusing memory after it has been freed. Attackers can exploit dangling pointers to corrupt heap structures or hijack execution flow."
+        "rationale": "MITRE CWE-416 defines use after free as referencing freed memory, allowing dangling pointers to corrupt heaps or hijack execution."
       }
     ],
     "key": [
@@ -842,7 +842,7 @@
       {
         "id": "B",
         "text": "Terrorist adversaries and cells",
-        "rationale": "NIST SP 800-12 Revision 1 describes terrorists as adversaries who seek to destroy, incapacitate, or exploit critical infrastructures to threaten national security or cause mass casualties. Their operations prioritize maximum disruption and coercion over routine financial theft."
+        "rationale": "NIST SP 800-12 Rev. 1 describes terrorists as adversaries targeting critical infrastructure to threaten national security or cause casualties."
       },
       {
         "id": "C",
@@ -970,7 +970,7 @@
       {
         "id": "A",
         "text": "Internal insider entity",
-        "rationale": "The NIST CSRC Glossary defines an insider as an entity inside the security perimeter that is authorized to access system resources. Because insiders hold legitimate credentials, their misuse can bypass perimeter defenses."
+        "rationale": "NIST CSRC defines an insider as an authorized entity inside the security perimeter whose legitimate credentials can bypass perimeter defenses."
       },
       {
         "id": "B",
@@ -1141,7 +1141,7 @@
       {
         "id": "A",
         "text": "Direct financial gain",
-        "rationale": "NIST SP 800-12 Revision 1 identifies financial gain as one of the chief motivators behind cyber fraud and theft. Criminal syndicates monetize stolen credentials, payment data, and ransomware extortion directly."
+        "rationale": "NIST SP 800-12 Rev. 1 cites financial gain as a chief motivator for cyber fraud, monetizing stolen credentials, payment data, and ransomware."
       },
       {
         "id": "B",
@@ -1239,7 +1239,7 @@
       {
         "id": "C",
         "text": "Personal thrill, technical challenge, or bragging rights",
-        "rationale": "NIST SP 800-12 Revision 1 notes that some attackers break into networks for the thrill and challenge or for bragging rights within their peer community. These informal social rewards distinguish hobbyist or thrill-seeking intruders from financially or state-motivated adversaries."
+        "rationale": "NIST SP 800-12 Rev. 1 notes that some intruders break into networks for thrill, technical challenge, or bragging rights among peers."
       },
       {
         "id": "D",
@@ -1491,7 +1491,7 @@
       {
         "id": "A",
         "text": "Data poisoning of model inputs",
-        "rationale": "NIST AI 100-2 E2025 defines data poisoning as a training-time attack where an adversary controls a subset of training samples by inserting or modifying them. Poisoned samples degrade model accuracy or implant targeted backdoors."
+        "rationale": "NIST AI 100-2 E2025 defines data poisoning as inserting or altering training samples to degrade model accuracy or implant backdoors."
       },
       {
         "id": "B",
@@ -1526,7 +1526,7 @@
     "term_id": "T2.6-002",
     "point": "T2.6-002.pla",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "When during the machine learning lifecycle do poisoning attacks take place according to NIST AI 100-2 E2025?",
     "enemies": [
@@ -1543,7 +1543,7 @@
       {
         "id": "B",
         "text": "The ML model training and dataset ingestion stage",
-        "rationale": "NIST AI 100-2 E2025 classifies poisoning as an attack taking place during the machine learning training stage. Corrupting datasets or training algorithms before deployment embeds persistent flaws into the resulting model."
+        "rationale": "NIST AI 100-2 E2025 classifies poisoning as a training-stage attack that corrupts datasets or algorithms to embed persistent model flaws."
       },
       {
         "id": "C",
@@ -1786,7 +1786,7 @@
     "term_id": "T2.6-006",
     "point": "T2.6-006.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "In NIST AI 100-1, which trustworthiness characteristic refers to a representation of the mechanisms underlying an AI system?",
     "enemies": [
@@ -1812,7 +1812,7 @@
       {
         "id": "D",
         "text": "Explainability of internal logic and behavior",
-        "rationale": "NIST AI 100-1 Section 3.5 defines explainability as a representation of the mechanisms underlying an AI system's operation. Clear explanations help operators and stakeholders understand how inputs drive model outputs."
+        "rationale": "NIST AI 100-1 Section 3.5 defines explainability as representing an AI system's mechanisms so operators see how inputs drive outputs."
       }
     ],
     "key": [
@@ -1919,7 +1919,7 @@
     "term_id": "T2.6-007",
     "point": "T2.6-007.ide",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A compliance officer inspects the generative AI chat transcript shown in the exhibit. Which AI risk is demonstrated by the assistant's responses?",
     "enemies": [
@@ -1968,7 +1968,7 @@
       {
         "id": "C",
         "text": "Confabulation",
-        "rationale": "NIST AI 600-1 Section 5.2.2 defines confabulation as generating erroneous or false content that misleads users and contradicting previously generated statements in the same context. The assistant invents nonexistent Policy SEC-404 and reverses its own retention figure on the next turn."
+        "rationale": "NIST AI 600-1 Section 5.2.2 defines confabulation as generating false content and self-contradictions, like inventing Policy SEC-404."
       },
       {
         "id": "D",
@@ -1995,7 +1995,7 @@
     "format": "single",
     "level": 1,
     "setting": "neutral",
-    "stem": "Which direct prompting attack is designed to circumvent restrictions placed on a model's outputs, such as bypassing refusal behavior to enable misuse?",
+    "stem": "Which adversarial input method is designed to circumvent restrictions placed on an AI model's outputs, such as bypassing refusal behavior to enable misuse?",
     "enemies": [
       "L20341"
     ],
@@ -2018,8 +2018,8 @@
       },
       {
         "id": "D",
-        "text": "Prompt jailbreak technique",
-        "rationale": "NIST AI 100-2 E2025 defines a jailbreak as a direct prompting attack designed to circumvent restrictions placed on a model's outputs, such as bypassing refusal behavior. Crafted prompts coerce the language model into generating restricted or unsafe content."
+        "text": "Prompt jailbreak",
+        "rationale": "NIST AI 100-2 E2025 defines a jailbreak as a direct prompting attack that bypasses model output restrictions and refusal behavior."
       }
     ],
     "key": [
@@ -2152,7 +2152,7 @@
       {
         "id": "D",
         "text": "Confidentiality and privacy compromise",
-        "rationale": "NIST AI 100-2 E2025 defines privacy compromise as an attacker objective aimed at learning sensitive information about the training data or the machine learning model itself. Techniques such as membership inference and model extraction directly pursue this goal."
+        "rationale": "NIST AI 100-2 E2025 defines privacy compromise as learning sensitive training data or model details via attacks like model extraction."
       }
     ],
     "key": [
@@ -2264,7 +2264,7 @@
     "term_id": "T2.6-013",
     "point": "T2.6-013.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "According to NIST AI 100-2 E2025, what severe consequence can occur when an adversary hijacks a tool-using AI agent?",
     "enemies": [],
@@ -2278,7 +2278,7 @@
       {
         "id": "B",
         "text": "Arbitrary code execution or unauthorized environment data exfiltration",
-        "rationale": "NIST AI 100-2 E2025 Section 3.5 warns that hijacking a tool-using AI agent can lead to arbitrary code execution or exfiltration of environment data. Because agents invoke external APIs, shells, and filesystems, hijacked prompts translate directly into system-level compromise."
+        "rationale": "NIST AI 100-2 E2025 Section 3.5 warns that hijacking a tool-using AI agent can cause arbitrary code execution or environment data exfiltration."
       },
       {
         "id": "C",
@@ -3053,7 +3053,7 @@
     "term_id": "T2.3-015",
     "point": "T2.3-015.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "According to MITRE ATT&CK, how do adversaries commonly harvest stored secrets from an unlocked credential vault running on a compromised endpoint?",
     "enemies": [
@@ -3075,7 +3075,7 @@
       {
         "id": "C",
         "text": "By extracting the master password or plain-text credentials from memory",
-        "rationale": "The reference states that adversaries obtain credentials from password managers by extracting the master password or plain-text credentials from memory."
+        "rationale": "Adversaries obtain password-manager credentials by extracting the master password or plain-text credentials directly from memory."
       },
       {
         "id": "D",
@@ -4671,7 +4671,7 @@
     "term_id": "T2.3-046",
     "point": "T2.3-046.pur",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "What primary physical security threat is an interlocking two-door entryway designed to stop at a restricted facility entrance?",
     "enemies": [
@@ -4698,7 +4698,7 @@
       {
         "id": "D",
         "text": "Unauthorized people following staff into secure zones",
-        "rationale": "NIST SP 800-53 Revision 5 states that vestibules are designed to prevent unauthorized individuals from following authorized individuals into controlled facilities."
+        "rationale": "NIST SP 800-53 Rev. 5 states that vestibules prevent unauthorized people from following authorized personnel into controlled facilities."
       }
     ],
     "key": [
@@ -8954,7 +8954,7 @@
       {
         "id": "B",
         "text": "Rogue access point",
-        "rationale": "NIST SP 800-153 describes this as an unauthorized AP configured to appear part of the WLAN infrastructure, providing a backdoor into the wired network."
+        "rationale": "NIST SP 800-153 defines this as an unauthorized AP posing as part of the WLAN infrastructure, creating a wired network backdoor."
       },
       {
         "id": "C",
@@ -9407,7 +9407,7 @@
       {
         "id": "C",
         "text": "On-path attack",
-        "rationale": "An on-path (man-in-the-middle) attack places an adversary between two communicating parties to intercept or alter data in transit. The NIST CSRC Glossary defines this positioning directly as sitting between communicating hosts to capture or modify traffic."
+        "rationale": "The NIST CSRC Glossary defines an on-path attack as positioning an adversary between communicating hosts to intercept or alter traffic."
       },
       {
         "id": "D",
@@ -9711,7 +9711,7 @@
       {
         "id": "B",
         "text": "Phishing",
-        "rationale": "NIST defines this as a fraudulent solicitation in email or on a website where the perpetrator masquerades as a legitimate business or reputable person."
+        "rationale": "NIST defines phishing as a fraudulent email or web solicitation masquerading as a legitimate business or reputable person."
       },
       {
         "id": "C",
@@ -10000,7 +10000,7 @@
     "term_id": "T2.5-028",
     "point": "T2.5-028.ide",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "rush",
     "stem": "MSgt Rush inspects the visitor lobby after several guests report credential prompts when joining guest wireless access. Based on the exhibit, which attack is underway?",
     "enemies": [
@@ -10075,7 +10075,7 @@
       {
         "id": "B",
         "text": "Quishing",
-        "rationale": "Replacing a legitimate public QR code with a pasted sticker that sends scanners to a deceptive credential-harvesting URL defines quishing. MITRE ATT&CK Mobile T1660 explicitly describes adversaries replacing public QR codes to redirect victims to phishing sites."
+        "rationale": "MITRE ATT&CK Mobile T1660 describes quishing as replacing public QR codes with stickers that redirect scanners to credential-harvesting sites."
       },
       {
         "id": "C",
@@ -11751,7 +11751,7 @@
     "setting": "neutral",
     "stem": "A criminal group threatens to launch a cyber attack and encrypt corporate systems unless the victim pays money. Which activity does this describe?",
     "enemies": [
-      "T20120"
+      "T20149"
     ],
     "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, criminal groups",
     "answers": [
@@ -12037,7 +12037,7 @@
       {
         "id": "C",
         "text": "Link V-03",
-        "rationale": "Link V-03 terminates on the same 10.10.0.0/24 segment as Payroll and HR systems with an any-to-any ACL, exposing enterprise servers through a maintenance link."
+        "rationale": "Link V-03 shares the 10.10.0.0/24 segment with Payroll and HR under an any-to-any ACL, exposing servers via a maintenance link."
       },
       {
         "id": "D",
@@ -12074,7 +12074,7 @@
       {
         "id": "A",
         "text": "They are obtainable online or captured without consent",
-        "rationale": "NIST SP 800-63B-4 Section 3.2.3 states that biometric characteristics do not constitute secrets because they can often be obtained online or otherwise without consent. For example, facial images, latent fingerprints, and iris patterns can all be captured covertly from public sources or physical objects."
+        "rationale": "NIST SP 800-63B-4 Section 3.2.3 states biometrics are not secrets because faces, fingerprints, and irises can be obtained without consent."
       },
       {
         "id": "B",
@@ -12109,7 +12109,7 @@
     "term_id": "T2.3-039",
     "point": "T2.3-039.dis",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "In NIST SP 800-63B-4, how are biometric comparison and other authentication factors respectively classified?",
     "enemies": [
@@ -12126,7 +12126,7 @@
       {
         "id": "B",
         "text": "Probabilistic versus deterministic",
-        "rationale": "NIST SP 800-63B-4 Section 3.2.3 states that biometric comparison is probabilistic, whereas other authentication factors are deterministic. Biometric systems evaluate statistical similarity thresholds while passwords and cryptographic authenticators require exact matches."
+        "rationale": "NIST SP 800-63B-4 Section 3.2.3 notes biometric matching is probabilistic via similarity thresholds, whereas other factors require exact matches."
       },
       {
         "id": "C",
@@ -12359,7 +12359,7 @@
       {
         "id": "B",
         "text": "Confirming strict necessity and tunneling traffic over an encrypted protocol",
-        "rationale": "NIST SP 800-123 states that less secure protocols such as Telnet should not be used unless absolutely required and tunneled over an encrypted protocol."
+        "rationale": "NIST SP 800-123 states insecure protocols like Telnet must be avoided unless strictly required and tunneled over an encrypted protocol."
       },
       {
         "id": "C",
@@ -12763,7 +12763,7 @@
     "term_id": "T2.5-001",
     "point": "T2.5-001.ide",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
     "stem": "Review the endpoint file-activity telemetry dashboard. Which host exhibits malicious file encryption requiring immediate network isolation?",
     "enemies": [
@@ -12828,7 +12828,7 @@
       {
         "id": "C",
         "text": "10.14.2.13",
-        "rationale": "10.14.2.13 shows an unsigned binary in a public directory rapidly rewriting 412 documents with near-maximum entropy, appending a .lk8 marker, dropping a restore note, and deleting shadow copies."
+        "rationale": "10.14.2.13 runs an unsigned binary rewriting 412 files at high entropy with .lk8 markers, dropping a restore note, and deleting shadow copies."
       },
       {
         "id": "D",
@@ -12956,7 +12956,7 @@
       {
         "id": "A",
         "text": "Host-101",
-        "rationale": "Host-101 shows kernel syscall hooks on NtQuerySystemInformation causing the OS API to report three fewer processes than raw memory, a classic rootkit concealment pattern."
+        "rationale": "Host-101 has NtQuerySystemInformation kernel hooks hiding three processes from the OS API versus raw memory, a classic rootkit pattern."
       },
       {
         "id": "B",
@@ -13106,7 +13106,7 @@
       {
         "id": "D",
         "text": "AP-Delta",
-        "rationale": "AP-Delta is unregistered, broadcasts the corporate SSID on channel 36 with open security at -32 dBm, and floods AP-Alpha with 48 deauthentication frames per minute. Combining a stronger signal with deauthentication coercion matches MITRE ATT&CK T1557.004 Evil Twin behavior."
+        "rationale": "Unregistered AP-Delta spoofs the open corporate SSID at -32 dBm while deauth-flooding AP-Alpha, matching MITRE ATT&CK T1557.004 Evil Twin."
       }
     ],
     "key": [
@@ -13210,7 +13210,7 @@
       {
         "id": "A",
         "text": "Traffic from 10.30.4.12 to 10.30.4.50",
-        "rationale": "The session from 10.30.4.12 to 10.30.4.50 uses Legacy FTP over TCP/21, which transmits credentials in plaintext. Because the core switch mirrors frames to the capture host on 10.30.4.99, passive sniffing exposes those unencrypted logins."
+        "rationale": "10.30.4.12 to 10.30.4.50 uses plaintext Legacy FTP on TCP/21, letting mirrored traffic on 10.30.4.99 passively expose those credentials."
       },
       {
         "id": "B",
@@ -13355,7 +13355,7 @@
       {
         "id": "B",
         "text": "Rule R-2",
-        "rationale": "RFC 9424 notes that trivial file edits or recompilation completely change a cryptographic hash value, immediately defeating an exact SHA-256 blocklist."
+        "rationale": "RFC 9424 notes that trivial file edits or recompilation completely alter cryptographic hashes, immediately defeating exact SHA-256 blocklists."
       },
       {
         "id": "C",
@@ -13710,7 +13710,7 @@
       {
         "id": "D",
         "text": "Sample-4",
-        "rationale": "Sample-4 combines near-maximum 7.91 section entropy, only 14 readable strings, and a Base64/XOR decode stub, concealing plain-text indicators from static discovery."
+        "rationale": "Sample-4 pairs 7.91 section entropy with just 14 readable strings and a Base64/XOR decode stub, hiding plain-text indicators statically."
       }
     ],
     "key": [
@@ -13787,7 +13787,7 @@
       {
         "id": "B",
         "text": "Policy P-2",
-        "rationale": "Policy P-2 locks accounts permanently after only two failed attempts in 24 hours without smart lockout, letting a brute-force attack disable all targeted accounts."
+        "rationale": "Policy P-2 permanently locks accounts after two failed attempts in 24 hours without smart lockout, enabling brute-force account DoS."
       },
       {
         "id": "C",
@@ -14200,7 +14200,7 @@
       {
         "id": "B",
         "text": "Portal P-2",
-        "rationale": "Portal P-2 returns distinct HTTP codes, failure messages, and response timings, allowing an attacker to distinguish valid usernames from nonexistent ones."
+        "rationale": "Portal P-2 returns distinct HTTP codes, errors, and timings, letting attackers distinguish valid usernames from nonexistent ones."
       },
       {
         "id": "C",
@@ -14641,7 +14641,7 @@
     "term_id": "T2.1-001",
     "point": "T2.1-001.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "Which pair of channels does NIST SP 800-150 recommend for acquiring cyber intelligence?",
     "enemies": [
@@ -14657,7 +14657,7 @@
       {
         "id": "B",
         "text": "Vendor patch notices and update bulletins",
-        "rationale": "Vendor patch notices and update bulletins announce software fixes rather than serving as the cyber intelligence channels highlighted in NIST SP 800-150."
+        "rationale": "Vendor patch notices and update bulletins announce software fixes rather than serving as NIST SP 800-150 cyber intelligence channels."
       },
       {
         "id": "C",
@@ -14701,7 +14701,7 @@
       {
         "id": "B",
         "text": "Encrypting local data caches on billing workstations",
-        "rationale": "Encrypting local data caches protects stored records against offline theft rather than blocking remote exploitation of missing operating system updates."
+        "rationale": "Encrypting local data caches protects stored records from offline theft rather than blocking remote exploits of missing OS updates."
       },
       {
         "id": "C",

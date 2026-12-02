@@ -1046,7 +1046,7 @@
     "term_id": "T1.2-002",
     "point": "T1.2-002.pur",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "A healthcare provider is assigning formal accountability for patient billing records from initial creation through final disposal. Which role holds authority for specified information and responsibility for establishing its lifecycle controls?",
     "enemies": [
@@ -1064,7 +1064,7 @@
       {
         "id": "B",
         "text": "Information owner governing protective safeguards for designated assets",
-        "rationale": "An official in this role holds statutory or operational authority over specified records and sets controls from generation through disposal. Designating a single information owner ensures clear accountability across the data lifecycle."
+        "rationale": "This official holds statutory or operational authority over specified records, setting lifecycle controls from generation through disposal."
       },
       {
         "id": "C",
@@ -1281,7 +1281,7 @@
     "term_id": "T1.2-006",
     "point": "T1.2-006.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "During a scheduled weekend window, engineers deploy a complex routing policy update across core branch routers. Shortly after cutover, several regional VPN tunnels drop and operations decides to abort the release and restore the prior routing state immediately. Which configuration management practice directly enables returning the routers to their pre-change state?",
     "enemies": [
@@ -1298,7 +1298,7 @@
       {
         "id": "B",
         "text": "Retaining previous versions of baseline configurations for known-good recovery",
-        "rationale": "Keeping earlier baseline versions directly supports rollback to a known working state when an update fails. Maintaining archived baselines allows rapid restoration without rebuilding complex routing rules from scratch."
+        "rationale": "Retaining earlier baseline versions enables rapid rollback to a known working state after a failed update without rebuilding routing rules."
       },
       {
         "id": "C",
@@ -1328,7 +1328,7 @@
     "term_id": "T1.2-006",
     "point": "T1.2-006.pur",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "A configuration management plan requires every production release ticket to include a documented backout procedure. What primary purpose does this requirement serve in change control?",
     "enemies": [
@@ -1350,7 +1350,7 @@
       {
         "id": "C",
         "text": "To enable reversing the deployment cleanly if unexpected problems arise",
-        "rationale": "Rollback procedures exist specifically so teams can undo a deployment cleanly when problems arise. Testing the reversal path beforehand minimizes service downtime during a failed rollout."
+        "rationale": "Rollback procedures let teams undo a deployment cleanly when problems arise, minimizing service downtime during a failed rollout."
       },
       {
         "id": "D",
@@ -1740,7 +1740,7 @@
     "term_id": "T1.2-017",
     "point": "T1.2-017.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "Over six months, a cloud engineering team adds an internal microservice tier, moves two database replicas into an isolated subnet, and revises east-west routing. Auditors note that the recorded architectural reference still reflects last year's flat subnet layout. Which configuration management action addresses this gap?",
     "enemies": [
@@ -1751,7 +1751,7 @@
       {
         "id": "A",
         "text": "Create a new system baseline capturing the revised topology and component placement",
-        "rationale": "Maintaining baselines requires creating updated baselines reflecting topology and logical component placement as systems evolve. Keeping the baseline current ensures security teams detect unauthorized drift accurately."
+        "rationale": "Updated baselines capture revised topology and logical component placement as systems evolve, enabling accurate detection of unauthorized drift."
       },
       {
         "id": "B",
@@ -1901,7 +1901,7 @@
     "term_id": "T1.3-001",
     "point": "T1.3-001.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "In a two-key cryptographic system, what role does the openly distributed half of the pair serve?",
     "enemies": [],
@@ -1910,7 +1910,7 @@
       {
         "id": "A",
         "text": "Verifying digital signatures or encrypting data intended for the owner",
-        "rationale": "The openly shared half of an asymmetric pair is designed for verifying signatures and encrypting content for the key owner. Distributing it freely lets any party validate signed records or protect outbound messages without sharing a secret."
+        "rationale": "The shared half of an asymmetric pair verifies signatures and encrypts data for the key owner without revealing any secret."
       },
       {
         "id": "B",
@@ -1942,7 +1942,7 @@
     "term_id": "T1.3-002",
     "point": "T1.3-002.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "Which operations are performed with the confidential half of an asymmetric key pair?",
     "enemies": [
@@ -1958,7 +1958,7 @@
       {
         "id": "B",
         "text": "Digitally signing messages or decrypting data protected for the owner",
-        "rationale": "The confidential half of an asymmetric pair is held exclusively by its owner for signing and decryption. Restricting access to this key preserves both message confidentiality and signatory non-repudiation."
+        "rationale": "Held exclusively by its owner for signing and decryption, this confidential key preserves message confidentiality and non-repudiation."
       },
       {
         "id": "C",
@@ -2011,7 +2011,7 @@
       {
         "id": "C",
         "text": "The sender's private key generates signatures while any recipient validates using the public key",
-        "rationale": "Asymmetric signature standards restrict generation to the private key holder and allow universal verification with the matching public key. This separation lets external partners confirm package origin without possessing the signing secret."
+        "rationale": "Asymmetric signing restricts generation to the private key holder while allowing any partner to verify package origin with the public key."
       },
       {
         "id": "D",
@@ -2198,7 +2198,7 @@
       {
         "id": "C",
         "text": "Determining the current revocation state of identified digital certificates",
-        "rationale": "The protocol lets relying applications query a responder to learn whether specific certificates have been revoked. Querying individual status avoids downloading full revocation lists during every connection."
+        "rationale": "Relying applications query a responder for specific certificate revocation status without downloading full revocation lists on each connection."
       },
       {
         "id": "D",
@@ -2509,7 +2509,7 @@
     "term_id": "T1.3-009",
     "point": "T1.3-009.pla",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "During X.509 certification path validation, how must a valid certification path begin?",
     "enemies": [
@@ -2526,7 +2526,7 @@
       {
         "id": "B",
         "text": "With a certificate issued directly by a locally configured trust anchor",
-        "rationale": "RFC 5280 specifies that valid certification paths begin with certificates issued by an established root of trust. Anchoring validation at a trusted root lets relying clients verify every subordinate signature in the chain."
+        "rationale": "RFC 5280 states that valid certification paths start at a trusted root, letting clients verify every subordinate signature in the chain."
       },
       {
         "id": "C",
@@ -2597,7 +2597,7 @@
     "term_id": "T1.3-010",
     "point": "T1.3-010.pla",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "After a web server generates a PKCS #10 artifact, which PKI lifecycle step occurs next?",
     "enemies": [
@@ -2624,7 +2624,7 @@
       {
         "id": "D",
         "text": "Sending the certification request to a certification authority for X.509 issuance",
-        "rationale": "RFC 2986 states that certification requests are sent to a certification authority, which transforms the request into an X.509 certificate. Only after CA signing does the requester receive a deployable certificate."
+        "rationale": "RFC 2986 states that a certification authority receives certification requests and signs them into deployable X.509 certificates."
       }
     ],
     "key": [
@@ -2750,7 +2750,7 @@
     "term_id": "T1.3-012-M04",
     "point": "T1.3-012-M04.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "According to RFC 4301, what architectural separation does the IP Security framework establish for a host or a network?",
     "enemies": [
@@ -2767,7 +2767,7 @@
       {
         "id": "B",
         "text": "A security boundary separating unprotected and protected network interfaces",
-        "rationale": "RFC 4301 defines the IPsec architecture as creating a boundary between unprotected and protected interfaces. Placing cryptographic enforcement at this boundary ensures all crossing traffic adheres to security policy."
+        "rationale": "RFC 4301 defines IPsec as a boundary between unprotected and protected interfaces, enforcing cryptographic policy on all crossing traffic."
       },
       {
         "id": "C",
@@ -2821,7 +2821,7 @@
       {
         "id": "C",
         "text": "Traffic confidentiality",
-        "rationale": "RFC 4301 and RFC 4303 specify that ESP offers confidentiality in addition to the integrity, origin authentication, and anti-replay services shared with AH."
+        "rationale": "RFC 4301 and RFC 4303 specify that ESP adds confidentiality to the integrity, origin authentication, and anti-replay services shared with AH."
       },
       {
         "id": "D",
@@ -3091,7 +3091,7 @@
     "term_id": "T1.3-012-M09",
     "point": "T1.3-012-M09.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "Under IETF RFC 4033, which pair of cryptographic protections does DNSSEC add to the Domain Name System?",
     "enemies": [
@@ -3117,7 +3117,7 @@
       {
         "id": "D",
         "text": "Verifiable data origin authentication and data integrity",
-        "rationale": "RFC 4033 states that DNSSEC adds data origin authentication and data integrity to the Domain Name System. Validating signed resource records protects resolvers from forged or tampered DNS answers."
+        "rationale": "RFC 4033 states that DNSSEC adds origin authentication and data integrity to DNS, protecting resolvers from forged or tampered answers."
       }
     ],
     "key": [
@@ -3184,7 +3184,7 @@
     "term_id": "T1.3-014",
     "point": "T1.3-014.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "Which key relationship defines an asymmetric-key algorithm under NIST SP 800-56B?",
     "enemies": [
@@ -3205,7 +3205,7 @@
       {
         "id": "C",
         "text": "Computing the private key from the public key is computationally infeasible",
-        "rationale": "NIST defines an asymmetric-key algorithm by the property that determining the private key from the public key is computationally infeasible. This mathematical asymmetry allows open distribution of the public key without exposing the private key."
+        "rationale": "NIST defines asymmetric-key algorithms by the computational infeasibility of deriving the private key from an openly distributed public key."
       },
       {
         "id": "D",
@@ -3367,7 +3367,7 @@
       {
         "id": "A",
         "text": "Before decrypting the system drive and starting the operating system",
-        "rationale": "NIST SP 800-111 explains that pre-boot authentication verifies the user prior to decrypting and starting the OS. Requiring credentials before startup prevents offline extraction if the device is lost or stolen."
+        "rationale": "NIST SP 800-111 explains that pre-boot authentication verifies users before OS decryption and startup, preventing offline extraction if stolen."
       },
       {
         "id": "B",
@@ -3522,7 +3522,7 @@
       {
         "id": "D",
         "text": "Directory names and metadata of encrypted items",
-        "rationale": "NIST SP 800-111 notes that with file and folder encryption, anyone with filesystem access can view names and possibly other metadata. Organizations needing to conceal filenames must use volume or full disk encryption."
+        "rationale": "NIST SP 800-111 notes that file and folder encryption leaves filenames and metadata visible to anyone with filesystem access."
       }
     ],
     "key": [
@@ -3557,7 +3557,7 @@
       {
         "id": "A",
         "text": "An entire logical partition unlocked after proper authentication",
-        "rationale": "NIST SP 800-111 defines volume encryption as encrypting a complete logical volume and permitting access only after authentication succeeds. Protecting the whole logical container hides both file contents and directory metadata."
+        "rationale": "NIST SP 800-111 defines volume encryption as encrypting a full logical volume, hiding contents and metadata until authentication succeeds."
       },
       {
         "id": "B",
@@ -3740,7 +3740,7 @@
       {
         "id": "C",
         "text": "Client applications encrypt columns while keeping keys hidden from the engine",
-        "rationale": "Always Encrypted encrypts sensitive data within client applications so encryption keys are never exposed to the database engine. Separating key custody from database administration protects confidential columns even from privileged DBAs."
+        "rationale": "Always Encrypted encrypts columns in client apps and hides keys from the database engine, protecting sensitive data even from DBAs."
       },
       {
         "id": "D",
@@ -3777,7 +3777,7 @@
       {
         "id": "A",
         "text": "Preventing unauthorized disclosure and alteration during data transmission",
-        "rationale": "Cryptographic protection in transit safeguards information against unauthorized disclosure and alteration while moving across a link. Applying authenticated encryption preserves both confidentiality and integrity over public carrier circuits."
+        "rationale": "Cryptographic protection in transit uses authenticated encryption to prevent unauthorized disclosure and alteration across public links."
       },
       {
         "id": "B",
@@ -3839,7 +3839,7 @@
       {
         "id": "D",
         "text": "Establishing shared secret keys securely across an untrusted communications channel",
-        "rationale": "Diffie-Hellman is a cryptographic method used to securely exchange or establish secret keys across an insecure network. Two peers compute the same session secret from exchanged public values without transmitting the secret itself."
+        "rationale": "Diffie-Hellman lets two peers derive a shared secret key over an untrusted network from exchanged public values without transmitting the secret."
       }
     ],
     "key": [
@@ -3856,7 +3856,7 @@
     "term_id": "T1.3-022-M01",
     "point": "T1.3-022-M01.pur",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "Two remote gateways need a fresh session secret over an untrusted link without sending the secret itself across the wire, even in encrypted form. Which cryptographic approach fulfills this requirement?",
     "enemies": [
@@ -3873,7 +3873,7 @@
       {
         "id": "B",
         "text": "Online key agreement using the Diffie-Hellman method",
-        "rationale": "Diffie-Hellman key agreement lets both parties negotiate a shared key online without ever transferring that key, even encrypted. Deriving the secret locally from exchanged public values prevents key interception during transit."
+        "rationale": "Diffie-Hellman lets peers negotiate a shared key online from public values without transmitting it, preventing key interception in transit."
       },
       {
         "id": "C",
@@ -4705,7 +4705,7 @@
       {
         "id": "B",
         "text": "Trusted Platform Module (TPM)",
-        "rationale": "NIST defines a TPM as a tamper-resistant integrated circuit built into computer motherboards that performs cryptographic operations including key generation."
+        "rationale": "NIST defines a TPM as a tamper-resistant motherboard integrated circuit that performs cryptographic operations, including key generation."
       },
       {
         "id": "C",
@@ -4883,7 +4883,7 @@
       {
         "id": "B",
         "text": "Making reverse engineering and unauthorized modification harder, slower, and more costly for adversaries",
-        "rationale": "NIST SP 800-53 SR-9 explains that obfuscation and self-checking make reverse engineering and modifications more difficult, time-consuming, and expensive."
+        "rationale": "NIST SP 800-53 SR-9 states that obfuscation and self-checking make reverse engineering and tampering harder, slower, and costlier."
       },
       {
         "id": "C",
@@ -5877,7 +5877,7 @@
       {
         "id": "A",
         "text": "At least 32 bits in length",
-        "rationale": "NIST SP 800-63B-4 mandates that each password salt be at least 32 bits in length. Sufficient salt length prevents precomputed rainbow-table attacks across stored verifiers."
+        "rationale": "NIST SP 800-63B-4 requires password salts of at least 32 bits to prevent precomputed rainbow-table attacks against stored verifiers."
       },
       {
         "id": "B",
@@ -5897,7 +5897,7 @@
       {
         "id": "E",
         "text": "Chosen to minimize collisions among stored hashes",
-        "rationale": "NIST SP 800-63B-4 requires salts to be chosen to minimize collisions among stored hashes. Unique values prevent multiple subscriber accounts from sharing identical password digests."
+        "rationale": "NIST SP 800-63B-4 requires salts that minimize hash collisions, preventing multiple subscriber accounts from sharing identical digests."
       }
     ],
     "n": 2,
@@ -5947,7 +5947,7 @@
       {
         "id": "C",
         "text": "Transport encryption, multifactor login, and session duration",
-        "rationale": "The diff shows tls_min_version lowered to 1.0, require_mfa set to false, and session_timeout raised to 86400 with no approved change request or maintenance window."
+        "rationale": "The unapproved diff lowers tls_min_version to 1.0, sets require_mfa to false, and raises session_timeout to 86400 outside a maintenance window."
       },
       {
         "id": "D",
@@ -5967,57 +5967,6 @@
       "Server",
       "Active",
       "File"
-    ]
-  },
-  {
-    "id": "L10143",
-    "bank": "learning",
-    "domain": "1",
-    "objective": "1.2",
-    "term_id": "T1.2-015",
-    "point": "T1.2-015.ana",
-    "format": "single",
-    "level": 4,
-    "setting": "neutral",
-    "stem": "During a quarterly maintenance cycle, engineers apply one standardized host hardening profile across forty production servers, leaving thirty-eight modern microservices nodes serving traffic while two billing servers running 2011 software abort during startup self-checks. Both billing hosts use host-pinned TLS certificates rotated manually six hours earlier, store local transaction journals under custom service-account directories, and run host-firewall rules alongside a monitoring agent on adjacent ports. Startup logs on both hosts show the TLS listener initializes, the daemon writes its lockfile in the journal directory, and an inbound health probe succeeds on TCP port 8443 before the process terminates with kernel EPERM denials on a deprecated system call. Which root cause best explains the billing server failures?",
-    "enemies": [
-      "T10017"
-    ],
-    "ref_label": "SP 800-128 Guide for Security-Focused Configuration Management of Information Systems — Section 3.2.2 Implement secure configurations, test configurations",
-    "answers": [
-      {
-        "id": "A",
-        "text": "A per-host TLS certificate mismatch breaking daemon cryptographic initialization",
-        "rationale": "Startup logs on both billing hosts confirm the TLS listener initializes cleanly with the rotated host-pinned certificate before the process crashes."
-      },
-      {
-        "id": "B",
-        "text": "A per-host directory permission error blocking local journal file writes",
-        "rationale": "The daemon successfully creates its startup lockfile inside the custom service-account journal directory before encountering the kernel system call denial."
-      },
-      {
-        "id": "C",
-        "text": "A per-host firewall rule conflict dropping inbound daemon socket traffic",
-        "rationale": "An inbound health probe reaches the listening daemon on TCP port 8443 through the host firewall before the process terminates."
-      },
-      {
-        "id": "D",
-        "text": "A per-host legacy application requirement conflicting with a common baseline",
-        "rationale": "NIST SP 800-128 notes that legacy applications with special operating requirements often stop functioning properly after a common secure configuration is applied."
-      }
-    ],
-    "key": [
-      "D"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "TLS",
-      "Microservices",
-      "Hardening",
-      "Servers",
-      "Service",
-      "Health"
     ]
   },
   {
@@ -6045,7 +5994,7 @@
       {
         "id": "B",
         "text": "Only portal.example.com matches while db.east.example.com fails verification",
-        "rationale": "RFC 9525 Section 6.3 states that a wildcard in a presented identifier can only match one label in a reference identifier, matching portal.example.com but rejecting db.east.example.com."
+        "rationale": "RFC 9525 Section 6.3 limits a wildcard to matching one label, so portal.example.com matches while db.east.example.com fails."
       },
       {
         "id": "C",
@@ -6066,6 +6015,87 @@
     "key_terms": [
       "TLS",
       "RFC"
+    ]
+  },
+  {
+    "id": "L10146",
+    "bank": "learning",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-015",
+    "point": "T1.2-015.ana",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "After a quarterly maintenance window across forty production servers, engineers review the post-change health dashboard exhibit. Which root cause best explains the failure pattern shown?",
+    "enemies": [
+      "T10017"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Post-change server health dashboard showing 38 modern 2024 microservices hosts healthy after uniform OS hardening, while 2 legacy 2011 billing hosts abort at startup and recover after rollback.",
+      "scene": {
+        "title": "Post-Change Server Health Summary (40 Hosts)",
+        "panels": [
+          {
+            "title": "Microservices Pool (38 hosts)",
+            "items": [
+              "Runtime: 2024 container stack",
+              "Hardening profile: Applied",
+              "Post-change status: Healthy (serving traffic)"
+            ]
+          },
+          {
+            "title": "Billing Pool (2 hosts)",
+            "items": [
+              "Runtime: 2011 monolithic binary",
+              "Hardening profile: Applied",
+              "Post-change status: Startup abort; rollback restores service"
+            ]
+          },
+          {
+            "title": "Change Record CR-8841",
+            "items": [
+              "Scope: Uniform enterprise OS hardening profile",
+              "Window: 02:00-04:00 UTC maintenance",
+              "Affected hosts: 2 of 40"
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "SP 800-128 Guide for Security-Focused Configuration Management of Information Systems — Section 3.2.2 Implement secure configurations, test configurations",
+    "answers": [
+      {
+        "id": "A",
+        "text": "A kernel-module regression in the 2024 container runtime",
+        "rationale": "All thirty-eight 2024 container hosts remained healthy after the change, ruling out a container-runtime regression."
+      },
+      {
+        "id": "B",
+        "text": "A shared internal DNS outage affecting all forty hosts",
+        "rationale": "A fleet-wide DNS outage would disrupt the thirty-eight healthy microservices hosts rather than only the two 2011 billing servers."
+      },
+      {
+        "id": "C",
+        "text": "A centralized log-collector overload during maintenance",
+        "rationale": "A collector overload would not abort local startup on only two 2011 hosts or resolve immediately upon profile rollback."
+      },
+      {
+        "id": "D",
+        "text": "A legacy application incompatibility with the applied hardening profile",
+        "rationale": "NIST SP 800-128 notes that legacy applications with special operating needs often fail after a common secure configuration is applied."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Maintenance window",
+      "Servers",
+      "Health"
     ]
   }
 ]

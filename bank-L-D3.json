@@ -95,7 +95,7 @@
     "term_id": "T3.1-003",
     "point": "T3.1-003.def",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A conglomerate provisions cloud infrastructure for exclusive use by its own corporate divisions and internal subsidiaries, even though an external provider hosts the hardware off-site. Which NIST cloud deployment model describes this architecture?",
     "enemies": [
@@ -106,7 +106,7 @@
       {
         "id": "A",
         "text": "Private cloud",
-        "rationale": "Cloud infrastructure provisioned for exclusive use by a single organization comprising multiple consumers defines a private cloud, regardless of off-premises management."
+        "rationale": "Infrastructure provisioned exclusively for one organization with multiple consumers defines a private cloud, even if managed off-premises."
       },
       {
         "id": "B",
@@ -163,7 +163,7 @@
       {
         "id": "C",
         "text": "Community cloud",
-        "rationale": "Cloud infrastructure provisioned for exclusive use by a specific community of consumers from organizations with shared concerns defines a community cloud."
+        "rationale": "Cloud infrastructure provisioned exclusively for organizations with shared concerns defines a community cloud."
       },
       {
         "id": "D",
@@ -209,7 +209,7 @@
       {
         "id": "C",
         "text": "Automated infrastructure as code",
-        "rationale": "NIST SP 800-204C explains that infrastructure as code uses a declarative language to model platform environments as a series of resources. Storing those templates in version control lets automation build consistent subnets, gateways, and compute nodes."
+        "rationale": "NIST SP 800-204C explains that IaC models environments declaratively in versioned templates to automate consistent subnets, gateways, and nodes."
       },
       {
         "id": "D",
@@ -279,7 +279,7 @@
     "term_id": "T3.1-006",
     "point": "T3.1-006.def",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A defense contractor must shape every layer of its hosting environment and maintain exact knowledge of where sensitive files reside. Which hosting model provides this direct visibility and structural control?",
     "enemies": [],
@@ -288,7 +288,7 @@
       {
         "id": "A",
         "text": "Dedicated on-premises facility",
-        "rationale": "An in-house computing center lets the defense contractor structure every architectural layer and know precisely where sensitive records reside. Direct physical custody satisfies strict visibility and structural control requirements."
+        "rationale": "An in-house facility gives direct physical custody, letting the contractor control every architectural layer and know exact record locations."
       },
       {
         "id": "B",
@@ -459,7 +459,7 @@
       {
         "id": "B",
         "text": "Zone B",
-        "rationale": "This controller segment maintains an active TCP/IP path through the historian bridge and firewall to the corporate LAN. Because that live connectivity breaks physical isolation, NIST SP 800-82 Revision 3 warns that traditional air-gap reliance is no longer sufficient."
+        "rationale": "An active TCP/IP path via the historian bridge and firewall breaks isolation; NIST SP 800-82 Rev. 3 warns air-gap reliance is insufficient."
       },
       {
         "id": "C",
@@ -512,7 +512,7 @@
       {
         "id": "C",
         "text": "Microservices-based architecture",
-        "rationale": "NIST SP 800-204 defines a microservice as an independent mini-application carrying its own business logic and adapters for storage and messaging. This modular decomposition enables independent deployment and scaling of each function."
+        "rationale": "NIST SP 800-204 defines a microservice as an independent mini-application with its own logic and adapters, enabling modular scaling."
       },
       {
         "id": "D",
@@ -564,7 +564,7 @@
       {
         "id": "D",
         "text": "Exposure of a significantly larger overall attack surface",
-        "rationale": "NIST SP 800-204 warns that operating multiple distinct microservices exposes a large attack surface across distributed APIs. Each added network interface requires authentication, authorization, and monitoring controls."
+        "rationale": "NIST SP 800-204 warns that multiple microservices create a larger attack surface across distributed APIs needing auth and monitoring."
       }
     ],
     "key": [
@@ -595,7 +595,7 @@
       {
         "id": "A",
         "text": "Logical network separation",
-        "rationale": "NIST SP 800-82 Revision 3 identifies stateful inspection firewalls and unidirectional gateways as mechanisms providing logical separation between corporate and OT networks. Separating these zones restricts lateral movement from business IT hosts into plant control subnets."
+        "rationale": "NIST SP 800-82 Rev. 3 cites stateful firewalls and unidirectional gateways for logical IT/OT separation, restricting lateral movement."
       },
       {
         "id": "B",
@@ -756,7 +756,7 @@
       {
         "id": "C",
         "text": "Switch SW-03",
-        "rationale": "High-criticality safety controllers share this single switch chassis with office printers using only VLAN separation. NIST SP 800-82 Revision 3 recommends physically separate switching hardware for safety-critical devices."
+        "rationale": "Safety controllers share this switch chassis with printers using only VLANs; NIST SP 800-82 Rev. 3 recommends physically separate switches."
       },
       {
         "id": "D",
@@ -917,7 +917,7 @@
       {
         "id": "B",
         "text": "The customer organization holding ownership",
-        "rationale": "NIST SP 800-144 states that organizations remain ultimately accountable for the security and privacy of data held by a cloud provider on their behalf. Outsourcing hosting operations does not delegate legal or regulatory ownership of patient records."
+        "rationale": "NIST SP 800-144 states organizations remain accountable for cloud-hosted data security and privacy; outsourcing does not delegate ownership."
       },
       {
         "id": "C",
@@ -994,7 +994,7 @@
     "term_id": "T3.1-019",
     "point": "T3.1-019.def",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A multinational firm adopts a public hosting service to store customer files subject to national residency laws. Why does this hosting arrangement commonly complicate legal compliance verification?",
     "enemies": [],
@@ -1018,7 +1018,7 @@
       {
         "id": "D",
         "text": "Detailed physical storage location information is unavailable or undisclosed",
-        "rationale": "NIST SP 800-144 notes that verifying jurisdictional compliance becomes difficult when detailed information about where records reside is unavailable or undisclosed. Without confirmed geographic placement, organizations cannot prove adherence to national residency laws."
+        "rationale": "NIST SP 800-144 notes that undisclosed physical storage locations prevent organizations from verifying compliance with national residency laws."
       }
     ],
     "key": [
@@ -1085,29 +1085,29 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "Facility engineers install automated sensors and HVAC regulation to maintain acceptable temperature and humidity inside a server room. Which safeguard category covers these measures?",
+    "stem": "A security architect reviews NIST SP 800-53 PE-14 requirements for maintaining defined physical operating levels within the facility where an information system resides. Which safeguard category does this control address?",
     "enemies": [],
     "ref_label": "NIST SP 800-53 Rev. 5 — PE-14 Environmental Controls",
     "answers": [
       {
         "id": "A",
         "text": "Logical access controls",
-        "rationale": "Logical access controls govern user authentication and resource permissions."
+        "rationale": "Logical access controls govern user authentication and resource permissions rather than facility operating levels."
       },
       {
         "id": "B",
-        "text": "Ambient environmental controls",
-        "rationale": "NIST SP 800-53 PE-14 defines environmental controls as safeguards maintaining acceptable ambient temperature and humidity levels where systems reside. Automated sensors and HVAC regulation prevent hardware degradation and thermal outages."
+        "text": "Environmental controls",
+        "rationale": "NIST SP 800-53 PE-14 covers environmental controls that maintain defined control levels within the facility where the system resides."
       },
       {
         "id": "C",
         "text": "Cryptographic key controls",
-        "rationale": "Cryptographic controls protect confidentiality and integrity of electronic records."
+        "rationale": "Cryptographic controls protect electronic data confidentiality and integrity rather than facility conditions."
       },
       {
         "id": "D",
         "text": "Configuration change controls",
-        "rationale": "Change controls track software and firmware modifications across system baselines."
+        "rationale": "Change controls govern software and firmware modifications across system baselines rather than facility operating levels."
       }
     ],
     "key": [
@@ -1116,8 +1116,9 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Sensors",
-      "Server"
+      "NIST SP 800-53",
+      "Physical",
+      "Reviews"
     ]
   },
   {
@@ -1137,7 +1138,7 @@
       {
         "id": "A",
         "text": "Automated rapid elasticity",
-        "rationale": "NIST SP 800-145 defines rapid elasticity as the ability to provision and release capabilities, often automatically, to scale outward and inward with demand. Dynamically matching compute capacity to holiday surges maintains performance without permanent over-provisioning."
+        "rationale": "NIST SP 800-145 defines rapid elasticity as automatically scaling capacity outward and inward with demand, avoiding over-provisioning."
       },
       {
         "id": "B",
@@ -1453,7 +1454,7 @@
       {
         "id": "C",
         "text": "Grouping system components into logical levels, tiers, or zones",
-        "rationale": "NIST SP 800-82 Revision 3 identifies grouping components into logical levels, tiers, or zones as the precursor activity before applying isolation devices. Defining those architectural trust boundaries first guides where firewalls and unidirectional gateways must sit."
+        "rationale": "NIST SP 800-82 Rev. 3 requires grouping components into logical zones first to define trust boundaries before placing isolation devices."
       },
       {
         "id": "D",
@@ -1601,7 +1602,7 @@
       {
         "id": "B",
         "text": "To reduce organizational risk by giving adversaries less opportunity to exploit weaknesses",
-        "rationale": "NIST SP 800-53 SA-15(5) defines attack surface reduction as lowering risk by giving attackers less opportunity to exploit weaknesses or deficiencies. Disabling unused services and interfaces removes unnecessary entry points before deployment."
+        "rationale": "NIST SP 800-53 SA-15(5) defines attack surface reduction as lowering risk by removing unused services and interfaces attackers could exploit."
       },
       {
         "id": "C",
@@ -1736,7 +1737,7 @@
     "term_id": "T3.2-005",
     "point": "T3.2-005.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "Under zero trust architecture tenets, how are authentication and authorization handled before a requester reaches a protected resource?",
     "enemies": [
@@ -1757,7 +1758,7 @@
       {
         "id": "C",
         "text": "Evaluated dynamically and strictly enforced prior to granting entry",
-        "rationale": "NIST SP 800-207 zero trust tenet 6 states that all resource authentication and authorization are dynamic and strictly enforced before access is allowed. Continuous policy evaluation ensures every request is verified regardless of network location."
+        "rationale": "NIST SP 800-207 tenet 6 states authentication and authorization are dynamic and strictly enforced before access, regardless of network location."
       },
       {
         "id": "D",
@@ -1782,7 +1783,7 @@
     "term_id": "T3.2-006",
     "point": "T3.2-006.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A corporate laptop connects from an on-premises office port and requests access to a payroll database. Under zero trust architecture, which check must the policy engine perform on the endpoint before permitting the connection?",
     "enemies": [
@@ -1793,7 +1794,7 @@
       {
         "id": "A",
         "text": "Evaluate the device's current security posture during the request",
-        "rationale": "NIST SP 800-207 treats no asset as inherently trusted based solely on physical or network location. The policy engine must assess the laptop's current security posture during every request before permitting payroll database access."
+        "rationale": "NIST SP 800-207 grants no implicit location trust, requiring the policy engine to evaluate the laptop's security posture on every request."
       },
       {
         "id": "B",
@@ -1829,7 +1830,7 @@
     "term_id": "T3.2-007",
     "point": "T3.2-007.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "Which foundational capability does NIST SP 800-207 name as a key requirement for operating a zero trust architecture across managed and unmanaged endpoints?",
     "enemies": [],
@@ -1853,7 +1854,7 @@
       {
         "id": "D",
         "text": "Maintaining the ongoing ability to identify and manage devices",
-        "rationale": "NIST SP 800-207 Section 7.3.2 names the ability to identify and manage devices as a key requirement of zero trust architecture. Accurate device visibility lets policy engines distinguish managed endpoints from unmanaged assets during access decisions."
+        "rationale": "NIST SP 800-207 Section 7.3.2 requires identifying and managing devices so policy engines distinguish managed endpoints from unmanaged assets."
       }
     ],
     "key": [
@@ -1870,7 +1871,7 @@
     "term_id": "T3.2-008",
     "point": "T3.2-008.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A contractor needs to submit quarterly tax reports to one folder in an enterprise document service under a zero trust policy. How should permissions for this session be scoped?",
     "enemies": [
@@ -1887,7 +1888,7 @@
       {
         "id": "B",
         "text": "Grant the least privileges needed to complete that single upload task",
-        "rationale": "NIST SP 800-207 zero trust tenet 3 specifies that per-session access is granted with the least privileges needed to complete the task. Limiting the contractor strictly to that single tax-report folder prevents unauthorized browsing or modification elsewhere."
+        "rationale": "NIST SP 800-207 tenet 3 grants per-session access with the least privileges needed, limiting the contractor to that single tax-report folder."
       },
       {
         "id": "C",
@@ -2040,7 +2041,7 @@
       {
         "id": "D",
         "text": "Virtual private network path",
-        "rationale": "CNSSI 4009 defines a virtual private network as a protected link using tunneling, security controls, and endpoint address translation. This combination gives users the functional security impression of a dedicated private line over shared infrastructure."
+        "rationale": "CNSSI 4009 defines a VPN as a protected link using tunneling, controls, and address translation to emulate a private line over shared networks."
       }
     ],
     "key": [
@@ -2078,7 +2079,7 @@
       {
         "id": "B",
         "text": "SSH encrypted shell protocol",
-        "rationale": "RFC 4251 defines Secure Shell as a protocol for secure remote login and other protected network services over an insecure network. It encrypts administrative sessions and authenticates endpoints across untrusted paths."
+        "rationale": "RFC 4251 defines SSH as a protocol for secure remote login over insecure networks, encrypting admin sessions and authenticating endpoints."
       },
       {
         "id": "C",
@@ -2221,7 +2222,7 @@
       {
         "id": "B",
         "text": "Disable the unencrypted Telnet remote service",
-        "rationale": "NIST SP 800-123 Section 4.2.1 directs administrators to remove or disable unnecessary remote access programs that lack strong encryption. Disabling Telnet eliminates cleartext credential and session exposure on port 23 since SSH is already deployed."
+        "rationale": "NIST SP 800-123 Section 4.2.1 directs disabling unencrypted remote access; turning off Telnet removes cleartext exposure on port 23."
       },
       {
         "id": "C",
@@ -2280,7 +2281,7 @@
       {
         "id": "D",
         "text": "Dedicated bastion host",
-        "rationale": "CNSSI 4009 defines a bastion host as a special-purpose computer specifically designed and configured to withstand attacks. Placing it on a perimeter segment concentrates defensive hardening on the single exposed entry point."
+        "rationale": "CNSSI 4009 defines a bastion host as a special-purpose computer built to withstand attacks, concentrating hardening on one perimeter entry."
       }
     ],
     "key": [
@@ -2308,7 +2309,7 @@
       {
         "id": "A",
         "text": "An encapsulated SA applied to an IP pathway with header access rules",
-        "rationale": "RFC 4301 defines a tunnel mode security association as an SA applied to an IP tunnel with access controls applied to the headers. Encapsulating the original packet inside a new IP header protects internal routing details across untrusted transit paths."
+        "rationale": "RFC 4301 defines tunnel mode as an SA on an IP tunnel with header access controls, encapsulating packets to hide internal routing details."
       },
       {
         "id": "B",
@@ -2415,7 +2416,7 @@
     "term_id": "T3.2-011-M02",
     "point": "T3.2-011-M02.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "Remote employees using unmanaged kiosks need secure access to several internal web and file services through a standard web browser without installing a dedicated IPsec client. Which remote-access deployment fits this requirement?",
     "enemies": [
@@ -2432,7 +2433,7 @@
       {
         "id": "B",
         "text": "Clientless SSL tunnel VPN",
-        "rationale": "NIST SP 800-113 describes an SSL tunnel VPN as enabling a user with a standard web browser to reach multiple internal services securely. Because it requires no dedicated IPsec client installation, it fits remote workers on unmanaged kiosks."
+        "rationale": "NIST SP 800-113 describes an SSL tunnel VPN as letting standard browsers reach internal services securely without installing an IPsec client."
       },
       {
         "id": "C",
@@ -3487,7 +3488,7 @@
       {
         "id": "A",
         "text": "Fail-open behavior",
-        "rationale": "MITRE CWE-636 defines failing open as falling back to a less secure state when a product encounters an error or failure. That insecure fallback can allow unauthorized access or bypass security enforcement during faults."
+        "rationale": "MITRE CWE-636 defines failing open as falling back to a less secure state on error, potentially allowing unauthorized access during faults."
       },
       {
         "id": "B",
@@ -3522,7 +3523,7 @@
     "term_id": "T3.2-021-M02",
     "point": "T3.2-021-M02.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "What outcome does NIST SP 800-53 SC-7(18) require when a boundary protection appliance experiences an operational failure?",
     "enemies": [
@@ -3548,7 +3549,7 @@
       {
         "id": "D",
         "text": "Preventing protected systems from entering unsecure states during faults",
-        "rationale": "NIST SP 800-53 SC-7(18) requires preventing systems from entering unsecure states in the event of a boundary device failure. Enforcing fail-secure behavior blocks unauthorized transit even when the appliance malfunctions."
+        "rationale": "NIST SP 800-53 SC-7(18) requires fail-secure boundary devices that prevent systems from entering unsecure states during malfunctions."
       }
     ],
     "key": [
@@ -7346,7 +7347,7 @@
     "term_id": "T3.4-021",
     "point": "T3.4-021.pur",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
     "stem": "An operator tests four backup archives before offsite rotation using the commands shown in the terminal output. Which archive passed both media reliability and information integrity verification?",
     "enemies": [
@@ -7367,7 +7368,7 @@
       {
         "id": "B",
         "text": "b-cfg.tgz",
-        "rationale": "Only b-cfg.tgz passed both the SHA-256 digest verification for information integrity and the tar listing check for archive readability. NIST SP 800-53 CP-9(1) requires testing backups for both media reliability and data integrity before relying on them."
+        "rationale": "Only b-cfg.tgz passed SHA-256 integrity and tar readability checks, satisfying NIST SP 800-53 CP-9(1) reliability and integrity testing."
       },
       {
         "id": "C",
@@ -8546,7 +8547,7 @@
       {
         "id": "A",
         "text": "Reverse proxy",
-        "rationale": "A server that terminates client requests on behalf of backend services is not defined in RFC 4949 by concentrating all direct attack exposure and extreme hardening on one node."
+        "rationale": "Terminating client requests for backend servers is not defined in RFC 4949 as concentrating direct attack exposure and hardening on one node."
       },
       {
         "id": "B",
@@ -8556,7 +8557,7 @@
       {
         "id": "C",
         "text": "Load balancer",
-        "rationale": "Distributing incoming traffic across a pool of servers optimizes capacity and uptime rather than concentrating all direct perimeter hardening on a single system."
+        "rationale": "Distributing incoming traffic across server pools optimizes capacity and uptime rather than concentrating perimeter hardening on one system."
       },
       {
         "id": "D",
@@ -8586,7 +8587,7 @@
     "term_id": "T3.2-011-M05",
     "point": "T3.2-011-M05.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "rush",
     "stem": "MSgt Rush links two remote squadron branches across an untrusted carrier backbone using L2TPv3 pseudowires to extend Layer 2 circuits. Branch workstations authenticate locally and send sensitive operational files across the tunnel. Under RFC 3931, which capability must a companion protocol supply for the L2TPv3 data channel?",
     "enemies": [
@@ -8598,7 +8599,7 @@
       {
         "id": "A",
         "text": "Endpoint posture assessment capability",
-        "rationale": "Verifying host patch and compliance status before admission is a network access control function rather than the missing L2TPv3 data-channel capability."
+        "rationale": "Checking host patch and compliance status before admission is a network access control function, not the missing L2TPv3 data capability."
       },
       {
         "id": "B",
@@ -8681,7 +8682,7 @@
     "format": "single",
     "level": 1,
     "setting": "neutral",
-    "stem": "A governance team evaluates contract clauses that restrict where an external cloud vendor processes and stores enterprise records. Under NIST SP 800-53 SA-9(5), which core area can hosting location directly affect?",
+    "stem": "An organization adds contract clauses restricting where an external cloud provider stores enterprise records and operates hosted workloads. Why does controlling external data residency and hosting location matter for organizational risk management?",
     "enemies": [
       "T30017"
     ],
@@ -8689,33 +8690,30 @@
     "answers": [
       {
         "id": "A",
-        "text": "Mission and business execution",
-        "rationale": "NIST SP 800-53 SA-9(5) explains that processing, storage, and service locations directly impact an organization's ability to execute mission and business functions."
+        "text": "External storage and service locations directly affect the organization's ability to execute its mission and business functions",
+        "rationale": "NIST SP 800-53 SA-9(5) states that data storage and service locations directly affect an organization's mission and business execution."
       },
       {
         "id": "B",
-        "text": "Regulatory audit alignment",
-        "rationale": "Meeting external examination schedules addresses compliance verification rather than the primary SA-9(5) operational impact."
+        "text": "External hosting location restrictions automatically enforce operating system patch compliance across internal user workstations",
+        "rationale": "Restricting where external providers store data does not control patch management on internal endpoints."
       },
       {
         "id": "C",
-        "text": "Vendor service continuity",
-        "rationale": "Maintaining provider availability targets relates to service-level resilience rather than the core organizational outcome cited in SA-9(5)."
+        "text": "Geographic storage boundaries eliminate the requirement to encrypt sensitive records transmitted over untrusted public networks",
+        "rationale": "Data location restrictions govern where external services reside and do not replace transport encryption."
       },
       {
         "id": "D",
-        "text": "Capital cost predictability",
-        "rationale": "Forecasting long-term infrastructure budgets is a financial planning concern rather than the security impact described in SA-9(5)."
+        "text": "Restricting vendor facility placement guarantees that external developers follow secure coding practices during software updates",
+        "rationale": "Choosing an external hosting location does not assure secure software development practices."
       }
     ],
     "key": [
       "A"
     ],
     "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "NIST SP 800-53"
-    ]
+    "logit": null
   },
   {
     "id": "L30209",
