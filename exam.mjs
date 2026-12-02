@@ -244,14 +244,16 @@ export function finalizeExam(exam, nowMs = Date.now(), timedOut = false) {
     domainStats[dom].total += 1;
     domainStats[dom].scoreSumBp += res.scoreBp;
 
-    telemetryEvents.push({
-      id: item.id,
-      score_bp: res.scoreBp,
-      assisted: false,
-      pick: res.pick,
-      miss_mask: item.format === 'single' ? 0 : res.missMask,
-      tb: timeBucket(elapsedMs)
-    });
+    if (classifyExamResponse(item, resp) !== 'blank') {
+      telemetryEvents.push({
+        id: item.id,
+        score_bp: res.scoreBp,
+        assisted: false,
+        pick: res.pick,
+        miss_mask: item.format === 'single' ? 0 : res.missMask,
+        tb: timeBucket(elapsedMs)
+      });
+    }
 
     if (!res.correct) {
       missed.push({ item, result: res, response: resp, flagged: Boolean(exam.flagged[item.id]) });

@@ -6,15 +6,15 @@
 
 export const TELEMETRY_ENDPOINT = '/v1/batch';
 export const VALID_MODES = ['quiz', 'exam', 'adaptive'];
-// D-7A: Live /v1/batch transmission is paused by default until explicitly re-enabled.
-export const TELEMETRY_PAUSED = true;
+// D5 / A1 (2026-12-01): Live anonymous /v1/batch telemetry enabled by default with client opt-out.
+export const TELEMETRY_PAUSED = false;
 
 const VALID_MODE_SET = new Set(VALID_MODES);
 const PUBLIC_ITEM_ID = /^[LT][0-9]{5}$/;
 const VALID_PICKS = new Set(['A', 'B', 'C', 'D']);
 const MAX_BATCH_EVENTS = 90;
 
-// Determine whether telemetry transmission is explicitly enabled for this call.
+// Determine whether telemetry transmission is enabled for this call.
 function isTelemetryEnabled(opts = {}) {
   if (opts.enabled !== undefined) {
     return Boolean(opts.enabled);
@@ -22,10 +22,7 @@ function isTelemetryEnabled(opts = {}) {
   if (opts.paused !== undefined) {
     return !opts.paused;
   }
-  if (typeof globalThis !== 'undefined' && globalThis.__SOFOS_TELEMETRY_ENABLED__ === true) {
-    return true;
-  }
-  // Allow injected mock beacon functions in isolated unit tests without firing live sendBeacon.
+  // Allow injected mock beacon functions in isolated unit tests without requiring live global state.
   if (typeof opts.beaconFn === 'function') {
     return true;
   }
