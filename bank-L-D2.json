@@ -3196,9 +3196,9 @@
     "term_id": "T2.3-017",
     "point": "T2.3-017.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "An attacker on a shared coffee-shop wireless network captures an unencrypted web token belonging to a logged-in payroll clerk. Using that captured token, the attacker submits payroll edits directly under the clerk account. Which attack occurred?",
+    "stem": "An attacker on a shared wireless network captures an unencrypted web cookie belonging to a signed-in user. What does capturing this cookie allow the attacker to do?",
     "enemies": [
       "L20302",
       "T20017"
@@ -3207,23 +3207,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Session hijacking",
-        "rationale": "The OWASP reference describes this attack as one where an attacker fully impersonates a victim user in the web application."
+        "text": "Impersonate the victim as an authenticated user",
+        "rationale": "OWASP defines session hijacking (sidejacking) as capturing a token so the attacker can fully impersonate the victim."
       },
       {
         "id": "B",
-        "text": "Password spraying",
-        "rationale": "Password spraying tests one common password against many accounts rather than reusing a captured active token."
+        "text": "Decrypt the user's stored password hash",
+        "rationale": "A stolen cookie grants active access without revealing the underlying password hash."
       },
       {
         "id": "C",
-        "text": "Directory traversal",
-        "rationale": "Directory traversal reads arbitrary server files via path manipulation rather than impersonating a logged-in web account."
+        "text": "Modify the web server's TLS private key",
+        "rationale": "Intercepting a client cookie does not expose or alter the server's private key."
       },
       {
         "id": "D",
-        "text": "Buffer overflow",
-        "rationale": "A buffer overflow corrupts process memory rather than replaying a captured web token to impersonate a clerk."
+        "text": "Disable multi-factor authentication for all accounts",
+        "rationale": "A single stolen cookie affects only that session and does not reconfigure tenant MFA policies."
       }
     ],
     "key": [
@@ -7520,9 +7520,9 @@
     "term_id": "T2.4-019",
     "point": "T2.4-019.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Which AI attack exploits combining untrusted input with instructions authored by a higher-trust party such as the application designer?",
+    "stem": "How does a prompt-level adversarial attack compromise an AI system?",
     "enemies": [
       "L20044",
       "L20319"
@@ -7531,33 +7531,30 @@
     "answers": [
       {
         "id": "A",
-        "text": "Prompt injection",
-        "rationale": "NIST AI 100-2e2025 defines this attack as exploiting concatenation of untrusted input with a higher-trust prompt."
+        "text": "Blends untrusted text with privileged instructions",
+        "rationale": "NIST AI 100-2e2025 defines prompt injection as exploiting the concatenation of untrusted input with a higher-privilege prompt."
       },
       {
         "id": "B",
-        "text": "Model inversion",
-        "rationale": "Model inversion attempts to reconstruct training records from model outputs rather than overriding system instructions."
+        "text": "Floods inference endpoints with malformed packets",
+        "rationale": "Packet flooding degrades availability rather than manipulating model instruction parsing."
       },
       {
         "id": "C",
-        "text": "Gradient vanishing",
-        "rationale": "Vanishing gradients are a neural-network training issue rather than an input-concatenation exploit."
+        "text": "Extracts training weights through timing channels",
+        "rationale": "Side-channel weight extraction targets model parameters rather than instruction blending."
       },
       {
         "id": "D",
-        "text": "Weight quantization",
-        "rationale": "Quantization compresses numerical model parameters for efficiency rather than exploiting untrusted text."
+        "text": "Corrupts unlabeled datasets during pretraining",
+        "rationale": "Training data poisoning alters weights before deployment rather than injecting untrusted runtime text."
       }
     ],
     "key": [
       "A"
     ],
     "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Application"
-    ]
+    "logit": null
   },
   {
     "id": "L20194",

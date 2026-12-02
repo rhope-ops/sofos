@@ -5621,9 +5621,9 @@
     "term_id": "T1.3-012-M09",
     "point": "T1.3-012-M09.dis",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "An organization signs its authoritative zones with DNSSEC under IETF RFC 4033, yet a passive network observer can still read every queried hostname in plaintext. Which security property do DNSSEC extensions omit?",
+    "stem": "An organization signs its authoritative zones with DNSSEC under IETF RFC 4033, yet a passive observer can still read queried domain names. Which protection does DNSSEC omit?",
     "enemies": [
       "L10075",
       "T10064"
@@ -5632,23 +5632,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Traffic confidentiality",
+        "text": "Encryption of query and response payloads",
         "rationale": "RFC 4033 explicitly states that DNSSEC extensions do not provide confidentiality for DNS traffic."
       },
       {
         "id": "B",
-        "text": "Service availability",
-        "rationale": "Availability concerns uptime and resilience against disruption rather than preventing passive reading of plaintext queries."
+        "text": "Origin authentication of zone records",
+        "rationale": "DNSSEC provides origin authentication via cryptographic signatures on resource record sets."
       },
       {
         "id": "C",
-        "text": "Record data integrity",
-        "rationale": "DNSSEC cryptographic signatures protect zone record integrity so resolvers detect unauthorized modification in transit."
+        "text": "Data integrity of signed responses",
+        "rationale": "DNSSEC verifies data integrity so resolvers can detect tampered DNS responses."
       },
       {
         "id": "D",
-        "text": "Origin authentication",
-        "rationale": "DNSSEC provides data origin authentication so validating resolvers can verify the authoritative source of signed records."
+        "text": "Delegation signing between parent and child zones",
+        "rationale": "DNSSEC chains trust from parent to child zones using DS and DNSKEY records."
       }
     ],
     "key": [
@@ -5659,9 +5659,8 @@
     "key_terms": [
       "DNSSEC",
       "RFC",
-      "Extensions",
-      "Network",
-      "Passive"
+      "Passive",
+      "Domain"
     ]
   },
   {

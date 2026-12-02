@@ -7,9 +7,9 @@
     "term_id": "T5.1-001-M01",
     "point": "T5.1-001-M01.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Which resource provides consensus-based, prescriptive configuration recommendations across more than 25 vendor product families?",
+    "stem": "What do vendor-neutral system hardening guides provide to administrators configuring enterprise software?",
     "enemies": [
       "L04080",
       "L55013"
@@ -18,30 +18,33 @@
     "answers": [
       {
         "id": "A",
-        "text": "CIS Benchmarks",
-        "rationale": "These consensus-based documents deliver prescriptive configuration recommendations for more than 25 vendor product families."
+        "text": "Consensus-based prescriptive configuration settings",
+        "rationale": "CIS Benchmarks are consensus-based, prescriptive configuration recommendations across more than 25 vendor product families."
       },
       {
         "id": "B",
-        "text": "OWASP Top 10",
-        "rationale": "This awareness list ranks common web application risks rather than offering vendor product configuration guides."
+        "text": "Proprietary antivirus signatures for mail gateways",
+        "rationale": "CIS Benchmarks provide hardening configurations rather than commercial malware signatures."
       },
       {
         "id": "C",
-        "text": "MITRE ATT&CK",
-        "rationale": "This knowledge base catalogs adversary tactics and techniques rather than vendor hardening configurations."
+        "text": "Mandatory federal statutes for healthcare clinics",
+        "rationale": "Healthcare statutes are enacted by lawmakers rather than published as consensus configuration guides."
       },
       {
         "id": "D",
-        "text": "FIRST CVSS Specification",
-        "rationale": "This scoring framework rates software vulnerability severity instead of publishing product configuration settings."
+        "text": "Automated exploit payloads for red-team engagements",
+        "rationale": "Hardening benchmarks define secure baselines rather than offensive exploit payloads."
       }
     ],
     "key": [
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Hardening"
+    ]
   },
   {
     "id": "L51002",
@@ -275,9 +278,9 @@
     "term_id": "T5.1-006-M01",
     "point": "T5.1-006-M01.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
-    "stem": "Under NIST SP 800-63B-4, what minimum character length is required for a password used as a single-factor authentication mechanism?",
+    "stem": "Which length requirement does NIST SP 800-63B-4 set when a password is used as a single-factor authentication mechanism?",
     "enemies": [
       "L51008",
       "L51035"
@@ -286,23 +289,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "8 characters",
-        "rationale": "Eight characters is the minimum permitted when the secret is paired with an additional authentication factor."
+        "text": "8 characters with mandatory symbols",
+        "rationale": "NIST SP 800-63B-4 requires 15 characters for single-factor passwords rather than 8 with composition rules."
       },
       {
         "id": "B",
-        "text": "12 characters",
-        "rationale": "Twelve characters falls short of the single-factor minimum specified in NIST SP 800-63B-4."
+        "text": "12 characters with 30-day rotation",
+        "rationale": "NIST SP 800-63B-4 specifies a 15-character minimum for single-factor passwords and discourages arbitrary rotation."
       },
       {
         "id": "C",
-        "text": "15 characters",
-        "rationale": "NIST SP 800-63B-4 requires passwords used as a single-factor authentication mechanism to be at least 15 characters long."
+        "text": "15-character floor for standalone secrets",
+        "rationale": "NIST SP 800-63B-4 requires passwords used as a single-factor authentication mechanism to be a minimum of 15 characters."
       },
       {
         "id": "D",
-        "text": "20 characters",
-        "rationale": "Twenty characters exceeds the minimum threshold required by NIST SP 800-63B-4 for single-factor passwords."
+        "text": "6 numeric digits with biometric fallback",
+        "rationale": "Six-digit PINs do not satisfy the single-factor memorized secret length requirement."
       }
     ],
     "key": [
@@ -672,9 +675,9 @@
     "term_id": "T5.1-012",
     "point": "T5.1-012.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Which contingency document focuses on sustaining an organization's mission and operational processes during and after a disruption?",
+    "stem": "What is the primary goal of an organizational continuity plan when an outage occurs?",
     "enemies": [
       "L30168"
     ],
@@ -682,33 +685,30 @@
     "answers": [
       {
         "id": "A",
-        "text": "Vulnerability management charter",
-        "rationale": "A vulnerability management charter governs flaw remediation rather than sustaining mission processes during outages."
+        "text": "Replacing damaged server racks after a fire",
+        "rationale": "Hardware replacement is part of facility disaster recovery rather than sustaining business processes."
       },
       {
         "id": "B",
-        "text": "Business continuity plan",
-        "rationale": "NIST SP 800-34 Revision 1 states that this plan focuses on sustaining mission and business processes during and after a disruption."
+        "text": "Sustaining mission processes during and after disruption",
+        "rationale": "NIST SP 800-34 states that the BCP focuses on sustaining an organization's mission and business processes during and after a disruption."
       },
       {
         "id": "C",
-        "text": "Configuration change request",
-        "rationale": "A configuration change request authorizes planned modifications instead of keeping operations running through disruptions."
+        "text": "Tuning intrusion detection signatures for web traffic",
+        "rationale": "IDS tuning is a tactical security operations task rather than enterprise continuity planning."
       },
       {
         "id": "D",
-        "text": "Acceptable use notice",
-        "rationale": "An acceptable use notice outlines permitted employee behavior rather than maintaining essential enterprise functions."
+        "text": "Archiving old financial spreadsheets to tape",
+        "rationale": "Routine archival storage does not define how critical mission processes continue during disruption."
       }
     ],
     "key": [
       "B"
     ],
     "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Operational"
-    ]
+    "logit": null
   },
   {
     "id": "L51020",
@@ -718,9 +718,9 @@
     "term_id": "T5.1-013",
     "point": "T5.1-013.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Which contingency document applies to major, usually physical disruptions that deny access to primary facility infrastructure for an extended period?",
+    "stem": "What type of event does an IT site-recovery contingency plan primarily address?",
     "enemies": [
       "L30166",
       "L30167",
@@ -730,33 +730,30 @@
     "answers": [
       {
         "id": "A",
-        "text": "Patch deployment schedule",
-        "rationale": "A patch deployment schedule governs routine software updates rather than major physical facility outages."
+        "text": "Routine weekly patching of desktop workstations",
+        "rationale": "Routine patching is standard operations maintenance rather than a major physical disruption."
       },
       {
         "id": "B",
-        "text": "Data retention policy",
-        "rationale": "A data retention policy governs how long records are kept instead of addressing extended facility loss."
+        "text": "Annual user awareness training schedules",
+        "rationale": "Training schedules are administrative readiness tasks rather than physical disaster recovery."
       },
       {
         "id": "C",
-        "text": "Disaster recovery plan",
-        "rationale": "NIST SP 800-34 Revision 1 defines this plan for major, usually physical disruptions denying primary facility access for an extended period."
+        "text": "Major physical disruptions denying primary access",
+        "rationale": "NIST SP 800-34 defines a DRP as applying to major, usually physical disruptions that deny access to the primary facility."
       },
       {
         "id": "D",
-        "text": "Security awareness curriculum",
-        "rationale": "A security awareness curriculum trains personnel on safe habits rather than responding to prolonged site loss."
+        "text": "Minor software bugs in non-critical test apps",
+        "rationale": "Minor test defects do not deny access to the primary facility or trigger disaster recovery."
       }
     ],
     "key": [
       "C"
     ],
     "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Physical"
-    ]
+    "logit": null
   },
   {
     "id": "L51021",
@@ -5738,9 +5735,9 @@
     "term_id": "T5.5-018",
     "point": "T5.5-018.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "An engineer hardens servers across multiple operating systems and cloud platforms using prescriptive configuration recommendations published for more than 25 vendor product families. Which resource is the engineer applying?",
+    "stem": "An engineer configures servers spanning multiple operating systems and cloud platforms. What scope do consensus security benchmarks cover?",
     "enemies": [
       "L04080",
       "L51001"
@@ -5749,23 +5746,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "CVE database",
-        "rationale": "The CVE database catalogs known software flaws rather than prescriptive configuration guides."
+        "text": "Single-vendor BIOS firmware settings",
+        "rationale": "CIS Benchmarks span operating systems, cloud platforms, and applications rather than just one vendor's BIOS."
       },
       {
         "id": "B",
-        "text": "CVSS calculator",
-        "rationale": "The CVSS calculator scores vulnerability severity rather than providing vendor configuration recommendations."
+        "text": "Physical guard patrol intervals for data centers",
+        "rationale": "Guard patrol intervals are physical operations procedures rather than technical configuration benchmarks."
       },
       {
         "id": "C",
-        "text": "CIS Benchmarks",
+        "text": "Prescriptive settings across 25+ product families",
         "rationale": "CIS Benchmarks provide prescriptive configuration recommendations for more than 25 vendor product families."
       },
       {
         "id": "D",
-        "text": "STIX feed",
-        "rationale": "A STIX feed exchanges structured threat indicators rather than prescriptive hardening guides."
+        "text": "Custom source-code unit tests for web apps",
+        "rationale": "Hardening benchmarks govern system configuration baselines rather than application unit test suites."
       }
     ],
     "key": [
@@ -6133,7 +6130,7 @@
     "format": "single",
     "level": 1,
     "setting": "neutral",
-    "stem": "Which standard provides a baseline of technical and operational requirements designed to protect payment account records?",
+    "stem": "Which category of sensitive records is the merchant transaction standard designed to safeguard?",
     "enemies": [
       "L30111",
       "L30117"
@@ -6142,22 +6139,22 @@
     "answers": [
       {
         "id": "A",
-        "text": "HIPAA",
-        "rationale": "HIPAA safeguards electronic protected health records rather than payment account records."
+        "text": "Classified government defense documents",
+        "rationale": "Defense classifications are governed by federal security orders rather than transaction standards."
       },
       {
         "id": "B",
-        "text": "GDPR",
-        "rationale": "GDPR governs personal privacy rights in the European Union rather than a payment card baseline."
+        "text": "Clinical patient charts in hospital systems",
+        "rationale": "Patient medical records fall under HIPAA rather than merchant transaction rules."
       },
       {
         "id": "C",
-        "text": "CMMC",
-        "rationale": "CMMC protects defense contractor contract records rather than payment card environments."
+        "text": "Corporate earnings forecasts before filing",
+        "rationale": "Financial reporting disclosures are governed by securities laws rather than transaction standards."
       },
       {
         "id": "D",
-        "text": "PCI DSS",
+        "text": "Cardholder account data across processors",
         "rationale": "PCI DSS provides a baseline of technical and operational requirements designed to protect payment account data."
       }
     ],
@@ -6167,7 +6164,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Operational"
+      "Sensitive"
     ]
   },
   {
@@ -6226,9 +6223,9 @@
     "term_id": "T5.5-028-M03",
     "point": "T5.5-028-M03.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Which resource offers a prescriptive, prioritized, and simplified set of best practices for strengthening cybersecurity posture?",
+    "stem": "What does the 18-control cyber safeguard framework offer organizations seeking to strengthen their security posture?",
     "enemies": [
       "L51002"
     ],
@@ -6236,23 +6233,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "MITRE Caldera Emulation Suite",
-        "rationale": "MITRE Caldera is an adversary emulation platform rather than a prioritized best-practice set."
+        "text": "Binding monetary fines for European data brokers",
+        "rationale": "Statutory GDPR fines are enforced by regulators rather than published as control best practices."
       },
       {
         "id": "B",
-        "text": "CIS Critical Security Controls",
-        "rationale": "CIS Critical Security Controls are a prescriptive, prioritized, and simplified set of best practices for strengthening cybersecurity posture."
+        "text": "Prescriptive, ranked best practices for enterprise defense",
+        "rationale": "The CIS Critical Security Controls are a prescriptive, prioritized, and simplified set of best practices to strengthen security posture."
       },
       {
         "id": "C",
-        "text": "CVE Numbering Authority Guide",
-        "rationale": "The CVE Numbering Authority Guide governs vulnerability identifier assignment rather than prescriptive defensive best practices."
+        "text": "Hardware specifications for fiber-optic transceivers",
+        "rationale": "CIS Controls focus on cyber defense practices rather than physical transceiver hardware specs."
       },
       {
         "id": "D",
-        "text": "FIRST Exploit Prediction Model",
-        "rationale": "The FIRST Exploit Prediction Model estimates exploitation probability rather than publishing prioritized defensive practices."
+        "text": "Commercial cyber insurance underwriting formulas",
+        "rationale": "CIS Controls define defensive safeguards rather than insurance pricing formulas."
       }
     ],
     "key": [
@@ -6356,29 +6353,29 @@
     "format": "single",
     "level": 1,
     "setting": "neutral",
-    "stem": "Which state privacy law secures California consumers the right to know about the personal records a business collects?",
+    "stem": "Which consumer protection does California's state privacy statute secure regarding collected consumer records?",
     "enemies": [],
     "ref_label": "California Consumer Privacy Act (CCPA/CPRA) — Overview",
     "answers": [
       {
         "id": "A",
-        "text": "CCPA/CPRA",
-        "rationale": "CCPA/CPRA secures privacy rights for California consumers, including the right to know what personal information a business collects."
+        "text": "Right to know what personal data businesses collect",
+        "rationale": "CCPA/CPRA secures California consumers' privacy rights, including the right to know about personal information a business collects."
       },
       {
         "id": "B",
-        "text": "HIPAA",
-        "rationale": "HIPAA is a federal healthcare privacy and security rule rather than a California consumer statute."
+        "text": "Mandatory encryption of all payment card readers",
+        "rationale": "Card reader encryption is specified by PCI DSS rather than California consumer privacy law."
       },
       {
         "id": "C",
-        "text": "NIS2",
-        "rationale": "NIS2 is a European critical-infrastructure directive rather than a California consumer privacy law."
+        "text": "Federal criminal penalties for HIPAA violations",
+        "rationale": "HIPAA enforcement is federal healthcare law rather than California's consumer privacy statute."
       },
       {
         "id": "D",
-        "text": "CMMC",
-        "rationale": "CMMC sets defense contracting cybersecurity standards rather than California consumer privacy rights."
+        "text": "Zero-downtime recovery guarantees for cloud hosts",
+        "rationale": "Uptime SLAs are contractual service terms rather than statutory consumer privacy rights."
       }
     ],
     "key": [
@@ -6398,9 +6395,9 @@
     "term_id": "T5.5-030-M03",
     "point": "T5.5-030-M03.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A clinic and its billing contractor must ensure the confidentiality, integrity, and availability of all electronic protected health records they create, receive, maintain, or transmit. Which rule imposes this obligation?",
+    "stem": "What does the federal healthcare security regulation require a clinic and its billing contractor to ensure for electronic protected health data?",
     "enemies": [
       "L30112",
       "T55012"
@@ -6409,23 +6406,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "SOX Financial Rule",
-        "rationale": "SOX governs corporate financial oversight rather than electronic protected health records."
+        "text": "Unauthenticated patient portals for quick access",
+        "rationale": "Removing authentication would violate access safeguards rather than protect health information."
       },
       {
         "id": "B",
-        "text": "HIPAA Security Rule",
-        "rationale": "The HIPAA Security Rule requires covered entities and business associates to protect the confidentiality, integrity, and availability of electronic protected health information."
+        "text": "Confidentiality, integrity, and availability of records",
+        "rationale": "The HIPAA Security Rule requires covered entities and business associates to ensure the confidentiality, integrity, and availability of all ePHI."
       },
       {
         "id": "C",
-        "text": "PCI DSS Standard",
-        "rationale": "PCI DSS protects payment account records rather than healthcare entities and business associates."
+        "text": "Annual penetration tests by a card-industry assessor",
+        "rationale": "Qualified Security Assessors apply to PCI DSS rather than HIPAA compliance."
       },
       {
         "id": "D",
-        "text": "CMMC Program Rule",
-        "rationale": "CMMC safeguards defense contract records rather than electronic protected health records."
+        "text": "Indefinite retention of all raw network captures",
+        "rationale": "HIPAA mandates safeguarding ePHI rather than retaining raw packet captures indefinitely."
       }
     ],
     "key": [
@@ -6434,8 +6431,6 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Confidentiality, integrity, and availability",
-      "Availability",
       "Contractor",
       "Health"
     ]
