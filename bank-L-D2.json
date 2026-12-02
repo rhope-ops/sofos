@@ -68,23 +68,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Likelihood measure",
-        "rationale": "This term measures the estimated probability that a given threat can exploit a given vulnerability."
+        "text": "Likelihood occurrence measure",
+        "rationale": "Under NIST SP 800-30 Revision 1, a likelihood measure is a weighted factor based on a subjective estimate of the probability that a threat event will occur. Security teams pair likelihood with impact to prioritize risk remediation."
       },
       {
         "id": "B",
         "text": "Asset value measure",
-        "rationale": "Asset value measures the worth of a resource rather than the probability of exploitation."
+        "rationale": "An asset value measure quantifies the business worth of a system or data store."
       },
       {
         "id": "C",
         "text": "Control baseline measure",
-        "rationale": "A control baseline lists required safeguards rather than estimating exploitation probability."
+        "rationale": "A control baseline measure tracks the set of minimum safeguards assigned to an information system."
       },
       {
         "id": "D",
         "text": "Recovery point measure",
-        "rationale": "A recovery point sets tolerable data loss rather than estimating exploitation probability."
+        "rationale": "A recovery point measure defines the maximum acceptable data loss window after a disruption."
       }
     ],
     "key": [
@@ -286,7 +286,7 @@
     "term_id": "T2.1-006",
     "point": "T2.1-006.dis",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "Which CVSS metric group captures intrinsic qualities of a flaw that remain constant over time and across user environments?",
     "enemies": [
@@ -300,22 +300,22 @@
       {
         "id": "A",
         "text": "Threat metric group",
-        "rationale": "The Threat group reflects exploit activity that changes over time."
+        "rationale": "The Threat metric group captures dynamic exploit maturity factors that change over time."
       },
       {
         "id": "B",
         "text": "Environmental metric group",
-        "rationale": "The Environmental group reflects conditions unique to a specific user environment."
+        "rationale": "The Environmental metric group tailors severity scores to organization-specific deployment contexts."
       },
       {
         "id": "C",
-        "text": "Base metric group",
-        "rationale": "This group represents the intrinsic qualities of a vulnerability that stay constant over time and across environments."
+        "text": "Base foundational metric group",
+        "rationale": "Under FIRST CVSS v4.0, the Base metric group represents the intrinsic qualities of a vulnerability that are constant over time and across user environments. It forms the foundational severity score before threat or environmental adjustments are applied."
       },
       {
         "id": "D",
         "text": "Supplemental metric group",
-        "rationale": "The Supplemental group supplies extra context rather than defining the constant core severity."
+        "rationale": "The Supplemental metric group provides optional contextual attributes that do not alter the numerical score."
       }
     ],
     "key": [
@@ -403,23 +403,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "The average engineering labor cost required to patch a software defect",
-        "rationale": "Labor cost estimation is an operational budgeting task rather than an exploitation probability."
+        "text": "The average engineering labor cost to patch a software defect",
+        "rationale": "Engineering labor cost estimates remediation effort and is not produced by EPSS."
       },
       {
         "id": "B",
-        "text": "The probability of wild exploitation within the next 30 days",
-        "rationale": "EPSS estimates the likelihood that a published CVE will see wild exploitation within 30 days."
+        "text": "The estimated probability of exploitation in the wild within the next 30 days",
+        "rationale": "The Exploit Prediction Scoring System (EPSS) outputs a probability estimate that a specific CVE will be exploited in the wild within the next 30 days. Defenders combine EPSS with CVSS severity to prioritize patching toward actively targeted flaws."
       },
       {
         "id": "C",
         "text": "The technical impact on confidentiality if an exploit succeeds",
-        "rationale": "Technical impact on confidentiality is measured by severity frameworks rather than exploitation probability."
+        "rationale": "Confidentiality impact is measured by CVSS impact metrics, not by EPSS probability scores."
       },
       {
         "id": "D",
         "text": "The number of days since a vendor first disclosed an advisory",
-        "rationale": "Advisory age is a static timestamp rather than a forward-looking exploitation forecast."
+        "rationale": "Advisory age tracks publication elapsed time without predicting upcoming exploitation likelihood."
       }
     ],
     "key": [
@@ -445,7 +445,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Which weakness occurs when software fails to verify that supplied values have the properties needed for safe and accurate processing?",
-    "enemies": [],
+    "enemies": [
+      "T20123"
+    ],
     "ref_label": "MITRE CWE-20 Improper Input Validation — Description",
     "answers": [
       {
@@ -492,22 +494,22 @@
       {
         "id": "A",
         "text": "Improper authentication",
-        "rationale": "Authentication flaws involve verifying identity claims rather than writing past buffer boundaries."
+        "rationale": "Improper authentication occurs when software fails to verify a claimed user identity."
       },
       {
         "id": "B",
         "text": "Deserialization of untrusted data",
-        "rationale": "Deserialization flaws involve reconstructing untrusted objects rather than writing outside buffer bounds."
+        "rationale": "Insecure deserialization occurs when an application reconstructs untrusted serialized objects without validation."
       },
       {
         "id": "C",
         "text": "Missing authorization",
-        "rationale": "Authorization flaws omit access checks rather than corrupting adjacent memory."
+        "rationale": "Missing authorization occurs when an application skips access-control checks before performing a privileged action."
       },
       {
         "id": "D",
-        "text": "Out-of-bounds write",
-        "rationale": "Writing before the start or past the end of an allocated buffer defines CWE-787."
+        "text": "Out-of-bounds write exceeding allocated space",
+        "rationale": "MITRE CWE-787 defines an out-of-bounds write as writing data past the end, or before the beginning, of the intended buffer. This memory-safety flaw frequently leads to data corruption, crashes, or arbitrary code execution."
       }
     ],
     "key": [
@@ -568,7 +570,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Which weakness occurs when an application omits a permission check before allowing an actor to reach a resource or perform an action?",
-    "enemies": [],
+    "enemies": [
+      "T20124"
+    ],
     "ref_label": "MITRE CWE-862 Missing Authorization — Description",
     "answers": [
       {
@@ -659,22 +663,22 @@
       {
         "id": "A",
         "text": "Improper authentication",
-        "rationale": "Authentication weaknesses concern identity proof rather than dangling memory pointers."
+        "rationale": "Improper authentication fails to validate whether an actor genuinely holds the claimed identity."
       },
       {
         "id": "B",
         "text": "Out-of-bounds write",
-        "rationale": "Writing past buffer limits differs from reusing a pointer to already released memory."
+        "rationale": "An out-of-bounds write stores data beyond the allocated boundaries of a memory buffer."
       },
       {
         "id": "C",
         "text": "Improper input validation",
-        "rationale": "Input validation checks incoming values rather than managing deallocated heap pointers."
+        "rationale": "Improper input validation fails to check external inputs before they affect program control or data flow."
       },
       {
         "id": "D",
-        "text": "Use after free",
-        "rationale": "Reusing or referencing memory after it has been freed defines CWE-416."
+        "text": "Use after free of deallocated heap blocks",
+        "rationale": "MITRE CWE-416 defines use after free as referencing or reusing memory after it has been freed. Attackers can exploit dangling pointers to corrupt heap structures or hijack execution flow."
       }
     ],
     "key": [
@@ -784,7 +788,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Which category of threat actor primarily targets computer systems for monetary gain?",
-    "enemies": [],
+    "enemies": [
+      "T20116"
+    ],
     "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, criminal groups",
     "answers": [
       {
@@ -831,22 +837,22 @@
       {
         "id": "A",
         "text": "Industrial spies",
-        "rationale": "Industrial spies focus on stealing trade secrets rather than incapacitating national infrastructure."
+        "rationale": "Industrial spies focus on clandestine theft of commercial intellectual property for competitive gain."
       },
       {
         "id": "B",
-        "text": "Terrorists",
-        "rationale": "NIST SP 800-12 Revision 1 defines this category by its aim to destroy or incapacitate critical infrastructure to threaten national security."
+        "text": "Terrorist adversaries and cells",
+        "rationale": "NIST SP 800-12 Revision 1 describes terrorists as adversaries who seek to destroy, incapacitate, or exploit critical infrastructures to threaten national security or cause mass casualties. Their operations prioritize maximum disruption and coercion over routine financial theft."
       },
       {
         "id": "C",
         "text": "Script downloaders",
-        "rationale": "Unskilled attackers running downloaded scripts generally lack the mission and capability to threaten national security."
+        "rationale": "Script downloaders are low-skill opportunists who run publicly available attack tools for curiosity or notoriety."
       },
       {
         "id": "D",
         "text": "Negligent staff",
-        "rationale": "Negligent staff cause unintentional errors rather than purposeful attacks on national infrastructure."
+        "rationale": "Negligent staff cause accidental security incidents through human error without hostile intent."
       }
     ],
     "key": [
@@ -956,29 +962,30 @@
     "setting": "neutral",
     "stem": "Which term describes an entity within the security perimeter that holds authorized access to system resources yet misuses them in an unapproved way?",
     "enemies": [
-      "L20026"
+      "L20026",
+      "T20117"
     ],
     "ref_label": "CSRC Glossary, insider — Definition (source RFC 4949, SP 800-82 Rev. 3)",
     "answers": [
       {
         "id": "A",
-        "text": "Insider entity",
-        "rationale": "This term denotes an authorized entity within the security perimeter that uses resources in an unapproved manner."
+        "text": "Internal insider entity",
+        "rationale": "The NIST CSRC Glossary defines an insider as an entity inside the security perimeter that is authorized to access system resources. Because insiders hold legitimate credentials, their misuse can bypass perimeter defenses."
       },
       {
         "id": "B",
         "text": "Botmaster entity",
-        "rationale": "A botmaster commands compromised external hosts rather than holding authorized internal access."
+        "rationale": "A botmaster is an external operator who commands a network of compromised hosts remotely."
       },
       {
         "id": "C",
         "text": "Hacktivist entity",
-        "rationale": "A hacktivist is defined by ideological protest rather than authorized perimeter access."
+        "rationale": "A hacktivist is an external actor who conducts intrusions or disruptions for ideological causes."
       },
       {
         "id": "D",
         "text": "Access broker entity",
-        "rationale": "An access broker trades stolen credentials rather than being defined as an authorized internal entity."
+        "rationale": "An initial access broker sells unauthorized network footholds on underground markets."
       }
     ],
     "key": [
@@ -1080,7 +1087,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Which threat actor uses cyber tools as part of state-directed information gathering and espionage operations?",
-    "enemies": [],
+    "enemies": [
+      "T20118"
+    ],
     "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, foreign intelligence services",
     "answers": [
       {
@@ -1131,23 +1140,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Financial gain",
-        "rationale": "NIST SP 800-12 Revision 1 names this motive as a chief driver of system fraud and theft."
+        "text": "Direct financial gain",
+        "rationale": "NIST SP 800-12 Revision 1 identifies financial gain as one of the chief motivators behind cyber fraud and theft. Criminal syndicates monetize stolen credentials, payment data, and ransomware extortion directly."
       },
       {
         "id": "B",
         "text": "Political ideology",
-        "rationale": "Political ideology typically drives hacktivism or state conflict rather than routine system fraud and theft."
+        "rationale": "Political ideology drives hacktivist campaigns aimed at public protest or policy influence."
       },
       {
         "id": "C",
         "text": "Service disruption",
-        "rationale": "Service disruption aims to degrade availability rather than serving as the chief motive behind fraud and theft."
+        "rationale": "Service disruption focuses on degrading availability to harm operations or create public chaos."
       },
       {
         "id": "D",
         "text": "Military dominance",
-        "rationale": "Military dominance reflects state warfare objectives rather than the primary driver of system fraud and theft."
+        "rationale": "Military dominance is a geopolitical objective pursued by state defense and intelligence organizations."
       }
     ],
     "key": [
@@ -1168,7 +1177,8 @@
     "setting": "neutral",
     "stem": "Which threat activity covertly seeks to acquire a target's intellectual property and proprietary business know-how?",
     "enemies": [
-      "L30124"
+      "L30124",
+      "T20119"
     ],
     "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, industrial spies",
     "answers": [
@@ -1210,7 +1220,7 @@
     "term_id": "T2.2-012",
     "point": "T2.2-012.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "According to NIST SP 800-12 Revision 1, what informal social reward motivates some individual attackers to break into networks?",
     "enemies": [],
@@ -1219,22 +1229,22 @@
       {
         "id": "A",
         "text": "Espionage for foreign intelligence agencies",
-        "rationale": "State espionage is a formal geopolitical mission rather than an informal individual reward."
+        "rationale": "State espionage is a formal geopolitical intelligence mission carried out by government actors."
       },
       {
         "id": "B",
         "text": "Sabotage of rival industrial production lines",
-        "rationale": "Industrial sabotage targets operational disruption rather than personal peer recognition."
+        "rationale": "Industrial sabotage targets operational disruption to damage a commercial competitor."
       },
       {
         "id": "C",
-        "text": "Thrill, challenge, or bragging rights",
-        "rationale": "NIST SP 800-12 Revision 1 notes that some attackers intrude for thrill, challenge, or bragging rights in their community."
+        "text": "Personal thrill, technical challenge, or bragging rights",
+        "rationale": "NIST SP 800-12 Revision 1 notes that some attackers break into networks for the thrill and challenge or for bragging rights within their peer community. These informal social rewards distinguish hobbyist or thrill-seeking intruders from financially or state-motivated adversaries."
       },
       {
         "id": "D",
         "text": "Extortion of corporate financial reserves",
-        "rationale": "Extortion seeks monetary ransom rather than an informal social reward."
+        "rationale": "Extortion coerces monetary ransom payments through ransomware or data-leak threats."
       }
     ],
     "key": [
@@ -1346,7 +1356,9 @@
     "level": 2,
     "setting": "neutral",
     "stem": "In the NIST SP 800-30 Revision 1 adversary capability scale, which rating describes an adversary with limited resources, expertise, and opportunities to support a successful attack?",
-    "enemies": [],
+    "enemies": [
+      "T20121"
+    ],
     "ref_label": "SP 800-30 Rev. 1 Guide for Conducting Risk Assessments — Appendix D, Table D-3 Characteristics of adversary capability",
     "answers": [
       {
@@ -1387,7 +1399,9 @@
     "level": 2,
     "setting": "neutral",
     "stem": "In NIST SP 800-30 Revision 1, which capability profile describes a very sophisticated, well-resourced adversary able to sustain multiple continuous and coordinated attacks?",
-    "enemies": [],
+    "enemies": [
+      "T20122"
+    ],
     "ref_label": "SP 800-30 Rev. 1 Guide for Conducting Risk Assessments — Appendix D, Table D-3 Characteristics of adversary capability",
     "answers": [
       {
@@ -1476,23 +1490,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Data poisoning",
-        "rationale": "NIST AI 100-2 E2025 characterizes this attack by adversary control over inserting or modifying training samples."
+        "text": "Data poisoning of model inputs",
+        "rationale": "NIST AI 100-2 E2025 defines data poisoning as a training-time attack where an adversary controls a subset of training samples by inserting or modifying them. Poisoned samples degrade model accuracy or implant targeted backdoors."
       },
       {
         "id": "B",
         "text": "Session fixation",
-        "rationale": "Session fixation manipulates web session identifiers rather than machine learning training samples."
+        "rationale": "Session fixation forces a web user's browser to adopt an attacker-chosen session identifier."
       },
       {
         "id": "C",
         "text": "Membership inference",
-        "rationale": "Membership inference queries a model to learn whether a record was trained on rather than modifying samples."
+        "rationale": "Membership inference queries a deployed model to determine whether a specific record appeared in its training set."
       },
       {
         "id": "D",
         "text": "Output filtering",
-        "rationale": "Output filtering is a defensive guardrail rather than an attack on training samples."
+        "rationale": "Output filtering is a defensive guardrail that screens model responses for disallowed content."
       }
     ],
     "key": [
@@ -1516,29 +1530,30 @@
     "setting": "neutral",
     "stem": "When during the machine learning lifecycle do poisoning attacks take place according to NIST AI 100-2 E2025?",
     "enemies": [
-      "L20041"
+      "L20041",
+      "T20132"
     ],
     "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Section 2.1.1 Stages of learning, training-time attacks",
     "answers": [
       {
         "id": "A",
         "text": "The ML inference and deployment stage",
-        "rationale": "Inference-stage attacks manipulate predictions after training rather than poisoning the training process."
+        "rationale": "Inference-stage attacks manipulate live model predictions after training has already finished."
       },
       {
         "id": "B",
-        "text": "The ML training stage",
-        "rationale": "NIST AI 100-2 E2025 classifies poisoning as attacks that occur during this stage of the lifecycle."
+        "text": "The ML model training and dataset ingestion stage",
+        "rationale": "NIST AI 100-2 E2025 classifies poisoning as an attack taking place during the machine learning training stage. Corrupting datasets or training algorithms before deployment embeds persistent flaws into the resulting model."
       },
       {
         "id": "C",
         "text": "The model monitoring and auditing stage",
-        "rationale": "Monitoring and auditing evaluate deployed behavior rather than serving as the stage where poisoning occurs."
+        "rationale": "Monitoring and auditing evaluate deployed model drift and compliance in production."
       },
       {
         "id": "D",
         "text": "The model retirement and decommissioning stage",
-        "rationale": "Retirement occurs at end of life rather than when training data or algorithms are poisoned."
+        "rationale": "Retirement occurs at end of life when a model and its artifacts are archived or removed."
       }
     ],
     "key": [
@@ -1771,7 +1786,7 @@
     "term_id": "T2.6-006",
     "point": "T2.6-006.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
     "stem": "In NIST AI 100-1, which trustworthiness characteristic refers to a representation of the mechanisms underlying an AI system?",
     "enemies": [
@@ -1782,22 +1797,22 @@
       {
         "id": "A",
         "text": "Accountability and transparency",
-        "rationale": "Transparency documents what happened in a system rather than representing its underlying mechanisms."
+        "rationale": "Accountability and transparency establish governance ownership and clear documentation of AI lifecycle decisions."
       },
       {
         "id": "B",
         "text": "Privacy-enhanced",
-        "rationale": "Privacy-enhanced norms safeguard human autonomy and data rather than representing underlying model mechanisms."
+        "rationale": "Privacy-enhanced design safeguards human autonomy, identity, and personal data throughout AI operations."
       },
       {
         "id": "C",
         "text": "Fairness with harmful bias managed",
-        "rationale": "Fairness addresses equity and harmful bias management rather than representing internal AI mechanisms."
+        "rationale": "Fairness addresses equity and mitigates harmful statistical or systemic bias across affected groups."
       },
       {
         "id": "D",
-        "text": "Explainability",
-        "rationale": "NIST AI 100-1 defines this property as a representation of the mechanisms underlying AI systems."
+        "text": "Explainability of internal logic and behavior",
+        "rationale": "NIST AI 100-1 Section 3.5 defines explainability as a representation of the mechanisms underlying an AI system's operation. Clear explanations help operators and stakeholders understand how inputs drive model outputs."
       }
     ],
     "key": [
@@ -1948,12 +1963,12 @@
       {
         "id": "B",
         "text": "Data privacy leakage",
-        "rationale": "The assistant invented a nonexistent policy rather than leaking private training records."
+        "rationale": "Data privacy leakage exposes confidential training records or sensitive user inputs, which does not occur in this transcript."
       },
       {
         "id": "C",
         "text": "Confabulation",
-        "rationale": "Confidently presenting erroneous content and contradicting earlier statements in the same context matches NIST AI 600-1."
+        "rationale": "NIST AI 600-1 Section 5.2.2 defines confabulation as generating erroneous or false content that misleads users and contradicting previously generated statements in the same context. The assistant invents nonexistent Policy SEC-404 and reverses its own retention figure on the next turn."
       },
       {
         "id": "D",
@@ -1989,22 +2004,22 @@
       {
         "id": "A",
         "text": "Data poisoning",
-        "rationale": "Data poisoning alters training samples rather than bypassing output refusal behavior at prompt time."
+        "rationale": "Data poisoning corrupts training datasets before model deployment."
       },
       {
         "id": "B",
         "text": "Explainability",
-        "rationale": "Explainability is a trustworthiness property rather than a prompting attack."
+        "rationale": "Explainability is a trustworthiness characteristic describing how an AI system operates."
       },
       {
         "id": "C",
         "text": "Model pruning",
-        "rationale": "Model pruning compresses neural weights rather than circumventing output restrictions."
+        "rationale": "Model pruning removes redundant neural network weights to reduce size and latency."
       },
       {
         "id": "D",
-        "text": "Jailbreak",
-        "rationale": "NIST AI 100-2 E2025 defines this direct prompting attack as circumventing output restrictions such as refusal behavior."
+        "text": "Prompt jailbreak technique",
+        "rationale": "NIST AI 100-2 E2025 defines a jailbreak as a direct prompting attack designed to circumvent restrictions placed on a model's outputs, such as bypassing refusal behavior. Crafted prompts coerce the language model into generating restricted or unsafe content."
       }
     ],
     "key": [
@@ -2068,7 +2083,8 @@
     "setting": "neutral",
     "stem": "When during the machine learning lifecycle does an adversary modify testing samples to create adversarial examples?",
     "enemies": [
-      "L20055"
+      "L20055",
+      "T20131"
     ],
     "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Section 2.1.1 Stages of learning, deployment-time attacks",
     "answers": [
@@ -2110,7 +2126,7 @@
     "term_id": "T2.6-010",
     "point": "T2.6-010.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "In NIST AI 100-2 E2025, which attacker objective aims to learn sensitive details about either the training dataset or the machine learning model itself?",
     "enemies": [
@@ -2121,22 +2137,22 @@
       {
         "id": "A",
         "text": "Availability disruption",
-        "rationale": "Availability disruption degrades service uptime rather than learning details about training data or model internals."
+        "rationale": "Availability disruption degrades model uptime or responsiveness through resource abuse."
       },
       {
         "id": "B",
         "text": "Integrity tampering",
-        "rationale": "Integrity tampering alters predictions or weights rather than extracting confidential training or model details."
+        "rationale": "Integrity tampering alters model predictions, weights, or outputs to produce incorrect results."
       },
       {
         "id": "C",
         "text": "Resource exhaustion",
-        "rationale": "Resource exhaustion consumes compute capacity rather than revealing private training data or model details."
+        "rationale": "Resource exhaustion consumes excessive compute or memory capacity to slow or crash inference."
       },
       {
         "id": "D",
-        "text": "Privacy compromise",
-        "rationale": "NIST AI 100-2 E2025 defines this goal as learning information about the training data or the ML model."
+        "text": "Confidentiality and privacy compromise",
+        "rationale": "NIST AI 100-2 E2025 defines privacy compromise as an attacker objective aimed at learning sensitive information about the training data or the machine learning model itself. Techniques such as membership inference and model extraction directly pursue this goal."
       }
     ],
     "key": [
@@ -2257,22 +2273,22 @@
       {
         "id": "A",
         "text": "Degraded classification accuracy during offline batch retraining",
-        "rationale": "Degrading offline retraining accuracy reflects data poisoning rather than runtime agent hijacking."
+        "rationale": "Degrading offline retraining accuracy is an effect of training-time data poisoning."
       },
       {
         "id": "B",
-        "text": "Arbitrary code execution or environment data exfiltration",
-        "rationale": "NIST AI 100-2 E2025 warns that hijacked AI agents can execute arbitrary code or exfiltrate environment data."
+        "text": "Arbitrary code execution or unauthorized environment data exfiltration",
+        "rationale": "NIST AI 100-2 E2025 Section 3.5 warns that hijacking a tool-using AI agent can lead to arbitrary code execution or exfiltration of environment data. Because agents invoke external APIs, shells, and filesystems, hijacked prompts translate directly into system-level compromise."
       },
       {
         "id": "C",
         "text": "Exhaustion of network switch MAC address tables on the local VLAN",
-        "rationale": "MAC table exhaustion is a layer-2 switching flood rather than a consequence of hijacking a tool-using agent."
+        "rationale": "MAC table exhaustion is a Layer 2 switching flood unrelated to AI agent tool invocation."
       },
       {
         "id": "D",
         "text": "Expiration of mutual TLS client certificates on the API gateway",
-        "rationale": "Certificate expiration is a lifecycle management issue rather than an outcome of agent hijacking."
+        "rationale": "Certificate expiration is a PKI lifecycle maintenance issue unaffected by agent prompt hijacking."
       }
     ],
     "key": [
@@ -2907,7 +2923,8 @@
     "setting": "neutral",
     "stem": "Which client-side software add-on do adversaries frequently abuse to maintain persistent access inside a victim web client?",
     "enemies": [
-      "L20078"
+      "L20078",
+      "T20126"
     ],
     "ref_label": "ATT&CK T1176.001 Software Extensions: Browser Extensions — Technique description",
     "answers": [
@@ -3135,7 +3152,8 @@
     "setting": "neutral",
     "stem": "According to MITRE ATT&CK, what capability does an adversary gain after stealing an active session cookie from a victim workstation?",
     "enemies": [
-      "L20081"
+      "L20081",
+      "T20113"
     ],
     "ref_label": "ATT&CK T1539 Steal Web Session Cookie — Technique description",
     "answers": [
@@ -3992,7 +4010,9 @@
     "level": 2,
     "setting": "neutral",
     "stem": "Why does compromising a managed service provider frequently give an adversary wide reach into customer environments?",
-    "enemies": [],
+    "enemies": [
+      "T20134"
+    ],
     "ref_label": "ATT&CK T1199 Trusted Relationship — Technique description",
     "answers": [
       {
@@ -4036,7 +4056,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Which attack tampers with a software package, hardware component, or distribution mechanism before the final customer receives it?",
-    "enemies": [],
+    "enemies": [
+      "T20125"
+    ],
     "ref_label": "ATT&CK T1195 Supply Chain Compromise — Technique description",
     "answers": [
       {
@@ -4210,7 +4232,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "A data center enforces physical visitor controls for all non-employees entering restricted areas. Match each observed situation to whether it satisfies or violates visitor escort and activity control.",
+    "stem": "A data center enforces NIST SP 800-53 PE-3(d) physical visitor controls for all non-employees entering restricted areas. Match each observed situation to the audit finding and required action.",
     "enemies": [
       "T20025"
     ],
@@ -4236,31 +4258,40 @@
     "right": [
       {
         "id": "A",
-        "text": "Satisfies control"
+        "text": "Violation — unescorted entry from reception"
       },
       {
         "id": "B",
-        "text": "Violates control"
+        "text": "Violation — escort abandoned visitor in restricted area"
+      },
+      {
+        "id": "C",
+        "text": "Compliant — continuous escort maintained"
+      },
+      {
+        "id": "D",
+        "text": "Compliant — visitor activity monitored and logged"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
-      "1": "A",
-      "2": "B",
-      "3": "A",
+      "1": "C",
+      "2": "A",
+      "3": "D",
       "4": "B"
     },
     "rationales": {
-      "1": "Continuous accompaniment during maintenance directly enforces the requirement to escort visitors.",
-      "2": "Sending a guest unescorted into a restricted zone fails to control visitor movement and activity.",
-      "3": "Direct supervision and logging of actions in a restricted room fulfills visitor oversight.",
-      "4": "Leaving a non-employee unattended in an operations area breaks continuous escort requirements."
+      "1": "Having a technician remain beside the hardware vendor throughout the drive replacement fulfills continuous escort supervision. Under NIST SP 800-53 PE-3(d), maintaining an active escort prevents unauthorized physical access to surrounding racks.",
+      "2": "Handing a guest badge to a contractor and pointing toward the server room leaves the visitor unescorted inside a restricted space. NIST SP 800-53 PE-3(d) requires organizations to escort visitors and control their activity at all times.",
+      "3": "Monitoring an auditor inside the wiring closet and logging every cabinet opened satisfies both escorting and activity-control requirements. Recording physical interactions provides an auditable trail under PE-3(d).",
+      "4": "Leaving a visiting consultant alone in the operations center during a lunch break breaks continuous escort custody. Under PE-3(d), a relief escort must assume responsibility before the original host departs."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "NIST SP 800-53",
       "Physical",
-      "Visitor"
+      "Audit"
     ]
   },
   {
@@ -4405,7 +4436,7 @@
     "format": "match",
     "level": 3,
     "setting": "rush",
-    "stem": "An airman audits physical output device protections across a headquarters building. Match each office setup to whether it protects or exposes device output.",
+    "stem": "An airman audits physical output device protections across a headquarters building under NIST SP 800-53 PE-5. Match each office setup to its physical output-control assessment.",
     "enemies": [
       "T20028"
     ],
@@ -4431,30 +4462,38 @@
     "right": [
       {
         "id": "A",
-        "text": "Protects output"
+        "text": "Protected — visual display shielded from corridor view"
       },
       {
         "id": "B",
-        "text": "Exposes output"
+        "text": "Protected — physical room access restricted"
+      },
+      {
+        "id": "C",
+        "text": "Exposed — unshielded screen visible to waiting visitors"
+      },
+      {
+        "id": "D",
+        "text": "Exposed — unattended hardcopy output in public area"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
-      "1": "A",
-      "2": "B",
+      "1": "B",
+      "2": "D",
       "3": "A",
-      "4": "B"
+      "4": "C"
     },
     "rationales": {
-      "1": "Placing the printer in a secured room with card-reader access restricts physical output to authorized staff.",
-      "2": "Leaving printed records in an unmonitored open hallway allows unauthorized individuals to collect them.",
-      "3": "Installing privacy screen filters prevents passersby from reading displayed information on monitors.",
-      "4": "Displaying sensitive scans in view of public visitors fails to restrict unauthorized observation."
+      "1": "Placing a payroll printer inside a badge-locked finance room restricts physical access to printed output to authorized staff. This directly satisfies NIST SP 800-53 PE-5 access control for output devices.",
+      "2": "Printing confidential memos into an open hallway tray allows unauthorized passersby to retrieve sensitive hardcopies. Under PE-5, shared printers handling sensitive data require restricted locations or authenticated badge release.",
+      "3": "Fitting privacy screen filters on monitors facing a glass corridor blocks shoulder surfing by unauthorized observers. Visual shielding is a recognized PE-5 safeguard for display output devices.",
+      "4": "Positioning a lobby scanner screen toward a visitor waiting area exposes scanned identity documents to unauthorized onlookers. Under PE-5, display output must be oriented away from public areas or fitted with privacy shields."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Physical",
+      "NIST SP 800-53",
       "Device"
     ]
   },
@@ -4512,7 +4551,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "A facilities manager reviews four staffing and physical-security events involving server-room locks. Match each event to whether facility keys or lock combinations must be changed.",
+    "stem": "A facilities manager reviews four staffing and physical-security events involving server-room locks under NIST SP 800-53 PE-3(g). Match each event to the required lock-management determination.",
     "enemies": [
       "T20029"
     ],
@@ -4538,30 +4577,38 @@
     "right": [
       {
         "id": "A",
-        "text": "Change required"
+        "text": "No change required — no key or combination held"
       },
       {
         "id": "B",
-        "text": "No change required"
+        "text": "Rekey — lost physical key trigger"
+      },
+      {
+        "id": "C",
+        "text": "Change combination — compromised code trigger"
+      },
+      {
+        "id": "D",
+        "text": "Rekey — personnel termination trigger"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
-      "1": "A",
-      "2": "A",
-      "3": "A",
-      "4": "B"
+      "1": "D",
+      "2": "B",
+      "3": "C",
+      "4": "A"
     },
     "rationales": {
-      "1": "Terminating an individual who possessed physical keys triggers an immediate rekeying or combination update.",
-      "2": "Losing a physical key compromises lock integrity and necessitates rekeying the affected vault.",
-      "3": "Exposing a lock combination publicly compromises it and mandates resetting the access code.",
-      "4": "Relocating a desk for someone who held no keys or combinations creates no lock compromise."
+      "1": "When an individual possessing a physical server-room key is terminated, NIST SP 800-53 PE-3(g) mandates changing the lock or key. Rekeying eliminates the risk that a duplicate key could be used for unauthorized reentry.",
+      "2": "Losing a brass key ring for the tape vault directly triggers the lost-key rekeying clause of NIST SP 800-53 PE-3(g). Immediate lock replacement prevents anyone who finds the missing keys from accessing archived media.",
+      "3": "Writing a wiring-closet keypad combination on a public whiteboard compromises the secret code. Under PE-3(g), compromised combinations must be rotated immediately to restore access control.",
+      "4": "Reassigning an open-office desk for an employee who held no physical keys or lock combinations does not affect restricted-area locks. None of the PE-3(g) change triggers apply to this routine seating move."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Physical",
+      "NIST SP 800-53",
       "Reviews",
       "Server"
     ]
@@ -6641,7 +6688,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "An auditor classifies four existing uses of SHA-1 under NIST SP 800-131A Rev. 2 Table 8. Match each operational use case on the left to its permitted compliance status on the right.",
+    "stem": "An auditor reviews four operational SHA-1 deployments against NIST SP 800-131A Rev. 2 Table 8. Match each operational use case on the left to its compliance disposition on the right.",
     "enemies": [
       "L20172",
       "T20106"
@@ -6649,51 +6696,60 @@
     "ref_label": "NIST SP 800-131A Rev. 2 — Section 9 Hash Functions, Table 8",
     "left": [
       {
-        "id": "L1",
+        "id": "1",
         "text": "Verifying an archived 2016 code-signing signature"
       },
       {
-        "id": "L2",
-        "text": "Computing a non-signature hash for a message authentication code (HMAC)"
+        "id": "2",
+        "text": "Computing a keyed message authentication code (HMAC-SHA1)"
       },
       {
-        "id": "L3",
-        "text": "Verifying a historical signed PDF contract from 2014"
+        "id": "3",
+        "text": "Generating new digital signatures for a software release"
       },
       {
-        "id": "L4",
-        "text": "Deriving key material in a non-signature key derivation function"
+        "id": "4",
+        "text": "Deriving session keys in a non-signature key derivation function"
       }
     ],
     "right": [
       {
-        "id": "R1",
-        "text": "Legacy use"
+        "id": "A",
+        "text": "Acceptable — non-signature HMAC integrity check"
       },
       {
-        "id": "R2",
-        "text": "Acceptable"
+        "id": "B",
+        "text": "Disallowed — new digital signature generation"
+      },
+      {
+        "id": "C",
+        "text": "Acceptable — non-signature key derivation application"
+      },
+      {
+        "id": "D",
+        "text": "Legacy use — archived digital signature verification"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
-      "L1": "R1",
-      "L2": "R2",
-      "L3": "R1",
-      "L4": "R2"
+      "1": "D",
+      "2": "A",
+      "3": "B",
+      "4": "C"
     },
     "rationales": {
-      "L1": "Checking an existing digital signature with SHA-1 falls under legacy verification status.",
-      "L2": "Using SHA-1 in non-digital-signature applications such as HMAC remains permitted by NIST.",
-      "L3": "Validating a previously created digital signature is classified for legacy verification only.",
-      "L4": "Non-signature applications like key derivation remain permitted under NIST Table 8."
+      "1": "Verifying an archived 2016 signature is classified as Legacy use under NIST SP 800-131A Revision 2 Table 8. Organizations may verify historical signatures with risk awareness while refraining from generating new SHA-1 signatures.",
+      "2": "HMAC-SHA1 does not rely on SHA-1 collision resistance in the same way digital signatures do. Table 8 therefore classifies non-digital-signature applications such as HMAC as Acceptable.",
+      "3": "Generating new digital signatures with SHA-1 is disallowed because practical collision attacks undermine signature integrity. New signing workflows must use SHA-2 or SHA-3 family hash functions.",
+      "4": "Key derivation functions are non-digital-signature applications permitted under NIST SP 800-131A Revision 2 Table 8. SHA-1 remains classified as Acceptable for these non-signature cryptographic constructions."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
       "SHA-1",
       "Operational",
-      "Compliance"
+      "Compliance",
+      "Reviews"
     ]
   },
   {
@@ -6893,7 +6949,9 @@
     "level": 2,
     "setting": "neutral",
     "stem": "A hardening policy follows RFC 8996 to disable retired transport protocols on web gateways. Which TWO protocol versions are formally deprecated by that RFC?",
-    "enemies": [],
+    "enemies": [
+      "T20128"
+    ],
     "ref_label": "RFC 8996 Deprecating TLS 1.0 and TLS 1.1 — Abstract; Section 4 Do Not Use TLS 1.0",
     "answers": [
       {
@@ -7210,7 +7268,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "An engineer audits four wireless access-point profiles against Wi-Fi Alliance WPA3 requirements. Match each profile setting on the left to its compliance status on the right.",
+    "stem": "An engineer audits four wireless access-point profiles against Wi-Fi Alliance WPA3 requirements. Match each profile configuration on the left to its specific compliance verdict on the right.",
     "enemies": [
       "L10074",
       "L20317",
@@ -7219,44 +7277,52 @@
     "ref_label": "Wi-Fi security page — WPA3",
     "left": [
       {
-        "id": "L1",
-        "text": "Protected Management Frames (PMF) set to Required"
+        "id": "1",
+        "text": "Outdated legacy protocols disallowed; Protected Management Frames (PMF) set to Required"
       },
       {
-        "id": "L2",
-        "text": "Legacy WEP and TKIP fallback permitted for older scanners"
+        "id": "2",
+        "text": "Legacy WEP and TKIP fallback permitted; Protected Management Frames (PMF) set to Required"
       },
       {
-        "id": "L3",
-        "text": "Outdated legacy wireless protocols explicitly disallowed"
+        "id": "3",
+        "text": "Outdated legacy protocols disallowed; Protected Management Frames (PMF) set to Disabled"
       },
       {
-        "id": "L4",
-        "text": "Protected Management Frames (PMF) set to Disabled"
+        "id": "4",
+        "text": "Legacy TKIP fallback permitted; Protected Management Frames (PMF) set to Optional"
       }
     ],
     "right": [
       {
-        "id": "R1",
-        "text": "Meets WPA3 requirement"
+        "id": "A",
+        "text": "Non-compliant — PMF must be changed from disabled to required"
       },
       {
-        "id": "R2",
-        "text": "Violates WPA3 requirement"
+        "id": "B",
+        "text": "Non-compliant — fails both legacy-protocol and mandatory-PMF rules"
+      },
+      {
+        "id": "C",
+        "text": "Compliant — meets both WPA3 baseline mandates"
+      },
+      {
+        "id": "D",
+        "text": "Non-compliant — legacy protocol fallback must be removed"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
-      "L1": "R1",
-      "L2": "R2",
-      "L3": "R1",
-      "L4": "R2"
+      "1": "C",
+      "2": "D",
+      "3": "A",
+      "4": "B"
     },
     "rationales": {
-      "L1": "Mandating Protected Management Frames is an explicit requirement for this wireless standard.",
-      "L2": "Permitting legacy protocols conflicts with the rule to disallow outdated wireless modes.",
-      "L3": "Blocking outdated legacy protocols satisfies the modernization requirement of the standard.",
-      "L4": "Turning off Protected Management Frames leaves management traffic unprotected against specification rules."
+      "1": "Disallowing outdated legacy protocols while setting Protected Management Frames (PMF) to Required satisfies both core Wi-Fi Alliance WPA3 mandates. This profile prevents downgrade attacks and protects management frames from spoofing.",
+      "2": "Permitting WEP or TKIP fallback violates the WPA3 requirement to disallow outdated legacy protocols. Even with PMF required, allowing deprecated ciphers exposes the WLAN to legacy cryptographic weaknesses.",
+      "3": "Leaving Protected Management Frames disabled violates the WPA3 requirement to mandate PMF for all connections. Without mandatory PMF, wireless clients remain vulnerable to spoofed deauthentication and disassociation frames.",
+      "4": "Permitting TKIP fallback while marking PMF optional fails both mandatory WPA3 controls simultaneously. Both legacy cipher support and optional PMF settings must be remediated before WPA3 certification."
     },
     "hardness": null,
     "logit": null,
@@ -7631,7 +7697,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Under NIST SP 800-128, which term describes an incorrect or suboptimal setting of a system or component that may lead to vulnerabilities?",
-    "enemies": [],
+    "enemies": [
+      "T20111"
+    ],
     "ref_label": "NIST CSRC Glossary: misconfiguration (source NIST SP 800-128) — Glossary entry \"misconfiguration\"",
     "answers": [
       {
@@ -7804,7 +7872,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Under NIST SP 800-83, which malware class is a self-contained program that appears benign while hiding a malicious purpose?",
-    "enemies": [],
+    "enemies": [
+      "T20115"
+    ],
     "ref_label": "NIST SP 800-83 Rev. 1 — Section 2.1 Forms of Malware",
     "answers": [
       {
@@ -7887,7 +7957,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "During a campus-wide malware incident, analysts collect four forensic observations from affected hosts. Match each observation to the malware class whose propagation behavior it demonstrates.",
+    "stem": "During a campus-wide malware incident, analysts collect four forensic observations from affected hosts. Match each observation to the malware propagation mechanism it demonstrates.",
     "enemies": [
       "L20203",
       "T20051"
@@ -7914,25 +7984,33 @@
     "right": [
       {
         "id": "A",
-        "text": "Worm"
+        "text": "File-infecting virus altering legitimate host utility binaries"
       },
       {
         "id": "B",
-        "text": "Virus"
+        "text": "Autonomous worm scanning adjacent subnets without user action"
+      },
+      {
+        "id": "C",
+        "text": "Macro virus infecting local document templates on file open"
+      },
+      {
+        "id": "D",
+        "text": "Self-contained worm replicating over SMB without modifying OS files"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
-      "1": "A",
-      "2": "B",
-      "3": "A",
-      "4": "B"
+      "1": "B",
+      "2": "C",
+      "3": "D",
+      "4": "A"
     },
     "rationales": {
-      "1": "Autonomous network scanning and execution with no logged-in user demonstrates self-propagating standalone malware.",
-      "2": "Triggering on user file interaction and modifying local document templates demonstrates host-file infection.",
-      "3": "Replicating across SMB as a standalone executable without modifying existing binaries characterizes a self-contained network spreader.",
-      "4": "Altering legitimate utility hashes after user execution indicates code inserting copies of itself into existing host files."
+      "1": "Spawning an unknown binary at 03:00 that scans adjacent subnets with no logged-in users demonstrates autonomous worm propagation. Under NIST SP 800-83 Revision 1 Section 2.1, worms are self-contained and spread without requiring human execution.",
+      "2": "A macro that executes when an employee opens an emailed workbook and appends payload code to local templates is a document-borne virus. Unlike a worm, it requires user interaction and infects existing host files.",
+      "3": "A standalone executable replicating over TCP port 445 while leaving OS binaries unmodified exhibits classic self-contained worm behavior. NIST SP 800-83 Revision 1 distinguishes worms by self-contained replication without infecting existing files.",
+      "4": "Changed file-integrity hashes on three legitimate utilities after running a shared installer show file-infecting virus activity. Modifying existing executable files to embed malicious code is the defining trait of a file-infecting virus."
     },
     "hardness": null,
     "logit": null
@@ -8205,7 +8283,8 @@
     "setting": "neutral",
     "stem": "To evade disk-based scanners, an attacker keeps malicious payloads in structures other than standard files. Which category describes this approach?",
     "enemies": [
-      "L20214"
+      "L20214",
+      "T20138"
     ],
     "ref_label": "MITRE ATT&CK T1027.011 Obfuscated Files or Information: Fileless Storage — Technique description",
     "answers": [
@@ -8246,7 +8325,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "Review the Windows forensic triage summary in the exhibit. Match each finding ID to whether it represents non-volatile fileless storage or standard disk file storage.",
+    "stem": "Review the Windows forensic triage summary in the exhibit. Match each finding ID to the specific persistence storage mechanism it represents.",
     "enemies": [
       "L20213",
       "T20054"
@@ -8308,25 +8387,33 @@
     "right": [
       {
         "id": "A",
-        "text": "Non-volatile fileless storage"
+        "text": "Standard disk storage — NTFS executable file"
       },
       {
         "id": "B",
-        "text": "Standard disk file storage"
+        "text": "Fileless storage — Windows Registry key value"
+      },
+      {
+        "id": "C",
+        "text": "Fileless storage — Windows Event Log record"
+      },
+      {
+        "id": "D",
+        "text": "Fileless storage — WMI repository class property"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
-      "1": "A",
-      "2": "B",
-      "3": "A",
-      "4": "A"
+      "1": "B",
+      "2": "A",
+      "3": "D",
+      "4": "C"
     },
     "rationales": {
-      "1": "The Windows Registry is a common example of non-volatile storage outside normal files.",
-      "2": "A compiled executable saved directly on an NTFS directory is a conventional file on disk.",
-      "3": "The WMI repository is explicitly cited as a Windows location used to hide data without standalone files.",
-      "4": "Windows event logs can store encoded attacker data persistently outside ordinary executable files."
+      "1": "Artifact 1 stores an encoded payload inside an HKCU Registry key, which is a non-volatile fileless storage mechanism. MITRE ATT&CK T1027.011 explicitly identifies the Windows Registry as a common location for fileless payload storage.",
+      "2": "Artifact 2 is a compiled PE executable written directly to C:\\Users\\Public\\stage.exe on NTFS. Storing a standalone binary in a standard directory is conventional disk-backed storage.",
+      "3": "Artifact 3 hides payload data inside a root\\subscription WMI repository class property without dropping a standalone executable. MITRE ATT&CK T1027.011 cites the WMI repository as a primary Windows fileless storage location.",
+      "4": "Artifact 4 embeds payload content inside a custom Windows Event Log record to persist outside standard filesystem executables. Event logs are explicitly listed in T1027.011 as non-volatile fileless storage on Windows systems."
     },
     "hardness": null,
     "logit": null
@@ -8523,7 +8610,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "A network defender inspects packet captures and NetFlow records from a volumetric outage against 198.51.100.14. Match each telemetry finding to the attack mechanic it primarily demonstrates.",
+    "stem": "A network defender inspects packet captures and NetFlow records from a volumetric outage against 198.51.100.14. Match each telemetry finding to the specific DDoS attack mechanic it demonstrates.",
     "enemies": [
       "L20219",
       "T20056"
@@ -8544,35 +8631,44 @@
       },
       {
         "id": "4",
-        "text": "Packet captures show thousands of third-party SSDP responders sending packets to an edge router that never queried them"
+        "text": "Packet captures show thousands of compromised IoT cameras sending direct TCP SYN floods using their own real source IPs"
       }
     ],
     "right": [
       {
         "id": "A",
-        "text": "Amplification"
+        "text": "Volumetric bandwidth amplification (120x ingress flood multiplier)"
       },
       {
         "id": "B",
-        "text": "Reflection"
+        "text": "Spoofed-source reflection (unsolicited third-party server replies)"
+      },
+      {
+        "id": "C",
+        "text": "Per-packet payload amplification (small query, oversized response)"
+      },
+      {
+        "id": "D",
+        "text": "Direct botnet flood (no third-party reflector or amplification)"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
-      "1": "A",
+      "1": "C",
       "2": "B",
       "3": "A",
-      "4": "B"
+      "4": "D"
     },
     "rationales": {
-      "1": "A tiny query producing a response more than fifty times larger demonstrates traffic volume multiplication.",
-      "2": "Forging the victim's source IP so external NTP servers redirect replies to 198.51.100.14 demonstrates bounced traffic.",
-      "3": "Turning 40 Mbps of outbound requests into 4.8 Gbps of inbound volume demonstrates a high response-to-request ratio.",
-      "4": "Unqueried third-party SSDP responders forwarding replies to the edge router demonstrates intermediary redirection."
+      "1": "Turning a 68-byte DNS ANY query into a 3,800-byte UDP response yields a 55x per-packet size increase. CAPEC-490 defines amplification as generating a response far larger than the originating request.",
+      "2": "Forging the victim's source IP so external NTP servers send unsolicited replies to 198.51.100.14 is reflection. The third-party servers bounce traffic toward the spoofed address without the victim initiating any requests.",
+      "3": "Expanding 40 Mbps of Memcached stats requests into 4.8 Gbps of inbound flood traffic demonstrates a 120x volumetric amplification multiplier. Exposed UDP Memcached instances allow attackers to saturate perimeter bandwidth with minimal outbound effort.",
+      "4": "Compromised IoT cameras sending TCP SYN floods from their own real IP addresses constitute a direct botnet attack. Because no third-party intermediary bounces or expands the traffic, neither reflection nor amplification occurs."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "DDoS",
       "Packet captures",
       "NetFlow",
       "Network"
@@ -8845,7 +8941,9 @@
     "level": 2,
     "setting": "neutral",
     "stem": "An intruder plugs an unauthorized wireless device into a conference-room Ethernet jack and configures it to look like corporate Wi-Fi, creating a backdoor into the wired LAN. What has been deployed?",
-    "enemies": [],
+    "enemies": [
+      "T20137"
+    ],
     "ref_label": "NIST SP 800-153 — Section 3.1.1 Attack Monitoring",
     "answers": [
       {
@@ -9294,27 +9392,27 @@
     "enemies": [
       "L20326"
     ],
-    "ref_label": "NIST CSRC Glossary: man in the middle attack (source NIST SP 800-63-3) — Glossary entry",
+    "ref_label": "NIST CSRC Glossary: man in the middle attack (source NIST SP 1800-21B) — Glossary entry",
     "answers": [
       {
         "id": "A",
         "text": "Brute-force guessing",
-        "rationale": "Repeatedly trying passwords targets authentication endpoints rather than positioning between two parties."
+        "rationale": "Brute-force guessing systematically tests candidate credentials against an authentication endpoint."
       },
       {
         "id": "B",
         "text": "Supply-chain tampering",
-        "rationale": "Compromising vendor components occurs prior to deployment rather than intercepting live traffic between two hosts."
+        "rationale": "Supply-chain tampering compromises third-party hardware or software components prior to deployment."
       },
       {
         "id": "C",
         "text": "On-path attack",
-        "rationale": "Positioning between two communicating parties to intercept or alter data traveling between them defines this attack."
+        "rationale": "An on-path (man-in-the-middle) attack places an adversary between two communicating parties to intercept or alter data in transit. The NIST CSRC Glossary defines this positioning directly as sitting between communicating hosts to capture or modify traffic."
       },
       {
         "id": "D",
         "text": "Privilege escalation",
-        "rationale": "Gaining higher local permissions expands host access rather than mediating traffic between two parties."
+        "rationale": "Privilege escalation expands an attacker's permissions on a host beyond what was originally authorized."
       }
     ],
     "key": [
@@ -9334,7 +9432,9 @@
     "level": 2,
     "setting": "neutral",
     "stem": "Malware inside a segmented subnet exchanges command-and-control messages by encoding payloads inside name-resolution queries so the traffic blends in with normal lookups. Which technique is this?",
-    "enemies": [],
+    "enemies": [
+      "T20129"
+    ],
     "ref_label": "MITRE ATT&CK T1071.004 Application Layer Protocol: DNS — Technique description",
     "answers": [
       {
@@ -9646,7 +9746,8 @@
     "setting": "neutral",
     "stem": "Which targeted social engineering attack focuses specifically on senior executives and other individuals who hold access to high-value assets?",
     "enemies": [
-      "L20247"
+      "L20247",
+      "T20140"
     ],
     "ref_label": "NIST SP 800-83 Rev. 1 — Section 2.3",
     "answers": [
@@ -9738,7 +9839,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "Review the four inbound email campaigns captured by the secure mail gateway in the exhibit. Match each campaign to its attack classification.",
+    "stem": "Review the four inbound email campaigns captured by the secure mail gateway in the exhibit. Match each campaign to its exact targeting scope under MITRE ATT&CK T1566.",
     "enemies": [
       "L20065",
       "L20247",
@@ -9746,7 +9847,7 @@
     ],
     "exhibit": {
       "kind": "dashboard",
-      "alt": "Mail gateway dashboard listing four inbound campaigns: Campaign 1 sent 18,400 identical prize notices across unrelated external domains; Campaign 2 sent 3 tailored invoices to one finance director referencing an active vendor contract; Campaign 3 sent 45,000 generic shipping alerts to random addresses; Campaign 4 sent 6 customized regulatory notices exclusively to clinic billing managers in one regional healthcare group.",
+      "alt": "Mail gateway dashboard listing four inbound campaigns: Campaign 1 sent 18,400 identical prize notices across unrelated external domains; Campaign 2 sent 3 tailored invoices to one finance director referencing an active vendor contract; Campaign 3 sent 12 tailored IT SSO alerts exclusively to Acme Corp employees; Campaign 4 sent 6 customized regulatory notices exclusively to clinic billing managers in one regional healthcare group.",
       "scene": {
         "title": "Inbound Mail Gateway Campaign Telemetry",
         "panels": [
@@ -9760,7 +9861,7 @@
           },
           {
             "title": "Campaign 3",
-            "label": "45,000 generic parcel alerts to broad recipient list"
+            "label": "12 tailored IT SSO alerts sent exclusively to Acme Corp employees"
           },
           {
             "title": "Campaign 4",
@@ -9778,7 +9879,7 @@
           },
           {
             "label": "Campaign 3 Recipients",
-            "value": "45,000"
+            "value": "12"
           },
           {
             "label": "Campaign 4 Recipients",
@@ -9809,29 +9910,38 @@
     "right": [
       {
         "id": "A",
-        "text": "Spear phishing"
+        "text": "Spear phishing — targeted at a specific industry vertical"
       },
       {
         "id": "B",
-        "text": "Mass phishing"
+        "text": "Spear phishing — targeted at a specific company"
+      },
+      {
+        "id": "C",
+        "text": "Spear phishing — targeted at a specific individual"
+      },
+      {
+        "id": "D",
+        "text": "Mass phishing — untargeted bulk outreach across random domains"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
-      "1": "B",
-      "2": "A",
+      "1": "D",
+      "2": "C",
       "3": "B",
       "4": "A"
     },
     "rationales": {
-      "1": "Sending 18,400 identical prize notices across unrelated domains is broad, untargeted outreach.",
-      "2": "Tailoring three invoices to one finance director around an active contract targets a specific individual.",
-      "3": "Distributing 45,000 generic parcel alerts to random recipients lacks individual or sector tailoring.",
-      "4": "Crafting six compliance notices exclusively for clinic billing managers targets a specific industry group."
+      "1": "Campaign 1 broadcasts 18,400 identical prize notices to random unrelated domains without personalization. Broad, untargeted distribution distinguishes mass phishing from spear phishing.",
+      "2": "Campaign 2 sends three tailored invoices referencing an active vendor contract directly to one finance director. MITRE ATT&CK T1566 defines spear phishing as targeting a specific individual, company, or industry.",
+      "3": "Campaign 3 crafts 12 tailored IT single sign-on alerts exclusively for employees of Acme Corp. Restricting a customized lure to a single organization exemplifies company-targeted spear phishing under T1566.",
+      "4": "Campaign 4 sends six customized regulatory notices exclusively to clinic billing managers across a regional healthcare group. Tailoring content to a single sector exemplifies industry-targeted spear phishing under T1566."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "MITRE ATT&CK",
       "Email"
     ]
   },
@@ -9928,7 +10038,7 @@
           {
             "id": "evil",
             "label": "login-verify.example.net (Actual)",
-            "type": "attacker",
+            "type": "server",
             "x": 330,
             "y": 165
           }
@@ -9950,7 +10060,7 @@
             "from": "poster",
             "to": "evil",
             "label": "redirects to",
-            "style": "alert"
+            "style": "solid"
           }
         ]
       }
@@ -9960,22 +10070,22 @@
       {
         "id": "A",
         "text": "Evil twin access point",
-        "rationale": "The diagram shows a tampered visual sticker redirecting URLs rather than a rogue wireless radio broadcasting a duplicate SSID."
+        "rationale": "An evil twin broadcasts a duplicate wireless SSID to lure Wi-Fi clients onto a rogue radio."
       },
       {
         "id": "B",
         "text": "Quishing",
-        "rationale": "Replacing a public QR code so scanners land on a deceptive destination is a direct indicator of this attack."
+        "rationale": "Replacing a legitimate public QR code with a pasted sticker that sends scanners to a deceptive credential-harvesting URL defines quishing. MITRE ATT&CK Mobile T1660 explicitly describes adversaries replacing public QR codes to redirect victims to phishing sites."
       },
       {
         "id": "C",
         "text": "DNS cache poisoning",
-        "rationale": "The smartphone follows a substituted link from the sticker rather than receiving a forged name-resolution record."
+        "rationale": "DNS cache poisoning injects forged name-resolution records into a resolver to misdirect domain lookups."
       },
       {
         "id": "D",
         "text": "Watering hole compromise",
-        "rationale": "The legitimate guest portal itself was bypassed by a physical sticker rather than infected with malicious code."
+        "rationale": "A watering hole compromise infects a legitimate website frequented by a target group with malicious code."
       }
     ],
     "key": [
@@ -10084,7 +10194,7 @@
     "format": "single",
     "level": 1,
     "setting": "neutral",
-    "stem": "Which indicator of compromise provides a precise match for one individual executable based strictly on its binary content?",
+    "stem": "Which forensic observable provides a precise match for one individual executable based strictly on its binary content?",
     "enemies": [
       "L20327"
     ],
@@ -10384,7 +10494,7 @@
     "format": "place",
     "level": 3,
     "setting": "neutral",
-    "stem": "An organization enforces a concurrent session control limiting privileged accounts to 1 active session and standard accounts to 2 active sessions. Place the correct policy outcome on each new login request.",
+    "stem": "An organization enforces NIST SP 800-53 AC-10 concurrent session limits capping privileged accounts at 1 active session and standard accounts at 2 active sessions. Place the correct policy decision and reason on each new login request.",
     "enemies": [
       "T20074"
     ],
@@ -10409,30 +10519,39 @@
     ],
     "tokens": [
       {
-        "id": "P",
-        "text": "Permitted"
+        "id": "A",
+        "text": "Permit — privileged account within 1-session cap"
+      },
+      {
+        "id": "B",
+        "text": "Permit — standard account within 2-session cap"
+      },
+      {
+        "id": "C",
+        "text": "Deny — standard 2-session cap already reached"
       },
       {
         "id": "D",
-        "text": "Denied"
+        "text": "Deny — privileged 1-session cap already reached"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
-      "S1": "P",
+      "S1": "A",
       "S2": "D",
-      "S3": "P",
-      "S4": "D"
+      "S3": "B",
+      "S4": "C"
     },
     "rationales": {
-      "S1": "Opening a first session stays within the one-session cap defined for privileged accounts.",
-      "S2": "Requesting a second simultaneous login exceeds the one-session cap for privileged accounts.",
-      "S3": "Opening a second simultaneous login stays within the two-session cap for standard accounts.",
-      "S4": "Requesting a third simultaneous login exceeds the two-session cap for standard accounts."
+      "S1": "A privileged administrator with 0 active sessions opening a console session brings total concurrent sessions to 1. This stays within the AC-10 maximum of 1 active session for privileged accounts.",
+      "S2": "A privileged administrator who already holds 1 active VPN session cannot open a second SSH session under the 1-session cap. NIST SP 800-53 AC-10 blocks the additional session to limit concurrent privileged exposure.",
+      "S3": "A standard employee with 1 active desktop session opening a mobile session reaches 2 active sessions. Because standard accounts are permitted up to 2 concurrent sessions, the login is allowed.",
+      "S4": "A standard employee who already has 2 active sessions cannot initiate a third browser session. AC-10 enforces the configured 2-session ceiling by denying the excess connection."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "NIST SP 800-53",
       "Active"
     ]
   },
@@ -10447,7 +10566,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Which weakness occurs when an application builds a relational database statement from external input without neutralizing special syntax characters?",
-    "enemies": [],
+    "enemies": [
+      "T20130"
+    ],
     "ref_label": "CWE-89 Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') — Description",
     "answers": [
       {
@@ -10670,7 +10791,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Which vulnerability occurs when a parser processes structured documents containing remote URI references that resolve to files outside the intended trust boundary?",
-    "enemies": [],
+    "enemies": [
+      "T20139"
+    ],
     "ref_label": "CWE-611 Improper Restriction of XML External Entity Reference — Description",
     "answers": [
       {
@@ -10929,7 +11052,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Which attack occurs when an adversary exploits a weakness to raise their access level and perform actions they are not authorized to run?",
-    "enemies": [],
+    "enemies": [
+      "T20114"
+    ],
     "ref_label": "CAPEC-233 Privilege Escalation — Description",
     "answers": [
       {
@@ -11057,7 +11182,8 @@
     "setting": "neutral",
     "stem": "Which weakness occurs when software fails to neutralize special elements in a pathname, allowing the path to resolve to a file outside the restricted folder?",
     "enemies": [
-      "L20335"
+      "L20335",
+      "T20135"
     ],
     "ref_label": "CWE-22 Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') — Description",
     "answers": [
@@ -11103,7 +11229,8 @@
     "setting": "neutral",
     "stem": "Which credential attack tries a single common secret, or a small list of frequent choices, across many different accounts to find valid access?",
     "enemies": [
-      "L20336"
+      "L20336",
+      "T20136"
     ],
     "ref_label": "MITRE ATT&CK T1110.003 Brute Force: Password Spraying — Technique description",
     "answers": [
@@ -11193,7 +11320,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "During a credential-compromise investigation, responders compile four telemetry findings across campus infrastructure. Match each finding to the password-guessing execution mode it indicates.",
+    "stem": "During a credential-compromise investigation, responders compile four telemetry findings across campus infrastructure. Match each finding to the specific brute-force execution mode and mechanism it indicates.",
     "enemies": [
       "L20286",
       "T20078"
@@ -11220,25 +11347,33 @@
     "right": [
       {
         "id": "A",
-        "text": "Online brute force"
+        "text": "Offline credential theft — staged Kerberos tickets for local cracking"
       },
       {
         "id": "B",
-        "text": "Offline brute force"
+        "text": "Offline hash cracking — local GPU/CPU attacks against copied SAM hive"
+      },
+      {
+        "id": "C",
+        "text": "Online host-login brute force — blocked by IP rate limiting"
+      },
+      {
+        "id": "D",
+        "text": "Online service brute force — triggers web account lockouts"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
-      "1": "A",
-      "2": "B",
-      "3": "A",
+      "1": "D",
+      "2": "A",
+      "3": "C",
       "4": "B"
     },
     "rationales": {
-      "1": "Submitting thousands of live login attempts that trigger portal lockouts relies on the target service to validate each guess.",
-      "2": "Exporting a dumped Kerberos credential artifact enables local password guessing without contacting an authentication service.",
-      "3": "Sequential SSH rejections triggering fail2ban show guesses being validated directly by a live network service.",
-      "4": "Running Hashcat locally against a copied SAM hive with no network auth traffic tests previously acquired hash material."
+      "1": "Submitting 18,000 failed TLS logins against portal.example.com interacts directly with the live authentication service. MITRE ATT&CK T1110 classifies direct credential validation attempts against a service as online brute force, which triggers lockouts.",
+      "2": "Staging a Kerberos ticket dump for export prepares previously acquired credential material for cracking outside the authentication service. T1110 classifies attacks against stolen tickets or hashes as offline brute force.",
+      "3": "Sequential root login rejections on a jump host until fail2ban blocks the source IP reflect live authentication probing. Because the attacker interacts directly with the SSH daemon, IP-based rate limiting can disrupt the online attack.",
+      "4": "Running Hashcat locally against a copied SAM hive generates zero outbound authentication traffic against domain controllers. Cracking extracted password hashes locally is the defining mechanism of offline brute force under T1110."
     },
     "hardness": null,
     "logit": null
@@ -11432,7 +11567,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Which interception setup forces a victim's device to route its traffic through an attacker-controlled host so the attacker can collect credentials or alter exchanges?",
-    "enemies": [],
+    "enemies": [
+      "T20112"
+    ],
     "ref_label": "MITRE ATT&CK T1557 Adversary-in-the-Middle — Technique description",
     "answers": [
       {
@@ -11612,7 +11749,9 @@
     "level": 2,
     "setting": "neutral",
     "stem": "A criminal group threatens to launch a cyber attack and encrypt corporate systems unless the victim pays money. Which activity does this describe?",
-    "enemies": [],
+    "enemies": [
+      "T20120"
+    ],
     "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, criminal groups",
     "answers": [
       {
@@ -11925,26 +12064,26 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "According to NIST SP 800-63B, why do biometric characteristics fail to qualify as secrets?",
+    "stem": "According to NIST SP 800-63B-4, why do biometric characteristics fail to qualify as secrets?",
     "enemies": [
       "L20306"
     ],
-    "ref_label": "SP 800-63B Digital Identity Guidelines: Authentication and Lifecycle Management — Section 5.2.3 Use of biometrics",
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.2.3 Use of Biometrics",
     "answers": [
       {
         "id": "A",
-        "text": "They are obtainable online or photographed with a camera",
-        "rationale": "Biometric traits are observable and are obtainable from public sources or captured with a camera phone."
+        "text": "They are obtainable online or captured without consent",
+        "rationale": "NIST SP 800-63B-4 Section 3.2.3 states that biometric characteristics do not constitute secrets because they can often be obtained online or otherwise without consent. For example, facial images, latent fingerprints, and iris patterns can all be captured covertly from public sources or physical objects."
       },
       {
         "id": "B",
         "text": "They expire automatically after every login session ends",
-        "rationale": "Biometric traits are persistent physical characteristics rather than short-lived session values."
+        "rationale": "Biometric traits are persistent physical characteristics that remain stable across sessions."
       },
       {
         "id": "C",
         "text": "They require hardware security modules during enrollment",
-        "rationale": "Storage requirements during enrollment do not explain why physical traits are not secret."
+        "rationale": "Storage requirements during enrollment do not explain why physical traits fail to qualify as secrets."
       },
       {
         "id": "D",
@@ -11971,12 +12110,12 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "In NIST SP 800-63B, how are biometric comparison and other authentication factors respectively classified?",
+    "stem": "In NIST SP 800-63B-4, how are biometric comparison and other authentication factors respectively classified?",
     "enemies": [
       "L20305",
       "T20026"
     ],
-    "ref_label": "SP 800-63B Digital Identity Guidelines: Authentication and Lifecycle Management — Section 5.2.3 Use of biometrics",
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.2.3 Use of Biometrics",
     "answers": [
       {
         "id": "A",
@@ -11986,7 +12125,7 @@
       {
         "id": "B",
         "text": "Probabilistic versus deterministic",
-        "rationale": "Biometric matching relies on statistical likelihood thresholds, whereas other authentication factors check exact matches."
+        "rationale": "NIST SP 800-63B-4 Section 3.2.3 states that biometric comparison is probabilistic, whereas other authentication factors are deterministic. Biometric systems evaluate statistical similarity thresholds while passwords and cryptographic authenticators require exact matches."
       },
       {
         "id": "C",
@@ -12112,7 +12251,8 @@
     "setting": "neutral",
     "stem": "What defines an unsupported system component in NIST SP 800-53 Rev. 5?",
     "enemies": [
-      "L20308"
+      "L20308",
+      "T20133"
     ],
     "ref_label": "NIST SP 800-53 Rev. 5 — SA-22 Unsupported System Components, Discussion",
     "answers": [
@@ -12158,7 +12298,8 @@
     "setting": "neutral",
     "stem": "According to NIST SP 800-40 Rev. 4, what trade-off occurs when an organization deploys patches more quickly with less testing?",
     "enemies": [
-      "L20346"
+      "L20346",
+      "T20127"
     ],
     "ref_label": "NIST SP 800-40 Rev. 4 — Section 2 (risk response, testing versus speed of deployment)",
     "answers": [
@@ -12909,19 +13050,19 @@
         "panels": [
           {
             "title": "AP-Alpha",
-            "detail": "SSID: Corp-WiFi | Ch: 36 | RSSI: -64 dBm | Auth: WPA3-Enterprise (802.1X) | Deauth/min: 0 | Inventory: Registered (Bldg 2)"
+            "detail": "SSID: Corp-WiFi | Ch: 36 | RSSI: -64 dBm | Security: WPA3-Enterprise (802.1X) | Deauth/min: 0 | Inventory: Registered (Bldg 2)"
           },
           {
             "title": "AP-Beta",
-            "detail": "SSID: Corp-Guest | Ch: 6 | RSSI: -68 dBm | Auth: Captive Portal (VLAN 90) | Deauth/min: 0 | Inventory: Registered (Lobby)"
+            "detail": "SSID: Corp-Guest | Ch: 6 | RSSI: -68 dBm | Security: Captive Portal (VLAN 90) | Deauth/min: 0 | Inventory: Registered (Lobby)"
           },
           {
             "title": "AP-Gamma",
-            "detail": "SSID: Corp-WiFi | Ch: 149 | RSSI: -71 dBm | Auth: WPA3-Enterprise (802.1X) | Deauth/min: 0 | Inventory: Registered (Bldg 3)"
+            "detail": "SSID: Corp-WiFi | Ch: 149 | RSSI: -71 dBm | Security: WPA3-Enterprise (802.1X) | Deauth/min: 0 | Inventory: Registered (Bldg 3)"
           },
           {
             "title": "AP-Delta",
-            "detail": "SSID: Corp-WiFi | Ch: 36 | RSSI: -32 dBm | Auth: Open (No 802.1X) | Deauth/min: 48 toward AP-Alpha | Inventory: Unregistered"
+            "detail": "SSID: Corp-WiFi | Ch: 36 | RSSI: -32 dBm | Security: Open (No 802.1X) | Deauth/min: 48 toward AP-Alpha | Inventory: Unregistered"
           }
         ],
         "metrics": [
@@ -12964,7 +13105,7 @@
       {
         "id": "D",
         "text": "AP-Delta",
-        "rationale": "AP-Delta broadcasts the corporate SSID without authorization at a much stronger -32 dBm signal while flooding AP-Alpha with deauthentication frames to coerce clients to connect."
+        "rationale": "AP-Delta is unregistered, broadcasts the corporate SSID on channel 36 with open security at -32 dBm, and floods AP-Alpha with 48 deauthentication frames per minute. Combining a stronger signal with deauthentication coercion matches MITRE ATT&CK T1557.004 Evil Twin behavior."
       }
     ],
     "key": [
@@ -12994,7 +13135,7 @@
     ],
     "exhibit": {
       "kind": "topology",
-      "alt": "Topology showing Finance WS (10.30.4.12) connected through Core Switch with SPAN mirroring frames to Capture Host (10.30.4.99), sending unencrypted logins to 10.30.4.50 (Legacy FTP port 21) and TLS 1.3 encrypted traffic to 10.30.4.60 (ERP Web port 443).",
+      "alt": "Topology showing Finance WS (10.30.4.12) connected through Core Switch with SPAN mirroring frames to Capture Host (10.30.4.99), sending TCP/21 logins to 10.30.4.50 (Legacy FTP 21) and TCP/443 traffic to 10.30.4.60 (ERP TLS 1.3).",
       "scene": {
         "title": "Mirrored Segment Packet Capture (10.30.4.0/24)",
         "viewBox": "0 0 420 220",
@@ -13016,7 +13157,7 @@
           {
             "id": "att",
             "label": "Capture Host (10.30.4.99)",
-            "type": "attacker",
+            "type": "endpoint",
             "x": 210,
             "y": 190
           },
@@ -13046,19 +13187,19 @@
             "from": "sw",
             "to": "att",
             "label": "Mirrored frames",
-            "style": "alert"
-          },
-          {
-            "from": "sw",
-            "to": "app1",
-            "label": "Unencrypted login",
             "style": "dashed"
           },
           {
             "from": "sw",
+            "to": "app1",
+            "label": "TCP/21",
+            "style": "solid"
+          },
+          {
+            "from": "sw",
             "to": "app2",
-            "label": "TLS 1.3 encrypted",
-            "style": "encrypted"
+            "label": "TCP/443",
+            "style": "solid"
           }
         ]
       }
@@ -13068,12 +13209,12 @@
       {
         "id": "A",
         "text": "Traffic from 10.30.4.12 to 10.30.4.50",
-        "rationale": "That mirrored flow carries unencrypted Legacy FTP logins over port 21, exposing credentials to the capture host."
+        "rationale": "The session from 10.30.4.12 to 10.30.4.50 uses Legacy FTP over TCP/21, which transmits credentials in plaintext. Because the core switch mirrors frames to the capture host on 10.30.4.99, passive sniffing exposes those unencrypted logins."
       },
       {
         "id": "B",
         "text": "Traffic from 10.30.4.12 to 10.30.4.60",
-        "rationale": "Traffic to 10.30.4.60 uses TLS 1.3 encryption over port 443, protecting credentials from passive sniffing."
+        "rationale": "Traffic to 10.30.4.60 uses TLS 1.3 encryption over TCP/443, protecting credentials from passive sniffing."
       },
       {
         "id": "C",
@@ -13083,7 +13224,7 @@
       {
         "id": "D",
         "text": "Traffic from 10.30.4.50 to 10.30.4.99",
-        "rationale": "The capture host passively receives mirrored switch frames rather than serving as a login destination for the FTP server."
+        "rationale": "The capture host passively receives mirrored switch frames and is not a login destination for the FTP server."
       }
     ],
     "key": [

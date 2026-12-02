@@ -12,7 +12,8 @@
     "stem": "Which security objective preserves authorized restrictions on access to and disclosure of records?",
     "enemies": [
       "L10002",
-      "L10003"
+      "L10003",
+      "T10053"
     ],
     "ref_label": "FIPS 199 — Section 3, security objectives",
     "answers": [
@@ -153,7 +154,8 @@
     "enemies": [
       "L04132",
       "L10005",
-      "L10006"
+      "L10006",
+      "T10054"
     ],
     "ref_label": "CSRC Glossary, authentication — Definition (source FIPS 200)",
     "answers": [
@@ -401,7 +403,8 @@
     "stem": "When a contract carries a signature that an independent third party validates against a specific entity key, what security goal is achieved?",
     "enemies": [
       "L10007",
-      "L10008"
+      "L10008",
+      "T10055"
     ],
     "ref_label": "CSRC Glossary, non-repudiation — Definition (source FIPS 186-5)",
     "answers": [
@@ -493,7 +496,8 @@
     "setting": "neutral",
     "stem": "Which principle assumes no implicit confidence is granted to devices or accounts based solely on physical or network location?",
     "enemies": [
-      "L10010"
+      "L10010",
+      "T10056"
     ],
     "ref_label": "SP 800-207 Zero Trust Architecture — Abstract",
     "answers": [
@@ -631,7 +635,8 @@
     "setting": "neutral",
     "stem": "Which control class focuses on governing risk and overseeing organizational security programs?",
     "enemies": [
-      "L04134"
+      "L04134",
+      "T10057"
     ],
     "ref_label": "FIPS 200 — Appendix A Terms and definitions, management controls",
     "answers": [
@@ -844,7 +849,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Which functional control type is deployed in place of a recommended baseline safeguard to provide comparable protection?",
-    "enemies": [],
+    "enemies": [
+      "T10058"
+    ],
     "ref_label": "CSRC Glossary, compensating controls — Definition (source SP 800-37 Rev. 2)",
     "answers": [
       {
@@ -1051,23 +1058,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "System custodian managing nightly database backups and storage arrays",
-        "rationale": "A custodian executes technical storage and maintenance tasks under direction rather than holding statutory authority over controls."
+        "text": "System custodian managing nightly database backups",
+        "rationale": "A custodian executes technical storage and maintenance tasks under direction and does not hold statutory authority over controls."
       },
       {
         "id": "B",
-        "text": "Information owner governing record protection",
-        "rationale": "An official in this role holds authority over specified records and sets controls from generation through disposal."
+        "text": "Information owner governing protective safeguards for designated assets",
+        "rationale": "An official in this role holds statutory or operational authority over specified records and sets controls from generation through disposal. Designating a single information owner ensures clear accountability across the data lifecycle."
       },
       {
         "id": "C",
-        "text": "Help desk technician resetting expired billing portal credentials",
+        "text": "Help desk technician resetting expired portal credentials",
         "rationale": "A support technician handles day-to-day user assistance without authority to establish lifecycle security controls."
       },
       {
         "id": "D",
-        "text": "External penetration tester evaluating the patient portal annually",
-        "rationale": "An external assessor identifies technical weaknesses but holds no operational authority over organizational records."
+        "text": "External penetration tester assessing the patient portal",
+        "rationale": "An external assessor identifies technical weaknesses and holds no operational authority over organizational records."
       }
     ],
     "key": [
@@ -1285,22 +1292,22 @@
     "answers": [
       {
         "id": "A",
-        "text": "Capturing real-time syslog telemetry from core routers during the cutover",
+        "text": "Capturing real-time syslog telemetry from core routers",
         "rationale": "Centralized telemetry helps diagnose tunnel drops yet supplies no saved device configuration to restore."
       },
       {
         "id": "B",
-        "text": "Retaining previous versions of baseline configurations",
-        "rationale": "Keeping earlier baseline versions directly supports rollback to a known working state when an update fails."
+        "text": "Retaining previous versions of baseline configurations for known-good recovery",
+        "rationale": "Keeping earlier baseline versions directly supports rollback to a known working state when an update fails. Maintaining archived baselines allows rapid restoration without rebuilding complex routing rules from scratch."
       },
       {
         "id": "C",
-        "text": "Documenting an impact analysis prior to the weekend maintenance window",
+        "text": "Documenting an impact analysis prior to the maintenance window",
         "rationale": "Impact analysis estimates potential disruption beforehand yet provides no prior configuration file for recovery."
       },
       {
         "id": "D",
-        "text": "Requiring peer authorization before applying routing policy updates",
+        "text": "Requiring peer authorization before applying policy updates",
         "rationale": "Formal change authorization strengthens governance oversight yet does not preserve earlier device states for recovery."
       }
     ],
@@ -1332,23 +1339,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "To establish formal authorization before a release enters production",
-        "rationale": "Formal authorization is handled by change approval governance rather than a technical backout procedure."
+        "text": "To establish formal approval before a release enters production",
+        "rationale": "Formal authorization is handled by change approval governance and does not define a technical recovery step."
       },
       {
         "id": "B",
-        "text": "To measure how proposed modifications affect overall security posture",
-        "rationale": "Evaluating posture effects is the role of security impact analysis rather than a recovery procedure."
+        "text": "To measure how proposed modifications affect security posture",
+        "rationale": "Evaluating posture effects is the role of security impact analysis prior to deployment."
       },
       {
         "id": "C",
-        "text": "To enable reversing the deployment if unexpected problems occur",
-        "rationale": "Rollback procedures exist specifically so teams can undo a deployment cleanly when problems arise."
+        "text": "To enable reversing the deployment cleanly if unexpected problems arise",
+        "rationale": "Rollback procedures exist specifically so teams can undo a deployment cleanly when problems arise. Testing the reversal path beforehand minimizes service downtime during a failed rollout."
       },
       {
         "id": "D",
-        "text": "To confirm that deployed host settings match the approved baseline",
-        "rationale": "Comparing live settings against baselines is the role of reconciliation rather than rollback planning."
+        "text": "To confirm that deployed host settings match the baseline",
+        "rationale": "Comparing live settings against baselines is the role of configuration auditing after rollout."
       }
     ],
     "key": [
@@ -1499,7 +1506,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "An endpoint engineering team is standardizing software execution controls across corporate laptops and retail kiosks. Match each enforcement scenario to the execution policy model it implements.",
+    "stem": "An endpoint engineering team is standardizing software execution and change controls across corporate laptops, retail kiosks, and production servers. Match each operational requirement to the NIST SP 800-53 configuration management control it implements.",
     "enemies": [
       "L10035",
       "T10012"
@@ -1516,40 +1523,61 @@
       },
       {
         "id": "3",
-        "text": "Prohibit a known unauthorized remote-access tool without restricting new developer scripts"
+        "text": "Require formal board review and sign-off before deploying kernel updates"
       },
       {
         "id": "4",
-        "text": "Restrict industrial controllers so only approved firmware utilities may execute"
+        "text": "Restrict production firewall rule edits so they occur only during Saturday 02:00-04:00 UTC"
+      },
+      {
+        "id": "5",
+        "text": "Assess security and privacy side effects of an application patch before installation"
       }
     ],
     "right": [
       {
         "id": "A",
-        "text": "Permit-by-exception (allow list)"
+        "text": "Deny-all, permit-by-exception (allow list)"
       },
       {
         "id": "B",
-        "text": "Deny-by-exception (deny list)"
+        "text": "Allow-all, deny-by-exception (deny list)"
+      },
+      {
+        "id": "C",
+        "text": "Configuration change control board (CM-3)"
+      },
+      {
+        "id": "D",
+        "text": "Change window access restriction (CM-5)"
+      },
+      {
+        "id": "E",
+        "text": "Pre-change security impact analysis (CM-4)"
       }
     ],
     "reusable_targets": true,
     "key": {
       "1": "B",
       "2": "A",
-      "3": "B",
-      "4": "A"
+      "3": "C",
+      "4": "D",
+      "5": "E"
     },
     "rationales": {
-      "1": "Allowing general execution while blocking specific prohibited programs is a deny-by-exception approach.",
-      "2": "Blocking every unlisted executable and permitting only signed kiosk binaries enforces a deny-all, permit-by-exception model.",
-      "3": "Prohibiting one unauthorized utility while leaving all other scripts permitted reflects an allow-all, deny-by-exception rule.",
-      "4": "Restricting controllers to an explicit roster of approved utilities implements a deny-all, permit-by-exception policy."
+      "1": "Permitting general execution while explicitly blocking named prohibited programs implements NIST SP 800-53 CM-7(4) allow-all, deny-by-exception. This approach stops known unwanted software while leaving unlisted tools runnable.",
+      "2": "Blocking every unlisted executable and permitting only signed kiosk binaries enforces NIST SP 800-53 CM-7(5) deny-all, permit-by-exception. Allow-listing provides strong execution control on fixed-purpose systems.",
+      "3": "Requiring formal board review and approval prior to deployment implements NIST SP 800-53 CM-3 configuration change control. Board oversight ensures proposed changes are vetted for operational and security risk.",
+      "4": "Limiting production modifications to a scheduled Saturday maintenance window enforces NIST SP 800-53 CM-5 change window restrictions. Restricting when changes can occur reduces uncoordinated drift and simplifies anomaly detection.",
+      "5": "Evaluating potential security and privacy consequences prior to patching satisfies NIST SP 800-53 CM-4 impact analyses. Conducting impact analysis beforehand reveals unintended control regressions before rollout."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Endpoint"
+      "NIST SP 800-53",
+      "Operational",
+      "Endpoint",
+      "Servers"
     ]
   },
   {
@@ -1722,22 +1750,22 @@
     "answers": [
       {
         "id": "A",
-        "text": "Create a new baseline capturing the revised topology and component placement",
-        "rationale": "Maintaining baselines requires creating updated baselines reflecting topology and logical component placement as systems evolve."
+        "text": "Create a new system baseline capturing the revised topology and component placement",
+        "rationale": "Maintaining baselines requires creating updated baselines reflecting topology and logical component placement as systems evolve. Keeping the baseline current ensures security teams detect unauthorized drift accurately."
       },
       {
         "id": "B",
-        "text": "Enable automated packet capture across the east-west microservice routing tier",
+        "text": "Enable automated packet capture across the east-west microservice tier",
         "rationale": "Packet capture aids traffic troubleshooting yet does not update the outdated architectural reference standard."
       },
       {
         "id": "C",
-        "text": "Rotate the service-account credentials shared by the relocated database replicas",
+        "text": "Rotate the service-account credentials shared by relocated replicas",
         "rationale": "Credential rotation strengthens access hygiene yet leaves the documented system architecture out of date."
       },
       {
         "id": "D",
-        "text": "Increase retention periods for security group audit logs across the cloud subnets",
+        "text": "Increase retention periods for security group audit logs across subnets",
         "rationale": "Extended audit retention preserves historical activity yet does not establish an accurate architectural reference."
       }
     ],
@@ -1828,7 +1856,9 @@
     "level": 2,
     "setting": "neutral",
     "stem": "A software engineering group moves its operational scripts from a shared network folder into a managed source repository. What primary security benefit does repository version control provide for script edits?",
-    "enemies": [],
+    "enemies": [
+      "T10076"
+    ],
     "ref_label": "SP 800-218 Secure Software Development Framework (SSDF) Version 1.1 — Practice PS.1, task PS.1.1, example 2",
     "answers": [
       {
@@ -1879,8 +1909,8 @@
     "answers": [
       {
         "id": "A",
-        "text": "Verifying signatures or encrypting data",
-        "rationale": "The openly shared half of an asymmetric pair is designed for verifying signatures and encrypting content for the key owner."
+        "text": "Verifying digital signatures or encrypting data intended for the owner",
+        "rationale": "The openly shared half of an asymmetric pair is designed for verifying signatures and encrypting content for the key owner. Distributing it freely lets any party validate signed records or protect outbound messages without sharing a secret."
       },
       {
         "id": "B",
@@ -1895,7 +1925,7 @@
       {
         "id": "D",
         "text": "Deriving a shared secret for symmetric block ciphers",
-        "rationale": "Key derivation functions produce symmetric material rather than defining the standard purpose of the openly shared key."
+        "rationale": "Key derivation functions produce symmetric material and do not define the standard role of an openly distributed key."
       }
     ],
     "key": [
@@ -1922,23 +1952,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Publishing certificate serial numbers and validity intervals",
+        "text": "Publishing certificate serial numbers and validity dates",
         "rationale": "Serial numbers and validity intervals are metadata fields placed inside certificates by an issuing authority."
       },
       {
         "id": "B",
-        "text": "Digitally signing or decrypting data",
-        "rationale": "The confidential half of an asymmetric pair is held exclusively by its owner for signing and decryption."
+        "text": "Digitally signing messages or decrypting data protected for the owner",
+        "rationale": "The confidential half of an asymmetric pair is held exclusively by its owner for signing and decryption. Restricting access to this key preserves both message confidentiality and signatory non-repudiation."
       },
       {
         "id": "C",
         "text": "Checking revocation status through an online responder",
-        "rationale": "Querying revocation status is a certificate validation lookup rather than an operation performed with the secret key."
+        "rationale": "Querying revocation status is a certificate validation lookup and does not use a subscriber's secret key."
       },
       {
         "id": "D",
-        "text": "Encrypting outbound messages intended for another recipient",
-        "rationale": "Encrypting messages for another party uses that recipient's openly available key rather than one's own secret key."
+        "text": "Encrypting outbound messages intended for another party",
+        "rationale": "Encrypting messages for another party uses that recipient's openly available key, not the sender's secret key."
       }
     ],
     "key": [
@@ -1970,23 +2000,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "One shared secret key performs both generation and verification across parties",
-        "rationale": "Using a single shared secret describes a symmetric message authentication code rather than an asymmetric signature."
+        "text": "One shared secret key performs both generation and verification",
+        "rationale": "Using a single shared secret describes a symmetric message authentication code and does not separate signing from verification."
       },
       {
         "id": "B",
-        "text": "A recipient's public key protects the payload while the private key unlocks it",
-        "rationale": "Applying a recipient's public key and unlocking with the private key describes asymmetric encryption rather than signing."
+        "text": "A recipient's public key protects data while the private key unlocks it",
+        "rationale": "Applying a recipient's public key and unlocking with the private key describes asymmetric encryption for confidentiality."
       },
       {
         "id": "C",
-        "text": "The private key generates signatures while anyone checks with the public key",
-        "rationale": "Asymmetric signature standards restrict generation to the private key holder and allow universal verification with the matching public key."
+        "text": "The sender's private key generates signatures while any recipient validates using the public key",
+        "rationale": "Asymmetric signature standards restrict generation to the private key holder and allow universal verification with the matching public key. This separation lets external partners confirm package origin without possessing the signing secret."
       },
       {
         "id": "D",
-        "text": "Both parties exchange public values to derive an ephemeral session secret key",
-        "rationale": "Deriving a shared temporary secret from public parameters describes key agreement rather than package signing."
+        "text": "Both parties exchange public values to derive an ephemeral session key",
+        "rationale": "Deriving a shared temporary secret from public parameters describes key agreement for session encryption."
       }
     ],
     "key": [
@@ -2006,7 +2036,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Which practice retains the secret component of a subscriber's encryption key pair to support future recovery?",
-    "enemies": [],
+    "enemies": [
+      "T10059"
+    ],
     "ref_label": "CSRC Glossary, key escrow — Definition (source CNSSI 4009-2022)",
     "answers": [
       {
@@ -2051,7 +2083,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Which trusted entity is responsible for both issuing and revoking public key certificates?",
-    "enemies": [],
+    "enemies": [
+      "T10048"
+    ],
     "ref_label": "CSRC Glossary, certification authority — Definition (source FIPS 201-3)",
     "answers": [
       {
@@ -2096,7 +2130,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "What is a digitally signed file created by an issuing authority that enumerates invalidated public key certificates?",
-    "enemies": [],
+    "enemies": [
+      "T10050"
+    ],
     "ref_label": "CSRC Glossary, certificate revocation list — Definition (source FIPS 201-3)",
     "answers": [
       {
@@ -2144,29 +2180,30 @@
     "stem": "What capability does the Online Certificate Status Protocol provide to relying applications?",
     "enemies": [
       "L10053",
-      "L10054"
+      "L10054",
+      "T10060"
     ],
     "ref_label": "RFC 6960 X.509 Internet PKI Online Certificate Status Protocol - OCSP — Section 2 Protocol overview",
     "answers": [
       {
         "id": "A",
-        "text": "Generating fresh asymmetric key pairs on behalf of client workstations",
-        "rationale": "Key generation happens locally or on an enrollment appliance rather than through a status query protocol."
+        "text": "Generating fresh asymmetric key pairs for client workstations",
+        "rationale": "Key generation happens locally or on an enrollment appliance outside a certificate status protocol."
       },
       {
         "id": "B",
-        "text": "Negotiating symmetric cipher suites before transmitting application payloads",
-        "rationale": "Cipher suite negotiation occurs during a transport handshake rather than in a certificate status check."
+        "text": "Negotiating symmetric cipher suites before sending payloads",
+        "rationale": "Cipher suite negotiation occurs during a transport handshake, not inside a certificate status check."
       },
       {
         "id": "C",
-        "text": "Determining the revocation state of identified certificates",
-        "rationale": "The protocol lets relying applications query a responder to learn whether specific certificates have been revoked."
+        "text": "Determining the current revocation state of identified digital certificates",
+        "rationale": "The protocol lets relying applications query a responder to learn whether specific certificates have been revoked. Querying individual status avoids downloading full revocation lists during every connection."
       },
       {
         "id": "D",
-        "text": "Archiving subscriber decryption keys in a centralized recovery vault",
-        "rationale": "Centralized key archiving supports recovery rather than reporting whether a certificate remains valid."
+        "text": "Archiving subscriber decryption keys in a recovery vault",
+        "rationale": "Centralized key archiving supports data recovery and does not report whether a certificate remains valid."
       }
     ],
     "key": [
@@ -2427,7 +2464,8 @@
     "setting": "neutral",
     "stem": "In a public key infrastructure, where does the foundational root anchor sit?",
     "enemies": [
-      "L10059"
+      "L10059",
+      "T10049"
     ],
     "ref_label": "CSRC Glossary, trust anchor — Definition (source SP 800-152)",
     "answers": [
@@ -2482,18 +2520,18 @@
     "answers": [
       {
         "id": "A",
-        "text": "With an end-entity certificate presented by the remote server",
-        "rationale": "An end-entity certificate sits at the end of the validation path rather than serving as its starting point."
+        "text": "With an end-entity certificate sent by the remote server",
+        "rationale": "An end-entity certificate sits at the subject end of the validation path and cannot anchor the chain."
       },
       {
         "id": "B",
-        "text": "With a certificate issued directly by a trust anchor",
-        "rationale": "RFC 5280 specifies that valid certification paths begin with certificates issued by an established root of trust."
+        "text": "With a certificate issued directly by a locally configured trust anchor",
+        "rationale": "RFC 5280 specifies that valid certification paths begin with certificates issued by an established root of trust. Anchoring validation at a trusted root lets relying clients verify every subordinate signature in the chain."
       },
       {
         "id": "C",
         "text": "With an intermediate certificate cached from a prior session",
-        "rationale": "Cached intermediates are only valid when chained down from a trusted root rather than starting validation on their own."
+        "rationale": "Cached intermediates are valid only when chained down from a trusted root and cannot start validation alone."
       },
       {
         "id": "D",
@@ -2519,7 +2557,8 @@
     "setting": "neutral",
     "stem": "What three components are combined and signed by the requester in a PKCS #10 certification request?",
     "enemies": [
-      "L10061"
+      "L10061",
+      "T10061"
     ],
     "ref_label": "RFC 2986 PKCS #10: Certification Request Syntax Specification Version 1.7 — Section 1 Introduction",
     "answers": [
@@ -2569,23 +2608,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Publishing a revoked serial number to an online status responder",
-        "rationale": "Status responders distribute revocation states for already issued certificates rather than processing new enrollment artifacts."
+        "text": "Publishing a revoked serial number to a status responder",
+        "rationale": "Status responders distribute revocation states for already issued certificates and do not process new enrollment artifacts."
       },
       {
         "id": "B",
-        "text": "Binding a signed certificate chain to the server TLS configuration",
+        "text": "Binding a signed certificate chain to a TLS listener",
         "rationale": "Installing a signed certificate chain on a TLS listener happens only after an authority has issued the X.509 certificate."
       },
       {
         "id": "C",
-        "text": "Archiving a backup decryption key pair inside a key escrow service",
-        "rationale": "Key escrow preserves recovery copies of decryption keys rather than turning an enrollment artifact into an issued certificate."
+        "text": "Archiving a backup decryption key inside an escrow vault",
+        "rationale": "Key escrow preserves recovery copies of decryption keys and does not turn an enrollment artifact into an issued certificate."
       },
       {
         "id": "D",
-        "text": "Sending a signing file to a certification authority for X.509",
-        "rationale": "RFC 2986 states that certification requests are sent to a certification authority, which transforms the request into an X.509 certificate."
+        "text": "Sending the certification request to a certification authority for X.509 issuance",
+        "rationale": "RFC 2986 states that certification requests are sent to a certification authority, which transforms the request into an X.509 certificate. Only after CA signing does the requester receive a deployable certificate."
       }
     ],
     "key": [
@@ -2711,7 +2750,7 @@
     "term_id": "T1.3-012-M04",
     "point": "T1.3-012-M04.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
     "stem": "According to RFC 4301, what architectural separation does the IP Security framework establish for a host or a network?",
     "enemies": [
@@ -2722,23 +2761,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "A separation between browser sessions and local operating system files",
-        "rationale": "Browser sandboxing separates web processes from local storage rather than defining a network-layer security boundary."
+        "text": "A separation between browser sessions and local OS files",
+        "rationale": "Browser sandboxing separates web processes from local storage and does not define a network-layer security boundary."
       },
       {
         "id": "B",
-        "text": "A boundary between unprotected and protected interfaces",
-        "rationale": "RFC 4301 defines this architecture as creating a boundary between unprotected and protected interfaces."
+        "text": "A security boundary separating unprotected and protected network interfaces",
+        "rationale": "RFC 4301 defines the IPsec architecture as creating a boundary between unprotected and protected interfaces. Placing cryptographic enforcement at this boundary ensures all crossing traffic adheres to security policy."
       },
       {
         "id": "C",
-        "text": "A partition between public DNS zones and private internal registries",
-        "rationale": "Split-horizon DNS separates name resolution views rather than establishing packet-level interface protection."
+        "text": "A partition between public DNS zones and internal registries",
+        "rationale": "Split-horizon DNS separates name resolution views and does not establish packet-level interface protection."
       },
       {
         "id": "D",
-        "text": "An isolation layer between user mailboxes and mail transfer agents",
-        "rationale": "Email gateways mediate mail transfer rather than establishing a general host or network interface boundary."
+        "text": "An isolation layer between user mailboxes and mail relays",
+        "rationale": "Email gateways mediate mail transfer without establishing a general host or network interface boundary."
       }
     ],
     "key": [
@@ -2748,8 +2787,7 @@
     "logit": null,
     "key_terms": [
       "RFC",
-      "IP",
-      "Network"
+      "IP"
     ]
   },
   {
@@ -2815,7 +2853,8 @@
     "stem": "What role does Internet Key Exchange (IKE) play within an IP Security deployment?",
     "enemies": [
       "L10068",
-      "L10069"
+      "L10069",
+      "T10063"
     ],
     "ref_label": "RFC 7296 Internet Key Exchange Protocol Version 2 (IKEv2) — Abstract",
     "answers": [
@@ -2953,7 +2992,9 @@
     "level": 2,
     "setting": "neutral",
     "stem": "An organization adopts S/MIME Version 4.0 to protect sensitive email exchanges. Select TWO cryptographic security services that S/MIME provides for electronic mail messages.",
-    "enemies": [],
+    "enemies": [
+      "T10073"
+    ],
     "ref_label": "RFC 8551 S/MIME Version 4.0 Message Specification — Section 1 Introduction",
     "answers": [
       {
@@ -3066,17 +3107,17 @@
       {
         "id": "B",
         "text": "Perfect forward secrecy and peer key agreement",
-        "rationale": "Forward secrecy and ephemeral key agreement are session-layer handshake goals rather than DNS zone signing services."
+        "rationale": "Forward secrecy and ephemeral key agreement are session-layer handshake goals outside DNS zone signing."
       },
       {
         "id": "C",
         "text": "Payload encryption and message non-repudiation",
-        "rationale": "DNS responses remain unencrypted under RFC 4033 rather than receiving payload encryption."
+        "rationale": "DNS responses remain unencrypted under RFC 4033 and do not receive payload encryption."
       },
       {
         "id": "D",
-        "text": "Data origin authentication and data integrity",
-        "rationale": "RFC 4033 states that DNSSEC adds data origin authentication and data integrity to the Domain Name System."
+        "text": "Verifiable data origin authentication and data integrity",
+        "rationale": "RFC 4033 states that DNSSEC adds data origin authentication and data integrity to the Domain Name System. Validating signed resource records protects resolvers from forged or tampered DNS answers."
       }
     ],
     "key": [
@@ -3143,7 +3184,7 @@
     "term_id": "T1.3-014",
     "point": "T1.3-014.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
     "stem": "Which key relationship defines an asymmetric-key algorithm under NIST SP 800-56B?",
     "enemies": [
@@ -3153,23 +3194,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Both communicating parties share an identical secret key value",
-        "rationale": "Sharing an identical secret key value defines symmetric-key cryptography rather than a public-private key pair."
+        "text": "Both communicating parties share an identical secret key",
+        "rationale": "Sharing an identical secret key defines symmetric-key cryptography and does not describe a public-private key pair."
       },
       {
         "id": "B",
-        "text": "Subkeys are deterministically expanded from a single master secret",
-        "rationale": "Deterministic expansion from a master secret describes a key derivation function rather than an asymmetric key pair."
+        "text": "Subkeys are deterministically expanded from a master secret",
+        "rationale": "Deterministic expansion from a master secret describes a key derivation function, not an asymmetric key pair."
       },
       {
         "id": "C",
-        "text": "Computing the private key from the public key is infeasible",
-        "rationale": "NIST defines an asymmetric-key algorithm by the property that determining the private key from the public key is computationally infeasible."
+        "text": "Computing the private key from the public key is computationally infeasible",
+        "rationale": "NIST defines an asymmetric-key algorithm by the property that determining the private key from the public key is computationally infeasible. This mathematical asymmetry allows open distribution of the public key without exposing the private key."
       },
       {
         "id": "D",
-        "text": "Fresh session keys are negotiated independently for each connection",
-        "rationale": "Per-connection key negotiation describes ephemeral key exchange rather than the mathematical link between a key pair."
+        "text": "Fresh session keys are negotiated for each connection",
+        "rationale": "Per-connection key negotiation describes ephemeral key exchange and does not define the relationship inside a key pair."
       }
     ],
     "key": [
@@ -3191,7 +3232,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "Match each cryptographic requirement to the encryption paradigm that satisfies it.",
+    "stem": "A platform security engineer selects cryptographic primitives for five backend services. Match each operational requirement to the cryptographic mechanism that satisfies it.",
     "enemies": [
       "L10078",
       "T10047"
@@ -3200,19 +3241,23 @@
     "left": [
       {
         "id": "1",
-        "text": "Encrypt and decrypt bulk files using one shared secret"
+        "text": "Encrypt and decrypt multi-gigabyte archive files using one shared secret key"
       },
       {
         "id": "2",
-        "text": "Generate a verifiable digital signature with a private key"
+        "text": "Sign software release manifests with a private key so any client can verify origin"
       },
       {
         "id": "3",
-        "text": "Establish a shared secret through public-private key agreement"
+        "text": "Produce a fixed 256-bit unkeyed digest to detect accidental corruption during downloads"
       },
       {
         "id": "4",
-        "text": "Encrypt a message with the recipient's public key"
+        "text": "Authenticate API webhook payloads using a hash function combined with a shared secret"
+      },
+      {
+        "id": "5",
+        "text": "Establish a session secret over an untrusted network using public-private key agreement"
       }
     ],
     "right": [
@@ -3223,23 +3268,36 @@
       {
         "id": "B",
         "text": "Asymmetric cryptography"
+      },
+      {
+        "id": "C",
+        "text": "Unkeyed cryptographic hash (SHA-256)"
+      },
+      {
+        "id": "D",
+        "text": "Keyed-hash message authentication code (HMAC)"
       }
     ],
     "reusable_targets": true,
     "key": {
       "1": "A",
       "2": "B",
-      "3": "B",
-      "4": "B"
+      "3": "C",
+      "4": "D",
+      "5": "B"
     },
     "rationales": {
-      "1": "Using the same secret key for encryption and its inverse decryption is the defining operation of a single-key cipher.",
-      "2": "Digital signature generation and verification rely on distinct private and public components of a key pair.",
-      "3": "Key agreement protocols use paired public and private components to derive shared material over open channels.",
-      "4": "Public-key encryption lets any sender protect data using a recipient's openly published component."
+      "1": "Symmetric encryption uses the same secret key for both encryption and decryption, making it well suited for bulk archive confidentiality. NIST SP 800-57 Part 1 defines symmetric-key algorithms by this shared-key inverse operation.",
+      "2": "Asymmetric cryptography uses a private key to generate a digital signature that relying parties validate with the corresponding public key. This separation allows broad verification without distributing a shared signing secret.",
+      "3": "SHA-256 produces a fixed 256-bit unkeyed message digest under NIST FIPS 180-4 to verify that downloaded bytes match the published checksum. Because no secret key is involved, it detects unintentional corruption without proving sender identity.",
+      "4": "HMAC combines an approved cryptographic hash function with a shared secret key under NIST FIPS 198-1 to provide message authentication. Only parties holding the shared secret can compute or verify the valid authentication tag.",
+      "5": "Key agreement protocols rely on asymmetric public-private key pairs as defined in IETF RFC 4949 to derive shared session material over open networks. Public-key exchange removes the need to transport a pre-shared key out of band."
     },
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Operational"
+    ]
   },
   {
     "id": "L10080",
@@ -3301,28 +3359,29 @@
     "setting": "neutral",
     "stem": "On a laptop protected by full disk encryption, when does pre-boot authentication occur?",
     "enemies": [
-      "L10080"
+      "L10080",
+      "T10072"
     ],
     "ref_label": "SP 800-111 Guide to Storage Encryption Technologies for End User Devices — Section 3.1.1 Full disk encryption",
     "answers": [
       {
         "id": "A",
-        "text": "Before decrypting and booting the operating system",
-        "rationale": "NIST SP 800-111 explains that the user authenticates prior to decrypting and starting the OS."
+        "text": "Before decrypting the system drive and starting the operating system",
+        "rationale": "NIST SP 800-111 explains that pre-boot authentication verifies the user prior to decrypting and starting the OS. Requiring credentials before startup prevents offline extraction if the device is lost or stolen."
       },
       {
         "id": "B",
-        "text": "After the desktop environment loads and launches startup services",
+        "text": "After the desktop loads and launches startup services",
         "rationale": "Post-login authentication happens too late because the operating system would already be decrypted and running."
       },
       {
         "id": "C",
-        "text": "Immediately before an application opens an individual encrypted document",
-        "rationale": "Per-file access prompts occur during normal OS operation rather than prior to system startup."
+        "text": "Immediately before an application opens an encrypted file",
+        "rationale": "Per-file access prompts occur during normal OS operation after the operating system has already booted."
       },
       {
         "id": "D",
-        "text": "During a remote network handshake with an external directory server",
+        "text": "During a remote handshake with an external directory",
         "rationale": "Network handshakes require an active operating system stack and occur after boot completes."
       }
     ],
@@ -3440,7 +3499,8 @@
     "setting": "neutral",
     "stem": "An administrator protects sensitive project folders with OS-native file and folder encryption rather than an encrypted container. Under NIST SP 800-111, what remains visible to another user who has filesystem access?",
     "enemies": [
-      "L10083"
+      "L10083",
+      "T10071"
     ],
     "ref_label": "SP 800-111 Guide to Storage Encryption Technologies for End User Devices — Section 3.1.3 File/folder encryption",
     "answers": [
@@ -3452,17 +3512,17 @@
       {
         "id": "B",
         "text": "Encrypted master key material in the TPM",
-        "rationale": "Hardware-sealed key material resides in the platform security module rather than appearing as visible folder listings."
+        "rationale": "Hardware-sealed key material resides in the platform security module and does not appear as visible directory listings."
       },
       {
         "id": "C",
         "text": "Memory pages saved in the hibernation file",
-        "rationale": "Hibernation state reflects system memory snapshots rather than the filesystem visibility limitation of folder encryption."
+        "rationale": "Hibernation state reflects system memory snapshots outside the filesystem visibility behavior of folder encryption."
       },
       {
         "id": "D",
-        "text": "Names and metadata of encrypted files",
-        "rationale": "NIST SP 800-111 notes that with file and folder encryption, anyone with filesystem access can view names and possibly other metadata."
+        "text": "Directory names and metadata of encrypted items",
+        "rationale": "NIST SP 800-111 notes that with file and folder encryption, anyone with filesystem access can view names and possibly other metadata. Organizations needing to conceal filenames must use volume or full disk encryption."
       }
     ],
     "key": [
@@ -3496,23 +3556,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "An entire logical volume accessible after proper authentication",
-        "rationale": "NIST SP 800-111 defines this method as encrypting a complete logical volume until authentication succeeds."
+        "text": "An entire logical partition unlocked after proper authentication",
+        "rationale": "NIST SP 800-111 defines volume encryption as encrypting a complete logical volume and permitting access only after authentication succeeds. Protecting the whole logical container hides both file contents and directory metadata."
       },
       {
         "id": "B",
-        "text": "Individual email attachments copied onto a shared network volume",
-        "rationale": "Email attachment protection is handled by messaging encryption rather than logical storage encryption."
+        "text": "Individual email attachments saved on a shared drive",
+        "rationale": "Email attachment protection is handled by messaging encryption at the application layer."
       },
       {
         "id": "C",
         "text": "Volatile random-access memory pages allocated to active processes",
-        "rationale": "Memory encryption operates on RAM rather than encrypting persistent logical storage."
+        "rationale": "Memory encryption operates on volatile RAM and does not protect persistent logical storage."
       },
       {
         "id": "D",
         "text": "BIOS firmware instructions stored inside read-only motherboard chips",
-        "rationale": "Firmware integrity relies on signed boot code rather than logical disk encryption."
+        "rationale": "Firmware integrity relies on signed boot code and does not encrypt logical disk partitions."
       }
     ],
     "key": [
@@ -3522,6 +3582,7 @@
     "logit": null,
     "key_terms": [
       "Encryption",
+      "Volume",
       "Device"
     ]
   },
@@ -3535,7 +3596,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "Match each end-user storage protection requirement to the NIST SP 800-111 encryption solution that fits it.",
+    "stem": "Match each organizational stored-data protection requirement to the storage or database encryption mechanism that satisfies it.",
     "enemies": [
       "L10085",
       "T10025"
@@ -3544,19 +3605,23 @@
     "left": [
       {
         "id": "1",
-        "text": "Protect the boot drive and OS with pre-boot authentication"
+        "text": "Protect a laptop boot drive and operating system behind pre-boot authentication"
       },
       {
         "id": "2",
-        "text": "Encrypt an entire secondary logical data partition after login"
+        "text": "Encrypt an entire secondary logical data partition mounted after user login"
       },
       {
         "id": "3",
-        "text": "Encrypt selected payroll spreadsheets while leaving directory names visible"
+        "text": "Encrypt selected payroll spreadsheets while leaving directory filenames visible"
       },
       {
         "id": "4",
-        "text": "Encrypt all sectors of the laptop's bootable hard drive"
+        "text": "Perform real-time I/O encryption of relational database data and transaction log files"
+      },
+      {
+        "id": "5",
+        "text": "Encrypt sensitive columns inside client applications so keys stay hidden from the DB engine"
       }
     ],
     "right": [
@@ -3571,6 +3636,14 @@
       {
         "id": "C",
         "text": "File/folder encryption"
+      },
+      {
+        "id": "D",
+        "text": "Transparent data encryption (TDE)"
+      },
+      {
+        "id": "E",
+        "text": "Client-side column encryption (Always Encrypted)"
       }
     ],
     "reusable_targets": true,
@@ -3578,18 +3651,20 @@
       "1": "A",
       "2": "B",
       "3": "C",
-      "4": "A"
+      "4": "D",
+      "5": "E"
     },
     "rationales": {
-      "1": "Encrypting the boot drive and requiring authentication before starting the OS is the defining behavior of whole-drive protection.",
-      "2": "Encrypting a complete logical data partition as one unit matches logical storage protection.",
-      "3": "Protecting selected documents transparently while leaving names readable on the filesystem characterizes item-level protection.",
-      "4": "Covering every block on the bootable hard drive including the operating system requires whole-drive protection."
+      "1": "Full disk encryption under NIST SP 800-111 protects all data on the boot drive, including the operating system, behind pre-boot authentication. Requiring credentials before OS startup prevents offline extraction if the laptop is stolen.",
+      "2": "Volume encryption protects an entire logical partition or virtual container and unlocks access only after proper authentication. It secures secondary storage boundaries without encrypting the host boot sector.",
+      "3": "File/folder encryption selectively protects individual documents while leaving filenames and directory metadata visible to users with filesystem access. This granularity supports per-file sharing policies on multi-user hosts.",
+      "4": "Transparent data encryption performs real-time I/O encryption and decryption of relational database data and log files on disk. Protecting physical database files prevents unauthorized reading of stolen media or backups.",
+      "5": "Client-side column encryption such as Always Encrypted encrypts sensitive fields inside the client application so encryption keys are never exposed to the database engine. This architecture separates data owners from database administrators."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "User"
+      "Database"
     ]
   },
   {
@@ -3654,18 +3729,18 @@
     "answers": [
       {
         "id": "A",
-        "text": "Database server encrypts data files on disk using server-managed keys",
+        "text": "Database server encrypts disk files using server-managed keys",
         "rationale": "Server-managed disk file encryption describes transparent data encryption at the storage layer where the engine holds the keys."
       },
       {
         "id": "B",
         "text": "Transport layer encrypts SQL queries in transit using server certificates",
-        "rationale": "Transport-layer encryption protects network traffic between clients and servers rather than protecting database columns at rest."
+        "rationale": "Transport-layer encryption protects network traffic between clients and servers without encrypting database columns at rest."
       },
       {
         "id": "C",
-        "text": "Client applications encrypt data while hiding keys from the database",
-        "rationale": "Always Encrypted encrypts sensitive data within client applications so encryption keys are never exposed to the database engine."
+        "text": "Client applications encrypt columns while keeping keys hidden from the engine",
+        "rationale": "Always Encrypted encrypts sensitive data within client applications so encryption keys are never exposed to the database engine. Separating key custody from database administration protects confidential columns even from privileged DBAs."
       },
       {
         "id": "D",
@@ -3679,7 +3754,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Encryption"
+      "Encryption",
+      "Database"
     ]
   },
   {
@@ -3693,28 +3769,30 @@
     "level": 2,
     "setting": "neutral",
     "stem": "A financial firm sends nightly settlement batches between regional offices over public carrier circuits. Which primary security objective does cryptographic protection in transit achieve for those batches?",
-    "enemies": [],
+    "enemies": [
+      "T10077"
+    ],
     "ref_label": "SP 800-53 Rev. 5 — SC-8(1) Transmission confidentiality and integrity, cryptographic protection",
     "answers": [
       {
         "id": "A",
-        "text": "Preventing unauthorized disclosure and modification during transmission",
-        "rationale": "Cryptographic protection in transit safeguards information against unauthorized disclosure and alteration while moving across a link."
+        "text": "Preventing unauthorized disclosure and alteration during data transmission",
+        "rationale": "Cryptographic protection in transit safeguards information against unauthorized disclosure and alteration while moving across a link. Applying authenticated encryption preserves both confidentiality and integrity over public carrier circuits."
       },
       {
         "id": "B",
-        "text": "Preventing physical theft of backup tapes stored inside an offsite archive vault",
-        "rationale": "Offsite tape protection addresses media at rest rather than information moving across transmission circuits."
+        "text": "Preventing physical theft of backup tapes in an offsite vault",
+        "rationale": "Offsite tape protection addresses stored media at rest and does not secure active transmission circuits."
       },
       {
         "id": "C",
         "text": "Guaranteeing uninterrupted circuit uptime when a regional fiber link experiences an outage",
-        "rationale": "Physical circuit availability requires redundant paths rather than cryptographic protection of transmitted payloads."
+        "rationale": "Physical circuit availability requires redundant paths and cannot be guaranteed by payload encryption."
       },
       {
         "id": "D",
         "text": "Enforcing role-based query restrictions inside the destination accounting application database",
-        "rationale": "Application-layer authorization controls who reads stored records rather than securing packets during transmission."
+        "rationale": "Application-layer authorization controls who reads stored records after transmission completes."
       }
     ],
     "key": [
@@ -3745,23 +3823,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Compressing large plaintext files into fixed-length verification digests before archiving",
-        "rationale": "Fixed-length verification digests are produced by one-way hashing algorithms rather than key-establishment methods."
+        "text": "Compressing plaintext files into fixed-length verification digests",
+        "rationale": "Fixed-length verification digests are produced by one-way hashing algorithms for integrity checks."
       },
       {
         "id": "B",
-        "text": "Encrypting bulk storage volumes using a single pre-shared symmetric block cipher key",
-        "rationale": "Bulk storage encryption uses symmetric block ciphers after keys are already provisioned rather than establishing keys across a link."
+        "text": "Encrypting bulk storage volumes using a single symmetric block cipher key",
+        "rationale": "Bulk storage encryption uses symmetric block ciphers after keys have already been provisioned."
       },
       {
         "id": "C",
         "text": "Binding a server hostname to an organizational identity through a trusted certificate authority",
-        "rationale": "Identity binding relies on digital certificates issued by a certificate authority rather than a key-exchange protocol."
+        "rationale": "Identity binding relies on digital certificates issued by a certificate authority during PKI enrollment."
       },
       {
         "id": "D",
-        "text": "Establishing shared secret keys securely across an untrusted communication channel",
-        "rationale": "Diffie-Hellman is a cryptographic method used to securely exchange or establish secret keys across an insecure network."
+        "text": "Establishing shared secret keys securely across an untrusted communications channel",
+        "rationale": "Diffie-Hellman is a cryptographic method used to securely exchange or establish secret keys across an insecure network. Two peers compute the same session secret from exchanged public values without transmitting the secret itself."
       }
     ],
     "key": [
@@ -3782,19 +3860,20 @@
     "setting": "neutral",
     "stem": "Two remote gateways need a fresh session secret over an untrusted link without sending the secret itself across the wire, even in encrypted form. Which cryptographic approach fulfills this requirement?",
     "enemies": [
-      "L10090"
+      "L10090",
+      "T10074"
     ],
     "ref_label": "RFC 4949 Internet Security Glossary, Version 2 — Definition of \"key agreement\"",
     "answers": [
       {
         "id": "A",
-        "text": "Symmetric key wrapping with a static pre-shared master key",
-        "rationale": "Key wrapping transmits the encrypted session key across the link rather than negotiating it without transfer."
+        "text": "Symmetric key wrapping with a static master key",
+        "rationale": "Key wrapping transmits an encrypted session key across the link instead of deriving it interactively."
       },
       {
         "id": "B",
-        "text": "Online key agreement using the Diffie-Hellman technique",
-        "rationale": "Diffie-Hellman key agreement lets both parties negotiate a shared key online without ever transferring that key, even encrypted."
+        "text": "Online key agreement using the Diffie-Hellman method",
+        "rationale": "Diffie-Hellman key agreement lets both parties negotiate a shared key online without ever transferring that key, even encrypted. Deriving the secret locally from exchanged public values prevents key interception during transit."
       },
       {
         "id": "C",
@@ -3804,7 +3883,7 @@
       {
         "id": "D",
         "text": "Out-of-band delivery of a plaintext key file through a courier service",
-        "rationale": "Out-of-band courier delivery transfers the physical key offline rather than negotiating a value online."
+        "rationale": "Out-of-band courier delivery transfers a physical key offline and does not negotiate a secret over the link."
       }
     ],
     "key": [
@@ -4471,7 +4550,9 @@
     "level": 2,
     "setting": "neutral",
     "stem": "What minimum cryptographic security strength does NIST SP 800-131A Revision 2 require when applying cryptographic protection?",
-    "enemies": [],
+    "enemies": [
+      "T10067"
+    ],
     "ref_label": "NIST SP 800-131A Rev. 2 — Section 1.2.1 Security Strengths; section 1.1 Background and Purpose",
     "answers": [
       {
@@ -4611,7 +4692,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Which hardware security component is described by NIST as a tamper-resistant integrated circuit built into a computer motherboard for cryptographic operations such as key generation?",
-    "enemies": [],
+    "enemies": [
+      "T10068"
+    ],
     "ref_label": "NIST CSRC Glossary, Trusted Platform Module — Glossary entry (source SP 800-147)",
     "answers": [
       {
@@ -4655,7 +4738,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "Which component is defined in the NIST CSRC Glossary as a physical computing device that safeguards and manages cryptographic keys while providing cryptographic processing?",
-    "enemies": [],
+    "enemies": [
+      "T10069"
+    ],
     "ref_label": "NIST CSRC Glossary, hardware security module (HSM) — Glossary entry (source SP 800-57 Part 2 Rev. 1)",
     "answers": [
       {
@@ -4700,7 +4785,9 @@
     "level": 1,
     "setting": "neutral",
     "stem": "What is the scope of a key management system as defined in NIST SP 800-57 Part 1 Revision 5?",
-    "enemies": [],
+    "enemies": [
+      "T10075"
+    ],
     "ref_label": "NIST SP 800-57 Part 1 Rev. 5; NIST CSRC Glossary — SP 800-57 Part 1 r5 section 2.1 Glossary, \"Key management system\"; section 1 Introduction",
     "answers": [
       {
@@ -4783,7 +4870,8 @@
     "setting": "neutral",
     "stem": "A software team applies obfuscation and self-checking to a commercial desktop client before release. According to NIST SP 800-53 Revision 5, what primary effect are these techniques intended to achieve?",
     "enemies": [
-      "L30098"
+      "L30098",
+      "T10078"
     ],
     "ref_label": "SP 800-53 Rev. 5 — SR-9 Tamper resistance and detection, discussion",
     "answers": [
@@ -5149,7 +5237,8 @@
     "setting": "neutral",
     "stem": "Two microservices exchange API messages and need to verify integrity and origin without public-key certificates. Which mechanism distinguishes HMAC from an unkeyed digest?",
     "enemies": [
-      "L10125"
+      "L10125",
+      "T10070"
     ],
     "ref_label": "FIPS 198-1 The Keyed-Hash Message Authentication Code (HMAC) — Abstract",
     "answers": [
@@ -5196,7 +5285,9 @@
     "level": 2,
     "setting": "neutral",
     "stem": "A security engineer configures internal application gateways to enforce mutual TLS certificate checks and reject unencrypted connections before requests reach backend services. Which functional control category does this deployment implement?",
-    "enemies": [],
+    "enemies": [
+      "T10052"
+    ],
     "ref_label": "SP 800-30 (2002, withdrawn) Risk Management Guide for Information Technology Systems — Section 3.4 Control analysis",
     "answers": [
       {
@@ -5487,7 +5578,9 @@
     "level": 2,
     "setting": "neutral",
     "stem": "Which pair of Transport Layer Security (TLS) protocol versions is formally deprecated and prohibited from use by the IETF?",
-    "enemies": [],
+    "enemies": [
+      "T10062"
+    ],
     "ref_label": "RFC 8996 Deprecating TLS 1.0 and TLS 1.1 — Section 4 Do Not Use TLS 1.0",
     "answers": [
       {
@@ -5532,7 +5625,8 @@
     "setting": "neutral",
     "stem": "An organization signs its authoritative zones with DNSSEC under IETF RFC 4033, yet a passive network observer can still read every queried hostname in plaintext. Which security property do DNSSEC extensions omit?",
     "enemies": [
-      "L10075"
+      "L10075",
+      "T10064"
     ],
     "ref_label": "RFC 4033 DNS Security Introduction and Requirements — Section 1 Introduction",
     "answers": [
@@ -5583,7 +5677,8 @@
     "stem": "An architect needs a NIST-standardized algorithm to establish a shared secret over an untrusted channel that is believed to remain secure even against adversaries who possess a quantum computer. Which standard meets this requirement?",
     "enemies": [
       "L10094",
-      "L10096"
+      "L10096",
+      "T10065"
     ],
     "ref_label": "FIPS 203 Module-Lattice-Based Key-Encapsulation Mechanism Standard — Abstract",
     "answers": [
@@ -5677,7 +5772,8 @@
     "setting": "neutral",
     "stem": "A firmware vendor selects a NIST-standardized digital signature algorithm for long-lived bootloaders that must stay secure even against adversaries possessing a large-scale quantum computer. Which standard meets this requirement?",
     "enemies": [
-      "L10104"
+      "L10104",
+      "T10066"
     ],
     "ref_label": "FIPS 204 Module-Lattice-Based Digital Signature Standard — Abstract",
     "answers": [
@@ -5720,7 +5816,8 @@
     "setting": "rush",
     "stem": "MSgt Rush verifies two candidate software packages against a vendor public key and signature file as shown. Based on the terminal output, what does the check confirm about the two packages?",
     "enemies": [
-      "L10110"
+      "L10110",
+      "T10051"
     ],
     "exhibit": {
       "kind": "terminal",
@@ -5771,37 +5868,37 @@
     "format": "choose-n",
     "level": 2,
     "setting": "neutral",
-    "stem": "An engineering team is hardening a credential database that stores salted and hashed subscriber passwords under NIST SP 800-63B. Which TWO requirements apply specifically to the per-password salt values?",
+    "stem": "An engineering team is hardening a credential database that stores salted and hashed subscriber passwords under NIST SP 800-63B-4. Which TWO requirements apply specifically to the per-password salt values?",
     "enemies": [
       "L10113",
       "T10026"
     ],
-    "ref_label": "SP 800-63B Digital Identity Guidelines: Authentication and Lifecycle Management — Section 5.1.1.2 Memorized secret verifiers",
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers",
     "answers": [
       {
         "id": "A",
         "text": "At least 32 bits in length",
-        "rationale": "NIST SP 800-63B requires each password salt to be at least 32 bits in length."
+        "rationale": "NIST SP 800-63B-4 mandates that each password salt be at least 32 bits in length. Sufficient salt length prevents precomputed rainbow-table attacks across stored verifiers."
       },
       {
         "id": "B",
         "text": "At least 10,000 stretching iterations",
-        "rationale": "Minimum iteration counts apply to the key derivation function rather than to the salt value itself."
+        "rationale": "Iteration counts govern the computational cost of the password-hashing function, not the salt properties."
       },
       {
         "id": "C",
         "text": "Checked against breached credential lists",
-        "rationale": "Breached-list screening applies to subscriber passwords during selection rather than to generated salt values."
+        "rationale": "Blocklist screening evaluates prospective subscriber passwords during enrollment, not generated salt values."
       },
       {
         "id": "D",
         "text": "Rate-limited to block online guessing",
-        "rationale": "Rate limiting governs authentication endpoints against brute-force attempts rather than salt generation."
+        "rationale": "Rate limiting constrains authentication endpoints against online brute-force attempts, not salt generation."
       },
       {
         "id": "E",
-        "text": "Chosen arbitrarily to minimize collisions",
-        "rationale": "NIST SP 800-63B requires choosing each salt arbitrarily so as to minimize salt value collisions among stored hashes."
+        "text": "Chosen to minimize collisions among stored hashes",
+        "rationale": "NIST SP 800-63B-4 requires salts to be chosen to minimize collisions among stored hashes. Unique values prevent multiple subscriber accounts from sharing identical password digests."
       }
     ],
     "n": 2,

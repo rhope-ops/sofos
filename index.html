@@ -29,21 +29,21 @@ const apply=()=>{const resolved=choice==='auto'?(media.matches?'dark':'light'):c
 window.sofosTheme={defaultChoice,get choice(){return choice;},set(value){choice=choices.includes(value)?value:defaultChoice;apply();}};
 apply();media.addEventListener('change',()=>{if(choice==='auto')apply();});})();
 </script>
-<meta name="sofos-build" content="4">
-<script type="application/json" id="release-files">{"adaptive.mjs": "c4b8f9dc9450", "analytics.mjs": "fd1cf7237d0e", "app-state.mjs": "da9bdef29ec5", "app.mjs": "d29ecef58451", "bank-L-D1.json": "36bfb9acff32", "bank-L-D2.json": "7872f0d39bd7", "bank-L-D3.json": "c07eab068cf9", "bank-L-D4.json": "3c5ba7f35ba0", "bank-L-D5.json": "eed9e76fd971", "bank-T-D1.json": "beba8f0ad01a", "bank-T-D2.json": "0358ac51fa86", "bank-T-D3.json": "c7be95072ad7", "bank-T-D4.json": "ee0d864de34c", "bank-T-D5.json": "1deb821be273", "cards-ui.mjs": "9a1e51598afc", "cheatsheets.mjs": "61efc788a841", "checklist.mjs": "890a8cb4be96", "data-load.mjs": "909968ed10e8", "diagnostics.mjs": "e517d6e79c3a", "engine.mjs": "4fcadcd3a93f", "exam-draw.mjs": "c2e36226fb46", "exam-ui.mjs": "99e6025b483e", "exam.mjs": "b2c6f1af7b04", "exhibit.mjs": "50c024d04a51", "flags.mjs": "98efdeaf117e", "flashcards.mjs": "d13e8c5978ac", "glossary-ui.mjs": "1d702d018f90", "glossary.json": "dc3daaf3d62f", "glossary.mjs": "51bb4fb6671f", "hardness.mjs": "dc86c7950141", "history.mjs": "5fc95913295d", "manifest.json": "8f6fc85b8d7e", "nav.mjs": "66dd107192cf", "pagecount.mjs": "1b03b35797ad", "pbq.mjs": "0ead705a87e1", "pictures-svg.mjs": "f28587e03453", "pictures.mjs": "fc2bb7822273", "presentation.mjs": "b1eb00c63a8c", "readiness.mjs": "7faa9014afaf", "scholar-D1.json": "88d0cff64271", "scholar-D2.json": "d0414f010f60", "scholar-D3.json": "d7a863d177b5", "scholar-D4.json": "9c302bd51af9", "scholar-D5.json": "01c8dc740810", "scholar-data.mjs": "20972b138f18", "scholar-ui.mjs": "88e6a54bb5d7", "scholar.mjs": "846d167abf9a", "screens-exam.mjs": "bf42c534044c", "screens-flags.mjs": "4417ea27ab62", "screens-glossary.mjs": "63079f4bdca6", "screens-review.mjs": "e809b51ee8b7", "screens-scholar.mjs": "a1270ed8f0d6", "screens-setup.mjs": "077a9a12a6d0", "screens.mjs": "7e1baf9ff833", "session.mjs": "d2f19d0b3807", "settings.mjs": "f0cafc4105e0", "setup-ui.mjs": "687684beb62d", "srs.mjs": "28cd65337942", "storage-migrate.mjs": "0a8353048b67", "storage.mjs": "706fb4348196", "study-ui.mjs": "ed5b167892df", "styles.css": "1a3915ec3d62", "sw.js": "513ec4ba5d78", "telemetry.mjs": "fccc15ade5d7", "tutorial.mjs": "df1261edc5d2"}</script>
+<meta name="sofos-build" content="5">
+<script type="application/json" id="release-files">{"adaptive.mjs": "c4b8f9dc9450", "analytics.mjs": "fd1cf7237d0e", "app-state.mjs": "da9bdef29ec5", "app.mjs": "845997d14029", "bank-L-D1.json": "422187d069ba", "bank-L-D2.json": "fe3fa6e28186", "bank-L-D3.json": "1c03599e15e6", "bank-L-D4.json": "cf5b1a4b7af7", "bank-L-D5.json": "04b0a23c5527", "bank-T-D1.json": "70b75da6a683", "bank-T-D2.json": "fa1f63f80ae1", "bank-T-D3.json": "2eec6c25a439", "bank-T-D4.json": "58a0892b2ead", "bank-T-D5.json": "8af2b4cbb849", "cards-ui.mjs": "9a1e51598afc", "cheatsheets.mjs": "61efc788a841", "checklist.mjs": "890a8cb4be96", "data-load.mjs": "909968ed10e8", "diagnostics.mjs": "e517d6e79c3a", "engine.mjs": "4fcadcd3a93f", "exam-draw.mjs": "3f58aad1ccd4", "exam-ui.mjs": "99e6025b483e", "exam.mjs": "b2c6f1af7b04", "exhibit.mjs": "50c024d04a51", "flags.mjs": "98efdeaf117e", "flashcards.mjs": "d13e8c5978ac", "glossary-ui.mjs": "1d702d018f90", "glossary.json": "dc3daaf3d62f", "glossary.mjs": "51bb4fb6671f", "hardness.mjs": "dc86c7950141", "history.mjs": "5fc95913295d", "manifest.json": "d79e6034a02f", "nav.mjs": "66dd107192cf", "pagecount.mjs": "1b03b35797ad", "pbq.mjs": "6acb54785ef1", "pictures-svg.mjs": "f28587e03453", "pictures.mjs": "fc2bb7822273", "presentation.mjs": "b1eb00c63a8c", "readiness.mjs": "7faa9014afaf", "scholar-D1.json": "88d0cff64271", "scholar-D2.json": "d0414f010f60", "scholar-D3.json": "d7a863d177b5", "scholar-D4.json": "9c302bd51af9", "scholar-D5.json": "01c8dc740810", "scholar-data.mjs": "20972b138f18", "scholar-ui.mjs": "88e6a54bb5d7", "scholar.mjs": "846d167abf9a", "screens-exam.mjs": "bf42c534044c", "screens-flags.mjs": "4417ea27ab62", "screens-glossary.mjs": "63079f4bdca6", "screens-review.mjs": "e809b51ee8b7", "screens-scholar.mjs": "a1270ed8f0d6", "screens-setup.mjs": "077a9a12a6d0", "screens.mjs": "7e1baf9ff833", "session.mjs": "d2f19d0b3807", "settings.mjs": "f0cafc4105e0", "setup-ui.mjs": "687684beb62d", "srs.mjs": "28cd65337942", "storage-migrate.mjs": "0a8353048b67", "storage.mjs": "706fb4348196", "study-ui.mjs": "ed5b167892df", "styles.css": "de68af6c3fa5", "sw.js": "513ec4ba5d78", "telemetry.mjs": "fccc15ade5d7", "tutorial.mjs": "df1261edc5d2"}</script>
 <script type="importmap">{
   "imports": {
     "./adaptive.mjs": "./adaptive.mjs?v=c4b8f9dc9450",
     "./analytics.mjs": "./analytics.mjs?v=fd1cf7237d0e",
     "./app-state.mjs": "./app-state.mjs?v=da9bdef29ec5",
-    "./app.mjs": "./app.mjs?v=d29ecef58451",
+    "./app.mjs": "./app.mjs?v=845997d14029",
     "./cards-ui.mjs": "./cards-ui.mjs?v=9a1e51598afc",
     "./cheatsheets.mjs": "./cheatsheets.mjs?v=61efc788a841",
     "./checklist.mjs": "./checklist.mjs?v=890a8cb4be96",
     "./data-load.mjs": "./data-load.mjs?v=909968ed10e8",
     "./diagnostics.mjs": "./diagnostics.mjs?v=e517d6e79c3a",
     "./engine.mjs": "./engine.mjs?v=4fcadcd3a93f",
-    "./exam-draw.mjs": "./exam-draw.mjs?v=c2e36226fb46",
+    "./exam-draw.mjs": "./exam-draw.mjs?v=3f58aad1ccd4",
     "./exam-ui.mjs": "./exam-ui.mjs?v=99e6025b483e",
     "./exam.mjs": "./exam.mjs?v=b2c6f1af7b04",
     "./exhibit.mjs": "./exhibit.mjs?v=50c024d04a51",
@@ -55,7 +55,7 @@ apply();media.addEventListener('change',()=>{if(choice==='auto')apply();});})();
     "./history.mjs": "./history.mjs?v=5fc95913295d",
     "./nav.mjs": "./nav.mjs?v=66dd107192cf",
     "./pagecount.mjs": "./pagecount.mjs?v=1b03b35797ad",
-    "./pbq.mjs": "./pbq.mjs?v=0ead705a87e1",
+    "./pbq.mjs": "./pbq.mjs?v=6acb54785ef1",
     "./pictures-svg.mjs": "./pictures-svg.mjs?v=f28587e03453",
     "./pictures.mjs": "./pictures.mjs?v=fc2bb7822273",
     "./presentation.mjs": "./presentation.mjs?v=b1eb00c63a8c",
@@ -85,7 +85,7 @@ apply();media.addEventListener('change',()=>{if(choice==='auto')apply();});})();
 <link rel="preload" href="./font-display-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./font-display-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./font-body-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./styles.css?v=1a3915ec3d62">
+<link rel="stylesheet" href="./styles.css?v=de68af6c3fa5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to study content</a>
@@ -126,7 +126,7 @@ apply();media.addEventListener('change',()=>{if(choice==='auto')apply();});})();
 <p id="answer-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
 <p id="storage-notice" class="status" role="status"></p>
 <footer>
-<span id="app-version">Sofos · v1.3 · 1 Dec 2026</span>
+<span id="app-version">Sofos · v2.0 · 1 Dec 2026</span>
 <p class="disclaimer">Sofos holds original questions; no real exam content. Not affiliated with or endorsed by CompTIA; no CompTIA logo.</p>
 </footer>
 <dialog id="dialog" aria-labelledby="dialog-title"></dialog>

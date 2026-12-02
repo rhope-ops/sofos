@@ -197,7 +197,7 @@ function buildMappingDom(ctx) {
     slotList.appendChild(row);
   }
   root.appendChild(slotList);
-  const tray = createEl(doc, 'div', { class: 'pbq-tray', role: 'group', 'aria-label': 'Available choices' });
+  const tray = createEl(doc, 'div', { class: 'pbq-tray', role: 'group', 'aria-label': 'Available choices', tabindex: '0' });
   for (let i = 0; i < chips.length; i += 1) {
     const chipBtn = buildChipButton(ctx, chips[i], i);
     ctx.chipEls.set(chips[i].id, chipBtn);

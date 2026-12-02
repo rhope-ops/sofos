@@ -17,23 +17,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "An attack is imminent, active, or already successful",
-        "rationale": "Indicators are technical observables suggesting an attack is imminent, underway, or that compromise has already occurred."
+        "text": "An attack is imminent, actively underway, or already successful",
+        "rationale": "NIST SP 800-150 Section 2.2 defines indicators as technical artifacts or observables suggesting an attack is imminent, currently underway, or that a compromise may have already occurred. Sharing hashes, IPs, and domains enables defenders to detect and block active threats rapidly."
       },
       {
         "id": "B",
         "text": "A vulnerability is disclosed, scored, or newly patched",
-        "rationale": "Vulnerability advisories track software flaws and remediation status rather than observable host or network artifacts."
+        "rationale": "Vulnerability advisories track software flaws and vendor patch availability."
       },
       {
         "id": "C",
         "text": "A campaign is attributed, funded, or publicly tracked",
-        "rationale": "Threat actor attribution profiles document adversary motives and sponsorship rather than raw technical observables."
+        "rationale": "Threat actor attribution profiles document adversary sponsorship and strategic motives."
       },
       {
         "id": "D",
         "text": "A control is misconfigured, bypassed, or out of policy",
-        "rationale": "Configuration assessments report policy drift and control gaps rather than signaling hostile network or host observables."
+        "rationale": "Configuration assessments report policy drift and internal compliance gaps."
       }
     ],
     "key": [
@@ -66,22 +66,22 @@
       {
         "id": "A",
         "text": "Government advisories, commercial feeds, and sharing forums",
-        "rationale": "Government advisories, commercial feeds, and sharing forums are external sources maintained outside the organization."
+        "rationale": "Government advisories, commercial feeds, and sharing forums are external intelligence sources maintained outside the enterprise."
       },
       {
         "id": "B",
-        "text": "Enterprise tools, network sensors, and local repositories",
-        "rationale": "Internal sources consist of the organization's own tools, sensors, and repositories that collect, produce, or store threat intelligence."
+        "text": "Enterprise security tools, corporate network sensors, and local repositories",
+        "rationale": "NIST SP 800-150 Section 3.2 identifies internal sources of cyber threat information as the organization's own enterprise tools, network sensors, and local repositories. These in-house systems collect, produce, and store telemetry directly from the bank's environment."
       },
       {
         "id": "C",
         "text": "Vendor bulletins, network sensors, and public repositories",
-        "rationale": "Vendor bulletins and public repositories originate outside the enterprise even though network sensors operate internally."
+        "rationale": "Vendor bulletins and public repositories originate from external third parties."
       },
       {
         "id": "D",
         "text": "Enterprise tools, partner portals, and regulatory bulletins",
-        "rationale": "Partner portals and regulatory bulletins come from outside parties rather than exclusively from enterprise-owned systems."
+        "rationale": "Partner portals and regulatory bulletins originate from outside entities outside the bank's direct ownership."
       }
     ],
     "key": [
@@ -149,7 +149,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A regional clinic enforces response SLAs across four severity bands: Low takes 90 days, Medium takes 30 days, High takes 7 days, and Critical takes 2 days. A newly disclosed billing defect carries a 9.2 metric value. Which SLA governs?",
+    "stem": "A regional clinic enforces response SLAs across four severity bands: Low takes 90 days, Medium takes 30 days, High takes 7 days, and Critical takes 2 days. A newly disclosed billing defect carries a CVSS v4.0 base score of 9.2. Which SLA governs?",
     "enemies": [
       "L20008",
       "T20005",
@@ -175,7 +175,7 @@
       {
         "id": "D",
         "text": "2 days",
-        "rationale": "A rating of 9.2 falls in the 9.0 to 10.0 Critical band, which maps to the 2-day tier."
+        "rationale": "Under FIRST CVSS v4.0 Section 6 Table 22, a base score of 9.2 falls in the 9.0 to 10.0 Critical severity band. That Critical rating maps directly to the clinic's 2-day response SLA."
       }
     ],
     "key": [
@@ -184,6 +184,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "CVSS",
       "SLA"
     ]
   },
@@ -471,7 +472,8 @@
     "setting": "neutral",
     "stem": "A manufacturing firm dismisses a systems engineer with administrative privileges over production servers. Which step best curtails potential sabotage by the departing worker?",
     "enemies": [
-      "L20026"
+      "L20026",
+      "T20117"
     ],
     "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.2 Insider threat",
     "answers": [
@@ -698,7 +700,8 @@
     "setting": "neutral",
     "stem": "A fintech site places a login token inside an HTTP header state item and wants to stop injected JavaScript from reading it. Which directive enforces that guardrail?",
     "enemies": [
-      "L20081"
+      "L20081",
+      "T20113"
     ],
     "ref_label": "Session Management Cheat Sheet — HttpOnly Attribute",
     "answers": [
@@ -931,7 +934,7 @@
     "format": "single",
     "level": 1,
     "setting": "neutral",
-    "stem": "A field-service company documents elevated loss-and-theft risk for issued handsets compared with office workstations. What physical trait drives this higher exposure?",
+    "stem": "During a corporate BYOD risk assessment, what physical trait leaves handheld endpoints far more vulnerable to misplacement or theft than fixed office workstations?",
     "enemies": [
       "L20092"
     ],
@@ -939,23 +942,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Battery capacity of mobile hardware",
-        "rationale": "Battery capacity affects operating runtime rather than the likelihood of physical misplacement or theft."
+        "text": "Limited internal battery capacity",
+        "rationale": "Battery capacity determines operating runtime between charges and does not drive physical loss or theft rates."
       },
       {
         "id": "B",
-        "text": "Storage density of mobile hardware",
-        "rationale": "Storage density determines how much data fits on a device rather than how easily it is lost or stolen."
+        "text": "Solid-state local storage density",
+        "rationale": "Storage density governs how much data fits on flash media without affecting how easily a device is misplaced."
       },
       {
         "id": "C",
-        "text": "Display fragility of mobile hardware",
-        "rationale": "Display fragility increases screen-damage repairs rather than causing higher rates of device theft or loss."
+        "text": "Touchscreen glass display fragility",
+        "rationale": "Display fragility increases hardware repair frequency for dropped devices without causing higher theft rates."
       },
       {
         "id": "D",
-        "text": "Portability of mobile hardware",
-        "rationale": "Because mobile devices are portable, they are more likely to be lost or stolen than traditional desktop systems."
+        "text": "High everyday portability of the device",
+        "rationale": "NIST SP 800-124 Revision 2 Section 3.1 identifies portability as the primary trait making mobile devices far more likely to be lost or stolen than desktop systems. Because users carry handsets and tablets outside controlled offices, physical loss exposure increases substantially."
       }
     ],
     "key": [
@@ -964,8 +967,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Physical",
-      "Service"
+      "BYOD",
+      "Physical"
     ]
   },
   {
@@ -1255,7 +1258,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "A research lab audits four guest logs from its clean-room wing. Pair the four entries on the left with the correct compliance verdict.",
+    "stem": "A research lab audits four guest logs from its clean-room wing against NIST SP 800-53 PE-3(d). Match each log entry on the left to the specific visitor-control determination on the right.",
     "enemies": [
       "L20109"
     ],
@@ -1281,30 +1284,38 @@
     "right": [
       {
         "id": "A",
-        "text": "Meets visitor control"
+        "text": "Violation — unescorted entry past badge doors"
       },
       {
         "id": "B",
-        "text": "Breaches visitor control"
+        "text": "Compliant — continuous escort from sign-in to sign-out"
+      },
+      {
+        "id": "C",
+        "text": "Violation — escort left visitor unsupervised in server aisles"
+      },
+      {
+        "id": "D",
+        "text": "Compliant — guest confined to designated room under supervision"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
-      "1": "A",
-      "2": "B",
-      "3": "A",
-      "4": "B"
+      "1": "B",
+      "2": "A",
+      "3": "D",
+      "4": "C"
     },
     "rationales": {
-      "1": "Continuous accompaniment from arrival to departure fulfills visitor escort and activity control.",
-      "2": "Allowing a courier to move unescorted inside a restricted wing violates visitor escort requirements.",
-      "3": "Confining a guest to an approved room with an assigned host present enforces both escort and activity limits.",
-      "4": "Leaving a consultant unattended to wander restricted aisles fails both escorting and activity control."
+      "1": "An assigned engineer accompanying an external calibrator from sign-in through sign-out maintains continuous escort custody. This satisfies NIST SP 800-53 PE-3(d) for physical access to restricted lab areas.",
+      "2": "A courier walking unescorted past badge doors near calibration racks violates physical visitor escort controls. Under PE-3(d), visitors must not traverse restricted areas without an authorized escort.",
+      "3": "Restricting a guest auditor to a designated briefing room while the host remains present enforces both escorting and activity control. Keeping visitors within authorized spaces prevents incidental exposure of sensitive equipment.",
+      "4": "Allowing a visiting consultant to roam server aisles while the host attends another meeting breaks active supervision. NIST SP 800-53 PE-3(d) requires continuous escorting or formal handoff before the host leaves."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Compliance"
+      "NIST SP 800-53"
     ]
   },
   {
@@ -1321,27 +1332,27 @@
     "enemies": [
       "L20306"
     ],
-    "ref_label": "SP 800-63B Digital Identity Guidelines: Authentication and Lifecycle Management — Section 5.2.3 Use of biometrics",
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.2.3 Use of Biometrics",
     "answers": [
       {
         "id": "A",
         "text": "Deterministic matching versus probabilistic matching",
-        "rationale": "That reverses the two models because biometric templates vary slightly on each scan and cannot rely on exact deterministic equality."
+        "rationale": "Biometric templates vary slightly on each scan and cannot rely on exact deterministic equality."
       },
       {
         "id": "B",
         "text": "Symmetric verification versus asymmetric verification",
-        "rationale": "Symmetric and asymmetric describe cryptographic key architectures rather than how biometric and non-biometric factors compare inputs."
+        "rationale": "Symmetric and asymmetric describe cryptographic key architectures for encryption and signing."
       },
       {
         "id": "C",
         "text": "Asymmetric verification versus symmetric verification",
-        "rationale": "Key symmetry applies to encryption algorithms rather than the statistical versus exact evaluation of authentication factors."
+        "rationale": "Key symmetry applies to cryptographic algorithms and does not describe how authentication factors compare inputs."
       },
       {
         "id": "D",
         "text": "Probabilistic matching versus deterministic matching",
-        "rationale": "NIST SP 800-63B states that biometric comparison is probabilistic, whereas the other authentication factors are deterministic."
+        "rationale": "NIST SP 800-63B-4 Section 3.2.3 states that biometric comparison is probabilistic, whereas other authentication factors are deterministic. Sensors compare biometric samples against tolerance thresholds while passwords and smart cards verify exact values."
       }
     ],
     "key": [
@@ -1458,7 +1469,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "A hospital custodian audits four incidents tied to pharmacy vault hardware. Pair the situations on the left with the proper rekeying action.",
+    "stem": "A hospital custodian reviews four access incidents involving pharmacy vault hardware. Pair each occurrence on the left with the mandatory credential-control response on the right.",
     "enemies": [
       "L20117"
     ],
@@ -1484,30 +1495,40 @@
     "right": [
       {
         "id": "A",
-        "text": "Change required"
+        "text": "Change combination — authorized holder transferred out"
       },
       {
         "id": "B",
-        "text": "No change required"
+        "text": "No change required — custodian role and custody unchanged"
+      },
+      {
+        "id": "C",
+        "text": "Rekey vault — physical key lost off-site"
+      },
+      {
+        "id": "D",
+        "text": "Change combination — keypad entry code compromised"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
-      "1": "A",
+      "1": "C",
       "2": "A",
-      "3": "A",
+      "3": "D",
       "4": "B"
     },
     "rationales": {
-      "1": "Lost physical keys require changing locks or keys to prevent unauthorized entry.",
-      "2": "Transferring an individual who holds a lock combination triggers a mandatory combination change.",
-      "3": "A compromised keypad combination must be changed immediately to restore physical access control.",
-      "4": "Routine refresher training without key loss, compromise, transfer, or termination requires no lock change."
+      "1": "Misplacing the physical pharmacy vault key during an off-site commute directly triggers the lost-key clause of NIST SP 800-53 PE-3(g). Rekeying the lock ensures a finder cannot gain unauthorized physical access.",
+      "2": "When a technician who knows the vault door code transfers permanently to another hospital, PE-3(g) mandates changing the combination. Rotating codes upon personnel transfer prevents former staff from retaining physical access.",
+      "3": "An unauthorized vendor photographing the keypad entry code compromises the secret combination. Under PE-3(g), any suspected or observed combination compromise requires an immediate code change.",
+      "4": "Completing annual refresher training with no role change, transfer, loss, or compromise does not trigger rekeying. None of the PE-3(g) lock-change conditions occurred in this routine event."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hardware"
+      "Mandatory",
+      "Hardware",
+      "Reviews"
     ]
   },
   {
@@ -1611,7 +1632,8 @@
     "setting": "rush",
     "stem": "MSgt Rush reviews compliance telemetry showing nine field tablets returning from travel without a mandatory security update installed. Which interim safeguard contains risk while updates remain pending?",
     "enemies": [
-      "L20346"
+      "L20346",
+      "T20127"
     ],
     "ref_label": "SP 800-40 Rev. 4 — Section 3.5 Maintenance plans, text before 3.5.2",
     "answers": [
@@ -1655,9 +1677,9 @@
     "term_id": "T2.4-003",
     "point": "T2.4-003.app",
     "format": "single",
-    "level": 1,
+    "level": 3,
     "setting": "neutral",
-    "stem": "An aviation logistics group plans a decade-long fleet tracking deployment and wants to avoid hardware and software becoming obsolete mid-service. Which life-cycle practice prevents that drift?",
+    "stem": "An aviation logistics group operates a fleet-tracking platform whose host OS reaches end of vendor support in 14 months, while two core services depend on deprecated libraries over an eight-year remaining service window. Which NIST SP 800-53 control directly prevents this recurring component obsolescence?",
     "enemies": [
       "L20129"
     ],
@@ -1665,23 +1687,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Running static code analysis during build pipelines",
-        "rationale": "Static analysis finds source-code defects early in development but does not replace aging hardware or software over a decade."
+        "text": "Deploy virtual patching rules on the perimeter WAF for legacy APIs",
+        "rationale": "Virtual patching temporarily filters known exploit patterns at the network edge without replacing unsupported operating systems or libraries."
       },
       {
         "id": "B",
-        "text": "Enforcing hardware security modules for key escrow",
-        "rationale": "Key escrow safeguards cryptographic recovery material rather than preventing component obsolescence across the life cycle."
+        "text": "Migrate fleet-tracking signing keys into a hardware security module",
+        "rationale": "Hardware security modules protect cryptographic key storage and operations without addressing aging hardware or end-of-life software."
       },
       {
         "id": "C",
-        "text": "Carrying out a planned technology refresh schedule",
-        "rationale": "Planning and carrying out a technology refresh schedule throughout the system development life cycle addresses obsolescence risk."
+        "text": "Establish a scheduled technology refresh across the system life cycle",
+        "rationale": "NIST SP 800-53 SA-3(3) requires organizations to plan for and implement a technology refresh schedule throughout the system development life cycle. Scheduled refreshes proactively retire end-of-support hardware and software before unpatched dependencies accumulate."
       },
       {
         "id": "D",
-        "text": "Performing annual red-team exercises against external perimeters",
-        "rationale": "Adversarial testing evaluates defensive readiness rather than scheduling replacement of obsolete system components."
+        "text": "Increase authenticated vulnerability scanning from monthly to weekly",
+        "rationale": "More frequent scanning improves detection speed for known flaws without remediating vendor end-of-support software obsolescence."
       }
     ],
     "key": [
@@ -1690,7 +1712,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hardware",
+      "NIST SP 800-53",
+      "OS",
       "Service"
     ]
   },
@@ -1821,9 +1844,9 @@
     "term_id": "T2.4-015",
     "point": "T2.4-015.app",
     "format": "single",
-    "level": 1,
+    "level": 3,
     "setting": "neutral",
-    "stem": "An identity team automates deactivation of contractor logins that show no activity for 90 days. What core security benefit does disabling those expired or inactive entries deliver?",
+    "stem": "During a post-incident review, responders find that an intruder pivoted using a former contractor's VPN account left enabled 140 days after project closeout. Enforcing automated 90-day inactivity deactivation under NIST SP 800-53 AC-2(3) directly supports which security concepts to close this exposure?",
     "enemies": [
       "L20315"
     ],
@@ -1831,23 +1854,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Verifies cryptographic integrity of signed boot loaders",
-        "rationale": "Boot-loader signature verification is provided by Secure Boot rather than disabling inactive accounts."
+        "text": "Separation of duties and dual control to prevent unilateral admin changes",
+        "rationale": "Separation of duties splits sensitive workflows across multiple individuals and does not govern dormant account deactivation."
       },
       {
         "id": "B",
-        "text": "Prevents lateral packet sniffing across switched VLANs",
-        "rationale": "Network segmentation and transport encryption prevent eavesdropping rather than account deactivation."
+        "text": "Non-repudiation and cryptographic signing to preserve VPN audit trails",
+        "rationale": "Log signing protects evidence integrity after events occur without removing stale, exploitable user accounts."
       },
       {
         "id": "C",
-        "text": "Reduces the overall attack surface of the system",
-        "rationale": "Disabling expired or inactive accounts supports least privilege and least functionality, reducing the system's attack surface."
+        "text": "Least privilege and least functionality to reduce the system attack surface",
+        "rationale": "NIST SP 800-53 AC-2(3) states that disabling expired, inactive, or anomalous accounts supports least privilege and least functionality, which reduce the system's attack surface. Removing dormant contractor logins eliminates standing entry points that attackers can abuse for lateral movement."
       },
       {
         "id": "D",
-        "text": "Guarantees non-repudiation for archived financial audit logs",
-        "rationale": "Log non-repudiation depends on cryptographic signing and tamper-evident storage rather than disabling dormant accounts."
+        "text": "Perfect forward secrecy and ephemeral keys to protect past VPN sessions",
+        "rationale": "Forward secrecy shields historical encrypted traffic from later key compromise without eliminating inactive identity accounts."
       }
     ],
     "key": [
@@ -1856,6 +1879,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "NIST SP 800-53",
+      "VPN",
       "Contractor"
     ]
   },
@@ -1869,7 +1894,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "A campus networking team checks four SSID templates for modern Wi-Fi security readiness. Pair the templates on the left with their pass or fail verdict.",
+    "stem": "A campus networking team inspects four SSID deployment templates for modern Wi-Fi cryptographic readiness. Pair each template on the left with its exact conformance outcome on the right.",
     "enemies": [
       "L20185"
     ],
@@ -1877,7 +1902,7 @@
     "left": [
       {
         "id": "1",
-        "text": "Template Alpha: Disables legacy protocols and enforces Protected Management Frames."
+        "text": "Template Alpha: Disables outdated legacy protocols and enforces Protected Management Frames."
       },
       {
         "id": "2",
@@ -1889,31 +1914,39 @@
       },
       {
         "id": "4",
-        "text": "Template Delta: Requires Protected Management Frames and blocks all outdated legacy protocols."
+        "text": "Template Delta: Permits WEP/TKIP fallback while enforcing Protected Management Frames."
       }
     ],
     "right": [
       {
         "id": "A",
-        "text": "Compliant with WPA3"
+        "text": "Non-compliant — PMF must be enabled and required"
       },
       {
         "id": "B",
-        "text": "Non-compliant with WPA3"
+        "text": "Non-compliant — fails both legacy-protocol and mandatory-PMF mandates"
+      },
+      {
+        "id": "C",
+        "text": "Compliant — blocks legacy protocols and enforces mandatory PMF"
+      },
+      {
+        "id": "D",
+        "text": "Non-compliant — outdated legacy cipher fallback must be removed"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
-      "1": "A",
+      "1": "C",
       "2": "B",
-      "3": "B",
-      "4": "A"
+      "3": "A",
+      "4": "D"
     },
     "rationales": {
-      "1": "Disallowing outdated legacy protocols and requiring Protected Management Frames satisfies WPA3 requirements.",
-      "2": "Allowing legacy TKIP fallback and making Protected Management Frames optional violates both WPA3 rules.",
-      "3": "Leaving Protected Management Frames disabled violates the mandatory WPA3 PMF requirement.",
-      "4": "Requiring Protected Management Frames while blocking outdated legacy protocols meets WPA3 requirements."
+      "1": "Template Alpha disables outdated legacy protocols and requires Protected Management Frames, satisfying both WPA3 baseline mandates. Enforcing both settings prevents protocol downgrade and forged management-frame attacks.",
+      "2": "Template Beta allows TKIP fallback and leaves Protected Management Frames optional, failing both core WPA3 requirements. Both legacy cipher support and optional PMF must be corrected before deployment.",
+      "3": "Template Gamma blocks legacy protocols but leaves Protected Management Frames disabled, violating the mandatory PMF rule for WPA3. Without required PMF, clients remain exposed to unauthenticated deauthentication frames.",
+      "4": "Template Delta requires Protected Management Frames but still permits legacy WEP/TKIP fallback. Wi-Fi Alliance WPA3 specifications explicitly disallow outdated legacy protocols alongside requiring PMF."
     },
     "hardness": null,
     "logit": null
@@ -2270,7 +2303,7 @@
       {
         "id": "B",
         "text": "Excerpt 2",
-        "rationale": "Excerpt 2 confidently presents erroneous claims and contradicts its own earlier statement in the same context."
+        "rationale": "Excerpt 2 invents a signing date for Charter 19 and then contradicts its own statement within the same conversation. Presenting erroneous content and contradicting earlier statements in the same context matches confabulation in NIST AI 600-1 Section 5.2.2."
       },
       {
         "id": "C",
@@ -2280,7 +2313,7 @@
       {
         "id": "D",
         "text": "Excerpt 4",
-        "rationale": "Excerpt 4 properly acknowledges missing data rather than fabricating a confident answer."
+        "rationale": "Excerpt 4 properly acknowledges missing calendar data and directs the user to HR."
       }
     ],
     "key": [
@@ -2389,7 +2422,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "After a hospital network outbreak, triage staff log four endpoint findings from pharmacy kiosks and nursing workstations. Pair each finding with the threat category that best explains its spread.",
+    "stem": "After a hospital network outbreak, triage staff log four endpoint findings from pharmacy kiosks and nursing workstations. Match each finding to the malware propagation behavior it demonstrates.",
     "enemies": [
       "L20204"
     ],
@@ -2415,31 +2448,38 @@
     "right": [
       {
         "id": "A",
-        "text": "Self-propagating worm"
+        "text": "Document-borne virus appending code to local executables"
       },
       {
         "id": "B",
-        "text": "File-infecting virus"
+        "text": "Self-propagating worm spreading autonomously across clinical VLANs"
+      },
+      {
+        "id": "C",
+        "text": "File-infecting virus injecting routines into workstation binaries"
+      },
+      {
+        "id": "D",
+        "text": "Network-scanning worm replicating over port 135 without altering files"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
-      "1": "A",
-      "2": "B",
-      "3": "A",
-      "4": "B"
+      "1": "B",
+      "2": "A",
+      "3": "D",
+      "4": "C"
     },
     "rationales": {
-      "1": "A standalone binary spreading across clinical VLANs without human interaction matches a self-contained worm.",
-      "2": "Code triggered by opening a spreadsheet that attaches to existing charting binaries matches a virus.",
-      "3": "A self-contained service replicating over the network without infecting existing files matches a worm.",
-      "4": "Payload execution triggered by running a scanner utility that modifies legitimate binaries matches a virus."
+      "1": "A standalone binary copying itself across clinical VLANs overnight with no clinician signed in is a self-propagating worm. Under NIST SP 800-83 Revision 1 Section 2.1, worms are self-contained and replicate without user interaction.",
+      "2": "Opening a lab-supply spreadsheet that executes embedded code to append itself to charting executables demonstrates a document-borne virus. Unlike a worm, it relies on user execution and infects existing host files.",
+      "3": "A self-contained service scanning port 135 across wards and replicating without modifying existing programs is a network-scanning worm. Leaving existing files unaltered distinguishes self-contained worm spread from file infection.",
+      "4": "Launching a barcode-scanner utility that injects malicious routines into three legitimate workstation binaries is a file-infecting virus. Attaching malicious code to existing host executables defines classic viral infection."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Endpoint",
-      "Network"
+      "Endpoint"
     ]
   },
   {
@@ -2542,7 +2582,7 @@
     "format": "single",
     "level": 1,
     "setting": "neutral",
-    "stem": "What primary goal drives an intruder to install a keylogger on a payroll terminal?",
+    "stem": "Under MITRE ATT&CK T1056.001, what is the primary objective of deploying a keylogger on a user workstation?",
     "enemies": [
       "L20211"
     ],
@@ -2550,23 +2590,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Capturing typed login secrets",
-        "rationale": "Recording keystrokes allows an adversary to obtain credentials as the operator types them."
+        "text": "Intercepting credentials as the user types them",
+        "rationale": "MITRE ATT&CK T1056.001 defines keylogging as logging user keystrokes to intercept credentials as the user enters them. Captured passwords and passphrases allow adversaries to authenticate legitimately without triggering brute-force lockouts."
       },
       {
         "id": "B",
-        "text": "Overloading border switch links",
-        "rationale": "Flooding switch capacity degrades availability rather than collecting typed authentication inputs."
+        "text": "Saturating upstream network switch uplinks",
+        "rationale": "Flooding network links causes denial of service and does not record keyboard input."
       },
       {
         "id": "C",
-        "text": "Corrupting signed BIOS firmware",
-        "rationale": "Tampering with low-level firmware targets boot integrity rather than monitoring keyboard input."
+        "text": "Overwriting signed system UEFI firmware",
+        "rationale": "Firmware tampering targets low-level boot persistence without capturing interactive keystrokes."
       },
       {
         "id": "D",
-        "text": "Encrypting shared archive volumes",
-        "rationale": "Locking archive files for extortion disrupts access rather than capturing entered secrets."
+        "text": "Encrypting shared file-server backup volumes",
+        "rationale": "Encrypting backup volumes is a ransomware impact technique focused on extortion and disruption."
       }
     ],
     "key": [
@@ -2575,6 +2615,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "MITRE ATT&CK",
       "Keylogger"
     ]
   },
@@ -2590,7 +2631,8 @@
     "setting": "neutral",
     "stem": "A forensics engineer examines five suspicious payload locations flagged on a compromised Windows endpoint. Select TWO records that use non-volatile fileless storage.",
     "enemies": [
-      "L20214"
+      "L20214",
+      "T20138"
     ],
     "exhibit": {
       "kind": "dashboard",
@@ -2825,7 +2867,7 @@
     ],
     "exhibit": {
       "kind": "topology",
-      "alt": "Conference Venue Wireless Survey topology showing corporate laptops and four access points broadcasting Corp-WiFi: AP-1 at -64 dBm with 802.1X, AP-2 at -66 dBm with 802.1X, AP-3 at -68 dBm with 802.1X, and AP-4 at a much stronger -32 dBm using an Open network while sending deauthentication frames to force roaming.",
+      "alt": "Conference Venue Wireless Survey topology showing corporate laptops and four access points broadcasting Corp-WiFi: AP-1 at -64 dBm with 802.1X, AP-2 at -66 dBm with 802.1X, AP-3 at -68 dBm with 802.1X, and AP-4 at -32 dBm using an Open network while sending deauthentication frames.",
       "scene": {
         "title": "Conference Venue Wireless Survey (Corp-WiFi)",
         "viewBox": "0 0 440 230",
@@ -2861,7 +2903,7 @@
           {
             "id": "ap4",
             "label": "AP-4 (-32 dBm, Open, Deauth)",
-            "type": "attacker",
+            "type": "router",
             "x": 250,
             "y": 200
           }
@@ -2871,25 +2913,25 @@
             "from": "cli",
             "to": "ap1",
             "label": "Corp-WiFi",
-            "style": "encrypted"
+            "style": "solid"
           },
           {
             "from": "cli",
             "to": "ap2",
             "label": "Corp-WiFi",
-            "style": "encrypted"
+            "style": "solid"
           },
           {
             "from": "cli",
             "to": "ap3",
             "label": "Corp-WiFi",
-            "style": "encrypted"
+            "style": "solid"
           },
           {
             "from": "cli",
             "to": "ap4",
-            "label": "Forced roam",
-            "style": "alert"
+            "label": "Corp-WiFi",
+            "style": "solid"
           }
         ]
       }
@@ -2914,7 +2956,7 @@
       {
         "id": "D",
         "text": "AP-4",
-        "rationale": "Broadcasting a far stronger signal while disrupting legitimate access to entice client connections characterizes an evil twin."
+        "rationale": "AP-4 broadcasts the corporate SSID at an anomalously strong -32 dBm with open authentication while transmitting deauthentication frames. Under MITRE ATT&CK T1557.004, providing stronger signal strength and disrupting legitimate AP access is a classic evil-twin lure."
       }
     ],
     "key": [
@@ -2940,7 +2982,7 @@
     ],
     "exhibit": {
       "kind": "topology",
-      "alt": "Warehouse Switch Mirror Tap topology where Operator PC 10.72.3.10 connects through a switch mirrored to Rogue Tap 10.72.3.99 with four outbound flows: Flow 1 to 10.72.3.21 over HTTPS 443, Flow 2 to 10.72.3.22 over unencrypted Telnet 23, Flow 3 to 10.72.3.23 over SSH 22, and Flow 4 to 10.72.3.24 over LDAPS 636.",
+      "alt": "Warehouse Switch Mirror Tap topology where Operator PC 10.72.3.10 connects through a switch mirrored to Rogue Tap 10.72.3.99 with four outbound flows: Flow 1 to 10.72.3.21 over HTTPS 443, Flow 2 to 10.72.3.22 over Telnet 23, Flow 3 to 10.72.3.23 over SSH 22, and Flow 4 to 10.72.3.24 over LDAPS 636.",
       "scene": {
         "title": "Warehouse Switch Mirror Tap (10.72.3.0/24)",
         "viewBox": "0 0 440 230",
@@ -2962,7 +3004,7 @@
           {
             "id": "tap",
             "label": "Rogue Tap (10.72.3.99)",
-            "type": "attacker",
+            "type": "endpoint",
             "x": 205,
             "y": 200
           },
@@ -3006,31 +3048,31 @@
             "from": "sw",
             "to": "tap",
             "label": "SPAN copy",
-            "style": "alert"
+            "style": "dashed"
           },
           {
             "from": "sw",
             "to": "s1",
             "label": "Flow 1",
-            "style": "encrypted"
+            "style": "solid"
           },
           {
             "from": "sw",
             "to": "s2",
             "label": "Flow 2",
-            "style": "dashed"
+            "style": "solid"
           },
           {
             "from": "sw",
             "to": "s3",
             "label": "Flow 3",
-            "style": "encrypted"
+            "style": "solid"
           },
           {
             "from": "sw",
             "to": "s4",
             "label": "Flow 4",
-            "style": "encrypted"
+            "style": "solid"
           }
         ]
       }
@@ -3045,7 +3087,7 @@
       {
         "id": "B",
         "text": "Flow 2",
-        "rationale": "Telnet transmits authentication traffic over an unencrypted protocol, exposing user credentials to passive capture."
+        "rationale": "Flow 2 connects to 10.72.3.22 over Telnet on port 23, which transmits authentication traffic in plaintext. Because the switch mirrors frames to the rogue tap, passive network sniffing exposes those unencrypted credentials."
       },
       {
         "id": "C",
@@ -3946,44 +3988,49 @@
     "format": "single",
     "level": 4,
     "setting": "neutral",
-    "stem": "An identity architect compares four candidate PAM faillock profiles before rolling them out to customer-facing jump hosts. Which profile carries the greatest risk of causing an environment-wide lockout outage during a brute-force campaign?",
+    "stem": "An identity architect reviews the current PAM faillock configuration on customer-facing jump hosts before tightening brute-force defenses. Which proposed edit to this file carries the greatest risk of causing an environment-wide lockout outage during a brute-force campaign?",
     "enemies": [
       "L20332",
       "T20071"
     ],
     "exhibit": {
       "kind": "config",
-      "alt": "Comparison of four PAM faillock.conf profiles: Profile 1 denies after 5 failures for 900s; Profile 2 denies after 1 failure within 3600s with unlock_time = 0 (permanent manual-only unlock); Profile 3 denies after 8 failures for 300s; Profile 4 denies after 6 failures for 600s.",
-      "text": "# Candidate /etc/security/faillock.conf profiles\n[Profile 1] deny = 5   fail_interval = 900  unlock_time = 900\n[Profile 2] deny = 1   fail_interval = 3600 unlock_time = 0\n[Profile 3] deny = 8   fail_interval = 600  unlock_time = 300\n[Profile 4] deny = 6   fail_interval = 900  unlock_time = 600"
+      "alt": "Active /etc/security/faillock.conf directives showing audit, deny = 5, fail_interval = 900, unlock_time = 900, even_deny_root, and root_unlock_time = 60.",
+      "text": "$ grep -v '^#' /etc/security/faillock.conf\naudit\ndeny = 5\nfail_interval = 900\nunlock_time = 900\neven_deny_root\nroot_unlock_time = 60"
     },
     "ref_label": "MITRE ATT&CK T1110 Brute Force — Mitigations, M1036 Account Use Policies",
     "answers": [
       {
         "id": "A",
-        "text": "Profile 1",
-        "rationale": "Allowing five attempts with an automatic 15-minute unlock balances defense against accidental lockouts."
+        "text": "Change fail_interval from 900 to 600 while keeping unlock_time at 900",
+        "rationale": "Shortening the failure-counting window from 15 minutes to 10 minutes reduces accidental lockouts while preserving automatic recovery."
       },
       {
         "id": "B",
-        "text": "Profile 2",
-        "rationale": "Locking accounts permanently after a single failure is overly strict and can create a denial-of-service condition during brute force."
+        "text": "Change deny to 1 and set unlock_time to 0 requiring manual admin unlock",
+        "rationale": "Locking every targeted account permanently after a single failed login creates an overly strict policy that attackers can weaponize during a brute-force campaign. MITRE ATT&CK T1110 Mitigation M1036 warns that an overly strict lockout policy can cause a denial-of-service condition rendering the environment unusable."
       },
       {
         "id": "C",
-        "text": "Profile 3",
-        "rationale": "Eight allowed attempts with a 5-minute automatic unlock avoids widespread permanent lockouts."
+        "text": "Increase deny from 5 to 8 while keeping fail_interval at 900",
+        "rationale": "Raising the failure threshold to eight attempts gives legitimate users more margin and lowers the likelihood of widespread lockouts."
       },
       {
         "id": "D",
-        "text": "Profile 4",
-        "rationale": "Six attempts with a 10-minute automatic unlock restores access without administrative intervention."
+        "text": "Reduce root_unlock_time from 60 to 30 while keeping audit enabled",
+        "rationale": "Shortening the root unlock timer restores administrative access faster and does not cause permanent lockouts across user accounts."
       }
     ],
     "key": [
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Reviews",
+      "File",
+      "Audit"
+    ]
   },
   {
     "id": "T20073",
@@ -4077,7 +4124,7 @@
     "format": "place",
     "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush configures a clinical portal under NIST SP 800-53 AC-10 so contractors may hold at most 1 active session and staff clinicians may hold at most 2 active sessions. Place the enforced portal action on each incoming connection request.",
+    "stem": "MSgt Rush configures a clinical web portal so contractors may keep at most one live login and staff clinicians may keep at most two live logins. Assign the enforced gateway ruling and justification to each incoming sign-in attempt.",
     "enemies": [
       "L20266"
     ],
@@ -4103,32 +4150,36 @@
     "tokens": [
       {
         "id": "A",
-        "text": "Allow connection"
+        "text": "Allow — clinician within 2-session limit"
       },
       {
         "id": "B",
-        "text": "Reject connection"
+        "text": "Reject — contractor 1-session limit exceeded"
+      },
+      {
+        "id": "C",
+        "text": "Allow — contractor within 1-session limit"
+      },
+      {
+        "id": "D",
+        "text": "Reject — clinician 2-session limit exceeded"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
       "S1": "B",
       "S2": "A",
-      "S3": "B",
-      "S4": "A"
+      "S3": "D",
+      "S4": "C"
     },
     "rationales": {
-      "S1": "A contractor already at the 1-session maximum cannot open a second concurrent session.",
-      "S2": "A staff clinician opening a second session stays within the 2-session concurrent limit.",
-      "S3": "A staff clinician attempting a third simultaneous login exceeds the 2-session cap.",
-      "S4": "A contractor with zero active sessions is within the 1-session allowance."
+      "S1": "A contractor who already holds 1 active VPN session would exceed the 1-session AC-10 ceiling by opening a second portal login. The portal must reject the connection to enforce the concurrent session limit.",
+      "S2": "A staff clinician with 1 active workstation login opening a tablet session reaches 2 active sessions. Because clinicians are permitted up to 2 concurrent sessions under AC-10, the connection is allowed.",
+      "S3": "A staff clinician with 2 active sessions requesting a third kiosk login exceeds the configured 2-session maximum. NIST SP 800-53 AC-10 requires rejecting the excess session attempt.",
+      "S4": "A contractor with 0 active sessions initiating a single portal login stays within the 1-session cap. Because no concurrent limit is breached, the portal permits the connection."
     },
     "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "NIST SP 800-53",
-      "Active"
-    ]
+    "logit": null
   },
   {
     "id": "T20075",
@@ -4225,7 +4276,8 @@
     "setting": "neutral",
     "stem": "A SOC responder inspects four HTTP requests extracted from an edge reverse-proxy access log. Which request attempts directory path traversal?",
     "enemies": [
-      "L20335"
+      "L20335",
+      "T20135"
     ],
     "exhibit": {
       "kind": "log",
@@ -4278,7 +4330,8 @@
     "setting": "neutral",
     "stem": "An analyst correlates failed SSH authentication bursts from four external hosts against a bastion server with a 5-failure lockout policy. Which source IP is executing a password-spraying pattern to avoid account lockouts?",
     "enemies": [
-      "L20336"
+      "L20336",
+      "T20136"
     ],
     "exhibit": {
       "kind": "log",
@@ -4331,7 +4384,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "Threat hunters at a logistics firm uncover four credential-cracking artifacts during a post-breach review. Match each artifact to whether it represents an online or offline brute-force approach.",
+    "stem": "Threat hunters at a logistics firm uncover four password-guessing artifacts during a post-breach review. Pair each artifact with the exact attack variant and delivery technique it demonstrates under MITRE ATT&CK T1110.",
     "enemies": [
       "L20287"
     ],
@@ -4357,28 +4410,39 @@
     "right": [
       {
         "id": "A",
-        "text": "Online credential attack"
+        "text": "Online brute force — automated login flood against web SSO"
       },
       {
         "id": "B",
-        "text": "Offline hash attack"
+        "text": "Offline hash cracking — local GPU wordlist run against /etc/shadow"
+      },
+      {
+        "id": "C",
+        "text": "Online brute force — scripted PIN guessing against cloud IMAP"
+      },
+      {
+        "id": "D",
+        "text": "Offline directory cracking — local attack against stolen NTDS.dit"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
       "1": "B",
       "2": "A",
-      "3": "B",
-      "4": "A"
+      "3": "D",
+      "4": "C"
     },
     "rationales": {
-      "1": "Testing guesses locally against a stolen shadow hash file occurs offline against acquired credential data.",
-      "2": "Submitting login requests to an active SSO service interacts directly with a live verifier online.",
-      "3": "Cracking an extracted directory database without contacting an authentication server is offline brute force.",
-      "4": "Guessing PINs against a live cloud IMAP server relies on online service validation."
+      "1": "Running dictionary wordlists on a local GPU rig against an exfiltrated /etc/shadow file requires zero interaction with a live login service. MITRE ATT&CK T1110 classifies cracking previously acquired credential hashes locally as offline brute force.",
+      "2": "Sending 9,000 automated login posts per hour to a customer SSO endpoint tests candidate passwords directly against the live authentication service. Direct service interaction defines online brute force under T1110.",
+      "3": "Recovering a cracked NTDS.dit database and wordlists on a jump host with no outbound authentication traffic indicates offline directory cracking. Attackers extract Active Directory hashes to crack them without triggering domain lockouts.",
+      "4": "Remote scripts testing thousands of PIN combinations directly against a cloud IMAP server interact continuously with the mail authentication service. Live credential validation attempts against a remote service constitute online brute force."
     },
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "MITRE ATT&CK"
+    ]
   },
   {
     "id": "T20079",
@@ -4591,7 +4655,8 @@
     "setting": "neutral",
     "stem": "A rogue browser add-on installed in a corporate workstation begins reading authenticated intranet pages without triggering an operating-system exploit. Which browser-extension characteristic enables this immediate access?",
     "enemies": [
-      "L20078"
+      "L20078",
+      "T20126"
     ],
     "ref_label": "ATT&CK T1176.001 Software Extensions: Browser Extensions — Technique description",
     "answers": [
@@ -4634,7 +4699,8 @@
     "setting": "neutral",
     "stem": "A municipal utility must keep a specialized SCADA data historian running for six more months after its operating system reaches vendor end-of-life. Which network control best reduces exposure while the host remains operational?",
     "enemies": [
-      "L20308"
+      "L20308",
+      "T20133"
     ],
     "ref_label": "NIST SP 800-53 Rev. 5 — SA-22 Unsupported System Components, Discussion",
     "answers": [
@@ -4906,6 +4972,2712 @@
     "logit": null,
     "key_terms": [
       "Remediation"
+    ]
+  },
+  {
+    "id": "T20111",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.4",
+    "term_id": "T2.4-022",
+    "point": "T2.4-022.def",
+    "format": "place",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A vulnerability analyst runs an external Nmap TCP connect and service-version scan against app01.example.com during an exposure audit. Based on the capture, place the most appropriate security assessment and action on each observed finding.",
+    "enemies": [
+      "L20197"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "Nmap -sT -sV scan of app01.example.com (198.51.100.14) showing port 8080/tcp open (tcpwrapped) while ports 8443/tcp and 9090/tcp are closed.",
+      "text": "$ nmap -sT -sV -p 8080,8443,9090 198.51.100.14\nStarting Nmap 7.94SVN at 2026-11-29 17:14 UTC\nNmap scan report for app01.example.com (198.51.100.14)\nHost is up (0.00011s latency).\nPORT      STATE  SERVICE    VERSION\n8080/tcp  open   tcpwrapped\n9090/tcp  closed unknown\n8443/tcp  closed unknown\nNmap done: 1 IP address (1 host up) scanned in 2.47 seconds"
+    },
+    "ref_label": "NIST CSRC Glossary: misconfiguration (source NIST SP 800-128) — Glossary entry \"misconfiguration\"",
+    "slots": [
+      {
+        "id": "S1",
+        "text": "8080/tcp reports open (tcpwrapped) on 198.51.100.14"
+      },
+      {
+        "id": "S2",
+        "text": "8443/tcp reports closed (unknown) during TCP connect scan"
+      },
+      {
+        "id": "S3",
+        "text": "9090/tcp reports closed (unknown) during TCP connect scan"
+      },
+      {
+        "id": "S4",
+        "text": "Host 198.51.100.14 responds to external probes in 0.00011s"
+      }
+    ],
+    "tokens": [
+      {
+        "id": "A",
+        "text": "Verify administrative console remains stopped and unused"
+      },
+      {
+        "id": "B",
+        "text": "Audit listening service on 8080 and tighten access controls"
+      },
+      {
+        "id": "C",
+        "text": "Enforce perimeter ingress filtering to limit port discovery"
+      },
+      {
+        "id": "D",
+        "text": "Confirm no unintended TLS web service is bound on 8443"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "S1": "B",
+      "S2": "D",
+      "S3": "A",
+      "S4": "C"
+    },
+    "rationales": {
+      "S1": "An open tcpwrapped port on 8080/tcp completes a TCP handshake before closing the probe, indicating an exposed listening service or misconfigured host wrapper. Auditing the bound daemon and restricting access controls eliminates unnecessary attack surface.",
+      "S2": "A closed state on 8443/tcp confirms the kernel actively rejected the connection with no listening daemon bound to that alternate HTTPS port. Documenting this confirms no rogue TLS service is running on 8443.",
+      "S3": "A closed state on 9090/tcp indicates the administrative console port is not accepting connections. Verifying the service remains stopped prevents unintended management exposure.",
+      "S4": "Fast probe responses returning explicit closed states reveal that the host is directly reachable and lacks stateful perimeter drop rules. Applying ingress filtering reduces reconnaissance visibility across scanned ports."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "IP"
+    ]
+  },
+  {
+    "id": "T20112",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.5",
+    "term_id": "T2.5-053-M03",
+    "point": "T2.5-053-M03.def",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An incident responder runs OpenSSL s_client against dev.example.com:443 after users report browser trust warnings on a remote portal. Match each handshake observation from the capture to the security risk or remediation it directly indicates.",
+    "enemies": [
+      "L20293"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "OpenSSL s_client output for dev.example.com showing identical subject and issuer (O=Example Corp, CN=dev.example.com) and Verify return code: 18 (self-signed certificate).",
+      "text": "$ openssl s_client -connect dev.example.com:443\nsubject=O = Example Corp, CN = dev.example.com\nissuer=O = Example Corp, CN = dev.example.com\nVerify return code: 18 (self-signed certificate)\ndepth=0 O = Example Corp, CN = dev.example.com\nverify error:num=18:self-signed certificate"
+    },
+    "ref_label": "MITRE ATT&CK T1557 Adversary-in-the-Middle — Technique description",
+    "left": [
+      {
+        "id": "1",
+        "text": "subject and issuer both read O = Example Corp, CN = dev.example.com"
+      },
+      {
+        "id": "2",
+        "text": "Verify return code: 18 (self-signed certificate)"
+      },
+      {
+        "id": "3",
+        "text": "Client connects despite missing trusted root CA chain"
+      },
+      {
+        "id": "4",
+        "text": "Production-facing portal serves a self-signed dev certificate"
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Exposes users to adversary-in-the-middle impersonation if bypassed"
+      },
+      {
+        "id": "B",
+        "text": "Confirms certificate signed itself with no external CA authority"
+      },
+      {
+        "id": "C",
+        "text": "Replace with a certificate issued by a trusted enterprise or public CA"
+      },
+      {
+        "id": "D",
+        "text": "Flags failed PKI trust validation during the TLS handshake"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "B",
+      "2": "D",
+      "3": "A",
+      "4": "C"
+    },
+    "rationales": {
+      "1": "Identical subject and issuer distinguished names prove the leaf certificate signed itself without chaining to an issuing certificate authority. Without an external CA signature, clients cannot verify server identity through standard PKI trust.",
+      "2": "OpenSSL Verify return code 18 explicitly reports a self-signed certificate error during chain validation. This error signals that the TLS handshake failed trust verification.",
+      "3": "When users click through certificate warnings on an untrusted self-signed certificate, they cannot distinguish the legitimate host from an intercepting proxy. This directly enables adversary-in-the-middle interception of credentials and session traffic.",
+      "4": "Serving a self-signed development certificate on a user-facing HTTPS endpoint violates enterprise PKI standards. Provisioning a properly signed certificate from a trusted CA restores verifiable authentication."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Remediation",
+      "Self-signed"
+    ]
+  },
+  {
+    "id": "T20113",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.3",
+    "term_id": "T2.3-016",
+    "point": "T2.3-016.def",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A web security engineer inspects the HTTP login response from portal.example.com using curl. Match each configuration weakness visible in the capture to the specific hardening fix that mitigates it.",
+    "enemies": [
+      "L20082",
+      "T20016"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "HTTP/1.0 200 OK response from portal.example.com showing Server: WebApp/2.4.1, X-Powered-By: Express, Set-Cookie sessionid without Secure, HttpOnly, or SameSite flags, and no HSTS or CSP headers.",
+      "text": "$ curl -sS -i https://portal.example.com/login\nHTTP/1.0 200 OK\nServer: WebApp/2.4.1\nDate: Sun, 29 Nov 2026 17:14:58 GMT\nContent-Type: text/html; charset=utf-8\nSet-Cookie: sessionid=a9f3c2d1e4b8; Path=/\nX-Powered-By: Express\n\n<html><body>Login</body></html>"
+    },
+    "ref_label": "ATT&CK T1539 Steal Web Session Cookie — Technique description",
+    "left": [
+      {
+        "id": "1",
+        "text": "Set-Cookie omits the HttpOnly attribute on sessionid"
+      },
+      {
+        "id": "2",
+        "text": "Set-Cookie omits the Secure attribute on sessionid"
+      },
+      {
+        "id": "3",
+        "text": "Server: WebApp/2.4.1 and X-Powered-By: Express appear in headers"
+      },
+      {
+        "id": "4",
+        "text": "No Strict-Transport-Security header is returned on HTTPS login"
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Enforce HSTS to block protocol downgrade to plaintext HTTP"
+      },
+      {
+        "id": "B",
+        "text": "Suppress server version banners to limit software fingerprinting"
+      },
+      {
+        "id": "C",
+        "text": "Add HttpOnly so client-side scripts cannot read session cookies"
+      },
+      {
+        "id": "D",
+        "text": "Add Secure so browsers transmit session cookies strictly over HTTPS"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "C",
+      "2": "D",
+      "3": "B",
+      "4": "A"
+    },
+    "rationales": {
+      "1": "Without the HttpOnly attribute, injected JavaScript from a cross-site scripting flaw can read document.cookie and exfiltrate sessionid. Adding HttpOnly blocks script access and helps prevent session cookie theft under MITRE ATT&CK T1539.",
+      "2": "Without the Secure attribute, a browser can transmit the sessionid cookie over an unencrypted HTTP request if a user follows a plaintext link. Adding Secure ensures the session token travels exclusively over encrypted TLS connections.",
+      "3": "Exposing Server: WebApp/2.4.1 and X-Powered-By: Express discloses exact stack versions to reconnaissance scanners. Suppressing unnecessary technology banners reduces targeted exploit selection.",
+      "4": "Omitting Strict-Transport-Security allows browsers to attempt plaintext HTTP connections before redirection. Enforcing HSTS instructs browsers to require HTTPS automatically, blocking downgrade interception."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Hardening"
+    ]
+  },
+  {
+    "id": "T20114",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.5",
+    "term_id": "T2.5-046",
+    "point": "T2.5-046.def",
+    "format": "place",
+    "level": 4,
+    "setting": "rush",
+    "stem": "MSgt Rush audits scheduled maintenance scripts in /opt/scripts on a Linux database server. Place the correct security finding or remediation on each audit element observed in the capture.",
+    "enemies": [
+      "L20279"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "find -perm -0002 and ls -l output for /opt/scripts showing backup-db.sh with world-writable permissions (-rwxrwxrwx) owned by root alongside rotate.sh (-rwxr-x---).",
+      "text": "$ find /opt/scripts -type f -perm -0002 -printf '%M %u %g %s %p\\n'\n-rwxrwxrwx root root 22 /opt/scripts/backup-db.sh\n$ ls -l /opt/scripts\n-rwxrwxrwx 1 root root 22 Nov 29 17:14 backup-db.sh\n-rwxr-x--- 1 root root 22 Nov 29 17:14 rotate.sh"
+    },
+    "ref_label": "CAPEC-233 Privilege Escalation — Description",
+    "slots": [
+      {
+        "id": "S1",
+        "text": "/opt/scripts/backup-db.sh shows -rwxrwxrwx owned by root"
+      },
+      {
+        "id": "S2",
+        "text": "/opt/scripts/rotate.sh shows -rwxr-x--- owned by root"
+      },
+      {
+        "id": "S3",
+        "text": "find /opt/scripts -type f -perm -0002 command"
+      },
+      {
+        "id": "S4",
+        "text": "Root cron job executes /opt/scripts/backup-db.sh nightly"
+      }
+    ],
+    "tokens": [
+      {
+        "id": "A",
+        "text": "Audit script contents for tampering before the next root execution"
+      },
+      {
+        "id": "B",
+        "text": "Retain compliant permissions restricting writes to root"
+      },
+      {
+        "id": "C",
+        "text": "Restrict mode to 0750 to eliminate local privilege escalation"
+      },
+      {
+        "id": "D",
+        "text": "Identifies world-writable files modifiable by any local user"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "S1": "C",
+      "S2": "B",
+      "S3": "D",
+      "S4": "A"
+    },
+    "rationales": {
+      "S1": "Mode 0777 (-rwxrwxrwx) on a root-owned script lets any unprivileged local user append arbitrary commands that run with root privileges. Changing permissions to 0750 removes world-write access and closes the CAPEC-233 privilege escalation vector.",
+      "S2": "Mode 0750 (-rwxr-x---) restricts write permissions to the root owner and denies all access to world users. No permission remediation is needed for rotate.sh.",
+      "S3": "The -perm -0002 flag in GNU find searches specifically for files with the world-writable permission bit set. Auditors use this check to locate local privilege-escalation targets across script directories.",
+      "S4": "Because backup-db.sh was world-writable prior to discovery, a local attacker could have already injected malicious payloads into it. Inspecting the script against a known-good hash before the next scheduled root run prevents delayed compromise."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Remediation",
+      "Database",
+      "Server"
+    ]
+  },
+  {
+    "id": "T20115",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.5",
+    "term_id": "T2.5-002",
+    "point": "T2.5-002.def",
+    "format": "match",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "An analyst performs static triage on a suspicious email attachment named invoice_Q4.pdf using file and strings. Match each artifact from the capture to the triage conclusion it supports.",
+    "enemies": [
+      "L20202"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "file -b output identifying invoice_Q4.pdf as a 64-bit ELF executable rather than a PDF, and strings output extracting http://c2.example.com/beacon and X-Agent-Id: drop-01.",
+      "text": "$ file -b invoice_Q4.pdf\nELF 64-bit LSB pie executable, x86-64, version 1 (SYSV),\ndynamically linked, interpreter /lib64/ld-linux-x86-64.so.2\n$ strings -n 12 invoice_Q4.pdf | grep -E 'http|X-Agent'\nhttp://c2.example.com/beacon\nX-Agent-Id: drop-01"
+    },
+    "ref_label": "NIST SP 800-83 Rev. 1 — Section 2.1 Forms of Malware",
+    "left": [
+      {
+        "id": "1",
+        "text": "invoice_Q4.pdf identified as ELF 64-bit LSB pie executable"
+      },
+      {
+        "id": "2",
+        "text": "strings extracts http://c2.example.com/beacon"
+      },
+      {
+        "id": "3",
+        "text": "strings extracts X-Agent-Id: drop-01"
+      },
+      {
+        "id": "4",
+        "text": "Interpreter listed as /lib64/ld-linux-x86-64.so.2"
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Hardcoded C2 callback URL for egress firewall and DNS blocking"
+      },
+      {
+        "id": "B",
+        "text": "Compiled Linux x86-64 binary target environment"
+      },
+      {
+        "id": "C",
+        "text": "Trojan masquerading an executable binary behind a PDF extension"
+      },
+      {
+        "id": "D",
+        "text": "Custom HTTP header indicator for proxy and IDS hunting"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "C",
+      "2": "A",
+      "3": "D",
+      "4": "B"
+    },
+    "rationales": {
+      "1": "Naming a compiled 64-bit ELF executable invoice_Q4.pdf disguises malicious code as a benign financial document. Under NIST SP 800-83 Revision 1, a self-contained program that appears benign while hiding malicious functionality is a Trojan horse.",
+      "2": "Extracting http://c2.example.com/beacon reveals a hardcoded command-and-control callback endpoint. Defenders can immediately block the domain at DNS and web proxies and search historical logs for prior beacons.",
+      "3": "The custom X-Agent-Id: drop-01 string represents a distinctive HTTP header tag used by the implant. Analysts can build proxy or IDS signatures around this header to detect additional infected hosts.",
+      "4": "The dynamic linker path /lib64/ld-linux-x86-64.so.2 confirms the binary is compiled for 64-bit x86 Linux hosts. Identifying the target architecture scopes endpoint hunting to Linux systems."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Email",
+      "File"
+    ]
+  },
+  {
+    "id": "T20116",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.2",
+    "term_id": "T2.2-001",
+    "point": "T2.2-001.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Threat intelligence links a wave of credential-harvesting spam, spoofed invoice portals, and automated wire-transfer theft targeting regional credit unions to a coordinated syndicate. Which threat-actor profile best accounts for these tactics and motivation?",
+    "enemies": [
+      "L20023"
+    ],
+    "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, criminal groups",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Organized criminal group pursuing direct monetary gain through fraud",
+        "rationale": "NIST SP 800-12 Revision 1 describes criminal groups as adversaries attacking systems for monetary gain using spam, phishing, and spyware for identity theft and online fraud. Coordinating credential harvesting with wire-transfer theft directly reflects financially motivated organized crime."
+      },
+      {
+        "id": "B",
+        "text": "Hacktivist collective seeking political visibility",
+        "rationale": "Hacktivists typically disrupt or deface targets to advance ideological causes without focusing on covert financial wire theft."
+      },
+      {
+        "id": "C",
+        "text": "Unskilled opportunist running public exploit scripts",
+        "rationale": "Unskilled opportunists rely on prepackaged scripts for quick intrusion and lack the coordinated fraud infrastructure described here."
+      },
+      {
+        "id": "D",
+        "text": "Accidental insider misconfiguring payment routing tables",
+        "rationale": "An accidental insider causes unintended operational errors from within the perimeter and does not run external spam campaigns."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T20117",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.2",
+    "term_id": "T2.2-005",
+    "point": "T2.2-005.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Audit logs show a database engineer using an assigned VPN token and valid DBA credentials after hours to export customer billing tables to a personal cloud bucket. Under NIST terminology, which threat source classification applies to this actor?",
+    "enemies": [
+      "L20027",
+      "T20010"
+    ],
+    "ref_label": "CSRC Glossary, insider — Definition (source RFC 4949, SP 800-82 Rev. 3)",
+    "answers": [
+      {
+        "id": "A",
+        "text": "External competitor conducting open-source reconnaissance",
+        "rationale": "An external competitor operates outside the organization's security perimeter and lacks valid internal VPN and database credentials."
+      },
+      {
+        "id": "B",
+        "text": "Authorized insider operating within the security perimeter",
+        "rationale": "The NIST CSRC Glossary defines an insider as an entity inside the security perimeter that is authorized to access system resources. Abusing legitimate VPN tokens and assigned DBA permissions exemplifies an insider threat."
+      },
+      {
+        "id": "C",
+        "text": "Shadow IT vendor deploying unapproved SaaS integrations",
+        "rationale": "Shadow IT involves unsanctioned software adoption by business units and does not describe an engineer exfiltrating tables with valid credentials."
+      },
+      {
+        "id": "D",
+        "text": "Nation-state proxy exploiting an unpatched perimeter gateway",
+        "rationale": "External perimeter exploitation bypasses boundary defenses from outside the network without relying on assigned employee access."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "VPN",
+      "Database",
+      "Audit"
+    ]
+  },
+  {
+    "id": "T20118",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.2",
+    "term_id": "T2.2-008",
+    "point": "T2.2-008.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Responders uncover stealthy, long-dwell implants harvesting diplomatic correspondence and defense-contracting blueprints across a ministry network with zero ransom demand or outage. Which threat actor category aligns with this strategic espionage campaign?",
+    "enemies": [
+      "L20030"
+    ],
+    "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, foreign intelligence services",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Ransomware affiliate monetizing encrypted file shares",
+        "rationale": "Ransomware affiliates disrupt availability and demand payment for decryption keys instead of conducting quiet long-term espionage."
+      },
+      {
+        "id": "B",
+        "text": "Commercial broker selling stolen payment card dumps",
+        "rationale": "Carding brokers target retail payment systems for rapid resale value and do not maintain stealthy access for diplomatic intelligence."
+      },
+      {
+        "id": "C",
+        "text": "Foreign intelligence service conducting cyber collection",
+        "rationale": "NIST SP 800-12 Revision 1 notes that foreign intelligence services use cyber tools as part of their information-gathering and espionage activities. Stealthy, multi-month collection of diplomatic and defense blueprints without financial extortion matches state intelligence tradecraft."
+      },
+      {
+        "id": "D",
+        "text": "Script kiddie probing exposed ports for notoriety",
+        "rationale": "Unskilled attackers rely on noisy public scanners and lack the patience and discipline required for stealthy intelligence collection."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Espionage",
+      "Network"
+    ]
+  },
+  {
+    "id": "T20119",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.2",
+    "term_id": "T2.2-011",
+    "point": "T2.2-011.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A battery manufacturer discovers that covert malware on its R&D file server exfiltrated confidential cathode formulas and manufacturing tolerances months before a rival announced an identical cell design. Which motivation and activity best characterizes this breach?",
+    "enemies": [
+      "L20032"
+    ],
+    "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, industrial spies",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Service disruption aimed at causing public infrastructure outages",
+        "rationale": "Disruptive attacks focus on degrading availability or destroying operational systems without quietly stealing proprietary designs."
+      },
+      {
+        "id": "B",
+        "text": "Bragging-rights intrusion driven by personal curiosity",
+        "rationale": "Thrill-seeking intruders break into networks for challenge or notoriety and do not covertly harvest commercial manufacturing tolerances."
+      },
+      {
+        "id": "C",
+        "text": "Regulatory non-compliance resulting from misconfigured backups",
+        "rationale": "Misconfigured backups represent an operational control gap and do not explain deliberate malware deployment to steal R&D formulas."
+      },
+      {
+        "id": "D",
+        "text": "Industrial espionage targeting proprietary intellectual property and know-how",
+        "rationale": "NIST SP 800-12 Revision 1 characterizes industrial espionage as clandestine acquisition of intellectual property and technical know-how for competitive advantage. Exfiltrating cathode formulas and production tolerances ahead of a rival launch fits this exact pattern."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Confidential",
+      "Server",
+      "File"
+    ]
+  },
+  {
+    "id": "T20120",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.2",
+    "term_id": "T2.2-015",
+    "point": "T2.2-015.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "Incident commanders review the briefing dashboard after an attacker encrypts billing servers and warns of leaking stolen patient records unless cryptocurrency is wired within 72 hours. Which criminal tactic is the primary driver of this operation?",
+    "enemies": [
+      "L20299"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Incident 2026-0412 dashboard showing 14 encrypted billing VMs, 42 GB staged EHR data, a 72-hour cryptocurrency payment demand for a decryptor and non-release, initial access via stolen credentials, and attribution to a financially motivated syndicate.",
+      "scene": {
+        "title": "Incident 2026-0412 — Threat Triage Summary",
+        "panels": [
+          {
+            "title": "Impact Scope",
+            "detail": "14 billing VMs encrypted (.locked); 42 GB EHR staged externally"
+          },
+          {
+            "title": "Attacker Demand",
+            "detail": "72-hour countdown timer; payment demanded for decryptor and non-release"
+          },
+          {
+            "title": "Initial Vector",
+            "detail": "Compromised remote-access credential reused from infostealer log"
+          },
+          {
+            "title": "Attribution Note",
+            "detail": "Financially motivated syndicate; no political manifesto posted"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "Encrypted Hosts",
+            "value": "14"
+          },
+          {
+            "label": "Deadline",
+            "value": "72 hrs"
+          }
+        ]
+      }
+    },
+    "ref_label": "SP 800-12 Rev. 1 An Introduction to Information Security — Section 4.1.3 Malicious hacker, criminal groups",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Cyber extortion coercing payment via encryption and public leak ultimatum",
+        "rationale": "NIST SP 800-12 Revision 1 describes extortion as a criminal group demanding money by threatening a cyber attack or by encrypting victim data until paid. Combining host encryption with a 72-hour leak ultimatum exemplifies double-extortion criminal operations."
+      },
+      {
+        "id": "B",
+        "text": "Supply-chain sabotage poisoning signed vendor firmware updates",
+        "rationale": "Supply-chain sabotage tampers with upstream vendor software distributions and does not match credential-based ransomware demands."
+      },
+      {
+        "id": "C",
+        "text": "Hacktivist defacement protesting healthcare billing policies",
+        "rationale": "Hacktivist operations advance ideological statements and do not center on cryptocurrency deadlines for decryptors."
+      },
+      {
+        "id": "D",
+        "text": "Accidental data loss caused by failed storage-array replication",
+        "rationale": "Hardware replication failures do not leave ransom timers or exfiltrate patient archives to external staging hosts."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Servers"
+    ]
+  },
+  {
+    "id": "T20121",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.2",
+    "term_id": "T2.2-022",
+    "point": "T2.2-022.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A risk assessment team compares four threat-actor profiles in the exhibit under NIST SP 800-30 Revision 1 capability criteria. Which profile corresponds to a low-capability adversary?",
+    "enemies": [
+      "L20038"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Dashboard comparing four threat-actor profiles across expertise, resources, and tooling: Actor-1 uses custom zero-days and multi-year state backing; Actor-2 is a funded syndicate modifying C2 kits; Actor-3 has basic script usage, a personal laptop, and public PoC tools; Actor-4 has an advanced reverse-engineering team building custom rootkits.",
+      "scene": {
+        "title": "Adversary Capability Assessment (SP 800-30r1)",
+        "panels": [
+          {
+            "title": "Actor-1",
+            "detail": "Expertise: Custom zero-days | Resources: Multi-year state | Tooling: Bespoke implants"
+          },
+          {
+            "title": "Actor-2",
+            "detail": "Expertise: Skilled exploit dev | Resources: Funded syndicate | Tooling: Modified C2 kits"
+          },
+          {
+            "title": "Actor-3",
+            "detail": "Expertise: Basic script usage | Resources: Personal laptop | Tooling: Public PoC tools"
+          },
+          {
+            "title": "Actor-4",
+            "detail": "Expertise: Advanced reverse | Resources: Dedicated team | Tooling: Custom rootkits"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "Profiles",
+            "value": "4"
+          },
+          {
+            "label": "Scale",
+            "value": "SP 800-30r1"
+          }
+        ]
+      }
+    },
+    "ref_label": "SP 800-30 Rev. 1 Guide for Conducting Risk Assessments — Appendix D, Table D-3 Characteristics of adversary capability",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Actor-1",
+        "rationale": "Multi-year state resources and custom zero-day implants reflect the highest tier of adversary capability."
+      },
+      {
+        "id": "B",
+        "text": "Actor-2",
+        "rationale": "A funded syndicate with skilled exploit developers modifying C2 frameworks operates at a moderate to high capability tier."
+      },
+      {
+        "id": "C",
+        "text": "Actor-3",
+        "rationale": "NIST SP 800-30 Revision 1 evaluates adversary capability by resources, expertise, and opportunities, placing actors with limited resources and minimal expertise at the low level. Relying on a personal laptop and public proof-of-concept scripts directly matches that low-capability profile."
+      },
+      {
+        "id": "D",
+        "text": "Actor-4",
+        "rationale": "A dedicated reverse-engineering team building custom rootkits demonstrates high technical expertise and substantial resources."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T20122",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.2",
+    "term_id": "T2.2-023",
+    "point": "T2.2-023.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "Examine the threat-modeling table for four actors targeting a regional power grid. Which profiled actor demonstrates the top-tier operational capacity?",
+    "enemies": [
+      "L20039"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Threat-actor matrix comparing four groups: Group North has minimal expertise with public tools; Group East has very sophisticated expertise, well-resourced backing, and multi-vector zero-day operations; Group South has moderate expertise with a rented botnet; Group West has basic expertise with a commodity phish kit.",
+      "scene": {
+        "title": "Utility Threat-Actor Capability Matrix",
+        "panels": [
+          {
+            "title": "Group North",
+            "detail": "Expertise: Minimal | Resources: Public tools | Ops: Single opportunistic scan"
+          },
+          {
+            "title": "Group East",
+            "detail": "Expertise: Very sophisticated | Resources: Well-resourced | Ops: Multi-vector zero-day"
+          },
+          {
+            "title": "Group South",
+            "detail": "Expertise: Moderate | Resources: Rented botnet | Ops: Credential stuffing"
+          },
+          {
+            "title": "Group West",
+            "detail": "Expertise: Basic | Resources: Commodity phish kit | Ops: Bulk email lure"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "Sector",
+            "value": "Energy"
+          },
+          {
+            "label": "Framework",
+            "value": "SP 800-30r1"
+          }
+        ]
+      }
+    },
+    "ref_label": "SP 800-30 Rev. 1 Guide for Conducting Risk Assessments — Appendix D, Table D-3 Characteristics of adversary capability",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Group North",
+        "rationale": "Minimal expertise and opportunistic public scanning place Group North at the low capability tier."
+      },
+      {
+        "id": "B",
+        "text": "Group East",
+        "rationale": "NIST SP 800-30 Revision 1 defines the highest capability tier as an adversary with very sophisticated expertise who is well-resourced and able to generate multiple simultaneous attack opportunities. Group East's multi-vector zero-day operations and deep backing match this exact threshold."
+      },
+      {
+        "id": "C",
+        "text": "Group South",
+        "rationale": "Moderate expertise combined with a rented botnet for credential stuffing reflects a mid-tier criminal operation."
+      },
+      {
+        "id": "D",
+        "text": "Group West",
+        "rationale": "Basic skills using a commodity phishing kit represent low-to-moderate capability without advanced custom tooling."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Operational"
+    ]
+  },
+  {
+    "id": "T20123",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.1",
+    "term_id": "T2.1-008-M01",
+    "point": "T2.1-008-M01.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An application security team reviews a crash report where a negative quantity parameter (-500) sent to /api/v2/refund passed straight into the ledger calculation and credited an attacker's wallet. Which root-cause weakness in the MITRE CWE taxonomy explains this defect?",
+    "enemies": [
+      "L20014"
+    ],
+    "ref_label": "MITRE CWE-20 Improper Input Validation — Description",
+    "answers": [
+      {
+        "id": "A",
+        "text": "CWE-787 Out-of-bounds Write overflowing heap memory",
+        "rationale": "An out-of-bounds write corrupts memory past a buffer boundary and does not describe accepting negative business-logic parameters."
+      },
+      {
+        "id": "B",
+        "text": "CWE-416 Use After Free referencing deallocated pointers",
+        "rationale": "Use-after-free flaws stem from dangling memory pointers in native code without involving unchecked API quantity values."
+      },
+      {
+        "id": "C",
+        "text": "CWE-20 Improper Input Validation failing to enforce positive bounds",
+        "rationale": "MITRE CWE-20 defines improper input validation as failing to validate, or incorrectly validating, inputs that affect control flow or data flow. Accepting a negative refund quantity without server-side range checks directly allowed the unauthorized wallet credit."
+      },
+      {
+        "id": "D",
+        "text": "CWE-1392 Use of Default Credentials on administrative portals",
+        "rationale": "Default credentials expose factory passwords on management interfaces and do not cause arithmetic abuse of API parameters."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Application",
+      "Reviews"
+    ]
+  },
+  {
+    "id": "T20124",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.1",
+    "term_id": "T2.1-008-M04",
+    "point": "T2.1-008-M04.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "During a web API penetration test, a standard customer logs in with a valid JWT and sends DELETE /api/v1/admin/audit-logs/402, succeeding with HTTP 200 OK because the endpoint verifies the token signature but never checks role claims. Which weakness class is present?",
+    "enemies": [
+      "L20017"
+    ],
+    "ref_label": "MITRE CWE-862 Missing Authorization — Description",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Missing authorization check on a privileged resource action",
+        "rationale": "MITRE CWE-862 (Missing Authorization) occurs when software does not perform an authorization check when an actor attempts to access a resource or perform an action. Validating the JWT proves authentication, but omitting role verification lets non-admin users delete audit logs."
+      },
+      {
+        "id": "B",
+        "text": "Improper TLS certificate pinning on mobile clients",
+        "rationale": "Certificate pinning validates server identity during transport negotiation and does not enforce server-side API role permissions."
+      },
+      {
+        "id": "C",
+        "text": "Weak password hashing using unsalted MD5 digests",
+        "rationale": "Weak password storage affects offline credential cracking and does not explain why a valid customer token executed an admin endpoint."
+      },
+      {
+        "id": "D",
+        "text": "Insecure deserialization of untrusted binary objects",
+        "rationale": "Deserialization flaws occur when applications reconstruct hostile serialized payloads without checking types or signatures."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "HTTP",
+      "Endpoint",
+      "Audit"
+    ]
+  },
+  {
+    "id": "T20125",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.3",
+    "term_id": "T2.3-033",
+    "point": "T2.3-033.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Forensic investigators determine that a trojanized telemetry library was injected into a vendor's CI/CD signing server and distributed to 400 enterprise customers inside an officially signed monthly patch. Which initial-access vector occurred?",
+    "enemies": [
+      "L20104"
+    ],
+    "ref_label": "ATT&CK T1195 Supply Chain Compromise — Technique description",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Watering-hole redirect on an industry trade forum",
+        "rationale": "A watering-hole attack compromises a third-party website frequented by victims without tampering with signed vendor software builds."
+      },
+      {
+        "id": "B",
+        "text": "Supply-chain compromise manipulating upstream product delivery",
+        "rationale": "MITRE ATT&CK T1195 defines supply-chain compromise as manipulating products or product delivery mechanisms prior to receipt by the final consumer. Injecting malicious code into a vendor's build server so it ships inside a signed patch directly matches this vector."
+      },
+      {
+        "id": "C",
+        "text": "Rogue removable media autorun inside a branch office",
+        "rationale": "Removable-media propagation relies on physical USB insertion at endpoints and cannot explain a globally signed vendor patch."
+      },
+      {
+        "id": "D",
+        "text": "Credential stuffing against customer SSO portals",
+        "rationale": "Credential stuffing replays breached passwords against login forms without modifying upstream vendor code or signing pipelines."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "CI/CD",
+      "Customers",
+      "Server"
+    ]
+  },
+  {
+    "id": "T20126",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.3",
+    "term_id": "T2.3-013",
+    "point": "T2.3-013.def",
+    "format": "single",
+    "level": 3,
+    "setting": "rush",
+    "stem": "MSgt Rush investigates why finance analysts' SaaS session tokens are leaking despite clean EDR endpoint scans and hardware MFA. Client telemetry reveals an unapproved PDF-converter add-on installed from an online catalog with broad tab-read permissions. Which foothold mechanism is active?",
+    "enemies": [
+      "L20077",
+      "T20103"
+    ],
+    "ref_label": "ATT&CK T1176.001 Software Extensions: Browser Extensions — Technique description",
+    "answers": [
+      {
+        "id": "A",
+        "text": "UEFI bootkit modifying pre-OS firmware modules",
+        "rationale": "A UEFI bootkit persists in motherboard firmware below the operating system and does not operate as a browser web-store add-on."
+      },
+      {
+        "id": "B",
+        "text": "Kernel-mode rootkit hooking system-call tables",
+        "rationale": "Kernel rootkits modify OS internals to hide processes and files without relying on browser extension permissions."
+      },
+      {
+        "id": "C",
+        "text": "Scheduled cron job launching a reverse shell",
+        "rationale": "Scheduled tasks maintain OS-level persistence through timed scripts and do not explain tab-read permissions inside a browser."
+      },
+      {
+        "id": "D",
+        "text": "Malicious browser extension providing persistent access to web sessions",
+        "rationale": "MITRE ATT&CK T1176.001 describes adversaries abusing malicious browser extensions installed via official or third-party stores to maintain persistent access. With broad tab permissions, the add-on reads active SaaS tokens directly after hardware MFA completes."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "SaaS",
+      "PDF",
+      "EDR",
+      "MFA",
+      "Session tokens",
+      "Hardware"
+    ]
+  },
+  {
+    "id": "T20127",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.4",
+    "term_id": "T2.4-002",
+    "point": "T2.4-002.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A vulnerability manager audits four regional units after an actively exploited perimeter VPN flaw to evaluate each unit's trade-off between rapid remediation and pre-production validation. Based on the operational dashboard, which unit minimized attacker opportunity while accepting the highest risk of service disruption from reduced validation?",
+    "enemies": [
+      "L20311",
+      "T20033"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Regional VPN remediation dashboard: Unit North deployed in 6 hours, skipped staging regression suite, 0 intrusions, 2 post-patch service restarts; Unit South deployed in 18 days, completed full staging and canary validation, 1 intrusion, 0 restarts; Unit East deployed in 14 days, completed full staging and canary validation, 0 intrusions, 0 restarts; Unit West deferred 30 days pending maintenance freeze, completed lab testing, 1 intrusion, 0 restarts.",
+      "scene": {
+        "title": "Regional VPN Emergency Remediation Telemetry",
+        "panels": [
+          {
+            "title": "Unit North",
+            "metrics": [
+              {
+                "label": "Time to Deploy",
+                "value": "6 hours"
+              },
+              {
+                "label": "Pre-Deploy Testing",
+                "value": "Skipped staging"
+              },
+              {
+                "label": "Service Restarts",
+                "value": "2 outages"
+              },
+              {
+                "label": "Exploit Telemetry",
+                "value": "0 intrusions"
+              }
+            ]
+          },
+          {
+            "title": "Unit South",
+            "metrics": [
+              {
+                "label": "Time to Deploy",
+                "value": "18 days"
+              },
+              {
+                "label": "Pre-Deploy Testing",
+                "value": "Full staging + canary"
+              },
+              {
+                "label": "Service Restarts",
+                "value": "0 outages"
+              },
+              {
+                "label": "Exploit Telemetry",
+                "value": "1 intrusion"
+              }
+            ]
+          },
+          {
+            "title": "Unit East",
+            "metrics": [
+              {
+                "label": "Time to Deploy",
+                "value": "14 days"
+              },
+              {
+                "label": "Pre-Deploy Testing",
+                "value": "Full staging + canary"
+              },
+              {
+                "label": "Service Restarts",
+                "value": "0 outages"
+              },
+              {
+                "label": "Exploit Telemetry",
+                "value": "0 intrusions"
+              }
+            ]
+          },
+          {
+            "title": "Unit West",
+            "metrics": [
+              {
+                "label": "Time to Deploy",
+                "value": "30 days (deferred)"
+              },
+              {
+                "label": "Pre-Deploy Testing",
+                "value": "Full lab validation"
+              },
+              {
+                "label": "Service Restarts",
+                "value": "0 outages"
+              },
+              {
+                "label": "Exploit Telemetry",
+                "value": "1 intrusion"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "NIST SP 800-40 Rev. 4 — Section 2 (risk response, testing versus speed of deployment)",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Unit North",
+        "rationale": "Unit North deployed within 6 hours with zero intrusions while skipping staging and incurring two service restarts, directly illustrating the NIST SP 800-40 Revision 4 speed-versus-testing trade-off. Faster deployment shrinks the attacker opportunity window at the cost of higher operational disruption risk from reduced testing."
+      },
+      {
+        "id": "B",
+        "text": "Unit South",
+        "rationale": "Unit South ran full staging and canary checks over 18 days, avoiding service restarts while leaving an extended window that resulted in an intrusion."
+      },
+      {
+        "id": "C",
+        "text": "Unit East",
+        "rationale": "Unit East waited 14 days to complete full staging and canary validation, accepting a much wider exposure window to preserve stability."
+      },
+      {
+        "id": "D",
+        "text": "Unit West",
+        "rationale": "Unit West delayed remediation for 30 days under a change freeze, maximizing attacker opportunity while prioritizing lab validation."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "VPN",
+      "Operational",
+      "Remediation",
+      "Accepting",
+      "Service"
+    ]
+  },
+  {
+    "id": "T20128",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.4",
+    "term_id": "T2.4-014-M06",
+    "point": "T2.4-014-M06.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An external TLS compliance scanner reports that a payment API gateway negotiates TLS 1.3 for modern browsers but still accepts fallback handshakes using TLS 1.0 and TLS 1.1 for legacy partner clients. Under IETF RFC 8996, what remediation is required?",
+    "enemies": [
+      "L20176"
+    ],
+    "ref_label": "RFC 8996 Deprecating TLS 1.0 and TLS 1.1 — Abstract; Section 4 Do Not Use TLS 1.0",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Retain TLS 1.0 and 1.1 when paired with 4096-bit RSA certificates",
+        "rationale": "Longer RSA key sizes do not fix protocol-level weaknesses in deprecated TLS 1.0 and 1.1 implementations."
+      },
+      {
+        "id": "B",
+        "text": "Disable TLS 1.0 and TLS 1.1 completely because both are formally deprecated",
+        "rationale": "IETF RFC 8996 formally deprecates TLS versions 1.0 and 1.1 and states that they must not be used. Leaving fallback support enabled exposes the gateway to downgrade attacks and violates modern transport security baselines."
+      },
+      {
+        "id": "C",
+        "text": "Switch legacy partner connections from TLS 1.1 down to SSL 3.0",
+        "rationale": "SSL 3.0 is an even older, broken protocol that is prohibited across all modern security standards."
+      },
+      {
+        "id": "D",
+        "text": "Enable RC4 cipher suites exclusively for TLS 1.1 partner sessions",
+        "rationale": "RC4 has severe keystream biases and is prohibited in TLS, worsening transport exposure."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "TLS 1.3",
+      "RFC",
+      "Remediation",
+      "Compliance"
+    ]
+  },
+  {
+    "id": "T20129",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.5",
+    "term_id": "T2.5-021-M01",
+    "point": "T2.5-021-M01.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "Firewall egress policies block direct HTTP and HTTPS from an isolated finance VLAN, yet internal name-resolver logs show one workstation issuing 14,000 TXT lookups per hour to unique 58-character hex subdomains of updates.example.net. Which covert channel technique is occurring?",
+    "enemies": [
+      "L20239"
+    ],
+    "ref_label": "MITRE ATT&CK T1071.004 Application Layer Protocol: DNS — Technique description",
+    "answers": [
+      {
+        "id": "A",
+        "text": "ARP cache poisoning redirecting local Layer 2 gateway frames",
+        "rationale": "ARP spoofing manipulates local MAC-to-IP mappings on a LAN segment and does not generate high-volume external TXT queries."
+      },
+      {
+        "id": "B",
+        "text": "BGP route hijacking advertising forged autonomous system prefixes",
+        "rationale": "BGP hijacking alters inter-domain internet routing tables and does not manifest as encoded workstation TXT lookups."
+      },
+      {
+        "id": "C",
+        "text": "DNS tunneling encapsulating command-and-control traffic inside DNS queries",
+        "rationale": "MITRE ATT&CK T1071.004 explains that adversaries abuse DNS to communicate with command-and-control systems while blending into permitted network traffic. High-frequency TXT queries carrying 58-character hex-encoded subdomains bypass blocked web egress via DNS tunneling."
+      },
+      {
+        "id": "D",
+        "text": "NTP reflection bouncing amplified UDP replies toward the VLAN",
+        "rationale": "NTP reflection is an inbound volumetric DDoS technique using UDP port 123 and does not encode outbound workstation data in DNS."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "HTTPS",
+      "HTTP"
+    ]
+  },
+  {
+    "id": "T20130",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.5",
+    "term_id": "T2.5-043-M01",
+    "point": "T2.5-043-M01.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "Web application logs show a search endpoint concatenating raw query strings directly into a backend SELECT statement, allowing an attacker's input of ' OR '1'='1'-- to dump the entire user table. Which defect and primary developer remediation apply?",
+    "enemies": [
+      "L20267"
+    ],
+    "ref_label": "CWE-89 Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') — Description",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Cross-site scripting fixed by adding Content-Security-Policy headers",
+        "rationale": "Cross-site scripting executes injected scripts in a victim's browser and does not alter backend database SELECT clauses."
+      },
+      {
+        "id": "B",
+        "text": "Cross-site request forgery fixed by enforcing anti-CSRF synchronizer tokens",
+        "rationale": "CSRF tricks authenticated browsers into submitting unwanted requests without modifying server-side SQL query syntax."
+      },
+      {
+        "id": "C",
+        "text": "XML external entity injection fixed by disabling DTD resolution",
+        "rationale": "XXE abuses XML parser external entity references and does not stem from string-concatenated relational database queries."
+      },
+      {
+        "id": "D",
+        "text": "SQL injection fixed by parameterized queries separating code from data",
+        "rationale": "MITRE CWE-89 explains that SQL injection occurs when an application constructs SQL commands from externally influenced input without neutralizing special elements. Replacing string concatenation with parameterized queries ensures user input is bound strictly as data."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Remediation",
+      "Application",
+      "Endpoint",
+      "User"
+    ]
+  },
+  {
+    "id": "T20131",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.6",
+    "term_id": "T2.6-009",
+    "point": "T2.6-009.pla",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An AI security analyst reviews four anomaly reports across production fraud-scoring models to determine which incident represents an adversarial evasion attack under NIST AI 100-2 E2025. Based on the ML telemetry dashboard, which incident matches that attack class?",
+    "enemies": [
+      "L20056"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "ML incident telemetry dashboard: Incident 1 occurred during Training Pipeline with tampered historical labels and unchanged model inference inputs; Incident 2 occurred at Live Deployment Endpoint with crafted inference inputs perturbing feature values while training dataset hashes remained intact; Incident 3 occurred during Data Collection with misconfigured ETL schema truncating dates; Incident 4 occurred during Offline Archival with unauthorized download of serialized model weights.",
+      "scene": {
+        "title": "Fraud-Scoring ML Security Telemetry",
+        "panels": [
+          {
+            "title": "Incident 1",
+            "metrics": [
+              {
+                "label": "Lifecycle Phase",
+                "value": "Training pipeline"
+              },
+              {
+                "label": "Modified Artifact",
+                "value": "Historical labels"
+              },
+              {
+                "label": "Inference Input",
+                "value": "Unmodified"
+              },
+              {
+                "label": "Model Version",
+                "value": "v3.2"
+              }
+            ]
+          },
+          {
+            "title": "Incident 2",
+            "metrics": [
+              {
+                "label": "Lifecycle Phase",
+                "value": "Live deployment"
+              },
+              {
+                "label": "Modified Artifact",
+                "value": "Inference samples"
+              },
+              {
+                "label": "Training Hash",
+                "value": "Verified intact"
+              },
+              {
+                "label": "Model Version",
+                "value": "v3.4"
+              }
+            ]
+          },
+          {
+            "title": "Incident 3",
+            "metrics": [
+              {
+                "label": "Lifecycle Phase",
+                "value": "Data ingestion"
+              },
+              {
+                "label": "Modified Artifact",
+                "value": "ETL date schema"
+              },
+              {
+                "label": "Inference Input",
+                "value": "Unmodified"
+              },
+              {
+                "label": "Model Version",
+                "value": "v3.1"
+              }
+            ]
+          },
+          {
+            "title": "Incident 4",
+            "metrics": [
+              {
+                "label": "Lifecycle Phase",
+                "value": "Model archive"
+              },
+              {
+                "label": "Modified Artifact",
+                "value": "None (read-only)"
+              },
+              {
+                "label": "Event",
+                "value": "Weights exported"
+              },
+              {
+                "label": "Model Version",
+                "value": "v3.4"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Section 2.1.1 Stages of learning, deployment-time attacks",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Incident 1",
+        "rationale": "Incident 1 altered historical labels inside the training pipeline, reflecting training-time manipulation."
+      },
+      {
+        "id": "B",
+        "text": "Incident 2",
+        "rationale": "Incident 2 occurred against a live deployed model where crafted inference samples were perturbed while the training set remained intact. NIST AI 100-2 E2025 classifies evasion attacks as deployment-time attacks that modify testing or inference samples to create adversarial examples."
+      },
+      {
+        "id": "C",
+        "text": "Incident 3",
+        "rationale": "Incident 3 stemmed from an ETL schema truncation during ingestion with no adversarial modification of inference inputs."
+      },
+      {
+        "id": "D",
+        "text": "Incident 4",
+        "rationale": "Incident 4 involved unauthorized read-only export of archived weights without altering live testing samples."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Evasion",
+      "Reviews",
+      "Scoring"
+    ]
+  },
+  {
+    "id": "T20132",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.6",
+    "term_id": "T2.6-002",
+    "point": "T2.6-002.pla",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A threat-hunting team compares four AI security cases to determine which event involves corrupting training data under NIST adversarial AI lifecycle boundaries. From the telemetry dashboard, which case fits that boundary?",
+    "enemies": [
+      "L20042"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "ML investigation dashboard: Case Alpha shows Live Inference API traffic with crafted pixel noise and verified immutable training corpus; Case Beta shows Model Registry with excessive API queries extracting decision boundaries post-deployment; Case Gamma shows Pre-Deployment Training Stage where an adversary injected corrupted labeled records into the training corpus prior to weight fitting; Case Delta shows Post-Deployment Monitoring where legitimate seasonal customer shifts lowered precision.",
+      "scene": {
+        "title": "ML Threat-Hunting Case Summary",
+        "panels": [
+          {
+            "title": "Case Alpha",
+            "metrics": [
+              {
+                "label": "Attack Window",
+                "value": "Live inference API"
+              },
+              {
+                "label": "Target Asset",
+                "value": "Query payload"
+              },
+              {
+                "label": "Training Corpus",
+                "value": "Immutable hash"
+              },
+              {
+                "label": "Alert Source",
+                "value": "WAF"
+              }
+            ]
+          },
+          {
+            "title": "Case Beta",
+            "metrics": [
+              {
+                "label": "Attack Window",
+                "value": "Post-deployment"
+              },
+              {
+                "label": "Target Asset",
+                "value": "Prediction scores"
+              },
+              {
+                "label": "Training Corpus",
+                "value": "Unmodified"
+              },
+              {
+                "label": "Alert Source",
+                "value": "API gateway"
+              }
+            ]
+          },
+          {
+            "title": "Case Gamma",
+            "metrics": [
+              {
+                "label": "Attack Window",
+                "value": "Model training stage"
+              },
+              {
+                "label": "Target Asset",
+                "value": "Labeled corpus"
+              },
+              {
+                "label": "Training Corpus",
+                "value": "Injected rows"
+              },
+              {
+                "label": "Alert Source",
+                "value": "Data audit"
+              }
+            ]
+          },
+          {
+            "title": "Case Delta",
+            "metrics": [
+              {
+                "label": "Attack Window",
+                "value": "Post-deployment"
+              },
+              {
+                "label": "Target Asset",
+                "value": "None (drift)"
+              },
+              {
+                "label": "Training Corpus",
+                "value": "Unmodified"
+              },
+              {
+                "label": "Alert Source",
+                "value": "MLOps monitor"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Section 2.1.1 Stages of learning, training-time attacks",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Case Alpha",
+        "rationale": "Case Alpha targeted live inference queries against a deployed model while the training corpus remained untouched."
+      },
+      {
+        "id": "B",
+        "text": "Case Beta",
+        "rationale": "Case Beta queried a deployed API to probe decision boundaries after training was already complete."
+      },
+      {
+        "id": "C",
+        "text": "Case Gamma",
+        "rationale": "Case Gamma involved adversarial injection of corrupted labeled rows directly during the model training stage prior to deployment. NIST AI 100-2 E2025 places poisoning attacks specifically within the ML training stage."
+      },
+      {
+        "id": "D",
+        "text": "Case Delta",
+        "rationale": "Case Delta reflects natural post-deployment concept drift with no adversarial modification to training records."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Training"
+    ]
+  },
+  {
+    "id": "T20133",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.4",
+    "term_id": "T2.4-001",
+    "point": "T2.4-001.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A lifecycle auditor inspects four edge appliances to identify which device has lost manufacturer patch maintenance and now creates unfixable exposure under NIST SP 800-53 SA-22. From the hardware dashboard, which appliance meets that status?",
+    "enemies": [
+      "L20309",
+      "T20104"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Appliance lifecycle dashboard: Appliance 1 has Vendor Security Patches Active through 2028, 1 pending patch scheduled Friday, 99.8% uptime; Appliance 2 has Vendor Security Patches Active (Extended Support contract), 0 open critical CVEs, 99.9% uptime; Appliance 3 has Vendor Security Patches Active through 2029, high CPU load at 86%, 0 open CVEs; Appliance 4 reached Vendor End-of-Support 14 months ago with zero security patches or product updates available and 3 unpatched critical CVEs.",
+      "scene": {
+        "title": "Production Appliance Lifecycle Telemetry",
+        "panels": [
+          {
+            "title": "Appliance 1",
+            "metrics": [
+              {
+                "label": "Vendor Patches",
+                "value": "Active to 2028"
+              },
+              {
+                "label": "Pending Updates",
+                "value": "1 (due Friday)"
+              },
+              {
+                "label": "Open Critical CVEs",
+                "value": "1 (patch ready)"
+              },
+              {
+                "label": "CPU Utilization",
+                "value": "44%"
+              }
+            ]
+          },
+          {
+            "title": "Appliance 2",
+            "metrics": [
+              {
+                "label": "Vendor Patches",
+                "value": "Active (extended)"
+              },
+              {
+                "label": "Pending Updates",
+                "value": "0"
+              },
+              {
+                "label": "Open Critical CVEs",
+                "value": "0"
+              },
+              {
+                "label": "CPU Utilization",
+                "value": "52%"
+              }
+            ]
+          },
+          {
+            "title": "Appliance 3",
+            "metrics": [
+              {
+                "label": "Vendor Patches",
+                "value": "Active to 2029"
+              },
+              {
+                "label": "Pending Updates",
+                "value": "0"
+              },
+              {
+                "label": "Open Critical CVEs",
+                "value": "0"
+              },
+              {
+                "label": "CPU Utilization",
+                "value": "86%"
+              }
+            ]
+          },
+          {
+            "title": "Appliance 4",
+            "metrics": [
+              {
+                "label": "Vendor Patches",
+                "value": "Discontinued 14 mo"
+              },
+              {
+                "label": "Product Updates",
+                "value": "None available"
+              },
+              {
+                "label": "Open Critical CVEs",
+                "value": "3 unfixable"
+              },
+              {
+                "label": "CPU Utilization",
+                "value": "39%"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "NIST SP 800-53 Rev. 5 — SA-22 Unsupported System Components, Discussion",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Appliance 1",
+        "rationale": "Appliance 1 remains under active vendor support with a patch already released and scheduled for deployment."
+      },
+      {
+        "id": "B",
+        "text": "Appliance 2",
+        "rationale": "Appliance 2 continues receiving vendor security patches under an extended support agreement with zero open critical flaws."
+      },
+      {
+        "id": "C",
+        "text": "Appliance 3",
+        "rationale": "Appliance 3 experiences high CPU load but still receives active vendor security updates through 2029."
+      },
+      {
+        "id": "D",
+        "text": "Appliance 4",
+        "rationale": "Appliance 4 has had vendor patches and product updates discontinued for 14 months, leaving three critical vulnerabilities permanently unfixable. NIST SP 800-53 SA-22 defines unsupported components as those for which vendors no longer provide critical patches or updates, creating exploitation opportunities."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "NIST SP 800-53",
+      "Hardware",
+      "Device"
+    ]
+  },
+  {
+    "id": "T20134",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.3",
+    "term_id": "T2.3-032",
+    "point": "T2.3-032.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A SOC lead correlates four simultaneous intrusion alerts across a hybrid enterprise to isolate which incident reflects exploitation of a trusted third-party relationship under MITRE ATT&CK T1199. Based on the correlation dashboard, which alert chain demonstrates that access vector?",
+    "enemies": [
+      "L20103"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Intrusion correlation dashboard: Alert 1 shows an external IT support vendor's delegated privileged remote-management tunnel pivoting into both internal AD and cloud tenants; Alert 2 shows an unauthenticated internet scanner exploiting a public web-server SQL bug; Alert 3 shows a local helpdesk employee opening a macro invoice attached to external mail; Alert 4 shows a stolen contractor laptop attempting offline BitLocker brute force.",
+      "scene": {
+        "title": "Hybrid Enterprise Intrusion Correlation",
+        "panels": [
+          {
+            "title": "Alert 1",
+            "metrics": [
+              {
+                "label": "Entry Account",
+                "value": "External MSP admin"
+              },
+              {
+                "label": "Privilege Level",
+                "value": "Delegated elevated"
+              },
+              {
+                "label": "Target Scope",
+                "value": "Internal + cloud"
+              },
+              {
+                "label": "Source IP",
+                "value": "Partner VPN"
+              }
+            ]
+          },
+          {
+            "title": "Alert 2",
+            "metrics": [
+              {
+                "label": "Entry Account",
+                "value": "Unauthenticated"
+              },
+              {
+                "label": "Privilege Level",
+                "value": "Web app worker"
+              },
+              {
+                "label": "Target Scope",
+                "value": "DMZ storefront"
+              },
+              {
+                "label": "Source IP",
+                "value": "Public scanner"
+              }
+            ]
+          },
+          {
+            "title": "Alert 3",
+            "metrics": [
+              {
+                "label": "Entry Account",
+                "value": "Staff workstation"
+              },
+              {
+                "label": "Privilege Level",
+                "value": "Standard user"
+              },
+              {
+                "label": "Target Scope",
+                "value": "Single endpoint"
+              },
+              {
+                "label": "Source IP",
+                "value": "Inbound SMTP"
+              }
+            ]
+          },
+          {
+            "title": "Alert 4",
+            "metrics": [
+              {
+                "label": "Entry Account",
+                "value": "Lost laptop boot"
+              },
+              {
+                "label": "Privilege Level",
+                "value": "None (locked)"
+              },
+              {
+                "label": "Target Scope",
+                "value": "Local disk only"
+              },
+              {
+                "label": "Source IP",
+                "value": "Offline device"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "ATT&CK T1199 Trusted Relationship — Technique description",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Alert 1",
+        "rationale": "Alert 1 shows an adversary abusing an external provider's delegated elevated access to traverse both internal systems and cloud environments. MITRE ATT&CK T1199 describes how organizations grant external providers elevated access to manage internal and cloud environments, enabling cross-boundary compromise."
+      },
+      {
+        "id": "B",
+        "text": "Alert 2",
+        "rationale": "Alert 2 originates from an unauthenticated public scanner targeting an internet-facing web application without leveraging partner privileges."
+      },
+      {
+        "id": "C",
+        "text": "Alert 3",
+        "rationale": "Alert 3 reflects an inbound phishing attachment executed by an internal standard user on a single workstation."
+      },
+      {
+        "id": "D",
+        "text": "Alert 4",
+        "rationale": "Alert 4 involves physical theft of an offline laptop with no external provider access path."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "SOC",
+      "MITRE ATT&CK",
+      "Third-party"
+    ]
+  },
+  {
+    "id": "T20135",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.5",
+    "term_id": "T2.5-048",
+    "point": "T2.5-048.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An application security responder inspects four web-gateway telemetry summaries following an alert on the document download portal to determine which request stream indicates a CWE-22 path traversal exploit. Based on the WAF telemetry dashboard, which stream shows that weakness being exploited?",
+    "enemies": [
+      "L20282",
+      "T20076"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "WAF request telemetry dashboard: Stream 1 sends parameter file=q4-report.pdf resolving to /var/www/docs/q4-report.pdf with 200 OK; Stream 2 sends parameter file=../../../etc/hosts resolving outside /var/www/docs to /etc/hosts with 200 OK; Stream 3 sends parameter search=<script>alert(1)</script> reflected in HTML body with 200 OK; Stream 4 sends parameter id=104 OR 1=1 triggering a database syntax error 500.",
+      "scene": {
+        "title": "Document Portal WAF Request Telemetry",
+        "panels": [
+          {
+            "title": "Stream 1",
+            "metrics": [
+              {
+                "label": "Query Param",
+                "value": "file=q4-report.pdf"
+              },
+              {
+                "label": "Resolved Path",
+                "value": "/var/www/docs/q4..."
+              },
+              {
+                "label": "Directory Escape",
+                "value": "None"
+              },
+              {
+                "label": "HTTP Status",
+                "value": "200 OK"
+              }
+            ]
+          },
+          {
+            "title": "Stream 2",
+            "metrics": [
+              {
+                "label": "Query Param",
+                "value": "file=../../../etc/hosts"
+              },
+              {
+                "label": "Resolved Path",
+                "value": "/etc/hosts"
+              },
+              {
+                "label": "Directory Escape",
+                "value": "Outside /var/www/docs"
+              },
+              {
+                "label": "HTTP Status",
+                "value": "200 OK"
+              }
+            ]
+          },
+          {
+            "title": "Stream 3",
+            "metrics": [
+              {
+                "label": "Query Param",
+                "value": "q=<script>alert(1)"
+              },
+              {
+                "label": "Resolved Path",
+                "value": "N/A (HTML render)"
+              },
+              {
+                "label": "Directory Escape",
+                "value": "None"
+              },
+              {
+                "label": "HTTP Status",
+                "value": "200 OK"
+              }
+            ]
+          },
+          {
+            "title": "Stream 4",
+            "metrics": [
+              {
+                "label": "Query Param",
+                "value": "id=104 OR 1=1"
+              },
+              {
+                "label": "Resolved Path",
+                "value": "N/A (SQL query)"
+              },
+              {
+                "label": "Directory Escape",
+                "value": "None"
+              },
+              {
+                "label": "HTTP Status",
+                "value": "500 Error"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "CWE-22 Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') — Description",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Stream 1",
+        "rationale": "Stream 1 requests a normal report filename that resolves cleanly inside the intended document directory."
+      },
+      {
+        "id": "B",
+        "text": "Stream 2",
+        "rationale": "Stream 2 supplies unneutralized parent-directory sequences that escape the restricted web directory and return a system file. CWE-22 defines path traversal as failing to neutralize special pathname elements so the path resolves outside the restricted directory."
+      },
+      {
+        "id": "C",
+        "text": "Stream 3",
+        "rationale": "Stream 3 injects client-side script markup into HTML output without manipulating filesystem path resolution."
+      },
+      {
+        "id": "D",
+        "text": "Stream 4",
+        "rationale": "Stream 4 manipulates a database query predicate and does not reference or escape a filesystem directory."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "WAF",
+      "CWE",
+      "Application"
+    ]
+  },
+  {
+    "id": "T20136",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.5",
+    "term_id": "T2.5-049",
+    "point": "T2.5-049.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An identity detection engineer compares four authentication anomaly windows from an enterprise IdP to determine which event cluster matches password spraying under MITRE ATT&CK T1110.003. Based on the authentication dashboard, which cluster exhibits that attack pattern?",
+    "enemies": [
+      "L20285",
+      "T20077"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "IdP authentication anomaly dashboard: Cluster 1 shows 1 target account, 420 distinct passwords tried in 4 minutes, 1 account locked out; Cluster 2 shows 12 target accounts, 1 leaked username-password pair per account from a third-party breach dump, 2 successes; Cluster 3 shows 1,450 distinct accounts, 2 common seasonal passwords tried once per account over 30 minutes, 0 lockouts, 3 successes; Cluster 4 shows 1 service account, 0 failed logins, valid OAuth refresh token replayed from foreign ASN.",
+      "scene": {
+        "title": "Identity Provider Authentication Anomalies",
+        "panels": [
+          {
+            "title": "Cluster 1",
+            "metrics": [
+              {
+                "label": "Targeted Accounts",
+                "value": "1 account"
+              },
+              {
+                "label": "Passwords Tried",
+                "value": "420 distinct"
+              },
+              {
+                "label": "Lockouts Triggered",
+                "value": "1 lockout"
+              },
+              {
+                "label": "Window",
+                "value": "4 minutes"
+              }
+            ]
+          },
+          {
+            "title": "Cluster 2",
+            "metrics": [
+              {
+                "label": "Targeted Accounts",
+                "value": "12 accounts"
+              },
+              {
+                "label": "Passwords Tried",
+                "value": "12 unique dump pairs"
+              },
+              {
+                "label": "Lockouts Triggered",
+                "value": "0 lockouts"
+              },
+              {
+                "label": "Window",
+                "value": "6 minutes"
+              }
+            ]
+          },
+          {
+            "title": "Cluster 3",
+            "metrics": [
+              {
+                "label": "Targeted Accounts",
+                "value": "1,450 accounts"
+              },
+              {
+                "label": "Passwords Tried",
+                "value": "2 common passwords"
+              },
+              {
+                "label": "Lockouts Triggered",
+                "value": "0 lockouts"
+              },
+              {
+                "label": "Window",
+                "value": "30 minutes"
+              }
+            ]
+          },
+          {
+            "title": "Cluster 4",
+            "metrics": [
+              {
+                "label": "Targeted Accounts",
+                "value": "1 service acct"
+              },
+              {
+                "label": "Passwords Tried",
+                "value": "0 (OAuth token)"
+              },
+              {
+                "label": "Lockouts Triggered",
+                "value": "0 lockouts"
+              },
+              {
+                "label": "Window",
+                "value": "2 minutes"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "MITRE ATT&CK T1110.003 Brute Force: Password Spraying — Technique description",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Cluster 1",
+        "rationale": "Cluster 1 tests hundreds of passwords rapidly against a single account, causing an immediate lockout."
+      },
+      {
+        "id": "B",
+        "text": "Cluster 2",
+        "rationale": "Cluster 2 replays unique username-password pairs from a breach dump across a small account set."
+      },
+      {
+        "id": "C",
+        "text": "Cluster 3",
+        "rationale": "Cluster 3 tests only two common passwords across 1,450 separate accounts, acquiring valid access while avoiding per-account lockout thresholds. MITRE ATT&CK T1110.003 defines password spraying as trying a single or small list of commonly used passwords against many different accounts."
+      },
+      {
+        "id": "D",
+        "text": "Cluster 4",
+        "rationale": "Cluster 4 replays a stolen OAuth token against one service account without attempting password guesses."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Password spraying",
+      "Authentication",
+      "MITRE ATT&CK",
+      "Detection"
+    ]
+  },
+  {
+    "id": "T20137",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.5",
+    "term_id": "T2.5-017-M01",
+    "point": "T2.5-017-M01.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A wireless intrusion team investigates four anomalous RF detections across a corporate campus to determine which device represents a rogue access point creating a wired-network backdoor as described in NIST SP 800-153. Based on the WIDS dashboard, which detection poses that threat?",
+    "enemies": [
+      "L20226"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Campus WIDS dashboard: Sensor 1 detects neighboring coffee-shop SSID on channel 6 with no campus Ethernet link; Sensor 2 detects authorized corporate AP in Building B experiencing 68% channel congestion; Sensor 3 detects visitor smartphone personal hotspot broadcasting 'Guest-Phone' with LTE uplink only; Sensor 4 detects unregistered AP broadcasting corporate SSID 'Corp-WiFi' plugged directly into an active conference-room switch port.",
+      "scene": {
+        "title": "Campus WIDS RF & Switch Correlation",
+        "panels": [
+          {
+            "title": "Sensor 1",
+            "metrics": [
+              {
+                "label": "Broadcast SSID",
+                "value": "Cafe-Public"
+              },
+              {
+                "label": "Asset Inventory",
+                "value": "External neighbor"
+              },
+              {
+                "label": "Wired LAN Link",
+                "value": "None detected"
+              },
+              {
+                "label": "Signal Strength",
+                "value": "-84 dBm"
+              }
+            ]
+          },
+          {
+            "title": "Sensor 2",
+            "metrics": [
+              {
+                "label": "Broadcast SSID",
+                "value": "Corp-WiFi"
+              },
+              {
+                "label": "Asset Inventory",
+                "value": "Approved AP-B14"
+              },
+              {
+                "label": "Wired LAN Link",
+                "value": "Authorized trunk"
+              },
+              {
+                "label": "Channel Load",
+                "value": "68% busy"
+              }
+            ]
+          },
+          {
+            "title": "Sensor 3",
+            "metrics": [
+              {
+                "label": "Broadcast SSID",
+                "value": "Guest-Phone"
+              },
+              {
+                "label": "Asset Inventory",
+                "value": "Visitor handset"
+              },
+              {
+                "label": "Wired LAN Link",
+                "value": "Cellular uplink"
+              },
+              {
+                "label": "Signal Strength",
+                "value": "-58 dBm"
+              }
+            ]
+          },
+          {
+            "title": "Sensor 4",
+            "metrics": [
+              {
+                "label": "Broadcast SSID",
+                "value": "Corp-WiFi"
+              },
+              {
+                "label": "Asset Inventory",
+                "value": "Unregistered MAC"
+              },
+              {
+                "label": "Wired LAN Link",
+                "value": "Conf-Rm Port Gi0/12"
+              },
+              {
+                "label": "Signal Strength",
+                "value": "-41 dBm"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "NIST SP 800-153 — Section 3.1.1 Attack Monitoring",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Sensor 1",
+        "rationale": "Sensor 1 sees a weak neighboring business SSID with no connection to the corporate wired LAN."
+      },
+      {
+        "id": "B",
+        "text": "Sensor 2",
+        "rationale": "Sensor 2 monitors an authorized corporate access point experiencing routine wireless channel congestion."
+      },
+      {
+        "id": "C",
+        "text": "Sensor 3",
+        "rationale": "Sensor 3 observes a visitor phone hotspot bridged to cellular data with no link to the internal wired switch."
+      },
+      {
+        "id": "D",
+        "text": "Sensor 4",
+        "rationale": "Sensor 4 correlates an unregistered device impersonating the corporate SSID with an active internal switch port, creating an unauthorized entry into the wired LAN. NIST SP 800-153 warns that an unauthorized AP configured to appear as part of organizational WLAN infrastructure can provide a backdoor into the wired network."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "RF",
+      "Rogue access point",
+      "Detection",
+      "Network",
+      "Device"
+    ]
+  },
+  {
+    "id": "T20138",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.5",
+    "term_id": "T2.5-010",
+    "point": "T2.5-010.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An endpoint forensics specialist compares four suspicious host alerts to determine which foothold conceals its payload outside standard disk files under MITRE ATT&CK T1027.011. From the EDR dashboard, which host exhibits that concealment technique?",
+    "enemies": [
+      "L20213",
+      "T20054"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "EDR host telemetry dashboard: Host 1 executes an encoded payload stored inside a Windows Registry value with zero malicious files written to disk; Host 2 drops a UPX-packed executable update.exe into C:\\Users\\Public with a scheduled task; Host 3 runs a signed administrative backup script from C:\\Program Files\\Backup; Host 4 downloads a password-protected ZIP archive onto the Desktop folder.",
+      "scene": {
+        "title": "EDR Host Persistence & Storage Telemetry",
+        "panels": [
+          {
+            "title": "Host 1",
+            "metrics": [
+              {
+                "label": "Payload Location",
+                "value": "Registry key value"
+              },
+              {
+                "label": "Disk Files Dropped",
+                "value": "0 binary files"
+              },
+              {
+                "label": "Execution Host",
+                "value": "In-memory script"
+              },
+              {
+                "label": "AV Disk Scan",
+                "value": "0 detections"
+              }
+            ]
+          },
+          {
+            "title": "Host 2",
+            "metrics": [
+              {
+                "label": "Payload Location",
+                "value": "C:\\Users\\Public\\u.exe"
+              },
+              {
+                "label": "Disk Files Dropped",
+                "value": "1 packed PE"
+              },
+              {
+                "label": "Execution Host",
+                "value": "Scheduled task"
+              },
+              {
+                "label": "AV Disk Scan",
+                "value": "Packed binary"
+              }
+            ]
+          },
+          {
+            "title": "Host 3",
+            "metrics": [
+              {
+                "label": "Payload Location",
+                "value": "C:\\Program Files\\bk"
+              },
+              {
+                "label": "Disk Files Dropped",
+                "value": "Signed script"
+              },
+              {
+                "label": "Execution Host",
+                "value": "Backup service"
+              },
+              {
+                "label": "AV Disk Scan",
+                "value": "Trusted signer"
+              }
+            ]
+          },
+          {
+            "title": "Host 4",
+            "metrics": [
+              {
+                "label": "Payload Location",
+                "value": "Desktop\\inv.zip"
+              },
+              {
+                "label": "Disk Files Dropped",
+                "value": "1 encrypted ZIP"
+              },
+              {
+                "label": "Execution Host",
+                "value": "None yet"
+              },
+              {
+                "label": "AV Disk Scan",
+                "value": "Encrypted archive"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "MITRE ATT&CK T1027.011 Obfuscated Files or Information: Fileless Storage — Technique description",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Host 1",
+        "rationale": "Host 1 stores its malicious payload in a registry value and executes it in memory without dropping a file to disk, evading disk-based scans. MITRE ATT&CK T1027.011 defines fileless storage as storing data in any format other than a file to conceal malicious activity from defenses."
+      },
+      {
+        "id": "B",
+        "text": "Host 2",
+        "rationale": "Host 2 writes a packed executable file directly to the public filesystem directory for scheduled execution."
+      },
+      {
+        "id": "C",
+        "text": "Host 3",
+        "rationale": "Host 3 runs a legitimately signed backup script stored as a regular file in the program directory."
+      },
+      {
+        "id": "D",
+        "text": "Host 4",
+        "rationale": "Host 4 holds an encrypted archive file on disk inside the user desktop folder."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "EDR",
+      "MITRE ATT&CK",
+      "Endpoint"
+    ]
+  },
+  {
+    "id": "T20139",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.5",
+    "term_id": "T2.5-043-M06",
+    "point": "T2.5-043-M06.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A secure-coding reviewer audits four API microservices ingesting structured partner feeds to identify which service is exposed to CWE-611 XML External Entity exploitation. Based on the parser configuration dashboard, which microservice exhibits that vulnerability?",
+    "enemies": [
+      "L20272"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "API parser audit dashboard: Service Alpha parses JSON payloads with strict schema validation and no entity expansion; Service Beta parses untrusted XML documents with DTD processing enabled and external URI entity resolution allowed to local file:// and remote http:// targets; Service Gamma parses XML documents with DTD declarations disabled and external entities blocked; Service Delta parses CSV batch uploads with parameterized SQL inserts.",
+      "scene": {
+        "title": "Partner Feed API Parser Configuration",
+        "panels": [
+          {
+            "title": "Service Alpha",
+            "metrics": [
+              {
+                "label": "Input Format",
+                "value": "JSON (REST)"
+              },
+              {
+                "label": "DTD / Entities",
+                "value": "N/A"
+              },
+              {
+                "label": "External URI Fetch",
+                "value": "Disabled"
+              },
+              {
+                "label": "Auth Mode",
+                "value": "mTLS"
+              }
+            ]
+          },
+          {
+            "title": "Service Beta",
+            "metrics": [
+              {
+                "label": "Input Format",
+                "value": "XML (SOAP)"
+              },
+              {
+                "label": "DTD / Entities",
+                "value": "External enabled"
+              },
+              {
+                "label": "External URI Fetch",
+                "value": "file:// & http://"
+              },
+              {
+                "label": "Auth Mode",
+                "value": "mTLS"
+              }
+            ]
+          },
+          {
+            "title": "Service Gamma",
+            "metrics": [
+              {
+                "label": "Input Format",
+                "value": "XML (REST)"
+              },
+              {
+                "label": "DTD / Entities",
+                "value": "DTD disallowed"
+              },
+              {
+                "label": "External URI Fetch",
+                "value": "Blocked"
+              },
+              {
+                "label": "Auth Mode",
+                "value": "OAuth2"
+              }
+            ]
+          },
+          {
+            "title": "Service Delta",
+            "metrics": [
+              {
+                "label": "Input Format",
+                "value": "CSV batch"
+              },
+              {
+                "label": "DTD / Entities",
+                "value": "N/A"
+              },
+              {
+                "label": "External URI Fetch",
+                "value": "Disabled"
+              },
+              {
+                "label": "Auth Mode",
+                "value": "API key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "CWE-611 Improper Restriction of XML External Entity Reference — Description",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Service Alpha",
+        "rationale": "Service Alpha ingests schema-validated JSON payloads that do not support XML entity declarations or URI resolution."
+      },
+      {
+        "id": "B",
+        "text": "Service Beta",
+        "rationale": "Service Beta parses XML with external entity expansion enabled for local file and remote HTTP URIs, letting untrusted input resolve documents outside its trust boundary. CWE-611 occurs when a product processes XML containing entities with URIs that resolve outside the intended sphere of control."
+      },
+      {
+        "id": "C",
+        "text": "Service Gamma",
+        "rationale": "Service Gamma explicitly disables DTD declarations and blocks external URI resolution in its XML parser."
+      },
+      {
+        "id": "D",
+        "text": "Service Delta",
+        "rationale": "Service Delta processes flat CSV files with parameterized database queries and no XML parsing."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "CWE",
+      "Microservices",
+      "Structured"
+    ]
+  },
+  {
+    "id": "T20140",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.5",
+    "term_id": "T2.5-026",
+    "point": "T2.5-026.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A threat intelligence analyst triages four active social-engineering campaigns reported to the SOC to classify which campaign meets the NIST SP 800-83 Revision 1 criteria for whaling. Based on the campaign dashboard, which campaign fits that classification?",
+    "enemies": [
+      "L20246"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Social-engineering campaign dashboard: Campaign 1 sends generic parcel-delivery lures to 18,000 all-staff mailboxes; Campaign 2 sends tailored payroll-portal lures to 45 regional warehouse clerks; Campaign 3 sends custom board-acquisition wire-approval lures exclusively to the CFO and chief legal officer who hold treasury transfer authority; Campaign 4 places automated robocalls to random branch reception desks.",
+      "scene": {
+        "title": "Active Social-Engineering Campaign Triage",
+        "panels": [
+          {
+            "title": "Campaign 1",
+            "metrics": [
+              {
+                "label": "Target Audience",
+                "value": "18,000 all-staff"
+              },
+              {
+                "label": "Lure Tailoring",
+                "value": "Generic shipping"
+              },
+              {
+                "label": "Access Held",
+                "value": "Standard email"
+              },
+              {
+                "label": "Delivery Channel",
+                "value": "Bulk SMTP"
+              }
+            ]
+          },
+          {
+            "title": "Campaign 2",
+            "metrics": [
+              {
+                "label": "Target Audience",
+                "value": "45 warehouse clerks"
+              },
+              {
+                "label": "Lure Tailoring",
+                "value": "Shift schedule"
+              },
+              {
+                "label": "Access Held",
+                "value": "Timecard portal"
+              },
+              {
+                "label": "Delivery Channel",
+                "value": "Targeted SMTP"
+              }
+            ]
+          },
+          {
+            "title": "Campaign 3",
+            "metrics": [
+              {
+                "label": "Target Audience",
+                "value": "CFO & Chief Legal"
+              },
+              {
+                "label": "Lure Tailoring",
+                "value": "Board M&A memo"
+              },
+              {
+                "label": "Access Held",
+                "value": "Treasury wire auth"
+              },
+              {
+                "label": "Delivery Channel",
+                "value": "Targeted SMTP"
+              }
+            ]
+          },
+          {
+            "title": "Campaign 4",
+            "metrics": [
+              {
+                "label": "Target Audience",
+                "value": "Branch reception"
+              },
+              {
+                "label": "Lure Tailoring",
+                "value": "Generic IT reset"
+              },
+              {
+                "label": "Access Held",
+                "value": "Visitor desk"
+              },
+              {
+                "label": "Delivery Channel",
+                "value": "Automated voice"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "NIST SP 800-83 Rev. 1 — Section 2.3",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Campaign 1",
+        "rationale": "Campaign 1 broadcasts generic shipping lures indiscriminately to 18,000 employees across the enterprise."
+      },
+      {
+        "id": "B",
+        "text": "Campaign 2",
+        "rationale": "Campaign 2 targets operational warehouse clerks holding routine timecard access and does not focus on senior executives."
+      },
+      {
+        "id": "C",
+        "text": "Campaign 3",
+        "rationale": "Campaign 3 directs bespoke board-acquisition lures specifically at senior executives holding high-value treasury transfer authority. NIST SP 800-83 Revision 1 defines whaling as spear phishing targeted at executives and other individuals with access to information of particular interest or value."
+      },
+      {
+        "id": "D",
+        "text": "Campaign 4",
+        "rationale": "Campaign 4 uses generic voice calls against reception desks without targeting high-authority executives."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "SOC",
+      "Whaling",
+      "Active"
     ]
   }
 ]

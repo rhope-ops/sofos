@@ -11,7 +11,8 @@
     "setting": "neutral",
     "stem": "A commuter transit agency observes subscribers rotating predictable seasonal suffixes every 60 days while threat alerts confirm two hijacked accounts from credential stuffing. Under NIST SP 800-63B-4, which verifier policy resolves both concerns?",
     "enemies": [
-      "L51035"
+      "L51035",
+      "T51021"
     ],
     "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management (July 2025) — Section 3.1.1.2, Password Verifiers",
     "answers": [
@@ -182,7 +183,7 @@
     "format": "place",
     "level": 3,
     "setting": "neutral",
-    "stem": "An aerospace lab manages removable drives under SP 800-53 MP-6. Place the matching action into each operational transition.",
+    "stem": "An aerospace lab manages removable storage drives under NIST SP 800-53 Control MP-6. Place the specific compliance requirement into each operational lifecycle event.",
     "enemies": [
       "L51042",
       "T30018",
@@ -192,7 +193,7 @@
     "slots": [
       {
         "id": "1",
-        "text": "Decommissioning failed solid-state drives from a telemetry rack for physical disposal"
+        "text": "Decommissioning failed solid-state drives from a telemetry rack for physical scrap"
       },
       {
         "id": "2",
@@ -200,40 +201,50 @@
       },
       {
         "id": "3",
-        "text": "Reassigning former finance drives to an internal software testing cluster for reuse"
+        "text": "Reassigning former finance drives to an internal software testing cluster"
       },
       {
         "id": "4",
-        "text": "Performing a nightly read-only checksum check on drives remaining inside the active enclave"
+        "text": "Running a nightly read-only checksum job on drives remaining inside the active enclave"
       }
     ],
     "tokens": [
       {
         "id": "A",
-        "text": "Sanitize media prior to event"
+        "text": "Sanitize prior to physical disposal"
       },
       {
         "id": "B",
-        "text": "No MP-6 sanitization trigger"
+        "text": "Sanitize prior to release outside organizational control"
+      },
+      {
+        "id": "C",
+        "text": "Sanitize prior to internal release for reuse"
+      },
+      {
+        "id": "D",
+        "text": "No MP-6 sanitization trigger; maintain normal controls"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
       "1": "A",
-      "2": "A",
-      "3": "A",
-      "4": "B"
+      "2": "B",
+      "3": "C",
+      "4": "D"
     },
     "rationales": {
-      "1": "Control MP-6 requires sanitizing system media prior to disposal.",
-      "2": "Returning leased storage to an outside vendor releases media out of organizational control, triggering MP-6 sanitization.",
-      "3": "Reassigning drives to another internal cluster releases media for reuse, which requires MP-6 sanitization beforehand.",
-      "4": "Running a read-only checksum on active in-enclave media involves neither disposal nor release, so MP-6 sanitization is not triggered."
+      "1": "Failed solid-state drives destined for scrap are permanently leaving service and may still retain sensitive telemetry blocks. NIST SP 800-53 Control MP-6 explicitly mandates wiping or destroying system media before discarding it.",
+      "2": "Returning a leased storage array to an external hardware vendor transfers physical custody beyond the aerospace lab's boundary. Control MP-6 requires removing residual data before media leaves organizational custody.",
+      "3": "Moving former finance drives to an internal software testing cluster exposes prior financial records to a lower-sensitivity group. Control MP-6 requires clearing target data before repurposing storage for another role.",
+      "4": "Performing a read-only checksum scan keeps the drives in their existing active enclave without changing custody or purpose. Because no transition event occurs, normal operational integrity controls suffice."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Operational"
+      "NIST SP 800-53",
+      "Operational",
+      "Compliance"
     ]
   },
   {
@@ -577,6 +588,267 @@
     ]
   },
   {
+    "id": "T51018",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.1",
+    "term_id": "T5.1-005",
+    "point": "T5.1-005.def",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "In NIST security governance terminology, what is a control baseline?",
+    "enemies": [
+      "L51006"
+    ],
+    "ref_label": "NIST Computer Security Resource Center Glossary, term \"control baseline\" — Glossary entry",
+    "answers": [
+      {
+        "id": "A",
+        "text": "The minimum set of safeguards selected for a system to satisfy legal, regulatory, and policy mandates",
+        "rationale": "The NIST CSRC Glossary defines a control baseline as the set of controls applicable to information or an information system to meet legal, regulatory, or policy requirements. Teams use this starting set before tailoring safeguards for specific operating environments."
+      },
+      {
+        "id": "B",
+        "text": "The weekly log report tracking failed login attempts",
+        "rationale": "Tracking failed authentication events produces operational monitoring metrics."
+      },
+      {
+        "id": "C",
+        "text": "The signed agreement binding external cloud vendors",
+        "rationale": "Binding external suppliers to service terms falls under third-party contract management."
+      },
+      {
+        "id": "D",
+        "text": "The annual budget forecast for endpoint hardware",
+        "rationale": "Forecasting hardware replacement costs is a capital planning exercise."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T51019",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.1",
+    "term_id": "T5.1-010",
+    "point": "T5.1-010.def",
+    "format": "match",
+    "level": 3,
+    "setting": "rush",
+    "stem": "MSgt Rush audits a digital forensics team's chain-of-custody procedure for an incident archive using the preservation output shown. Match each procedural verification element on the left to the forensic assurance requirement it satisfies on the right.",
+    "enemies": [
+      "L51043"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "Terminal output recording file size, mode, modification timestamp, and full 64-hex-character SHA-256 digest of inc-2026-041-logs.tar.gz for forensic chain of custody.",
+      "text": "$ stat -c 'Size: %s  Mode: %a  Modify: %y' inc-2026-041-logs.tar.gz\nSize: 224  Mode: 644  Modify: 2026-11-29 17:15:02.004083939 +0000\n$ sha256sum inc-2026-041-logs.tar.gz\nfb21ca102c7d85dae20cefb23bbdddeb...  inc-2026-041-logs.tar.gz\n# full sha256: fb21ca102c7d85dae20cefb23bbdddeb\n#              2afe8324f8071418fcb9d17a4dd79d45"
+    },
+    "ref_label": "NIST SP 800-12 Rev. 1, An Introduction to Information Security (June 2017) — Section 5.1, Standards, Guidelines, and Procedures",
+    "left": [
+      {
+        "id": "1",
+        "text": "Recording the full 64-hex-character SHA-256 digest immediately after collection"
+      },
+      {
+        "id": "2",
+        "text": "Capturing the UTC modification timestamp with sub-second precision (+0000)"
+      },
+      {
+        "id": "3",
+        "text": "Documenting exact byte length (224 bytes) and POSIX mode (644) prior to transfer"
+      },
+      {
+        "id": "4",
+        "text": "Signing and logging each handoff between responder, evidence vault, and legal counsel"
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Cryptographic proof of bit-level artifact integrity"
+      },
+      {
+        "id": "B",
+        "text": "Authoritative timeline correlation across time zones"
+      },
+      {
+        "id": "C",
+        "text": "Baseline filesystem metadata state prior to custody transfer"
+      },
+      {
+        "id": "D",
+        "text": "Continuous accountability for physical and logical custody"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "A",
+      "2": "B",
+      "3": "C",
+      "4": "D"
+    },
+    "rationales": {
+      "1": "Computing and archiving the full SHA-256 hash establishes a collision-resistant fingerprint that detects even a single-bit change later. Following detailed preservation procedures ensures any downstream examiner can mathematically verify that the archive remained unaltered.",
+      "2": "Recording modification timestamps in explicit UTC (+0000) with nanosecond precision eliminates local timezone ambiguity during multi-site investigations. Standardized timestamps allow investigators to align the collected logs accurately with external SIEM and network records.",
+      "3": "Capturing the exact 224-byte size and 644 permission mode documents the original filesystem attributes before moving the file into storage. Recording these baseline attributes helps confirm that transport or archival tools did not truncate the file or alter its permissions.",
+      "4": "Logging signed transfers across every custodian establishes an unbroken audit trail from initial acquisition through legal review. Documenting every custody change prevents challenges to evidence admissibility during formal proceedings."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Digital forensics",
+      "Verification",
+      "Preservation"
+    ]
+  },
+  {
+    "id": "T51021",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.1",
+    "term_id": "T5.1-006-M01",
+    "point": "T5.1-006-M01.dis",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An IAM compliance specialist reviews four enterprise verifier settings where secrets serve strictly as one factor inside multi-factor login flows. Based on the dashboard, which setting violates the NIST digital-identity floor for those secrets?",
+    "enemies": [
+      "L51008",
+      "T51001"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "MFA password verifier policy dashboard: Policy 1 enforces 10-character minimum with mandatory FIDO2 token, breached-password check enabled; Policy 2 enforces 6-character minimum with mandatory hardware OTP token, breached-password check enabled; Policy 3 enforces 8-character minimum with mandatory TOTP app, breached-password check enabled; Policy 4 enforces 12-character minimum with mandatory smartcard certificate, breached-password check enabled.",
+      "scene": {
+        "title": "MFA-Only Password Verifier Policy Audit",
+        "panels": [
+          {
+            "title": "Policy 1",
+            "metrics": [
+              {
+                "label": "Auth Context",
+                "value": "MFA-only password"
+              },
+              {
+                "label": "Min Length",
+                "value": "10 characters"
+              },
+              {
+                "label": "Second Factor",
+                "value": "FIDO2 key"
+              },
+              {
+                "label": "Breach List Check",
+                "value": "Enabled"
+              }
+            ]
+          },
+          {
+            "title": "Policy 2",
+            "metrics": [
+              {
+                "label": "Auth Context",
+                "value": "MFA-only password"
+              },
+              {
+                "label": "Min Length",
+                "value": "6 characters"
+              },
+              {
+                "label": "Second Factor",
+                "value": "Hardware OTP"
+              },
+              {
+                "label": "Breach List Check",
+                "value": "Enabled"
+              }
+            ]
+          },
+          {
+            "title": "Policy 3",
+            "metrics": [
+              {
+                "label": "Auth Context",
+                "value": "MFA-only password"
+              },
+              {
+                "label": "Min Length",
+                "value": "8 characters"
+              },
+              {
+                "label": "Second Factor",
+                "value": "TOTP app"
+              },
+              {
+                "label": "Breach List Check",
+                "value": "Enabled"
+              }
+            ]
+          },
+          {
+            "title": "Policy 4",
+            "metrics": [
+              {
+                "label": "Auth Context",
+                "value": "MFA-only password"
+              },
+              {
+                "label": "Min Length",
+                "value": "12 characters"
+              },
+              {
+                "label": "Second Factor",
+                "value": "Smartcard cert"
+              },
+              {
+                "label": "Breach List Check",
+                "value": "Enabled"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management (July 2025) — Section 3.1.1.2, Password Verifiers",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Policy 1",
+        "rationale": "Policy 1 enforces a 10-character minimum for MFA passwords, exceeding the eight-character statutory floor."
+      },
+      {
+        "id": "B",
+        "text": "Policy 2",
+        "rationale": "Policy 2 permits 6-character passwords even though MFA is required, falling below the mandatory eight-character minimum. NIST SP 800-63B-4 allows MFA-only passwords to be shorter than single-factor passwords but requires a minimum of eight characters."
+      },
+      {
+        "id": "C",
+        "text": "Policy 3",
+        "rationale": "Policy 3 enforces an 8-character minimum for MFA passwords, meeting the NIST SP 800-63B-4 threshold."
+      },
+      {
+        "id": "D",
+        "text": "Policy 4",
+        "rationale": "Policy 4 mandates 12-character MFA passwords, comfortably exceeding the eight-character minimum."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Compliance",
+      "Reviews"
+    ]
+  },
+  {
     "id": "T52001",
     "bank": "test",
     "domain": "5",
@@ -764,7 +1036,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "A pharmaceutical company establishes a Moderate maximum tolerance ceiling for new clinical pilots. Match each proposed initiative to whether risk avoidance may be appropriate under NIST SP 800-39.",
+    "stem": "A pharmaceutical company establishes a Moderate maximum tolerance ceiling for new clinical pilots. Match each proposed initiative on the left to the most appropriate NIST SP 800-39 risk response on the right.",
     "enemies": [
       "L52018"
     ],
@@ -772,43 +1044,51 @@
     "left": [
       {
         "id": "1",
-        "text": "An unencrypted legacy telehealth pilot assessed at Critical exposure due to unprotected patient data streams."
+        "text": "An unencrypted legacy telehealth pilot rated Critical exposure with no viable compensating safeguard."
       },
       {
         "id": "2",
-        "text": "An internal campus shuttle timetable display assessed at Low exposure with no sensitive data."
+        "text": "An internal campus shuttle timetable display rated Low exposure containing no regulated data."
       },
       {
         "id": "3",
-        "text": "An external cloud genomic staging portal assessed at High exposure with unresolved regulatory penalties."
+        "text": "A cloud genomic staging portal rated High exposure that drops to Moderate after adding TLS 1.3 and MFA."
       },
       {
         "id": "4",
-        "text": "A static public press-release archive assessed at Low exposure behind a managed content cache."
+        "text": "A multi-center trial platform whose catastrophic third-party breach liability is shifted to a specialized cyber insurer."
       }
     ],
     "right": [
       {
         "id": "A",
-        "text": "Exceeds tolerance; avoidance may apply"
+        "text": "Risk avoidance"
       },
       {
         "id": "B",
-        "text": "Within tolerance; avoidance unnecessary"
+        "text": "Risk acceptance"
+      },
+      {
+        "id": "C",
+        "text": "Risk mitigation"
+      },
+      {
+        "id": "D",
+        "text": "Risk transfer"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
       "1": "A",
       "2": "B",
-      "3": "A",
-      "4": "B"
+      "3": "C",
+      "4": "D"
     },
     "rationales": {
-      "1": "Critical exposure exceeds the Moderate tolerance ceiling, so NIST SP 800-39 indicates risk avoidance may be appropriate.",
-      "2": "Low exposure stays within the Moderate ceiling, so canceling the initiative through avoidance is unnecessary.",
-      "3": "High exposure surpasses the Moderate ceiling, making risk avoidance an appropriate option under NIST SP 800-39.",
-      "4": "Low exposure remains below the Moderate ceiling, so the initiative does not breach organizational tolerance."
+      "1": "Critical exposure without viable safeguards exceeds the Moderate ceiling and warrants canceling the pilot. NIST SP 800-39 indicates eliminating the risky activity is appropriate when identified exposure surpasses organizational tolerance.",
+      "2": "Low exposure on a non-sensitive timetable display stays comfortably within the Moderate tolerance ceiling. Retaining minor exposure without investing in extra safeguards fits organizational tolerance.",
+      "3": "Enforcing TLS 1.3 and multifactor authentication reduces the staging portal's High exposure down to the Moderate ceiling. Implementing technical controls to bring exposure within threshold defines this strategy.",
+      "4": "Purchasing specialized cyber insurance shifts catastrophic breach financial liability to an external insurer. Assigning financial responsibility for severe loss to another organization fulfills this response."
     },
     "hardness": null,
     "logit": null
@@ -1038,7 +1318,7 @@
     "format": "single",
     "level": 1,
     "setting": "neutral",
-    "stem": "Under NIST SP 800-34 Revision 1, what primary objective drives an agency to conduct a Business Impact Analysis before drafting recovery plans?",
+    "stem": "Under NIST SP 800-34 Revision 1, what core outcome does an organization seek when conducting a Business Impact Analysis?",
     "enemies": [
       "L52021"
     ],
@@ -1046,23 +1326,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Aligning security controls with organizational privacy and compliance mandates",
-        "rationale": "Control alignment supports Risk Management Framework tailoring rather than mapping technical systems to critical mission processes in a BIA."
+        "text": "Ranking cloud suppliers by annual contract cost",
+        "rationale": "Comparing annual vendor contract spending belongs to financial procurement review."
       },
       {
         "id": "B",
-        "text": "Validating incident response procedures through cross-departmental tabletop exercises",
-        "rationale": "Tabletop exercises test incident coordination readiness rather than fulfilling the BIA objective of linking systems to critical mission workflows."
+        "text": "Testing incident handoffs with tabletop drills",
+        "rationale": "Tabletop drills validate staff coordination readiness after plans are already drafted."
       },
       {
         "id": "C",
-        "text": "Correlating information systems with critical mission processes and services",
-        "rationale": "NIST SP 800-34 Revision 1 states that the BIA purpose is to correlate the system with critical mission or business processes and services provided."
+        "text": "Correlating technical systems with critical mission processes and essential services",
+        "rationale": "NIST SP 800-34 Revision 1 states that the purpose of a Business Impact Analysis is to correlate an information system with critical mission processes and services provided. Establishing this linkage identifies which technical assets must be prioritized for recovery."
       },
       {
         "id": "D",
-        "text": "Evaluating third-party supplier resilience against contractual service-level obligations",
-        "rationale": "Supplier resilience evaluations belong to supply-chain risk management rather than the BIA focus on correlating systems with mission services."
+        "text": "Enforcing quarterly password complexity audits",
+        "rationale": "Auditing credential policies checks access hygiene and does not map recovery dependencies."
       }
     ],
     "key": [
@@ -1154,6 +1434,244 @@
     ]
   },
   {
+    "id": "T52012",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.2",
+    "term_id": "T5.2-017",
+    "point": "T5.2-017.pla",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A regional healthcare network's board approves a conservative enterprise risk posture prohibiting unencrypted cloud storage of patient records. Two weeks later, an analytics director proposes bypassing encryption on a new staging bucket to accelerate a quarterly research deadline and asks the CISO to approve a permanent exception. Under NISTIR 8286 governance principles, how should the CISO respond?",
+    "enemies": [
+      "L52022",
+      "L52040"
+    ],
+    "ref_label": "NIST IR 8286, Integrating Cybersecurity and Enterprise Risk Management (ERM) (October 2020) — Executive Summary",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Grant the permanent exception because the director owns the research budget",
+        "rationale": "Departmental budget authority cannot override enterprise-wide boundaries set by senior leadership."
+      },
+      {
+        "id": "B",
+        "text": "Reject the plaintext exception and align the staging bucket's controls with senior leadership's risk appetite guidepost",
+        "rationale": "NISTIR 8286 states that risk appetite is established by the organization's most senior-level leadership and serves as the guidepost for strategy and operational decisions. Because a unit director cannot unilaterally supersede board-level appetite, the CISO must enforce encryption or escalate for formal executive review."
+      },
+      {
+        "id": "C",
+        "text": "Defer the encryption decision to the external cloud provider's support desk",
+        "rationale": "External cloud support staff do not hold authority to interpret or waive internal enterprise governance mandates."
+      },
+      {
+        "id": "D",
+        "text": "Remove the staging bucket from the enterprise risk register to avoid a finding",
+        "rationale": "Omitting an active system from the risk register conceals exposure and undermines executive oversight."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Encryption",
+      "Network"
+    ]
+  },
+  {
+    "id": "T52013",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.2",
+    "term_id": "T5.2-024",
+    "point": "T5.2-024.def",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A manufacturing firm evaluates a warehouse billing outage scenario with an estimated Single Loss Expectancy (SLE) of $240,000 and an Annualized Rate of Occurrence (ARO) of 0.25. A vendor proposes an automated failover cluster costing $45,000 per year that reduces the ARO to 0.05 without changing the SLE. Which financial conclusion is supported by quantitative risk analysis?",
+    "enemies": [
+      "L52030"
+    ],
+    "ref_label": "NIST IR 8286A, Identifying and Estimating Cybersecurity Risk for Enterprise Risk Management (November 2021) — Section 2.2.4",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Reject the cluster because the $60,000 baseline ALE is less than the annual cost",
+        "rationale": "The baseline ALE of $60,000 exceeds the $45,000 annual failover cost, and the net risk reduction must be compared against cost."
+      },
+      {
+        "id": "B",
+        "text": "Reject the cluster because the $12,000 residual ALE exceeds the $45,000 fee",
+        "rationale": "The post-control ALE of $12,000 is lower than $45,000, and the investment decision depends on the $48,000 reduction in ALE."
+      },
+      {
+        "id": "C",
+        "text": "Approve the cluster because reducing ALE from $60,000 to $12,000 yields a $48,000 annual savings that exceeds the $45,000 cost",
+        "rationale": "Multiplying $240,000 by 0.25 produces a baseline Annualized Loss Expectancy (ALE) of $60,000, while the control lowers ALE to $12,000 ($240,000 x 0.05). Because the $48,000 annual risk reduction surpasses the $45,000 yearly safeguard cost by $3,000, the control is cost-effective."
+      },
+      {
+        "id": "D",
+        "text": "Approve the cluster because lowering ARO eliminates all $240,000 of potential SLE",
+        "rationale": "Reducing occurrence frequency lowers expected annual loss without changing the $240,000 single-incident impact."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "ARO",
+      "SLE",
+      "Annualized rate of occurrence",
+      "Single loss expectancy",
+      "Financial",
+      "Failover"
+    ]
+  },
+  {
+    "id": "T52014",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.2",
+    "term_id": "T5.2-010",
+    "point": "T5.2-010.pur",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An enterprise risk officer reviews four subsidiary governance practices to determine which subsidiary operates a formal risk ledger fulfilling its NIST IR 8286 executive coordination role. From the governance dashboard, which subsidiary meets that standard?",
+    "enemies": [
+      "L52011"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Subsidiary risk governance dashboard: Unit 1 keeps raw CVE scanner dumps inside an engineer-only folder with zero executive rollups; Unit 2 logs IT helpdesk printer tickets without risk ratings or ERM distribution; Unit 3 maintains a formal shared register tracking cybersecurity risks, owners, and treatment status submitted directly to ERM decision makers; Unit 4 stores signed NDAs in legal archives with no cybersecurity risk tracking.",
+      "scene": {
+        "title": "Subsidiary Risk Governance Artifact Audit",
+        "panels": [
+          {
+            "title": "Unit 1",
+            "metrics": [
+              {
+                "label": "Artifact Type",
+                "value": "Raw CVE CSV dump"
+              },
+              {
+                "label": "Audience",
+                "value": "Local sysadmin only"
+              },
+              {
+                "label": "ERM Integration",
+                "value": "None"
+              },
+              {
+                "label": "Update Cadence",
+                "value": "Ad hoc"
+              }
+            ]
+          },
+          {
+            "title": "Unit 2",
+            "metrics": [
+              {
+                "label": "Artifact Type",
+                "value": "Helpdesk ticket queue"
+              },
+              {
+                "label": "Audience",
+                "value": "IT support staff"
+              },
+              {
+                "label": "ERM Integration",
+                "value": "None"
+              },
+              {
+                "label": "Update Cadence",
+                "value": "Daily"
+              }
+            ]
+          },
+          {
+            "title": "Unit 3",
+            "metrics": [
+              {
+                "label": "Artifact Type",
+                "value": "Formal risk register"
+              },
+              {
+                "label": "Audience",
+                "value": "Shared across units"
+              },
+              {
+                "label": "ERM Integration",
+                "value": "Input to ERM board"
+              },
+              {
+                "label": "Update Cadence",
+                "value": "Monthly"
+              }
+            ]
+          },
+          {
+            "title": "Unit 4",
+            "metrics": [
+              {
+                "label": "Artifact Type",
+                "value": "Signed vendor NDAs"
+              },
+              {
+                "label": "Audience",
+                "value": "Legal counsel only"
+              },
+              {
+                "label": "ERM Integration",
+                "value": "None"
+              },
+              {
+                "label": "Update Cadence",
+                "value": "Per contract"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "NIST IR 8286, Integrating Cybersecurity and Enterprise Risk Management (ERM) (October 2020) — Executive Summary",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Unit 1",
+        "rationale": "Unit 1 isolates raw scanner exports inside a sysadmin folder without sharing or feeding risk decisions to enterprise leadership."
+      },
+      {
+        "id": "B",
+        "text": "Unit 2",
+        "rationale": "Unit 2 tracks operational IT support tickets without coordinating cybersecurity risk activities for ERM decision makers."
+      },
+      {
+        "id": "C",
+        "text": "Unit 3",
+        "rationale": "Unit 3 operates a formal shared risk register that coordinates cybersecurity risk activities and feeds directly into ERM board decisions. NIST IR 8286 states that a risk register serves as a formal communication vehicle for sharing and coordinating cybersecurity risk activities as an input to ERM decision makers."
+      },
+      {
+        "id": "D",
+        "text": "Unit 4",
+        "rationale": "Unit 4 archives legal confidentiality agreements without tracking or communicating enterprise cybersecurity risks."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Reviews"
+    ]
+  },
+  {
     "id": "T53001",
     "bank": "test",
     "domain": "5",
@@ -1208,34 +1726,35 @@
     "setting": "neutral",
     "stem": "A commuter rail operator vetting three fare-collection hardware vendors prior to source selection directs procurement staff to conduct acquisition due diligence. Which TWO outcomes does this process support? (Choose two.)",
     "enemies": [
-      "L53031"
+      "L53031",
+      "T53011"
     ],
     "ref_label": "NIST SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations — Section 2 Acquisition and Due Diligence",
     "answers": [
       {
         "id": "A",
         "text": "Inform determinations about a bidder's responsibility",
-        "rationale": "Acquisition due diligence gathers supplier evidence to inform determinations regarding whether a bidder is responsible."
+        "rationale": "Acquisition due diligence gathers supplier evidence to inform determinations regarding whether a bidder is responsible. NIST SP 800-161 Revision 1 highlights this step as essential before awarding supply-chain contracts."
       },
       {
         "id": "B",
         "text": "Negotiate breach-notification clauses in a bidder's contract",
-        "rationale": "Drafting incident-notification obligations occurs during contract negotiation rather than pre-award acquisition due diligence."
+        "rationale": "Drafting incident-notification obligations occurs during contract negotiation after source-selection vetting."
       },
       {
         "id": "C",
         "text": "Validate cryptographic compliance on a bidder's hardware",
-        "rationale": "Testing cryptographic module conformance is a technical verification activity rather than a due-diligence responsibility assessment."
+        "rationale": "Testing cryptographic module conformance is a technical laboratory verification activity."
       },
       {
         "id": "D",
         "text": "Execute nondisclosure agreements with a bidder's staff",
-        "rationale": "Signing confidentiality agreements protects shared proprietary information rather than establishing bidder responsibility and risk posture."
+        "rationale": "Signing confidentiality agreements protects shared proprietary information during business discussions."
       },
       {
         "id": "E",
         "text": "Identify and assess a bidder's risk posture",
-        "rationale": "Acquisition due diligence evaluates supplier cybersecurity practices to identify and assess a bidder's risk posture."
+        "rationale": "Acquisition due diligence evaluates supplier cybersecurity practices to identify and assess a bidder's risk posture. Performing this assessment early exposes third-party weaknesses before onboarding hardware into rail operations."
       }
     ],
     "n": 2,
@@ -1421,23 +1940,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Audit vendor service-level compliance against contracted uptime and recovery targets",
-        "rationale": "Reviewing service-level uptime metrics tracks contractual availability performance rather than evaluating broader supplier and component risks."
+        "text": "Audit vendor uptime metrics against service-level targets",
+        "rationale": "Reviewing service-level uptime metrics tracks contractual availability performance."
       },
       {
         "id": "B",
-        "text": "Verify cryptographic signatures and provenance records for every software build",
-        "rationale": "Validating build signatures confirms package integrity at release time rather than conducting recurring governance reviews of the supplier."
+        "text": "Verify cryptographic signatures on every software build",
+        "rationale": "Validating build signatures confirms package integrity at release time."
       },
       {
         "id": "C",
-        "text": "Conduct annual penetration tests against internet-facing remote management gateways",
-        "rationale": "Testing perimeter gateways evaluates exposed network interfaces rather than assessing ongoing risks tied to a contractor and its software."
+        "text": "Conduct annual penetration tests on perimeter gateways",
+        "rationale": "Testing perimeter gateways evaluates exposed network interfaces."
       },
       {
         "id": "D",
-        "text": "Assess and review supply chain risks of suppliers and components",
-        "rationale": "Periodic assessments and reviews of suppliers and their delivered components address supply chain risks on an ongoing basis."
+        "text": "Assess and review supply chain risks of suppliers and their external system components",
+        "rationale": "NIST SP 800-53 Control SR-6 requires organizations to assess and review supply chain-related risks associated with suppliers or contractors and the components they provide. Conducting these reviews periodically manages ongoing exposure across both the vendor relationship and its embedded software."
       }
     ],
     "key": [
@@ -1674,7 +2193,8 @@
     "setting": "neutral",
     "stem": "Before an external assessment crew begins evaluating a corporate perimeter, leadership signs the rules of engagement. What primary operational provision does that signed document establish for the assessment crew?",
     "enemies": [
-      "L53030"
+      "L53030",
+      "T53013"
     ],
     "ref_label": "NIST Computer Security Resource Center Glossary, term \"rules of engagement\" — Glossary entry",
     "answers": [
@@ -1707,6 +2227,271 @@
     "key_terms": [
       "Rules of engagement",
       "Operational"
+    ]
+  },
+  {
+    "id": "T53011",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.3",
+    "term_id": "T5.3-005",
+    "point": "T5.3-005.pur",
+    "format": "place",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "Before onboarding a third-party release archive into production, a supply-chain governance team reviews the GnuPG verification output shown. Place the verification control objective into each due-diligence slot.",
+    "enemies": [
+      "L53004",
+      "L53031",
+      "T53002"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "GnuPG fingerprint and verify output confirming the Ed25519 signing key expiration date, full fingerprint, and Good signature from Example Release Signing <release@example.com> on pkg.tar.",
+      "text": "$ gpg --fingerprint release@example.com\npub   ed25519 2026-11-29 [SCA] [expires: 2027-11-29]\n      751C E42B 17D1 9033 BE21  06E5 B35D 93E5 25F0 873C\nuid           [ultimate] Example Release Signing <release@example.com>\n$ gpg --verify pkg.tar.asc pkg.tar\ngpg: Good signature from \"Example Release Signing <release@example.com>\""
+    },
+    "ref_label": "NIST SP 800-161 Rev. 1 (update 1), Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations (November 2024) — Section 3.1.1, Acquisition in the C-SCRM Strategy and Implementation Plan",
+    "slots": [
+      {
+        "id": "S1",
+        "text": "Comparing 751C E42B...25F0 873C against the vendor's out-of-band contract addendum"
+      },
+      {
+        "id": "S2",
+        "text": "Checking [expires: 2027-11-29] and key usage flags [SCA] before trusting the release"
+      },
+      {
+        "id": "S3",
+        "text": "Validating pkg.tar.asc against pkg.tar to confirm the Good signature status"
+      },
+      {
+        "id": "S4",
+        "text": "Archiving the verification transcript alongside supplier risk-assessment records"
+      }
+    ],
+    "tokens": [
+      {
+        "id": "T1",
+        "text": "Authenticate key ownership and prevent substitution"
+      },
+      {
+        "id": "T2",
+        "text": "Enforce signing-key validity window and permitted capabilities"
+      },
+      {
+        "id": "T3",
+        "text": "Verify package provenance and detect transit tampering"
+      },
+      {
+        "id": "T4",
+        "text": "Maintain auditable supply-chain due-diligence evidence"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "S1": "T1",
+      "S2": "T2",
+      "S3": "T3",
+      "S4": "T4"
+    },
+    "rationales": {
+      "S1": "Matching the full 40-character fingerprint against an out-of-band contractual record proves the imported public key genuinely belongs to the supplier. Without independent fingerprint confirmation, an attacker could substitute a rogue key and forge a valid-looking signature.",
+      "S2": "Inspecting the expiration date and [SCA] capability flags confirms the key is still within its authorized lifecycle and permitted to sign software releases. NIST SP 800-161 Revision 1 due diligence requires verifying supplier cryptographic hygiene before trusting deliverables.",
+      "S3": "Running detached signature verification over pkg.tar mathematically confirms the archive was signed by the vendor's private key and not modified in transit. A verified Good signature provides cryptographic assurance against supply-chain package tampering.",
+      "S4": "Retaining the verification transcript in the vendor risk file proves pre-deployment checks were executed before production rollout. Preserving this record supports ongoing supplier responsibility determinations and future compliance audits."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Verification",
+      "Third-party",
+      "Reviews"
+    ]
+  },
+  {
+    "id": "T53012",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.3",
+    "term_id": "T5.3-014",
+    "point": "T5.3-014.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A European retailer contracts a cloud analytics processor to store EU customer profiles. During contract redlining, the vendor removes on-site inspection language and insists that only its own internal self-attestation summary will be shared once per year. Under GDPR Article 28(3)(h), why must the retailer reject this redline before signing?",
+    "enemies": [
+      "L53014"
+    ],
+    "ref_label": "Regulation (EU) 2016/679 (GDPR) — Article 28(3)(h)",
+    "answers": [
+      {
+        "id": "A",
+        "text": "GDPR requires every cloud processor to transfer full server ownership to the retailer",
+        "rationale": "Article 28 governs data-processing accountability and does not mandate transferring hardware ownership."
+      },
+      {
+        "id": "B",
+        "text": "GDPR prohibits cloud processors from publishing annual security summaries",
+        "rationale": "Sharing summary documentation is permissible as supplemental material and is not prohibited by Article 28."
+      },
+      {
+        "id": "C",
+        "text": "GDPR mandates that only government agencies may inspect third-party cloud facilities",
+        "rationale": "Article 28 explicitly grants inspection rights to the controller or another auditor mandated by the controller."
+      },
+      {
+        "id": "D",
+        "text": "GDPR requires the agreement to obligate the processor to allow and contribute to audits and inspections by the controller or its mandated auditor",
+        "rationale": "GDPR Article 28(3)(h) requires binding processing contracts to obligate the processor to allow for and contribute to audits, including inspections, conducted by the controller or another mandated auditor. Accepting a vendor's unilateral self-attestation in place of an enforceable right-to-audit clause violates statutory processor-contract requirements."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T53013",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.3",
+    "term_id": "T5.3-028",
+    "point": "T5.3-028.pla",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A security assurance manager audits four third-party penetration-testing engagements to verify which engagement properly sequenced its Rules of Engagement relative to active testing execution under NIST guidance. Based on the engagement timeline dashboard, which vendor followed proper sequencing?",
+    "enemies": [
+      "L53023",
+      "T53010"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Penetration test engagement timeline dashboard: Vendor 1 started active port scanning May 02 and signed Rules of Engagement May 05; Vendor 2 ran exploitation tests May 04 with verbal scope only and never signed an ROE; Vendor 3 drafted ROE after submitting the final findings report on May 18; Vendor 4 signed Rules of Engagement May 01 and commenced active reconnaissance May 03.",
+      "scene": {
+        "title": "Third-Party Penetration Test Timeline Audit",
+        "panels": [
+          {
+            "title": "Vendor 1",
+            "metrics": [
+              {
+                "label": "Active Scan Start",
+                "value": "May 02 09:00"
+              },
+              {
+                "label": "ROE Signed Date",
+                "value": "May 05 14:00"
+              },
+              {
+                "label": "Final Report",
+                "value": "May 14"
+              },
+              {
+                "label": "Scope Size",
+                "value": "12 subnets"
+              }
+            ]
+          },
+          {
+            "title": "Vendor 2",
+            "metrics": [
+              {
+                "label": "Active Scan Start",
+                "value": "May 04 08:00"
+              },
+              {
+                "label": "ROE Signed Date",
+                "value": "None (verbal only)"
+              },
+              {
+                "label": "Final Report",
+                "value": "May 16"
+              },
+              {
+                "label": "Scope Size",
+                "value": "8 subnets"
+              }
+            ]
+          },
+          {
+            "title": "Vendor 3",
+            "metrics": [
+              {
+                "label": "Active Scan Start",
+                "value": "May 06 10:00"
+              },
+              {
+                "label": "ROE Signed Date",
+                "value": "May 18 (post-report)"
+              },
+              {
+                "label": "Final Report",
+                "value": "May 17"
+              },
+              {
+                "label": "Scope Size",
+                "value": "10 subnets"
+              }
+            ]
+          },
+          {
+            "title": "Vendor 4",
+            "metrics": [
+              {
+                "label": "Active Scan Start",
+                "value": "May 03 09:00"
+              },
+              {
+                "label": "ROE Signed Date",
+                "value": "May 01 16:00"
+              },
+              {
+                "label": "Final Report",
+                "value": "May 15"
+              },
+              {
+                "label": "Scope Size",
+                "value": "14 subnets"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "NIST Computer Security Resource Center Glossary, term \"rules of engagement\" — Glossary entry",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Vendor 1",
+        "rationale": "Vendor 1 began active scanning three days before the rules of engagement were signed."
+      },
+      {
+        "id": "B",
+        "text": "Vendor 2",
+        "rationale": "Vendor 2 ran active tests relying solely on verbal scope with no formal rules of engagement established."
+      },
+      {
+        "id": "C",
+        "text": "Vendor 3",
+        "rationale": "Vendor 3 executed the entire test and delivered the final report before signing the rules of engagement."
+      },
+      {
+        "id": "D",
+        "text": "Vendor 4",
+        "rationale": "Vendor 4 finalized and signed the rules of engagement on May 01, two days before launching active reconnaissance on May 03. The NIST CSRC Glossary specifies that rules of engagement are established before the start of a security test."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Rules of engagement",
+      "Third-party",
+      "Testing",
+      "Active"
     ]
   },
   {
@@ -1864,23 +2649,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Transmit the personal data in a structured, machine-readable format",
-        "rationale": "Providing a structured, machine-readable export fulfills a data-portability request rather than an erasure obligation."
+        "text": "Export the personal data in a machine-readable format",
+        "rationale": "Providing a structured, machine-readable export fulfills a data-portability request."
       },
       {
         "id": "B",
-        "text": "Rectify inaccurate or incomplete personal data without undue delay",
-        "rationale": "Correcting inaccurate profile attributes satisfies a rectification request rather than removing unneeded personal records."
+        "text": "Correct inaccurate profile attributes without undue delay",
+        "rationale": "Updating inaccurate profile fields satisfies a data-rectification request."
       },
       {
         "id": "C",
-        "text": "Erase the individual's personal data without undue delay",
-        "rationale": "When personal data are no longer necessary for their original collection purpose and no exception applies, the controller must erase them without undue delay."
+        "text": "Erase the individual's retained personal data without undue delay",
+        "rationale": "Under GDPR Article 17(1), a controller has an obligation to erase personal data without undue delay when the records are no longer necessary for their original purpose and no exemption applies. Completing deletion promptly honors the traveler's statutory right to erasure."
       },
       {
         "id": "D",
-        "text": "Restrict further processing of the personal data pending verification",
-        "rationale": "Pausing active processing while keeping the underlying records fulfills restriction rather than mandatory erasure."
+        "text": "Pause active processing while retaining the records",
+        "rationale": "Pausing active processing while keeping the underlying files fulfills a restriction request."
       }
     ],
     "key": [
@@ -2165,7 +2950,7 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "Four companies handle European resident files across aviation, higher education, commercial printing, and banking operations. Pair each operational activity with its statutory designation.",
+    "stem": "Review four scenarios involving EU citizens across airlines, print houses, universities, and national regulators. Connect each scenario to the correct GDPR legal category.",
     "enemies": [
       "L54018"
     ],
@@ -2181,11 +2966,11 @@
       },
       {
         "id": "3",
-        "text": "A university registrar decides the admissions purposes and software platform used to evaluate applicant dossiers."
+        "text": "A university applicant objects to automated profiling of their personal admissions dossier."
       },
       {
         "id": "4",
-        "text": "A contracted archival vendor indexes digitized personnel files solely on behalf of a client law firm."
+        "text": "A national data protection agency audits a multinational firm and issues a binding compliance order."
       }
     ],
     "right": [
@@ -2196,25 +2981,34 @@
       {
         "id": "B",
         "text": "Processor"
+      },
+      {
+        "id": "C",
+        "text": "Data subject"
+      },
+      {
+        "id": "D",
+        "text": "Supervisory authority"
       }
     ],
-    "reusable_targets": true,
+    "reusable_targets": false,
     "key": {
       "1": "A",
       "2": "B",
-      "3": "A",
-      "4": "B"
+      "3": "C",
+      "4": "D"
     },
     "rationales": {
-      "1": "Deciding which booking attributes to collect and their retention duration determines the purposes and means of processing.",
-      "2": "Printing and mailing statements strictly under a client bank's instructions means processing personal data on another party's behalf.",
-      "3": "Establishing admissions purposes and selecting the evaluation platform determines both the purposes and means of processing.",
-      "4": "Indexing digitized files solely for a client law firm means processing personal data on behalf of the instructing entity."
+      "1": "Choosing which booking attributes to collect and setting itinerary retention periods determines both the purposes and means of processing. GDPR Article 4(7) designates the organization making those decisions as the primary accountable party.",
+      "2": "Printing and mailing monthly statements strictly under a subscribing bank's documented instructions constitutes handling personal data solely on another party's behalf. GDPR Article 4(8) assigns this designation to contracted service providers operating under client direction.",
+      "3": "An identified university applicant whose admissions dossier is evaluated holds personal statutory rights under GDPR. Objecting to automated profiling exercises a legal right belonging to the individual whose records are processed.",
+      "4": "A national agency conducting compliance audits and issuing binding orders exercises statutory public enforcement powers. Member states designate this independent regulator to oversee and enforce GDPR compliance."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Operational"
+      "GDPR",
+      "Legal"
     ]
   },
   {
@@ -2268,6 +3062,225 @@
     "logit": null,
     "key_terms": [
       "Network"
+    ]
+  },
+  {
+    "id": "T54011",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.4",
+    "term_id": "T5.4-004",
+    "point": "T5.4-004.def",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A compliance officer reviews automated 30-day TLS certificate checks (2,592,000 seconds) prior to signing a quarterly availability attestation. Match each governance artifact or output condition on the left to the correct compliance action on the right.",
+    "enemies": [
+      "L54004"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "OpenSSL x509 -checkend 2592000 (30 days) output reporting Certificate will expire (exit code 1) for portal.crt and Certificate will not expire (exit code 0) for app.crt.",
+      "text": "$ openssl x509 -in portal.crt -noout -checkend 2592000\nCertificate will expire\n# exit code: 1\n$ openssl x509 -in app.crt -noout -checkend 2592000\nCertificate will not expire\n# exit code: 0"
+    },
+    "ref_label": "NIST Computer Security Resource Center Glossary, term \"attestation\" — Glossary entry",
+    "left": [
+      {
+        "id": "1",
+        "text": "portal.crt returns exit code 1 with 'Certificate will expire' within the 30-day SLA threshold"
+      },
+      {
+        "id": "2",
+        "text": "app.crt returns exit code 0 with 'Certificate will not expire' beyond the 30-day window"
+      },
+      {
+        "id": "3",
+        "text": "Compliance officer signs a formal statement once both hosts pass the 30-day check"
+      },
+      {
+        "id": "4",
+        "text": "CI pipeline fails the nightly compliance gate whenever any host returns a non-zero exit code"
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Open a remediation ticket and renew the certificate before sign-off"
+      },
+      {
+        "id": "B",
+        "text": "Record passing control evidence for the current reporting cycle"
+      },
+      {
+        "id": "C",
+        "text": "Issue a formal compliance attestation based on demonstrated fulfillment"
+      },
+      {
+        "id": "D",
+        "text": "Enforce continuous automated compliance monitoring"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "A",
+      "2": "B",
+      "3": "C",
+      "4": "D"
+    },
+    "rationales": {
+      "1": "Exit code 1 proves portal.crt will expire inside the 30-day policy window, which represents a non-compliant control state. The compliance officer must withhold sign-off until operations renews and re-validates the certificate.",
+      "2": "Exit code 0 confirms app.crt meets the 30-day remaining validity requirement without exception. Retaining this command output provides objective technical proof for the current quarterly review.",
+      "3": "The NIST CSRC Glossary defines attestation as issuing a formal statement, based on a decision, that fulfillment of specified requirements has been demonstrated. Signing only after both certificates pass ensures the formal declaration rests on verified evidence.",
+      "4": "Integrating exit-code checks into a nightly automated pipeline detects impending expirations before they cause service outages. Automated gating prevents silent configuration drift between formal quarterly audits."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "TLS",
+      "Availability",
+      "Reviews"
+    ]
+  },
+  {
+    "id": "T54012",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.4",
+    "term_id": "T5.4-019",
+    "point": "T5.4-019.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A corporate litigation lead reviews four internal mail-retention events involving active or anticipated civil claims to pinpoint which matter exposes the firm to judicial sanctions for failing to safeguard digital records. From the dashboard, which matter creates that exposure?",
+    "enemies": [
+      "L54030"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Legal-hold compliance dashboard: Case 1 had a formal litigation hold issued, failed to suspend 30-day auto-delete on custodian mail, and permanently lost relevant ESI; Case 2 had routine 30-day auto-delete run on marketing drafts with no litigation pending or anticipated; Case 3 suspended auto-delete immediately upon notice and preserved 100% of custodian ESI; Case 4 suffered a temporary mailbox index glitch that was fully restored from immutable backup with zero ESI lost.",
+      "scene": {
+        "title": "Litigation Hold & ESI Preservation Audit",
+        "panels": [
+          {
+            "title": "Case 1",
+            "metrics": [
+              {
+                "label": "Litigation Status",
+                "value": "Notice received"
+              },
+              {
+                "label": "Preservation Steps",
+                "value": "Auto-delete left on"
+              },
+              {
+                "label": "ESI Outcome",
+                "value": "Permanently lost"
+              },
+              {
+                "label": "Custodians",
+                "value": "4 accounts"
+              }
+            ]
+          },
+          {
+            "title": "Case 2",
+            "metrics": [
+              {
+                "label": "Litigation Status",
+                "value": "None anticipated"
+              },
+              {
+                "label": "Preservation Steps",
+                "value": "Routine 30d purge"
+              },
+              {
+                "label": "ESI Outcome",
+                "value": "Expired drafts"
+              },
+              {
+                "label": "Custodians",
+                "value": "12 accounts"
+              }
+            ]
+          },
+          {
+            "title": "Case 3",
+            "metrics": [
+              {
+                "label": "Litigation Status",
+                "value": "Active lawsuit"
+              },
+              {
+                "label": "Preservation Steps",
+                "value": "Hold enforced Day 1"
+              },
+              {
+                "label": "ESI Outcome",
+                "value": "100% preserved"
+              },
+              {
+                "label": "Custodians",
+                "value": "6 accounts"
+              }
+            ]
+          },
+          {
+            "title": "Case 4",
+            "metrics": [
+              {
+                "label": "Litigation Status",
+                "value": "Anticipated claim"
+              },
+              {
+                "label": "Preservation Steps",
+                "value": "Immutable backup"
+              },
+              {
+                "label": "ESI Outcome",
+                "value": "0% lost (restored)"
+              },
+              {
+                "label": "Custodians",
+                "value": "3 accounts"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "Federal Rules of Civil Procedure, Rule 37 (U.S. Code 2023 edition, Title 28 Appendix) — Rule 37(e), Failure to Preserve Electronically Stored Information",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Case 1",
+        "rationale": "Case 1 left automated deletion active after litigation notice arrived, causing permanent loss of relevant electronically stored information. FRCP Rule 37(e) applies when ESI that should have been preserved in the anticipation or conduct of litigation is lost because a party failed to take reasonable steps."
+      },
+      {
+        "id": "B",
+        "text": "Case 2",
+        "rationale": "Case 2 performed routine scheduled deletion of expired drafts when no litigation was pending or anticipated."
+      },
+      {
+        "id": "C",
+        "text": "Case 3",
+        "rationale": "Case 3 enforced a Day 1 litigation hold and preserved 100% of custodian records with no data loss."
+      },
+      {
+        "id": "D",
+        "text": "Case 4",
+        "rationale": "Case 4 recovered all records from immutable backups with zero loss of electronically stored information."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Retention",
+      "Sanctions",
+      "Reviews",
+      "Active"
     ]
   },
   {
@@ -2604,6 +3617,327 @@
     ],
     "key": [
       "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T55008",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.5",
+    "term_id": "T5.5-012",
+    "point": "T5.5-012.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "Internal investigators at a publicly listed corporation uncover unauthorized ledger edits that inflated quarterly earnings, and the CFO instructs staff to keep the anomaly hidden inside treasury until next quarter. To which independent Sarbanes-Oxley oversight group should the security lead report this violation?",
+    "enemies": [
+      "L55010"
+    ],
+    "ref_label": "United States Code, Title 15, section 7201 (govinfo, 2023 edition) — 15 U.S.C. 7201(3)",
+    "answers": [
+      {
+        "id": "A",
+        "text": "The board's audit committee, which is established among directors to oversee accounting and fiscal reporting processes",
+        "rationale": "Under Title 15, section 7201(3) of the United States Code, the audit committee is established by and among the board of directors specifically to oversee the issuer's accounting and financial reporting processes. Escalating directly to this independent board body bypasses executive conflicts of interest and preserves statutory governance oversight."
+      },
+      {
+        "id": "B",
+        "text": "The software engineering change board responsible for weekly sprint deployments",
+        "rationale": "An operational engineering change board manages code releases and lacks statutory oversight over financial reporting."
+      },
+      {
+        "id": "C",
+        "text": "The external marketing agency managing quarterly investor press releases",
+        "rationale": "Public-relations contractors handle external messaging and have no fiduciary governance role over internal accounting controls."
+      },
+      {
+        "id": "D",
+        "text": "The corporate help-desk escalation queue handling database ticket backlogs",
+        "rationale": "IT support queues resolve technical service requests and cannot independently govern executive financial-control failures."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T55009",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.5",
+    "term_id": "T5.5-021",
+    "point": "T5.5-021.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A financial firm schedules a five-day engagement to evaluate privilege escalation paths inside its customer portal. To save reconnaissance time without exposing full source code, the firm hands assessors a single standard user login and an API endpoint list. Which assessment methodology is being executed?",
+    "enemies": [
+      "L55016"
+    ],
+    "ref_label": "NIST Computer Security Resource Center Glossary, term \"gray box testing\" — Glossary entry",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Passive network reconnaissance without packet injection",
+        "rationale": "Passive observation avoids direct interaction with targets and does not test authenticated privilege escalation."
+      },
+      {
+        "id": "B",
+        "text": "Unknown-environment testing with zero internal artifacts",
+        "rationale": "Unknown-environment assessments withhold credentials and internal endpoint documentation from the team."
+      },
+      {
+        "id": "C",
+        "text": "Partially known environment (gray box) testing",
+        "rationale": "The NIST CSRC Glossary defines gray box testing as a methodology that assumes some knowledge of the internal structure and implementation detail of the assessment object. Providing a standard login and API list without full source code matches this focused mid-tier scope."
+      },
+      {
+        "id": "D",
+        "text": "Known-environment testing with complete source code access",
+        "rationale": "Known-environment assessments provide comprehensive internal details including full source code and architecture diagrams."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Privilege escalation",
+      "Financial",
+      "Endpoint",
+      "User"
+    ]
+  },
+  {
+    "id": "T55010",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.5",
+    "term_id": "T5.5-028-M02",
+    "point": "T5.5-028-M02.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Prior to moving payroll processing onto a hosted SaaS platform, a purchasing lead demands an independent CPA evaluation of the hosting firm's operational safeguards. Which AICPA reporting portfolio fulfills this procurement need?",
+    "enemies": [
+      "L55023"
+    ],
+    "ref_label": "AICPA & CIMA, System and Organization Controls: SOC Suite of Services (web page) — Page introduction",
+    "answers": [
+      {
+        "id": "A",
+        "text": "CVE vulnerability database advisories",
+        "rationale": "Public vulnerability identifiers catalog software flaws and do not provide CPA attestation over service controls."
+      },
+      {
+        "id": "B",
+        "text": "STIG host hardening checklists for operating systems",
+        "rationale": "Product-specific hardening guides prescribe local configuration settings for technical administrators."
+      },
+      {
+        "id": "C",
+        "text": "MITRE ATT&CK adversary behavior matrices for threat hunters",
+        "rationale": "Adversary behavior taxonomies categorize intrusion tactics and techniques for detection engineering."
+      },
+      {
+        "id": "D",
+        "text": "System and Organization Controls (SOC) reports",
+        "rationale": "AICPA defines System and Organization Controls (SOC) as a suite of service offerings CPAs provide in connection with system-level controls of a service organization. Requesting a SOC report gives enterprise buyers independent third-party assurance over a SaaS vendor's control environment."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "SaaS",
+      "Operational"
+    ]
+  },
+  {
+    "id": "T55011",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.5",
+    "term_id": "T5.5-001",
+    "point": "T5.5-001.def",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "Under NIST assessment terminology, what is sampling?",
+    "enemies": [
+      "L55001"
+    ],
+    "ref_label": "NIST Computer Security Resource Center Glossary, term \"sampling\" — Glossary entry",
+    "answers": [
+      {
+        "id": "A",
+        "text": "The process of selecting a subset of items from a population for analysis",
+        "rationale": "The NIST CSRC Glossary defines sampling as the process of taking samples of something for the purpose of analysis. Auditors use this technique to draw conclusions about large log archives or control populations without inspecting every individual record."
+      },
+      {
+        "id": "B",
+        "text": "The formal declaration confirming compliance with security requirements",
+        "rationale": "Issuing a formal compliance statement describes attestation."
+      },
+      {
+        "id": "C",
+        "text": "The exhaustive inventory of every active host across an enterprise network",
+        "rationale": "Cataloging every reachable asset describes comprehensive enumeration."
+      },
+      {
+        "id": "D",
+        "text": "The structured sequence of written questions sent to system administrators",
+        "rationale": "Distributing written questions to personnel describes a questionnaire."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Sampling"
+    ]
+  },
+  {
+    "id": "T55012",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.5",
+    "term_id": "T5.5-030-M03",
+    "point": "T5.5-030-M03.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A healthcare auditor inspects four cloud EHR deployments operated by a covered facility and its billing vendor against 45 CFR 164.306(a)(1) safeguards. From the safeguard dashboard, which deployment protects every required security property?",
+    "enemies": [
+      "L55028"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "HIPAA ePHI safeguard dashboard: Env 1 has AES-256 encryption (confidentiality) and SHA-256 tamper logs (integrity), but zero backups or failover (availability gap); Env 2 has AES-256 + TLS 1.3 (confidentiality), cryptographic tamper verification (integrity), and tested multi-zone failover backups (availability); Env 3 has tamper logs and multi-zone failover, but transmits ePHI in cleartext HTTP (confidentiality gap); Env 4 has AES-256 encryption and failover backups, but allows unlogged direct table overwrites with no integrity controls.",
+      "scene": {
+        "title": "Covered Entity & Business Associate ePHI Audit",
+        "panels": [
+          {
+            "title": "Env 1",
+            "metrics": [
+              {
+                "label": "Confidentiality",
+                "value": "AES-256 + TLS 1.3"
+              },
+              {
+                "label": "Integrity",
+                "value": "Signed audit hashes"
+              },
+              {
+                "label": "Availability",
+                "value": "No backup / single node"
+              },
+              {
+                "label": "ePHI Scope",
+                "value": "Maintained + sent"
+              }
+            ]
+          },
+          {
+            "title": "Env 2",
+            "metrics": [
+              {
+                "label": "Confidentiality",
+                "value": "AES-256 + TLS 1.3"
+              },
+              {
+                "label": "Integrity",
+                "value": "Signed audit hashes"
+              },
+              {
+                "label": "Availability",
+                "value": "Tested multi-zone HA"
+              },
+              {
+                "label": "ePHI Scope",
+                "value": "All ePHI lifecycle"
+              }
+            ]
+          },
+          {
+            "title": "Env 3",
+            "metrics": [
+              {
+                "label": "Confidentiality",
+                "value": "Cleartext HTTP API"
+              },
+              {
+                "label": "Integrity",
+                "value": "Signed audit hashes"
+              },
+              {
+                "label": "Availability",
+                "value": "Tested multi-zone HA"
+              },
+              {
+                "label": "ePHI Scope",
+                "value": "Transmitted ePHI"
+              }
+            ]
+          },
+          {
+            "title": "Env 4",
+            "metrics": [
+              {
+                "label": "Confidentiality",
+                "value": "AES-256 + TLS 1.3"
+              },
+              {
+                "label": "Integrity",
+                "value": "Unlogged overwrites"
+              },
+              {
+                "label": "Availability",
+                "value": "Tested multi-zone HA"
+              },
+              {
+                "label": "ePHI Scope",
+                "value": "Created + maintained"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "45 CFR Part 164 Subpart C, Security Standards for the Protection of Electronic Protected Health Information (eCFR, 2026-11-16) — 45 CFR 164.306(a)(1)",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Env 1",
+        "rationale": "Env 1 protects confidentiality and integrity yet lacks backups or redundancy, failing the availability requirement for ePHI."
+      },
+      {
+        "id": "B",
+        "text": "Env 2",
+        "rationale": "Env 2 safeguards confidentiality with encryption, integrity with signed audit hashes, and availability with tested multi-zone failover across the ePHI lifecycle. Under 45 CFR 164.306(a)(1), covered entities and business associates must ensure the confidentiality, integrity, and availability of all ePHI they create, receive, maintain, or transmit."
+      },
+      {
+        "id": "C",
+        "text": "Env 3",
+        "rationale": "Env 3 exposes transmitted ePHI over cleartext HTTP, violating the confidentiality requirement."
+      },
+      {
+        "id": "D",
+        "text": "Env 4",
+        "rationale": "Env 4 permits unlogged direct overwrites without tamper verification, failing to ensure ePHI integrity."
+      }
+    ],
+    "key": [
+      "B"
     ],
     "hardness": null,
     "logit": null
@@ -3417,6 +4751,195 @@
     "logit": null,
     "key_terms": [
       "Device"
+    ]
+  },
+  {
+    "id": "T56022",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.6",
+    "term_id": "T5.6-011",
+    "point": "T5.6-011.pur",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A defense contractor's SOC is overwhelmed by low-priority file-download notifications across 12,000 staff members, causing analysts to miss data-staging signals from senior designers who recently submitted resignation notices and hold access to proprietary blueprints. Which governance adjustment best resolves this triage gap without blinding visibility into privileged personnel?",
+    "enemies": [
+      "L56013"
+    ],
+    "ref_label": "Microsoft Learn — Insider Risk Management — Priority User Groups",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Disable file-download telemetry across the enterprise until notification volume drops",
+        "rationale": "Turning off download telemetry removes visibility into potential exfiltration across the workforce."
+      },
+      {
+        "id": "B",
+        "text": "Place elevated-risk departing staff in a priority user group with more aggressive risk scoring to surface alerts for investigation",
+        "rationale": "Priority user groups apply more aggressive risk scoring to elevated-risk cohorts so high-impact insider anomalies surface rapidly for analyst investigation. Focusing stricter scoring weights on resigning privileged designers reduces alert fatigue while protecting proprietary blueprints."
+      },
+      {
+        "id": "C",
+        "text": "Require staff members to complete an extra phishing quiz before downloading files",
+        "rationale": "Adding phishing quizzes addresses external social engineering and does not prioritize anomalous internal data staging."
+      },
+      {
+        "id": "D",
+        "text": "Assign uniform low-priority scoring weights across accounts regardless of access level",
+        "rationale": "Uniform low-priority scoring buries high-impact privileged anomalies inside routine background noise."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "SOC",
+      "Contractor",
+      "File"
+    ]
+  },
+  {
+    "id": "T56023",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.6",
+    "term_id": "T5.6-020",
+    "point": "T5.6-020.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A security program manager evaluates four pre-launch initiatives ahead of a sensitive facility relocation to determine which initiative applies NIST SP 800-53 SC-38 Operations Security to deny adversaries visibility into organizational capabilities and intentions. Based on the program dashboard, which initiative fulfills OPSEC?",
+    "enemies": [
+      "L56026"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Pre-launch initiative dashboard: Initiative 1 publishes detailed network rack diagrams and cutover dates on a public engineering blog; Initiative 2 upgrades branch WAN circuits from 1 Gbps to 10 Gbps for throughput; Initiative 3 systematically identifies critical relocation indicators, restricts public job postings revealing security tooling, and staggers vendor deliveries to conceal timing and capabilities; Initiative 4 replaces expired cafeteria fire extinguishers on schedule.",
+      "scene": {
+        "title": "Sensitive Relocation Security Program Audit",
+        "panels": [
+          {
+            "title": "Initiative 1",
+            "metrics": [
+              {
+                "label": "Core Activity",
+                "value": "Public tech blog"
+              },
+              {
+                "label": "Capability Exposure",
+                "value": "Lists firewall models"
+              },
+              {
+                "label": "Intent Exposure",
+                "value": "Publishes move date"
+              },
+              {
+                "label": "Owner",
+                "value": "Marketing"
+              }
+            ]
+          },
+          {
+            "title": "Initiative 2",
+            "metrics": [
+              {
+                "label": "Core Activity",
+                "value": "WAN link upgrade"
+              },
+              {
+                "label": "Capability Exposure",
+                "value": "N/A (bandwidth)"
+              },
+              {
+                "label": "Intent Exposure",
+                "value": "N/A (capacity)"
+              },
+              {
+                "label": "Owner",
+                "value": "NetOps"
+              }
+            ]
+          },
+          {
+            "title": "Initiative 3",
+            "metrics": [
+              {
+                "label": "Core Activity",
+                "value": "Indicator suppression"
+              },
+              {
+                "label": "Capability Exposure",
+                "value": "Scrubs tool stack ads"
+              },
+              {
+                "label": "Intent Exposure",
+                "value": "Masks cutover timing"
+              },
+              {
+                "label": "Owner",
+                "value": "SecOps"
+              }
+            ]
+          },
+          {
+            "title": "Initiative 4",
+            "metrics": [
+              {
+                "label": "Core Activity",
+                "value": "Fire safety refresh"
+              },
+              {
+                "label": "Capability Exposure",
+                "value": "N/A (facilities)"
+              },
+              {
+                "label": "Intent Exposure",
+                "value": "N/A (safety)"
+              },
+              {
+                "label": "Owner",
+                "value": "Facilities"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations (September 2020, updated December 2020) — Control SC-38, Operations Security, Discussion",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Initiative 1",
+        "rationale": "Initiative 1 publicly discloses security tooling and relocation dates, exposing capabilities and intentions to potential adversaries."
+      },
+      {
+        "id": "B",
+        "text": "Initiative 2",
+        "rationale": "Initiative 2 increases network circuit capacity without controlling adversarial visibility into operational plans."
+      },
+      {
+        "id": "C",
+        "text": "Initiative 3",
+        "rationale": "Initiative 3 systematically suppresses observable indicators by scrubbing security-stack disclosures and masking cutover timing from external observers. NIST SP 800-53 SC-38 defines operations security as a systematic process by which potential adversaries can be denied information about organizational capabilities and intentions."
+      },
+      {
+        "id": "D",
+        "text": "Initiative 4",
+        "rationale": "Initiative 4 performs routine physical fire-equipment maintenance unrelated to denying adversary intelligence."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "NIST SP 800-53",
+      "OPSEC",
+      "Sensitive"
     ]
   }
 ]

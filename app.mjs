@@ -44,7 +44,7 @@ export function announce(message) {
 function updateVersionFooter(manifest) {
   const el = globalThis.document?.getElementById('app-version');
   if (!el || !manifest) return;
-  const ver = manifest.version || 'v1.3';
+  const ver = manifest.version || 'v2.0';
   const rawDate = String(manifest.bankVersion || '').slice(0, 10);
   let dateStr = '1 Dec 2026';
   if (/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {

@@ -12,7 +12,8 @@
     "stem": "A municipal water utility suffers a fiber cut at its telemetry hub during peak demand, blocking pump operators from viewing live pressure dashboards or issuing remote valve commands for ninety minutes. Which core security objective is directly compromised by this event?",
     "enemies": [
       "L10003",
-      "T10028"
+      "T10028",
+      "T10053"
     ],
     "ref_label": "FIPS 199 — Section 3, security objectives",
     "answers": [
@@ -58,7 +59,8 @@
     "setting": "neutral",
     "stem": "A hospital pharmacy transmits electronic controlled-substance prescriptions to regional clinics and needs cryptographic evidence preventing prescribers or dispensing staff from repudiating a dispatch. Pick TWO controls that fulfill this assurance goal.",
     "enemies": [
-      "L10007"
+      "L10007",
+      "T10055"
     ],
     "ref_label": "SP 800-53 Rev. 5 — AU-10 Non-repudiation, Discussion",
     "answers": [
@@ -108,7 +110,8 @@
     "setting": "neutral",
     "stem": "A maritime logistics carrier redesigns contractor connectivity to its vessel-tracking and customs databases so each distinct connection request undergoes fresh eligibility verification before opening access to a single workload. Which architectural model mandates this design principle?",
     "enemies": [
-      "L10010"
+      "L10010",
+      "T10056"
     ],
     "ref_label": "SP 800-207 Zero Trust Architecture — Section 2.1 Tenets of Zero Trust, tenet 3",
     "answers": [
@@ -318,8 +321,8 @@
       },
       {
         "id": "B",
-        "text": "Prior to change implementation",
-        "rationale": "Security and privacy impact analyses are conducted prior to implementing system changes."
+        "text": "Prior to implementing the proposed update",
+        "rationale": "NIST SP 800-53 CM-4 requires conducting security and privacy impact analyses prior to implementing system changes. Evaluating consequences beforehand lets teams identify and mitigate risks before production exposure begins."
       },
       {
         "id": "C",
@@ -411,8 +414,8 @@
     "answers": [
       {
         "id": "A",
-        "text": "Archive prior configs, rotate keys, and notify vendors",
-        "rationale": "Archiving configs, rotating keys, and notifying vendors are operational tasks that do not verify the modified gateway settings."
+        "text": "Archive prior configs and notify vendors",
+        "rationale": "Archiving configs and notifying vendors are administrative tasks that do not verify the modified gateway settings."
       },
       {
         "id": "B",
@@ -421,13 +424,13 @@
       },
       {
         "id": "C",
-        "text": "Test, validate, and document the changes",
-        "rationale": "Configuration change control requires testing, validating, and documenting changes before finalizing their implementation."
+        "text": "Test, validate, and document the approved modifications",
+        "rationale": "Configuration change control requires testing, validating, and documenting changes before finalizing their implementation. Completing all three verification steps confirms the update works safely and leaves an auditable record."
       },
       {
         "id": "D",
         "text": "Replicate standby nodes, sync clocks, and audit accounts",
-        "rationale": "Replicating nodes, syncing clocks, and auditing accounts maintain fleet hygiene rather than verifying the specific gateway update."
+        "rationale": "Replicating nodes, syncing clocks, and auditing accounts maintain fleet hygiene without verifying the specific gateway update."
       }
     ],
     "key": [
@@ -719,7 +722,7 @@
     "term_id": "T1.2-016",
     "point": "T1.2-016.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
     "stem": "A transit authority plans a mandatory security upgrade for its fare-gate runtime framework, but lab verification reveals that the station-kiosk module breaks because it relies on an interface removed in the new release. Which preparation step resolves this dependency prior to deploying the runtime upgrade?",
     "enemies": [
@@ -729,13 +732,13 @@
     "answers": [
       {
         "id": "A",
-        "text": "Deploy network segmentation around station fare-gate subnets",
+        "text": "Segment station fare-gate subnets with firewall rules",
         "rationale": "Segmenting fare-gate subnets reduces lateral movement without resolving the broken interface dependency between components."
       },
       {
         "id": "B",
-        "text": "Update the interacting software before patching",
-        "rationale": "Enterprise patch planning addresses compatibility dependencies by updating interacting software before applying the target patch."
+        "text": "Update the interacting software before applying updates",
+        "rationale": "Enterprise patch planning resolves compatibility dependencies by updating interacting software before applying the target patch. Addressing dependent modules first prevents runtime outages when deprecated interfaces are removed."
       },
       {
         "id": "C",
@@ -745,7 +748,7 @@
       {
         "id": "D",
         "text": "Reissue mutual TLS certificates for fare-gate controllers",
-        "rationale": "Reissuing controller certificates refreshes transport trust rather than resolving the software interface mismatch."
+        "rationale": "Reissuing controller certificates refreshes transport trust without resolving the software interface mismatch."
       }
     ],
     "key": [
@@ -824,17 +827,17 @@
       {
         "id": "A",
         "text": "Schedule quarterly penetration tests across the branch perimeter",
-        "rationale": "Periodic penetration testing evaluates external exposure rather than closing out an approved gateway cutover."
+        "rationale": "Periodic penetration testing evaluates external exposure and is not part of closing out an approved gateway cutover."
       },
       {
         "id": "B",
-        "text": "Rotate pre-shared tunnel secrets on regional VPN concentrators",
-        "rationale": "Rotating VPN secrets manages key hygiene rather than completing change-implementation documentation."
+        "text": "Rotate pre-shared tunnel secrets on branch VPN gateways",
+        "rationale": "Rotating VPN secrets manages key hygiene and does not complete change-implementation records."
       },
       {
         "id": "C",
-        "text": "Update system documentation to reflect the change",
-        "rationale": "Implementing an approved change includes updating system documentation so records match the modified environment."
+        "text": "Update system records and diagrams to reflect the change",
+        "rationale": "Implementing an approved change includes updating system documentation so records accurately reflect the modified environment. Current diagrams and baselines prevent future troubleshooting errors and configuration drift."
       },
       {
         "id": "D",
@@ -864,7 +867,8 @@
     "stem": "A browser security engineer inspects a stapled OCSP payload returned during an HTTPS connection and observes a signed \"good\" status for X.509 credential identifier 7C2B during its active lifetime. What does that status value specifically confirm under RFC 6960?",
     "enemies": [
       "L10054",
-      "T10036"
+      "T10036",
+      "T10060"
     ],
     "ref_label": "RFC 6960 X.509 Internet PKI Online Certificate Status Protocol - OCSP — Section 2.2 Response",
     "answers": [
@@ -966,7 +970,7 @@
     "format": "place",
     "level": 3,
     "setting": "neutral",
-    "stem": "A mobile fleet administrator assigns disk-level confidentiality controls across four field-device scenarios. Place the appropriate data-at-rest mechanism into each deployment slot.",
+    "stem": "A mobile fleet and database architect assigns confidentiality controls across five enterprise deployment slots. Place the correct encryption technology into each slot.",
     "enemies": [
       "L10086"
     ],
@@ -974,19 +978,23 @@
     "slots": [
       {
         "id": "S1",
-        "text": "Encrypt the entire boot drive including the OS with pre-boot authentication"
+        "text": "Encrypt every sector on a travel laptop boot drive prior to OS startup"
       },
       {
         "id": "S2",
-        "text": "Protect one logical partition while controlling access to that mounted container"
+        "text": "Protect one mounted logical container while gating access after login"
       },
       {
         "id": "S3",
-        "text": "Encrypt selected sensitive documents while directory filenames remain visible"
+        "text": "Protect individual engineering documents while directory filenames remain readable"
       },
       {
         "id": "S4",
-        "text": "Protect all user and system sectors on a travel laptop before OS startup"
+        "text": "Encrypt relational database data and log files transparently during disk I/O"
+      },
+      {
+        "id": "S5",
+        "text": "Encrypt patient tax IDs in the client driver so database administrators cannot read them"
       }
     ],
     "tokens": [
@@ -1001,6 +1009,14 @@
       {
         "id": "T3",
         "text": "File/folder encryption"
+      },
+      {
+        "id": "T4",
+        "text": "Transparent data encryption (TDE)"
+      },
+      {
+        "id": "T5",
+        "text": "Client-side column encryption (Always Encrypted)"
       }
     ],
     "reusable_targets": true,
@@ -1008,18 +1024,20 @@
       "S1": "T1",
       "S2": "T2",
       "S3": "T3",
-      "S4": "T1"
+      "S4": "T4",
+      "S5": "T5"
     },
     "rationales": {
-      "S1": "Full disk encryption protects all data on the boot hard drive, including the operating system, behind pre-boot authentication.",
-      "S2": "Volume and virtual disk encryption protects an entire logical volume or container and controls access to data within it.",
-      "S3": "File/folder encryption protects individual files while leaving filenames and filesystem metadata visible to users with filesystem access.",
-      "S4": "Full disk encryption requires pre-boot authentication before decrypting and booting the operating system on a portable laptop."
+      "S1": "Full disk encryption encrypts all sectors of the boot hard drive, including the operating system, and enforces pre-boot authentication. This ensures stolen travel laptops cannot be read offline.",
+      "S2": "Volume and virtual disk encryption secures an entire logical volume or container and permits access only after proper authentication. It isolates sensitive project partitions without altering the boot loader.",
+      "S3": "File/folder encryption protects selected individual documents while leaving filenames and filesystem metadata visible to users with directory access. This permits selective protection on shared workstations.",
+      "S4": "Transparent data encryption performs real-time I/O encryption and decryption of relational database data and log files on storage media. It protects physical database files and backups without requiring application rewrites.",
+      "S5": "Always Encrypted performs column-level encryption inside client applications so encryption keys are never exposed to the database engine. Even privileged database administrators see only ciphertext for protected columns."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Device"
+      "Database"
     ]
   },
   {
@@ -1032,31 +1050,31 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "A cloud identity provider rebuilds its memorized-secret verifier table under federal digital identity guidelines, generating an arbitrary per-hash salt to minimize collisions among stored digests. What minimum salt length does NIST SP 800-63B mandate?",
+    "stem": "A cloud identity provider rebuilds its password verifier table under NIST SP 800-63B-4, generating a per-hash salt to minimize collisions among stored digests. What minimum salt length does the guideline mandate?",
     "enemies": [
       "L10141"
     ],
-    "ref_label": "SP 800-63B Digital Identity Guidelines: Authentication and Lifecycle Management — Section 5.1.1.2 Memorized secret verifiers",
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers",
     "answers": [
       {
         "id": "A",
         "text": "16 bits",
-        "rationale": "A 16-bit salt falls below the 32-bit minimum length required for stored memorized-secret verifiers."
+        "rationale": "A 16-bit salt is too short to satisfy the federal verifier baseline and increases the risk of salt collisions."
       },
       {
         "id": "B",
         "text": "32 bits",
-        "rationale": "NIST SP 800-63B mandates a salt of at least 32 bits chosen arbitrarily to minimize collisions among stored hashes."
+        "rationale": "NIST SP 800-63B-4 mandates that each salt be at least 32 bits in length and chosen to minimize value collisions. Storing both the salt and resulting hash prevents identical passwords from yielding identical digests."
       },
       {
         "id": "C",
         "text": "64 bits",
-        "rationale": "While 64-bit salts exceed the baseline, federal guidelines establish a shorter mandatory minimum length."
+        "rationale": "While 64-bit salts are acceptable in practice, the federal guideline sets a shorter mandatory baseline minimum."
       },
       {
         "id": "D",
         "text": "128 bits",
-        "rationale": "Although 128-bit salts are permitted, federal guidelines define a shorter baseline minimum length."
+        "rationale": "Although 128-bit salts exceed the requirement, the standard defines a smaller mandatory lower bound."
       }
     ],
     "key": [
@@ -1065,7 +1083,6 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Secret",
       "Length",
       "Hash"
     ]
@@ -1131,7 +1148,8 @@
     "stem": "During shift handoffs, a misconfigured core router drops all queries from warehouse clerks attempting to reach the inventory database. Which security objective is disrupted?",
     "enemies": [
       "L10002",
-      "T10001"
+      "T10001",
+      "T10053"
     ],
     "ref_label": "FIPS 199 — Section 3, security objectives",
     "answers": [
@@ -1179,7 +1197,8 @@
     "stem": "Once a remote engineer passes a hardware token check, an enterprise gateway evaluates role policies before permitting traffic to a lab subnet. Which control phase decides whether the session may enter that subnet?",
     "enemies": [
       "L10005",
-      "T10030"
+      "T10030",
+      "T10054"
     ],
     "ref_label": "RFC 4949 Internet Security Glossary, Version 2 — Definition of \"authorization\"",
     "answers": [
@@ -1226,7 +1245,8 @@
     "stem": "A telecommunications provider logs subscriber bandwidth usage across regional gateways to support monthly invoicing and long-term network trend forecasting. Which AAA capability serves this purpose?",
     "enemies": [
       "L10006",
-      "T10029"
+      "T10029",
+      "T10054"
     ],
     "ref_label": "RFC 2975 Introduction to Accounting Management — Section 1.2 Terminology",
     "answers": [
@@ -1271,7 +1291,7 @@
     "format": "single",
     "level": 1,
     "setting": "neutral",
-    "stem": "Before an engineering division applies kernel upgrades to production clusters, a configuration control board convenes to evaluate the request. Which responsibility belongs to this body?",
+    "stem": "Under NIST SP 800-53 configuration change control, what is the primary function of a configuration control board?",
     "enemies": [
       "L10023",
       "T10004",
@@ -1281,23 +1301,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Auditing annual regulatory compliance across business units",
-        "rationale": "Compliance auditing assesses adherence to external regulations rather than governing individual system update requests."
+        "text": "Auditing annual regulatory compliance for external stakeholders",
+        "rationale": "Regulatory audits assess periodic compliance posture across business units, not individual change requests."
       },
       {
         "id": "B",
-        "text": "Reviewing and approving proposed system changes",
-        "rationale": "A configuration control board formally reviews and approves proposed changes before they enter production."
+        "text": "Formally reviewing and approving proposed system changes before rollout",
+        "rationale": "Under NIST SP 800-53 Revision 5 CM-3, a configuration control board reviews and approves proposed system changes before implementation. This formal gate prevents unvetted modifications from introducing security or operational defects."
       },
       {
         "id": "C",
-        "text": "Triaging active security incidents during live outages",
-        "rationale": "Incident triage coordinates real-time containment and recovery rather than pre-deployment change governance."
+        "text": "Triaging active intrusion alerts during live network outages",
+        "rationale": "Incident triage coordinates real-time containment and recovery operations during active security events."
       },
       {
         "id": "D",
-        "text": "Maintaining cryptographic key escrow for enterprise hosts",
-        "rationale": "Key escrow safeguards recovery material for encrypted data rather than evaluating modification requests."
+        "text": "Managing cryptographic key escrow across enterprise servers",
+        "rationale": "Key escrow safeguards recovery material for encrypted assets and does not govern operational change requests."
       }
     ],
     "key": [
@@ -1306,7 +1326,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Responsibility"
+      "NIST SP 800-53"
     ]
   },
   {
@@ -1363,9 +1383,9 @@
     "term_id": "T1.2-006",
     "point": "T1.2-006.pur",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "rush",
-    "stem": "Before approving a midnight firewall rule migration, MSgt Rush verifies that the technician attached a tested rollback step to the work order. Why is this step included?",
+    "stem": "MSgt Rush audits an upcoming firewall rule migration and confirms a tested rollback step is attached. Why must teams prepare a rollback step?",
     "enemies": [
       "L10031",
       "T10010"
@@ -1374,23 +1394,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Validating that the new rules align with baseline templates",
-        "rationale": "Baseline validation checks configuration drift rather than providing a recovery path after a faulty migration."
+        "text": "Comparing current settings against approved baseline templates",
+        "rationale": "Baseline comparison detects unauthorized configuration drift and does not undo a failed deployment."
       },
       {
         "id": "B",
-        "text": "Recording management sign-off prior to the maintenance window",
-        "rationale": "Management sign-off authorizes the scheduled work rather than restoring prior service when errors appear."
+        "text": "Recording leadership authorization ahead of the change window",
+        "rationale": "Leadership sign-off approves scheduled maintenance work prior to execution."
       },
       {
         "id": "C",
-        "text": "Estimating how the rule update affects downstream latency",
-        "rationale": "Impact analysis evaluates expected side effects beforehand rather than undoing a troubled deployment."
+        "text": "Estimating performance impact on downstream network traffic",
+        "rationale": "Impact analysis forecasts operational side effects before deployment begins."
       },
       {
         "id": "D",
-        "text": "Reversing the update if unexpected problems arise",
-        "rationale": "A rollback requirement ensures administrators can reverse a change and restore prior state if problems occur."
+        "text": "Reversing a deployed change and restoring prior state if problems occur",
+        "rationale": "NIST SP 800-128 requires rollback procedures so administrators can reverse a change in the event that problems occur. Having a tested reversal path minimizes service downtime when an update behaves unexpectedly."
       }
     ],
     "key": [
@@ -1502,7 +1522,8 @@
     "stem": "A financial portal must learn about compromised client certificates faster than scheduled certificate revocation list downloads allow. Which protocol addresses this timeliness gap?",
     "enemies": [
       "L10053",
-      "T10021"
+      "T10021",
+      "T10060"
     ],
     "ref_label": "RFC 6960 X.509 Internet PKI Online Certificate Status Protocol - OCSP — Section 2 Protocol overview",
     "answers": [
@@ -1594,29 +1615,30 @@
     "setting": "neutral",
     "stem": "A TLS client evaluates a chain of three certificates presented by a remote API endpoint to confirm the server identity. Which certificate must sit at the starting point of a valid chain?",
     "enemies": [
-      "L10059"
+      "L10059",
+      "T10049"
     ],
     "ref_label": "RFC 5280 Internet X.509 PKI Certificate and CRL Profile — Section 6.1 Basic path validation",
     "answers": [
       {
         "id": "A",
         "text": "A leaf certificate bound directly to the API hostname",
-        "rationale": "The leaf certificate terminates the chain at the subject end rather than serving as its starting point."
+        "rationale": "The leaf certificate terminates the chain at the subject end and cannot serve as the root starting point."
       },
       {
         "id": "B",
         "text": "A cached intermediate certificate from an earlier connection",
-        "rationale": "An intermediate certificate still depends on a higher issuer rather than anchoring the start of the chain."
+        "rationale": "An intermediate certificate still depends on a higher issuer to establish path validity."
       },
       {
         "id": "C",
         "text": "A cross-signed bridge certificate issued by a partner domain",
-        "rationale": "A bridge certificate links separate hierarchies rather than serving as the mandatory starting point for path validation."
+        "rationale": "A bridge certificate links separate hierarchies and does not replace the mandatory root starting point."
       },
       {
         "id": "D",
-        "text": "A certificate issued by a configured trust anchor",
-        "rationale": "Under X.509 path validation rules, every valid certification path begins with a certificate issued by a trust anchor."
+        "text": "A certificate signed directly by a configured trust anchor",
+        "rationale": "Under X.509 path validation rules, every valid certification path begins with a certificate issued by a configured trust anchor. Anchoring validation at a trusted root lets the client verify each subordinate signature down to the leaf."
       }
     ],
     "key": [
@@ -1642,7 +1664,8 @@
     "setting": "neutral",
     "stem": "A systems engineer creates a key pair and packages the public key with domain details into a PKCS #10 certificate signing request. Which lifecycle step immediately follows under RFC 2986?",
     "enemies": [
-      "L10061"
+      "L10061",
+      "T10061"
     ],
     "ref_label": "RFC 2986 PKCS #10: Certification Request Syntax Specification Version 1.7 — Section 1 Introduction",
     "answers": [
@@ -1750,22 +1773,22 @@
       {
         "id": "A",
         "text": "DNS cache poisoning, BGP hijacking, and ARP spoofing",
-        "rationale": "Routing and name-resolution attacks target network infrastructure protocols rather than the end-to-end TLS channel."
+        "rationale": "Routing and name-resolution attacks target network infrastructure protocols outside the end-to-end TLS channel."
       },
       {
         "id": "B",
-        "text": "Eavesdropping, tampering, and message forgery",
-        "rationale": "TLS is specifically designed to let client and server applications communicate without eavesdropping, tampering, or message forgery."
+        "text": "Eavesdropping, payload tampering, and message forgery",
+        "rationale": "TLS is designed to let client and server applications communicate without eavesdropping, tampering, or message forgery. Authenticated encryption and handshake verification protect application data across untrusted networks."
       },
       {
         "id": "C",
         "text": "SYN flooding, UDP amplification, and bandwidth exhaustion",
-        "rationale": "Volumetric denial-of-service floods overwhelm network capacity rather than being prevented by transport encryption."
+        "rationale": "Volumetric denial-of-service floods overwhelm network capacity and are not prevented by transport encryption."
       },
       {
         "id": "D",
         "text": "Port scanning, banner grabbing, and service enumeration",
-        "rationale": "Reconnaissance probes identify open listening services rather than attacking active encrypted application traffic."
+        "rationale": "Reconnaissance probes identify open listening services without attacking active encrypted application sessions."
       }
     ],
     "key": [
@@ -1790,7 +1813,8 @@
     "setting": "neutral",
     "stem": "A branch office VPN must hide sensitive packet contents from intermediate ISPs in addition to verifying packet origin and blocking replays. Which IPsec protocol meets this data-hiding requirement?",
     "enemies": [
-      "L10069"
+      "L10069",
+      "T10063"
     ],
     "ref_label": "RFC 4303 IP Encapsulating Security Payload (ESP) — Abstract",
     "answers": [
@@ -2022,6 +2046,2409 @@
     "logit": null,
     "key_terms": [
       "Verification"
+    ]
+  },
+  {
+    "id": "T10048",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-004",
+    "point": "T1.3-004.def",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A PKI engineer inspects a newly issued web service certificate and runs an OpenSSL chain verification check. Match each line from the terminal output to the X.509 validation property it confirms.",
+    "enemies": [
+      "L10050"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "OpenSSL x509 and verify output for app.example.com showing issuer Example Internal Root CA, validity dates, SAN entries app.example.com and api.example.com, TLS Web Server Authentication EKU, and verify result OK.",
+      "text": "$ openssl x509 -in app.crt -noout -subject -issuer -dates \\\n  -ext subjectAltName,extendedKeyUsage\nsubject=CN = app.example.com, O = Example Corp\nissuer=O = Example Corp, CN = Example Internal Root CA\nnotBefore=Nov 29 17:14:53 2026 GMT\nnotAfter=Nov 29 17:14:53 2027 GMT\nX509v3 Extended Key Usage:\n  TLS Web Server Authentication\nX509v3 Subject Alternative Name:\n  DNS:app.example.com, DNS:api.example.com\n$ openssl verify -CAfile root-ca.crt app.crt\napp.crt: OK"
+    },
+    "ref_label": "CSRC Glossary, certification authority — Definition (source FIPS 201-3)",
+    "left": [
+      {
+        "id": "1",
+        "text": "issuer=O = Example Corp, CN = Example Internal Root CA"
+      },
+      {
+        "id": "2",
+        "text": "DNS:app.example.com, DNS:api.example.com"
+      },
+      {
+        "id": "3",
+        "text": "TLS Web Server Authentication"
+      },
+      {
+        "id": "4",
+        "text": "notBefore=Nov 29 17:14:53 2026 GMT / notAfter=Nov 29 17:14:53 2027 GMT"
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Issuing certification authority that signed the leaf certificate"
+      },
+      {
+        "id": "B",
+        "text": "Authorized hostnames bound via Subject Alternative Name"
+      },
+      {
+        "id": "C",
+        "text": "Permitted cryptographic purpose constrained by Extended Key Usage"
+      },
+      {
+        "id": "D",
+        "text": "Operational validity window enforced during certificate verification"
+      },
+      {
+        "id": "E",
+        "text": "Revocation status endpoint published by the certificate authority"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "A",
+      "2": "B",
+      "3": "C",
+      "4": "D"
+    },
+    "rationales": {
+      "1": "The issuer field names the certification authority that digitally signed the leaf certificate so clients can anchor trust in root-ca.crt. NIST defines a certification authority as the trusted entity that issues and revokes public key certificates.",
+      "2": "The X509v3 Subject Alternative Name extension binds both app.example.com and api.example.com to the certificate public key. Modern TLS clients validate the requested DNS hostname against SAN entries during the handshake.",
+      "3": "The Extended Key Usage value restricts the certificate to TLS Web Server Authentication so it cannot be misused for code signing or client authentication. Relying parties reject certificates presented outside their permitted EKU scope.",
+      "4": "The notBefore and notAfter timestamps define the one-year validity period during which the certificate is trusted. Verification fails automatically if the current system clock falls outside this operational window."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "PKI",
+      "Service",
+      "DNS",
+      "TLS",
+      "CA",
+      "Authentication"
+    ]
+  },
+  {
+    "id": "T10049",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-009",
+    "point": "T1.3-009.def",
+    "format": "match",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "After a server migration, two internal HTTPS services fail TLS client validation as shown in the OpenSSL verification output. Match each diagnostic observation to the root cause or remediation action it requires.",
+    "enemies": [
+      "L10058",
+      "T10038"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "OpenSSL verify output showing error 10 certificate has expired for legacy.example.com and error 20 unable to get local issuer certificate for app.example.com when verified without the internal Root CA.",
+      "text": "$ openssl verify -CAfile root-ca.crt legacy.crt\nCN = legacy.example.com, O = Example Corp\nerror 10 at 0 depth lookup: certificate has expired\nerror legacy.crt: verification failed\n$ openssl verify app.crt\nCN = app.example.com, O = Example Corp\nerror 20 at 0 depth lookup: unable to get local issuer certificate\nerror app.crt: verification failed"
+    },
+    "ref_label": "CSRC Glossary, trust anchor — Definition (source SP 800-152)",
+    "left": [
+      {
+        "id": "1",
+        "text": "legacy.crt fails with error 10 even though -CAfile root-ca.crt was supplied"
+      },
+      {
+        "id": "2",
+        "text": "app.crt fails with error 20 when verified without specifying -CAfile"
+      },
+      {
+        "id": "3",
+        "text": "Remediation required to restore trust for app.example.com across corporate clients"
+      },
+      {
+        "id": "4",
+        "text": "Remediation required to restore service for legacy.example.com"
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Leaf certificate validity period has elapsed past notAfter"
+      },
+      {
+        "id": "B",
+        "text": "Client trust store lacks the internal Root CA trust anchor"
+      },
+      {
+        "id": "C",
+        "text": "Distribute the internal Root CA certificate to managed client trust stores"
+      },
+      {
+        "id": "D",
+        "text": "Generate a new CSR and deploy a renewed leaf certificate from the CA"
+      },
+      {
+        "id": "E",
+        "text": "Publish an immediate CRL entry for key compromise on the Root CA"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "A",
+      "2": "B",
+      "3": "C",
+      "4": "D"
+    },
+    "rationales": {
+      "1": "OpenSSL error 10 at depth 0 confirms the chain anchored to root-ca.crt, yet the leaf certificate itself passed its notAfter expiration timestamp. Supplying the correct CA file cannot override an expired leaf validity period.",
+      "2": "OpenSSL error 20 indicates the verifier could not locate the issuing trust anchor in the default system trust store. Because a trust anchor sits at the base of the chain of trust, omitting the internal Root CA breaks path validation.",
+      "3": "Installing the internal Root CA into managed client trust stores establishes the required base of the trust tree so app.crt validates automatically. Clients then verify the existing valid leaf certificate without needing to reissue it.",
+      "4": "Restoring legacy.example.com requires generating a fresh certificate signing request and installing a newly issued certificate with current validity dates. Re-installing the existing Root CA will not fix an expired leaf certificate."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "HTTPS",
+      "TLS",
+      "Verification",
+      "Remediation",
+      "Server",
+      "Local"
+    ]
+  },
+  {
+    "id": "T10050",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-005",
+    "point": "T1.3-005.def",
+    "format": "place",
+    "level": 4,
+    "setting": "rush",
+    "stem": "MSgt Rush reviews the internal Certificate Revocation List dump after a VPN gateway private key incident. Place the appropriate PKI interpretation or response action into each incident-handling slot.",
+    "enemies": [
+      "L10051"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "OpenSSL CRL output for Example Internal Root CA listing a revoked certificate serial number, revocation timestamp, and X509v3 CRL Reason Code Key Compromise.",
+      "text": "$ openssl crl -in root-ca.crl -noout -text\nCertificate Revocation List (CRL):\n    Issuer: O = Example Corp, CN = Example Internal Root CA\n    Last Update: Nov 29 17:14:53 2026 GMT\n    Next Update: Dec 29 17:14:53 2026 GMT\n    X509v3 CRL Number:\nRevoked Certificates:\n    Serial Number: 1004\n    Revocation Date: Nov 29 17:14:53 2026 GMT\n    CRL entry extensions:\n    X509v3 CRL Reason Code:\n    Key Compromise"
+    },
+    "ref_label": "CSRC Glossary, certificate revocation list — Definition (source FIPS 201-3)",
+    "slots": [
+      {
+        "id": "S1",
+        "text": "Identify the specific certificate invalidated by the issuing CA"
+      },
+      {
+        "id": "S2",
+        "text": "Assess the risk window created by the 30-day gap between Last Update and Next Update"
+      },
+      {
+        "id": "S3",
+        "text": "Select the required key-lifecycle action for the affected VPN gateway"
+      },
+      {
+        "id": "S4",
+        "text": "Choose a complementary mechanism to give relying clients near-real-time revocation status"
+      }
+    ],
+    "tokens": [
+      {
+        "id": "T1",
+        "text": "Certificate serial number 1004 revoked for Key Compromise"
+      },
+      {
+        "id": "T2",
+        "text": "Clients with cached CRLs may trust newly revoked certs until refresh"
+      },
+      {
+        "id": "T3",
+        "text": "Generate a brand-new key pair and request a replacement certificate"
+      },
+      {
+        "id": "T4",
+        "text": "Deploy an OCSP responder or OCSP stapling for live status checks"
+      },
+      {
+        "id": "T5",
+        "text": "Re-sign the existing public key with a fresh serial number"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "S1": "T1",
+      "S2": "T2",
+      "S3": "T3",
+      "S4": "T4"
+    },
+    "rationales": {
+      "S1": "The CRL lists Serial Number 1004 with reason code Key Compromise, signed by Example Internal Root CA. Relying parties checking this signed list reject certificate 1004 even before its nominal expiration date.",
+      "S2": "A 30-day Next Update interval means clients caching the previous CRL may not learn about newly revoked certificates until the cache expires. Shortening CRL lifetimes or publishing delta CRLs reduces this staleness exposure.",
+      "S3": "Because the revocation reason is Key Compromise, the original private key can no longer be trusted and must be destroyed. The administrator must generate a completely new key pair before requesting a replacement certificate.",
+      "S4": "Online Certificate Status Protocol lets relying applications query current revocation status without waiting for a full CRL download cycle. Combining OCSP stapling with CRL publication improves both timeliness and client performance."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "VPN",
+      "PKI",
+      "Private key",
+      "Reviews",
+      "CRL",
+      "CA"
+    ]
+  },
+  {
+    "id": "T10051",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-025",
+    "point": "T1.3-025.pur",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A release security engineer runs GnuPG detached signature verification against two software archives before promoting builds to production. Match each output element to the cryptographic conclusion or operational action it supports.",
+    "enemies": [
+      "L10140"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "GnuPG verify output showing Good signature from Example Release Signing <release@example.com> on pkg.tar and BAD signature on modified pkg-bad.tar.",
+      "text": "$ gpg --verify pkg.tar.asc pkg.tar\ngpg: Signature made Sun 29 Nov 2026 05:24:11 PM UTC\ngpg: using EDDSA key 231107D2A5EF5D69BC828282A493BF834B8C2156\ngpg: Good signature from \"Example Release Signing <release@example.com>\"\n$ gpg --verify pkg.tar.asc pkg-bad.tar\ngpg: using EDDSA key 231107D2A5EF5D69BC828282A493BF834B8C2156\ngpg: BAD signature from \"Example Release Signing <release@example.com>\""
+    },
+    "ref_label": "FIPS 186-5 Digital Signature Standard — Section 1 Introduction",
+    "left": [
+      {
+        "id": "1",
+        "text": "Good signature from Example Release Signing on pkg.tar"
+      },
+      {
+        "id": "2",
+        "text": "BAD signature from Example Release Signing on pkg-bad.tar"
+      },
+      {
+        "id": "3",
+        "text": "EDDSA key 231107D2A5EF5D69BC828282A493BF834B8C2156"
+      },
+      {
+        "id": "4",
+        "text": "Detached pkg.tar.asc file verified with the vendor public key"
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Archive bytes are unmodified and originated from the holder of the signing key"
+      },
+      {
+        "id": "B",
+        "text": "Archive was altered or corrupted after signing and must be quarantined"
+      },
+      {
+        "id": "C",
+        "text": "Asymmetric key fingerprint to cross-check against an out-of-band vendor source"
+      },
+      {
+        "id": "D",
+        "text": "Non-repudiation and integrity proof without encrypting the archive payload"
+      },
+      {
+        "id": "E",
+        "text": "Symmetric session key required to decrypt pkg.tar before installation"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "A",
+      "2": "B",
+      "3": "C",
+      "4": "D"
+    },
+    "rationales": {
+      "1": "A Good signature confirms both data integrity and signatory authenticity under NIST FIPS 186-5 because the archive hash matches the signature created by the release private key. The engineer can proceed with deployment once the key fingerprint is trusted.",
+      "2": "A BAD signature proves that pkg-bad.tar no longer matches the detached signature produced at release time, indicating tampering or transfer corruption. Production pipelines must block and quarantine any artifact that fails signature verification.",
+      "3": "The 40-character hexadecimal EDDSA fingerprint uniquely identifies the asymmetric signing key used by the vendor. Comparing this fingerprint against an independent trusted channel prevents accepting a forged key bearing the same email label.",
+      "4": "A detached digital signature authenticates the signatory and detects unauthorized modifications while leaving the archive itself unencrypted for inspection. Anyone with the vendor public key can verify the file without requiring confidentiality."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Verification",
+      "Operational"
+    ]
+  },
+  {
+    "id": "T10052",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-010",
+    "point": "T1.1-010.def",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A Linux administrator audits the effective SSH daemon configuration on a bastion host to verify technical preventive controls. Match each directive from the sshd -G output to the security control objective it enforces.",
+    "enemies": [
+      "L10127"
+    ],
+    "exhibit": {
+      "kind": "config",
+      "alt": "Effective sshd -G output showing permitrootlogin no, passwordauthentication no, pubkeyauthentication yes, authenticationmethods publickey,keyboard-interactive, maxauthtries 3, and x11forwarding no.",
+      "text": "$ sshd -G -f /etc/ssh/sshd_config  # selected directives\nport 22\nmaxauthtries 3\npermitrootlogin no\npubkeyauthentication yes\npasswordauthentication no\nx11forwarding no\nallowtcpforwarding no\nauthenticationmethods publickey,keyboard-interactive"
+    },
+    "ref_label": "SP 800-30 (2002, withdrawn) Risk Management Guide for Information Technology Systems — Section 3.4 Control analysis",
+    "left": [
+      {
+        "id": "1",
+        "text": "authenticationmethods publickey,keyboard-interactive"
+      },
+      {
+        "id": "2",
+        "text": "permitrootlogin no"
+      },
+      {
+        "id": "3",
+        "text": "maxauthtries 3"
+      },
+      {
+        "id": "4",
+        "text": "x11forwarding no and allowtcpforwarding no"
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Enforces multi-factor authentication requiring both a key and interactive factor"
+      },
+      {
+        "id": "B",
+        "text": "Blocks direct remote sign-in to the privileged superuser account"
+      },
+      {
+        "id": "C",
+        "text": "Throttles per-connection credential guessing attempts"
+      },
+      {
+        "id": "D",
+        "text": "Disables tunneling and graphical forwarding to shrink the attack surface"
+      },
+      {
+        "id": "E",
+        "text": "Exports audit logs to a centralized SIEM over encrypted syslog"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "A",
+      "2": "B",
+      "3": "C",
+      "4": "D"
+    },
+    "rationales": {
+      "1": "Listing comma-separated methods in authenticationmethods requires the client to satisfy both publickey and keyboard-interactive factors before a session opens. This technical preventive control blocks single-factor compromise even if a private key is stolen.",
+      "2": "Setting permitrootlogin no prevents direct remote authentication as root, forcing administrators to sign in with individual accounts and escalate via sudo. This preserves individual accountability and shields the highest-privilege account from direct remote attacks.",
+      "3": "Configuring maxauthtries 3 caps authentication attempts per TCP connection before the daemon disconnects the client. Limiting retries slows automated online guessing against the SSH service.",
+      "4": "Disabling x11forwarding and allowtcpforwarding prevents authenticated users from pivoting through the bastion host via SSH tunnels or remote display channels. Removing unneeded daemon capabilities enforces least functionality on the host."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "SSH",
+      "Preventive"
+    ]
+  },
+  {
+    "id": "T10053",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-001",
+    "point": "T1.1-001.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An employee accidentally uploads an unencrypted spreadsheet of proprietary merger valuations and customer medical identifiers to a public cloud bucket. The file remains intact and readable by the finance team, yet external visitors download it within minutes. Which FIPS 199 security objective was directly breached?",
+    "enemies": [
+      "L10001",
+      "T10001",
+      "T10028"
+    ],
+    "ref_label": "FIPS 199 — Section 3, security objectives",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Confidentiality, because authorized restrictions on access and disclosure failed",
+        "rationale": "NIST FIPS 199 defines confidentiality as preserving authorized restrictions on information access and disclosure, including personal privacy and proprietary data. Because unauthorized external visitors obtained the spreadsheet while its contents remained intact and usable, confidentiality was the directly compromised objective."
+      },
+      {
+        "id": "B",
+        "text": "Availability, because finance personnel experienced delayed folder retrieval",
+        "rationale": "Availability ensures timely and reliable access to information, and the finance team retained uninterrupted access to the spreadsheet."
+      },
+      {
+        "id": "C",
+        "text": "Integrity, because external downloads altered spreadsheet formulas",
+        "rationale": "Integrity guards against improper modification or destruction, and the scenario confirms the file remained intact."
+      },
+      {
+        "id": "D",
+        "text": "Non-repudiation, because the uploader denied creating the cloud bucket",
+        "rationale": "Non-repudiation provides proof of origin or delivery for a transaction and is not one of the three core FIPS 199 objectives."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Public",
+      "File"
+    ]
+  },
+  {
+    "id": "T10054",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-002",
+    "point": "T1.1-002.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "An automated backup daemon connects to an enterprise storage API by presenting a client TLS certificate signed by the internal CA before the gateway evaluates its read-only role policy. Which IAM phase occurs when the gateway validates that certificate?",
+    "enemies": [
+      "L10004",
+      "T10029",
+      "T10030"
+    ],
+    "ref_label": "CSRC Glossary, authentication — Definition (source FIPS 200)",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Authorization of read-only bucket permissions",
+        "rationale": "Authorization determines which operations an already-identified subject may perform on the storage API."
+      },
+      {
+        "id": "B",
+        "text": "Accounting of transferred backup byte totals",
+        "rationale": "Accounting logs resource consumption and session events after access decisions have been made."
+      },
+      {
+        "id": "C",
+        "text": "Authentication of the requesting identity",
+        "rationale": "Under NIST FIPS 200, authentication verifies the identity of a user, process, or device as a prerequisite to allowing access to system resources. Validating the daemon's client TLS certificate proves who is connecting before role permissions are evaluated."
+      },
+      {
+        "id": "D",
+        "text": "Provisioning of a new service account",
+        "rationale": "Provisioning creates and configures accounts during lifecycle onboarding, not during per-session credential checks."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "TLS",
+      "CA"
+    ]
+  },
+  {
+    "id": "T10055",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-003",
+    "point": "T1.1-003.pur",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A procurement officer disputes approving a $400,000 wire order, claiming another staff member forged the approval. External auditors verify the purchase order's digital signature using the officer's published public key certificate and confirm the private key remained exclusively in the officer's smart card. Which security assurance defeats the officer's claim?",
+    "enemies": [
+      "L10009",
+      "T10002"
+    ],
+    "ref_label": "CSRC Glossary, non-repudiation — Definition (source FIPS 186-5)",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Data confidentiality enforced by symmetric encryption",
+        "rationale": "Symmetric encryption hides message contents from observers and cannot prove which individual created an order."
+      },
+      {
+        "id": "B",
+        "text": "High availability provided by redundant ledger nodes",
+        "rationale": "Ledger redundancy keeps transaction records accessible during outages without attributing authorship to a single person."
+      },
+      {
+        "id": "C",
+        "text": "Role-based authorization assigned to procurement staff",
+        "rationale": "Role-based permissions show which accounts are allowed to approve orders, not which individual actually signed a specific record."
+      },
+      {
+        "id": "D",
+        "text": "Non-repudiation backed by third-party cryptographic validation",
+        "rationale": "NIST defines non-repudiation as assurance that a signed action can be verified and validated by a third party as originating from the specific entity holding the private key. Because the auditors confirmed the signature against the officer's exclusive smart-card key, the officer cannot credibly deny approving the wire."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Private key",
+      "Public key",
+      "Public"
+    ]
+  },
+  {
+    "id": "T10056",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-004",
+    "point": "T1.1-004.def",
+    "format": "single",
+    "level": 3,
+    "setting": "rush",
+    "stem": "MSgt Rush reviews a proposed network modernization where branch workstations on the corporate LAN bypass per-request authentication to an internal HR application while remote VPN laptops undergo full MFA and device-posture verification. Why does this design violate NIST SP 800-207?",
+    "enemies": [
+      "L10011",
+      "T10003"
+    ],
+    "ref_label": "SP 800-207 Zero Trust Architecture — Abstract",
+    "answers": [
+      {
+        "id": "A",
+        "text": "It relies on VPN concentrators instead of hardware security modules",
+        "rationale": "Zero Trust Architecture addresses per-session trust evaluation and does not prohibit VPNs or mandate HSMs for remote laptops."
+      },
+      {
+        "id": "B",
+        "text": "It assumes implicit confidence in office endpoints based solely on physical or network location",
+        "rationale": "NIST SP 800-207 states that zero trust assumes no implicit trust is granted to assets or user accounts based solely on their physical or network location. Allowing corporate LAN workstations to bypass per-request authentication treats the internal perimeter as implicitly trusted."
+      },
+      {
+        "id": "C",
+        "text": "It requires device-posture checks on remote endpoints before session setup",
+        "rationale": "Evaluating endpoint posture before granting application access aligns directly with zero trust policy enforcement."
+      },
+      {
+        "id": "D",
+        "text": "It separates human resources workloads from general enterprise directory servers",
+        "rationale": "Segmenting sensitive HR workloads from shared infrastructure supports microsegmentation and reduces blast radius."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "VPN",
+      "LAN",
+      "MFA",
+      "HR",
+      "Authentication",
+      "Verification"
+    ]
+  },
+  {
+    "id": "T10057",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-007",
+    "point": "T1.1-007.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A chief information security officer conducts an annual enterprise risk assessment, reviews third-party vendor compliance packages, and updates system security plans across business units. Under NIST FIPS 200, which control category encompasses these governance activities?",
+    "enemies": [
+      "L10014"
+    ],
+    "ref_label": "FIPS 200 — Appendix A Terms and definitions, management controls",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Management controls",
+        "rationale": "NIST FIPS 200 defines management controls as safeguards that focus on the management of risk and the management of information system security. Risk assessments, authorization reviews, and security planning are core governance functions within this category."
+      },
+      {
+        "id": "B",
+        "text": "Technical controls",
+        "rationale": "Technical controls are executed primarily by system hardware, software, or firmware mechanisms such as encryption or firewalls."
+      },
+      {
+        "id": "C",
+        "text": "Physical controls",
+        "rationale": "Physical controls safeguard facilities and hardware through locks, badges, guards, and environmental barriers."
+      },
+      {
+        "id": "D",
+        "text": "Operational controls",
+        "rationale": "Operational controls are executed primarily by people during day-to-day procedures such as media handling and incident response."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Information security",
+      "Third-party",
+      "Compliance",
+      "Reviews"
+    ]
+  },
+  {
+    "id": "T10058",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-014",
+    "point": "T1.1-014.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A legacy medical imaging controller cannot support the baseline multi-factor authentication software mandated by enterprise policy without invalidating FDA device certification. The security architect isolates the controller on a dedicated VLAN behind an MFA-enforced jump host with strict session recording. Under NIST SP 800-37, how is this architectural substitution classified?",
+    "enemies": [
+      "L10020"
+    ],
+    "ref_label": "CSRC Glossary, compensating controls — Definition (source SP 800-37 Rev. 2)",
+    "answers": [
+      {
+        "id": "A",
+        "text": "A deterrent control that discourages unauthorized tampering",
+        "rationale": "Deterrent controls discourage adversaries through visible warnings or consequences without substituting for a missing baseline safeguard."
+      },
+      {
+        "id": "B",
+        "text": "A corrective control that restores normal imaging after an outage",
+        "rationale": "Corrective controls repair systems and reverse damage after a security incident has already occurred."
+      },
+      {
+        "id": "C",
+        "text": "A physical control that restricts badge entry to the imaging suite",
+        "rationale": "Physical controls govern facility access via locks, badges, or guards and do not describe a network jump-host substitution."
+      },
+      {
+        "id": "D",
+        "text": "A compensating control providing comparable protection in lieu of the standard safeguard",
+        "rationale": "NIST SP 800-37 defines compensating controls as safeguards implemented in lieu of baseline controls to deliver equivalent or comparable protection. Placing the unmodifiable controller behind an MFA-gated jump host and isolated VLAN mitigates the authentication gap without breaking device certification."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "MFA",
+      "Authentication",
+      "Device"
+    ]
+  },
+  {
+    "id": "T10059",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-003",
+    "point": "T1.3-003.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A legal team must retain the ability to decrypt archived S/MIME emails if an executive leaves the company or loses a smart card, while strictly avoiding any centralized copy of signing private keys. Which PKI governance practice supports decrypting those archived messages?",
+    "enemies": [
+      "L10049"
+    ],
+    "ref_label": "CSRC Glossary, key escrow — Definition (source CNSSI 4009-2022)",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Certificate stapling for outbound mail gateways",
+        "rationale": "Certificate stapling attaches revocation status responses to TLS handshakes and does not store decryption keys."
+      },
+      {
+        "id": "B",
+        "text": "Key escrow of subscriber decryption material",
+        "rationale": "Key escrow retains the private component of a subscriber's encryption certificate key pair to support authorized key recovery. Escrowing only encryption keys preserves business continuity for archived email without weakening non-repudiation of signing keys."
+      },
+      {
+        "id": "C",
+        "text": "Certificate pinning inside desktop mail clients",
+        "rationale": "Certificate pinning restricts clients to specific server certificates or public keys and does not enable decrypting lost user mail."
+      },
+      {
+        "id": "D",
+        "text": "Wildcard issuance across departmental subdomains",
+        "rationale": "Wildcard certificates cover multiple DNS hostnames on TLS servers and do not provide subscriber email recovery."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "S/MIME",
+      "PKI",
+      "Avoiding",
+      "Legal"
+    ]
+  },
+  {
+    "id": "T10060",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-006",
+    "point": "T1.3-006.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A high-volume payment gateway rejects downloading multi-megabyte CRL files during TLS handshakes because cellular clients time out. Which IETF RFC 6960 protocol checks an individual X.509 credential on demand?",
+    "enemies": [
+      "L10052",
+      "T10021",
+      "T10036"
+    ],
+    "ref_label": "RFC 6960 X.509 Internet PKI Online Certificate Status Protocol - OCSP — Section 2 Protocol overview",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Simple Certificate Enrollment Protocol (SCEP)",
+        "rationale": "SCEP automates certificate enrollment for network devices and does not answer real-time revocation status queries."
+      },
+      {
+        "id": "B",
+        "text": "PKCS #10 Certification Request Syntax",
+        "rationale": "PKCS #10 defines the structure of a signed certificate signing request submitted to a CA prior to issuance."
+      },
+      {
+        "id": "C",
+        "text": "Online Certificate Status Protocol (OCSP) responder queries",
+        "rationale": "IETF RFC 6960 specifies OCSP so relying applications can determine the revocation state of identified certificates without downloading an entire CRL. Querying a compact signed response minimizes bandwidth and latency on constrained links."
+      },
+      {
+        "id": "D",
+        "text": "Internet Key Exchange version 2 (IKEv2)",
+        "rationale": "IKEv2 performs mutual authentication and establishes IPsec Security Associations between VPN peers."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "CRL",
+      "TLS",
+      "RFC",
+      "Volume"
+    ]
+  },
+  {
+    "id": "T10061",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-010",
+    "point": "T1.3-010.def",
+    "format": "single",
+    "level": 2,
+    "setting": "rush",
+    "stem": "MSgt Rush reviews a junior technician's enrollment ticket for a new internal web portal before submitting it to the enterprise CA. To comply with IETF RFC 2986, which contents belong inside the signed PKCS #10 file sent to the CA?",
+    "enemies": [
+      "L10060",
+      "T10039"
+    ],
+    "ref_label": "RFC 2986 PKCS #10: Certification Request Syntax Specification Version 1.7 — Section 1 Introduction",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Distinguished name, public key, and optional attributes bound by a requester signature",
+        "rationale": "Under IETF RFC 2986, a PKCS #10 certification request bundles a distinguished name, a public key, and optional attributes, collectively signed by the requesting entity. The private key remains solely on the portal server and is never transmitted to the CA."
+      },
+      {
+        "id": "B",
+        "text": "Private key, root authority certificate, and revocation distribution address",
+        "rationale": "Transmitting a server's private key inside an enrollment request compromises key secrecy and violates PKCS #10 structure."
+      },
+      {
+        "id": "C",
+        "text": "Symmetric session key, issuer serial number, and revocation status staple",
+        "rationale": "Session keys, issuer serials, and status staples are generated after certificate issuance or during live TLS sessions."
+      },
+      {
+        "id": "D",
+        "text": "Encrypted password hash, server address range, and audit log digest",
+        "rationale": "Password hashes and audit digests are unrelated to X.509 certificate enrollment syntax."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "RFC",
+      "CA",
+      "Reviews",
+      "File"
+    ]
+  },
+  {
+    "id": "T10062",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-012-M03",
+    "point": "T1.3-012-M03.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A vulnerability scanner reports that a customer-facing load balancer still accepts TLS 1.0 handshakes alongside TLS 1.2 and TLS 1.3 to accommodate one legacy partner script. What action does IETF RFC 8996 require for that listener?",
+    "enemies": [
+      "L10135"
+    ],
+    "ref_label": "RFC 8996 Deprecating TLS 1.0 and TLS 1.1 — Section 4 Do Not Use TLS 1.0",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Retain TLS 1.0 only when paired with a 4096-bit RSA certificate",
+        "rationale": "Increasing RSA certificate length does not remediate deprecated TLS 1.0 protocol weaknesses."
+      },
+      {
+        "id": "B",
+        "text": "Restrict TLS 1.0 connections to authenticated partner source IP ranges",
+        "rationale": "Source IP filtering does not satisfy the formal IETF prohibition against negotiating deprecated TLS versions."
+      },
+      {
+        "id": "C",
+        "text": "Enable TLS 1.0 fallback exclusively for non-payment API endpoints",
+        "rationale": "Allowing protocol fallback on secondary endpoints leaves the listener non-compliant and exposed to downgrade attacks."
+      },
+      {
+        "id": "D",
+        "text": "Disable TLS 1.0 completely",
+        "rationale": "IETF RFC 8996 formally deprecates TLS 1.0 and TLS 1.1, stating explicitly that TLS 1.0 MUST NOT be used. Removing TLS 1.0 from the load balancer eliminates legacy cipher and downgrade exposure."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "TLS 1.2",
+      "TLS 1.3",
+      "RFC"
+    ]
+  },
+  {
+    "id": "T10063",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-012-M04",
+    "point": "T1.3-012-M04.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Two branch-office routers bring up a site-to-site IPsec tunnel after a power restoration, verifying peer certificates and negotiating fresh session parameters before encapsulating user packets in ESP. Which protocol executes that negotiation?",
+    "enemies": [
+      "L10070",
+      "T10042"
+    ],
+    "ref_label": "RFC 7296 Internet Key Exchange Protocol Version 2 (IKEv2) — Abstract",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Authentication Header (AH)",
+        "rationale": "AH provides packet-level integrity and origin authentication for IP datagrams without negotiating session associations."
+      },
+      {
+        "id": "B",
+        "text": "Internet Key Exchange (IKE)",
+        "rationale": "Under IETF RFC 7296, IKE is the IPsec component that performs mutual authentication and establishes and maintains Security Associations. Once IKEv2 completes key agreement, ESP uses the negotiated Security Associations to protect traffic."
+      },
+      {
+        "id": "C",
+        "text": "Border Gateway Protocol (BGP)",
+        "rationale": "BGP exchanges inter-domain routing prefixes between autonomous systems and does not establish IPsec cryptographic tunnels."
+      },
+      {
+        "id": "D",
+        "text": "Secure Shell (SSH) transport",
+        "rationale": "SSH secures interactive remote administration and file transfers at the application layer and does not establish IPsec Security Associations."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Negotiation",
+      "User"
+    ]
+  },
+  {
+    "id": "T10064",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-012-M09",
+    "point": "T1.3-012-M09.dis",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A privacy auditor captures traffic on a branch Wi-Fi link where corporate resolvers enforce DNSSEC validation on all external lookups, yet the packet capture still reveals every domain name visited by staff. Which security limitation of DNSSEC explains this visibility?",
+    "enemies": [
+      "L10136"
+    ],
+    "ref_label": "RFC 4033 DNS Security Introduction and Requirements — Section 1 Introduction",
+    "answers": [
+      {
+        "id": "A",
+        "text": "DNSSEC signatures expire whenever resolvers cache responses",
+        "rationale": "Signature caching affects validation lifetimes and does not determine whether query payloads are encrypted in transit."
+      },
+      {
+        "id": "B",
+        "text": "DNSSEC operates only on authoritative servers and never on resolvers",
+        "rationale": "Validating recursive resolvers actively verify DNSSEC signature chains on behalf of stub clients."
+      },
+      {
+        "id": "C",
+        "text": "DNSSEC provides origin authentication and integrity without confidentiality",
+        "rationale": "IETF RFC 4033 explicitly notes that DNSSEC extensions do not provide confidentiality for DNS queries or responses. Hiding queried domain names from passive observers requires encrypted transport such as DNS over TLS or DNS over HTTPS."
+      },
+      {
+        "id": "D",
+        "text": "DNSSEC encrypts only IPv6 AAAA records and leaves IPv4 A records clear",
+        "rationale": "DNSSEC signs resource record sets across record types without encrypting either IPv4 or IPv6 lookup traffic."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Privacy",
+      "Domain"
+    ]
+  },
+  {
+    "id": "T10065",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-022-M04",
+    "point": "T1.3-022-M04.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A defense contractor prepares a multi-year roadmap to defend captured VPN handshakes against future harvest-now-decrypt-later quantum attacks by replacing classical ECDH key establishment with a NIST-standardized post-quantum key-encapsulation mechanism. Which publication defines that standard?",
+    "enemies": [
+      "L10137"
+    ],
+    "ref_label": "FIPS 203 Module-Lattice-Based Key-Encapsulation Mechanism Standard — Abstract",
+    "answers": [
+      {
+        "id": "A",
+        "text": "NIST FIPS 203 (ML-KEM)",
+        "rationale": "NIST FIPS 203 specifies the Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM) for establishing shared secrets securely even against adversaries possessing a quantum computer. Adopting ML-KEM directly addresses harvest-now-decrypt-later exposure on long-lived VPN traffic."
+      },
+      {
+        "id": "B",
+        "text": "NIST FIPS 197 (AES block cipher)",
+        "rationale": "FIPS 197 specifies the symmetric AES block cipher for bulk encryption and does not provide public-key encapsulation."
+      },
+      {
+        "id": "C",
+        "text": "NIST FIPS 180-4 (SHA-2 hash family)",
+        "rationale": "FIPS 180-4 defines unkeyed cryptographic hash functions for message digests, not key-encapsulation exchange."
+      },
+      {
+        "id": "D",
+        "text": "NIST FIPS 186-5 (classical digital signatures)",
+        "rationale": "FIPS 186-5 specifies classical digital signature algorithms such as ECDSA and EdDSA, not quantum-resistant key encapsulation."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "VPN",
+      "Contractor"
+    ]
+  },
+  {
+    "id": "T10066",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-023-M08",
+    "point": "T1.3-023-M08.dis",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An avionics supplier ships embedded controllers with a 20-year field service life and needs a post-quantum code-signing scheme for over-the-air updates that resists cryptanalysis on future quantum hardware. Which federal publication defines that algorithm?",
+    "enemies": [
+      "L10139"
+    ],
+    "ref_label": "FIPS 204 Module-Lattice-Based Digital Signature Standard — Abstract",
+    "answers": [
+      {
+        "id": "A",
+        "text": "NIST FIPS 203 (ML-KEM key encapsulation)",
+        "rationale": "FIPS 203 defines a quantum-resistant key-encapsulation mechanism for shared-secret establishment, not digital code signing."
+      },
+      {
+        "id": "B",
+        "text": "NIST FIPS 204 (ML-DSA lattice standard)",
+        "rationale": "NIST FIPS 204 specifies the Module-Lattice-Based Digital Signature Algorithm (ML-DSA), designed to stay secure against adversaries possessing a large-scale quantum computer. Deploying ML-DSA protects long-lived embedded devices against future signature forgery."
+      },
+      {
+        "id": "C",
+        "text": "NIST FIPS 198-1 (HMAC message authentication)",
+        "rationale": "FIPS 198-1 relies on a symmetric shared secret key and does not provide public-key code-signing verification."
+      },
+      {
+        "id": "D",
+        "text": "NIST FIPS 202 (SHA-3 permutation-based hash)",
+        "rationale": "FIPS 202 defines SHA-3 hash and extendable-output functions and does not by itself produce asymmetric signatures."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Hardware",
+      "Service"
+    ]
+  },
+  {
+    "id": "T10067",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-024-M04",
+    "point": "T1.3-024-M04.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "During an enterprise algorithm inventory, a security engineer discovers an internal token issuer still relying on an outdated 80-bit cipher suite. Under federal transition rules for newly encrypted records, what lowest bit-strength threshold is permitted?",
+    "enemies": [
+      "L10109"
+    ],
+    "ref_label": "NIST SP 800-131A Rev. 2 — Section 1.2.1 Security Strengths; section 1.1 Background and Purpose",
+    "answers": [
+      {
+        "id": "A",
+        "text": "64 bits of effective cryptographic strength",
+        "rationale": "A 64-bit strength rating is far below federal transition thresholds and can be exhausted by modern compute clusters."
+      },
+      {
+        "id": "B",
+        "text": "80 bits of effective cryptographic strength",
+        "rationale": "NIST disallowed 80-bit security strength for applying new cryptographic protection during earlier algorithm transitions."
+      },
+      {
+        "id": "C",
+        "text": "96 bits of effective cryptographic strength",
+        "rationale": "NIST SP 800-131A does not define 96 bits as an approved minimum security-strength tier for new protection."
+      },
+      {
+        "id": "D",
+        "text": "112 bits",
+        "rationale": "NIST SP 800-131A Revision 2 requires a security strength of at least 112 bits for applying cryptographic protection. Upgrading the signing service to at least 112 bits—or 128 bits for longer-term margin—brings the system back into compliance."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Inventory"
+    ]
+  },
+  {
+    "id": "T10068",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-027-M01",
+    "point": "T1.3-027-M01.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An enterprise enables full disk encryption across 2,000 field laptops and must bind each disk decryption secret to the laptop's system board so moving the NVMe drive to another chassis blocks automatic unsealing. Which on-board chip provides this protection?",
+    "enemies": [
+      "L10114"
+    ],
+    "ref_label": "NIST CSRC Glossary, Trusted Platform Module — Glossary entry (source SP 800-147)",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Network-attached hardware security module (HSM)",
+        "rationale": "A network HSM serves centralized datacenter workloads and cannot locally unseal an offline field laptop during pre-boot startup."
+      },
+      {
+        "id": "B",
+        "text": "Software password manager vault in user space",
+        "rationale": "A user-space software vault runs after the operating system loads and cannot bind keys to motherboard hardware."
+      },
+      {
+        "id": "C",
+        "text": "Trusted Platform Module (TPM) soldered on the mainboard",
+        "rationale": "NIST defines a Trusted Platform Module as a tamper-resistant integrated circuit built into a computer motherboard that performs cryptographic operations including key generation and protection. Sealing disk keys to the laptop's TPM ensures an extracted NVMe drive cannot release its key in a different machine."
+      },
+      {
+        "id": "D",
+        "text": "Certificate revocation list (CRL) cached on the boot partition",
+        "rationale": "A CRL tracks invalidated X.509 certificates and provides no hardware-bound storage for disk encryption keys."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Encryption",
+      "Full disk",
+      "Secret"
+    ]
+  },
+  {
+    "id": "T10069",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-027-M02",
+    "point": "T1.3-027-M02.def",
+    "format": "single",
+    "level": 2,
+    "setting": "rush",
+    "stem": "MSgt Rush architects an enterprise root certification authority that must generate, store, and perform high-throughput signing with its master CA private secret inside a tamper-responsive appliance so raw credentials never enter general-purpose server RAM. Which device meets this requirement?",
+    "enemies": [
+      "L10115"
+    ],
+    "ref_label": "NIST CSRC Glossary, hardware security module (HSM) — Glossary entry (source SP 800-57 Part 2 Rev. 1)",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Hardware security module (HSM) built for cryptographic lifecycle protection",
+        "rationale": "NIST defines a hardware security module as a physical computing device that safeguards and manages cryptographic keys while performing cryptographic processing inside its protected boundary. Keeping the root CA signing key inside an HSM prevents raw key extraction from host memory."
+      },
+      {
+        "id": "B",
+        "text": "Software-based OpenSSL keystore protected by an OS file permission mask",
+        "rationale": "An operating-system keystore loads private key material into host RAM during signing and lacks a dedicated physical security boundary."
+      },
+      {
+        "id": "C",
+        "text": "Network intrusion prevention sensor deployed inline ahead of the CA",
+        "rationale": "An inline IPS inspects network traffic for malicious payloads and does not store or execute cryptographic signing keys."
+      },
+      {
+        "id": "D",
+        "text": "Read-only optical archive storing encrypted backups of public certificates",
+        "rationale": "An optical archive preserves static backups offline and cannot perform live cryptographic processing for CA signing."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "CA",
+      "Secret",
+      "Device",
+      "Server"
+    ]
+  },
+  {
+    "id": "T10070",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-029-M06",
+    "point": "T1.3-029-M06.dis",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A payment webhook currently appends a plain SHA-256 digest of the JSON body in an HTTP header, yet a penetration tester intercepts requests in transit, alters the transfer amount, recomputes a matching SHA-256 digest, and the receiver accepts the forged payload. Which change stops this forgery without deploying public-key certificates?",
+    "enemies": [
+      "L10126"
+    ],
+    "ref_label": "FIPS 198-1 The Keyed-Hash Message Authentication Code (HMAC) — Abstract",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Switch from SHA-256 to an unkeyed SHA-512 digest in the same header",
+        "rationale": "An attacker can recompute any unkeyed hash over a modified payload regardless of whether the digest is 256 or 512 bits."
+      },
+      {
+        "id": "B",
+        "text": "Encode the JSON body and SHA-256 digest together using Base64",
+        "rationale": "Base64 is a reversible text encoding that adds no secret key and does not prevent an attacker from forging headers."
+      },
+      {
+        "id": "C",
+        "text": "Truncate the SHA-256 digest to 128 bits before sending the webhook",
+        "rationale": "Truncating an unkeyed digest weakens collision resistance and still allows any interceptor to compute a valid value."
+      },
+      {
+        "id": "D",
+        "text": "Replace the unkeyed digest with an HMAC computed using a shared secret",
+        "rationale": "NIST FIPS 198-1 defines HMAC as combining an approved cryptographic hash function with a shared secret key to authenticate messages. Because the interceptor lacks the shared secret, they cannot forge a valid authentication tag for an altered transfer amount."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "SHA-256",
+      "HTTP",
+      "Public"
+    ]
+  },
+  {
+    "id": "T10071",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-017",
+    "point": "T1.3-017.dis",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A privacy engineer audits four shared engineering workstations storing merger drafts to find which configuration still leaks directory structures and filenames to other local accounts with volume read rights. Based on the storage dashboard, which workstation exhibits that metadata exposure?",
+    "enemies": [
+      "L10084"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Shared workstation storage dashboard: Host A uses Full Disk Encryption with single-user pre-boot lock and 410 GB free; Host B uses OS File/Folder Encryption with shared local filesystem access and plaintext directory index; Host C uses Encrypted Virtual Container requiring container passphrase before mounting filesystem metadata; Host D uses Hardware Self-Encrypting Drive locked at power-off with isolated user partition.",
+      "scene": {
+        "title": "Shared Workstation Storage Protection Audit",
+        "panels": [
+          {
+            "title": "Host A",
+            "metrics": [
+              {
+                "label": "Control",
+                "value": "Full disk (single user)"
+              },
+              {
+                "label": "FS Access",
+                "value": "Exclusive login"
+              },
+              {
+                "label": "Metadata State",
+                "value": "Locked pre-boot"
+              },
+              {
+                "label": "Free Capacity",
+                "value": "410 GB"
+              }
+            ]
+          },
+          {
+            "title": "Host B",
+            "metrics": [
+              {
+                "label": "Control",
+                "value": "OS file/folder crypto"
+              },
+              {
+                "label": "FS Access",
+                "value": "Shared local users"
+              },
+              {
+                "label": "Directory Listing",
+                "value": "Readable by FS users"
+              },
+              {
+                "label": "Free Capacity",
+                "value": "380 GB"
+              }
+            ]
+          },
+          {
+            "title": "Host C",
+            "metrics": [
+              {
+                "label": "Control",
+                "value": "Encrypted container"
+              },
+              {
+                "label": "FS Access",
+                "value": "Mount requires key"
+              },
+              {
+                "label": "Directory Listing",
+                "value": "Hidden unmounted"
+              },
+              {
+                "label": "Free Capacity",
+                "value": "355 GB"
+              }
+            ]
+          },
+          {
+            "title": "Host D",
+            "metrics": [
+              {
+                "label": "Control",
+                "value": "Self-encrypting drive"
+              },
+              {
+                "label": "FS Access",
+                "value": "Dedicated partition"
+              },
+              {
+                "label": "Metadata State",
+                "value": "Opaque at rest"
+              },
+              {
+                "label": "Free Capacity",
+                "value": "490 GB"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "SP 800-111 Guide to Storage Encryption Technologies for End User Devices — Section 3.1.3 File/folder encryption",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Host A",
+        "rationale": "Host A restricts volume access to a single pre-boot authenticated user, keeping directory contents inaccessible to other local accounts."
+      },
+      {
+        "id": "B",
+        "text": "Host B",
+        "rationale": "Host B applies OS file and folder protection on a shared filesystem where other local accounts can still browse filenames and directory metadata. NIST SP 800-111 notes that with file/folder encryption, anyone with filesystem access can still view file names and possibly other metadata."
+      },
+      {
+        "id": "C",
+        "text": "Host C",
+        "rationale": "Host C wraps the merger files inside an encrypted container whose internal filenames remain hidden until the container key is supplied."
+      },
+      {
+        "id": "D",
+        "text": "Host D",
+        "rationale": "Host D isolates the workload on a dedicated hardware-encrypted partition without exposing a shared directory listing to other accounts."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Metadata",
+      "Privacy",
+      "Volume",
+      "Local"
+    ]
+  },
+  {
+    "id": "T10072",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-015",
+    "point": "T1.3-015.pla",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A fleet auditor inspects startup telemetry from four traveling executive notebooks to verify which machine enforces credential challenge prior to unlocking its drive and starting the kernel. From the startup dashboard, which notebook meets that sequence?",
+    "enemies": [
+      "L10081"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Executive laptop boot audit: Laptop 1 boots OS first, prompts OS login, then decrypts user home folder; Laptop 2 auto-unlocks disk silently via TPM without user challenge, then prompts OS login; Laptop 3 challenges user with pre-boot PIN before decrypting OS volume and launching kernel; Laptop 4 boots live OS image from unencrypted partition and mounts encrypted vault after desktop login.",
+      "scene": {
+        "title": "Executive Laptop Boot Sequence Telemetry",
+        "panels": [
+          {
+            "title": "Laptop 1",
+            "metrics": [
+              {
+                "label": "Step 1",
+                "value": "Boot OS kernel"
+              },
+              {
+                "label": "Step 2",
+                "value": "OS user login"
+              },
+              {
+                "label": "Step 3",
+                "value": "Decrypt home folder"
+              },
+              {
+                "label": "Boot Time",
+                "value": "19 sec"
+              }
+            ]
+          },
+          {
+            "title": "Laptop 2",
+            "metrics": [
+              {
+                "label": "Step 1",
+                "value": "Silent disk unlock"
+              },
+              {
+                "label": "Step 2",
+                "value": "Boot OS kernel"
+              },
+              {
+                "label": "Step 3",
+                "value": "OS user login"
+              },
+              {
+                "label": "Boot Time",
+                "value": "16 sec"
+              }
+            ]
+          },
+          {
+            "title": "Laptop 3",
+            "metrics": [
+              {
+                "label": "Step 1",
+                "value": "Pre-boot user auth"
+              },
+              {
+                "label": "Step 2",
+                "value": "Decrypt OS volume"
+              },
+              {
+                "label": "Step 3",
+                "value": "Boot OS kernel"
+              },
+              {
+                "label": "Boot Time",
+                "value": "24 sec"
+              }
+            ]
+          },
+          {
+            "title": "Laptop 4",
+            "metrics": [
+              {
+                "label": "Step 1",
+                "value": "Boot unencrypted OS"
+              },
+              {
+                "label": "Step 2",
+                "value": "Desktop login"
+              },
+              {
+                "label": "Step 3",
+                "value": "Mount vault file"
+              },
+              {
+                "label": "Boot Time",
+                "value": "21 sec"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "SP 800-111 Guide to Storage Encryption Technologies for End User Devices — Section 3.1.1 Full disk encryption",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Laptop 1",
+        "rationale": "Laptop 1 loads the operating system before authenticating the user and only decrypts a home directory afterward."
+      },
+      {
+        "id": "B",
+        "text": "Laptop 2",
+        "rationale": "Laptop 2 unlocks the volume silently and boots the kernel before presenting any user authentication prompt."
+      },
+      {
+        "id": "C",
+        "text": "Laptop 3",
+        "rationale": "Laptop 3 requires user authentication in Step 1 before decrypting the system volume and launching the operating system kernel. NIST SP 800-111 specifies that full disk encryption performs pre-boot authentication before decrypting and booting the OS."
+      },
+      {
+        "id": "D",
+        "text": "Laptop 4",
+        "rationale": "Laptop 4 boots from an unencrypted operating system partition and defers decryption until a separate vault is mounted post-login."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T10073",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-012-M07",
+    "point": "T1.3-012-M07.pur",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A messaging architect audits four outbound mail gateways handling inter-bank settlement notices that must provide sender authentication, message integrity, origin non-repudiation, and payload confidentiality end to end. Based on the gateway dashboard, which configuration satisfies all four protections?",
+    "enemies": [
+      "L10073"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Mail gateway protection dashboard: Gateway 1 uses Opportunistic STARTTLS only, no digital signatures, no message body encryption; Gateway 2 uses S/MIME digital signature only with cleartext MIME body; Gateway 3 uses S/MIME payload encryption only with unsigned sender header; Gateway 4 uses S/MIME X.509 digital signature plus MIME payload encryption end to end.",
+      "scene": {
+        "title": "Inter-Bank Mail Gateway Protection Audit",
+        "panels": [
+          {
+            "title": "Gateway 1",
+            "metrics": [
+              {
+                "label": "Transport",
+                "value": "Opportunistic TLS"
+              },
+              {
+                "label": "Origin Signature",
+                "value": "None"
+              },
+              {
+                "label": "Body Encryption",
+                "value": "None"
+              },
+              {
+                "label": "Daily Volume",
+                "value": "14,200 msgs"
+              }
+            ]
+          },
+          {
+            "title": "Gateway 2",
+            "metrics": [
+              {
+                "label": "Message Standard",
+                "value": "S/MIME v4"
+              },
+              {
+                "label": "Origin Signature",
+                "value": "X.509 signed"
+              },
+              {
+                "label": "Body Encryption",
+                "value": "Cleartext MIME"
+              },
+              {
+                "label": "Daily Volume",
+                "value": "11,800 msgs"
+              }
+            ]
+          },
+          {
+            "title": "Gateway 3",
+            "metrics": [
+              {
+                "label": "Message Standard",
+                "value": "S/MIME v4"
+              },
+              {
+                "label": "Origin Signature",
+                "value": "Unsigned"
+              },
+              {
+                "label": "Body Encryption",
+                "value": "AES-GCM enveloped"
+              },
+              {
+                "label": "Daily Volume",
+                "value": "12,400 msgs"
+              }
+            ]
+          },
+          {
+            "title": "Gateway 4",
+            "metrics": [
+              {
+                "label": "Message Standard",
+                "value": "S/MIME v4"
+              },
+              {
+                "label": "Origin Signature",
+                "value": "X.509 signed"
+              },
+              {
+                "label": "Body Encryption",
+                "value": "AES-GCM enveloped"
+              },
+              {
+                "label": "Daily Volume",
+                "value": "13,100 msgs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "RFC 8551 S/MIME Version 4.0 Message Specification — Section 1 Introduction",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Gateway 1",
+        "rationale": "Gateway 1 relies only on hop-by-hop transport encryption and omits both digital signatures and end-to-end message body confidentiality."
+      },
+      {
+        "id": "B",
+        "text": "Gateway 2",
+        "rationale": "Gateway 2 signs messages for origin integrity and non-repudiation but transmits the MIME payload in cleartext without confidentiality."
+      },
+      {
+        "id": "C",
+        "text": "Gateway 3",
+        "rationale": "Gateway 3 encrypts the message payload for confidentiality yet leaves messages unsigned, omitting origin authentication and non-repudiation."
+      },
+      {
+        "id": "D",
+        "text": "Gateway 4",
+        "rationale": "Gateway 4 applies both X.509 digital signatures and AES-GCM MIME payload encryption under S/MIME v4, satisfying all four messaging goals. RFC 8551 states that S/MIME delivers authentication, integrity, and non-repudiation of origin through digital signatures alongside data confidentiality through encryption."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Non-repudiation",
+      "Authentication"
+    ]
+  },
+  {
+    "id": "T10074",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-022-M01",
+    "point": "T1.3-022-M01.pur",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A WAN security lead inspects four branch VPN handshakes to verify which circuit derives its session cipher material locally without sending that secret across the circuit even wrapped in ciphertext. From the handshake dashboard, which circuit meets that criterion?",
+    "enemies": [
+      "L10091"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "VPN handshake dashboard: Tunnel Alpha uses Ephemeral Diffie-Hellman public parameter exchange, session key derived locally and never sent on wire; Tunnel Beta generates random AES key on initiator and transmits it RSA-encrypted over the wire; Tunnel Gamma loads a static pre-shared session key distributed out of band; Tunnel Delta fetches a wrapped session key from a central KDC over TLS.",
+      "scene": {
+        "title": "Site-to-Site VPN Handshake Telemetry",
+        "panels": [
+          {
+            "title": "Tunnel Alpha",
+            "metrics": [
+              {
+                "label": "Mechanism",
+                "value": "Ephemeral DH"
+              },
+              {
+                "label": "Wire Payload",
+                "value": "Public parameters"
+              },
+              {
+                "label": "Session Key Sent",
+                "value": "Never transmitted"
+              },
+              {
+                "label": "RTT Latency",
+                "value": "42 ms"
+              }
+            ]
+          },
+          {
+            "title": "Tunnel Beta",
+            "metrics": [
+              {
+                "label": "Mechanism",
+                "value": "RSA key transport"
+              },
+              {
+                "label": "Wire Payload",
+                "value": "Encrypted AES key"
+              },
+              {
+                "label": "Session Key Sent",
+                "value": "Yes (RSA-wrapped)"
+              },
+              {
+                "label": "RTT Latency",
+                "value": "38 ms"
+              }
+            ]
+          },
+          {
+            "title": "Tunnel Gamma",
+            "metrics": [
+              {
+                "label": "Mechanism",
+                "value": "Static PSK"
+              },
+              {
+                "label": "Wire Payload",
+                "value": "Nonce only"
+              },
+              {
+                "label": "Session Key Sent",
+                "value": "Pre-installed file"
+              },
+              {
+                "label": "RTT Latency",
+                "value": "35 ms"
+              }
+            ]
+          },
+          {
+            "title": "Tunnel Delta",
+            "metrics": [
+              {
+                "label": "Mechanism",
+                "value": "Central KDC wrap"
+              },
+              {
+                "label": "Wire Payload",
+                "value": "Encrypted key ticket"
+              },
+              {
+                "label": "Session Key Sent",
+                "value": "Yes (KDC-wrapped)"
+              },
+              {
+                "label": "RTT Latency",
+                "value": "51 ms"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "RFC 4949 Internet Security Glossary, Version 2 — Definition of \"key agreement\"",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Tunnel Alpha",
+        "rationale": "Tunnel Alpha exchanges public Diffie-Hellman parameters so both peers derive the session secret locally without ever transmitting the key on the wire. RFC 4949 defines key agreement such as Diffie-Hellman as negotiating a key value online without transferring the key even in encrypted form."
+      },
+      {
+        "id": "B",
+        "text": "Tunnel Beta",
+        "rationale": "Tunnel Beta uses RSA key transport, which transmits the generated session key across the network in encrypted form."
+      },
+      {
+        "id": "C",
+        "text": "Tunnel Gamma",
+        "rationale": "Tunnel Gamma loads a static pre-installed key instead of negotiating a fresh session secret online."
+      },
+      {
+        "id": "D",
+        "text": "Tunnel Delta",
+        "rationale": "Tunnel Delta distributes an encrypted session key ticket from a central KDC across the network."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "VPN",
+      "Secret"
+    ]
+  },
+  {
+    "id": "T10075",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-027-M03",
+    "point": "T1.3-027-M03.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A cloud cryptography architect evaluates four candidate enterprise platforms to verify which offering provides full-lifecycle management of cryptographic keys and metadata—including generation, storage, backup, recovery, revocation, and destruction—under NIST guidance. Based on the capability dashboard, which platform delivers complete lifecycle coverage?",
+    "enemies": [
+      "L10116"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Cryptographic platform capability dashboard: Platform 1 handles generation, storage, and use, but lacks revocation and certified destruction; Platform 2 handles generation, distribution, storage, backup, archive, recovery, use, revocation, and destruction plus key metadata; Platform 3 handles encrypted backup and archival only, with no generation or revocation; Platform 4 handles certificate issuance and distribution only, with no backup, recovery, or destruction.",
+      "scene": {
+        "title": "Enterprise Key Lifecycle Platform Audit",
+        "panels": [
+          {
+            "title": "Platform 1",
+            "metrics": [
+              {
+                "label": "Create & Store",
+                "value": "Supported"
+              },
+              {
+                "label": "Backup & Recovery",
+                "value": "Supported"
+              },
+              {
+                "label": "Revoke & Destroy",
+                "value": "Not supported"
+              },
+              {
+                "label": "Metadata Tracking",
+                "value": "Partial"
+              }
+            ]
+          },
+          {
+            "title": "Platform 2",
+            "metrics": [
+              {
+                "label": "Create & Distribute",
+                "value": "Supported"
+              },
+              {
+                "label": "Store/Backup/Recover",
+                "value": "Supported"
+              },
+              {
+                "label": "Use/Revoke/Destroy",
+                "value": "Supported"
+              },
+              {
+                "label": "Metadata Tracking",
+                "value": "Full lifecycle"
+              }
+            ]
+          },
+          {
+            "title": "Platform 3",
+            "metrics": [
+              {
+                "label": "Create & Distribute",
+                "value": "Not supported"
+              },
+              {
+                "label": "Backup & Archive",
+                "value": "Supported"
+              },
+              {
+                "label": "Revoke & Destroy",
+                "value": "Not supported"
+              },
+              {
+                "label": "Metadata Tracking",
+                "value": "Archive only"
+              }
+            ]
+          },
+          {
+            "title": "Platform 4",
+            "metrics": [
+              {
+                "label": "Create & Distribute",
+                "value": "Supported"
+              },
+              {
+                "label": "Backup & Recovery",
+                "value": "Not supported"
+              },
+              {
+                "label": "Revoke & Destroy",
+                "value": "Manual offline"
+              },
+              {
+                "label": "Metadata Tracking",
+                "value": "Issuance only"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "NIST SP 800-57 Part 1 Rev. 5; NIST CSRC Glossary — SP 800-57 Part 1 r5 section 2.1 Glossary, \"Key management system\"; section 1 Introduction",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Platform 1",
+        "rationale": "Platform 1 supports creation, storage, and recovery yet omits revocation and destruction capabilities."
+      },
+      {
+        "id": "B",
+        "text": "Platform 2",
+        "rationale": "Platform 2 covers generation, distribution, storage, backup, recovery, use, revocation, destruction, and full metadata tracking across the entire lifecycle. NIST SP 800-57 Part 1 Revision 5 defines a key management system as managing cryptographic keys and metadata across all of those lifecycle phases."
+      },
+      {
+        "id": "C",
+        "text": "Platform 3",
+        "rationale": "Platform 3 provides backup and archival storage without handling key generation, distribution, or revocation."
+      },
+      {
+        "id": "D",
+        "text": "Platform 4",
+        "rationale": "Platform 4 covers issuance and distribution while lacking automated backup, recovery, and end-of-life destruction."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Metadata"
+    ]
+  },
+  {
+    "id": "T10076",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.2",
+    "term_id": "T1.2-019",
+    "point": "T1.2-019.pur",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An internal auditor examines four infrastructure-as-code repositories after an unauthorized firewall rule change to determine which team satisfies NIST SP 800-218 PS.1.1 requirements for tracking every code modification with individual user accountability. Based on the repository dashboard, which repository passes the audit?",
+    "enemies": [
+      "L10045"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "IaC repository audit dashboard: Repo 1 uses Git history enabled, shared service account 'devops-bot' for all pushes, 42 commits/week; Repo 2 uses network file share with overwrite-in-place and individual AD logins, no diff history; Repo 3 uses Git history enabled with signed commits tied to individual named developer accounts, 39 commits/week; Repo 4 uses daily ZIP snapshots on backup server with individual upload folders, no per-change commit log.",
+      "scene": {
+        "title": "Infrastructure-as-Code Repository Governance",
+        "panels": [
+          {
+            "title": "Repo 1",
+            "metrics": [
+              {
+                "label": "Change Tracking",
+                "value": "Full Git history"
+              },
+              {
+                "label": "Commit Identity",
+                "value": "Shared team login"
+              },
+              {
+                "label": "Weekly Activity",
+                "value": "42 pushes"
+              },
+              {
+                "label": "Branch Lock",
+                "value": "Enabled"
+              }
+            ]
+          },
+          {
+            "title": "Repo 2",
+            "metrics": [
+              {
+                "label": "Change Tracking",
+                "value": "None (SMB share)"
+              },
+              {
+                "label": "Commit Identity",
+                "value": "Individual AD user"
+              },
+              {
+                "label": "Weekly Activity",
+                "value": "27 edits"
+              },
+              {
+                "label": "Branch Lock",
+                "value": "N/A"
+              }
+            ]
+          },
+          {
+            "title": "Repo 3",
+            "metrics": [
+              {
+                "label": "Change Tracking",
+                "value": "Full Git history"
+              },
+              {
+                "label": "Commit Identity",
+                "value": "Individual dev ID"
+              },
+              {
+                "label": "Weekly Activity",
+                "value": "39 pushes"
+              },
+              {
+                "label": "Branch Lock",
+                "value": "Enabled"
+              }
+            ]
+          },
+          {
+            "title": "Repo 4",
+            "metrics": [
+              {
+                "label": "Change Tracking",
+                "value": "Daily ZIP archive"
+              },
+              {
+                "label": "Commit Identity",
+                "value": "Individual uploader"
+              },
+              {
+                "label": "Weekly Activity",
+                "value": "7 archives"
+              },
+              {
+                "label": "Branch Lock",
+                "value": "N/A"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "SP 800-218 Secure Software Development Framework (SSDF) Version 1.1 — Practice PS.1, task PS.1.1, example 2",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Repo 1",
+        "rationale": "Repo 1 records full Git history but commits under a shared team login, breaking accountability to the individual account."
+      },
+      {
+        "id": "B",
+        "text": "Repo 2",
+        "rationale": "Repo 2 authenticates individual directory users on an SMB share yet lacks version control history tracking every code change."
+      },
+      {
+        "id": "C",
+        "text": "Repo 3",
+        "rationale": "Repo 3 combines complete Git version history with commits attributed to individual developer accounts, satisfying both audit criteria. NIST SP 800-218 Practice PS.1.1 directs teams to use repository version control to track all code changes with accountability to the individual account."
+      },
+      {
+        "id": "D",
+        "text": "Repo 4",
+        "rationale": "Repo 4 captures only coarse daily ZIP archives without repository version control tracking each discrete code modification."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Audit",
+      "User"
+    ]
+  },
+  {
+    "id": "T10077",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-021",
+    "point": "T1.3-021.pur",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A telecom security assessor inspects four inter-site telemetry links traversing leased public carrier lines to verify which link protects transmitted records against both unauthorized disclosure and in-flight modification under NIST SP 800-53 SC-8(1). Based on the link dashboard, which link meets both objectives?",
+    "enemies": [
+      "L10089"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Inter-site link security dashboard: Link 1 runs Cleartext HTTP with SHA-256 body checksum (no confidentiality); Link 2 runs Unauthenticated RC4/CBC without MAC (confidentiality only, malleable in transit); Link 3 runs Cleartext syslog over VLAN tag (no encryption, no integrity); Link 4 runs TLS 1.3 with AES-256-GCM authenticated encryption protecting both confidentiality and integrity in transit.",
+      "scene": {
+        "title": "Public Carrier Link Security Telemetry",
+        "panels": [
+          {
+            "title": "Link 1",
+            "metrics": [
+              {
+                "label": "Wire Protocol",
+                "value": "Cleartext HTTP"
+              },
+              {
+                "label": "Disclosure Guard",
+                "value": "None"
+              },
+              {
+                "label": "Tamper Guard",
+                "value": "SHA-256 digest"
+              },
+              {
+                "label": "Throughput",
+                "value": "420 Mbps"
+              }
+            ]
+          },
+          {
+            "title": "Link 2",
+            "metrics": [
+              {
+                "label": "Wire Protocol",
+                "value": "Raw stream cipher"
+              },
+              {
+                "label": "Disclosure Guard",
+                "value": "Encrypted payload"
+              },
+              {
+                "label": "Tamper Guard",
+                "value": "No MAC / AEAD"
+              },
+              {
+                "label": "Throughput",
+                "value": "510 Mbps"
+              }
+            ]
+          },
+          {
+            "title": "Link 3",
+            "metrics": [
+              {
+                "label": "Wire Protocol",
+                "value": "Plain UDP syslog"
+              },
+              {
+                "label": "Disclosure Guard",
+                "value": "VLAN tag only"
+              },
+              {
+                "label": "Tamper Guard",
+                "value": "None"
+              },
+              {
+                "label": "Throughput",
+                "value": "390 Mbps"
+              }
+            ]
+          },
+          {
+            "title": "Link 4",
+            "metrics": [
+              {
+                "label": "Wire Protocol",
+                "value": "TLS 1.3 AEAD"
+              },
+              {
+                "label": "Disclosure Guard",
+                "value": "AES-256-GCM"
+              },
+              {
+                "label": "Tamper Guard",
+                "value": "GCM auth tag"
+              },
+              {
+                "label": "Throughput",
+                "value": "485 Mbps"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "SP 800-53 Rev. 5 — SC-8(1) Transmission confidentiality and integrity, cryptographic protection",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Link 1",
+        "rationale": "Link 1 appends a digest for integrity checking but transmits payloads in cleartext, leaving traffic exposed to unauthorized disclosure."
+      },
+      {
+        "id": "B",
+        "text": "Link 2",
+        "rationale": "Link 2 encrypts payload bytes for confidentiality yet omits a MAC or AEAD tag, failing to protect against unauthorized modification."
+      },
+      {
+        "id": "C",
+        "text": "Link 3",
+        "rationale": "Link 3 relies solely on VLAN tagging over plain UDP, providing neither confidentiality nor cryptographic tamper protection."
+      },
+      {
+        "id": "D",
+        "text": "Link 4",
+        "rationale": "Link 4 enforces TLS 1.3 with AES-256-GCM, simultaneously preventing unauthorized disclosure and detecting in-transit tampering. NIST SP 800-53 SC-8(1) requires cryptographic protection in transit to guard information against both unauthorized disclosure and modification during transmission."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "NIST SP 800-53",
+      "Public"
+    ]
+  },
+  {
+    "id": "T10078",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-028",
+    "point": "T1.3-028.pur",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A product security lead compares four compiled client builds shipped to unmanaged partner kiosks to determine which build maximizes adversary cost and effort against reverse engineering and binary modification under NIST SP 800-53 SR-9. Based on the build dashboard, which release candidate meets both criteria?",
+    "enemies": [
+      "L10118"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Client release tamper-resistance dashboard: Build A has Control-Flow Obfuscation Enabled, Runtime Self-Checking Integrity Enabled, Debug Symbols Stripped, Binary Size 18 MB; Build B has Obfuscation Disabled, Runtime Self-Checking Enabled, Full DWARF Symbols Included, Binary Size 26 MB; Build C has Obfuscation Enabled, Runtime Self-Checking Disabled, Debug Symbols Stripped, Binary Size 17 MB; Build D has Obfuscation Disabled, Runtime Self-Checking Disabled, Plaintext License Check, Binary Size 14 MB.",
+      "scene": {
+        "title": "Partner Kiosk Client Build Hardening",
+        "panels": [
+          {
+            "title": "Build A",
+            "metrics": [
+              {
+                "label": "Code Obfuscation",
+                "value": "Control-flow + sym"
+              },
+              {
+                "label": "Self-Checking",
+                "value": "Runtime integrity"
+              },
+              {
+                "label": "Debug Symbols",
+                "value": "Stripped"
+              },
+              {
+                "label": "Package Size",
+                "value": "18 MB"
+              }
+            ]
+          },
+          {
+            "title": "Build B",
+            "metrics": [
+              {
+                "label": "Code Obfuscation",
+                "value": "Disabled"
+              },
+              {
+                "label": "Self-Checking",
+                "value": "Runtime integrity"
+              },
+              {
+                "label": "Debug Symbols",
+                "value": "Included (DWARF)"
+              },
+              {
+                "label": "Package Size",
+                "value": "26 MB"
+              }
+            ]
+          },
+          {
+            "title": "Build C",
+            "metrics": [
+              {
+                "label": "Code Obfuscation",
+                "value": "Control-flow + sym"
+              },
+              {
+                "label": "Self-Checking",
+                "value": "Disabled"
+              },
+              {
+                "label": "Debug Symbols",
+                "value": "Stripped"
+              },
+              {
+                "label": "Package Size",
+                "value": "17 MB"
+              }
+            ]
+          },
+          {
+            "title": "Build D",
+            "metrics": [
+              {
+                "label": "Code Obfuscation",
+                "value": "Disabled"
+              },
+              {
+                "label": "Self-Checking",
+                "value": "Disabled"
+              },
+              {
+                "label": "Debug Symbols",
+                "value": "Included"
+              },
+              {
+                "label": "Package Size",
+                "value": "14 MB"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "SP 800-53 Rev. 5 — SR-9 Tamper resistance and detection, discussion",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Build A",
+        "rationale": "Build A combines code obfuscation with runtime self-checking and stripped symbols, raising the time and expense required for reverse engineering or patching. NIST SP 800-53 SR-9 notes that organizations pair obfuscation and self-checking to make reverse engineering and modifications more difficult, time-consuming, and expensive."
+      },
+      {
+        "id": "B",
+        "text": "Build B",
+        "rationale": "Build B includes runtime self-checking but leaves code unobfuscated with full debug symbols, simplifying static reverse engineering."
+      },
+      {
+        "id": "C",
+        "text": "Build C",
+        "rationale": "Build C obfuscates control flow yet disables runtime self-checking, allowing modified binaries to execute undetected."
+      },
+      {
+        "id": "D",
+        "text": "Build D",
+        "rationale": "Build D ships without obfuscation or self-checking, offering minimal resistance against disassembly or unauthorized modification."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "NIST SP 800-53"
     ]
   }
 ]
