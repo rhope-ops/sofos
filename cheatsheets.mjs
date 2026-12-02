@@ -10,6 +10,7 @@ const CHEATSHEET_TABS = [
     id: 'ports',
     label: 'Ports & Protocols',
     subtitle: 'Common SY0-801 TCP/UDP ports and cleartext vs. encrypted pairs.',
+    refLabel: 'Ref: IANA Service Name & Port Registry; RFC 4253 (SSH), RFC 8484 (DoH), RFC 9110 (HTTP)',
     columns: ['Port(s)', 'Protocol', 'Transport', 'Security / Pair', 'Exam Role'],
     rows: [
       ['20 / 21', 'FTP', 'TCP', 'Cleartext (use SFTP 22 or FTPS 989/990)', 'Legacy file transfer: 20 data, 21 control'],
@@ -39,6 +40,7 @@ const CHEATSHEET_TABS = [
     id: 'crypto',
     label: 'Cryptography & PKI',
     subtitle: 'Symmetric/asymmetric algorithms, block modes, hashing, KDFs, TLS 1.3, and PKI.',
+    refLabel: 'Ref: NIST FIPS 197 (AES), SP 800-38D (GCM), FIPS 180-4 (SHA), RFC 8446 (TLS 1.3), RFC 5280 (PKI)',
     columns: ['Category', 'Mechanism / Term', 'Key / Output', 'Properties & Exam Notes'],
     rows: [
       ['Symmetric', 'AES', '128 / 192 / 256-bit', 'NIST standard block cipher (128-bit block); fast for bulk data at rest/transit'],
@@ -63,6 +65,7 @@ const CHEATSHEET_TABS = [
     id: 'controls',
     label: 'Security Controls',
     subtitle: 'Category (Technical, Managerial, Operational, Physical) × Type matrix.',
+    refLabel: 'Ref: NIST SP 800-53 Rev. 5 (Control Families); NIST CSF 2.0',
     columns: ['Category', 'Preventive', 'Detective', 'Corrective', 'Deterrent', 'Compensating', 'Directive'],
     rows: [
       [
@@ -107,6 +110,7 @@ const CHEATSHEET_TABS = [
     id: 'access',
     label: 'Access Control Models',
     subtitle: 'Authorization models, Zero Trust architecture, AAA, and identity federation.',
+    refLabel: 'Ref: NIST SP 800-162 (ABAC), SP 800-207 (Zero Trust), SP 800-63B (Identity), RFC 6749 (OAuth 2.0)',
     columns: ['Group', 'Model / Protocol', 'Core Mechanism', 'Best Fit & Exam Cue'],
     rows: [
       ['Access Model', 'MAC (Mandatory)', 'OS enforces security labels vs. user clearance', 'Classified/military systems; users cannot change permissions'],
@@ -130,6 +134,7 @@ const CHEATSHEET_TABS = [
     id: 'formulas',
     label: 'Risk & Recovery Formulas',
     subtitle: 'Quantitative risk math, reliability/recovery targets, sites, and backups.',
+    refLabel: 'Ref: NIST SP 800-30 Rev. 1 (Risk Assessment); NIST SP 800-34 Rev. 1 (Contingency Planning)',
     columns: ['Topic', 'Metric / Type', 'Formula / Rule', 'Meaning & Exam Distinction'],
     rows: [
       ['Quantitative Risk', 'SLE', 'SLE = AV × EF', 'Single Loss Expectancy = Asset Value × Exposure Factor (0–100%)'],
@@ -153,6 +158,7 @@ const CHEATSHEET_TABS = [
     id: 'cli',
     label: 'CLI & Log Commands',
     subtitle: 'Essential Linux and Windows security inspection commands and log queries.',
+    refLabel: 'Ref: OpenSSL Docs; Linux man-pages (ss, tcpdump, nft, chmod); Microsoft Learn (wevtutil, icacls, gpresult)',
     columns: ['Command', 'Platform', 'Example Syntax', 'What It Inspects / Does'],
     rows: [
       ['nmap', 'Cross-platform', 'nmap -sV -sC -p 22,80,443 192.0.2.10', 'Discovers open ports, service versions (-sV), and runs default scripts (-sC)'],
@@ -307,6 +313,9 @@ export function renderCheatSheetsScreen(main, ctx = {}) {
     const heading = mk(doc, 'div', 'cheatsheet-panel-head');
     heading.appendChild(mk(doc, 'h2', 'cheatsheet-panel-title', tab.label));
     heading.appendChild(mk(doc, 'p', 'muted cheatsheet-panel-sub', tab.subtitle));
+    if (tab.refLabel) {
+      heading.appendChild(mk(doc, 'p', 'muted sofos-ref-label', tab.refLabel));
+    }
     panelHost.appendChild(heading);
 
     if (!filteredRows.length) {

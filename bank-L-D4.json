@@ -410,31 +410,31 @@
     "term_id": "T4.1-012",
     "point": "T4.1-012.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Which control maintains a catalog of software and components explicitly authorized to run on corporate endpoints?",
+    "stem": "How does a software allow-listing policy control binary execution on a host?",
     "enemies": [],
     "ref_label": "NIST SP 800-167, Guide to Application Whitelisting — Abstract",
     "answers": [
       {
         "id": "A",
-        "text": "Vulnerability scanner",
-        "rationale": "A scanner probes hosts for known weaknesses rather than maintaining an approved list of permitted programs."
+        "text": "Scans incoming email attachments for signatures",
+        "rationale": "Signature scanning inspects files for known malware rather than enforcing a pre-approved execution catalog."
       },
       {
         "id": "B",
-        "text": "Packet sniffer",
-        "rationale": "A packet sniffer captures network frames for inspection rather than restricting authorized software execution."
+        "text": "Encrypts application binaries on the local volume",
+        "rationale": "Disk encryption protects data at rest rather than restricting which executables may launch."
       },
       {
         "id": "C",
-        "text": "Application allow list",
-        "rationale": "A list of applications and application components authorized for use in an organization defines this control."
+        "text": "Permits explicitly authorized programs to run",
+        "rationale": "NIST defines an application allow list as a list of applications and components authorized to run, blocking unlisted binaries."
       },
       {
         "id": "D",
-        "text": "Certificate revocation list",
-        "rationale": "A revocation list publishes invalidated digital certificates rather than permitted workstation software."
+        "text": "Routes outbound application traffic via a proxy",
+        "rationale": "Traffic proxying inspects network flows rather than gating local binary execution."
       }
     ],
     "key": [
@@ -2811,7 +2811,7 @@
     "format": "single",
     "level": 1,
     "setting": "neutral",
-    "stem": "Which monitoring activity inspects hosts and host attributes to uncover associated security flaws?",
+    "stem": "What does automated exposure discovery identify during security monitoring?",
     "enemies": [
       "L04056"
     ],
@@ -2819,23 +2819,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Vulnerability scanning",
-        "rationale": "This activity probes hosts and host attributes to identify their associated vulnerabilities."
+        "text": "Hosts, host attributes, and security flaws",
+        "rationale": "NIST defines vulnerability scanning as a technique used to identify hosts, host attributes, and associated vulnerabilities."
       },
       {
         "id": "B",
-        "text": "Key escrow",
-        "rationale": "Key escrow stores cryptographic recovery keys rather than inspecting hosts for flaws."
+        "text": "Encrypted payloads inside live TLS sessions",
+        "rationale": "Vulnerability scanners inspect host posture and exposures rather than decrypting live TLS traffic."
       },
       {
         "id": "C",
-        "text": "Load balancing",
-        "rationale": "Load balancing distributes traffic across servers rather than enumerating host flaws."
+        "text": "Physical badge tailgating at building turnstiles",
+        "rationale": "Turnstile tailgating is monitored by physical security controls rather than host scanners."
       },
       {
         "id": "D",
-        "text": "Media disposal",
-        "rationale": "Media disposal retires physical storage rather than assessing active hosts."
+        "text": "Long-term business continuity recovery timelines",
+        "rationale": "Recovery timelines belong to continuity planning rather than technical host scanning."
       }
     ],
     "key": [
@@ -3169,9 +3169,9 @@
     "term_id": "T4.4-013",
     "point": "T4.4-013.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Which program monitors a computer or network to detect major malware types and prevent or contain malware incidents?",
+    "stem": "What core security function does an endpoint threat-detection program perform on a computer or network?",
     "enemies": [
       "L04031",
       "L04032"
@@ -3180,23 +3180,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Antivirus software",
-        "rationale": "This program monitors hosts or networks to identify major malware types and prevent or contain incidents."
+        "text": "Finds major malware types and removes infections",
+        "rationale": "NIST defines antivirus software as a program that monitors a computer or network to identify major malware types and prevent or remove infections."
       },
       {
         "id": "B",
-        "text": "Protocol analyzer",
-        "rationale": "A protocol analyzer decodes network streams rather than preventing or containing malware incidents."
+        "text": "Assigns dynamic IP addresses to wireless clients",
+        "rationale": "IP address assignment is handled by DHCP rather than malware detection software."
       },
       {
         "id": "C",
-        "text": "Packet broker",
-        "rationale": "A packet broker duplicates and routes network traffic rather than containing malware on endpoints."
+        "text": "Translates private addresses at the perimeter router",
+        "rationale": "Address translation is a routing/NAT function rather than endpoint malware detection."
       },
       {
         "id": "D",
-        "text": "Configuration manager",
-        "rationale": "A configuration manager enforces system settings rather than detecting and containing malware."
+        "text": "Signs X.509 certificates for internal web servers",
+        "rationale": "Certificate issuance is performed by a Certificate Authority rather than malware-detection software."
       }
     ],
     "key": [
@@ -3205,6 +3205,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "Detection",
+      "Endpoint",
       "Network"
     ]
   },
@@ -5228,7 +5230,7 @@
     "format": "single",
     "level": 1,
     "setting": "neutral",
-    "stem": "Which control category focuses on governing risk and overseeing information system security?",
+    "stem": "What is the primary focus of administrative oversight controls for an information system?",
     "enemies": [
       "L10014"
     ],
@@ -5236,23 +5238,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Management controls",
-        "rationale": "NIST defines this category as security safeguards focused on managing risk and information system security."
+        "text": "Directing risk policy and system security posture",
+        "rationale": "NIST defines management controls as security controls focused on the management of risk and information system security."
       },
       {
         "id": "B",
-        "text": "Physical controls",
-        "rationale": "Fences, locks, and guards protect facilities rather than focusing on governance and risk oversight."
+        "text": "Enforcing access rules in routers and kernels",
+        "rationale": "Hardware and software mechanisms inside systems represent technical controls rather than risk governance."
       },
       {
         "id": "C",
-        "text": "Technical controls",
-        "rationale": "Automated software and hardware mechanisms enforce rules inside devices rather than directing risk governance."
+        "text": "Securing facility perimeters with locks and guards",
+        "rationale": "Locks, fences, and guards are physical controls rather than administrative risk governance."
       },
       {
         "id": "D",
-        "text": "Environmental controls",
-        "rationale": "Fire suppression and climate systems protect hardware availability rather than governing security risk."
+        "text": "Maintaining server room cooling and fire suppression",
+        "rationale": "Climate and fire systems are environmental safeguards rather than administrative risk governance."
       }
     ],
     "key": [
@@ -7506,9 +7508,9 @@
     "term_id": "T4.7-021-M04",
     "point": "T4.7-021-M04.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Under CIRCIA (Public Law 117-103), what is the reporting deadline to CISA after a covered entity reasonably believes a covered cyber incident has occurred?",
+    "stem": "Under CIRCIA (Law 117-103), what action must a covered entity take after reasonably believing a covered cyber incident occurred?",
     "enemies": [
       "L04291"
     ],
@@ -7516,33 +7518,30 @@
     "answers": [
       {
         "id": "A",
-        "text": "Within 24 hours",
-        "rationale": "Under CIRCIA, 24 hours applies to ransom payment reports rather than covered cyber incident reports."
+        "text": "Notify local law enforcement within 30 days",
+        "rationale": "CIRCIA sets a 72-hour reporting deadline to CISA rather than a 30-day local notice."
       },
       {
         "id": "B",
-        "text": "Within 4 business days",
-        "rationale": "Four business days is the SEC Form 8-K deadline rather than the CIRCIA CISA reporting timeline."
+        "text": "Publish forensic disk images online",
+        "rationale": "Incident reporting goes confidentially to CISA rather than publishing forensic images openly."
       },
       {
         "id": "C",
-        "text": "Within 72 hours",
-        "rationale": "CIRCIA requires covered entities to report a covered cyber incident to CISA not later than 72 hours after reasonably believing it occurred."
+        "text": "Notify federal authorities within 72 hours",
+        "rationale": "CIRCIA requires a covered entity to report a covered cyber incident to CISA not later than 72 hours after reasonable belief."
       },
       {
         "id": "D",
-        "text": "Within 60 calendar days",
-        "rationale": "Sixty calendar days is the HIPAA individual breach deadline rather than the CIRCIA incident window."
+        "text": "Wait until annual financial audits conclude",
+        "rationale": "CIRCIA mandates prompt 72-hour reporting rather than waiting for annual audits."
       }
     ],
     "key": [
       "C"
     ],
     "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Public"
-    ]
+    "logit": null
   },
   {
     "id": "L04198",
@@ -10369,7 +10368,7 @@
     "format": "single",
     "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush needs a single passive intrusion sensor to observe traffic moving to and from dozens of servers connected to a core switch. Which switch interface configuration enables this visibility?",
+    "stem": "MSgt Rush connects a single intrusion sensor to a switch mirroring port. What capability does this provide?",
     "enemies": [
       "L04095",
       "T40018"
@@ -10378,34 +10377,30 @@
     "answers": [
       {
         "id": "A",
-        "text": "Access port",
-        "rationale": "An edge interface carries only traffic destined for or originating from a single attached host."
+        "text": "Inline blocking of encrypted outbound sessions",
+        "rationale": "A sensor on a mirroring port receives copied frames and cannot block traffic inline."
       },
       {
         "id": "B",
-        "text": "Trunk port",
-        "rationale": "Carrying tagged VLAN frames between switches does not mirror all host conversations to a passive sensor."
+        "text": "Automatic patching of vulnerable switch firmware",
+        "rationale": "Port mirroring observes packets rather than updating switch firmware."
       },
       {
         "id": "C",
-        "text": "Spanning port",
-        "rationale": "Connecting a monitoring sensor to a mirrored switch interface lets it observe traffic to and from many hosts."
+        "text": "Unintrusive inspection across multiple hosts",
+        "rationale": "NIST SP 800-94 notes that connecting a sensor to a spanning port allows it to monitor traffic going to and from many hosts."
       },
       {
         "id": "D",
-        "text": "Trunked uplink",
-        "rationale": "Forwarding traffic toward an upstream router exposes only off-subnet flows rather than all local host traffic."
+        "text": "Hardware encryption of all VLAN trunk frames",
+        "rationale": "A mirroring port copies frames for inspection rather than encrypting VLAN trunks."
       }
     ],
     "key": [
       "C"
     ],
     "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Servers",
-      "Passive"
-    ]
+    "logit": null
   },
   {
     "id": "L04274",
@@ -10417,7 +10412,7 @@
     "format": "single",
     "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush reviews an automated deployment identity that holds full domain administrator rights even though it only writes build artifacts to one folder. Which security principle requires reducing its permissions to only what that job needs?",
+    "stem": "MSgt Rush reviews an automated service account that holds full domain administrator rights even though it only pushes application packages. Which change best enforces minimum-necessary access?",
     "enemies": [
       "T40031"
     ],
@@ -10425,23 +10420,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Separation of duties",
-        "rationale": "Splitting a sensitive workflow across multiple people prevents fraud rather than sizing one account's permissions."
+        "text": "Require monthly password rotation on the account",
+        "rationale": "Password rotation limits credential lifetime but leaves excessive domain-wide privileges intact."
       },
       {
         "id": "B",
-        "text": "Least privilege",
-        "rationale": "Restricting user or process permissions to the minimum needed for assigned tasks eliminates excess rights."
+        "text": "Scope permissions strictly to package publishing",
+        "rationale": "Least privilege restricts user or process privileges to the minimum necessary to accomplish assigned tasks."
       },
       {
         "id": "C",
-        "text": "Dual control",
-        "rationale": "Requiring two operators to co-authorize an action governs approval rather than scoping service permissions."
+        "text": "Move the account into a different organizational unit",
+        "rationale": "Changing the organizational unit alone does not reduce the account's domain administrator permissions."
       },
       {
         "id": "D",
-        "text": "Job rotation",
-        "rationale": "Periodically moving staff across roles detects misconduct rather than minimizing a single account's rights."
+        "text": "Enable verbose logon auditing on domain controllers",
+        "rationale": "Logging records activity after the fact rather than reducing excessive privileges on the service account."
       }
     ],
     "key": [
@@ -10450,6 +10445,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "Application",
+      "Service",
       "Reviews",
       "Domain"
     ]

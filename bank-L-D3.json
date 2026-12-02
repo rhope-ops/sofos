@@ -237,36 +237,39 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "A water treatment plant relies on programmable controllers and field actuators that directly open valves and monitor pressure in real time. Which technology category encompasses these devices?",
+    "stem": "What distinguishes industrial control environments in a water treatment plant from standard enterprise office servers?",
     "enemies": [],
     "ref_label": "NIST SP 800-82 Rev. 3 Guide to Operational Technology (OT) Security — Executive Summary",
     "answers": [
       {
         "id": "A",
-        "text": "Information technology",
-        "rationale": "Traditional enterprise computing systems process business data rather than directly controlling physical valves and field actuators."
+        "text": "Browser-based billing portals for customers",
+        "rationale": "Billing portals are enterprise workloads rather than physical plant control systems."
       },
       {
         "id": "B",
-        "text": "Cloud infrastructure",
-        "rationale": "Hosted virtual compute and storage platforms deliver scalable services rather than interfacing directly with physical plant equipment."
+        "text": "Virtualized email relays inside a cloud tenant",
+        "rationale": "Cloud mail relays process business communications rather than controlling physical equipment."
       },
       {
         "id": "C",
-        "text": "Serverless architecture",
-        "rationale": "Event-driven managed function execution abstracts server hardware instead of governing programmable physical-process controllers."
+        "text": "Automated directories synchronizing staff badges",
+        "rationale": "Identity directories manage personnel records rather than directly actuating physical processes."
       },
       {
         "id": "D",
-        "text": "Operational technology",
-        "rationale": "Operational technology encompasses programmable systems and devices that interact directly with the physical environment."
+        "text": "Programmable controllers interacting with physical gear",
+        "rationale": "NIST SP 800-82r3 defines OT as programmable systems and devices that interact with the physical environment."
       }
     ],
     "key": [
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Servers"
+    ]
   },
   {
     "id": "L30007",
@@ -2847,7 +2850,7 @@
     "format": "single",
     "level": 1,
     "setting": "neutral",
-    "stem": "Which access-control principle restricts the rights of accounts and their processes to the minimum necessary to complete assigned tasks?",
+    "stem": "Under the restricted-privilege principle, how should access privileges for users and processes be scoped?",
     "enemies": [
       "L10012",
       "L30058",
@@ -2857,23 +2860,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Implicit trust",
-        "rationale": "Implicit trust grants access automatically based on location rather than limiting rights to task minimums."
+        "text": "Implicitly by network subnet",
+        "rationale": "Implicit trust grants access by network location rather than scoping privileges to task requirements."
       },
       {
         "id": "B",
-        "text": "Defense in depth",
-        "rationale": "Defense in depth layers multiple safeguards rather than defining minimum task-based account rights."
+        "text": "Layered across every security tier",
+        "rationale": "Defense in depth layers safeguards rather than defining how individual account privileges are scoped."
       },
       {
         "id": "C",
-        "text": "Mandatory rotation",
-        "rationale": "Mandatory rotation moves personnel across duties periodically rather than scoping account rights to task minimums."
+        "text": "Rotated across personnel each quarter",
+        "rationale": "Job rotation moves personnel across duties rather than limiting a process's active permissions."
       },
       {
         "id": "D",
-        "text": "Least privilege",
-        "rationale": "CNSSI 4009 defines this principle as restricting access privileges of users or processes to the minimum necessary for assigned tasks."
+        "text": "Minimum necessary for assigned tasks",
+        "rationale": "CNSSI 4009 defines least privilege as restricting user and process access to the minimum necessary to accomplish assigned tasks."
       }
     ],
     "key": [
@@ -5375,7 +5378,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "A merchant handling credit card transactions must follow a technical and operational baseline created specifically for payment account protection. Which standard applies?",
+    "stem": "What does the card-industry security standard establish for merchants handling customer transactions?",
     "enemies": [
       "L30111",
       "L55022"
@@ -5384,33 +5387,30 @@
     "answers": [
       {
         "id": "A",
-        "text": "PCI DSS",
-        "rationale": "This standard sets the baseline of technical and operational controls to protect payment account records."
+        "text": "Technical and operational rules for account data",
+        "rationale": "PCI DSS provides a baseline of technical and operational requirements designed to protect payment account data."
       },
       {
         "id": "B",
-        "text": "FERPA Rule",
-        "rationale": "That federal law governs student education files rather than merchant card transactions."
+        "text": "Federal rules for electronic health records",
+        "rationale": "Electronic health records are governed by HIPAA rather than card-industry standards."
       },
       {
         "id": "C",
-        "text": "COPPA Rule",
-        "rationale": "That federal rule protects children's online privacy rather than credit card processing."
+        "text": "Mandatory breach notice timelines for US utilities",
+        "rationale": "Utility cyber reporting is governed by sector regulations rather than card-industry standards."
       },
       {
         "id": "D",
-        "text": "HIPAA Rule",
-        "rationale": "That federal rule safeguards electronic health records rather than merchant payment accounts."
+        "text": "Consumer opt-out rights for California residents",
+        "rationale": "California consumer privacy rights are established by CCPA/CPRA rather than card-industry rules."
       }
     ],
     "key": [
       "A"
     ],
     "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Operational"
-    ]
+    "logit": null
   },
   {
     "id": "L30118",

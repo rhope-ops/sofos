@@ -520,35 +520,35 @@
     "term_id": "T5.1-014",
     "point": "T5.1-014.app",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
-    "stem": "A regional logistics carrier is rolling out a bring-your-own-device mobility program for delivery supervisors who need access to dispatch mail and route tools on their own phones. Leadership must safeguard business records without intruding on private usage. From the deployment comparison shown, which profile meets both objectives?",
+    "stem": "A regional logistics carrier is rolling out a bring-your-own-device mobility program for delivery supervisors who need access to dispatch mail and route tools on their own phones. Leadership must safeguard business records without intruding on private usage. From the deployment comparison shown, which tier meets both objectives?",
     "enemies": [
       "L51022"
     ],
     "exhibit": {
       "kind": "dashboard",
-      "alt": "BYOD Mobility Profile Comparison dashboard: Profile 1 (Staff-owned) uses Full MDM agent with Device-wide wipe; Profile 2 (Staff-owned) uses MAM app container with Work apps only; Profile 3 (Corp-owned) uses COPE dual profile with Work partition only; Profile 4 (Staff-owned) uses Unmanaged browser with No app protection.",
+      "alt": "BYOD Mobility Tier Comparison dashboard: Tier 1 (Staff-owned) uses Full MDM agent with Device-wide wipe; Tier 2 (Staff-owned) uses MAM app container with Work apps only; Tier 3 (Corp-owned) uses COPE dual profile with Work partition only; Tier 4 (Staff-owned) uses Unmanaged browser with No app protection.",
       "scene": {
-        "title": "BYOD Mobility Profile Comparison",
+        "title": "BYOD Mobility Tier Comparison",
         "metrics": [
           {
-            "label": "Profile 1 (Staff-owned)",
+            "label": "Tier 1 (Staff-owned)",
             "value": "Full MDM agent",
             "detail": "Privacy: Device-wide wipe"
           },
           {
-            "label": "Profile 2 (Staff-owned)",
+            "label": "Tier 2 (Staff-owned)",
             "value": "MAM app container",
             "detail": "Privacy: Work apps only"
           },
           {
-            "label": "Profile 3 (Corp-owned)",
+            "label": "Tier 3 (Corp-owned)",
             "value": "COPE dual profile",
             "detail": "Privacy: Work partition only"
           },
           {
-            "label": "Profile 4 (Staff-owned)",
+            "label": "Tier 4 (Staff-owned)",
             "value": "Unmanaged browser",
             "detail": "Privacy: No app protection"
           }
@@ -559,23 +559,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Profile 1",
-        "rationale": "Profile 1 enrolls staff-owned handsets in full MDM with device-wide wipe authority, which introduces user privacy concerns on personal devices."
+        "text": "Tier 1",
+        "rationale": "Tier 1 enrolls staff-owned handsets in full MDM with device-wide wipe authority, which introduces user privacy concerns on personal devices."
       },
       {
         "id": "B",
-        "text": "Profile 2",
-        "rationale": "Profile 2 applies MAM app-container controls on staff-owned devices, protecting corporate apps while addressing user privacy concerns per NIST SP 800-124 Revision 2."
+        "text": "Tier 2",
+        "rationale": "Tier 2 applies MAM app-container controls on staff-owned devices, protecting corporate apps while addressing user privacy concerns per NIST SP 800-124 Revision 2."
       },
       {
         "id": "C",
-        "text": "Profile 3",
-        "rationale": "Profile 3 relies on company-owned COPE hardware instead of supporting a bring-your-own-device program on personal handsets."
+        "text": "Tier 3",
+        "rationale": "Tier 3 relies on company-owned COPE hardware instead of supporting a bring-your-own-device program on personal handsets."
       },
       {
         "id": "D",
-        "text": "Profile 4",
-        "rationale": "Profile 4 leaves access to an unmanaged browser and fails to protect corporate data in installed business apps."
+        "text": "Tier 4",
+        "rationale": "Tier 4 leaves access to an unmanaged browser and fails to protect corporate data in installed business apps."
       }
     ],
     "key": [
