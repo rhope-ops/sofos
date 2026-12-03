@@ -45,7 +45,6 @@ function buildPillFieldset(legendText, options, activeId, attrKey, onSelect) {
     const btn = el('button', isActive ? 'sofos-pill active' : 'sofos-pill', opt.label);
     btn.type = 'button';
     btn.dataset[attrKey] = opt.id;
-    btn.dataset.tone = 'scholar';
     btn.setAttribute('aria-pressed', String(isActive));
     btn.addEventListener('click', () => {
       sync(opt.id);
@@ -58,6 +57,21 @@ function buildPillFieldset(legendText, options, activeId, attrKey, onSelect) {
   return { fieldset: fs, sync };
 }
 
+// Build the debounced glossary search label and input element.
+function buildGlossarySearchField(initialValue, onInput) {
+  const searchField = el('label', 'field', 'Search');
+  const input = document.createElement('input');
+  input.type = 'search';
+  input.className = 'sofos-input';
+  input.placeholder = 'Search terms, acronyms, or objectives...';
+  input.value = initialValue;
+  input.autocomplete = 'off';
+  input.setAttribute('aria-label', 'Search glossary');
+  input.addEventListener('input', () => onInput(input.value));
+  searchField.appendChild(input);
+  return { searchField, input };
+}
+
 /**
  * Render the glossary search input, domain filter pills, and category filter pills inside an ICF .panel.
  * @param {object} initialState Current filter state { query, domain, category }.
@@ -67,69 +81,35 @@ function buildPillFieldset(legendText, options, activeId, attrKey, onSelect) {
  */
 export function buildGlossaryToolbar(initialState, onFilterChange, opts = {}) {
   const debounceMs = Number.isFinite(Number(opts.debounceMs)) ? Math.max(0, Number(opts.debounceMs)) : 150;
-  const current = {
-    query: initialState.query || '',
-    domain: initialState.domain || 'all',
-    category: initialState.category || 'all',
-  };
+  const current = { query: initialState.query || '', domain: initialState.domain || 'all', category: initialState.category || 'all' };
   const bar = el('div', 'panel gloss-tools sofos-glossary-toolbar');
+  bar.dataset.tone = 'scholar';
   let debounceTimer = null;
 
   // Cancel any pending debounced search update and emit the latest filter state.
   function emitNow() {
-    if (debounceTimer !== null) {
-      clearTimeout(debounceTimer);
-      debounceTimer = null;
-    }
+    if (debounceTimer !== null) { clearTimeout(debounceTimer); debounceTimer = null; }
     onFilterChange({ ...current });
   }
 
-  const searchField = el('label', 'field', 'Search');
-  const input = document.createElement('input');
-  input.type = 'search';
-  input.className = 'sofos-input';
-  input.placeholder = 'Search terms, acronyms, or objectives...';
-  input.value = current.query;
-  input.autocomplete = 'off';
-  input.setAttribute('aria-label', 'Search glossary');
-  input.addEventListener('input', () => {
-    current.query = input.value;
+  const { searchField, input } = buildGlossarySearchField(current.query, (val) => {
+    current.query = val;
     if (debounceTimer !== null) clearTimeout(debounceTimer);
     if (debounceMs === 0) onFilterChange({ ...current });
     else debounceTimer = setTimeout(() => { debounceTimer = null; onFilterChange({ ...current }); }, debounceMs);
   });
-  searchField.appendChild(input);
   bar.appendChild(searchField);
 
-  const domGroup = buildPillFieldset('Filter by domain', FILTER_OPTIONS, current.domain, 'domain', (id) => {
-    current.domain = id;
-    emitNow();
-  });
-  const catGroup = buildPillFieldset('Filter by category', CATEGORY_OPTIONS, current.category, 'category', (id) => {
-    current.category = id;
-    emitNow();
-  });
+  const domGroup = buildPillFieldset('Filter by domain', FILTER_OPTIONS, current.domain, 'domain', (id) => { current.domain = id; emitNow(); });
+  const catGroup = buildPillFieldset('Filter by category', CATEGORY_OPTIONS, current.category, 'category', (id) => { current.category = id; emitNow(); });
   bar.append(domGroup.fieldset, catGroup.fieldset);
 
   bar.syncFilterState = (next = {}) => {
-    if (debounceTimer !== null) {
-      clearTimeout(debounceTimer);
-      debounceTimer = null;
-    }
-    if (typeof next.query === 'string') {
-      current.query = next.query;
-      input.value = next.query;
-    }
-    if (typeof next.domain === 'string') {
-      current.domain = next.domain;
-      domGroup.sync(next.domain);
-    }
-    if (typeof next.category === 'string') {
-      current.category = next.category;
-      catGroup.sync(next.category);
-    }
+    if (debounceTimer !== null) { clearTimeout(debounceTimer); debounceTimer = null; }
+    if (typeof next.query === 'string') { current.query = next.query; input.value = next.query; }
+    if (typeof next.domain === 'string') { current.domain = next.domain; domGroup.sync(next.domain); }
+    if (typeof next.category === 'string') { current.category = next.category; catGroup.sync(next.category); }
   };
-
   return bar;
 }
 
@@ -149,7 +129,7 @@ export function buildGlossaryEntryCard(entry, callbacks = {}) {
   const heading = entry.acronym && entry.acronym !== entry.term
     ? `${entry.acronym} — ${entry.term}`
     : entry.term;
-  head.appendChild(el('h3', 'sofos-h3', heading));
+  head.appendChild(el('h2', 'sofos-h3', heading));
 
   const badgeText = entry.domain ? `D${entry.domain}${entry.objective ? ` · ${entry.objective}` : ''}` : 'Standalone Acronym';
   const badge = el('span', 'tag sofos-badge', badgeText);

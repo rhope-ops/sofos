@@ -7,7 +7,7 @@ import { setState, state, subscribe } from './app-state.mjs';
 import { loadLastResult } from './storage.mjs';
 
 const LIVE_EXAM_SCREENS = new Set(['exam', 'adaptive']);
-const NON_FLIP_SCREENS = new Set(['quiz', 'exam', 'adaptive', 'welcome', 'tutorial']);
+const NON_FLIP_SCREENS = new Set(['quiz', 'quiz-setup', 'exam', 'adaptive', 'welcome', 'tutorial']);
 const FLIP_LABELS = Object.freeze({
   home: 'Stats',
   mode: 'Mode',
@@ -103,9 +103,9 @@ const quizOpen = () => Boolean(
   && (state.session.items?.length || state.session.itemIds?.length),
 );
 
-/** The screen the Study link opens, as the reference studyTarget: the last study screen if it can open, else the open
- * quiz, else the glossary (always available, so the Study link never greys out). */
+/** The screen the Study link opens: return to an open quiz if on Glossary or lastStudy was quiz, else glossary. */
 export function studyTarget() {
+  if (state.screen === 'glossary' && quizOpen()) return 'quiz';
   if (state.lastStudy === 'quiz' && quizOpen()) return 'quiz';
   if (state.lastStudy === 'glossary') return 'glossary';
   return quizOpen() ? 'quiz' : 'glossary';
@@ -177,6 +177,11 @@ function syncHeaderIndicators(screen) {
     const open = available[target] ?? true;
     btn.setAttribute('aria-disabled', String(!open));
     btn.title = '';
+  }
+  const settingsBtn = doc.getElementById?.('settings-btn');
+  if (settingsBtn) {
+    if (screen === 'settings') settingsBtn.setAttribute('aria-current', 'page');
+    else settingsBtn.removeAttribute('aria-current');
   }
   syncContextLink(screen, doc);
 }
@@ -361,7 +366,30 @@ function installMobileHeaderAutoHide(doc, win, bind) {
   measureHeaderRows(doc);
 }
 
-/** Wire header navigation links, settings drawer toggle, mobile auto-hide header, and hash/popstate routing. */
+// Wire direct header Settings button and fallback dropdown toggle if present.
+function bindSettingsControls(doc, bind) {
+  const toggle = doc.getElementById?.('tools-toggle');
+  const panel = doc.getElementById?.('tools-panel');
+  // Collapse the fallback settings drawer when present.
+  const closeMenu = () => {
+    if (panel) panel.hidden = true;
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  };
+  bind(doc.getElementById?.('settings-btn'), 'click', () => {
+    if (!LIVE_EXAM_SCREENS.has(state.screen) && state.screen !== 'settings') navigate('settings');
+  });
+  bind(toggle, 'click', () => {
+    if (!panel) return;
+    const nextOpen = panel.hidden;
+    panel.hidden = !nextOpen;
+    toggle.setAttribute('aria-expanded', String(nextOpen));
+    if (nextOpen) navOnly(false, doc);
+  });
+  bind(doc.getElementById?.('menu-settings'), 'click', () => { closeMenu(); navigate('settings'); });
+  return closeMenu;
+}
+
+/** Wire header navigation links, settings button, mobile auto-hide header, and hash/popstate routing. */
 export function renderChrome(root, opts = {}) {
   const doc = root || (typeof globalThis.document !== 'undefined' ? globalThis.document : null);
   if (!doc) return () => {};
@@ -372,13 +400,7 @@ export function renderChrome(root, opts = {}) {
     el.addEventListener(evt, fn, options);
     cleanups.push(() => el.removeEventListener(evt, fn, options));
   };
-  const toggle = doc.getElementById?.('tools-toggle');
-  const panel = doc.getElementById?.('tools-panel');
-  // Collapse the header settings drawer and update aria-expanded.
-  const closeMenu = () => {
-    if (panel) panel.hidden = true;
-    if (toggle) toggle.setAttribute('aria-expanded', 'false');
-  };
+  const closeMenu = bindSettingsControls(doc, bind);
   bind(doc.getElementById?.('home'), 'click', (e) => {
     e.preventDefault();
     closeMenu();
@@ -397,14 +419,6 @@ export function renderChrome(root, opts = {}) {
     const target = contextFlipTarget(state.screen);
     if (target) navigate(target.screen, target.params);
   });
-  bind(toggle, 'click', () => {
-    if (!panel) return;
-    const nextOpen = panel.hidden;
-    panel.hidden = !nextOpen;
-    toggle.setAttribute('aria-expanded', String(nextOpen));
-    if (nextOpen) navOnly(false, doc);
-  });
-  bind(doc.getElementById?.('menu-settings'), 'click', () => { closeMenu(); navigate('settings'); });
   cleanups.push(subscribe(() => syncContextLink(state.screen, doc)));
 
   if (typeof globalThis.window !== 'undefined') {

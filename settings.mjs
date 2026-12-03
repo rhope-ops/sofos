@@ -102,5 +102,12 @@ export function applyTheme(theme = 'auto') {
   if (meta) meta.content = resolved === 'dark' ? '#121C2B' : '#FFFFFF';
   const headerSw = globalThis.document.getElementById?.('settings-dark');
   if (headerSw) headerSw.checked = resolved === 'dark';
+  const themeBtn = globalThis.document.getElementById?.('theme-toggle');
+  if (themeBtn) {
+    const isDark = resolved === 'dark';
+    themeBtn.setAttribute('aria-pressed', String(isDark));
+    themeBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    themeBtn.title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+  }
   return resolved;
 }

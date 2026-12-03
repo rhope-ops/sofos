@@ -228,9 +228,9 @@ export function buildPoolSizePicker(selectedSize, onChange) {
 }
 
 const FORMAT_OPTIONS = [
-  { id: 'all', label: 'All Formats' },
-  { id: 'mc', label: 'Multiple Choice' },
-  { id: 'pbq', label: 'PBQs Only' },
+  { id: 'all', label: 'All' },
+  { id: 'mc', label: 'MC Only' },
+  { id: 'pbq', label: 'PBQs' },
 ];
 
 /**

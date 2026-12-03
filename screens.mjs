@@ -40,7 +40,7 @@ import { applyHardnessCard } from './hardness.mjs';
 import { createTelemetrySession } from './telemetry.mjs';
 import { el, arrowButton, ARROW_BACK, ARROW_NEXT, confirmDialog } from './setup-ui.mjs';
 import { loadHistory, recordRunHistory, buildHistoryTrendWidget } from './history.mjs';
-import { buildExamCountdownWidget, buildObjectiveChecklistWidget } from './checklist.mjs';
+import { buildObjectiveChecklistWidget } from './checklist.mjs';
 import { loadAllScholarGuides } from './scholar-data.mjs';
 import { findScholarGuideForItem } from './screens-review.mjs';
 
@@ -305,6 +305,7 @@ export function renderHomeScreen(container) {
   if (!history || shown.length) facts.appendChild(nextLine);
 
   const hubActions = el('div', 'block-actions sofos-hub-actions');
+  if (flaggedCount === 0) hubActions.classList.add('is-three-up');
 
   const quick10Btn = el('button', 'sofos-btn', 'Quick 10');
   quick10Btn.type = 'button';
@@ -336,15 +337,9 @@ export function renderHomeScreen(container) {
   modeBtn.addEventListener('click', () => navigate('mode'));
   hubActions.appendChild(modeBtn);
   summaryPanel.appendChild(hubActions);
-  sec.appendChild(summaryPanel);
 
-  const domBox = el('section', 'panel unit-bars');
-  domBox.dataset.tone = 'blue';
-  const domHead = el('div', 'step-head');
-  domHead.appendChild(el('span', 'num', 'SY0-801 Blueprint'));
-  domHead.appendChild(el('h2', 'sofos-h2', 'Domain Readiness Breakdown'));
-  domBox.appendChild(domHead);
-  domBox.appendChild(el('p', 'label', 'All sessions on this device · tag = exam weight · bar = coverage-weighted readiness'));
+  const domDivider = el('div', 'home-domain-block');
+  domDivider.appendChild(el('p', 'label home-domain-label', 'SY0-801 Domain Readiness · tag = exam weight'));
 
   // One bar row per domain: name, exam-weight tag, honest coverage-weighted readiness bar, score, and SR breakdown.
   const bars = el('div', 'bars');
@@ -378,18 +373,19 @@ export function renderHomeScreen(container) {
     row.append(nameWrap, tagWrap, track, scoreWrap, sr);
     bars.appendChild(row);
   }
-  domBox.appendChild(bars);
-  sec.appendChild(domBox);
+  domDivider.appendChild(bars);
+  summaryPanel.appendChild(domDivider);
+  sec.appendChild(summaryPanel);
 
-  // Mount persistent Score History trend widget (GAP-3).
+  // Section 2: Persistent Score History trend widget.
   const historyWidget = buildHistoryTrendWidget(loadHistory());
   if (historyWidget) sec.appendChild(historyWidget);
 
-  // Mount optional SY0-801 Exam Date Countdown and 27-Objective Checklist (F-15).
-  sec.appendChild(buildExamCountdownWidget({ stats, manifest: state.manifest || {} }));
+  // Section 3: Unified Study Planner (optional Exam Date Countdown + collapsed 27-Objective Checklist).
   sec.appendChild(buildObjectiveChecklistWidget({
     stats,
     manifest: state.manifest || {},
+    includeCountdown: true,
     onDrill: (obj) => launchQuickQuiz({
       domains: [obj.domain],
       objectives: [obj.code],
@@ -401,10 +397,24 @@ export function renderHomeScreen(container) {
   container.appendChild(sec);
 }
 
+// Build one full-width Mode Hub entry card with title, subtitle, and right-aligned CTA button.
+function buildModeEntryCard(entry) {
+  const panel = el('section', 'card exam-entry');
+  panel.dataset.tone = entry.tone;
+  const textWrap = el('div', 'exam-entry-text');
+  textWrap.appendChild(el('h2', '', entry.title));
+  textWrap.appendChild(el('p', 'exam-entry-sub', entry.desc));
+  const btn = arrowButton('primary', entry.cta);
+  btn.dataset.tone = entry.tone;
+  btn.addEventListener('click', () => navigate(entry.id));
+  panel.append(textWrap, btn);
+  return panel;
+}
+
 /**
- * Render the Mode selection screen matching ICF Companion's Mode Hub:
- * 3 clickable study tiles (Quiz, Flashcards, Glossary), then "Or"-separated
- * Scholar Guides, Cheat Sheets, Exam, and Adaptive Exam entry cards.
+ * Render the Mode selection screen organized into 3 clear sections:
+ * Practice (Quiz, Flashcards, SRS Drill), Reference & Guides (Glossary, Scholar Guides, Cheat Sheets),
+ * and Timed Exams (Exam, Adaptive Exam), preserving uniform entry CTAs without OR dividers.
  * @param {HTMLElement} container Root screen container.
  */
 export function renderModeScreen(container) {
@@ -413,54 +423,57 @@ export function renderModeScreen(container) {
   const sec = el('section', 'sofos-screen sofos-mode-screen');
 
   const head = el('div', 'page-head');
-  head.appendChild(el('p', 'label', 'Choose How to Study'));
-  head.appendChild(el('h1', 'sofos-h1', 'Mode'));
+  head.append(el('p', 'label', 'Choose How to Study'), el('h1', 'sofos-h1', 'Mode'));
   sec.appendChild(head);
 
-  const tiles = [
+  const practiceGroup = el('div', 'mode-group');
+  practiceGroup.appendChild(el('p', 'label mode-group-label', 'Practice'));
+  const practiceTiles = [
     { id: 'quiz-setup', key: 'quiz', title: 'Quiz', tone: 'blue', desc: 'Answer, score and retry.' },
     { id: 'cards', key: 'cards', title: 'Flashcards', tone: 'blue', desc: 'Term and definition flip cards.' },
     { id: 'drill', key: 'drill', title: 'SRS Drill', tone: 'blue', desc: 'Spaced-repetition recall with intervals.' },
-    { id: 'glossary', key: 'glossary', title: 'Glossary', tone: 'scholar', desc: 'Terms, acronyms, and plain-English definitions.' },
   ];
-  const grid = el('div', 'type-grid');
+  const grid = el('div', 'type-grid mode-practice-grid');
   grid.setAttribute('role', 'group');
-  grid.setAttribute('aria-label', 'Study type');
-  for (const t of tiles) {
+  grid.setAttribute('aria-label', 'Practice modes');
+  for (const t of practiceTiles) {
     const btn = el('button', 'card');
     btn.type = 'button';
     btn.dataset.tone = t.tone;
     btn.dataset.study = t.key;
-    btn.appendChild(el('strong', '', t.title));
-    btn.appendChild(el('span', '', t.desc));
+    btn.append(el('strong', '', t.title), el('span', '', t.desc));
     btn.addEventListener('click', () => navigate(t.id));
     grid.appendChild(btn);
   }
-  sec.appendChild(grid);
+  practiceGroup.appendChild(grid);
 
-  const entries = [
-    { id: 'scholar', title: 'Scholar Guides', tone: 'scholar', desc: 'Go in-depth on core concepts.', cta: 'Open Scholar Guides' },
-    { id: 'cheatsheets', title: 'Cheat Sheets', tone: 'scholar', desc: 'Memorize the small stuff.', cta: 'Open Cheat Sheets' },
-    { id: 'exam-setup', title: 'Exam', tone: 'violet', desc: 'Prove your mastery of the material.', cta: 'Take Exam' },
-    { id: 'adaptive-setup', title: 'Adaptive Exam', tone: 'gold', desc: 'For the ultimate challenge.', cta: 'Take Adaptive Exam' },
-  ];
-  for (const entry of entries) {
-    const divider = el('div', 'exam-divider');
-    divider.setAttribute('aria-hidden', 'true');
-    divider.appendChild(el('span', '', 'Or'));
-    sec.appendChild(divider);
-    const panel = el('section', 'card exam-entry');
-    panel.dataset.tone = entry.tone;
-    const textWrap = el('div', 'exam-entry-text');
-    textWrap.appendChild(el('h2', '', entry.title));
-    textWrap.appendChild(el('p', 'exam-entry-sub', entry.desc));
-    const btn = arrowButton('primary', entry.cta);
-    btn.dataset.tone = entry.tone;
-    btn.addEventListener('click', () => navigate(entry.id));
-    panel.append(textWrap, btn);
-    sec.appendChild(panel);
-  }
+  const refGroup = el('div', 'mode-group');
+  refGroup.appendChild(el('p', 'label mode-group-label', 'Reference & Guides'));
+  const glossCard = el('button', 'card mode-ref-tile');
+  glossCard.type = 'button';
+  glossCard.dataset.tone = 'scholar';
+  glossCard.dataset.study = 'glossary';
+  const glossText = el('span', 'exam-entry-text');
+  glossText.append(el('strong', '', 'Glossary'), el('span', 'exam-entry-sub', 'Terms, acronyms, and plain-English definitions.'));
+  const glossCue = el('span', 'mode-ref-cta');
+  glossCue.setAttribute('aria-hidden', 'true');
+  glossCue.innerHTML = `<span class="lbl">Open Glossary${ARROW_NEXT}</span>`;
+  glossCard.append(glossText, glossCue);
+  glossCard.addEventListener('click', () => navigate('glossary'));
+  refGroup.append(
+    glossCard,
+    buildModeEntryCard({ id: 'scholar', title: 'Scholar Guides', tone: 'scholar', desc: 'Go in-depth on core concepts.', cta: 'Open Scholar Guides' }),
+    buildModeEntryCard({ id: 'cheatsheets', title: 'Cheat Sheets', tone: 'scholar', desc: 'Memorize the small stuff.', cta: 'Open Cheat Sheets' }),
+  );
 
+  const examGroup = el('div', 'mode-group');
+  examGroup.append(
+    el('p', 'label mode-group-label', 'Timed Assessments'),
+    buildModeEntryCard({ id: 'exam-setup', title: 'Exam', tone: 'violet', desc: 'Prove your mastery of the material.', cta: 'Take Exam' }),
+    buildModeEntryCard({ id: 'adaptive-setup', title: 'Adaptive Exam', tone: 'gold', desc: 'For the ultimate challenge.', cta: 'Take Adaptive Exam' }),
+  );
+
+  sec.append(practiceGroup, refGroup, examGroup);
   container.appendChild(sec);
 }
 
@@ -1208,6 +1221,7 @@ function buildQuizControls(session, item, answered, studyMode, callbacks) {
   const revealBtn = el('button', 'small sofos-btn', 'Show Answer');
   revealBtn.type = 'button';
   revealBtn.disabled = answered;
+  revealBtn.hidden = answered;
   revealBtn.addEventListener('click', callbacks.onReveal);
   toolRow.appendChild(revealBtn);
 
@@ -1674,7 +1688,7 @@ export function renderResultsScreen(container) {
   }
 
   if (hasMissedItems) {
-    const missedActions = el('div', 'actions');
+    const missedActions = el('div', 'navrow actions');
     const reviewBtn = el('button', 'primary sofos-btn sofos-btn-primary', `Review missed questions (${missedCount})`);
     reviewBtn.type = 'button';
     reviewBtn.addEventListener('click', () => navigate('missed-review'));
@@ -1686,7 +1700,7 @@ export function renderResultsScreen(container) {
   }
 
   const actions = el('div', 'navrow actions');
-  const homeBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Return Home');
+  const homeBtn = el('button', hasMissedItems ? 'sofos-btn' : 'primary sofos-btn sofos-btn-primary', 'Return Home');
   homeBtn.type = 'button';
   homeBtn.addEventListener('click', () => navigate('home'));
   const againBtn = el('button', 'sofos-btn', 'New Quiz');
@@ -1697,9 +1711,69 @@ export function renderResultsScreen(container) {
   container.appendChild(sec);
 }
 
+// Build a unified Settings switch row (pill toggle) with consistent styling and zero dropdown hairline leak.
+function buildSettingsSwitchRow(id, labelText, checked, onChange, extraClass = '') {
+  const row = document.createElement('label');
+  row.className = `settings-switch-row ${extraClass}`.trim();
+  row.htmlFor = id;
+  const textSpan = el('span', 'settings-switch-label', labelText);
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.id = id;
+  input.className = 'sw-input';
+  input.setAttribute('role', 'switch');
+  input.checked = Boolean(checked);
+  input.addEventListener('change', () => onChange(input.checked));
+  const track = el('span', 'track-sw');
+  track.setAttribute('aria-hidden', 'true');
+  track.appendChild(el('span', 'knob'));
+  row.append(textSpan, input, track);
+  return row;
+}
+
+// Build the Profile & Guide panel (editable device-local Nickname + Replay Onboarding Tour).
+function buildSettingsProfilePanel(settings) {
+  const profilePanel = el('section', 'panel');
+  profilePanel.dataset.tone = 'blue';
+  profilePanel.appendChild(el('h2', '', 'Profile & Guide'));
+  const nickRow = el('div', 'settings-nick-row');
+  const nickField = el('label', 'field', 'Nickname (stored on this device only)');
+  nickField.htmlFor = 'settings-nickname';
+  const nickInput = document.createElement('input');
+  nickInput.type = 'text';
+  nickInput.id = 'settings-nickname';
+  nickInput.maxLength = 40;
+  nickInput.placeholder = 'Optional display name';
+  nickInput.value = settings.nickname || '';
+  nickField.appendChild(nickInput);
+  const nickStatus = el('span', 'muted settings-save-status', '');
+  nickStatus.setAttribute('role', 'status');
+  const saveNickBtn = el('button', 'small sofos-btn', 'Save');
+  saveNickBtn.type = 'button';
+  // Persist the trimmed nickname locally and update app state.
+  const commitNickname = () => {
+    const trimmed = nickInput.value.trim().slice(0, 40);
+    nickInput.value = trimmed;
+    const updated = saveSettings({ nickname: trimmed });
+    setState({ settings: updated, nickname: trimmed });
+    nickStatus.textContent = 'Saved';
+  };
+  saveNickBtn.addEventListener('click', commitNickname);
+  nickInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); commitNickname(); } });
+  nickRow.append(nickField, saveNickBtn);
+  const tourRow = el('div', 'settings-action-row');
+  const tourBtn = el('button', 'small sofos-btn', 'Replay Onboarding Tour');
+  tourBtn.type = 'button';
+  tourBtn.id = 'settings-replay-tour';
+  tourBtn.addEventListener('click', () => navigate('tutorial'));
+  tourRow.append(tourBtn, nickStatus);
+  profilePanel.append(nickRow, tourRow);
+  return profilePanel;
+}
+
 /**
- * Render the Settings screen (Display & Study: Pin question;
- * Privacy & Telemetry) in clean panels.
+ * Render the Settings screen (Profile & Guide, Display & Study, Privacy & Telemetry)
+ * with unified switch rows, editable Nickname, and Replay Tour control.
  * @param {HTMLElement} container Root screen container.
  */
 export function renderSettingsScreen(container) {
@@ -1709,47 +1783,47 @@ export function renderSettingsScreen(container) {
   const sec = el('section', 'sofos-screen sofos-settings-screen');
 
   const head = el('div', 'page-head');
-  head.appendChild(el('p', 'label', 'Device Preferences'));
-  head.appendChild(el('h1', 'sofos-h1', 'Settings'));
-  sec.appendChild(head);
+  head.append(el('p', 'label', 'Device Preferences'), el('h1', 'sofos-h1', 'Settings'));
+  sec.append(head, buildSettingsProfilePanel(settings));
 
   const displayPanel = el('section', 'panel');
   displayPanel.dataset.tone = 'blue';
-  displayPanel.appendChild(el('h2', '', 'Display & Study'));
-
-  const pinToggle = document.createElement('label');
-  pinToggle.className = 'menu-toggle settings-pin-toggle';
-  pinToggle.htmlFor = 'settings-pin-question';
-  pinToggle.innerHTML = '<span>Pin question while scrolling</span><input type="checkbox" id="settings-pin-question" role="switch" class="sw-input"><span class="track-sw" aria-hidden="true"><span class="knob"></span></span>';
-  const pinInput = pinToggle.querySelector('#settings-pin-question');
-  pinInput.checked = Boolean(settings.pinQuestion);
-  pinInput.addEventListener('change', () => {
-    const updated = saveSettings({ pinQuestion: pinInput.checked });
-    applyPinQuestion(updated.pinQuestion);
-    setState({ settings: updated });
-  });
-  displayPanel.appendChild(pinToggle);
+  displayPanel.append(
+    el('h2', '', 'Display & Study'),
+    buildSettingsSwitchRow(
+      'settings-pin-question',
+      'Pin question while scrolling',
+      settings.pinQuestion,
+      (on) => {
+        const updated = saveSettings({ pinQuestion: on });
+        applyPinQuestion(updated.pinQuestion);
+        setState({ settings: updated });
+      },
+      'settings-pin-toggle',
+    ),
+  );
   sec.appendChild(displayPanel);
 
   const privacyPanel = el('section', 'panel');
   privacyPanel.dataset.tone = 'scholar';
-  privacyPanel.appendChild(el('h2', '', 'Privacy & Telemetry'));
-  const telLabel = el('label', 'card row sofos-toggle-row');
-  const telCb = document.createElement('input');
-  telCb.type = 'checkbox';
-  telCb.checked = settings.telemetryOptIn !== false;
-  telCb.addEventListener('change', () => {
-    const updated = saveSettings({ telemetryOptIn: telCb.checked });
-    setState({ settings: updated });
-  });
-  telLabel.append(telCb, el('span', '', 'Share anonymous aggregate question outcomes'));
-  const telNote = el(
-    'p',
-    'muted',
-    'When enabled, Sofos sends anonymous first-try item counters (item ID, mode, score, option or part mask, coarse time bucket, and UTC day) at session end. Zero personal data, cookies, user IDs, or IP logs.'
+  privacyPanel.append(
+    el('h2', '', 'Privacy & Telemetry'),
+    buildSettingsSwitchRow(
+      'settings-telemetry',
+      'Share anonymous aggregate question outcomes',
+      settings.telemetryOptIn !== false,
+      (on) => {
+        const updated = saveSettings({ telemetryOptIn: on });
+        setState({ settings: updated });
+      },
+      'sofos-toggle-row',
+    ),
+    el(
+      'p',
+      'muted',
+      'When enabled, Sofos sends anonymous first-try item counters (item ID, mode, score, option or part mask, coarse time bucket, and UTC day) at session end. Zero personal data, cookies, user IDs, or IP logs.',
+    ),
   );
-  privacyPanel.append(telLabel, telNote);
   sec.appendChild(privacyPanel);
-
   container.appendChild(sec);
 }

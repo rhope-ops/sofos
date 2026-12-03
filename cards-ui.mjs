@@ -176,6 +176,7 @@ function buildSimpleStageControls(handlers) {
 // Render the minimal Term & Definition flip-card stage for a glossary deck.
 function renderSimpleCardStage(container, deck, onBack) {
   const wrap = el('section', 'sofos-screen sofos-cards-stage');
+  wrap.appendChild(el('h1', 'sr-only', `${deck.title} Flashcards`));
   const st = { wrap, cards: deck.cards.slice(), index: 0, flipped: false, swapSides: false, completed: false };
 
   const topBar = el('div', 'study-top');
@@ -242,10 +243,11 @@ export async function renderCardsScreen(container, ctx = {}) {
   const glossary = await loadGlossary();
   const decks = deriveDecks(glossary);
 
-  // Show the deck picker with links to Glossary and SRS Drill.
+  // Show the deck picker with links to Glossary and SRS Drill inside the screen section.
   function showPicker() {
     container.innerHTML = '';
     renderDeckPicker(container, decks, openDeck);
+    const pickerSec = container.querySelector('.sofos-cards-picker') || container;
     const foot = el('div', 'actions sofos-action-row');
     const glossBtn = el('button', 'small sofos-btn', 'Open Full Glossary');
     glossBtn.type = 'button';
@@ -254,7 +256,7 @@ export async function renderCardsScreen(container, ctx = {}) {
     drillBtn.type = 'button';
     drillBtn.addEventListener('click', () => navigate('drill'));
     foot.append(glossBtn, drillBtn);
-    container.appendChild(foot);
+    pickerSec.appendChild(foot);
     globalThis.scrollTo?.(0, 0);
   }
 
