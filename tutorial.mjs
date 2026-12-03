@@ -57,7 +57,7 @@ export const TUTORIAL_CARDS = [
     title: 'Flashcards',
     demo: 'flashcards',
     tone: 'blue',
-    summary: 'Flashcards build spaced-repetition decks from SY0-801 terms, acronyms, ports, and questions you save during quizzes.',
+    summary: 'Flashcards give simple term and definition flip cards from the glossary, while SRS Drill adds spaced-repetition intervals and saved quiz questions.',
     steps: [
       'Select the <strong>Zero Trust</strong> card to show the definition.',
     ],
