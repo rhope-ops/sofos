@@ -5,7 +5,7 @@
  * scored strictly in memory per R30 with zero stats/telemetry recording).
  */
 
-import { el } from './setup-ui.mjs';
+import { el, arrowButton } from './setup-ui.mjs';
 import { SCHOLAR_SECTIONS, scoreGuidedQuestion } from './scholar.mjs';
 import { renderPictureSvg } from './pictures.mjs';
 import { renderExhibit } from './exhibit.mjs';
@@ -438,21 +438,19 @@ function buildGuidedQuestionCard(item, index, onAnswered) {
 
 // Build the top header action bar (optional Return button, All Guides button, domain badge, Read toggle).
 function buildScholarHeaderBar(guide, callbacks) {
-  const top = el('div', 'sofos-row-between');
-  const leftGroup = el('div', 'actions sofos-action-row scholar-back-row');
+  const top = el('div', 'subscreen-bar');
+  const leftGroup = el('div', 'subscreen-bar-left');
   if (typeof callbacks.onReturn === 'function') {
-    const retBtn = el('button', 'sofos-btn small', 'Return');
-    retBtn.type = 'button';
+    const retBtn = arrowButton('sofos-btn small subscreen-return', 'Return', 'back');
     retBtn.addEventListener('click', () => callbacks.onReturn());
     leftGroup.appendChild(retBtn);
   }
-  const backBtn = el('button', 'sofos-btn small', 'All Guides');
-  backBtn.type = 'button';
+  const backBtn = arrowButton('sofos-btn small subscreen-back', 'All Guides', 'back');
   backBtn.addEventListener('click', () => callbacks.onBack?.());
   leftGroup.appendChild(backBtn);
   top.appendChild(leftGroup);
 
-  const metaGroup = el('div', 'sofos-meta-row');
+  const metaGroup = el('div', 'subscreen-bar-right sofos-meta-row');
   metaGroup.appendChild(el('span', 'sofos-badge', `Domain ${guide.domain} · ${guide.objective || 'SY0-801'}`));
   let readBtn = null;
   if (typeof callbacks.onToggleRead === 'function') {

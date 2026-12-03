@@ -16,6 +16,7 @@ import { createQuizSession } from './session.mjs';
 import {
   el,
   arrowButton,
+  buildSubScreenBar,
   buildDomainPicker,
   buildObjectivePicker,
   buildLevelControls,
@@ -139,10 +140,10 @@ export function renderQuizSetupScreen(container, ctx = {}) {
   };
 
   const sec = el('section', 'sofos-screen sofos-setup-screen');
+  sec.appendChild(buildSubScreenBar('Practice', () => navigate('practice')));
 
   const head = el('div', 'page-head');
-  head.appendChild(el('p', 'label', 'Standard Bank · Instant Feedback'));
-  head.appendChild(el('h1', 'sofos-h1', 'Quiz'));
+  head.append(el('p', 'label', 'Standard Bank · Instant Feedback'), el('h1', 'sofos-h1', 'Quiz'));
   sec.appendChild(head);
 
   const matchLine = el('p', 'label sofos-match-count', '');
@@ -195,8 +196,8 @@ export function renderQuizSetupScreen(container, ctx = {}) {
   sec.append(poolPanel, buildSetupFilterPanel(config, refreshMatchCount));
 
   const actions = el('div', 'navrow actions sofos-action-row');
-  const backBtn = arrowButton('sofos-btn', 'Mode', 'back');
-  backBtn.addEventListener('click', () => navigate('mode'));
+  const backBtn = arrowButton('sofos-btn', 'Practice', 'back');
+  backBtn.addEventListener('click', () => navigate('practice'));
 
   startBtn.addEventListener('click', async () => {
     errMsg.textContent = '';

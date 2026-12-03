@@ -106,15 +106,22 @@ function triggerPrintAllTabs(doc, section, allPrintHost) {
   win?.print?.();
 }
 
-// Build header bar with Print Cheat Sheet and Print All Tabs controls.
-function buildCheatSheetHeader(doc, ctx, section, allPrintHost) {
-  const header = mk(doc, 'div', 'sofos-row-between cheatsheet-header');
-  const pageHead = mk(doc, 'div', 'page-head');
-  pageHead.appendChild(mk(doc, 'p', 'label', 'SY0-801 Quick Reference'));
-  pageHead.appendChild(mk(doc, 'h1', 'sofos-h1', 'Cheat Sheets'));
-  header.appendChild(pageHead);
+const CS_ARROW_BACK = '<svg class="ico" width="14" height="14" viewBox="1 1 14 14" aria-hidden="true" focusable="false"><path d="M14.5 8H2M7.5 2.5 2 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  const actions = mk(doc, 'div', 'actions sofos-action-row cheatsheet-actions');
+// Build uniform top breadcrumb bar (← Back to Learn) with Print Sheet / Print All Tabs actions.
+function buildCheatSheetTopBar(doc, ctx, section, allPrintHost) {
+  const bar = mk(doc, 'div', 'subscreen-bar');
+  const left = mk(doc, 'div', 'subscreen-bar-left');
+  const backBtn = mk(doc, 'button', 'small sofos-btn subscreen-back');
+  backBtn.type = 'button';
+  const lbl = mk(doc, 'span', 'lbl');
+  lbl.innerHTML = `${CS_ARROW_BACK}Back to Learn`;
+  backBtn.appendChild(lbl);
+  backBtn.addEventListener('click', () => { ctx?.navigate?.('learn'); });
+  left.appendChild(backBtn);
+  bar.appendChild(left);
+
+  const actions = mk(doc, 'div', 'subscreen-bar-right actions sofos-action-row cheatsheet-actions');
   const printBtn = mk(doc, 'button', 'small sofos-btn cheatsheet-print-btn', 'Print Sheet');
   printBtn.type = 'button';
   printBtn.setAttribute('data-tone', 'scholar');
@@ -126,8 +133,16 @@ function buildCheatSheetHeader(doc, ctx, section, allPrintHost) {
   printAllBtn.type = 'button';
   printAllBtn.addEventListener('click', () => triggerPrintAllTabs(doc, section, allPrintHost));
   actions.append(printBtn, printAllBtn);
-  header.appendChild(actions);
-  return header;
+  bar.appendChild(actions);
+  return bar;
+}
+
+// Build Cheat Sheets page head block.
+function buildCheatSheetHeader(doc) {
+  const pageHead = mk(doc, 'div', 'page-head');
+  pageHead.appendChild(mk(doc, 'p', 'label', 'SY0-801 Quick Reference'));
+  pageHead.appendChild(mk(doc, 'h1', 'sofos-h1', 'Cheat Sheets'));
+  return pageHead;
 }
 
 // Build accessible tablist bar with arrow-key navigation across all 6 cheat-sheet tabs.
@@ -195,7 +210,10 @@ export function renderCheatSheetsScreen(main, ctx = {}) {
   const section = mk(doc, 'section', 'sofos-screen sofos-cheatsheets-screen');
   const allPrintHost = mk(doc, 'div', 'cheatsheet-all-print');
   allPrintHost.hidden = true;
-  section.appendChild(buildCheatSheetHeader(doc, ctx, section, allPrintHost));
+  section.append(
+    buildCheatSheetTopBar(doc, ctx, section, allPrintHost),
+    buildCheatSheetHeader(doc),
+  );
 
   // Switch active tab and re-render the visible panel.
   const selectTab = (tabId) => {

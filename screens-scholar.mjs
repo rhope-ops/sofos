@@ -4,7 +4,7 @@
  * 6-part Scholar Guides.
  */
 
-import { el } from './setup-ui.mjs';
+import { el, buildSubScreenBar } from './setup-ui.mjs';
 import { setState } from './app-state.mjs';
 import { loadScholarShard } from './data-load.mjs';
 import {
@@ -150,6 +150,7 @@ function mountScholarGuideView(container, guides, guide, returnTo, onBack, onOpe
 function mountScholarDirectoryView(container, guides, filterState, onFilterChange, onOpenGuide) {
   container.innerHTML = '';
   const sec = el('section', 'sofos-screen sofos-scholar-screen');
+  sec.appendChild(buildSubScreenBar('Learn', () => navigate('learn')));
   const head = el('div', 'page-head');
   head.append(
     el('p', 'label', 'SY0-801 Concept Guides'),

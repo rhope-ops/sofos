@@ -340,13 +340,28 @@ function buildHistoryRow(row) {
   return li;
 }
 
+// Append a compact Latest Results button to the Score History section when a saved result exists.
+function appendLatestResultsButton(sec, onOpenLatestResults) {
+  if (typeof onOpenLatestResults !== 'function') return;
+  const foot = document.createElement('div');
+  foot.className = 'actions sofos-action-row';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'small sofos-btn history-latest-btn';
+  btn.textContent = 'View Latest Results';
+  btn.addEventListener('click', onOpenLatestResults);
+  foot.appendChild(btn);
+  sec.appendChild(foot);
+}
+
 /**
  * Build an accessible `<section class="history-trend">` DOM widget displaying
  * recent completed runs and a compact SVG trend sparkline (for Home/Hub).
  * @param {Array<object>} [entries] Optional history list (defaults to `loadHistory()`).
+ * @param {object} [opts] Optional `{ onOpenLatestResults }` callback.
  * @returns {HTMLElement} Section element ready to mount in the DOM.
  */
-export function buildHistoryTrendWidget(entries) {
+export function buildHistoryTrendWidget(entries, opts = {}) {
   const list = Array.isArray(entries)
     ? entries.map(sanitizeEntry).filter(Boolean).slice(0, MAX_HISTORY)
     : loadHistory();
@@ -380,6 +395,7 @@ export function buildHistoryTrendWidget(entries) {
     empty.className = 'muted history-empty';
     empty.textContent = 'No completed runs yet. Finish a Quiz, Practice Exam, or Adaptive session to see your score trend.';
     sec.appendChild(empty);
+    appendLatestResultsButton(sec, opts?.onOpenLatestResults);
     return sec;
   }
 
@@ -396,5 +412,6 @@ export function buildHistoryTrendWidget(entries) {
   ol.className = 'history-list';
   for (const row of list.slice(0, 8)) ol.appendChild(buildHistoryRow(row));
   sec.appendChild(ol);
+  appendLatestResultsButton(sec, opts?.onOpenLatestResults);
   return sec;
 }

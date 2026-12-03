@@ -10,7 +10,10 @@ const LIVE_EXAM_SCREENS = new Set(['exam', 'adaptive']);
 const NON_FLIP_SCREENS = new Set(['quiz', 'quiz-setup', 'exam', 'adaptive', 'welcome', 'tutorial']);
 const FLIP_LABELS = Object.freeze({
   home: 'Home',
-  mode: 'Mode',
+  practice: 'Practice',
+  learn: 'Learn',
+  'exam-hub': 'Exam',
+  mode: 'Practice',
   'quiz-setup': 'Quiz',
   results: 'Results',
   'exam-setup': 'Exam',
@@ -40,17 +43,17 @@ export function getCurrentRoute() {
   return { screen: state.screen, params: { ...(state.params || {}) } };
 }
 
-// The header section each screen belongs to, as the reference design's SCREEN_OF: setup screens and Scholar sit under Mode,
-// the screens where study happens under Study, and every results screen under Results.
+// 4-Pillar Purpose Nav ownership: Home (readiness, results, flagged), Practice (quiz, cards, drill),
+// Learn (scholar, glossary, cheat sheets), and Exam (practice exam, adaptive exam).
 export const SECTION_OF = {
-  home: 'home', flagged: 'home',
-  mode: 'mode', 'quiz-setup': 'mode', 'exam-setup': 'mode', 'adaptive-setup': 'mode', cards: 'mode', drill: 'mode', scholar: 'mode', cheatsheets: 'mode', exam: 'mode', adaptive: 'mode',
-  quiz: 'quiz', glossary: 'quiz',
-  results: 'results', 'exam-results': 'results', 'adaptive-results': 'results', 'missed-review': 'results', 'session-review': 'results',
+  home: 'home', flagged: 'home', results: 'home', 'exam-results': 'home', 'adaptive-results': 'home', 'missed-review': 'home', 'session-review': 'home',
+  practice: 'practice', mode: 'practice', 'quiz-setup': 'practice', quiz: 'practice', cards: 'practice', drill: 'practice',
+  learn: 'learn', scholar: 'learn', glossary: 'learn', cheatsheets: 'learn',
+  'exam-hub': 'exam-hub', 'exam-setup': 'exam-hub', exam: 'exam-hub', 'adaptive-setup': 'exam-hub', adaptive: 'exam-hub',
 };
 const RESULT_SCREENS = new Set(['results', 'exam-results', 'adaptive-results']);
 const HASH_ALLOWED_SCREENS = new Set([
-  'welcome', 'home', 'flagged', 'mode', 'quiz-setup', 'quiz', 'results', 'missed-review', 'session-review',
+  'welcome', 'home', 'flagged', 'practice', 'learn', 'exam-hub', 'mode', 'quiz-setup', 'quiz', 'results', 'missed-review', 'session-review',
   'exam-setup', 'exam-results', 'adaptive-setup', 'adaptive-results',
   'scholar', 'cheatsheets', 'glossary', 'cards', 'drill', 'settings', 'tutorial',
 ]);
@@ -124,14 +127,17 @@ export function resultsTarget() {
 
 /** Resolve the quick-flip context target (`#context-link`) between active Quiz and the last non-quiz screen. */
 export function contextFlipTarget(currentScreen = state.screen) {
-  if (LIVE_EXAM_SCREENS.has(currentScreen) || currentScreen === 'tutorial' || !quizOpen()) return null;
+  if (LIVE_EXAM_SCREENS.has(currentScreen) || currentScreen === 'tutorial' || currentScreen === 'welcome' || !quizOpen()) return null;
   if (currentScreen !== 'quiz') {
     return { screen: 'quiz', params: {}, label: 'Resume', ariaLabel: 'Resume Quiz', tone: 'blue' };
   }
   const last = state.lastNonQuizRoute;
   if (!last || !last.screen || NON_FLIP_SCREENS.has(last.screen)) return null;
   const shortName = FLIP_LABELS[last.screen] || 'Back';
-  const tone = ['scholar', 'glossary', 'cheatsheets'].includes(last.screen) ? 'scholar' : 'blue';
+  let tone = 'blue';
+  if (['learn', 'scholar', 'glossary', 'cheatsheets'].includes(last.screen)) tone = 'scholar';
+  else if (['exam-hub', 'exam-setup'].includes(last.screen)) tone = 'violet';
+  else if (last.screen === 'adaptive-setup') tone = 'gold';
   return {
     screen: last.screen,
     params: { ...(last.params || {}) },
@@ -161,13 +167,15 @@ export function syncContextLink(screen = state.screen, doc = globalThis.document
   btn.title = target.ariaLabel;
 }
 
-/** Sync the exam lock, the current section, the header links, and the quick-flip button. */
+/** Sync the exam/tutorial chrome lock, the active pillar tab, the settings indicator, and the quick-flip button. */
 function syncHeaderIndicators(screen) {
   if (typeof globalThis.document === 'undefined') return;
   const doc = globalThis.document;
   if (doc.documentElement) {
     if (LIVE_EXAM_SCREENS.has(screen)) doc.documentElement.dataset.exam = 'live';
     else delete doc.documentElement.dataset.exam;
+    if (screen === 'tutorial') doc.documentElement.dataset.tutorial = 'active';
+    else delete doc.documentElement.dataset.tutorial;
   }
   const available = { quiz: Boolean(studyTarget()), results: true };
   for (const btn of doc.querySelectorAll?.('[data-screen-link]') || []) {
@@ -257,8 +265,9 @@ export function navOnly(on, doc = globalThis.document) {
   if (!header) return false;
   const panel = doc.getElementById?.('tools-panel');
   const menuOpen = Boolean(panel && !panel.hidden);
-  const liveExam = doc.documentElement?.dataset?.exam === 'live';
-  const next = Boolean(on && isPhone && !menuOpen && !liveExam);
+  const lockedChrome = doc.documentElement?.dataset?.exam === 'live'
+    || doc.documentElement?.dataset?.tutorial === 'active';
+  const next = Boolean(on && isPhone && !menuOpen && !lockedChrome);
   measureHeaderRows(doc);
   header.classList.toggle('nav-only', next);
   return next;
@@ -404,11 +413,13 @@ export function renderChrome(root, opts = {}) {
   bind(doc.getElementById?.('home'), 'click', (e) => {
     e.preventDefault();
     closeMenu();
-    if (!LIVE_EXAM_SCREENS.has(state.screen)) navigate('welcome');
+    if (!LIVE_EXAM_SCREENS.has(state.screen) && state.screen !== 'tutorial' && state.screen !== 'home') {
+      navigate('home');
+    }
   });
   for (const btn of doc.querySelectorAll?.('[data-screen-link]') || []) {
     bind(btn, 'click', () => {
-      if (LIVE_EXAM_SCREENS.has(state.screen) || btn.getAttribute('aria-disabled') === 'true') return;
+      if (LIVE_EXAM_SCREENS.has(state.screen) || state.screen === 'tutorial' || btn.getAttribute('aria-disabled') === 'true') return;
       const link = btn.getAttribute('data-screen-link');
       const to = link === 'quiz' ? studyTarget() : link === 'results' ? resultsTarget() : link;
       if (to && to !== state.screen) navigate(to);

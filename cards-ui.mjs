@@ -4,7 +4,7 @@
  * (no SRS interval clutter and no saved quiz scenarios — those live in SRS Drill).
  */
 
-import { el, arrowButton } from './setup-ui.mjs';
+import { el, arrowButton, buildSubScreenBar } from './setup-ui.mjs';
 import { deriveDecks } from './flashcards.mjs';
 import { shuffleList } from './presentation.mjs';
 import { loadGlossary } from './data-load.mjs';
@@ -20,6 +20,7 @@ export function isEditableTarget(target) {
 // Render the clean deck selection grid for Glossary Term & Definition flashcards.
 function renderDeckPicker(container, decks, onSelect) {
   const wrap = el('section', 'sofos-screen sofos-cards-picker');
+  wrap.appendChild(buildSubScreenBar('Practice', () => navigate('practice')));
   const head = el('div', 'page-head');
   head.appendChild(el('p', 'label', 'SY0-801 Glossary'));
   head.appendChild(el('h1', 'sofos-h1', 'Flashcards'));
@@ -29,7 +30,7 @@ function renderDeckPicker(container, decks, onSelect) {
   const grid = el('div', 'type-grid sofos-card-grid');
   for (const deck of decks) {
     const card = el('article', 'mode-tile sofos-deck-card');
-    const top = el('div', 'sofos-row-between');
+    const top = el('div', 'sofos-deck-head');
     top.appendChild(el('h2', 'sofos-h2', deck.title));
     const countTag = el('span', 'tag sofos-badge', `${deck.cards.length} ${deck.cards.length === 1 ? 'card' : 'cards'}`);
     countTag.dataset.tone = 'blue';
@@ -179,18 +180,14 @@ function renderSimpleCardStage(container, deck, onBack) {
   wrap.appendChild(el('h1', 'sr-only', `${deck.title} Flashcards`));
   const st = { wrap, cards: deck.cards.slice(), index: 0, flipped: false, swapSides: false, completed: false };
 
-  const topBar = el('div', 'study-top');
-  const backBtn = el('button', 'small study-end sofos-btn', 'All Decks');
-  backBtn.type = 'button';
-  const counter = el('span', 'tag sofos-badge', '');
-  const metaWrap = el('div', 'meta');
-  metaWrap.append(counter);
-  topBar.append(backBtn, el('span', 'tag', deck.title), metaWrap);
-
   let onKeyDown = null;
   const cleanupKeyHandler = () => { if (onKeyDown) globalThis.document?.removeEventListener('keydown', onKeyDown); };
   const exitStage = () => { cleanupKeyHandler(); onBack(); };
-  backBtn.addEventListener('click', exitStage);
+
+  const topBar = buildSubScreenBar('All Decks', exitStage, { backLabel: 'All Decks' });
+  const counter = el('span', 'tag sofos-badge', '');
+  const metaRow = el('div', 'drill-meta');
+  metaRow.append(el('span', 'tag', deck.title), counter);
 
   const completePanel = buildDeckCompletePanel(() => {
     st.completed = false; st.index = 0; st.flipped = false; sync();
@@ -217,7 +214,7 @@ function renderSimpleCardStage(container, deck, onBack) {
     onShuffle: () => { st.cards = shuffleList(st.cards); st.index = 0; st.flipped = false; st.completed = false; sync(); },
   });
 
-  wrap.append(topBar, completePanel.box, flipBox, backLinksRow, ctrls.navRow, ctrls.toolRow, el('p', 'sofos-muted', 'Shortcuts: Space flip · ← / → prev / next'));
+  wrap.append(topBar, metaRow, completePanel.box, flipBox, backLinksRow, ctrls.navRow, ctrls.toolRow, el('p', 'sofos-muted', 'Shortcuts: Space flip · ← / → prev / next'));
   const ui = { counter, completePanel, flipBox, sideLabel, cardBody, backLinksRow, ...ctrls };
   // Sync visible card face, counter, and controls.
   const sync = () => syncSimpleStageUi(st, ui, (scr, params) => { cleanupKeyHandler(); navigate(scr, params); });

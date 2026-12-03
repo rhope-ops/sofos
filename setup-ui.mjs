@@ -47,6 +47,36 @@ export function arrowButton(className, text, dir = 'next') {
 }
 
 /**
+ * Build a uniform compact top breadcrumb bar (`← Back to <Parent>`) for sub-screens,
+ * with optional contextual Return button and right-side utility actions.
+ * @param {string} parentLabel Parent hub name (e.g. 'Home', 'Practice', 'Learn', 'Exam', 'Results').
+ * @param {function(): void} onBack Callback when Back button is clicked.
+ * @param {object} [opts] Optional `{ rightActions, returnAction, backLabel }`.
+ * @returns {HTMLElement} Breadcrumb bar element.
+ */
+export function buildSubScreenBar(parentLabel, onBack, { rightActions = [], returnAction = null, backLabel = '' } = {}) {
+  const bar = el('div', 'subscreen-bar');
+  const left = el('div', 'subscreen-bar-left');
+  if (returnAction && typeof returnAction.onClick === 'function') {
+    const retBtn = arrowButton('small sofos-btn subscreen-return', returnAction.label || 'Return', 'back');
+    retBtn.addEventListener('click', returnAction.onClick);
+    left.appendChild(retBtn);
+  }
+  const backBtn = arrowButton('small sofos-btn subscreen-back', backLabel || `Back to ${parentLabel}`, 'back');
+  backBtn.addEventListener('click', onBack);
+  left.appendChild(backBtn);
+  bar.appendChild(left);
+  if (Array.isArray(rightActions) && rightActions.length > 0) {
+    const right = el('div', 'subscreen-bar-right actions sofos-action-row');
+    for (const node of rightActions) {
+      if (node) right.appendChild(node);
+    }
+    bar.appendChild(right);
+  }
+  return bar;
+}
+
+/**
  * Render checkboxes for SY0-801 Domains 1..5 showing official exam weights.
  * @param {Array<string>} selectedDomains Currently selected domain IDs.
  * @param {function(Array<string>): void} onChange Callback with updated domain IDs.
