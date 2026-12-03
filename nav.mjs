@@ -9,7 +9,7 @@ import { loadLastResult } from './storage.mjs';
 const LIVE_EXAM_SCREENS = new Set(['exam', 'adaptive']);
 const NON_FLIP_SCREENS = new Set(['quiz', 'quiz-setup', 'exam', 'adaptive', 'welcome', 'tutorial']);
 const FLIP_LABELS = Object.freeze({
-  home: 'Stats',
+  home: 'Home',
   mode: 'Mode',
   'quiz-setup': 'Quiz',
   results: 'Results',

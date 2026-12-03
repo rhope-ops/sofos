@@ -248,7 +248,7 @@ export function renderHomeScreen(container) {
 
   const head = el('div', 'page-head');
   head.appendChild(el('p', 'label', nickname ? `Welcome, ${nickname}` : 'Security+ · SY0-801'));
-  head.appendChild(el('h1', 'sofos-h1', 'Stats'));
+  head.appendChild(el('h1', 'sofos-h1', 'Home'));
   sec.appendChild(head);
 
   if (hasOpenSession) {
