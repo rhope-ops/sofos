@@ -147,6 +147,7 @@ async function dispatchScreen(main, screen, ctx) {
   if (screen === 'scholar') return (await import('./screens-scholar.mjs')).renderScholarScreen(main, ctx);
   if (screen === 'cheatsheets') return (await import('./cheatsheets.mjs')).renderCheatSheetsScreen(main, ctx);
   if (screen === 'cards') return (await import('./cards-ui.mjs')).renderCardsScreen(main, ctx);
+  if (screen === 'drill') return (await import('./drill-ui.mjs')).renderDrillScreen(main, ctx);
   if (screen === 'flagged') return (await import('./screens-flags.mjs')).renderFlaggedScreen(main, ctx);
   if (screen === 'missed-review') return (await import('./screens-review.mjs')).renderMissedReviewScreen(main, ctx);
   if (screen === 'session-review') return (await import('./screens-review.mjs')).renderSessionReviewScreen(main, ctx);

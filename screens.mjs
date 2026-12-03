@@ -419,7 +419,8 @@ export function renderModeScreen(container) {
 
   const tiles = [
     { id: 'quiz-setup', key: 'quiz', title: 'Quiz', tone: 'blue', desc: 'Answer, score and retry.' },
-    { id: 'cards', key: 'cards', title: 'Flashcards', tone: 'blue', desc: 'Terms and their definitions.' },
+    { id: 'cards', key: 'cards', title: 'Flashcards', tone: 'blue', desc: 'Term and definition flip cards.' },
+    { id: 'drill', key: 'drill', title: 'SRS Drill', tone: 'blue', desc: 'Spaced-repetition recall with intervals.' },
     { id: 'glossary', key: 'glossary', title: 'Glossary', tone: 'scholar', desc: 'Terms, acronyms, and plain-English definitions.' },
   ];
   const grid = el('div', 'type-grid');
@@ -744,16 +745,16 @@ export function buildAnswerToolsRow(item, onUpdated) {
   const saved = isCardSaved(item.id);
   const saveBtn = el('button', 'save-btn');
   saveBtn.type = 'button';
-  saveBtn.setAttribute('aria-label', saved ? 'Remove from Saved Cards' : 'Save as flashcard');
+  saveBtn.setAttribute('aria-label', saved ? 'Remove from Saved Questions' : 'Save to SRS Drill');
   saveBtn.setAttribute('aria-pressed', String(saved));
-  saveBtn.title = saved ? 'Remove from Saved Cards' : 'Save as flashcard';
+  saveBtn.title = saved ? 'Remove from Saved Questions' : 'Save to SRS Drill';
   saveBtn.innerHTML = SAVE_SVG;
   saveBtn.addEventListener('click', () => {
     const nowSaved = toggleSavedCard(itemToSavedCard(item));
     saveBtn.setAttribute('aria-pressed', String(nowSaved));
-    saveBtn.setAttribute('aria-label', nowSaved ? 'Remove from Saved Cards' : 'Save as flashcard');
-    saveBtn.title = nowSaved ? 'Remove from Saved Cards' : 'Save as flashcard';
-    showSaveToast(nowSaved ? 'Saved to Saved Cards' : 'Removed from Saved Cards');
+    saveBtn.setAttribute('aria-label', nowSaved ? 'Remove from Saved Questions' : 'Save to SRS Drill');
+    saveBtn.title = nowSaved ? 'Remove from Saved Questions' : 'Save to SRS Drill';
+    showSaveToast(nowSaved ? 'Saved to SRS Drill' : 'Removed from SRS Drill');
   });
   row.appendChild(saveBtn);
 

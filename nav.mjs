@@ -23,6 +23,7 @@ const FLIP_LABELS = Object.freeze({
   cheatsheets: 'Sheets',
   glossary: 'Glossary',
   cards: 'Cards',
+  drill: 'Drill',
   flagged: 'Flagged',
   settings: 'Settings',
 });
@@ -43,7 +44,7 @@ export function getCurrentRoute() {
 // the screens where study happens under Study, and every results screen under Results.
 export const SECTION_OF = {
   home: 'home', flagged: 'home',
-  mode: 'mode', 'quiz-setup': 'mode', 'exam-setup': 'mode', 'adaptive-setup': 'mode', cards: 'mode', scholar: 'mode', cheatsheets: 'mode', exam: 'mode', adaptive: 'mode',
+  mode: 'mode', 'quiz-setup': 'mode', 'exam-setup': 'mode', 'adaptive-setup': 'mode', cards: 'mode', drill: 'mode', scholar: 'mode', cheatsheets: 'mode', exam: 'mode', adaptive: 'mode',
   quiz: 'quiz', glossary: 'quiz',
   results: 'results', 'exam-results': 'results', 'adaptive-results': 'results', 'missed-review': 'results', 'session-review': 'results',
 };
@@ -51,7 +52,7 @@ const RESULT_SCREENS = new Set(['results', 'exam-results', 'adaptive-results']);
 const HASH_ALLOWED_SCREENS = new Set([
   'welcome', 'home', 'flagged', 'mode', 'quiz-setup', 'quiz', 'results', 'missed-review', 'session-review',
   'exam-setup', 'exam-results', 'adaptive-setup', 'adaptive-results',
-  'scholar', 'cheatsheets', 'glossary', 'cards', 'settings', 'tutorial',
+  'scholar', 'cheatsheets', 'glossary', 'cards', 'drill', 'settings', 'tutorial',
 ]);
 
 /** Parse a URL hash string (e.g. `#scholar/SG-1.1-01`, `#cheatsheets/ports`, or `#home`) into `{ screen, params }`, or null if invalid. */

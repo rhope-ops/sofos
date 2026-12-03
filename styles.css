@@ -599,26 +599,27 @@ footer .disclaimer{font-size:var(--t1);max-width:68ch}
 .block-actions>button:only-child,.block-actions>button.primary{grid-column:2}
 @media (max-width:480px){.block-actions{grid-template-columns:1fr}.block-actions>button:only-child,.block-actions>button.primary{grid-column:1}}
 
-/* Mode Hub: 3 clickable tiles (.type-grid) + full-width Scholar / Exam / Adaptive entry panels */
-.type-grid,.sofos-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;min-width:0}
+/* Mode Hub: 4 clickable tiles (.type-grid, 2x2) + full-width Scholar / Cheat Sheets / Exam / Adaptive entry panels */
+.type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;min-width:0}
+.sofos-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;min-width:0}
 .sofos-card-grid:has(.sofos-scholar-card){grid-auto-rows:auto}
 .sofos-scholar-card{display:flex;flex-direction:column;gap:8px}
 .sofos-scholar-card>.sofos-badge{align-self:flex-start}
 .sofos-scholar-card>.sofos-btn{margin-top:auto;align-self:flex-start}
 .sofos-scholar-section+.sofos-scholar-section,.sofos-guided-card+.sofos-guided-card{margin-top:16px}
-@media (max-width:640px){.type-grid,.sofos-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.type-grid>[data-study="glossary"]{grid-column:1/-1}}
+@media (max-width:640px){.type-grid,.sofos-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sofos-scholar-card>.sofos-btn{align-self:stretch;width:100%}}
 .type-grid .card{min-height:112px;padding:14px 16px;gap:4px;align-content:start;border-color:var(--tone);border-left-width:4px}
 .type-grid .card>strong{color:var(--tone)}
 @media (hover:hover){.type-grid .card:hover:not(:disabled){background:var(--tone-soft)}}
 @media (max-width:640px){.type-grid .card{min-height:92px;padding:12px 14px}}
 .exam-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font:600 var(--t2)/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase}
 .exam-divider::before,.exam-divider::after{content:"";flex:1;border-top:1px solid var(--rule)}
-.exam-entry{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px 10px;padding:16px 18px;cursor:default}
+.exam-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px 10px;padding:16px 18px;cursor:default}
 .exam-entry h2{font-size:var(--t5);letter-spacing:.02em;color:var(--tone)}
 .exam-entry-text{display:grid;gap:4px;min-width:0}
 .exam-entry-sub{color:var(--muted);font-size:var(--t3)}
-.exam-entry>button{grid-column:2;width:100%}
-@media (max-width:640px){.exam-entry{padding:14px}.exam-entry>.exam-entry-text{grid-column:1/-1}}
+.exam-entry>button{grid-column:2;width:100%;font-size:var(--t3);white-space:nowrap}
+@media (max-width:640px){.exam-entry{padding:14px}.exam-entry>.exam-entry-text{grid-column:1/-1}.exam-entry>button{grid-column:1/-1;justify-self:end;width:13.75rem;max-width:100%;padding:0 12px;font-size:var(--t2)}}
 .mode-tile{display:grid;grid-template-rows:auto 1fr auto;gap:8px;padding:14px 16px;background:var(--sheet);border:1px solid var(--rule);border-left:4px solid var(--tone);border-radius:var(--r3)}
 .mode-tile h2{font-size:var(--t5);color:var(--ink)}
 .mode-tile p{font-size:var(--t2);line-height:1.35;color:var(--muted)}
@@ -833,11 +834,22 @@ html[data-pin-question="true"]:not([data-exam="live"]) .q-sheet>.question-focus{
 .history-trend-bar>i{display:block;height:100%;border-radius:5px;background:var(--tone)}
 .history-trend-empty{color:var(--muted);font-size:var(--t3)}
 
-/* Wave B: SRS Flashcard Pills & Due Counters */
-.srs-pills,.srs-controls,.srs-rate-row,.srs-rating-row,.cards-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* Wave B: SRS Drill Pills, Balanced Rating Grid, & Interactive Drill Tutorial */
+.srs-pills,.srs-controls,.cards-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.srs-rate-row,.srs-rating-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:stretch}
 .srs-pill,.srs-due-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--rp);border:1px solid var(--tone);background:var(--tone-soft);color:var(--tone);font:700 var(--t1)/1.2 var(--f-display);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .srs-due-count{font-family:var(--f-mono);font-weight:700}
-.srs-rate-row>button,.srs-rating-row>button{flex:1 1 6.5rem;min-height:44px}
+.srs-rate-row>button,.srs-rating-row>button{width:100%;min-height:44px;padding:0 8px;white-space:nowrap}
+@media (max-width:640px){.srs-rate-row,.srs-rating-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.drill-head-row,.drill-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.drill-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.drill-tut-panel{display:grid;gap:14px;border-left:4px solid var(--blue)}
+.drill-tut-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.drill-tut-list{margin:0;padding-left:1.25em;display:grid;gap:6px;font-size:var(--t3);color:var(--ink)}
+.drill-tut-demo{display:grid;gap:10px;padding:12px;border:1px solid var(--rule);border-radius:var(--r2);background:var(--paper)}
+.drill-tut-feedback{font-size:var(--t3);color:var(--ink);padding:8px 10px;border-left:3px solid var(--blue);background:var(--sheet);border-radius:var(--r1)}
+.drill-tut-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.drill-tut-nav>button{min-height:44px}
 
 /* Wave B: Glossary Related Term Chips & 360px Mobile Wrapping */
 .sofos-glossary-card{min-width:0;max-width:100%;overflow-wrap:anywhere}
