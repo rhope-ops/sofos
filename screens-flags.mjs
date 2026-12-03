@@ -8,6 +8,7 @@ import { state as defaultState, setState, DOMAIN_NAMES } from './app-state.mjs';
 import { loadAllBankShards } from './data-load.mjs';
 import { getFlaggedEntries, getFlaggedIds, updateFlagNote, unflagItem } from './flags.mjs';
 import { createQuizSession } from './session.mjs';
+import { getSettings } from './settings.mjs';
 import { saveSession } from './storage.mjs';
 import { navigate as defaultNavigate } from './nav.mjs';
 import { el, arrowButton } from './setup-ui.mjs';
@@ -248,11 +249,7 @@ export function renderFlaggedScreen(container, stateArg = defaultState, navArg =
       launchBtn.disabled = launchableItems.length === 0;
       launchBtn.addEventListener('click', () => {
         if (!launchableItems.length) return;
-        const session = createQuizSession(launchableItems, {
-          mode: 'flagged',
-          pool: 'flagged',
-          domain: activeDomain,
-        });
+        const session = createQuizSession(launchableItems, { mode: 'flagged', pool: 'flagged', domain: activeDomain, studyMode: getSettings().studyMode });
         saveSession(session);
         setState({ session, flags: getFlaggedIds() });
         if (appState && appState !== defaultState) {

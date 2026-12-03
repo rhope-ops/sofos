@@ -42,7 +42,11 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "preserves authorized restrictions",
+      "disclosure of records"
+    ]
   },
   {
     "id": "L10002",
@@ -87,7 +91,10 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "script silently alters several historical balances"
+    ]
   },
   {
     "id": "L10003",
@@ -134,10 +141,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Sensitive",
-      "Database",
-      "Failover",
-      "Reviews"
+      "Failover"
+    ],
+    "stem_clues": [
+      "unplanned storage failover",
+      "unable to reach"
     ]
   },
   {
@@ -186,8 +194,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Endpoint",
-      "Service"
+      "Endpoint"
+    ],
+    "stem_clues": [
+      "verifies the identity",
+      "endpoint before permitting"
     ]
   },
   {
@@ -236,9 +247,11 @@
     "logit": null,
     "key_terms": [
       "AAA",
-      "Access control",
-      "Server",
-      "File"
+      "Access control"
+    ],
+    "stem_clues": [
+      "AAA function grants",
+      "approval to open"
     ]
   },
   {
@@ -288,6 +301,10 @@
     "key_terms": [
       "AAA",
       "Capacity planning"
+    ],
+    "stem_clues": [
+      "hours and storage consumption",
+      "chargebacks and capacity"
     ]
   },
   {
@@ -340,7 +357,14 @@
       "E"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Non-repudiation"
+    ],
+    "stem_clues": [
+      "verifiable proof of origin and delivery",
+      "neither party can later deny"
+    ]
   },
   {
     "id": "L10008",
@@ -385,9 +409,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Communication",
-      "Service"
+    "stem_clues": [
+      "security service protects",
+      "falsely denying involvement"
     ]
   },
   {
@@ -433,7 +457,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Non-repudiation"
+    ],
+    "stem_clues": [
+      "third party validates",
+      "specific entity key"
+    ]
   },
   {
     "id": "L10010",
@@ -480,8 +511,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "HR",
-      "Application"
+      "HR"
+    ],
+    "stem_clues": [
+      "evaluating requester eligibility",
+      "granting a separate session"
     ]
   },
   {
@@ -530,6 +564,10 @@
     "key_terms": [
       "Physical",
       "Network"
+    ],
+    "stem_clues": [
+      "assumes no implicit confidence is granted",
+      "physical"
     ]
   },
   {
@@ -575,7 +613,10 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "grants each entity the minimum resources"
+    ]
   },
   {
     "id": "L10013",
@@ -619,8 +660,8 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Hardware"
+    "stem_clues": [
+      "implemented and executed"
     ]
   },
   {
@@ -665,7 +706,10 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "focuses on governing risk"
+    ]
   },
   {
     "id": "L10015",
@@ -707,9 +751,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Sensors",
-      "Server"
+    "stem_clues": [
+      "installs badge readers",
+      "equipment against hazards"
     ]
   },
   {
@@ -751,7 +795,11 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "primarily implemented",
+      "people rather than automated"
+    ]
   },
   {
     "id": "L10018",
@@ -792,7 +840,13 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Directive control"
+    ],
+    "stem_clues": [
+      "warning banners to discourage unauthorized"
+    ]
   },
   {
     "id": "L10019",
@@ -836,6 +890,10 @@
     "logit": null,
     "key_terms": [
       "Audit"
+    ],
+    "stem_clues": [
+      "violations through mechanisms",
+      "trails and checksums"
     ]
   },
   {
@@ -879,7 +937,10 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "baseline safeguard to provide comparable"
+    ]
   },
   {
     "id": "L10021",
@@ -933,7 +994,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Service"
+      "Approval process"
+    ],
+    "stem_clues": [
+      "applies an urgent firewall adjustment outside",
+      "required under configuration change control procedures"
     ]
   },
   {
@@ -986,8 +1051,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Database",
-      "Server"
+      "Application restart",
+      "Updating diagrams"
+    ],
+    "stem_clues": [
+      "production database server using security-focused configuration"
     ]
   },
   {
@@ -1036,6 +1104,10 @@
     "logit": null,
     "key_terms": [
       "Change Advisory Board"
+    ],
+    "stem_clues": [
+      "board to oversee",
+      "change advisory board"
     ]
   },
   {
@@ -1085,6 +1157,10 @@
     "key_terms": [
       "Responsibility",
       "Disposal"
+    ],
+    "stem_clues": [
+      "creation through final disposal",
+      "holds authority for specified"
     ]
   },
   {
@@ -1132,6 +1208,10 @@
     "logit": null,
     "key_terms": [
       "Snapshot"
+    ],
+    "stem_clues": [
+      "receives formal approval",
+      "runbook and rollback snapshot"
     ]
   },
   {
@@ -1175,7 +1255,13 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Maintenance window"
+    ],
+    "stem_clues": [
+      "modifications affect the security posture"
+    ]
   },
   {
     "id": "L10027",
@@ -1224,6 +1310,10 @@
       "Endpoint",
       "Privacy",
       "Impact"
+    ],
+    "stem_clues": [
+      "governance gates across the release timeline",
+      "privacy impact evaluation"
     ]
   },
   {
@@ -1271,6 +1361,10 @@
     "logit": null,
     "key_terms": [
       "Hardening"
+    ],
+    "stem_clues": [
+      "kernel hardening update",
+      "engineering team analyze"
     ]
   },
   {
@@ -1318,6 +1412,10 @@
     "logit": null,
     "key_terms": [
       "VPN"
+    ],
+    "stem_clues": [
+      "complex routing policy",
+      "prior routing state"
     ]
   },
   {
@@ -1362,7 +1460,13 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Backout planning"
+    ],
+    "stem_clues": [
+      "documented backout procedure"
+    ]
   },
   {
     "id": "L10032",
@@ -1405,7 +1509,10 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "restricting system modifications"
+    ]
   },
   {
     "id": "L10034",
@@ -1451,6 +1558,10 @@
     "logit": null,
     "key_terms": [
       "Compliance"
+    ],
+    "stem_clues": [
+      "compliance lead separates governance",
+      "procedures from high-level"
     ]
   },
   {
@@ -1494,7 +1605,11 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "permit-by-exception model",
+      "authorized programs can run"
+    ]
   },
   {
     "id": "L10036",
@@ -1578,6 +1693,10 @@
       "Operational",
       "Endpoint",
       "Servers"
+    ],
+    "stem_clues": [
+      "endpoint engineering team",
+      "standardizing software execution"
     ]
   },
   {
@@ -1626,6 +1745,10 @@
     "key_terms": [
       "Operational",
       "Servers"
+    ],
+    "stem_clues": [
+      "schedules monthly operating-system patching",
+      "operational risk justifies"
     ]
   },
   {
@@ -1672,9 +1795,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Database",
-      "Server",
       "Active"
+    ],
+    "stem_clues": [
+      "writes could flush",
+      "provides immediate temporary"
     ]
   },
   {
@@ -1727,9 +1852,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Service",
-      "Server",
       "Active"
+    ],
+    "stem_clues": [
+      "installing critical kernel",
+      "code still active in memory"
     ]
   },
   {
@@ -1775,7 +1902,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Database"
+      "Updating diagrams"
+    ],
+    "stem_clues": [
+      "isolated subnet",
+      "east-west routing"
     ]
   },
   {
@@ -1843,7 +1974,14 @@
       "4": "Alerting affected personnel ahead of service disruptions prepares users and support teams for operational shifts."
     },
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Maintenance window"
+    ],
+    "stem_clues": [
+      "manager is assembling a checklist",
+      "approved production firewall"
+    ]
   },
   {
     "id": "L10045",
@@ -1891,6 +2029,10 @@
       "Version control",
       "Operational",
       "Network"
+    ],
+    "stem_clues": [
+      "managed source repository",
+      "repository version control provide for script"
     ]
   },
   {
@@ -1932,7 +2074,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Public key"
+    ],
+    "stem_clues": [
+      "two-key cryptographic system",
+      "half of the pair"
+    ]
   },
   {
     "id": "L10047",
@@ -1979,6 +2128,9 @@
     "key_terms": [
       "Confidential",
       "Asymmetric"
+    ],
+    "stem_clues": [
+      "confidential half of an asymmetric key"
     ]
   },
   {
@@ -2023,7 +2175,15 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "DNSSEC",
+      "Self-signed"
+    ],
+    "stem_clues": [
+      "signed release packages",
+      "possession divide signing"
+    ]
   },
   {
     "id": "L10049",
@@ -2070,6 +2230,10 @@
     "key_terms": [
       "Encryption",
       "Secret"
+    ],
+    "stem_clues": [
+      "component of a subscriber's encryption",
+      "future recovery"
     ]
   },
   {
@@ -2117,6 +2281,10 @@
     "key_terms": [
       "Public key",
       "Public"
+    ],
+    "stem_clues": [
+      "trusted entity",
+      "issuing and revoking public key"
     ]
   },
   {
@@ -2163,8 +2331,11 @@
     "logit": null,
     "key_terms": [
       "Public key",
-      "Public",
-      "File"
+      "Public"
+    ],
+    "stem_clues": [
+      "created by an issuing authority",
+      "invalidated public key"
     ]
   },
   {
@@ -2212,7 +2383,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Online Certificate Status Protocol"
+      "Diffie-Hellman (DH/DHE)"
+    ],
+    "stem_clues": [
+      "Status Protocol provide to relying"
     ]
   },
   {
@@ -2261,6 +2435,10 @@
     "logit": null,
     "key_terms": [
       "Operational"
+    ],
+    "stem_clues": [
+      "online certificate status",
+      "online status queries"
     ]
   },
   {
@@ -2308,8 +2486,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Server",
       "Active"
+    ],
+    "stem_clues": [
+      "delegated key",
+      "server's active date"
     ]
   },
   {
@@ -2356,6 +2537,9 @@
     "logit": null,
     "key_terms": [
       "Self-signed"
+    ],
+    "stem_clues": [
+      "digital signature on a self-signed certificate"
     ]
   },
   {
@@ -2403,6 +2587,10 @@
     "logit": null,
     "key_terms": [
       "Self-signed"
+    ],
+    "stem_clues": [
+      "self-signed certificate",
+      "digital signature"
     ]
   },
   {
@@ -2450,6 +2638,10 @@
     "key_terms": [
       "Verification",
       "Owner"
+    ],
+    "stem_clues": [
+      "cryptographic verification",
+      "key pair owner and the verifier"
     ]
   },
   {
@@ -2499,6 +2691,10 @@
       "Public Key Infrastructure",
       "Public key",
       "Public"
+    ],
+    "stem_clues": [
+      "public key infrastructure",
+      "foundational root anchor"
     ]
   },
   {
@@ -2543,7 +2739,10 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "path validation"
+    ]
   },
   {
     "id": "L10060",
@@ -2587,7 +2786,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Certificate signing request generation"
+    ],
+    "stem_clues": [
+      "signed by the requester",
+      "PKCS #10 certification"
+    ]
   },
   {
     "id": "L10061",
@@ -2633,8 +2839,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "PKI",
-      "Server"
+      "PKI"
+    ],
+    "stem_clues": [
+      "PKCS #10 artifact",
+      "PKI lifecycle step"
     ]
   },
   {
@@ -2681,9 +2890,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Transport Layer Security",
-      "Communication",
-      "Server"
+      "Transport Layer Security"
+    ],
+    "stem_clues": [
+      "threats is Transport Layer Security"
     ]
   },
   {
@@ -2737,9 +2947,12 @@
       "TLS 1.2",
       "TLS 1.3",
       "TLS",
-      "Server",
       "AES",
       "RSA"
+    ],
+    "stem_clues": [
+      "SP 800-52 Rev. 2 protocol",
+      "TLS 1.2 and TLS 1.3"
     ]
   },
   {
@@ -2788,6 +3001,10 @@
     "key_terms": [
       "RFC",
       "IP"
+    ],
+    "stem_clues": [
+      "According to RFC 4301",
+      "Security framework establish"
     ]
   },
   {
@@ -2836,8 +3053,11 @@
     "logit": null,
     "key_terms": [
       "Authentication",
-      "Service",
       "Network"
+    ],
+    "stem_clues": [
+      "ESP",
+      "Authentication Header"
     ]
   },
   {
@@ -2886,6 +3106,9 @@
     "logit": null,
     "key_terms": [
       "IP"
+    ],
+    "stem_clues": [
+      "Internet Key Exchange"
     ]
   },
   {
@@ -2933,6 +3156,9 @@
     "logit": null,
     "key_terms": [
       "Network"
+    ],
+    "stem_clues": [
+      "secure remote login and other secure"
     ]
   },
   {
@@ -2977,8 +3203,11 @@
     "logit": null,
     "key_terms": [
       "HTTP",
-      "TLS",
-      "Communication"
+      "TLS"
+    ],
+    "stem_clues": [
+      "indicates HTTP communication",
+      "secured TLS connection"
     ]
   },
   {
@@ -3032,8 +3261,10 @@
     "logit": null,
     "key_terms": [
       "S/MIME",
-      "Sensitive",
       "Email"
+    ],
+    "stem_clues": [
+      "S/MIME Version 4.0 to protect"
     ]
   },
   {
@@ -3081,6 +3312,10 @@
     "logit": null,
     "key_terms": [
       "Mandatory"
+    ],
+    "stem_clues": [
+      "mandatory for Wi-Fi CERTIFIED",
+      "capabilities for both personal"
     ]
   },
   {
@@ -3129,6 +3364,10 @@
       "DNSSEC",
       "RFC",
       "Domain"
+    ],
+    "stem_clues": [
+      "pair of cryptographic protections",
+      "DNSSEC add"
     ]
   },
   {
@@ -3174,6 +3413,10 @@
     "key_terms": [
       "Encryption",
       "Secret"
+    ],
+    "stem_clues": [
+      "operation and its inverse",
+      "encryption and decryption"
     ]
   },
   {
@@ -3220,6 +3463,10 @@
     "logit": null,
     "key_terms": [
       "Asymmetric"
+    ],
+    "stem_clues": [
+      "relationship defines",
+      "algorithm under NIST SP 800-56B"
     ]
   },
   {
@@ -3297,6 +3544,9 @@
     "logit": null,
     "key_terms": [
       "Operational"
+    ],
+    "stem_clues": [
+      "primitives for five backend"
     ]
   },
   {
@@ -3345,6 +3595,10 @@
       "Encryption",
       "Full disk",
       "User"
+    ],
+    "stem_clues": [
+      "scope of data",
+      "full disk encryption"
     ]
   },
   {
@@ -3394,6 +3648,10 @@
       "Authentication",
       "Encryption",
       "Full disk"
+    ],
+    "stem_clues": [
+      "full disk encryption",
+      "pre-boot authentication"
     ]
   },
   {
@@ -3438,6 +3696,9 @@
     "logit": null,
     "key_terms": [
       "Volume"
+    ],
+    "stem_clues": [
+      "SP 800-111 storage terminology"
     ]
   },
   {
@@ -3483,7 +3744,6 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Encryption",
       "File"
     ]
   },
@@ -3532,10 +3792,11 @@
     "logit": null,
     "key_terms": [
       "OS",
-      "Encryption",
-      "Sensitive",
-      "File",
       "User"
+    ],
+    "stem_clues": [
+      "folders with OS-native file and folder",
+      "NIST SP 800-111"
     ]
   },
   {
@@ -3584,6 +3845,9 @@
       "Encryption",
       "Volume",
       "Device"
+    ],
+    "stem_clues": [
+      "volume encryption protect"
     ]
   },
   {
@@ -3664,7 +3928,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Database"
+      "Database",
+      "Partition"
     ]
   },
   {
@@ -3707,8 +3972,8 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Encryption"
+    "stem_clues": [
+      "transparent data"
     ]
   },
   {
@@ -3754,8 +4019,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Encryption",
-      "Database"
+      "Record"
+    ],
+    "stem_clues": [
+      "protection such as Always"
     ]
   },
   {
@@ -3803,6 +4070,9 @@
     "key_terms": [
       "Financial",
       "Public"
+    ],
+    "stem_clues": [
+      "cryptographic protection"
     ]
   },
   {
@@ -3846,7 +4116,13 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Diffie-Hellman (DH/DHE)"
+    ],
+    "stem_clues": [
+      "cryptographic role of the Diffie-Hellman"
+    ]
   },
   {
     "id": "L10091",
@@ -3893,6 +4169,10 @@
     "logit": null,
     "key_terms": [
       "Secret"
+    ],
+    "stem_clues": [
+      "gateways need a fresh session",
+      "cryptographic approach fulfills"
     ]
   },
   {
@@ -3934,7 +4214,10 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "NIST SP 800-56A"
+    ]
   },
   {
     "id": "L10093",
@@ -3977,7 +4260,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "RSA key transport"
+      "ECC / ECDSA",
+      "Security strength: 112 bits minimum, 128 bits preferred"
+    ],
+    "stem_clues": [
+      "cryptographic scheme forms",
+      "key transport"
     ]
   },
   {
@@ -4022,7 +4310,15 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "ML-KEM and ML-DSA (post-quantum)",
+      "SHA-1"
+    ],
+    "stem_clues": [
+      "standard is specified",
+      "ML-KEM in NIST FIPS 203"
+    ]
   },
   {
     "id": "L10096",
@@ -4069,6 +4365,10 @@
     "logit": null,
     "key_terms": [
       "Operational"
+    ],
+    "stem_clues": [
+      "operational purpose",
+      "FIPS 203 encapsulation"
     ]
   },
   {
@@ -4115,8 +4415,11 @@
     "logit": null,
     "key_terms": [
       "FIPS 197",
+      "AES"
+    ],
+    "stem_clues": [
       "AES",
-      "Encryption"
+      "NIST FIPS 197"
     ]
   },
   {
@@ -4164,6 +4467,10 @@
     "key_terms": [
       "3DES",
       "Encryption"
+    ],
+    "stem_clues": [
+      "SP 800-67 Revision 2",
+      "Data Encryption Algorithm"
     ]
   },
   {
@@ -4210,6 +4517,10 @@
     "logit": null,
     "key_terms": [
       "DES"
+    ],
+    "stem_clues": [
+      "FIPS 46-3",
+      "up a single DES"
     ]
   },
   {
@@ -4262,6 +4573,10 @@
     "key_terms": [
       "RFC",
       "Roles"
+    ],
+    "stem_clues": [
+      "RFC 8439 defines ChaCha20 and Poly1305",
+      "components fulfill"
     ]
   },
   {
@@ -4307,6 +4622,10 @@
     "key_terms": [
       "RSA",
       "RFC"
+    ],
+    "stem_clues": [
+      "FIPS 186-5",
+      "cryptographic function is specified for RSA"
     ]
   },
   {
@@ -4348,7 +4667,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "ECC / ECDSA"
+    ],
+    "stem_clues": [
+      "NIST FIPS 186-5",
+      "specify for ECDSA"
+    ]
   },
   {
     "id": "L10104",
@@ -4391,7 +4717,13 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "ML-KEM and ML-DSA (post-quantum)"
+    ],
+    "stem_clues": [
+      "algorithm family in NIST FIPS 204"
+    ]
   },
   {
     "id": "L10106",
@@ -4449,6 +4781,10 @@
     "key_terms": [
       "FIPS 197",
       "Encryption"
+    ],
+    "stem_clues": [
+      "NIST FIPS 197",
+      "cryptographic key lengths"
     ]
   },
   {
@@ -4493,6 +4829,10 @@
     "logit": null,
     "key_terms": [
       "RSA"
+    ],
+    "stem_clues": [
+      "SP 800-57 Part 1",
+      "3072-bit RSA moduli"
     ]
   },
   {
@@ -4537,6 +4877,10 @@
     "logit": null,
     "key_terms": [
       "RSA"
+    ],
+    "stem_clues": [
+      "SP 800-57 Part 1",
+      "384-511 bit ECC keys"
     ]
   },
   {
@@ -4580,7 +4924,15 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "ECC / ECDSA",
+      "3DES (TDEA)"
+    ],
+    "stem_clues": [
+      "SP 800-131A Revision 2",
+      "applying cryptographic protection"
+    ]
   },
   {
     "id": "L10110",
@@ -4636,7 +4988,14 @@
       "E"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "ECC / ECDSA",
+      "ML-KEM and ML-DSA (post-quantum)"
+    ],
+    "stem_clues": [
+      "properties can a digital"
+    ]
   },
   {
     "id": "L10113",
@@ -4679,7 +5038,13 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Salting"
+    ],
+    "stem_clues": [
+      "define a salt in a cryptographic"
+    ]
   },
   {
     "id": "L10114",
@@ -4724,7 +5089,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hardware"
+      "ML-KEM and ML-DSA (post-quantum)",
+      "Transport/communication"
+    ],
+    "stem_clues": [
+      "integrated circuit built",
+      "cryptographic operations such as key generation"
     ]
   },
   {
@@ -4772,6 +5142,10 @@
     "key_terms": [
       "Physical",
       "Device"
+    ],
+    "stem_clues": [
+      "physical computing device",
+      "safeguards and manages cryptographic keys"
     ]
   },
   {
@@ -4815,7 +5189,15 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "3DES (TDEA)",
+      "ML-KEM (post-quantum key encapsulation)"
+    ],
+    "stem_clues": [
+      "scope of a key",
+      "SP 800-57 Part 1"
+    ]
   },
   {
     "id": "L10117",
@@ -4856,7 +5238,10 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "define a trusted execution environment"
+    ]
   },
   {
     "id": "L10118",
@@ -4904,6 +5289,10 @@
     "key_terms": [
       "NIST SP 800-53",
       "Obfuscation"
+    ],
+    "stem_clues": [
+      "obfuscation and self-checking",
+      "SP 800-53 Revision 5"
     ]
   },
   {
@@ -4948,6 +5337,10 @@
     "logit": null,
     "key_terms": [
       "SHA-256"
+    ],
+    "stem_clues": [
+      "digest produced by SHA-256",
+      "NIST FIPS 180-4"
     ]
   },
   {
@@ -4992,6 +5385,10 @@
     "logit": null,
     "key_terms": [
       "SHA-512"
+    ],
+    "stem_clues": [
+      "NIST FIPS 180-4",
+      "digest generated by SHA-512"
     ]
   },
   {
@@ -5040,8 +5437,11 @@
     "key_terms": [
       "SHA-1",
       "Compliance",
-      "Service",
       "Hash"
+    ],
+    "stem_clues": [
+      "SHA-1 and a 2048-bit key",
+      "SP 800-131A Revision 2"
     ]
   },
   {
@@ -5089,6 +5489,10 @@
     "key_terms": [
       "SHA-1",
       "Length"
+    ],
+    "stem_clues": [
+      "SHA-1",
+      "specified in NIST FIPS 180-4"
     ]
   },
   {
@@ -5136,6 +5540,10 @@
     "key_terms": [
       "MD5",
       "RFC"
+    ],
+    "stem_clues": [
+      "IETF RFC 6151",
+      "MD5 no longer acceptable"
     ]
   },
   {
@@ -5177,7 +5585,10 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "FIPS 202 standardize"
+    ]
   },
   {
     "id": "L10125",
@@ -5223,6 +5634,9 @@
     "logit": null,
     "key_terms": [
       "HMAC"
+    ],
+    "stem_clues": [
+      "FIPS 198-1 define HMAC"
     ]
   },
   {
@@ -5272,6 +5686,10 @@
       "HMAC",
       "Microservices",
       "Public"
+    ],
+    "stem_clues": [
+      "integrity and origin",
+      "HMAC from an unkeyed digest"
     ]
   },
   {
@@ -5317,8 +5735,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "TLS",
-      "Application"
+      "TLS"
+    ],
+    "stem_clues": [
+      "gateways to enforce mutual TLS certificate",
+      "reject unencrypted connections"
     ]
   },
   {
@@ -5374,6 +5795,10 @@
     "key_terms": [
       "NIST SP 800-53",
       "HR"
+    ],
+    "stem_clues": [
+      "SP 800-53 configuration",
+      "complete before finalizing"
     ]
   },
   {
@@ -5419,7 +5844,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Reviews"
+      "Application restart",
+      "Updating diagrams"
+    ],
+    "stem_clues": [
+      "production firewall rule"
     ]
   },
   {
@@ -5465,7 +5894,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Server"
+      "Dependencies"
+    ],
+    "stem_clues": [
+      "deploy a critical patch",
+      "enterprise patch management"
     ]
   },
   {
@@ -5514,6 +5947,10 @@
       "DNS",
       "TLS",
       "RFC"
+    ],
+    "stem_clues": [
+      "complete content",
+      "DNS label"
     ]
   },
   {
@@ -5565,6 +6002,10 @@
       "TLS",
       "RFC",
       "Public"
+    ],
+    "stem_clues": [
+      "removing static RSA and static Diffie-Hellman",
+      "public-key key exchange"
     ]
   },
   {
@@ -5611,6 +6052,9 @@
     "logit": null,
     "key_terms": [
       "Transport Layer Security"
+    ],
+    "stem_clues": [
+      "protocol versions is formally deprecated"
     ]
   },
   {
@@ -5661,6 +6105,10 @@
       "RFC",
       "Passive",
       "Domain"
+    ],
+    "stem_clues": [
+      "DNSSEC under IETF RFC 4033",
+      "DNSSEC omit"
     ]
   },
   {
@@ -5709,6 +6157,10 @@
     "logit": null,
     "key_terms": [
       "Secret"
+    ],
+    "stem_clues": [
+      "algorithm to establish a shared secret",
+      "believed to remain secure"
     ]
   },
   {
@@ -5757,6 +6209,10 @@
       "TLS",
       "Symmetric",
       "Servers"
+    ],
+    "stem_clues": [
+      "symmetric cipher is explicitly",
+      "IETF for TLS"
     ]
   },
   {
@@ -5801,7 +6257,15 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "ECC / ECDSA",
+      "AES"
+    ],
+    "stem_clues": [
+      "digital signature algorithm",
+      "adversaries possessing a large-scale quantum computer"
+    ]
   },
   {
     "id": "L10140",
@@ -5853,8 +6317,10 @@
     "logit": null,
     "key_terms": [
       "Public key",
-      "Public",
-      "File"
+      "Public"
+    ],
+    "stem_clues": [
+      "key and signature"
     ]
   },
   {
@@ -5908,8 +6374,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hardening",
-      "Database"
+      "Hardening"
+    ],
+    "stem_clues": [
+      "hardening a credential",
+      "subscriber passwords under NIST SP 800-63B-4"
     ]
   },
   {
@@ -5962,11 +6431,12 @@
     "logit": null,
     "key_terms": [
       "Maintenance window",
-      "Application",
-      "Database",
-      "Server",
       "Active",
-      "File"
+      "Audit"
+    ],
+    "stem_clues": [
+      "active configuration and inspects the diff",
+      "scheduled maintenance window"
     ]
   },
   {
@@ -6015,6 +6485,10 @@
     "key_terms": [
       "TLS",
       "RFC"
+    ],
+    "stem_clues": [
+      "TLS certificate",
+      "RFC 9525 rules"
     ]
   },
   {
@@ -6096,6 +6570,10 @@
       "Maintenance window",
       "Servers",
       "Health"
+    ],
+    "stem_clues": [
+      "maintenance window",
+      "root cause"
     ]
   }
 ]

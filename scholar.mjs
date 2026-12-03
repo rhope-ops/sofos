@@ -1,5 +1,5 @@
 /**
- * Umbrella Scholar 6-part guide model and R30 isolated guided-question scorer.
+ * Scholar 6-part guide model and R30 isolated guided-question scorer.
  * Enforces R30: guided questions inside Scholar guides are scored strictly in
  * memory and NEVER record to local stats or telemetry batches.
  */
@@ -14,7 +14,7 @@ export const SCHOLAR_SECTIONS = [
 ];
 
 /**
- * Validate that an Umbrella Scholar guide object contains the required fields
+ * Validate that a Scholar guide object contains the required fields
  * of the 6-part guide format (summary, how_it_works, on_the_job,
  * how_the_exam_asks, optional picture, guided_questions).
  * @param {object} guide Guide object from scholar-D*.json.

@@ -684,7 +684,7 @@
       "G-D2-162"
     ],
     "scholar_id": "SG-1.3-02",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D1-044",
@@ -804,7 +804,7 @@
     "acronym": "HTTPS",
     "domain": "1",
     "objective": "1.3",
-    "plain_definition": "HTTPS secures standard HTTP web traffic by wrapping it inside an encrypted and authenticated Transport Layer Security (TLS) session. It protects web requests and responses from eavesdropping and tampering between browsers and servers.",
+    "plain_definition": "HTTPS secures standard HTTP web traffic on TCP port 443 by wrapping it inside an encrypted and authenticated Transport Layer Security (TLS) session. It protects web requests and responses from eavesdropping and tampering between browsers and servers.",
     "related_ids": [
       "G-ACR-021",
       "G-D2-092",
@@ -828,7 +828,7 @@
       "G-D1-084"
     ],
     "scholar_id": "SG-1.3-02",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D1-053",
@@ -939,7 +939,7 @@
       "G-D1-037"
     ],
     "scholar_id": "SG-1.3-02",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D1-060",
@@ -1099,7 +1099,7 @@
       "G-D1-062"
     ],
     "scholar_id": "SG-1.3-02",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D1-070",
@@ -1235,7 +1235,7 @@
     "acronym": "SSH",
     "domain": "1",
     "objective": "1.3",
-    "plain_definition": "Secure Shell (SSH) is a cryptographic network protocol that enables encrypted remote logins, command execution, and file transfers across untrusted networks. It replaces legacy cleartext tools like Telnet by authenticating hosts and protecting sessions from interception.",
+    "plain_definition": "Secure Shell (SSH) is a cryptographic network protocol on TCP port 22 that enables encrypted remote logins, command execution, and file transfers across untrusted networks. It replaces legacy cleartext tools like Telnet by authenticating hosts and protecting sessions from interception.",
     "related_ids": [
       "G-D3-047",
       "G-D2-124",
@@ -1259,7 +1259,7 @@
       "G-D1-083"
     ],
     "scholar_id": "SG-1.3-02",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D1-080",
@@ -1307,7 +1307,7 @@
       "G-D1-079"
     ],
     "scholar_id": "SG-1.3-02",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D1-083",
@@ -1323,7 +1323,7 @@
       "G-D1-079"
     ],
     "scholar_id": "SG-1.3-02",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D1-084",
@@ -1403,7 +1403,7 @@
       "G-D4-043"
     ],
     "scholar_id": "SG-1.3-02",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D1-089",
@@ -1418,7 +1418,7 @@
       "G-D1-002",
       "G-D1-005"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-1.1-03",
     "category": "term"
   },
   {
@@ -1434,7 +1434,7 @@
       "G-D1-007",
       "G-D1-089"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-1.1-03",
     "category": "term"
   },
   {
@@ -1799,7 +1799,7 @@
       "G-D2-030",
       "G-D2-020"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-2.2-01",
     "category": "term"
   },
   {
@@ -2672,7 +2672,7 @@
     "acronym": "VNC",
     "domain": "2",
     "objective": "2.3",
-    "plain_definition": "Virtual Network Computing (VNC) is a cross-platform remote desktop sharing tool built on the Remote Framebuffer (RFB) protocol. Exposed or weakly authenticated VNC servers let attackers view screens and take interactive control of hosts.",
+    "plain_definition": "Virtual Network Computing (VNC) is a cross-platform remote desktop sharing tool built on the Remote Framebuffer (RFB) protocol over TCP port 5900 by default. Exposed or weakly authenticated VNC servers let attackers view screens and take interactive control of hosts unless tunneled over SSH or a VPN.",
     "related_ids": [
       "G-D2-139",
       "G-D2-067",
@@ -3226,11 +3226,11 @@
   },
   {
     "id": "G-D2-113",
-    "term": "RDP - TCP 3389",
+    "term": "RDP - TCP/UDP 3389",
     "acronym": "RDP",
     "domain": "2",
     "objective": "2.4",
-    "plain_definition": "Remote Desktop Protocol (RDP) provides graphical remote administration for Windows hosts over TCP port 3389 by default. Leaving port 3389 exposed to the public internet makes systems prime targets for credential stuffing and ransomware intrusions.",
+    "plain_definition": "Remote Desktop Protocol (RDP) provides graphical remote administration for Windows hosts over TCP port 3389 by default, with optional UDP port 3389 transport supported since RDP 8.0. Leaving port 3389 exposed to the public internet makes systems prime targets for credential stuffing and ransomware intrusions.",
     "related_ids": [
       "G-D3-041",
       "G-D2-067",
@@ -3524,7 +3524,7 @@
       "G-D2-125"
     ],
     "scholar_id": "SG-2.4-05",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D2-132",
@@ -3984,7 +3984,7 @@
       "G-D2-148",
       "G-D2-149"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-2.5-03",
     "category": "term"
   },
   {
@@ -5132,8 +5132,24 @@
       "G-D2-013",
       "G-D2-010"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-2.1-02",
     "category": "metric"
+  },
+  {
+    "id": "G-D2-233",
+    "term": "TACACS+ - TCP 49",
+    "acronym": "TACACS+",
+    "domain": "2",
+    "objective": "2.4",
+    "plain_definition": "Terminal Access Controller Access-Control System Plus (TACACS+) centralizes network device authentication, authorization, and accounting (AAA) over TCP port 49. Unlike RADIUS, TACACS+ separates authentication from authorization and encrypts the entire packet payload.",
+    "related_ids": [
+      "G-D2-112",
+      "G-D2-097",
+      "G-D2-099",
+      "G-D2-100"
+    ],
+    "scholar_id": "SG-2.4-03",
+    "category": "port"
   },
   {
     "id": "G-D3-001",
@@ -5602,7 +5618,7 @@
     "acronym": "FTPS",
     "domain": "3",
     "objective": "3.2",
-    "plain_definition": "FTPS wraps traditional File Transfer Protocol sessions inside Transport Layer Security encryption to protect credentials and transferred files. It preserves standard FTP workflows while defending data in transit against interception.",
+    "plain_definition": "FTPS wraps traditional File Transfer Protocol sessions inside Transport Layer Security encryption on TCP ports 989 (data) and 990 (implicit TLS control), or TCP port 21 with explicit TLS. It preserves standard FTP workflows while defending credentials and files in transit against interception.",
     "related_ids": [
       "G-D3-029",
       "G-D3-059",
@@ -5626,7 +5642,7 @@
       "G-D1-052"
     ],
     "scholar_id": "SG-3.2-03",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D3-032",
@@ -5690,7 +5706,7 @@
       "G-ACR-008"
     ],
     "scholar_id": "SG-3.2-03",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D3-036",
@@ -5713,7 +5729,7 @@
     "acronym": "L2TP",
     "domain": "3",
     "objective": "3.2",
-    "plain_definition": "Layer 2 Tunneling Protocol (L2TP) creates virtual Layer 2 point-to-point links across packet-switched IP networks. Because L2TP provides framing without built-in encryption, deployments typically combine it with IPsec.",
+    "plain_definition": "Layer 2 Tunneling Protocol (L2TP) creates virtual Layer 2 point-to-point links across packet-switched IP networks using UDP port 1701. Because L2TP provides framing without built-in encryption, deployments typically combine it with IPsec (UDP 500/4500).",
     "related_ids": [
       "G-D3-031",
       "G-D1-052",
@@ -5777,7 +5793,7 @@
     "acronym": "RDP",
     "domain": "3",
     "objective": "3.2",
-    "plain_definition": "Remote Desktop Protocol (RDP) streams a remote host's graphical desktop interface to a client endpoint over TCP port 3389. Exposing RDP directly to the internet creates a high-value target, so teams restrict it behind VPNs and multifactor authentication.",
+    "plain_definition": "Remote Desktop Protocol (RDP) streams a remote host's graphical desktop interface to a client endpoint over TCP port 3389 (primary) and optional UDP port 3389 transport. Exposing RDP directly to the internet creates a high-value target, so teams restrict it behind VPNs, NLA, and multifactor authentication.",
     "related_ids": [
       "G-D2-067",
       "G-D2-113",
@@ -5793,7 +5809,7 @@
     "acronym": "SCP",
     "domain": "3",
     "objective": "3.2",
-    "plain_definition": "Secure Copy Protocol (SCP) transfers files between networked computers over an encrypted SSH channel. Using SSH underneath protects both authentication credentials and file contents from eavesdropping.",
+    "plain_definition": "Secure Copy Protocol (SCP) transfers files between networked computers over an encrypted SSH channel on TCP port 22. Using SSH underneath protects both authentication credentials and file contents from eavesdropping.",
     "related_ids": [
       "G-D2-124",
       "G-D1-078",
@@ -5857,7 +5873,7 @@
     "acronym": null,
     "domain": "3",
     "objective": "3.2",
-    "plain_definition": "SSH tunneling forwards TCP traffic from a specified local or remote port through an encrypted SSH session. Administrators explicitly configure port forwarding to protect legacy protocols or reach internal services safely.",
+    "plain_definition": "SSH tunneling forwards TCP traffic from a specified local or remote port through an encrypted SSH session on TCP port 22. Administrators explicitly configure port forwarding to protect legacy protocols or reach internal services safely.",
     "related_ids": [
       "G-D3-045",
       "G-D1-078",
@@ -5961,7 +5977,7 @@
       "G-D3-046"
     ],
     "scholar_id": "SG-3.2-03",
-    "category": "port"
+    "category": "term"
   },
   {
     "id": "G-D3-053",
@@ -6925,7 +6941,7 @@
     "acronym": "RTO",
     "domain": "3",
     "objective": "3.4",
-    "plain_definition": "Recovery time objective (RTO) sets the maximum downtime an information system can remain unavailable before the outage seriously harms organizational operations. Architecture choices like hot sites or automated failover are sized to meet this deadline.",
+    "plain_definition": "Recovery time objective (RTO) sets the target duration within which an information system must be restored after a disruption. Together with Work Recovery Time (WRT), RTO must stay within Maximum Tolerable Downtime (RTO + WRT <= MTD).",
     "related_ids": [
       "G-D3-112",
       "G-D1-019",
@@ -7084,14 +7100,14 @@
     "acronym": "MTD",
     "domain": "3",
     "objective": "3.4",
-    "plain_definition": "The maximum total duration a business process or system can remain unavailable before the organization suffers unacceptable operational, financial, or mission impact. Recovery Time Objective (RTO) must always be shorter than MTD.",
+    "plain_definition": "The maximum total duration a business process or system can remain unavailable before the organization suffers unacceptable operational, financial, or mission impact. Recovery Time Objective (RTO) plus Work Recovery Time (WRT) must stay within MTD.",
     "related_ids": [
       "G-D3-113",
       "G-D3-112",
       "G-D3-103",
       "G-D5-025"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-3.4-04",
     "category": "metric"
   },
   {
@@ -7107,7 +7123,7 @@
       "G-D3-113",
       "G-D3-123"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-3.4-04",
     "category": "metric"
   },
   {
@@ -8299,7 +8315,7 @@
     "acronym": "SNMP",
     "domain": "4",
     "objective": "4.4",
-    "plain_definition": "A standard network protocol used to exchange monitoring metrics and configuration commands between central management consoles and device agents. Secure deployments use SNMPv3 to encrypt and authenticate management traffic.",
+    "plain_definition": "A standard network protocol using UDP port 161 (queries) and UDP port 162 (traps) to exchange monitoring metrics and configuration commands between central management consoles and device agents. Secure deployments use SNMPv3 to encrypt and authenticate management traffic.",
     "related_ids": [
       "G-D4-069",
       "G-D2-123",
@@ -8315,7 +8331,7 @@
     "acronym": null,
     "domain": "4",
     "objective": "4.4",
-    "plain_definition": "A standard logging protocol that lets network devices, servers, and applications transmit structured event notifications to a central collector. Uniform message formatting simplifies enterprise-wide log aggregation and analysis.",
+    "plain_definition": "A standard logging protocol using UDP port 514 (cleartext) or TCP port 6514 (Syslog over TLS) that lets network devices, servers, and applications transmit structured event notifications to a central collector. Uniform message formatting simplifies enterprise-wide log aggregation and analysis.",
     "related_ids": [
       "G-D4-067",
       "G-D2-126",
@@ -8635,7 +8651,7 @@
     "acronym": "LDAP",
     "domain": "4",
     "objective": "4.5",
-    "plain_definition": "An open protocol used to query and manage distributed X.500-style directory services that store user accounts, groups, and organizational attributes. Enterprise networks rely on it—typically secured over TLS—for centralized identity lookups.",
+    "plain_definition": "An open protocol operating on TCP port 389 (or TCP port 636 for LDAPS over TLS) used to query and manage distributed X.500-style directory services that store user accounts, groups, and organizational attributes. Enterprise networks rely on it for centralized identity lookups.",
     "related_ids": [
       "G-D2-099",
       "G-D2-177",
@@ -8690,7 +8706,7 @@
       "G-ACR-011",
       "G-D2-194"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-4.5-04",
     "category": "term"
   },
   {
@@ -8823,7 +8839,7 @@
   },
   {
     "id": "G-D4-108",
-    "term": "Security Assertions Markup Language",
+    "term": "Security Assertion Markup Language",
     "acronym": "SAML",
     "domain": "4",
     "objective": "4.5",
@@ -8993,7 +9009,7 @@
       "G-D4-131",
       "G-D2-230"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-4.6-02",
     "category": "term"
   },
   {
@@ -9999,7 +10015,7 @@
       "G-D4-116",
       "G-D3-113"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-4.4-01",
     "category": "metric"
   },
   {
@@ -10350,7 +10366,7 @@
       "G-D5-094",
       "G-D4-032"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-5.2-03",
     "category": "metric"
   },
   {
@@ -10699,7 +10715,7 @@
       "G-D5-051",
       "G-D3-084"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-5.3-01",
     "category": "term"
   },
   {
@@ -10730,7 +10746,7 @@
       "G-D5-057",
       "G-D5-056"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-5.3-01",
     "category": "term"
   },
   {
@@ -10856,7 +10872,7 @@
       "G-D5-032",
       "G-D5-021"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-5.3-01",
     "category": "metric"
   },
   {
@@ -10952,7 +10968,7 @@
       "G-ACR-018",
       "G-D1-082"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-5.5-03",
     "category": "term"
   },
   {
@@ -10968,7 +10984,7 @@
       "G-ACR-018",
       "G-D1-082"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-5.5-03",
     "category": "term"
   },
   {
@@ -11443,7 +11459,7 @@
       "G-D5-089",
       "G-D4-031"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-2.1-01",
     "category": "term"
   },
   {
@@ -11603,7 +11619,7 @@
       "G-D5-105",
       "G-D5-103"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-5.5-03",
     "category": "term"
   },
   {
@@ -11619,7 +11635,7 @@
       "G-D5-106",
       "G-D5-104"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-5.5-03",
     "category": "term"
   },
   {
@@ -11635,7 +11651,7 @@
       "G-D5-105",
       "G-D5-106"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-5.5-03",
     "category": "term"
   },
   {
@@ -11651,7 +11667,7 @@
       "G-D5-106",
       "G-D5-102"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-5.5-03",
     "category": "term"
   },
   {
@@ -11667,7 +11683,7 @@
       "G-D5-106",
       "G-D5-104"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-5.5-03",
     "category": "term"
   },
   {
@@ -11683,7 +11699,7 @@
       "G-D5-105",
       "G-D5-104"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-5.5-03",
     "category": "term"
   },
   {
@@ -11730,7 +11746,7 @@
       "G-D5-087",
       "G-D3-106"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-5.5-03",
     "category": "term"
   },
   {
@@ -12239,7 +12255,7 @@
       "G-D5-022",
       "G-D5-142"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-5.2-03",
     "category": "metric"
   },
   {
@@ -12255,7 +12271,7 @@
       "G-D5-021",
       "G-D5-022"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-5.2-03",
     "category": "metric"
   },
   {
@@ -12271,7 +12287,7 @@
       "G-D2-228",
       "G-D4-118"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-2.6-01",
     "category": "acronym"
   },
   {
@@ -12287,7 +12303,7 @@
       "G-D2-197",
       "G-ACR-014"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-4.1-03",
     "category": "acronym"
   },
   {
@@ -12303,7 +12319,7 @@
       "G-D1-017",
       "G-D1-026"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-1.2-01",
     "category": "acronym"
   },
   {
@@ -12319,7 +12335,7 @@
       "G-D2-002",
       "G-D2-143"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-2.1-02",
     "category": "acronym"
   },
   {
@@ -12335,7 +12351,7 @@
       "G-D2-208",
       "G-D2-193"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-2.5-03",
     "category": "acronym"
   },
   {
@@ -12351,7 +12367,7 @@
       "G-ACR-010",
       "G-D3-097"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-3.1-01",
     "category": "acronym"
   },
   {
@@ -12367,7 +12383,7 @@
       "G-D4-024",
       "G-D4-074"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-4.1-02",
     "category": "acronym"
   },
   {
@@ -12383,7 +12399,7 @@
       "G-D2-088",
       "G-D4-071"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-3.1-01",
     "category": "acronym"
   },
   {
@@ -12399,7 +12415,7 @@
       "G-D4-025",
       "G-D4-043"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-4.1-02",
     "category": "acronym"
   },
   {
@@ -12415,7 +12431,7 @@
       "G-D3-008",
       "G-D3-013"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-3.1-01",
     "category": "acronym"
   },
   {
@@ -12431,7 +12447,7 @@
       "G-D4-091",
       "G-D4-082"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-4.5-04",
     "category": "acronym"
   },
   {
@@ -12447,7 +12463,7 @@
       "G-ACR-016",
       "G-D4-001"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-3.1-01",
     "category": "acronym"
   },
   {
@@ -12463,7 +12479,7 @@
       "G-D2-002",
       "G-D4-077"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-4.3-01",
     "category": "acronym"
   },
   {
@@ -12479,7 +12495,7 @@
       "G-D4-019",
       "G-D4-037"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-4.1-03",
     "category": "acronym"
   },
   {
@@ -12495,7 +12511,7 @@
       "G-D1-059",
       "G-D1-034"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-1.3-01",
     "category": "acronym"
   },
   {
@@ -12511,7 +12527,7 @@
       "G-ACR-010",
       "G-D3-097"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-3.1-01",
     "category": "acronym"
   },
   {
@@ -12527,7 +12543,7 @@
       "G-D4-117",
       "G-ACR-018"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-4.6-01",
     "category": "acronym"
   },
   {
@@ -12543,7 +12559,7 @@
       "G-D5-012",
       "G-D4-149"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-4.4-01",
     "category": "acronym"
   },
   {
@@ -12559,7 +12575,7 @@
       "G-D1-039",
       "G-D2-183"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-2.5-06",
     "category": "acronym"
   },
   {
@@ -12575,7 +12591,7 @@
       "G-D4-101",
       "G-D2-093"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-4.5-01",
     "category": "acronym"
   },
   {
@@ -12591,7 +12607,7 @@
       "G-D1-082",
       "G-ACR-015"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-1.3-02",
     "category": "acronym"
   },
   {
@@ -12607,7 +12623,7 @@
       "G-D4-012",
       "G-D3-097"
     ],
-    "scholar_id": null,
+    "scholar_id": "SG-2.3-03",
     "category": "acronym"
   }
 ]

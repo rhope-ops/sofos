@@ -1,6 +1,11 @@
 /**
  * Local persistence layer for Sofos using the `sofos:` key prefix, supporting
- * polymorphic answers, integer scoreSumBp stats, and manifest-only pruning.
+ * polymorphic answers, integer scoreSumBp stats, reload timer reset, compact
+ * telemetry event retention, and manifest-only pruning.
+ *
+ * Network: none (browser Web Storage / localStorage only).
+ * Writes: sofos:* keys in localStorage.
+ * Credentials: none.
  */
 
 import {
@@ -112,7 +117,7 @@ export function saveJson(key, val) {
       || err?.code === 1014;
     showStorageNotice(
       isQuota
-        ? 'Device storage is full. Export your progress or clear space in Settings to keep saving.'
+        ? 'Device storage is full. Clear site data in your browser settings to keep saving.'
         : 'Unable to save progress on this device.',
       'bad',
     );
@@ -197,9 +202,40 @@ function normalizeSessionPayload(payload) {
   return payload;
 }
 
+const TELEMETRY_ID_RE = /^[LT][0-9]{5}$/;
+const TELEMETRY_PICKS = new Set(['A', 'B', 'C', 'D']);
+const MAX_STORED_TELEMETRY_EVENTS = 90;
+
+/** Sanitize and cap persisted telemetryEvents to at most 90 compact wire-shape objects. */
+function compactTelemetryEvents(rawEvents) {
+  const seen = new Set();
+  const out = [];
+  for (const ev of rawEvents) {
+    if (!ev || typeof ev !== 'object' || !TELEMETRY_ID_RE.test(String(ev.id || ''))) continue;
+    if (seen.has(ev.id)) continue;
+    seen.add(ev.id);
+    const pick = TELEMETRY_PICKS.has(ev.pick) ? ev.pick : null;
+    const scoreBp = clampScoreBp(ev.score_bp);
+    out.push({
+      id: ev.id,
+      score_bp: pick !== null ? (scoreBp >= 10000 ? 10000 : 0) : scoreBp,
+      assisted: Boolean(ev.assisted),
+      pick,
+      miss_mask: pick !== null ? 0 : Math.max(0, Math.min(63, Math.trunc(Number(ev.miss_mask) || 0))),
+      tb: Math.max(0, Math.min(3, Math.trunc(Number(ev.tb) || 0))),
+    });
+    if (out.length >= MAX_STORED_TELEMETRY_EVENTS) break;
+  }
+  return out;
+}
+
 /** Return an ID-only snapshot of a session, exam, or adaptive run for compact persistence. */
 export function dehydrateRun(run) {
-  return compactRunPayload(normalizeSessionPayload(run));
+  const compacted = compactRunPayload(normalizeSessionPayload(run));
+  if (compacted && Array.isArray(compacted.telemetryEvents)) {
+    compacted.telemetryEvents = compactTelemetryEvents(compacted.telemetryEvents);
+  }
+  return compacted;
 }
 
 /** Rehydrate an ID-only run by resolving `itemIds` against an array, Map, or `{ [id]: item }` index. */
@@ -228,9 +264,13 @@ export function hydrateRun(run, itemLookup) {
   return { ...run, itemIds: [...ids], items };
 }
 
-/** Load the active quiz session if present. */
+/** Load the active quiz session if present and reset itemStartedAt to avoid reload tb_3 inflation. */
 export function loadSession() {
-  return normalizeSessionPayload(loadJson(KEYS.session, null));
+  const session = normalizeSessionPayload(loadJson(KEYS.session, null));
+  if (session && !session.summary) {
+    session.itemStartedAt = Date.now();
+  }
+  return session;
 }
 
 /** Save the active quiz session as an ID-only snapshot with normalized polymorphic answers. */
@@ -262,9 +302,13 @@ export function clearExam() {
   removeKey(KEYS.exam);
 }
 
-/** Load the active adaptive session if present. */
+/** Load the active adaptive session if present and reset itemStartedAt to avoid reload tb_3 inflation. */
 export function loadAdaptive() {
-  return normalizeSessionPayload(loadJson(KEYS.adaptive, null));
+  const adaptive = normalizeSessionPayload(loadJson(KEYS.adaptive, null));
+  if (adaptive && !adaptive.finished) {
+    adaptive.itemStartedAt = Date.now();
+  }
+  return adaptive;
 }
 
 /** Save the active adaptive session as an ID-only snapshot. */
@@ -377,14 +421,17 @@ export function toggleSavedCard(card) {
     saveJson(KEYS.savedCards, list);
     return false;
   }
-  list.unshift({
+  const entry = {
     id: cleanId,
     front: String(card.front || '').trim(),
     back: String(card.back || '').trim(),
     domain: card.domain ?? null,
     objective: card.objective ?? null,
     savedAt: Date.now(),
-  });
+  };
+  if (card.exhibitKind) entry.exhibitKind = String(card.exhibitKind);
+  if (card.scholarId) entry.scholarId = String(card.scholarId);
+  list.unshift(entry);
   saveJson(KEYS.savedCards, list);
   return true;
 }
@@ -459,7 +506,7 @@ export function importAllState(payload, manifest = null) {
   if (typeof payload.nickname === 'string') checkSave(saveJson(KEYS.nickname, payload.nickname));
   checkSave(saveJson(KEYS.schemaVersion, SCHEMA_VERSION));
   if (!writeOk) {
-    return { ok: false, error: 'Device storage is full. Export your progress or clear space in Settings to keep saving.' };
+    return { ok: false, error: 'Device storage is full. Clear site data in your browser settings to keep saving.' };
   }
   const validation = manifest ? validateAgainstManifest(manifest) : null;
   for (const fn of importListeners) {

@@ -1,12 +1,17 @@
 /**
  * 90-minute SY0-801 Exam session state machine for Sofos (D48).
  * Supports free navigation, skip/flag/return, partial PBQ submission (E6),
- * countdown timing, and end-of-exam scoring and telemetry batch generation.
+ * countdown timing, coarse examBand computation, and end-of-exam telemetry generation.
+ *
+ * Network: none (pure client exam state machine).
+ * Writes: none (mutates passed exam object in memory).
+ * Credentials: none.
  */
 
 import { EXAM_MINUTES } from './exam-draw.mjs';
 import { scoreItem } from './engine.mjs';
 import { timeBucket } from './analytics.mjs';
+import { computeExamBand } from './telemetry.mjs';
 
 export const EXAM_PASS_BP = 7500;
 
@@ -224,28 +229,12 @@ export function examProgressCounts(exam) {
   return { total, answered, partial, unanswered: total - answered, flagged };
 }
 
-/**
- * Finalize an exam session, scoring every item (including partial PBQs per E6)
- * and producing domain summaries plus telemetry events for batch flush.
- * @param {object} exam Active exam session.
- * @param {number} nowMs Completion timestamp in ms.
- * @param {boolean} timedOut True when finished due to 90-minute timeout.
- * @returns {object} Final exam summary with scoreBp, passed, domainStats, and events.
- */
-export function finalizeExam(exam, nowMs = Date.now(), timedOut = false) {
-  if (exam.isPaused) {
-    resumeExam(exam, nowMs);
-  }
-  touchCurrentItemTime(exam, nowMs);
-  exam.finished = true;
-  exam.timedOut = Boolean(timedOut);
-  exam.finishedAt = nowMs;
-
+// Score all items in an exam and collect domain aggregates, missed list, and first-try telemetry events.
+function scoreAllExamItems(exam, priorSeen) {
   let scoreSumBp = 0;
   const domainStats = {};
   const telemetryEvents = [];
   const missed = [];
-
   for (const item of exam.items) {
     const resp = exam.responses[item.id];
     const res = scoreItem(item, resp);
@@ -260,12 +249,12 @@ export function finalizeExam(exam, nowMs = Date.now(), timedOut = false) {
     domainStats[dom].total += 1;
     domainStats[dom].scoreSumBp += res.scoreBp;
 
-    if (classifyExamResponse(item, resp) !== 'blank') {
+    if (classifyExamResponse(item, resp) !== 'blank' && !priorSeen.has(item.id)) {
       telemetryEvents.push({
         id: item.id,
         score_bp: res.scoreBp,
         assisted: false,
-        pick: res.pick,
+        pick: item.format === 'single' ? res.pick : null,
         miss_mask: item.format === 'single' ? 0 : res.missMask,
         tb: timeBucket(elapsedMs)
       });
@@ -275,6 +264,33 @@ export function finalizeExam(exam, nowMs = Date.now(), timedOut = false) {
       missed.push({ item, result: res, response: resp, flagged: Boolean(exam.flagged[item.id]) });
     }
   }
+  return { scoreSumBp, domainStats, telemetryEvents, missed };
+}
+
+/**
+ * Finalize an exam session, scoring every item (including partial PBQs per E6)
+ * and producing domain summaries, coarse examBand, and first-try telemetry events.
+ * @param {object} exam Active exam session.
+ * @param {number} nowMs Completion timestamp in ms.
+ * @param {boolean} timedOut True when finished due to 90-minute timeout.
+ * @param {object} opts Optional `{ priorSeenIds }` for cross-session telemetry dedup.
+ * @returns {object} Final exam summary with scoreBp, examBand, passed, domainStats, and events.
+ */
+export function finalizeExam(exam, nowMs = Date.now(), timedOut = false, opts = {}) {
+  if (exam.isPaused) {
+    resumeExam(exam, nowMs);
+  }
+  touchCurrentItemTime(exam, nowMs);
+  exam.finished = true;
+  exam.timedOut = Boolean(timedOut);
+  exam.finishedAt = nowMs;
+
+  const priorSeen = new Set(
+    opts.priorSeenIds && (Array.isArray(opts.priorSeenIds) || opts.priorSeenIds instanceof Set)
+      ? Array.from(opts.priorSeenIds, String)
+      : [],
+  );
+  const { scoreSumBp, domainStats, telemetryEvents, missed } = scoreAllExamItems(exam, priorSeen);
 
   const total = exam.items.length || 1;
   const scoreBp = Math.round(scoreSumBp / total);
@@ -286,12 +302,14 @@ export function finalizeExam(exam, nowMs = Date.now(), timedOut = false) {
 
   const passed = scoreBp >= EXAM_PASS_BP;
   const percent = passed ? Math.round(scoreBp / 100) : Math.min(74, Math.round(scoreBp / 100));
+  const examBand = computeExamBand(scoreBp);
   const pausedTotalMs = Number(exam.pausedTotalMs) || 0;
 
   return {
     total: exam.items.length,
     scoreBp,
     percent,
+    examBand,
     passed,
     timedOut: exam.timedOut,
     paused: Boolean(exam.paused),

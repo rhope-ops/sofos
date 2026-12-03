@@ -3,7 +3,11 @@
  * Faithfully matches scripts/adaptive_sim.py: Rasch 1PL EAP posterior over
  * GRID [-7..7 step 0.05], fractional quasi-Bernoulli PBQ likelihood, soft
  * domain balancing, enemy/term_id exclusion, 95% CI stopping (n >= 30),
- * 90-item / 90-minute caps, 100-900 scale transform, and R29 disclaimer.
+ * 90-item / 90-minute caps, 100-900 scale transform, catCalibrated gating, and R29 disclaimer.
+ *
+ * Network: none (pure client Rasch 1PL CAT engine).
+ * Writes: none (mutates passed session object in memory).
+ * Credentials: none.
  */
 
 export const STEP = 1.0;
@@ -77,9 +81,9 @@ export function logitToScore(theta, line = PASS_LINE_LOGIT, ppl = POINTS_PER_LOG
   return Math.max(SCORE_MIN, Math.min(SCORE_MAX, raw));
 }
 
-// Resolve item difficulty logit: empirical item.logit when non-null (v1.1+), else (level - 3) * STEP.
-export function itemDifficulty(item) {
-  if (typeof item?.logit === 'number' && Number.isFinite(item.logit)) {
+// Resolve item difficulty logit: empirical item.logit when useEmpirical is true and finite, else (level - 3) * STEP.
+export function itemDifficulty(item, useEmpirical = true) {
+  if (useEmpirical && typeof item?.logit === 'number' && Number.isFinite(item.logit)) {
     return item.logit;
   }
   const level = Number(item?.level) || 3;
@@ -87,14 +91,22 @@ export function itemDifficulty(item) {
 }
 
 /**
- * Initialize a new Adaptive CAT session with Gaussian prior centered at PASS_LINE_LOGIT.
+ * Initialize a new Adaptive CAT session with Gaussian prior centered at the active passing line.
+ * Holds on nominal level logits until manifest.hardnessMeta.catCalibrated is true (or opts.useEmpiricalLogits).
  * @param {Array<object>} items Available test bank items.
- * @param {object} opts Optional { nowMs, lineLogit, seenIds }.
+ * @param {object} opts Optional { nowMs, lineLogit, seenIds, manifest, useEmpiricalLogits }.
  * @returns {object} Adaptive session state.
  */
 export function createAdaptiveSession(items = [], opts = {}) {
   const nowMs = opts.nowMs ?? Date.now();
-  const line = opts.lineLogit ?? PASS_LINE_LOGIT;
+  const useEmpiricalLogits = opts.useEmpiricalLogits !== undefined
+    ? Boolean(opts.useEmpiricalLogits)
+    : Boolean(opts.manifest?.hardnessMeta?.catCalibrated);
+  const calLine = opts.manifest?.hardnessMeta?.catPassLineLogit;
+  const defaultLine = useEmpiricalLogits && typeof calLine === 'number' && Number.isFinite(calLine)
+    ? calLine
+    : PASS_LINE_LOGIT;
+  const line = opts.lineLogit ?? defaultLine;
   const logpost = GRID.map((g) => -0.5 * ((g - line) / PRIOR_SD) ** 2);
   const seenIds = opts.seenIds ? Array.from(new Set(Array.from(opts.seenIds, String))) : [];
   return {
@@ -102,6 +114,7 @@ export function createAdaptiveSession(items = [], opts = {}) {
     mode: 'adaptive',
     beta: true,
     disclaimer: R29_DISCLAIMER,
+    useEmpiricalLogits,
     lineLogit: line,
     logpost,
     est: line,
@@ -158,13 +171,14 @@ export function selectNextAdaptiveItem(session, items, rng = Math.random) {
   if (!eligible.length) {
     return null;
   }
+  const useEmpirical = Boolean(session.useEmpiricalLogits);
   const priorSeen = Array.isArray(session.seenIds) && session.seenIds.length
     ? new Set(session.seenIds)
     : null;
   let candidates = eligible;
   if (priorSeen) {
     const unseen = eligible.filter((item) => !priorSeen.has(item.id));
-    if (unseen.length && unseen.some((item) => Math.abs(itemDifficulty(item) - session.est) <= 2.0)) {
+    if (unseen.length && unseen.some((item) => Math.abs(itemDifficulty(item, useEmpirical) - session.est) <= 2.0)) {
       candidates = unseen;
     }
   }
@@ -174,7 +188,7 @@ export function selectNextAdaptiveItem(session, items, rng = Math.random) {
     const share = DOMAIN_SHARE[dom] ?? 0.2;
     const deficit = share * nextN - (session.seenDomains[dom] || 0);
     const seenPenalty = priorSeen && priorSeen.has(item.id) ? 0.75 : 0;
-    const cost = Math.abs(itemDifficulty(item) - session.est)
+    const cost = Math.abs(itemDifficulty(item, useEmpirical) - session.est)
       - DOMAIN_WEIGHT * deficit
       + seenPenalty
       + rng() * 1e-6;
@@ -227,7 +241,7 @@ function updatePosteriorEap(logpost, b, s) {
  */
 export function recordAdaptiveAnswer(session, item, score, meta = {}) {
   const s = Math.max(0, Math.min(1, Number(score) || 0));
-  const b = itemDifficulty(item);
+  const b = itemDifficulty(item, Boolean(session.useEmpiricalLogits));
   const { est, sd } = updatePosteriorEap(session.logpost, b, s);
 
   session.est = est;

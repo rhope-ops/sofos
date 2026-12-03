@@ -156,25 +156,45 @@ export function scoreItem(item, response) {
   return { score: 0, scoreBp: 0, correct: false, partial: false, partResults: {}, pick: null, missMask: 1 };
 }
 
-// Extract key terms for Hint step 1 from item.key_terms or fallback metadata.
-function extractKeyTerms(item) {
+const INSTRUCTION_UPPER = new Set([
+  'TWO', 'THREE', 'FOUR', 'NOT', 'ALL', 'BEST', 'FIRST', 'MOST', 'LEAST', 'EXCEPT', 'SELECT',
+]);
+
+/**
+ * Return curated verbatim in-stem deciding clues for Hint step 1 / Assisted Terms.
+ * Prefers `item.stem_clues`, falling back only to stem-matched `item.key_terms` (never ALL-CAPS scraping).
+ * @param {object} item Public item object.
+ * @returns {Array<string>} Ordered list of non-empty verbatim stem clues.
+ */
+export function extractStemClues(item) {
+  const stem = String(item?.stem || '');
+  const stemLower = stem.toLowerCase();
+  if (Array.isArray(item?.stem_clues) && item.stem_clues.length > 0) {
+    const valid = item.stem_clues
+      .map((c) => String(c || '').trim())
+      .filter((c) => c.length >= 2 && stemLower.includes(c.toLowerCase()));
+    if (valid.length > 0) return valid.slice(0, 4);
+  }
   if (Array.isArray(item?.key_terms) && item.key_terms.length > 0) {
-    return item.key_terms.slice(0, 5);
+    const matched = item.key_terms
+      .map((t) => String(t || '').trim())
+      .filter((t) => t.length >= 2 && !INSTRUCTION_UPPER.has(t) && stemLower.includes(t.toLowerCase()));
+    if (matched.length > 0) return matched.slice(0, 4);
   }
-  const terms = [];
-  if (item?.point) {
-    terms.push(item.point);
+  return [];
+}
+
+// Extract key terms for Hint step 1: prefer curated in-stem clues, else clean item.key_terms.
+function extractKeyTerms(item) {
+  const clues = extractStemClues(item);
+  if (clues.length > 0) return clues;
+  if (Array.isArray(item?.key_terms) && item.key_terms.length > 0) {
+    return item.key_terms
+      .map((t) => String(t || '').trim())
+      .filter((t) => t.length >= 2 && !INSTRUCTION_UPPER.has(t))
+      .slice(0, 5);
   }
-  const acronyms = (item?.stem || '').match(/\b[A-Z][A-Z0-9-]{2,}\b/g) || [];
-  for (const tok of acronyms) {
-    if (!terms.includes(tok) && terms.length < 4) {
-      terms.push(tok);
-    }
-  }
-  if (!terms.length && item?.objective) {
-    terms.push(`Objective ${item.objective}`);
-  }
-  return terms;
+  return [];
 }
 
 // Return wrong answer IDs for single and choose-n items.

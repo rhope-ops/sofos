@@ -174,7 +174,7 @@ function renderMappingWidget(container, item, opts) {
   const ctx = {
     doc, item, targets, chips, chipLabels, reusable,
     assignments, selectedSlotId: null, selectedChipId: null,
-    disabled: Boolean(opts.disabled), eliminated: new Set(),
+    disabled: Boolean(opts.disabled), eliminated: new Set(), lockedSlots: new Set(),
     onChange: opts.onChange, root: null, slotEls: new Map(), chipEls: new Map(),
   };
   ctx.root = buildMappingDom(ctx);
@@ -188,8 +188,9 @@ function renderMappingWidget(container, item, opts) {
 function buildMappingDom(ctx) {
   const { doc, item, targets, chips, reusable } = ctx;
   const root = createEl(doc, 'div', { class: `pbq-widget pbq-${item.format}` });
+  root.appendChild(createEl(doc, 'p', { class: 'pbq-instruction muted' }, 'Tap a chip in the tray, then tap a socket to place it.'));
   if (reusable) {
-    root.appendChild(createEl(doc, 'div', { class: 'pbq-reusable-badge', role: 'note' }, 'May be used more than once'));
+    root.appendChild(createEl(doc, 'div', { class: 'pbq-reusable-badge', role: 'note' }, 'Chips may be used more than once'));
   }
   const slotList = createEl(doc, 'div', { class: 'pbq-slots', role: 'list', 'aria-label': 'Target slots' });
   for (let i = 0; i < targets.length; i += 1) {
@@ -197,25 +198,32 @@ function buildMappingDom(ctx) {
     slotList.appendChild(row);
   }
   root.appendChild(slotList);
-  const tray = createEl(doc, 'div', { class: 'pbq-tray', role: 'group', 'aria-label': 'Available choices', tabindex: '0' });
+  const trayWrap = createEl(doc, 'div', { class: 'pbq-tray-wrap' });
+  const trayHead = createEl(doc, 'div', { class: 'pbq-tray-head' });
+  trayHead.appendChild(createEl(doc, 'span', { class: 'pbq-tray-title' }, 'Token Tray'));
+  trayHead.appendChild(createEl(doc, 'span', { class: 'pbq-tray-sub muted' }, 'Tap a chip to plug in'));
+  const tray = createEl(doc, 'div', { class: 'pbq-tray', role: 'group', 'aria-label': 'Token tray choices', tabindex: '0' });
   for (let i = 0; i < chips.length; i += 1) {
     const chipBtn = buildChipButton(ctx, chips[i], i);
     ctx.chipEls.set(chips[i].id, chipBtn);
     tray.appendChild(chipBtn);
   }
-  root.appendChild(tray);
+  trayWrap.append(trayHead, tray);
+  root.appendChild(trayWrap);
   return root;
 }
 
-// Build a single interactive slot row with assign button, clear button, and feedback slot.
+// Build a single interactive slot row with recessed socket button, clear button, and feedback slot.
 function buildSlotRow(ctx, target, idx) {
   const { doc } = ctx;
   const row = createEl(doc, 'div', { class: 'pbq-slot-row', role: 'listitem', 'data-part-id': target.id });
   const label = createEl(doc, 'div', { class: 'pbq-slot-label' }, target.text);
   const btn = createEl(doc, 'button', {
     type: 'button', class: 'pbq-slot-btn', 'data-slot-id': target.id, 'data-index': idx,
-    'aria-label': `Select choice — Slot ${idx + 1}: ${target.text}`,
-  }, 'Select choice');
+    'aria-label': `Drop or tap a chip — Slot ${idx + 1}: ${target.text}`,
+  });
+  const textSpan = createEl(doc, 'span', { class: 'pbq-slot-value' }, 'Drop or tap a chip');
+  btn.appendChild(textSpan);
   btn.addEventListener('click', () => handleSlotTap(ctx, target.id));
   btn.addEventListener('keydown', (e) => handleSlotKey(ctx, e, target.id, idx));
   const clearBtn = createEl(doc, 'button', {
@@ -224,15 +232,19 @@ function buildSlotRow(ctx, target, idx) {
   clearBtn.addEventListener('click', () => clearSlot(ctx, target.id));
   const fb = createEl(doc, 'div', { class: 'pbq-part-feedback', hidden: '' });
   row.append(label, btn, clearBtn, fb);
-  ctx.slotEls.set(target.id, { row, btn, clearBtn, fb, text: target.text, idx });
+  ctx.slotEls.set(target.id, { row, btn, textSpan, clearBtn, fb, text: target.text, idx });
   return row;
 }
 
-// Build a single interactive token chip button inside the sticky bottom tray.
+// Build a single interactive tactile token chip button inside the sticky bottom tray.
 function buildChipButton(ctx, chip, idx) {
   const btn = createEl(ctx.doc, 'button', {
     type: 'button', class: 'pbq-chip', 'data-chip-id': chip.id, 'data-index': idx, 'aria-pressed': 'false',
-  }, chip.text);
+  });
+  btn.append(
+    createEl(ctx.doc, 'span', { class: 'pbq-chip-grip', 'aria-hidden': 'true' }, '⋮⋮'),
+    createEl(ctx.doc, 'span', { class: 'pbq-chip-text' }, chip.text),
+  );
   btn.addEventListener('click', () => handleChipTap(ctx, chip.id));
   btn.addEventListener('keydown', (e) => handleChipKey(ctx, e, chip.id, idx));
   return btn;
@@ -240,7 +252,7 @@ function buildChipButton(ctx, chip, idx) {
 
 // Handle bidirectional tap on a slot: assign selected chip, or toggle slot selection.
 function handleSlotTap(ctx, slotId) {
-  if (ctx.disabled) {
+  if (ctx.disabled || ctx.lockedSlots.has(slotId)) {
     return;
   }
   if (ctx.selectedChipId) {
@@ -256,7 +268,7 @@ function handleChipTap(ctx, chipId) {
   if (ctx.disabled || ctx.eliminated.has(chipId)) {
     return;
   }
-  if (ctx.selectedSlotId) {
+  if (ctx.selectedSlotId && !ctx.lockedSlots.has(ctx.selectedSlotId)) {
     assignChipToSlot(ctx, ctx.selectedSlotId, chipId);
     return;
   }
@@ -266,9 +278,12 @@ function handleChipTap(ctx, chipId) {
 
 // Assign chipId to slotId, enforcing single-use when reusable_targets is false.
 function assignChipToSlot(ctx, slotId, chipId) {
+  if (ctx.lockedSlots.has(slotId)) {
+    return;
+  }
   if (!ctx.reusable) {
     for (const [otherSlot, assigned] of Object.entries(ctx.assignments)) {
-      if (assigned === chipId && otherSlot !== slotId) {
+      if (assigned === chipId && otherSlot !== slotId && !ctx.lockedSlots.has(otherSlot)) {
         delete ctx.assignments[otherSlot];
       }
     }
@@ -284,7 +299,7 @@ function assignChipToSlot(ctx, slotId, chipId) {
 
 // Clear an assigned token from a slot and notify listeners.
 function clearSlot(ctx, slotId) {
-  if (ctx.disabled) {
+  if (ctx.disabled || ctx.lockedSlots.has(slotId)) {
     return;
   }
   delete ctx.assignments[slotId];
@@ -343,15 +358,19 @@ function syncMappingUi(ctx) {
   for (const [slotId, entry] of ctx.slotEls.entries()) {
     const chipId = ctx.assignments[slotId] || null;
     const chipText = chipId ? ctx.chipLabels.get(chipId) || chipId : null;
-    const visibleLabel = chipText || 'Select choice';
-    entry.btn.textContent = visibleLabel;
-    entry.btn.disabled = ctx.disabled;
-    entry.btn.classList.toggle('is-selected', ctx.selectedSlotId === slotId);
+    const visibleLabel = chipText || 'Drop or tap a chip';
+    const isLocked = ctx.lockedSlots.has(slotId);
+    const slotDisabled = ctx.disabled || isLocked;
+    if (entry.textSpan) entry.textSpan.textContent = visibleLabel;
+    else entry.btn.textContent = visibleLabel;
+    entry.btn.disabled = slotDisabled;
+    entry.btn.classList.toggle('is-selected', !slotDisabled && ctx.selectedSlotId === slotId);
     entry.btn.classList.toggle('is-filled', Boolean(chipId));
-    entry.btn.setAttribute('aria-pressed', String(ctx.selectedSlotId === slotId));
+    entry.btn.classList.toggle('is-locked', isLocked);
+    entry.btn.setAttribute('aria-pressed', String(!slotDisabled && ctx.selectedSlotId === slotId));
     entry.btn.setAttribute('aria-label', `${visibleLabel} — Slot ${entry.idx + 1}: ${entry.text}`);
-    entry.clearBtn.hidden = !chipId || ctx.disabled;
-    entry.clearBtn.disabled = ctx.disabled;
+    entry.clearBtn.hidden = !chipId || slotDisabled;
+    entry.clearBtn.disabled = slotDisabled;
   }
   for (const [chipId, btn] of ctx.chipEls.entries()) {
     const isHidden = (!ctx.reusable && usedChips.has(chipId)) || ctx.eliminated.has(chipId);
@@ -359,6 +378,80 @@ function syncMappingUi(ctx) {
     btn.disabled = ctx.disabled || isHidden;
     btn.classList.toggle('is-selected', ctx.selectedChipId === chipId);
     btn.setAttribute('aria-pressed', String(ctx.selectedChipId === chipId));
+  }
+}
+
+// Apply a progressive hint to a match/place widget, locking revealed slots and notifying onChange.
+function applyMappingHint(ctx, hint) {
+  if (!hint || typeof hint !== 'object') {
+    return;
+  }
+  const elimList = Array.isArray(hint.eliminatedIds)
+    ? hint.eliminatedIds
+    : (Array.isArray(hint.eliminateIds) ? hint.eliminateIds : []);
+  for (const cid of elimList) {
+    ctx.eliminated.add(cid);
+  }
+  const revealMap = {};
+  if (hint.revealedParts && typeof hint.revealedParts === 'object' && !Array.isArray(hint.revealedParts)) {
+    Object.assign(revealMap, hint.revealedParts);
+  }
+  if (hint.revealPart && ctx.item.key && ctx.item.key[hint.revealPart]) {
+    revealMap[hint.revealPart] = ctx.item.key[hint.revealPart];
+  }
+  let revealedAny = false;
+  for (const [slotId, chipId] of Object.entries(revealMap)) {
+    if (!ctx.slotEls.has(slotId) || !chipId) continue;
+    if (!ctx.reusable) {
+      for (const [otherSlot, assigned] of Object.entries(ctx.assignments)) {
+        if (assigned === chipId && otherSlot !== slotId) {
+          delete ctx.assignments[otherSlot];
+        }
+      }
+    }
+    ctx.assignments[slotId] = chipId;
+    ctx.lockedSlots.add(slotId);
+    revealedAny = true;
+  }
+  if (ctx.selectedSlotId && ctx.lockedSlots.has(ctx.selectedSlotId)) {
+    ctx.selectedSlotId = null;
+  }
+  syncMappingUi(ctx);
+  if (revealedAny && typeof ctx.onChange === 'function') {
+    ctx.onChange({ ...ctx.assignments });
+  }
+}
+
+// Display per-part grading markers (or neutral .is-revealed answer markers when revealed).
+function showMappingFeedback(ctx, result) {
+  const parts = result?.partResults || {};
+  const rationales = ctx.item.rationales || {};
+  const isRevealed = Boolean(result?.revealed);
+  if (isRevealed) {
+    for (const [slotId] of ctx.slotEls.entries()) {
+      const expId = ctx.item.key?.[slotId];
+      if (expId) ctx.assignments[slotId] = expId;
+    }
+    syncMappingUi(ctx);
+  }
+  for (const [slotId, entry] of ctx.slotEls.entries()) {
+    const rawPr = parts[slotId];
+    const expId = (typeof rawPr === 'object' && rawPr?.expected) ? rawPr.expected : ctx.item.key?.[slotId];
+    const expText = expId ? ctx.chipLabels.get(expId) || expId : '';
+    const note = rationales[slotId] || '';
+    if (isRevealed) {
+      entry.row.classList.remove('is-correct', 'is-wrong');
+      entry.row.classList.add('is-revealed');
+      entry.fb.textContent = `Answer: ${expText}.${note ? ` ${note}` : ''}`.trim();
+    } else {
+      const isCorrect = typeof rawPr === 'boolean' ? rawPr : Boolean(rawPr?.correct);
+      const hasResult = rawPr !== undefined;
+      entry.row.classList.remove('is-revealed');
+      entry.row.classList.toggle('is-correct', isCorrect);
+      entry.row.classList.toggle('is-wrong', hasResult && !isCorrect);
+      entry.fb.textContent = isCorrect ? (note || 'Correct.') : `Expected: ${expText}. ${note}`.trim();
+    }
+    entry.fb.hidden = false;
   }
 }
 
@@ -374,53 +467,13 @@ function createMappingApi(container, ctx) {
       ctx.disabled = Boolean(flag);
       syncMappingUi(ctx);
     },
-    // Apply a progressive hint (eliminate unused distractor chips or reveal parts).
+    // Apply a progressive hint (eliminate unused distractor chips or reveal and lock parts).
     applyHint(hint) {
-      if (!hint || typeof hint !== 'object') {
-        return;
-      }
-      const elimList = Array.isArray(hint.eliminatedIds)
-        ? hint.eliminatedIds
-        : (Array.isArray(hint.eliminateIds) ? hint.eliminateIds : []);
-      for (const cid of elimList) {
-        ctx.eliminated.add(cid);
-      }
-      const revealMap = {};
-      if (hint.revealedParts && typeof hint.revealedParts === 'object' && !Array.isArray(hint.revealedParts)) {
-        Object.assign(revealMap, hint.revealedParts);
-      }
-      if (hint.revealPart && ctx.item.key && ctx.item.key[hint.revealPart]) {
-        revealMap[hint.revealPart] = ctx.item.key[hint.revealPart];
-      }
-      for (const [slotId, chipId] of Object.entries(revealMap)) {
-        if (!ctx.slotEls.has(slotId) || !chipId) continue;
-        if (!ctx.reusable) {
-          for (const [otherSlot, assigned] of Object.entries(ctx.assignments)) {
-            if (assigned === chipId && otherSlot !== slotId) {
-              delete ctx.assignments[otherSlot];
-            }
-          }
-        }
-        ctx.assignments[slotId] = chipId;
-      }
-      syncMappingUi(ctx);
+      applyMappingHint(ctx, hint);
     },
-    // Display per-part correctness markers and rationales after grading.
+    // Display per-part correctness or revealed answer markers and rationales after grading.
     showFeedback(result) {
-      const parts = result?.partResults || {};
-      const rationales = ctx.item.rationales || {};
-      for (const [slotId, entry] of ctx.slotEls.entries()) {
-        const rawPr = parts[slotId];
-        const isCorrect = typeof rawPr === 'boolean' ? rawPr : Boolean(rawPr?.correct);
-        const hasResult = rawPr !== undefined;
-        entry.row.classList.toggle('is-correct', isCorrect);
-        entry.row.classList.toggle('is-wrong', hasResult && !isCorrect);
-        const expId = (typeof rawPr === 'object' && rawPr?.expected) ? rawPr.expected : ctx.item.key?.[slotId];
-        const expText = expId ? ctx.chipLabels.get(expId) || expId : '';
-        const note = rationales[slotId] || '';
-        entry.fb.textContent = isCorrect ? (note || 'Correct.') : `Expected: ${expText}. ${note}`.trim();
-        entry.fb.hidden = false;
-      }
+      showMappingFeedback(ctx, result);
     },
     // Tear down DOM content created by this widget.
     destroy() {
@@ -459,6 +512,7 @@ function renderOrderWidget(container, item, opts) {
     feedbackResult: null,
   };
   const root = createEl(doc, 'div', { class: 'pbq-widget pbq-order' });
+  root.appendChild(createEl(doc, 'p', { class: 'pbq-instruction muted' }, 'Use Up/Down or tap two steps to swap order.'));
   root.appendChild(ctx.listEl);
   container.innerHTML = '';
   container.appendChild(root);
@@ -559,11 +613,19 @@ function applyOrderRowFeedback(ctx, li, idx, sid) {
     return;
   }
   const expected = Array.isArray(ctx.item.key) ? ctx.item.key[idx] : null;
-  const isHit = expected === sid;
-  li.classList.toggle('is-correct', isHit);
-  li.classList.toggle('is-wrong', !isHit);
   const note = (ctx.item.rationales && ctx.item.rationales[expected]) || '';
   const expText = expected ? ctx.stepLabels.get(expected) || expected : '';
+  if (ctx.feedbackResult.revealed) {
+    li.classList.remove('is-correct', 'is-wrong');
+    li.classList.add('is-revealed');
+    const msg = `Answer: ${expText}.${note ? ` ${note}` : ''}`.trim();
+    li.appendChild(createEl(ctx.doc, 'div', { class: 'pbq-part-feedback' }, msg));
+    return;
+  }
+  const isHit = expected === sid;
+  li.classList.remove('is-revealed');
+  li.classList.toggle('is-correct', isHit);
+  li.classList.toggle('is-wrong', !isHit);
   const msg = isHit ? (note || 'Correct position.') : `Expected step ${idx + 1}: ${expText}. ${note}`.trim();
   li.appendChild(createEl(ctx.doc, 'div', { class: 'pbq-part-feedback' }, msg));
 }
@@ -615,9 +677,12 @@ function createOrderApi(container, ctx) {
         }
       }
     },
-    // Show per-position feedback after grading.
+    // Show per-position feedback (displaying canonical sequence cleanly when revealed).
     showFeedback(result) {
       ctx.feedbackResult = result;
+      if (result?.revealed && Array.isArray(ctx.item.key) && ctx.item.key.length) {
+        ctx.order = ctx.item.key.slice();
+      }
       renderOrderRows(ctx);
     },
     // Tear down DOM content created by this widget.

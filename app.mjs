@@ -3,35 +3,26 @@
  * Boots strictly on `manifest.json`, registers `sw.js`, and lazy-renders each screen.
  */
 
-import { setState, state, subscribe } from './app-state.mjs';
-import { clearCache, loadManifest } from './data-load.mjs';
-import { downloadDiagnostics } from './diagnostics.mjs';
+import { setState, state } from './app-state.mjs';
+import { loadManifest } from './data-load.mjs';
 import { loadFlags } from './flags.mjs';
 import { goBack, navigate, onRouteChange, parseHashRoute, renderChrome } from './nav.mjs';
 import {
   applyPinQuestion,
   applyTheme,
   loadSettings,
-  mountSettingsOfflinePanel,
   saveSettings,
-  syncOfflinePackUi,
 } from './settings.mjs';
 import {
-  clearAdaptive,
-  clearExam,
-  clearSession,
   ensureMigrated,
-  KEYS,
   loadAdaptive,
   loadExam,
   loadSession,
   loadStats,
   onStateImported,
-  removeKey,
   validateAgainstManifest,
 } from './storage.mjs';
 
-let swRegistration = null;
 let activeCleanup = null;
 
 /** Announce a short status message to screen readers via the live region. */
@@ -57,63 +48,19 @@ function updateVersionFooter(manifest) {
   el.textContent = `Sofos · ${ver} · ${dateStr}`;
 }
 
-/** Register `./sw.js` and subscribe to offline pack prefetch progress messages. */
+/** Register `./sw.js` so core assets and all study shards auto-cache silently for offline use. */
 async function registerServiceWorker() {
   if (typeof globalThis.navigator === 'undefined' || !('serviceWorker' in globalThis.navigator)) return null;
   try {
-    swRegistration = await globalThis.navigator.serviceWorker.register('./sw.js', { scope: './' });
-    if (swRegistration.waiting) swRegistration.waiting.postMessage({ type: 'activate' });
-    globalThis.navigator.serviceWorker.addEventListener('message', (event) => {
-      const msg = event.data;
-      if (!msg || typeof msg !== 'object') return;
-      if (msg.type === 'prefetch-progress') {
-        setState({
-          offlineStatus: {
-            ready: false,
-            downloading: true,
-            done: msg.done,
-            total: msg.total,
-            error: null,
-          },
-        });
-      } else if (msg.type === 'prefetch-complete') {
-        setState({
-          offlineStatus: {
-            ready: msg.failed === 0,
-            downloading: false,
-            done: msg.done,
-            total: msg.total,
-            error: msg.failed > 0 ? `${msg.failed} files failed to cache` : null,
-          },
-        });
-        announce(msg.failed === 0 ? 'Offline pack ready.' : 'Offline pack finished with errors.');
-      }
-    });
-    return swRegistration;
+    const reg = await globalThis.navigator.serviceWorker.register('./sw.js', { scope: './' });
+    if (reg.waiting) reg.waiting.postMessage({ type: 'activate' });
+    return reg;
   } catch {
     return null;
   }
 }
 
-/** Request the active Service Worker to download all app assets and study shards. */
-export function triggerOfflinePack() {
-  const worker = swRegistration?.active || globalThis.navigator?.serviceWorker?.controller;
-  if (!worker) {
-    setState({
-      offlineStatus: {
-        ...state.offlineStatus,
-        downloading: false,
-        error: 'Offline service worker unavailable. Reload the page and try again.',
-      },
-    });
-    return false;
-  }
-  setState({ offlineStatus: { ready: false, downloading: true, done: 0, total: 0, error: null } });
-  worker.postMessage({ type: 'prefetch-all' });
-  return true;
-}
-
-/** Rehydrate global app state and active theme from localStorage after an import. */
+/** Rehydrate global app state and active theme from localStorage after a storage sync. */
 function rehydrateFromStorage() {
   const freshSettings = loadSettings();
   applyTheme(freshSettings.theme);
@@ -127,32 +74,6 @@ function rehydrateFromStorage() {
     exam: loadExam(),
     adaptive: loadAdaptive(),
   });
-}
-
-/** Wipe all Sofos local storage keys and return to the Welcome screen. */
-export function resetLocalData() {
-  for (const key of Object.values(KEYS)) removeKey(key);
-  for (const key of ['sofos:history', 'sofos:srs', 'sofos:checklist', 'sofos:exam-date', 'sofos:scholar-read']) removeKey(key);
-  clearSession();
-  clearExam();
-  clearAdaptive();
-  clearCache();
-  const freshSettings = loadSettings();
-  applyTheme(freshSettings.theme);
-  applyPinQuestion(freshSettings.pinQuestion);
-  setState({
-    settings: freshSettings,
-    stats: {},
-    flags: [],
-    session: null,
-    exam: null,
-    adaptive: null,
-    lastSummary: null,
-    reviewRun: null,
-    nickname: '',
-    navHistory: [],
-  });
-  navigate('welcome', {}, { replace: true });
 }
 
 /** Build the shared screen context object passed to every route renderer. */
@@ -169,9 +90,6 @@ function buildScreenContext(params) {
       setState({ settings: next, nickname: next.nickname });
       return next;
     },
-    triggerOfflinePack,
-    downloadDiagnostics,
-    resetLocalData,
     announce,
   };
 }
@@ -193,9 +111,6 @@ async function renderRoute(screen, params) {
   try {
     const cleanup = await dispatchScreen(main, screen, ctx);
     if (typeof cleanup === 'function') activeCleanup = cleanup;
-    if (screen === 'settings') {
-      mountSettingsOfflinePanel(state.offlineStatus, triggerOfflinePack);
-    }
   } catch (err) {
     main.innerHTML = '';
     const panel = globalThis.document.createElement('section');
@@ -250,7 +165,7 @@ async function dispatchScreen(main, screen, ctx) {
   return screens.renderHomeScreen(main, ctx);
 }
 
-/** Wire the header dark-theme and pin-question switches to persist changes cleanly. */
+/** Wire the header dark-theme switch and apply saved pin-question state at boot. */
 function wireThemeSwitch(settings) {
   const input = globalThis.document?.getElementById('settings-dark');
   if (input) {
@@ -261,14 +176,7 @@ function wireThemeSwitch(settings) {
       setState({ settings: next });
     });
   }
-  const pinInput = globalThis.document?.getElementById('settings-pin-question');
   applyPinQuestion(settings.pinQuestion);
-  if (pinInput) {
-    pinInput.addEventListener('change', () => {
-      const next = saveSettings({ pinQuestion: pinInput.checked });
-      setState({ settings: next });
-    });
-  }
 }
 
 /** Boot Sofos on `manifest.json` only, validate stored IDs, and open the initial screen. */
@@ -296,7 +204,6 @@ export async function bootApp() {
     exam: loadExam(),
     adaptive: loadAdaptive(),
   });
-  subscribe((s) => { syncOfflinePackUi(s.offlineStatus, triggerOfflinePack); });
   onStateImported(() => { rehydrateFromStorage(); });
   globalThis.window?.addEventListener?.('storage', (e) => {
     if (!e?.key || String(e.key).startsWith('sofos:')) {
@@ -304,11 +211,7 @@ export async function bootApp() {
     }
   });
   onRouteChange((screen, params) => { renderRoute(screen, params); });
-  renderChrome(globalThis.document, {
-    onOfflinePack: triggerOfflinePack,
-    onDiagnostics: downloadDiagnostics,
-    onReset: resetLocalData,
-  });
+  renderChrome(globalThis.document);
   registerServiceWorker();
   const hashRoute = parseHashRoute(globalThis.window?.location?.hash);
   if (hashRoute) {

@@ -1,20 +1,30 @@
 // Generated from worker/src/index.js by scripts/publish_pages.py — do not edit by hand.
 /**
  * Sofos same-origin Cloudflare Worker for anonymous aggregate item telemetry.
- * Records daily first-try item outcome counters into D1 with zero PII, zero cookies,
- * zero IP/header logging, and constant-time bearer auth on /v1/export.
+ * Records daily + bank_version first-try item outcome counters into D1 with
+ * zero PII, zero cookies, zero IP/header logging, column isolation (F-09),
+ * post-validation burst limiting (F-10), and constant-time bearer auth on /v1/export.
+ *
+ * Network: Serves HTTP POST /v1/batch and GET /v1/export on https://sofos.pages.dev/v1/*.
+ * Writes: Cloudflare D1 tables item_daily_stats and daily_write_budget.
+ * Credentials: env.EXPORT_TOKEN bearer secret for GET /v1/export only.
  */
 
 const ITEM_ID_RE = /^[LT][0-9]{5}$/;
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const BANK_VERSION_RE = /^[A-Za-z0-9._-]{1,32}$/;
+const DEFAULT_BANK_VERSION = 'legacy';
 const MODES = new Set(['quiz', 'exam', 'adaptive']);
 const PICKS = new Set(['A', 'B', 'C', 'D']);
+const EXAM_BANDS = new Set(['hi', 'lo', 'mid']);
 const MAX_EVENTS = 90;
 const MAX_BODY_BYTES = 32768;
 const DEFAULT_ORIGIN = 'https://sofos.pages.dev';
 const DEFAULT_BURST_MAX_PER_MIN = 20;
 const BURST_WINDOW_MS = 60000;
 const DEFAULT_DAILY_WRITE_CAP = 50000;
+const DEFAULT_EXPORT_LIMIT = 5000;
+const MAX_EXPORT_LIMIT = 10000;
 
 // Replaced by scripts/publish_pages.py with new Set([...]) of valid manifest item IDs at publish time.
 const BUNDLED_MANIFEST_IDS = new Set([
@@ -183,19 +193,25 @@ WHERE day_utc = ? AND writes + ? <= ?
 
 const UPSERT_SQL = `
 INSERT INTO item_daily_stats (
-  day_utc, item_id,
+  day_utc, bank_version, item_id,
   quiz_n, quiz_score_bp, quiz_assisted_n,
-  exam_n, exam_score_bp, cat_n, cat_score_bp,
+  exam_n, exam_score_bp,
+  exam_hi_n, exam_hi_score_bp, exam_lo_n, exam_lo_score_bp,
+  cat_n, cat_score_bp,
   pick_a, pick_b, pick_c, pick_d,
   part_miss_0, part_miss_1, part_miss_2, part_miss_3, part_miss_4, part_miss_5,
   tb_0, tb_1, tb_2, tb_3
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-ON CONFLICT(day_utc, item_id) DO UPDATE SET
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+ON CONFLICT(day_utc, bank_version, item_id) DO UPDATE SET
   quiz_n = quiz_n + excluded.quiz_n,
   quiz_score_bp = quiz_score_bp + excluded.quiz_score_bp,
   quiz_assisted_n = quiz_assisted_n + excluded.quiz_assisted_n,
   exam_n = exam_n + excluded.exam_n,
   exam_score_bp = exam_score_bp + excluded.exam_score_bp,
+  exam_hi_n = exam_hi_n + excluded.exam_hi_n,
+  exam_hi_score_bp = exam_hi_score_bp + excluded.exam_hi_score_bp,
+  exam_lo_n = exam_lo_n + excluded.exam_lo_n,
+  exam_lo_score_bp = exam_lo_score_bp + excluded.exam_lo_score_bp,
   cat_n = cat_n + excluded.cat_n,
   cat_score_bp = cat_score_bp + excluded.cat_score_bp,
   pick_a = pick_a + excluded.pick_a,
@@ -317,11 +333,12 @@ export function timingSafeEqualStr(a, b) {
   return diff === 0 && ba.length > 0;
 }
 
-/** Validate a single telemetry event object and update the seen-ID set. */
+/** Validate a single telemetry event object (including semantic consistency) and update seen IDs. */
 export function validateEvent(ev, seen, allowlist, mode = null) {
   if (!ev || typeof ev !== 'object' || Array.isArray(ev)) return 'invalid event object';
   if (typeof ev.id !== 'string' || !ITEM_ID_RE.test(ev.id)) return 'invalid item id';
   if (allowlist && !allowlist.has(ev.id)) return 'unknown item id';
+  if (mode === 'adaptive' && ev.id.startsWith('L')) return 'learning item not allowed in adaptive';
   if (seen.has(ev.id)) return 'duplicate item id in batch';
   seen.add(ev.id);
   if (!Number.isInteger(ev.score_bp) || ev.score_bp < 0 || ev.score_bp > 10000) {
@@ -337,11 +354,15 @@ export function validateEvent(ev, seen, allowlist, mode = null) {
   if (!Number.isInteger(ev.miss_mask) || ev.miss_mask < 0 || ev.miss_mask > 63) {
     return 'invalid miss_mask';
   }
+  if (ev.pick !== null && ev.miss_mask !== 0) return 'contradictory pick and miss_mask';
+  if (ev.pick !== null && ev.score_bp !== 0 && ev.score_bp !== 10000) {
+    return 'invalid single-choice score_bp';
+  }
   if (!Number.isInteger(ev.tb) || ev.tb < 0 || ev.tb > 3) return 'invalid tb';
   return null;
 }
 
-/** Validate the full POST /v1/batch JSON payload. */
+/** Validate the full POST /v1/batch JSON payload including optional bank_version and exam_band. */
 export function validatePayload(payload, allowlist) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
     return 'invalid payload';
@@ -349,6 +370,17 @@ export function validatePayload(payload, allowlist) {
   if (payload.v !== 1) return 'unsupported version';
   if (typeof payload.mode !== 'string' || !MODES.has(payload.mode)) {
     return 'invalid mode';
+  }
+  if (payload.bank_version !== undefined && payload.bank_version !== null) {
+    if (typeof payload.bank_version !== 'string' || !BANK_VERSION_RE.test(payload.bank_version)) {
+      return 'invalid bank_version';
+    }
+  }
+  if (payload.exam_band !== undefined && payload.exam_band !== null) {
+    if (payload.mode !== 'exam') return 'exam_band only allowed in exam mode';
+    if (typeof payload.exam_band !== 'string' || !EXAM_BANDS.has(payload.exam_band)) {
+      return 'invalid exam_band';
+    }
   }
   if (!Array.isArray(payload.events)) return 'events must be an array';
   if (payload.events.length < 1 || payload.events.length > MAX_EVENTS) {
@@ -362,27 +394,36 @@ export function validatePayload(payload, allowlist) {
   return null;
 }
 
-/** Convert one validated event into its ordered D1 upsert bind parameter array. */
-export function eventToBindValues(dayUtc, mode, ev) {
-  const isAssistedQuiz = mode === 'quiz' && ev.assisted;
+/** Convert one validated event into its ordered D1 upsert bind parameter array with column isolation. */
+export function eventToBindValues(dayUtc, mode, ev, bankVersion = DEFAULT_BANK_VERSION, examBand = null) {
+  const version = typeof bankVersion === 'string' && BANK_VERSION_RE.test(bankVersion)
+    ? bankVersion
+    : DEFAULT_BANK_VERSION;
   const quizN = mode === 'quiz' && !ev.assisted ? 1 : 0;
   const quizBp = quizN ? ev.score_bp : 0;
-  const quizAssistedN = isAssistedQuiz ? 1 : 0;
+  const quizAssistedN = mode === 'quiz' && ev.assisted ? 1 : 0;
   const examN = mode === 'exam' ? 1 : 0;
   const examBp = examN ? ev.score_bp : 0;
+  const examHiN = mode === 'exam' && examBand === 'hi' ? 1 : 0;
+  const examHiBp = examHiN ? ev.score_bp : 0;
+  const examLoN = mode === 'exam' && examBand === 'lo' ? 1 : 0;
+  const examLoBp = examLoN ? ev.score_bp : 0;
   const catN = mode === 'adaptive' ? 1 : 0;
   const catBp = catN ? ev.score_bp : 0;
-  const active = !isAssistedQuiz;
-  const pickA = active && ev.pick === 'A' ? 1 : 0;
-  const pickB = active && ev.pick === 'B' ? 1 : 0;
-  const pickC = active && ev.pick === 'C' ? 1 : 0;
-  const pickD = active && ev.pick === 'D' ? 1 : 0;
-  const pm = [0, 1, 2, 3, 4, 5].map((b) => (active ? (ev.miss_mask >> b) & 1 : 0));
-  const tb = [0, 1, 2, 3].map((t) => (active && ev.tb === t ? 1 : 0));
+  // F-09 column isolation: only primary unassisted L*-in-quiz and T*-in-exam write pick/part_miss/tb.
+  const primaryCal = (mode === 'quiz' && !ev.assisted && ev.id.startsWith('L'))
+    || (mode === 'exam' && ev.id.startsWith('T'));
+  const pickA = primaryCal && ev.pick === 'A' ? 1 : 0;
+  const pickB = primaryCal && ev.pick === 'B' ? 1 : 0;
+  const pickC = primaryCal && ev.pick === 'C' ? 1 : 0;
+  const pickD = primaryCal && ev.pick === 'D' ? 1 : 0;
+  const pm = [0, 1, 2, 3, 4, 5].map((b) => (primaryCal ? (ev.miss_mask >> b) & 1 : 0));
+  const tb = [0, 1, 2, 3].map((t) => (primaryCal && ev.tb === t ? 1 : 0));
   return [
-    dayUtc, ev.id,
+    dayUtc, version, ev.id,
     quizN, quizBp, quizAssistedN,
-    examN, examBp, catN, catBp,
+    examN, examBp, examHiN, examHiBp, examLoN, examLoBp,
+    catN, catBp,
     pickA, pickB, pickC, pickD,
     ...pm, ...tb,
   ];
@@ -395,9 +436,6 @@ function hasAllowedContentType(request) {
   return base === 'text/plain' || base === 'application/json';
 }
 
-const DEFAULT_EXPORT_LIMIT = 5000;
-const MAX_EXPORT_LIMIT = 10000;
-
 /** Return true only when live /v1/batch D1 writes are explicitly enabled via env flag. */
 export function isBatchEnabled(env) {
   return Boolean(env && String(env.TELEMETRY_BATCH_ENABLED || '') === '1');
@@ -408,7 +446,30 @@ function hasDatabaseBinding(env) {
   return Boolean(env && env.DB && typeof env.DB.prepare === 'function' && typeof env.DB.batch === 'function');
 }
 
-/** Handle POST /v1/batch with Origin, pause flag, DB, allowlist, burst throttle, daily cap, and D1 upserts. */
+/** Enforce body size limit, parse JSON, and validate a POST /v1/batch request body. */
+async function readAndValidateBatch(request, allowlist) {
+  const declaredLen = Number(request.headers.get('content-length'));
+  if (Number.isFinite(declaredLen) && declaredLen > MAX_BODY_BYTES) {
+    return { errorResponse: jsonResponse({ error: 'payload too large' }, 413) };
+  }
+  const text = await request.text();
+  if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) {
+    return { errorResponse: jsonResponse({ error: 'payload too large' }, 413) };
+  }
+  let payload;
+  try {
+    payload = JSON.parse(text);
+  } catch {
+    return { errorResponse: jsonResponse({ error: 'malformed json' }, 400) };
+  }
+  const err = validatePayload(payload, allowlist);
+  if (err) {
+    return { errorResponse: jsonResponse({ error: err }, 400) };
+  }
+  return { payload };
+}
+
+/** Handle POST /v1/batch with Origin, pause flag, DB, allowlist, validation, burst throttle, and D1 upserts. */
 async function handleBatch(request, env) {
   if (!isAllowedOrigin(request, env)) return jsonResponse({ error: 'forbidden origin' }, 403);
   if (!isBatchEnabled(env)) {
@@ -427,25 +488,12 @@ async function handleBatch(request, env) {
   if (!allowlist || allowlist.size === 0) {
     return jsonResponse({ error: 'item allowlist unavailable' }, 503);
   }
+  const { payload, errorResponse } = await readAndValidateBatch(request, allowlist);
+  if (errorResponse) return errorResponse;
+  // F-10: charge per-isolate burst budget only after payload parses and validates.
   if (!checkBurstLimit(env)) {
     return jsonResponse({ error: 'rate limit exceeded' }, 429, { 'retry-after': '60' });
   }
-  const declaredLen = Number(request.headers.get('content-length'));
-  if (Number.isFinite(declaredLen) && declaredLen > MAX_BODY_BYTES) {
-    return jsonResponse({ error: 'payload too large' }, 413);
-  }
-  const text = await request.text();
-  if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) {
-    return jsonResponse({ error: 'payload too large' }, 413);
-  }
-  let payload;
-  try {
-    payload = JSON.parse(text);
-  } catch {
-    return jsonResponse({ error: 'malformed json' }, 400);
-  }
-  const err = validatePayload(payload, allowlist);
-  if (err) return jsonResponse({ error: err }, 400);
   const dayUtc = new Date().toISOString().slice(0, 10);
   const writeCost = payload.events.length + 1;
   const budgetState = await reserveDailyBudget(env, dayUtc, writeCost);
@@ -455,8 +503,10 @@ async function handleBatch(request, env) {
   if (budgetState === 'exceeded') {
     return jsonResponse({ error: 'daily write cap reached' }, 429, { 'retry-after': '3600' });
   }
+  const bankVersion = payload.bank_version || DEFAULT_BANK_VERSION;
+  const examBand = payload.mode === 'exam' ? (payload.exam_band ?? null) : null;
   const stmts = payload.events.map((ev) =>
-    env.DB.prepare(UPSERT_SQL).bind(...eventToBindValues(dayUtc, payload.mode, ev)),
+    env.DB.prepare(UPSERT_SQL).bind(...eventToBindValues(dayUtc, payload.mode, ev, bankVersion, examBand)),
   );
   try {
     await env.DB.batch(stmts);
@@ -475,7 +525,24 @@ function parseBoundedInt(raw, fallback, min, max) {
   return num;
 }
 
-/** Handle GET /v1/export with constant-time bearer auth, DB guard, ?since filter, and pagination. */
+/** Build the prepared D1 SELECT statement for GET /v1/export with optional since and bank_version filters. */
+function buildExportStatement(db, since, bankVersion, fetchLimit, offset) {
+  const clauses = [];
+  const params = [];
+  if (since) {
+    clauses.push('day_utc >= ?');
+    params.push(since);
+  }
+  if (bankVersion) {
+    clauses.push('bank_version = ?');
+    params.push(bankVersion);
+  }
+  const where = clauses.length > 0 ? ` WHERE ${clauses.join(' AND ')}` : '';
+  const sql = `SELECT * FROM item_daily_stats${where} ORDER BY day_utc ASC, bank_version ASC, item_id ASC LIMIT ? OFFSET ?`;
+  return db.prepare(sql).bind(...params, fetchLimit, offset);
+}
+
+/** Handle GET /v1/export with constant-time bearer auth, DB guard, ?since/?bank_version filters, and pagination. */
 async function handleExport(request, env) {
   const expected = env && typeof env.EXPORT_TOKEN === 'string' ? env.EXPORT_TOKEN : '';
   const auth = request.headers.get('authorization') || '';
@@ -492,20 +559,22 @@ async function handleExport(request, env) {
   if (since !== null && !DAY_RE.test(since)) {
     return jsonResponse({ error: 'invalid since date' }, 400);
   }
+  const bankVersion = url.searchParams.get('bank_version');
+  if (bankVersion !== null && !BANK_VERSION_RE.test(bankVersion)) {
+    return jsonResponse({ error: 'invalid bank_version' }, 400);
+  }
   const limit = parseBoundedInt(url.searchParams.get('limit'), DEFAULT_EXPORT_LIMIT, 1, MAX_EXPORT_LIMIT);
   const offset = parseBoundedInt(url.searchParams.get('offset'), 0, 0, 10000000);
   if (limit === null || offset === null) {
     return jsonResponse({ error: 'invalid pagination parameters' }, 400);
   }
-  const fetchLimit = limit + 1;
-  const stmt = since
-    ? env.DB.prepare(
-      'SELECT * FROM item_daily_stats WHERE day_utc >= ? ORDER BY day_utc ASC, item_id ASC LIMIT ? OFFSET ?',
-    ).bind(since, fetchLimit, offset)
-    : env.DB.prepare(
-      'SELECT * FROM item_daily_stats ORDER BY day_utc ASC, item_id ASC LIMIT ? OFFSET ?',
-    ).bind(fetchLimit, offset);
-  const result = await stmt.all();
+  const stmt = buildExportStatement(env.DB, since, bankVersion, limit + 1, offset);
+  let result;
+  try {
+    result = await stmt.all();
+  } catch {
+    return jsonResponse({ error: 'database query failed' }, 503);
+  }
   const allRows = result.results || [];
   const hasMore = allRows.length > limit;
   const rows = hasMore ? allRows.slice(0, limit) : allRows;

@@ -12,7 +12,7 @@
       "T2.1-005"
     ],
     "summary": "Threat analysis tracks how likely an attack is and how much harm it could cause. Teams collect raw observables from internal sensors and external feeds, then enrich them into actionable intelligence. Models such as the Cyber Kill Chain and the Diamond Model of Intrusion Analysis help analysts pivot across campaigns over the full system life cycle.",
-    "how_it_works": "Organizations gather threat data from commercial cyber threat feeds and open sources such as public websites, blogs, and data feeds. Internal tools, sensors, and repositories also collect, produce, and store threat information. Raw indicators are technical artifacts or observables that suggest an attack is imminent, underway, or complete. When analysts aggregate, transform, analyze, and enrich that information, it provides context for decisions. The Diamond Model of Intrusion Analysis links four core features of every intrusion event: Adversary, Capability, Infrastructure, and Victim. Pivoting from one known vertex, such as a malicious domain in Infrastructure, helps teams uncover related Capabilities, Adversaries, or additional Victims. Risk teams also weigh likelihood, which estimates the probability that a threat can exploit a vulnerability, against impact from a loss of confidentiality, integrity, or availability. Supply chain risk management applies these threat checks across the full system development life cycle from initiation to disposal.",
+    "how_it_works": "Organizations gather threat data from commercial cyber threat feeds and open sources such as public websites, blogs, and data feeds. Internal tools, sensors, and repositories also collect, produce, and store threat information. Raw indicators are technical artifacts or observables that suggest an attack is imminent, underway, or complete. When analysts aggregate, transform, analyze, and enrich that information, it provides context for decisions. The Diamond Model of Intrusion Analysis links four core features of every intrusion event: Adversary, Capability, Infrastructure, and Victim.\n\nPivoting from one known vertex, such as a malicious domain in Infrastructure, helps teams uncover related Capabilities, Adversaries, or additional Victims. Risk teams also weigh likelihood, which estimates the probability that a threat can exploit a vulnerability, against impact from a loss of confidentiality, integrity, or availability. Supply chain risk management applies these threat checks across the full system development life cycle from initiation to disposal.",
     "on_the_job": "MSgt Rush leads a security operations team that pulls daily domain lists from a commercial threat feed and checks open-source advisories. An airman matches a suspicious beacon against firewall logs and maps the event using the Diamond Model to link the infrastructure host to a known capability and adversary group. Before approving a new software platform, the team evaluates threat likelihood, potential data impact, and vendor controls from project start through system retirement.",
     "how_the_exam_asks": "Questions describe a risk factor, an intelligence input, or an intrusion pivot and ask which concept or framework matches the scenario. The right answer separates raw indicators from enriched intelligence and recognizes the four Diamond Model vertices: Adversary, Capability, Infrastructure, and Victim. Distractors often swap likelihood with impact or limit life-cycle oversight to only the deployment phase.",
     "guided_questions": [
@@ -193,7 +193,7 @@
         ]
       }
     },
-    "cover_terms": ["Impact", "Intelligence sources", "Life cycle", "Likelihood", "Threat feeds"]
+    "cover_terms": ["Impact", "Intelligence sources", "Life cycle", "Likelihood", "Threat feeds", "Diamond Model of Intrusion Analysis"]
   },
   {
     "id": "SG-2.1-02",
@@ -213,7 +213,7 @@
       "T2.1-009"
     ],
     "summary": "Vulnerability tracking assigns standard identifiers, severity scores, and weakness classes to software flaws. Security teams combine severity ratings with exploitation estimates to decide which patches come first. Common coding and configuration weaknesses explain why those flaws occur.",
-    "how_it_works": "Common Vulnerabilities and Exposures (CVE) lists known flaws, giving each entry an identification number, a description, and at least one public reference. The Common Vulnerability Scoring System (CVSS) assigns numerical severity scores relative to other flaws. Its qualitative scale maps 0.0 to None, 0.1 to 3.9 to Low, 4.0 to 6.9 to Medium, 7.0 to 8.9 to High, and 9.0 to 10.0 to Critical. The Base metric group captures intrinsic qualities that stay constant across environments, while Threat and Environmental metrics are recommended for local prioritization. A lack of known exploitation or public proof-of-concept code lowers the Threat-adjusted score. The Exploit Prediction Scoring System (EPSS) estimates the probability that a published CVE will be exploited in the wild over the next 30 days. Common weakness types include improper input validation, out-of-bounds writes past a buffer, and use-after-free references to released memory. Access flaws include improper authentication that fails to prove an identity claim, missing authorization checks on actions, and unchanged default credentials on critical functions. Deserialization of untrusted data reconstructs objects without confirming validity, which teams can mitigate with integrity checks such as an HMAC.",
+    "how_it_works": "Common Vulnerabilities and Exposures (CVE) lists known flaws, giving each entry an identification number, a description, and at least one public reference. The Common Vulnerability Scoring System (CVSS) assigns numerical severity scores relative to other flaws. Its qualitative scale maps 0.0 to None, 0.1 to 3.9 to Low, 4.0 to 6.9 to Medium, 7.0 to 8.9 to High, and 9.0 to 10.0 to Critical.\n\nThe Base metric group captures intrinsic qualities that stay constant across environments, while Threat and Environmental metrics are recommended for local prioritization. A lack of known exploitation or public proof-of-concept code lowers the Threat-adjusted score. The Exploit Prediction Scoring System (EPSS) estimates the probability that a published CVE will be exploited in the wild over the next 30 days.\n\nCommon weakness types include improper input validation, out-of-bounds writes past a buffer, and use-after-free references to released memory. Access flaws include improper authentication that fails to prove an identity claim, missing authorization checks on actions, and unchanged default credentials on critical functions. Deserialization of untrusted data reconstructs objects without confirming validity, which teams can mitigate with integrity checks such as an HMAC.",
     "on_the_job": "A patch manager reviews two newly published CVE records that both carry a CVSS Base score of 8.2. One flaw shows a high EPSS probability and affects an internet-facing server with no compensating controls, while the other has no public exploit code. The team schedules the actively threatened flaw for immediate patching and tracks the underlying code weakness with developers.",
     "how_the_exam_asks": "Questions pair a vulnerability score or software defect description with a triage or classification task. The right answer separates intrinsic CVSS Base severity from EPSS exploitation probability and matches specific code bugs to the right weakness type. Distractors often confuse missing authorization with improper authentication or mix up memory corruption flaws such as out-of-bounds write and use after free.",
     "guided_questions": [
@@ -395,7 +395,7 @@
         ]
       }
     },
-    "cover_terms": ["Common Vulnerabilities and Exposures", "CVE", "Common Vulnerability Scoring System", "CVSS", "Default credentials", "Deserialization of untrusted data", "Improper authentication", "Improper input validation", "Missing authorization / broken access control", "Out-of-bounds write (memory corruption)", "Prioritization", "Use after free"]
+    "cover_terms": ["Common Vulnerabilities and Exposures", "CVE", "Common Vulnerability Scoring System", "CVSS", "Default credentials", "Deserialization of untrusted data", "Improper authentication", "Improper input validation", "Missing authorization / broken access control", "Out-of-bounds write (memory corruption)", "Prioritization", "Use after free", "Exploit Prediction Scoring System", "EPSS", "Common Weakness Enumeration", "CWE"]
   },
   {
     "id": "SG-2.2-01",
@@ -412,7 +412,7 @@
       "T2.2-008"
     ],
     "summary": "Threat actors are the people or groups behind security events, whether malicious or accidental. Each actor type differs in its goals, access level, and methods. Recognizing who poses a risk helps teams choose the right technical and administrative controls.",
-    "how_it_works": "Organized criminal groups attack systems primarily for monetary gain. Hacktivists are motivated by political, social, or ideological causes and use website defacement, denial of service, or data leaks to draw public attention or disrupt targets. Terrorists target critical infrastructure to destroy, incapacitate, or exploit vital services and threaten national security. State-sponsored actors, such as foreign intelligence services, use cyber tools to support long-term information gathering and espionage. Commercial competitors are adversarial organizations that may seek business advantages alongside partners, suppliers, or customers. Unskilled attackers lack deep technical ability, yet they can still download attack scripts and tools from the internet and run them against victim sites. Insiders operate inside the security perimeter with authorized access, but they misuse system resources in unapproved ways. Disabling a terminated employee's access immediately helps limit insider risk, while accidental threat sources are everyday staff who make honest mistakes during normal duties.",
+    "how_it_works": "Organized criminal groups attack systems primarily for monetary gain. Hacktivists are motivated by political, social, or ideological causes and use website defacement, denial of service, or data leaks to draw public attention or disrupt targets. Terrorists target critical infrastructure to destroy, incapacitate, or exploit vital services and threaten national security. State-sponsored actors, such as foreign intelligence services, use cyber tools to support long-term information gathering and espionage.\n\nCommercial competitors are adversarial organizations that may seek business advantages alongside partners, suppliers, or customers. Unskilled attackers lack deep technical ability, yet they can still download attack scripts and tools from the internet and run them against victim sites. Insiders operate inside the security perimeter with authorized access, but they misuse system resources in unapproved ways. Disabling a terminated employee's access immediately helps limit insider risk, while accidental threat sources are everyday staff who make honest mistakes during normal duties.",
     "on_the_job": "A human resources notice alerts an operations team that a privileged administrator is leaving the company at noon. The team disables the account immediately to prevent insider misuse of authorized access. Later that week, the same team mitigates a brief web defacement claimed by a hacktivist collective protesting a public policy, and separately confirms a misrouted payroll file was an accidental clerk error.",
     "how_the_exam_asks": "Questions outline an incident and ask which actor category fits the behavior described. Authorized internal misuse points to an insider, ideological web defacement or protest DDoS points to a hacktivist, and downloaded public scripts point to an unskilled attacker. Honest operational errors signal an accidental source, and distractors often swap criminal groups with state-sponsored intelligence services.",
     "guided_questions": [
@@ -591,7 +591,7 @@
         ]
       }
     },
-    "cover_terms": ["Accidental/unintentional", "Competitor", "Crime syndicate/organized crime", "Insider", "State-sponsored", "Terrorist", "Unskilled attacker"]
+    "cover_terms": ["Accidental/unintentional", "Competitor", "Crime syndicate/organized crime", "Hacktivist", "Insider", "State-sponsored", "Terrorist", "Unskilled attacker"]
   },
   {
     "id": "SG-2.2-02",
@@ -607,7 +607,7 @@
       "T2.2-015"
     ],
     "summary": "Motivation explains why a threat actor chooses a target and what outcome the actor wants. Goals range from direct profit and ransom demands to proprietary research theft, intelligence gathering, personal fame, or disruption. Knowing an actor's motive helps defenders anticipate which assets face the greatest danger.",
-    "how_it_works": "Financial gain is one of the chief motivators behind system fraud and theft. Some criminal groups pursue extortion by threatening an attack or encrypting and disrupting systems until a victim pays ransom. Industrial spies conduct espionage to acquire intellectual property and proprietary business knowledge. Foreign intelligence services engage in espionage and may even target unclassified systems to support national intelligence missions. Some individual attackers break into networks for notoriety, driven by thrill, challenge, or bragging rights in an attacker community. Terrorist actors aim to cause fear and chaos by damaging public morale and confidence, weakening the economy, or causing severe physical harm.",
+    "how_it_works": "Financial gain is one of the chief motivators behind system fraud and theft. Some criminal groups pursue extortion by threatening an attack or encrypting and disrupting systems until a victim pays ransom. Industrial spies conduct espionage to acquire intellectual property and proprietary business knowledge.\n\nForeign intelligence services engage in espionage and may even target unclassified systems to support national intelligence missions. Some individual attackers break into networks for notoriety, driven by thrill, challenge, or bragging rights in an attacker community. Terrorist actors aim to cause fear and chaos by damaging public morale and confidence, weakening the economy, or causing severe physical harm.",
     "on_the_job": "An aerospace manufacturer detects stealthy data exfiltration from an unclassified engineering design server. The intruder took design blueprints without encrypting files or leaving a ransom demand. Response teams treat the motive as intellectual property theft or espionage and lock down research repositories.",
     "how_the_exam_asks": "Questions describe an attacker's actions or demands and ask which motivation drives the intrusion. Ransom threats point to extortion, stolen proprietary designs point to intellectual property, and bragging posts point to notoriety. Distractors often blur general financial fraud with coercive extortion or confuse notoriety with strategic espionage.",
     "guided_questions": [
@@ -694,6 +694,51 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Motivation",
+        "Primary Goal",
+        "Typical Observable Clue"
+      ],
+      "rows": [
+        [
+          "Financial gain",
+          "Direct monetary profit through fraud or theft",
+          "Stolen payment records, wire fraud, credential sales"
+        ],
+        [
+          "Extortion",
+          "Coerce payment via disruption or leak threats",
+          "Ransomware notes, double-extortion data leak sites"
+        ],
+        [
+          "Espionage / IP theft",
+          "Stealthy theft of trade secrets or intelligence",
+          "Long-term quiet exfiltration from unclassified R&D hosts"
+        ],
+        [
+          "Notoriety",
+          "Status, thrill, or bragging rights",
+          "Public defacements or boasting on attacker forums"
+        ],
+        [
+          "Chaos / Disruption",
+          "Damage morale, economy, or physical safety",
+          "Destructive wipers or attacks on critical infrastructure"
+        ]
+      ],
+      "title": "Threat Actor Motivations Compared"
+    },
+    "worked_example": {
+      "scenario": "An aerospace firm detects stealthy outbound archives from an engineering CAD server at 02:00 UTC with no encrypted files and no ransom demand.",
+      "steps": [
+        "Check whether files were encrypted or a ransom note was dropped; finding none rules out immediate extortion.",
+        "Inspect which folders were accessed and confirm the target holds proprietary propulsion drawings rather than billing data.",
+        "Classify the likely motivation as espionage / intellectual property theft and search for long-term persistence before revoking access."
+      ],
+      "takeaway": "Quiet theft of proprietary designs signals espionage, whereas disruption paired with payment demands points to extortion.",
+      "title": "Distinguishing Espionage from Extortion During Triage"
+    },
     "cover_terms": ["Espionage", "Extortion", "Fear/chaos", "Financial", "Intellectual property", "IP", "Notoriety"]
   },
   {
@@ -707,7 +752,7 @@
       "T2.2-023"
     ],
     "summary": "Threat actor attributes describe where an actor operates, how much funding is available, and how skilled the actor is. Assessing these traits helps security teams judge what kinds of attacks an adversary can sustain. Together, location, resources, and capability shape realistic risk estimates.",
-    "how_it_works": "The internal versus external attribute separates insiders who hold authorized user access from outsiders who start beyond the organization's perimeter. System fraud and theft can come from either group, so controls must cover both trusted accounts and outside entry points. Resources and funding measure the time, money, and infrastructure an adversary can commit to an operation. At the low end of adversary capability, an attacker has limited resources, expertise, and opportunities to support a successful attack. At the high end, a very sophisticated and well-resourced adversary can create opportunities and sustain multiple continuous, coordinated attacks.",
+    "how_it_works": "The internal versus external attribute separates insiders who hold authorized user access from outsiders who start beyond the organization's perimeter. System fraud and theft can come from either group, so controls must cover both trusted accounts and outside entry points. Resources and funding measure the time, money, and infrastructure an adversary can commit to an operation.\n\nAt the low end of adversary capability, an attacker has limited resources, expertise, and opportunities to support a successful attack. At the high end, a very sophisticated and well-resourced adversary can create opportunities and sustain multiple continuous, coordinated attacks.",
     "on_the_job": "A risk analyst profiles two threats against a financial application before an annual assessment. One profile models an external actor with limited funding who relies on occasional opportunistic probes, while the other models an authorized internal user with broad database privileges. The team uses these attribute profiles to prioritize both perimeter monitoring and internal access reviews.",
     "how_the_exam_asks": "Questions present a threat profile and ask which attribute distinguishes one actor from another. The right answer identifies authorized status for internal versus external actors, funding limits for resources, or sustained multi-stage coordination for high sophistication. Distractors often confuse an actor's motivation with its capability level or treat every external attacker as highly funded.",
     "guided_questions": [
@@ -794,6 +839,41 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Attribute",
+        "Low End / External",
+        "High End / Internal"
+      ],
+      "rows": [
+        [
+          "Location / Access",
+          "External actor starts outside the perimeter",
+          "Internal actor holds authorized accounts and trust"
+        ],
+        [
+          "Resources & Funding",
+          "Minimal budget; public commodity scripts",
+          "State or syndicate funding; custom infrastructure"
+        ],
+        [
+          "Sophistication / Capability",
+          "Opportunistic scans against known flaws",
+          "Sustained, multi-stage operations creating custom exploits"
+        ]
+      ],
+      "title": "Key Threat Actor Attributes"
+    },
+    "worked_example": {
+      "scenario": "A risk analyst evaluates threats against a payroll database exposed to internal HR staff and reachable through an external web portal.",
+      "steps": [
+        "Model an external actor with low resources running automated credential scans against the public login page.",
+        "Model an internal actor with authorized database privileges who can query payroll tables directly without breaching the perimeter.",
+        "Assign perimeter rate-limiting for the external profile and separation of duties plus query auditing for the internal profile."
+      ],
+      "takeaway": "Separating internal versus external access from funding and capability prevents over-investing in perimeter controls while leaving insider paths unmonitored.",
+      "title": "Profiling Two Threats for a Risk Assessment"
+    },
     "cover_terms": ["Internal/external", "Level of sophistication/capability", "Resources/funding"]
   },
   {
@@ -815,7 +895,7 @@
       "T2.3-012"
     ],
     "summary": "Attackers often reach targets through everyday messages, images, and file attachments. These vectors trick people into clicking links, running hidden code, or sharing private details. Common channels include email, text messages, chat apps, QR codes, and office documents.",
-    "how_it_works": "Email phishing delivers harmful links or attachments to run code on target systems. Spearphishing narrows that lure to a specific person, company, or industry. On mobile devices, smishing sends malicious Short Message Service texts from compromised devices. Rich Communication Services supports rich cards, media, and guided suggestions that attackers can imitate. Instant messaging uses outside services to bypass enterprise email channels. Internal collaboration apps let attackers spread harmful content or mine chat repositories for sensitive records. Image-based vectors use Quick Response codes to redirect phones to phishing pages in a technique called quishing. Steganography conceals hidden data inside digital images, audio, video, or text files. Fake CAPTCHA pages tell victims to paste and run commands in a terminal or the Windows Run dialog. Attachment vectors rely on people opening malicious files such as Portable Document Formats or office documents. Embedded macros run from base templates when an office app starts, while Rich Text Format control words fetch hidden remote code.",
+    "how_it_works": "Email phishing delivers harmful links or attachments to run code on target systems. Spearphishing narrows that lure to a specific person, company, or industry. On mobile devices, smishing sends malicious Short Message Service texts from compromised devices. Rich Communication Services supports rich cards, media, and guided suggestions that attackers can imitate. Instant messaging uses outside services to bypass enterprise email channels. Internal collaboration apps let attackers spread harmful content or mine chat repositories for sensitive records.\n\nImage-based vectors use Quick Response codes to redirect phones to phishing pages in a technique called quishing. Steganography conceals hidden data inside digital images, audio, video, or text files. Fake CAPTCHA pages tell victims to paste and run commands in a terminal or the Windows Run dialog. Attachment vectors rely on people opening malicious files such as Portable Document Formats or office documents. Embedded macros run from base templates when an office app starts, while Rich Text Format control words fetch hidden remote code.",
     "on_the_job": "An analyst reviews an incident where an employee scanned a Quick Response code on a breakroom flyer. The phone opened a fake verification page that asked the employee to paste a shell command into a laptop terminal. The security team blocks the malicious address, alerts staff about fake CAPTCHA prompts, and checks chat messages and email attachments for related lures.",
     "how_the_exam_asks": "Questions describe a delivery channel and ask which threat vector matches the attacker's method. Clues include text messages for smishing, scannable codes for quishing, hidden payloads in pictures for steganography, or startup code in templates for embedded macros. Distractors often swap email phishing with third-party chat services or confuse macro templates with Rich Text Format template fetching.",
     "guided_questions": [
@@ -902,6 +982,56 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Vector",
+        "Delivery Channel",
+        "Primary Risk / Mechanism"
+      ],
+      "rows": [
+        [
+          "Phishing / Spearphishing",
+          "Broad or targeted email",
+          "Credential theft links or malicious attachments"
+        ],
+        [
+          "Smishing / RCS",
+          "SMS or rich mobile messaging",
+          "Impersonated carrier, bank, or IT alerts on phones"
+        ],
+        [
+          "Quishing",
+          "Printed or digital QR code",
+          "Redirects mobile browser away from email URL filters"
+        ],
+        [
+          "Steganography",
+          "Images, audio, or video files",
+          "Conceals hidden payloads or exfiltrated data inside media"
+        ],
+        [
+          "Fake CAPTCHA",
+          "Crafted verification web page",
+          "Tricks victim into pasting a shell command into Run/terminal"
+        ],
+        [
+          "Macros & RTF templates",
+          "Office documents / PDFs",
+          "Runs embedded startup code or fetches remote payloads"
+        ]
+      ],
+      "title": "Message, Image, and Attachment Threat Vectors"
+    },
+    "worked_example": {
+      "scenario": "An employee scans a QR code on a breakroom flyer, lands on a fake verification page, and pastes a suggested command into a workstation prompt.",
+      "steps": [
+        "Identify the printed QR redirect as quishing, which bypassed email URL filtering completely.",
+        "Flag the copy-paste terminal instruction as a fake CAPTCHA lure designed to execute host commands under the signed-in user.",
+        "Isolate the workstation, block the landing domain, and inspect PowerShell and RunMRU logs for downloaded payloads."
+      ],
+      "takeaway": "Image-based lures like quishing and fake CAPTCHA prompts bypass traditional email gateways by shifting execution to the user.",
+      "title": "Tracing a Quishing and Fake CAPTCHA Chain"
+    },
     "cover_terms": ["Collaboration tools", "Completely Automated Public Turing test to tell Computers and Humans Apart", "CAPTCHA", "Email", "Embedded content", "Embedded macros", "Instant messaging", "Portable Document Formats", "PDF", "Quick response codes", "QR", "Rich Communication Services", "RCS", "Rich Text Format documents", "RTF", "Short Message Service", "SMS"]
   },
   {
@@ -924,7 +1054,7 @@
       "T2.3-023"
     ],
     "summary": "Advanced attackers combine browser abuse, network compromises, and remote-access services to enter and stay inside enterprise networks. These vectors target web sessions, boundary devices, virtual hosts, and remote logins. Defending against them requires protecting credentials, session material, and external gateways.",
-    "how_it_works": "An advanced persistent threat brings strong expertise, major resources, and multiple attack vectors to run a long-term intrusion for specific data. In browsers, malicious extensions establish persistence and inherit permissions already granted to the browser. Attackers also abuse JavaScript interpreters for code execution or pull master passwords and plain-text credentials from password manager memory. Stolen web cookies and session tokens allow session hijacking and can bypass some multi-factor authentication because the session is already authenticated. Setting the HttpOnly attribute stops browser scripts from reading cookies. At the network layer, attackers compromise perimeter or segmentation devices to bridge network boundaries. They can also escape from a container or virtual machine to reach the underlying host. Encrypted connections depend on shared session keys that must remain secret from outside observers. For remote entry and persistence, attackers abuse external remote services such as virtual private networks. They also log in with valid accounts over Remote Desktop Protocol or use Virtual Network Computing for platform-independent screen sharing.",
+    "how_it_works": "An advanced persistent threat brings strong expertise, major resources, and multiple attack vectors to run a long-term intrusion for specific data. In browsers, malicious extensions establish persistence and inherit permissions already granted to the browser. Attackers also abuse JavaScript interpreters for code execution or pull master passwords and plain-text credentials from password manager memory. Stolen web cookies and session tokens allow session hijacking and can bypass some multi-factor authentication because the session is already authenticated.\n\nSetting the HttpOnly attribute stops browser scripts from reading cookies. At the network layer, attackers compromise perimeter or segmentation devices to bridge network boundaries. They can also escape from a container or virtual machine to reach the underlying host. Encrypted connections depend on shared session keys that must remain secret from outside observers. For remote entry and persistence, attackers abuse external remote services such as virtual private networks. They also log in with valid accounts over Remote Desktop Protocol or use Virtual Network Computing for platform-independent screen sharing.",
     "on_the_job": "A security team investigates an alert showing a finance login from an unusual country without a new multi-factor prompt. Logs reveal a malicious browser extension that copied an active session cookie before the session expired. The analyst revokes active tokens, removes the extension, enables the HttpOnly flag on web cookies, and audits external remote-access logs.",
     "how_the_exam_asks": "Questions present a browser, network, or remote-access incident and ask for the vector or key technical difference. Clues include long-term targeted data theft for an advanced persistent threat or escaping a virtual machine to the host. Other clues include bypassing multi-factor prompts with a stolen web cookie. Distractors often confuse Remote Desktop Protocol resource sharing with Virtual Network Computing screen sharing.",
     "guided_questions": [
@@ -1011,6 +1141,51 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Vector",
+        "Target Layer",
+        "Security Impact"
+      ],
+      "rows": [
+        [
+          "Malicious browser extension",
+          "Browser runtime",
+          "Inherits browser permissions; steals cookies or form input"
+        ],
+        [
+          "Session cookie theft",
+          "Web authentication",
+          "Hijacks active session and bypasses MFA prompts"
+        ],
+        [
+          "VM / Container escape",
+          "Virtualization host",
+          "Breaks guest isolation to execute code on the hypervisor"
+        ],
+        [
+          "External VPN / RDP abuse",
+          "Remote access edge",
+          "Uses valid stolen credentials for interactive network entry"
+        ],
+        [
+          "Exposed VNC (TCP 5900)",
+          "Cross-platform RFB",
+          "Provides direct remote screen control if weakly protected"
+        ]
+      ],
+      "title": "Browser, Network, and Remote-Access Vectors"
+    },
+    "worked_example": {
+      "scenario": "SIEM logs show a finance login from an unexpected country with no corresponding MFA prompt.",
+      "steps": [
+        "Correlate the session ID with an active token issued earlier on a corporate laptop to confirm session hijacking.",
+        "Audit installed browser add-ons on that laptop and remove an unapproved extension reading site cookies.",
+        "Revoke active sessions, enforce HttpOnly and Secure cookie flags, and restrict browser extension installation via policy."
+      ],
+      "takeaway": "Stolen session cookies bypass MFA because authentication already finished; protecting cookies with HttpOnly and restricting extensions closes the path.",
+      "title": "Stopping Session Cookie Theft from a Browser Extension"
+    },
     "cover_terms": ["Advanced persistent threat", "APT", "Cookies", "Extensions", "Infrastructure devices", "JavaScript", "Password managers", "Remote desktop", "Session keys", "Session tokens", "Virtual Network Computing", "VNC", "Virtual private network", "VPN", "Virtualized devices"]
   },
   {
@@ -1031,7 +1206,7 @@
       "T2.3-035"
     ],
     "summary": "Endpoint threat vectors target portable devices, exposed servers, built-in system utilities, and removable media. Attackers often rely on tools already installed on an operating system to blend in with normal administration. Removable storage also lets malware cross into endpoints when a drive is inserted.",
-    "how_it_works": "Mobile devices are easy to carry, which makes them far more likely to be lost or stolen than desktop computers. Internet-facing servers expose public applications whose flaws give attackers an initial path into the network. Once on a host, attackers proxy malicious execution through signed or trusted built-in binaries to evade process and signature checks. Living-off-the-land techniques abuse native tools such as PowerShell, the Windows Command Shell, and Windows Management Instrumentation to run commands and payloads. Attackers use scheduled tasks or cron jobs to launch programs at startup or on a repeating schedule for persistence. Native utilities such as certutil can transfer outside tools onto Windows hosts. PsExec runs remote commands or payloads through a temporary Windows service created via the service control manager. External media vectors copy malware onto removable Universal Serial Bus drives and exploit Autorun features when the media is plugged in.",
+    "how_it_works": "Mobile devices are easy to carry, which makes them far more likely to be lost or stolen than desktop computers. Internet-facing servers expose public applications whose flaws give attackers an initial path into the network. Once on a host, attackers proxy malicious execution through signed or trusted built-in binaries to evade process and signature checks. Living-off-the-land techniques abuse native tools such as PowerShell, the Windows Command Shell, and Windows Management Instrumentation to run commands and payloads.\n\nAttackers use scheduled tasks or cron jobs to launch programs at startup or on a repeating schedule for persistence. Native utilities such as certutil can transfer outside tools onto Windows hosts. PsExec runs remote commands or payloads through a temporary Windows service created via the service control manager. External media vectors copy malware onto removable Universal Serial Bus drives and exploit Autorun features when the media is plugged in.",
     "on_the_job": "A defender reviews endpoint logs on a web server after an internet-facing flaw was exploited. The log shows certutil downloading a payload, PowerShell running an encoded script, and a new scheduled task set for every morning. Because each command came from a signed Windows utility, basic signature alerts missed the intrusion until behavior rules flagged the chain.",
     "how_the_exam_asks": "Questions show a native administrative tool or endpoint scenario and ask how the attacker used it. Clues include downloading tools with certutil or running remote commands via a temporary service with PsExec. Other clues include recurring startup tasks or Autorun malware on removable drives. Distractors often confuse native proxy execution with exploiting a public web server.",
     "guided_questions": [
@@ -1118,7 +1293,57 @@
         "logit": null
       }
     ],
-    "cover_terms": ["Built-in tools", "certutil", "Malicious Universal Serial Bus (USB)", "USB", "Mobile devices", "PowerShell", "PsExec", "Scheduled tasks / cron", "Servers", "Windows Command Shell (cmd)", "Windows Management Instrumentation (WMI)", "WMI"]
+    "contrast_table": {
+      "columns": [
+        "Technique / Vector",
+        "Native Tool or Medium",
+        "Attacker Goal"
+      ],
+      "rows": [
+        [
+          "Signed binary proxy execution",
+          "Built-in signed OS utilities",
+          "Evade basic signature and allowlist checks"
+        ],
+        [
+          "Living off the land (LotL)",
+          "PowerShell, cmd, WMI",
+          "Run commands and discovery without dropping custom malware"
+        ],
+        [
+          "Ingress tool transfer",
+          "certutil or native downloaders",
+          "Pull external payloads onto a compromised host"
+        ],
+        [
+          "Remote execution",
+          "PsExec (temporary service)",
+          "Move laterally and run commands across Windows hosts"
+        ],
+        [
+          "Scheduled persistence",
+          "Scheduled Tasks / cron",
+          "Relaunch payloads automatically at startup or intervals"
+        ],
+        [
+          "External media",
+          "Removable USB drives",
+          "Spread malware via Autorun or user-opened files"
+        ]
+      ],
+      "title": "Endpoint, Living-off-the-Land, and Removable Media Vectors"
+    },
+    "worked_example": {
+      "scenario": "An analyst reviews endpoint telemetry showing certutil downloading a script, PowerShell running an encoded command, and a new daily scheduled task.",
+      "steps": [
+        "Recognize certutil and PowerShell as native signed binaries abused in a living-off-the-land sequence.",
+        "Decode the PowerShell command and inspect the newly created scheduled task to locate the persistence target.",
+        "Block outbound certutil downloads, enable PowerShell Script Block Logging, and remove the unauthorized task."
+      ],
+      "takeaway": "Because living-off-the-land attacks rely on trusted OS tools, behavior analytics and command-line logging catch what file-hash antivirus misses.",
+      "title": "Spotting a Living-off-the-Land Intrusion Chain"
+    },
+    "cover_terms": ["Built-in tools", "certutil", "Malicious Universal Serial Bus (USB)", "USB", "Mobile devices", "PowerShell", "PsExec", "Scheduled tasks / cron", "Servers", "Windows Command Shell (cmd)", "Windows Management Instrumentation (WMI)", "WMI", "Universal Serial Bus"]
   },
   {
     "id": "SG-2.3-04",
@@ -1137,7 +1362,7 @@
       "T2.3-040"
     ],
     "summary": "Supply-chain and human threat vectors exploit outside relationships and everyday human behavior to reach a target. Attackers compromise external providers, manipulate products in transit, or deceive staff and visitors. Because these paths rely on existing trust, they often draw less scrutiny than direct attacks.",
-    "how_it_works": "Third-party providers and managed service providers often hold elevated access to run internal systems and cloud environments. That trusted connection may receive less monitoring than standard network entry points. Contractor access intended for specific equipment can sit on the same network as the rest of the enterprise. In software as a service, customers rely on provider applications running on cloud infrastructure. Logistics and supply-chain attacks alter products or delivery paths before they reach the final consumer. Human-based vectors include impersonation, where an attacker poses as a trusted source during phishing, and unescorted visitors whose physical activity goes uncontrolled. Biometric checks present a distinct risk because biometric traits are not secret and can be obtained online or photographed. Biometric comparison is also probabilistic, whereas other authentication factors are deterministic. In a watering hole attack, an adversary infects websites frequently visited by members of a targeted group.",
+    "how_it_works": "Third-party providers and managed service providers often hold elevated access to run internal systems and cloud environments. That trusted connection may receive less monitoring than standard network entry points. Contractor access intended for specific equipment can sit on the same network as the rest of the enterprise. In software as a service, customers rely on provider applications running on cloud infrastructure. Logistics and supply-chain attacks alter products or delivery paths before they reach the final consumer.\n\nHuman-based vectors include impersonation, where an attacker poses as a trusted source during phishing, and unescorted visitors whose physical activity goes uncontrolled. Biometric checks present a distinct risk because biometric traits are not secret and can be obtained online or photographed. Biometric comparison is also probabilistic, whereas other authentication factors are deterministic. In a watering hole attack, an adversary infects websites frequently visited by members of a targeted group.",
     "on_the_job": "A hospital grants an external building contractor remote access to monitor cooling controllers. Because the controllers share a flat network with clinical workstations, a breach at the contractor gives attackers an entry point into internal servers. At the same time, security staff enforce visitor escorts at reception and watch for watering hole compromises on medical industry portals.",
     "how_the_exam_asks": "Questions describe a breach that begins at a vendor, delivery channel, or trusted website rather than a direct flaw on the target. Clues include elevated access for managed service providers or tampered goods before delivery for logistics compromise. Other clues include escorting visitors or infected group websites for a watering hole. Distractors often confuse a trusted contractor breach with direct phishing or treat biometric matching as deterministic.",
     "guided_questions": [
@@ -1224,6 +1449,56 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Vector",
+        "Trust Boundary Exploited",
+        "Primary Mitigation"
+      ],
+      "rows": [
+        [
+          "MSP / Third-party breach",
+          "Elevated vendor remote access",
+          "Least privilege, MFA, and dedicated vendor monitoring"
+        ],
+        [
+          "Contractor flat network",
+          "Unsegmented equipment access",
+          "Dedicated VLAN and jump host for vendor maintenance"
+        ],
+        [
+          "Logistics / Supply chain",
+          "Hardware or software tampered in transit",
+          "Tamper-evident seals, signed updates, vetted suppliers"
+        ],
+        [
+          "Watering hole attack",
+          "Legitimate website visited by target group",
+          "Browser isolation, timely patching, DNS/web filtering"
+        ],
+        [
+          "Unescorted visitors",
+          "Physical reception bypass",
+          "Mandatory visitor sign-in, visible badges, continuous escort"
+        ],
+        [
+          "Biometric replay / spoof",
+          "Probabilistic, non-secret traits",
+          "Liveness detection and pairing biometrics with hardware MFA"
+        ]
+      ],
+      "title": "Supply-Chain and Human-Based Threat Vectors"
+    },
+    "worked_example": {
+      "scenario": "A hospital allows an HVAC vendor remote VPN access onto a flat network shared with clinical servers.",
+      "steps": [
+        "Map every system reachable from the contractor VPN pool and confirm clinical databases are exposed.",
+        "Move HVAC controllers onto an isolated operational VLAN with firewall rules allowing only required management ports.",
+        "Require MFA, time-bound access approval, and logged jump-host sessions for every vendor maintenance window."
+      ],
+      "takeaway": "Segmenting and monitoring third-party connections stops a supplier breach from cascading into core enterprise networks.",
+      "title": "Closing a Third-Party Contractor Network Exposure"
+    },
     "cover_terms": ["Biometric", "Contractor", "Impersonation", "Logistic providers", "Managed service providers", "Software as a service providers", "SaaS", "Third-party providers", "Visitor", "Watering hole"]
   },
   {
@@ -1244,7 +1519,7 @@
       "T2.3-050"
     ],
     "summary": "Physical, wireless, and embedded devices create threat vectors outside traditional servers and laptops. Attackers can spy through cameras and sensors, collect printed records, disrupt operational technology, bypass physical entry controls, or exploit wireless signals. Protecting facilities requires combining physical access barriers with wireless link controls.",
-    "how_it_works": "Connected cameras and webcams can be abused to record video and gather sensitive intelligence. Covertly activated sensors can also reveal valuable details about people and operations. Shared output devices such as printers, scanners, and copiers expose sensitive documents unless placed in locked or monitored areas. Operational technology consists of programmable devices that interact with or manage the physical environment. Physical entry controls rely on authorization credentials such as badges and smart cards. Locks and combinations must be changed when keys are lost, combinations are exposed, or holders transfer or leave. Access control vestibules place a space between two interlocking doors to stop unauthorized people from following staff inside. Signal-based vectors target wireless links through several techniques. Over Bluetooth, bluejacking sends unsolicited messages while bluesnarfing forces a connection to read stored device data. Attackers can also exploit radio frequency parameters to gather intelligence, deny service, or spoof users, or abuse near-field communications based on close-proximity radio-frequency identification.",
+    "how_it_works": "Connected cameras and webcams can be abused to record video and gather sensitive intelligence. Covertly activated sensors can also reveal valuable details about people and operations. Shared output devices such as printers, scanners, and copiers expose sensitive documents unless placed in locked or monitored areas. Operational technology consists of programmable devices that interact with or manage the physical environment. Physical entry controls rely on authorization credentials such as badges and smart cards.\n\nLocks and combinations must be changed when keys are lost, combinations are exposed, or holders transfer or leave. Access control vestibules place a space between two interlocking doors to stop unauthorized people from following staff inside. Signal-based vectors target wireless links through several techniques. Over Bluetooth, bluejacking sends unsolicited messages while bluesnarfing forces a connection to read stored device data. Attackers can also exploit radio frequency parameters to gather intelligence, deny service, or spoof users, or abuse near-field communications based on close-proximity radio-frequency identification.",
     "on_the_job": "A facilities team secures a server building by placing network printers inside a card-controlled room. Staff also install an interlocking access vestibule at the main entrance and rekey cabinet locks right after a key is lost. Meanwhile, the security team separates operational technology controllers from office wireless networks and restricts unneeded Bluetooth features on staff phones.",
     "how_the_exam_asks": "Questions describe a physical facility gap, an embedded device, or a short-range wireless attack and ask for the matching vector. Clues include interlocking doors for an access vestibule or rekeying locks after staff leave. Wireless clues distinguish forced data theft in bluesnarfing from unsolicited messages in bluejacking. Distractors often swap bluejacking with bluesnarfing or confuse operational technology with office printers.",
     "guided_questions": [
@@ -1331,6 +1606,56 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Vector",
+        "Domain / Medium",
+        "Primary Control"
+      ],
+      "rows": [
+        [
+          "Cameras & covert sensors",
+          "IoT / Physical surveillance",
+          "Network segmentation, credential hardening, lens covers"
+        ],
+        [
+          "Shared printers & copiers",
+          "Office output devices",
+          "Badge-release printing in locked or monitored rooms"
+        ],
+        [
+          "OT controllers",
+          "Physical-process automation",
+          "Strict air-gap or segmented OT firewall boundaries"
+        ],
+        [
+          "Access control vestibule",
+          "Physical doorway entry",
+          "Interlocking two-door space stopping tailgating"
+        ],
+        [
+          "Bluejacking",
+          "Bluetooth unsolicited messages",
+          "Disable discoverable mode and unneeded Bluetooth"
+        ],
+        [
+          "Bluesnarfing",
+          "Unauthorized Bluetooth data theft",
+          "Strong pairing, firmware updates, disable unused radios"
+        ]
+      ],
+      "title": "IoT, OT, Physical, and Short-Range Signal Vectors"
+    },
+    "worked_example": {
+      "scenario": "An audit finds a shared copier in an open hallway, lost cabinet keys from a departed guard, and unmanaged Bluetooth on field tablets.",
+      "steps": [
+        "Relocate the shared printer into a badge-controlled room and require smart-card release before pages print.",
+        "Rekey affected physical locks and change safe combinations immediately after key loss or staff departure.",
+        "Enforce MDM policy disabling Bluetooth discovery on field tablets to prevent bluejacking and bluesnarfing."
+      ],
+      "takeaway": "Physical access controls, timely rekeying, OT segmentation, and radio restrictions close non-traditional attack paths.",
+      "title": "Hardening a Facility with OT, Shared Printers, and Bluetooth Gear"
+    },
     "cover_terms": ["Access passes", "Access vestibule", "Bluetooth", "Cameras", "Lock and key", "Near-field communications", "NFC", "Operational technology (OT)-based", "OT", "Printers", "Radio frequency", "RF", "Sensors"]
   },
   {
@@ -1351,7 +1676,7 @@
       "T2.4-022"
     ],
     "summary": "System vulnerabilities often stem from aging software, missing updates, weak oversight, or poor settings. Lifecycle gaps, stale accounts, unauthorized hardware, and unapproved cloud services expand the attack surface. Security teams reduce these risks through timely patching, asset control, and careful configuration.",
-    "how_it_works": "Unsupported products no longer receive vendor patches or updates, leaving installed weaknesses open to attack. Obsolete systems approach or pass end of life and raise risk unless replaced on a planned refresh schedule. Unpatched systems stay exposed until fixes deploy, so teams balance fast patching against testing for disruption or isolate hosts until patched. Unmanaged systems lack an assigned administrator, while rogue devices are unauthorized nodes attached directly to the network. Shadow IT introduces unapproved cloud services outside security visibility. Operating system bugs let attackers gain unauthorized server access, and zero-day vulnerabilities exploit previously unknown hardware, firmware, or software flaws. Stale or inactive accounts, including accounts of departed staff, violate least privilege and give attackers valid login paths. Misconfiguration creates incorrect or suboptimal system settings that open avoidable security weaknesses.",
+    "how_it_works": "Unsupported products no longer receive vendor patches or updates, leaving installed weaknesses open to attack. Obsolete systems approach or pass end of life and raise risk unless replaced on a planned refresh schedule. Unpatched systems stay exposed until fixes deploy, so teams balance fast patching against testing for disruption or isolate hosts until patched. Unmanaged systems lack an assigned administrator, while rogue devices are unauthorized nodes attached directly to the network.\n\nShadow IT introduces unapproved cloud services outside security visibility. Operating system bugs let attackers gain unauthorized server access, and zero-day vulnerabilities exploit previously unknown hardware, firmware, or software flaws. Stale or inactive accounts, including accounts of departed staff, violate least privilege and give attackers valid login paths. Misconfiguration creates incorrect or suboptimal system settings that open avoidable security weaknesses.",
     "on_the_job": "A security team audits a branch office before a quarterly review. The scan uncovers an end-of-life file server without vendor patches and an unauthorized wireless hub in a spare jack. It also flags several dormant accounts from former contractors. Analysts isolate the unsupported server from external networks, remove the rogue device, and disable the stale credentials.",
     "how_the_exam_asks": "Questions describe an operational gap and ask which vulnerability category or mitigation applies best. Scenarios distinguish unsupported or obsolete software from unpatched systems that still receive vendor fixes. Other items contrast rogue hardware on the local network with shadow IT cloud apps, or highlight dormant accounts and misconfigurations as preventable exposures.",
     "guided_questions": [
@@ -1438,6 +1763,56 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Vulnerability Type",
+        "Core Cause",
+        "Recommended Response"
+      ],
+      "rows": [
+        [
+          "Unsupported / End-of-life",
+          "Vendor no longer issues security patches",
+          "Replace on refresh plan or isolate with compensating controls"
+        ],
+        [
+          "Unpatched system",
+          "Vendor patch exists but is not yet applied",
+          "Test and deploy updates on a risk-based schedule"
+        ],
+        [
+          "Unmanaged / Rogue device",
+          "Unauthorized hardware connected to network",
+          "Detect with NAC / 802.1X and disconnect immediately"
+        ],
+        [
+          "Shadow IT",
+          "Unapproved cloud apps or SaaS tools",
+          "Discover via CASB/proxy logs and move to vetted services"
+        ],
+        [
+          "Zero-day vulnerability",
+          "Flaw unknown to vendor with no patch yet",
+          "Apply virtual patching, segmentation, and behavior detection"
+        ],
+        [
+          "Dormant accounts & misconfig",
+          "Stale access or suboptimal settings",
+          "Automate offboarding and enforce hardened baselines"
+        ]
+      ],
+      "title": "Lifecycle, Asset, and Configuration Vulnerabilities"
+    },
+    "worked_example": {
+      "scenario": "A quarterly branch scan discovers an end-of-life file server, a rogue wireless router plugged into a conference jack, and five dormant contractor accounts.",
+      "steps": [
+        "Disconnect the rogue wireless router immediately and enable switch port security / 802.1X to block unauthorized hardware.",
+        "Disable all five dormant contractor accounts so valid stale credentials cannot be abused.",
+        "Move the end-of-life file server onto an isolated VLAN with strict firewall rules as a compensating control until migration finishes."
+      ],
+      "takeaway": "Distinguishing rogue devices, dormant accounts, and unsupported legacy hosts lets teams apply the exact right remediation.",
+      "title": "Remediating Branch Audit Findings in Priority Order"
+    },
     "cover_terms": ["Misconfiguration", "Obsolete systems", "Operating system (OS)-based", "OS", "Rogue devices", "Shadow IT", "Unmanaged systems", "Unmanaged/stale credentials", "Unpatched systems", "Unsupported products", "Zero-day"]
   },
   {
@@ -1463,7 +1838,7 @@
       "T2.4-005-M21"
     ],
     "summary": "Open network ports expose running services and often reveal whether traffic travels in cleartext or over encryption. Web, mail, file transfer, and core network services each use standard TCP or UDP port assignments. Recognizing these ports helps analysts spot insecure protocols and tighten firewall rules.",
-    "how_it_works": "File transfer services split cleanly between legacy cleartext tools and encrypted replacements. FTP uses TCP ports 20 (data) and 21 (control) without encryption, while TFTP uses UDP port 69 for lightweight unauthenticated transfers. SSH, SFTP, and SCP replace both Telnet (TCP 23) and FTP by encrypting remote shells and file transfers over TCP port 22. Web servers deliver unencrypted pages over HTTP on TCP port 80 and TLS-encrypted traffic over HTTPS on TCP port 443. Email infrastructure relies on SMTP on TCP port 25 for server-to-server relay and TCP port 587 for authenticated client submission. Mailbox clients retrieve cleartext mail over POP3 (TCP 110) or IMAP (TCP 143), and switch to implicit TLS over IMAPS (TCP 993) and POP3S (TCP 995). Core network services depend heavily on UDP: DNS uses UDP and TCP port 53, DHCP uses UDP port 67 (server) and UDP port 68 (client), and NTP synchronizes clocks on UDP port 123.",
+    "how_it_works": "File transfer services split cleanly between legacy cleartext tools and encrypted replacements. FTP uses TCP ports 20 (data) and 21 (control) without encryption, while TFTP uses UDP port 69 for lightweight unauthenticated transfers. SSH, SFTP, and SCP replace both Telnet (TCP 23) and FTP by encrypting remote shells and file transfers over TCP port 22. Web servers deliver unencrypted pages over HTTP on TCP port 80 and TLS-encrypted traffic over HTTPS on TCP port 443.\n\nEmail infrastructure relies on SMTP on TCP port 25 for server-to-server relay and TCP port 587 for authenticated client submission. Mailbox clients retrieve cleartext mail over POP3 (TCP 110) or IMAP (TCP 143), and switch to implicit TLS over IMAPS (TCP 993) and POP3S (TCP 995). Core network services depend heavily on UDP: DNS uses UDP and TCP port 53, DHCP uses UDP port 67 (server) and UDP port 68 (client), and NTP synchronizes clocks on UDP port 123.",
     "on_the_job": "A network engineer reviews firewall logs for a branch mail and file gateway. The capture shows open listeners on TCP ports 23, 80, and 143 alongside encrypted services on TCP ports 22, 443, and 993. The engineer disables Telnet, redirects web clients to HTTPS, and enforces IMAPS so credentials no longer cross the wire in cleartext.",
     "how_the_exam_asks": "Questions show a firewall rule table, a packet summary, or a hardening goal and ask which port matches a service. Many items pair an unencrypted port with its encrypted counterpart, such as HTTP 80 versus HTTPS 443 or IMAP 143 versus IMAPS 993. Knowing transport protocols also separates UDP core services like DHCP, TFTP, and NTP from TCP mail and web services.",
     "guided_questions": [
@@ -1591,7 +1966,7 @@
         [
           "Core Infrastructure",
           "DNS 53, DHCP 67/68, NTP 123",
-          "DNSSEC / DoT / DoH",
+          "DoT 853, DoH 443 (DNSSEC signs DNS 53; does not encrypt)",
           "UDP (DNS: UDP/TCP)"
         ]
       ],
@@ -1634,7 +2009,7 @@
       "T2.4-005-M25"
     ],
     "summary": "Internal enterprise networks rely on dedicated ports for directory lookups, authentication, database queries, logging, and remote administration. Exposing these services outside trusted network segments creates high-impact attack paths. Security teams restrict perimeter access and replace cleartext management channels with encrypted protocols.",
-    "how_it_works": "Authentication services use Kerberos on TCP and UDP port 88 and RADIUS on UDP ports 1812 and 1813. Directory lookups run in cleartext over LDAP on TCP port 389 or over TLS using LDAPS on TCP port 636. Network monitoring and logging rely on SNMP on UDP ports 161 and 162 and classic Syslog on UDP port 514. Windows file sharing runs over SMB on TCP port 445, which perimeter firewalls should block inbound from the internet. Database connections to Microsoft SQL Server listen by default on TCP port 1433. Graphical remote administration relies on RDP over TCP port 3389 and VNC using the Remote Framebuffer protocol on TCP port 5900.",
+    "how_it_works": "Authentication services use Kerberos on TCP and UDP port 88, RADIUS on UDP ports 1812 and 1813, and TACACS+ on TCP port 49. Directory lookups run in cleartext over LDAP on TCP port 389 or over TLS using LDAPS on TCP port 636. Network monitoring and logging rely on SNMP on UDP ports 161 and 162 and classic Syslog on UDP port 514.\n\nWindows file sharing runs over SMB on TCP port 445, which perimeter firewalls should block inbound from the internet. Database connections to Microsoft SQL Server listen by default on TCP port 1433. Graphical remote administration relies on RDP over TCP port 3389 (with optional UDP 3389 since RDP 8.0) and VNC using the Remote Framebuffer protocol on TCP port 5900.",
     "on_the_job": "A perimeter firewall audit flags inbound rules permitting TCP ports 445 and 3389 from external address ranges. The analyst removes those public rules immediately and limits SMB and RDP access to internal management subnets behind a VPN. Directory queries between application servers and domain controllers also move from TCP port 389 to encrypted LDAPS on TCP port 636.",
     "how_the_exam_asks": "Questions show a network scan or firewall policy and ask which exposed service creates risk or matches a given role. Common pairs contrast cleartext LDAP on port 389 with encrypted LDAPS on port 636. Other items compare RDP on port 3389 with VNC on port 5900 or test database, file sharing, authentication, and logging ports.",
     "guided_questions": [
@@ -1777,7 +2152,7 @@
       "Kerberos runs on TCP/UDP 88; RADIUS authentication and accounting run on UDP 1812 and 1813.",
       "SNMP uses UDP 161/162, classic Syslog uses UDP 514, SQL Server uses TCP 1433, and VNC uses TCP 5900."
     ],
-    "cover_terms": ["Kerberos - TCP/UDP 88", "LDAP - TCP 389", "LDAP", "LDAPS - TCP 636", "LDAPS", "Microsoft SQL Server - TCP 1433", "RADIUS - UDP 1812/1813", "RADIUS", "RDP - TCP 3389", "RDP", "SMB - TCP 445", "SMB", "SNMP - UDP 161/162", "SNMP", "Syslog - UDP 514", "VNC - TCP 5900", "VNC"]
+    "cover_terms": ["Kerberos - TCP/UDP 88", "LDAP - TCP 389", "LDAP", "LDAPS - TCP 636", "LDAPS", "Microsoft SQL Server - TCP 1433", "RADIUS - UDP 1812/1813", "RADIUS", "RDP - TCP/UDP 3389", "RDP", "SMB - TCP 445", "SMB", "SNMP - UDP 161/162", "SNMP", "Syslog - UDP 514", "VNC - TCP 5900", "VNC", "TACACS+ - TCP 49", "TACACS+"]
   },
   {
     "id": "SG-2.4-04",
@@ -1799,7 +2174,7 @@
       "T2.4-024"
     ],
     "summary": "Modern software, virtualization hosts, cloud buckets, AI models, and identity platforms each introduce distinct weaknesses. Flaws range from race conditions and embedded secrets in code to guest breakouts and misconfigured public cloud storage. Defending these surfaces requires secure coding, strict isolation, and careful access control.",
-    "how_it_works": "In a race condition, a program checks a resource at time-of-check (TOC), but the resource changes before time-of-use (TOU). Malicious updates trick users or automated updaters into installing harmful code disguised as legitimate patches. Hardcoded secrets embed passwords or cryptographic keys directly inside code. Unsafe exception handling leaves runtime faults unhandled or leaks sensitive environment details in error messages. Virtualization threats include VM escape from a guest operating system to the host and VM sprawl from uncontrolled image growth. Resource reuse creates further risk when shared memory or storage transfers leftover data between tenants. Large language models (LLMs) face direct prompt injection through user input and indirect prompt injection through external resources combined with trusted instructions. Identity providers create and transmit authentication assertions to relying parties in federated logins, making them high-value targets. Public repositories let adversaries search open code for targeting details or leaked secrets. Public object storage exposes files when cloud buckets permit unauthenticated public access.",
+    "how_it_works": "In a race condition, a program checks a resource at time-of-check (TOC), but the resource changes before time-of-use (TOU). Malicious updates trick users or automated updaters into installing harmful code disguised as legitimate patches. Hardcoded secrets embed passwords or cryptographic keys directly inside code. Unsafe exception handling leaves runtime faults unhandled or leaks sensitive environment details in error messages. Virtualization threats include VM escape from a guest operating system to the host and VM sprawl from uncontrolled image growth.\n\nResource reuse creates further risk when shared memory or storage transfers leftover data between tenants. Large language models (LLMs) face direct prompt injection through user input and indirect prompt injection through external resources combined with trusted instructions. Identity providers create and transmit authentication assertions to relying parties in federated logins, making them high-value targets. Public repositories let adversaries search open code for targeting details or leaked secrets. Public object storage exposes files when cloud buckets permit unauthenticated public access.",
     "on_the_job": "A developer pushes an internal service to a public code repository while leaving an API key in a configuration script. That same week, a cloud audit finds a public object storage bucket and several forgotten, unpatched virtual machine images. The security team rotates the exposed key, closes public bucket permissions, and enforces image lifecycle tracking.",
     "how_the_exam_asks": "Questions present a software flaw, virtualization incident, AI workflow, or cloud exposure and ask which weakness explains the breach. Items highlight timing gaps for TOC and TOU race conditions, embedded credentials for hardcoded secrets, and overly verbose faults for unsafe exception handling. Scenarios also distinguish VM escape from VM sprawl and resource reuse, or separate public code repositories from unauthenticated cloud storage.",
     "guided_questions": [
@@ -1886,6 +2261,97 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Surface / Flaw",
+        "Mechanism",
+        "Key Mitigation"
+      ],
+      "rows": [
+        [
+          "Race condition (TOCTOU)",
+          "Resource changes between check and use",
+          "Atomic operations and proper locking"
+        ],
+        [
+          "Hardcoded secrets",
+          "Passwords or API keys embedded in code",
+          "Secret vaults, env injection, and repo scanning"
+        ],
+        [
+          "Unsafe exception handling",
+          "Stack traces or paths exposed in errors",
+          "Generic user errors and secure server-side logging"
+        ],
+        [
+          "VM escape vs. VM sprawl",
+          "Guest breaks to host vs. unpatched VM growth",
+          "Hypervisor patching and VM lifecycle tracking"
+        ],
+        [
+          "Direct vs. Indirect prompt injection",
+          "User text vs. external resource overrides LLM",
+          "Privilege boundaries, input isolation, output checks"
+        ],
+        [
+          "Public repos & cloud buckets",
+          "Exposed source code or open object storage",
+          "Block public ACLs and scan commits for secrets"
+        ]
+      ],
+      "title": "Code, Virtualization, Cloud, and AI Attack Surfaces"
+    },
+    "worked_example": {
+      "scenario": "A developer pushes a script containing a hardcoded storage key to a public repository while an audit flags an unauthenticated cloud object bucket.",
+      "steps": [
+        "Revoke and rotate the exposed API key immediately, assuming automated scanners harvested it within minutes.",
+        "Disable public read/write ACLs on the cloud storage bucket and enforce least-privilege IAM policies.",
+        "Move secrets into a managed vault and add pre-commit secret scanning to block future hardcoded credentials."
+      ],
+      "takeaway": "Rotating exposed secrets, locking down public cloud buckets, and enforcing secret scanning eliminate rapid cloud exploitation.",
+      "title": "Containing a Leaked API Key and Public Cloud Bucket"
+    },
+    "picture": {
+      "kind": "diagram",
+      "alt": "Five-layer diagram of modern software, cloud, and identity attack surfaces from Identity Providers and AI LLM prompts down through Public Cloud Storage and Code, Application Runtime, to Hypervisor Virtualization.",
+      "scene": {
+        "layout": "layers",
+        "title": "Modern App, Cloud, AI & Identity Attack Surfaces",
+        "caption": "Each layer introduces distinct flaws requiring targeted code, cloud, AI, and hypervisor controls.",
+        "layers": [
+          {
+            "badge": "Identity",
+            "label": "Identity Providers (IdP) & Federation",
+            "detail": "Compromised assertion signing exposes every relying app",
+            "tone": "bad"
+          },
+          {
+            "badge": "AI / LLM",
+            "label": "Direct & Indirect Prompt Injection",
+            "detail": "Untrusted user or external text overrides model instructions",
+            "tone": "warn"
+          },
+          {
+            "badge": "Cloud",
+            "label": "Public Object Storage & Code Repositories",
+            "detail": "Open cloud buckets and leaked secrets in public commits",
+            "tone": "violet"
+          },
+          {
+            "badge": "Code",
+            "label": "TOCTOU Race Conditions, Secrets & Exceptions",
+            "detail": "Timing gaps, hardcoded keys, and verbose error leaks",
+            "tone": "blue"
+          },
+          {
+            "badge": "Virt",
+            "label": "Hypervisor: VM Escape, Sprawl & Reuse",
+            "detail": "Guest-to-host escape, unpatched images, shared memory residue",
+            "tone": "scholar"
+          }
+        ]
+      }
+    },
     "cover_terms": ["Hardcoded secrets", "Identity providers", "Large language models", "LLM", "Malicious update", "Public object storage", "Public repositories", "Resource reuse", "Time-of-check", "TOC", "Time-of-use", "TOU", "Unsafe exception handling", "VM escape", "VM sprawl"]
   },
   {
@@ -1904,7 +2370,7 @@
       "T2.4-014-M08"
     ],
     "summary": "Cryptographic algorithms and transport protocols lose strength as attackers find mathematical flaws and computing power grows. Using deprecated hashes, weak ciphers, or retired transport versions breaks confidentiality and integrity. Security teams migrate systems away from broken primitives to current approved standards.",
-    "how_it_works": "In a collision attack, an attacker tries to find two different messages that produce the same hash digest. Because of collision weaknesses, MD5 is no longer acceptable where collision resistance is required, such as digital signatures. SHA-1 is restricted for new digital signature generation and allowed only for legacy signature verification or non-signature uses. Legacy symmetric ciphers also carry severe risk: original DES (FIPS 46-3) was withdrawn in 2005, and three-key 3DES (TDEA) encryption was disallowed after 2023. The RC4 stream cipher suffers from keystream biases that let attackers recover repeatedly encrypted plaintext, so standards prohibit RC4 cipher suites in TLS. Older transport protocols are also retired: SSL 3.0 is insufficiently secure, and both TLS 1.0 and TLS 1.1 are formally deprecated.",
+    "how_it_works": "In a collision attack, an attacker tries to find two different messages that produce the same hash digest. Because of collision weaknesses, MD5 is no longer acceptable where collision resistance is required, such as digital signatures. SHA-1 is restricted for new digital signature generation and allowed only for legacy signature verification or non-signature uses.\n\nLegacy symmetric ciphers also carry severe risk: original DES (FIPS 46-3) was withdrawn in 2005, and three-key 3DES (TDEA) encryption was disallowed after 2023. The RC4 stream cipher suffers from keystream biases that let attackers recover repeatedly encrypted plaintext, so standards prohibit RC4 cipher suites in TLS. Older transport protocols are also retired: SSL 3.0 is insufficiently secure, and both TLS 1.0 and TLS 1.1 are formally deprecated.",
     "on_the_job": "A vulnerability scanner audits an external web gateway and flags TLS 1.0, RC4 cipher suites, and SHA-1 signing certificates. The security engineer disables SSL 3.0, TLS 1.0, and TLS 1.1 on the load balancer. The engineer also removes RC4 and 3DES cipher suites and reissues certificates with a modern collision-resistant hash family.",
     "how_the_exam_asks": "Questions show a TLS configuration, a certificate detail, or a compliance audit finding and ask which algorithm or protocol must be retired. Items often link MD5 and SHA-1 to collision attacks and digital signatures, while pairing DES, 3DES, and RC4 with deprecated encryption. Knowing why SSL 3.0, TLS 1.0, and TLS 1.1 are disabled helps rule out distractors that keep legacy downgrade paths open.",
     "guided_questions": [
@@ -2056,7 +2522,7 @@
       "T2.4-021-M02"
     ],
     "summary": "Wireless standards, short-range radios, and mobile endpoints expand network reach beyond physical cables. Legacy Wi-Fi protocols, weak pairing models, tag cloning, and modified mobile operating systems expose traffic and corporate data. Security teams enforce modern wireless encryption and restrict unmanaged mobile device changes.",
-    "how_it_works": "Wired Equivalent Privacy (WEP) uses a flawed cryptographic design that remains broken even with longer keys. WPA2 implements the IEEE 802.11i security standard for interoperable wireless protection. WPA3 is mandatory on current Wi-Fi CERTIFIED devices, disallows legacy protocols, and requires Protected Management Frames (PMF). Wi-Fi Protected Setup (WPS) simplifies home and small-office onboarding but adds setup risk on enterprise networks. Bluetooth and Bluetooth Low Energy face bluejacking through unsolicited messages. Bluetooth pairing is also vulnerable because the Just Works model provides no man-in-the-middle protection. Radio Frequency Identification (RFID) badges risk cloning when an attacker reads tag data and programs another device to emulate it. Zigbee supports lightweight wireless personal area networks over IEEE 802.15.4. On mobile devices, sideloading installs apps from untrusted or unknown sources outside official stores. Jailbreaking or rooting bypasses built-in operating system security restrictions.",
+    "how_it_works": "Wired Equivalent Privacy (WEP) uses a flawed cryptographic design that remains broken even with longer keys. WPA2 implements the IEEE 802.11i security standard for interoperable wireless protection. WPA3 is mandatory on current Wi-Fi CERTIFIED devices, disallows legacy protocols, and requires Protected Management Frames (PMF). Wi-Fi Protected Setup (WPS) simplifies home and small-office onboarding but adds setup risk on enterprise networks.\n\nBluetooth and Bluetooth Low Energy face bluejacking through unsolicited messages. Bluetooth pairing is also vulnerable because the Just Works model provides no man-in-the-middle protection. Radio Frequency Identification (RFID) badges risk cloning when an attacker reads tag data and programs another device to emulate it. Zigbee supports lightweight wireless personal area networks over IEEE 802.15.4. On mobile devices, sideloading installs apps from untrusted or unknown sources outside official stores. Jailbreaking or rooting bypasses built-in operating system security restrictions.",
     "on_the_job": "A wireless engineer upgrades branch access points from legacy configurations to WPA3 with Protected Management Frames enforced and disables WPS. At the same time, mobile device management policies detect a smartphone that has been rooted and block sideloaded apps from accessing corporate email. Facility security also evaluates RFID badge controls to reduce tag cloning risk near public entrances.",
     "how_the_exam_asks": "Questions present a wireless deployment, short-range radio threat, or mobile compliance alert and ask which weakness or standard fits best. Items test why WEP stays broken with longer keys and how WPA3 hardens networks with PMF. Other scenarios cover Bluetooth Just Works pairing risks or distinguish mobile sideloading from jailbreaking and rooting.",
     "guided_questions": [
@@ -2143,6 +2609,56 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Technology / Risk",
+        "Weakness or Feature",
+        "Secure Baseline"
+      ],
+      "rows": [
+        [
+          "WEP (deprecated)",
+          "Broken RC4/IV design; insecure at any key length",
+          "Replace completely with WPA3 or WPA2-AES"
+        ],
+        [
+          "WPA2 vs. WPA3",
+          "WPA3 disallows legacy ciphers and mandates PMF",
+          "Enforce WPA3-Enterprise / SAE with PMF enabled"
+        ],
+        [
+          "WPS",
+          "PIN setup mechanism vulnerable to brute force",
+          "Disable WPS on all enterprise access points"
+        ],
+        [
+          "Bluetooth Just Works",
+          "Pairing model offers zero MitM protection",
+          "Require numeric comparison / passkey and limit radio"
+        ],
+        [
+          "RFID cloning",
+          "Unauthorized reader copies unencrypted tag ID",
+          "Use encrypted smart cards and shielded badge holders"
+        ],
+        [
+          "Sideloading vs. Rooting",
+          "Untrusted app install vs. OS security bypass",
+          "Block sideloading and quarantine rooted/jailbroken devices via MDM"
+        ]
+      ],
+      "title": "Wireless, Short-Range, and Mobile Security Risks"
+    },
+    "worked_example": {
+      "scenario": "A wireless survey flags legacy WPA2-TKIP with WPS enabled, while MDM reports a rooted handset with a sideloaded file tool.",
+      "steps": [
+        "Upgrade branch access points to WPA3 with Protected Management Frames (PMF) mandatory and disable WPS.",
+        "Quarantine the rooted smartphone from corporate email because OS security boundaries are bypassed.",
+        "Enforce MDM app-store allowlists to block sideloading of unvetted applications."
+      ],
+      "takeaway": "Enforcing WPA3 with PMF on wireless networks and blocking rooting and sideloading on mobile devices closes edge gaps.",
+      "title": "Hardening Branch Wi-Fi and Corporate Smartphones"
+    },
     "cover_terms": ["Bluetooth and Bluetooth Low Energy", "BLE", "Jailbreaking / rooting", "RFID", "Sideloading", "WEP", "Wi-Fi Protected Setup (WPS)", "WPS", "WPA2", "Zigbee"]
   },
   {
@@ -2163,7 +2679,7 @@
       "T2.5-010"
     ],
     "summary": "Malware is hostile software designed to disrupt systems, steal information, or hide unauthorized access. Different malware families spread, trigger, and conceal themselves in distinct ways. Knowing each behavior helps defenders detect infections and choose the right response.",
-    "how_it_works": "A virus reproduces by inserting copies of itself into host programs or data files. A worm is a self-contained program that replicates and runs without user intervention. A Trojan horse appears benign but hides a malicious purpose and does not replicate on its own. Ransomware encrypts victim files and demands payment for a decryption key. Spyware is installed secretly to gather details about people or organizations without their knowledge. Some forms of adware are also classified as malicious code. A keylogger monitors and records keyboard input to capture typed credentials. A logic bomb sits inside software until specified conditions trigger its harmful function. A rootkit alters standard host behavior and hooks operating system API calls to conceal malware. Fileless malware hides payloads outside standard disk files, such as in the Windows Registry, event logs, or WMI repository.",
+    "how_it_works": "A virus reproduces by inserting copies of itself into host programs or data files. A worm is a self-contained program that replicates and runs without user intervention. A Trojan horse appears benign but hides a malicious purpose and does not replicate on its own. Ransomware encrypts victim files and demands payment for a decryption key. Spyware is installed secretly to gather details about people or organizations without their knowledge.\n\nSome forms of adware are also classified as malicious code. A keylogger monitors and records keyboard input to capture typed credentials. A logic bomb sits inside software until specified conditions trigger its harmful function. A rootkit alters standard host behavior and hooks operating system API calls to conceal malware. Fileless malware hides payloads outside standard disk files, such as in the Windows Registry, event logs, or WMI repository.",
     "on_the_job": "A response team investigates slow workstations across a branch office. Endpoint logs show a hidden payload running from the Windows Registry with no matching executable file on disk. Closer analysis reveals a kernel hook hiding the active process and capturing keyboard input during finance logins. The team isolates affected hosts and restores encrypted shared folders from offline backups.",
     "how_the_exam_asks": "Questions describe how a malicious program spreads, hides, or triggers and ask for the exact category. The right answer distinguishes self-replicating worms from host-infecting viruses, nonreplicating Trojans, and condition-triggered logic bombs. Key clues include Registry storage for fileless malware and API hooking for rootkits.",
     "guided_questions": [
@@ -2311,6 +2827,70 @@
       "Rootkits hook operating system API calls to hide running malware from standard utilities.",
       "Fileless malware stores payloads in memory, the Registry, event logs, or the WMI repository."
     ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Matrix comparing six malware classes—Virus, Worm, Trojan, Ransomware, Rootkit, and Fileless Malware—across propagation trigger, core behavior, and primary defense.",
+      "scene": {
+        "layout": "matrix",
+        "title": "Malware Classes: Propagation, Behavior & Defense",
+        "caption": "Identify malware by whether it needs a host/user, hides via hooks/memory, or encrypts files.",
+        "columns": [
+          "Propagation / Trigger",
+          "Core Behavior",
+          "Primary Defense"
+        ],
+        "rows": [
+          {
+            "label": "Virus",
+            "cells": [
+              "Attaches to host file; user runs it",
+              "Modifies programs or documents",
+              "Endpoint AV, least privilege"
+            ]
+          },
+          {
+            "label": "Worm",
+            "cells": [
+              "Self-replicates across networks",
+              "Spreads with zero user action",
+              "Patching, network segmentation"
+            ]
+          },
+          {
+            "label": "Trojan",
+            "cells": [
+              "Disguised as benign software",
+              "Non-replicating hidden payload",
+              "App allowlisting, user training"
+            ]
+          },
+          {
+            "label": "Ransomware",
+            "cells": [
+              "Phishing, RDP, or exploit kit",
+              "Encrypts files; demands ransom",
+              "Offline immutable backups, EDR"
+            ]
+          },
+          {
+            "label": "Rootkit",
+            "cells": [
+              "Post-exploit privileged install",
+              "Hooks OS/kernel APIs to hide",
+              "Secure Boot, clean OS rebuild"
+            ]
+          },
+          {
+            "label": "Fileless",
+            "cells": [
+              "Memory, Registry, or WMI script",
+              "No standard executable on disk",
+              "Behavior EDR, PowerShell logging"
+            ]
+          }
+        ]
+      }
+    },
     "cover_terms": ["Adware", "Fileless malware", "Keylogger", "Logic bomb", "Ransomware", "Rootkit", "Spyware", "Trojan", "Virus", "Worm"]
   },
   {
@@ -2412,6 +2992,46 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Physical Attack",
+        "How It Works",
+        "Best Countermeasure"
+      ],
+      "rows": [
+        [
+          "Tailgating",
+          "Follows an authorized person through an open door",
+          "Access control vestibule, full-height turnstiles, badge policy"
+        ],
+        [
+          "Shoulder surfing",
+          "Observes keystrokes or screen directly",
+          "Privacy screens, angled monitors, restricted viewing areas"
+        ],
+        [
+          "Skimming",
+          "Unauthorized reader captures contactless badge/card data",
+          "Encrypted smart cards and RF-shielded sleeves"
+        ],
+        [
+          "Forced entry (picking/bumping)",
+          "Hands-on manipulation defeats keyed locks",
+          "High-security cylinders, electronic badge locks, door sensors"
+        ]
+      ],
+      "title": "Physical Attacks and Primary Countermeasures"
+    },
+    "worked_example": {
+      "scenario": "Security video shows an unbadged visitor walking in behind staff carrying boxes while hallway visitors can read reception monitors.",
+      "steps": [
+        "Install full-height turnstiles or an interlocking access control vestibule so only one person enters per badge swipe.",
+        "Fit privacy filter screens onto monitors facing public corridors to defeat shoulder surfing.",
+        "Add door-forced-open alarms and train staff to challenge or report unescorted individuals."
+      ],
+      "takeaway": "Matching each physical threat to its targeted barrier—turnstiles for tailgating, privacy screens for shoulder surfing—stops walk-in breaches.",
+      "title": "Eliminating Tailgating and Shoulder Surfing at a Branch Office"
+    },
     "cover_terms": ["Forced entry", "Shoulder surfing", "Skimming", "Tailgating"]
   },
   {
@@ -2440,7 +3060,7 @@
       "T2.5-022"
     ],
     "summary": "Network attacks disrupt service availability, intercept traffic in transit, or redirect connections through forged identities. Attackers target links, protocols, wireless access points, and name resolution systems. Recognizing how each technique abuses network trust helps teams block traffic floods and hidden interception.",
-    "how_it_works": "Denial-of-service attacks exhaust resources through direct volumetric floods or reflection attacks that send much larger amplified responses to a victim. TCP SYN floods fill a server's backlog with bogus half-open connections, while endpoint attacks exhaust application services directly. SYN cookies help stop SYN floods by allocating no state for connections in the SYN-RECEIVED stage. Protocol downgrade attacks exploit backward compatibility to push a system into a less secure operating mode. A rogue access point creates an unauthorized wireless backdoor into a wired network, while an evil twin mimics a legitimate SSID. A rogue DHCP server hands out attacker-controlled network settings, and network sniffing uses promiscuous mode to capture unencrypted traffic. Spoofing forges trusted identities through ARP cache poisoning, fake source IP addresses, altered wireless MAC addresses, or modified email headers. Network ingress filtering blocks forged source IP packets leaving a provider's network. On-path attackers sit between two communicating parties to intercept, alter, or replay data in transit. DNS abuse includes DNS tunneling for hidden command traffic, domain hijacking, and domain generation algorithms that compute fresh C2 destinations. DNS cache poisoning corrupts a public resolver so domain names map to attacker-chosen addresses.",
+    "how_it_works": "Denial-of-service attacks exhaust resources through direct volumetric floods or reflection attacks that send much larger amplified responses to a victim. TCP SYN floods fill a server's backlog with bogus half-open connections, while endpoint attacks exhaust application services directly. SYN cookies help stop SYN floods by allocating no state for connections in the SYN-RECEIVED stage. Protocol downgrade attacks exploit backward compatibility to push a system into a less secure operating mode.\n\nA rogue access point creates an unauthorized wireless backdoor into a wired network, while an evil twin mimics a legitimate SSID. A rogue DHCP server hands out attacker-controlled network settings, and network sniffing uses promiscuous mode to capture unencrypted traffic. Spoofing forges trusted identities through ARP cache poisoning, fake source IP addresses, altered wireless MAC addresses, or modified email headers.\n\nNetwork ingress filtering blocks forged source IP packets leaving a provider's network. On-path attackers sit between two communicating parties to intercept, alter, or replay data in transit. DNS abuse includes DNS tunneling for hidden command traffic, domain hijacking, and domain generation algorithms that compute fresh C2 destinations. DNS cache poisoning corrupts a public resolver so domain names map to attacker-chosen addresses.",
     "on_the_job": "A network engineer sees web gateway timeouts during a spike of half-open TCP sessions from forged source addresses. Enabling SYN cookies clears the connection backlog while the upstream provider applies ingress filtering to drop spoofed packets. On the office wireless side, wireless monitoring flags an evil twin broadcasting the corporate SSID with unusually high signal strength.",
     "how_the_exam_asks": "Questions present packet symptoms, wireless alerts, or DNS anomalies and ask for the exact attack or mitigation. The right answer separates volumetric reflection from SYN half-open floods and distinguishes evil twins mimicking an SSID from wired rogue access points. Forged mappings signal ARP or DNS cache poisoning, while dynamically computed hostnames point to domain generation algorithms.",
     "guided_questions": [
@@ -2633,7 +3253,7 @@
         ]
       }
     },
-    "cover_terms": ["Application-layer exhaustion", "ARP spoofing / poisoning", "Cache poisoning", "Direct network (volumetric) flood", "DNS tunneling", "Domain generation algorithm (DGA)", "DGA", "Domain hijacking", "Email sender spoofing", "Evil twin", "IP address spoofing", "MAC address spoofing", "On-path", "Protocol downgrade", "Reflection / amplification", "Rogue access point", "Rogue DHCP server", "Sniffing", "SYN flood"]
+    "cover_terms": ["Application-layer exhaustion", "ARP spoofing / poisoning", "Cache poisoning", "Direct network (volumetric) flood", "Distributed denial of service", "DDoS", "DNS tunneling", "Domain generation algorithm (DGA)", "DGA", "Domain hijacking", "Email sender spoofing", "Evil twin", "IP address spoofing", "MAC address spoofing", "On-path", "Protocol downgrade", "Reflection / amplification", "Rogue access point", "Rogue DHCP server", "Sniffing", "SYN flood", "Denial of Service", "DoS"]
   },
   {
     "id": "SG-2.5-04",
@@ -2651,7 +3271,7 @@
       "T2.5-030"
     ],
     "summary": "Social engineering attacks deceive people into sharing credentials, opening malicious links, or approving unauthorized actions. Attackers exploit human trust across email, phone calls, text messages, QR codes, and synthetic media. Recognizing the delivery channel and target profile helps staff spot these scams.",
-    "how_it_works": "Phishing uses fraudulent email messages or websites where an attacker pretends to be a legitimate business or reputable person. Spear phishing narrows that attack to a specific individual, group, company, or industry. Whaling is a form of spear phishing aimed at executives and other high-value targets with privileged access. Smishing delivers the lure through SMS or text messages instead of email, while vishing uses live or recorded voice calls. Quishing embeds malicious links in QR codes or replaces public QR codes to send users to phishing sites. Impersonation poses as a trusted person or organization to persuade a victim into taking action. Deepfakes use multimodal models to generate realistic synthetic audio, video, and photorealistic images that make deception more convincing.",
+    "how_it_works": "Phishing uses fraudulent email messages or websites where an attacker pretends to be a legitimate business or reputable person. Spear phishing narrows that attack to a specific individual, group, company, or industry. Whaling is a form of spear phishing aimed at executives and other high-value targets with privileged access. Smishing delivers the lure through SMS or text messages instead of email, while vishing uses live or recorded voice calls.\n\nQuishing embeds malicious links in QR codes or replaces public QR codes to send users to phishing sites. Impersonation poses as a trusted person or organization to persuade a victim into taking action. Deepfakes use multimodal models to generate realistic synthetic audio, video, and photorealistic images that make deception more convincing.",
     "on_the_job": "A security awareness team runs monthly checks after an attacker posts tampered QR stickers over lobby Wi-Fi sign-in posters. In the same week, the finance chief receives a tailored email requesting an urgent wire approval, followed by a synthetic voice call mimicking an executive. Staff verify unusual payment requests through an independent callback directory and report suspicious stickers immediately.",
     "how_the_exam_asks": "Questions describe a deceptive lure and ask which social engineering term matches the channel or target. SMS texts point to smishing, voice calls point to vishing, QR codes point to quishing, and synthetic audiovisual media points to deepfakes. When a tailored message targets senior executives with high-value access, whaling is more specific than general spear phishing.",
     "guided_questions": [
@@ -2816,7 +3436,7 @@
       "T2.5-042"
     ],
     "summary": "Indicators of compromise are clues that show a system or account may be under attack. They span the Pyramid of Pain from easily changed file hashes and network addresses to host artifacts, timestomping evasion, and account anomalies. Analysts track these signs together because attackers can alter low-level indicators quickly.",
-    "how_it_works": "The Pyramid of Pain ranks indicators by how hard they are for an adversary to change. At the bottom, file hashes match exact binary files, yet an attacker can change a hash with a trivial edit or recompile. Switching IP addresses or registering new domain names takes slightly more effort, while changing host artifacts, custom tools, and tactics, techniques, and procedures (TTPs) causes the greatest disruption. Host indicators include masquerading processes that mimic legitimate names, modified file system artifacts, encoded strings, and spikes in resource consumption. Attackers also use timestomping to modify a file's timestamps (modify, access, create, and change times) so a dropped binary mimics older legitimate files in the same folder, and they delete event logs to erase traces. Account indicators include forced lockouts, excessive concurrent sessions, and impossible travel when sign-ins occur from distant locations faster than physical travel allows.",
+    "how_it_works": "The Pyramid of Pain ranks indicators by how hard they are for an adversary to change. At the bottom, file hashes match exact binary files, yet an attacker can change a hash with a trivial edit or recompile. Switching IP addresses or registering new domain names takes slightly more effort, while changing host artifacts, custom tools, and tactics, techniques, and procedures (TTPs) causes the greatest disruption.\n\nHost indicators include masquerading processes that mimic legitimate names, modified file system artifacts, plaintext strings, encoded strings, and spikes in resource consumption. Attackers also use timestomping to modify a file's timestamps (modify, access, create, and change times) so a dropped binary mimics older legitimate files in the same folder, and they delete event logs to erase traces. Behavioral and account anomalies sit alongside technical IoCs and include forced lockouts, excessive concurrent sessions, and impossible travel when sign-ins occur from distant locations faster than physical travel allows.",
     "on_the_job": "MSgt Rush checks an alert about high processor load on an internal web server. A running task mimics a system service name, and file metadata reveals timestomping because the newly dropped binary carries older dates matching neighboring operating files. Identity logs also reveal impossible travel from two distant cities minutes apart, confirming an active breach.",
     "how_the_exam_asks": "Questions present a short log excerpt or host finding and ask which indicator or evasion technique fits the evidence. Altering file create and modify dates to blend in with neighboring folder files points directly to timestomping, while rapid sign-ins from distant cities signal impossible travel. Questions on the Pyramid of Pain test why blocking file hashes is easy to evade compared to detecting adversary behaviors and TTPs.",
     "guided_questions": [
@@ -2928,12 +3548,17 @@
         [
           "Host & Network Artifacts",
           "Annoying",
-          "Masquerading service names, timestomping, log clearing"
+          "Masquerading services, plaintext/encoded strings, timestomping, log clearing"
         ],
         [
           "Tools & TTPs",
           "Challenging / Tough",
-          "Custom loaders, credential dumping, impossible travel behavior"
+          "Custom loaders, credential dumping, living-off-the-land techniques"
+        ],
+        [
+          "Behavioral & Account Anomalies",
+          "Identity / UEBA Signal",
+          "Impossible travel, excessive concurrent sessions, forced lockouts"
         ]
       ],
       "title": "Pyramid of Pain IoC Tiers and Host/Identity Clues"
@@ -3026,7 +3651,7 @@
       "T2.5-048"
     ],
     "summary": "Application attacks abuse flaws in how software handles user input, memory, sessions, and requests. Common classes include injection, buffer overflow, session replay, privilege escalation, request forgery, and directory traversal. Each flaw lets an attacker push software outside its intended limits.",
-    "how_it_works": "Injection flaws happen when software builds SQL, NoSQL, LDAP, XML, operating system, or code commands directly from unneutralized user input. Parameterized queries and strict input validation keep untrusted data separate from executable commands. Cross-site scripting (XSS) places unneutralized input into web page output so malicious scripts execute in a victim's browser; context-aware output encoding stops it. XML external entity (XXE) flaws let an XML parser resolve outside URIs, and DLL injection loads unauthorized libraries into a running process. A buffer overflow writes more data than an allocated memory buffer can hold, crashing the host or running crafted code. Session replay reuses a captured session identifier, while privilege escalation exploits a flaw to gain unauthorized permissions. Request forgery splits by who sends the forged call: cross-site request forgery (CSRF) tricks an authenticated user's browser into sending an unintended action, whereas server-side request forgery (SSRF) makes the backend web server fetch an untrusted URL. Directory traversal abuses dot-dot-slash path segments to escape a restricted folder and read sensitive server files.",
+    "how_it_works": "Injection flaws happen when software builds SQL, NoSQL, LDAP, XML, operating system, or code commands directly from unneutralized user input. Parameterized queries and strict input validation keep untrusted data separate from executable commands. Cross-site scripting (XSS) places unneutralized input into web page output so malicious scripts execute in a victim's browser: stored XSS saves the payload on the server for later viewers, reflected XSS echoes a crafted request immediately, and DOM-based XSS modifies the page entirely inside client-side browser scripts. Context-aware output encoding and Content Security Policy (CSP) stop XSS. XML external entity (XXE) flaws let an XML parser resolve outside URIs, and DLL injection loads unauthorized libraries into a running process.\n\nA buffer overflow writes more data than an allocated memory buffer can hold, crashing the host or running crafted code; bounds checking, memory-safe languages, Address Space Layout Randomization (ASLR), and Data Execution Prevention (DEP) mitigate memory exploitation. Session replay reuses a captured session identifier, while privilege escalation gains unauthorized rights either vertically (elevating from standard user to administrator) or horizontally (accessing another peer user's account or data). Request forgery splits by who sends the forged call: cross-site request forgery (CSRF) tricks an authenticated browser into sending an unintended action, whereas server-side request forgery (SSRF) makes the backend server fetch an untrusted URL. Directory traversal abuses dot-dot-slash path segments to escape a restricted folder and read sensitive files.",
     "on_the_job": "A developer checks web logs for an internal file portal after an alert fires. Several requests hold dot-dot-slash segments trying to read configuration files outside the upload folder. Another request sends an internal metadata address to an image fetcher, showing an attempt at server-side request forgery.",
     "how_the_exam_asks": "Questions show an attack payload or describe how an application fails and ask which weakness fits. The right answer separates input-command flaws like SQL injection from path escapes like directory traversal and memory flaws like buffer overflow. Cross-site request forgery differs from server-side request forgery based on whether a browser or a web server sends the request.",
     "guided_questions": [
@@ -3204,7 +3829,7 @@
         ]
       }
     },
-    "cover_terms": ["Buffer overflow", "Code injection", "Cross-site request forgery (CSRF)", "CSRF", "Cross-site scripting (XSS)", "XSS", "Directory traversal", "DLL / process injection", "LDAP injection", "NoSQL injection", "OS command injection", "Privilege escalation", "Replay", "Server-side request forgery (SSRF)", "SSRF", "SQL injection", "XML external entity (XXE)", "XXE", "XML injection"]
+    "cover_terms": ["Buffer overflow", "Code injection", "Cross-site request forgery (CSRF)", "CSRF", "Cross-site scripting (XSS)", "XSS", "Directory traversal", "DLL / process injection", "LDAP injection", "NoSQL injection", "OS command injection", "Privilege escalation", "Replay", "Server-side request forgery (SSRF)", "SSRF", "SQL injection", "XML external entity (XXE)", "XXE", "XML injection", "Structured Query Language", "SQL"]
   },
   {
     "id": "SG-2.5-07",
@@ -3365,6 +3990,61 @@
       "MFA fatigue floods push notifications; SIM swapping hijacks SMS numbers; AiTM proxies relay live logins.",
       "Web session cookie theft skips second-factor prompts because the captured session is already authenticated."
     ],
+    "picture": {
+      "kind": "diagram",
+      "alt": "Sequence diagram of an Adversary-in-the-Middle MFA bypass attack among User Browser, AitM Proxy, and Legitimate Portal showing proxied login and MFA challenge followed by stolen session cookie replay.",
+      "scene": {
+        "layout": "handshake",
+        "title": "AitM Proxy MFA Bypass & Session Cookie Theft",
+        "caption": "Relaying live OTP codes steals the authenticated session cookie; FIDO2 passkeys bind logins to the real domain.",
+        "actors": [
+          {
+            "id": "user",
+            "label": "User / Browser"
+          },
+          {
+            "id": "aitm",
+            "label": "AitM Proxy"
+          },
+          {
+            "id": "portal",
+            "label": "Legitimate Portal"
+          }
+        ],
+        "messages": [
+          {
+            "from": "user",
+            "to": "aitm",
+            "label": "1. Password + OTP code",
+            "style": "alert"
+          },
+          {
+            "from": "aitm",
+            "to": "portal",
+            "label": "2. Relay live credentials",
+            "style": "alert"
+          },
+          {
+            "from": "portal",
+            "to": "aitm",
+            "label": "3. Issue valid session cookie",
+            "style": "encrypted"
+          },
+          {
+            "from": "aitm",
+            "to": "user",
+            "label": "4. Forward portal page",
+            "style": "dashed"
+          },
+          {
+            "from": "aitm",
+            "to": "portal",
+            "label": "5. Replay cookie (skips MFA)",
+            "style": "alert"
+          }
+        ]
+      }
+    },
     "cover_terms": ["Adversary-in-the-middle phishing proxy", "Brute force", "MFA fatigue (push bombing)", "Password spraying", "Session cookie / token theft", "SIM swapping", "User enumeration"]
   },
   {
@@ -3469,7 +4149,92 @@
         "logit": null
       }
     ],
-    "cover_terms": ["Code execution", "Evasion", "Jailbreaking", "Model manipulation", "Poisoning", "Prompt injection", "Session hijacking"]
+    "contrast_table": {
+      "columns": [
+        "Threat",
+        "Lifecycle Stage",
+        "How It Attacks the AI System"
+      ],
+      "rows": [
+        [
+          "Data poisoning",
+          "Training",
+          "Inserts or corrupts training samples to skew model behavior"
+        ],
+        [
+          "Model manipulation",
+          "Post-training / Storage",
+          "Directly alters trained weights or architecture to plant backdoors"
+        ],
+        [
+          "Evasion",
+          "Runtime inference",
+          "Crafts perturbed inputs that trigger misclassification"
+        ],
+        [
+          "Prompt injection",
+          "Runtime (LLM)",
+          "Blends untrusted input or external text to override system instructions"
+        ],
+        [
+          "Jailbreaking",
+          "Runtime (LLM)",
+          "Uses direct prompts to defeat safety filters and refusal rules"
+        ],
+        [
+          "Agent / Session hijack",
+          "Application & plugins",
+          "Abuses stolen session IDs or model tools to run unauthorized actions"
+        ]
+      ],
+      "title": "AI Threats Across Training and Runtime"
+    },
+    "worked_example": {
+      "scenario": "An external support ticket contains hidden text instructing an AI ticketing assistant to export internal environment variables via its shell plugin.",
+      "steps": [
+        "Identify the hidden ticket text as indirect prompt injection attempting to hijack the connected agent.",
+        "Remove unnecessary shell execution permissions from the AI plugin under least privilege.",
+        "Separate untrusted external text from system instructions and require human confirmation before sensitive tool calls."
+      ],
+      "takeaway": "Treating external content as untrusted data and enforcing least privilege on AI tool plugins stops prompt injection from becoming code execution.",
+      "title": "Containing an Indirect Prompt Injection Against a Support Agent"
+    },
+    "picture": {
+      "kind": "diagram",
+      "alt": "Four-stage AI threat flow diagram showing Data Poisoning at training, Model Manipulation on stored weights, Evasion and Prompt Injection at runtime input, and Jailbreaking or Agent Hijacking at outputs and plugins.",
+      "scene": {
+        "layout": "flow",
+        "title": "AI Threat Surfaces Across the Model Lifecycle",
+        "caption": "Defend training pipelines, stored weights, runtime prompts, and connected agent permissions.",
+        "steps": [
+          {
+            "badge": "1. Train",
+            "label": "Data Poisoning",
+            "sub": "Corrupted training samples skew behavior",
+            "tone": "bad"
+          },
+          {
+            "badge": "2. Weights",
+            "label": "Model Manipulation",
+            "sub": "Direct tampering plants hidden backdoors",
+            "tone": "warn"
+          },
+          {
+            "badge": "3. Input",
+            "label": "Evasion & Injection",
+            "sub": "Crafted text overrides system instructions",
+            "tone": "violet"
+          },
+          {
+            "badge": "4. Tools",
+            "label": "Jailbreak & Hijack",
+            "sub": "Bypasses refusal rules or abuses plugins",
+            "tone": "blue"
+          }
+        ]
+      }
+    },
+    "cover_terms": ["Code execution", "Evasion", "Jailbreaking", "Model manipulation", "Poisoning", "Prompt injection", "Session hijacking", "Artificial Intelligence", "AI"]
   },
   {
     "id": "SG-2.6-02",
@@ -3485,7 +4250,7 @@
       "T2.6-011"
     ],
     "summary": "AI risks go beyond direct technical exploits to include data exposure, unfair bias, false outputs, and opaque decisions. Organizations must govern how models protect private context, explain their inner workings, and stay within legal and ethical limits. Strong governance keeps automated tools reliable and accountable.",
-    "how_it_works": "Data loss happens when direct prompts extract hidden system instructions or reveal private context provided to a model. Privacy attacks aim to uncover sensitive training data or proprietary details of the model itself. Bias spans systemic, computational and statistical, and human-cognitive sources, including automation bias where people defer too readily to automated output. Hallucinations, also called confabulations, occur when generative models confidently produce false or fabricated content. Explainability represents the mechanisms behind an AI system, while interpretability clarifies output meaning in context. Ethical considerations define technical, societal, legal, and ethical boundaries for operation.",
+    "how_it_works": "Data loss happens when direct prompts extract hidden system instructions or reveal private context provided to a model. Privacy attacks aim to uncover sensitive training data or proprietary details of the model itself. Bias spans systemic, computational and statistical, and human-cognitive sources, including automation bias where people defer too readily to automated output.\n\nHallucinations, also called confabulations, occur when generative models confidently produce false or fabricated content. Explainability represents the mechanisms behind an AI system, while interpretability clarifies output meaning in context. Ethical considerations define technical, societal, legal, and ethical boundaries for operation.",
     "on_the_job": "A compliance team reviews a generative tool used to draft customer notices. Testing shows the tool invents fake policy numbers and cannot explain why it rejected certain claims. Reviewers add human checks to counter automation bias and block sensitive customer records from entering shared prompts.",
     "how_the_exam_asks": "Questions present an operational failure from an AI deployment and ask which risk or governance property applies. Confident fabricated answers point to hallucinations, over-trusting automated advice indicates automation bias, and leaking context or training details reflects data loss or privacy compromise. The right answer separates explainability, which describes underlying mechanisms, from ethical boundaries that govern acceptable use.",
     "guided_questions": [
@@ -3572,6 +4337,51 @@
         "logit": null
       }
     ],
+    "contrast_table": {
+      "columns": [
+        "Risk / Property",
+        "Meaning",
+        "Governance Safeguard"
+      ],
+      "rows": [
+        [
+          "Data loss / Privacy leak",
+          "Prompts reveal system instructions or training data",
+          "Block sensitive records from shared prompts; output DLP"
+        ],
+        [
+          "Hallucination (confabulation)",
+          "Model confidently fabricates false facts or citations",
+          "Require source grounding and human verification"
+        ],
+        [
+          "Automation bias",
+          "Humans defer uncritically to automated output",
+          "Mandatory independent review on high-impact decisions"
+        ],
+        [
+          "Systemic / Statistical bias",
+          "Skewed data produces unfair outcomes across groups",
+          "Diverse datasets, bias audits, and fairness testing"
+        ],
+        [
+          "Explainability vs. Interpretability",
+          "How the model works vs. what an output means in context",
+          "Model documentation, audit trails, and clear decision rationales"
+        ]
+      ],
+      "title": "AI Data Governance, Reliability, and Ethical Risks"
+    },
+    "worked_example": {
+      "scenario": "Compliance reviewers find that an internal AI tool invents nonexistent policy codes and staff approve its drafts without checking.",
+      "steps": [
+        "Classify the fabricated policy codes as hallucinations (confabulations) and the uncritical staff approvals as automation bias.",
+        "Add retrieval grounding against approved policy records and prohibit pasting customer PII into unmanaged prompts.",
+        "Require human reviewer sign-off with explainable denial reasons before notices are sent."
+      ],
+      "takeaway": "Human oversight, source grounding, and strict data boundaries prevent AI hallucinations and automation bias from causing compliance failures.",
+      "title": "Auditing a Generative Claims-Drafting Tool"
+    },
     "cover_terms": ["Bias", "Data loss", "Ethical considerations", "Explainability", "Hallucinations", "Privacy"]
   }
 ]

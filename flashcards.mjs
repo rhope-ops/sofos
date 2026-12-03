@@ -33,18 +33,28 @@ const DOMAIN_LABELS = {
   '5': 'Domain 5: Security Program Management'
 };
 
-// Convert a glossary entry into a flip-card object.
-function toFlashcard(entry, preferAcronymFront = false) {
+// Escape a literal string for safe insertion into a RegExp.
+function escapeRegExp(str) {
+  return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// Convert a glossary entry into a flip-card object scoped to its deck.
+function toFlashcard(entry, preferAcronymFront = false, deckId = '') {
   const rawTerm = String(entry.term || '').trim();
   const cleanTerm = stripPortFromFront(rawTerm);
   const portStripped = cleanTerm !== rawTerm;
   const acronym = entry.acronym ? String(entry.acronym).trim() : '';
   const hasAcronym = Boolean(acronym);
   const sameAsAcronym = hasAcronym && cleanTerm.toLowerCase() === acronym.toLowerCase();
+  const acronymInTerm = hasAcronym && (
+    sameAsAcronym
+    || cleanTerm.toLowerCase().includes(`(${acronym.toLowerCase()})`)
+    || new RegExp(`^${escapeRegExp(acronym)}(?:\\b|\\s|\\(|-)`, 'i').test(cleanTerm)
+  );
 
   const rawFront = preferAcronymFront && hasAcronym
     ? acronym
-    : (hasAcronym && !sameAsAcronym ? `${acronym} — ${cleanTerm}` : cleanTerm);
+    : (hasAcronym && !acronymInTerm ? `${acronym} — ${cleanTerm}` : cleanTerm);
   const front = stripPortFromFront(rawFront);
 
   const def = String(entry.plain_definition || '').trim();
@@ -58,7 +68,7 @@ function toFlashcard(entry, preferAcronymFront = false) {
   }
 
   return {
-    id: `card-${entry.id}`,
+    id: deckId ? `card-${deckId}-${entry.id}` : `card-${entry.id}`,
     glossaryId: entry.id,
     front,
     back,
@@ -70,26 +80,68 @@ function toFlashcard(entry, preferAcronymFront = false) {
   };
 }
 
+// Build a short, non-spoiling context qualifier to disambiguate colliding card fronts.
+function buildFrontQualifier(entry) {
+  const cleanLower = stripPortFromFront(entry?.term || '').toLowerCase();
+  let role = '';
+  if (/\bsubmission\b/.test(cleanLower)) role = 'Submission';
+  else if (/\binsecure\b/.test(cleanLower)) role = 'Insecure';
+  else if (/\bmalicious\b|\b-based\b/.test(cleanLower)) role = 'Threat Vector';
+  else if (/\baddress\b/.test(cleanLower)) role = 'Addressing';
+  else if (/\b1\.0\b|\b1\.1\b|\bdeprecated\b/.test(cleanLower)) role = 'Legacy Versions';
+  else if (/\bproperty\b/.test(cleanLower)) role = 'Legal / Asset';
+  else if (PORT_NUMBER_RE.test(String(entry?.term || ''))) role = 'Port';
+  else if (entry?.category === 'port') role = 'Protocol';
+  else if (entry?.category === 'acronym') role = 'Acronym';
+
+  const scope = entry?.objective
+    ? `Obj ${entry.objective}`
+    : (entry?.domain ? `D${entry.domain}` : 'General');
+  return role ? `${role}, ${scope}` : scope;
+}
+
+// Ensure every card in a deck has a unique front string by qualifying colliding fronts.
+function disambiguateDeckFronts(cards, entriesById) {
+  const counts = new Map();
+  for (const c of cards) {
+    const key = String(c.front || '').trim().toLowerCase();
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  const seenQualified = new Map();
+  return cards.map((card) => {
+    const key = String(card.front || '').trim().toLowerCase();
+    if ((counts.get(key) || 0) <= 1) {
+      return card;
+    }
+    const qual = buildFrontQualifier(entriesById.get(card.glossaryId));
+    let candidate = `${card.front} (${qual})`;
+    const candKey = candidate.toLowerCase();
+    const prev = seenQualified.get(candKey) || 0;
+    seenQualified.set(candKey, prev + 1);
+    if (prev > 0) {
+      candidate = `${card.front} (${qual} #${prev + 1})`;
+    }
+    return { ...card, front: candidate };
+  });
+}
+
 // Return true when a glossary entry belongs in the SY0-801 Acronyms deck.
 function isAcronymEntry(entry) {
   return entry.category === 'acronym' || Boolean(entry.acronym && entry.acronym.trim());
 }
 
-// Return true when a glossary entry belongs in the Ports & Protocols deck.
+// Return true when a glossary entry references a concrete numeric port for Ports & Protocols.
 function isPortEntry(entry) {
-  if (entry.category === 'port') {
-    return true;
-  }
   const text = `${entry.term || ''} ${entry.plain_definition || ''}`;
   return PORT_NUMBER_RE.test(text);
 }
 
-// Return true when a glossary entry belongs in the Recovery & Risk Metrics deck.
+// Return true when a glossary entry is a true metric (category or term/acronym match, never passing prose).
 function isMetricEntry(entry) {
   if (entry.category === 'metric') {
     return true;
   }
-  const text = `${entry.term || ''} ${entry.acronym || ''} ${entry.plain_definition || ''}`;
+  const text = `${entry.term || ''} ${entry.acronym || ''}`;
   return METRIC_RE.test(text);
 }
 
@@ -100,31 +152,47 @@ function isMetricEntry(entry) {
  */
 export function deriveDecks(glossary = []) {
   const list = Array.isArray(glossary) ? glossary : [];
+  const entriesById = new Map(list.map((e) => [e.id, e]));
   const decks = [
     {
       id: 'acronyms',
       title: 'SY0-801 Acronyms',
       description: 'Expand and define Security+ acronyms rapidly.',
-      cards: list.filter(isAcronymEntry).map((e) => toFlashcard(e, true))
+      cards: disambiguateDeckFronts(
+        list.filter(isAcronymEntry).map((e) => toFlashcard(e, true, 'acronyms')),
+        entriesById,
+      )
     },
     {
       id: 'ports',
       title: 'Ports & Protocols',
       description: 'Core network protocols, secure alternatives, and port numbers.',
-      cards: list.filter(isPortEntry).map((e) => toFlashcard(e, false))
+      cards: disambiguateDeckFronts(
+        list.filter(isPortEntry).map((e) => toFlashcard(e, false, 'ports')),
+        entriesById,
+      )
     },
     {
       id: 'metrics',
       title: 'Recovery & Risk Metrics',
       description: 'Quantitative risk, resilience, and recovery measurements.',
-      cards: list.filter(isMetricEntry).map((e) => toFlashcard(e, false))
+      cards: disambiguateDeckFronts(
+        list.filter(isMetricEntry).map((e) => toFlashcard(e, false, 'metrics')),
+        entriesById,
+      )
     }
   ];
 
   for (const domId of ['1', '2', '3', '4', '5']) {
-    const domCards = list.filter((e) => String(e.domain) === domId).map((e) => toFlashcard(e, false));
+    const deckId = `domain-${domId}`;
+    const domCards = disambiguateDeckFronts(
+      list
+        .filter((e) => String(e.domain) === domId)
+        .map((e) => toFlashcard(e, false, deckId)),
+      entriesById,
+    );
     decks.push({
-      id: `domain-${domId}`,
+      id: deckId,
       title: DOMAIN_LABELS[domId],
       description: `Domain ${domId} terminology drill.`,
       domain: domId,

@@ -25,7 +25,6 @@ import { createTelemetrySession, buildBatchPayload, sendTelemetryBatch } from '.
 import { el, arrowButton, ARROW_BACK, ARROW_NEXT, confirmDialog } from './setup-ui.mjs';
 import { formatCountdown, startCountdown, buildExamNavigator, renderAssessmentCard } from './exam-ui.mjs';
 import { recordRunHistory } from './history.mjs';
-import { renderSessionReviewScreen } from './screens-review.mjs';
 
 let activeExamCleanup = null;
 let lastPositionedExamKey = null;
@@ -203,8 +202,7 @@ export function renderExamSetupScreen(container) {
       return;
     }
     const drawn = drawExam(pool, { seenIds });
-    const exam = createExamSession(drawn);
-    exam.includeLearningL34 = includeLearning;
+    const exam = Object.assign(createExamSession(drawn), { includeLearningL34: includeLearning, priorSeenIds: seenIds });
     saveExam(exam);
     setState({ exam });
     navigate('exam');
@@ -269,28 +267,28 @@ function buildAdaptiveReviewRun(session, pool = [], initialFilter = 'all') {
   };
 }
 
-// Mount renderSessionReviewScreen in-place while storing state.reviewRun for router compatibility.
-function openSessionReview(container, reviewRun, returnRenderer) {
+// Navigate to the routed session-review screen with state.reviewRun populated so Glossary Return works.
+function openSessionReview(reviewRun) {
   if (!reviewRun || !reviewRun.entries?.length) return;
   setState({ reviewRun });
-  renderSessionReviewScreen(container, state, {
-    go: (scr, params = {}) => {
-      if (scr === reviewRun.backScreen) {
-        returnRenderer(container);
-      } else {
-        navigate(scr, params);
-      }
-    },
-  });
+  navigate('session-review');
 }
 
-// Finalize exam, record local stats & history, flush telemetry batch, and navigate to results.
+// Compute the coarse exam ability band ('lo' | 'mid' | 'hi') for telemetry calibration.
+function resolveExamBand(summary) {
+  if (summary?.examBand) return summary.examBand;
+  const bp = Number(summary?.scoreBp) || 0;
+  return bp >= 7500 ? 'hi' : (bp < 6000 ? 'lo' : 'mid');
+}
+
+// Finalize exam, record local stats & history, flush telemetry batch (unpaused only), and navigate to results.
 function completeExamAndFlush(exam, timedOut) {
   // Run once only: the timer and the Submit dialog can both end the exam.
   if (exam.finished) return;
   clearActiveTimer();
   const finishedAt = Date.now();
-  const summary = finalizeExam(exam, finishedAt, timedOut);
+  const priorSeenIds = Array.isArray(exam.priorSeenIds) ? exam.priorSeenIds : [];
+  const summary = finalizeExam(exam, finishedAt, timedOut, { priorSeenIds });
   const paused = Boolean(exam.paused);
   const finalSummary = { ...summary, paused };
   let correct = 0;
@@ -302,21 +300,17 @@ function completeExamAndFlush(exam, timedOut) {
     }
   }
   recordRunHistory({
-    id: exam.id,
-    mode: 'exam',
-    ts: finishedAt,
-    scoreBp: finalSummary.scoreBp,
-    percent: finalSummary.percent,
-    passed: Boolean(finalSummary.passed),
-    total: finalSummary.total,
-    correct,
-    paused,
-    domainBreakdown: finalSummary.domains,
+    id: exam.id, mode: 'exam', ts: finishedAt, scoreBp: finalSummary.scoreBp,
+    percent: finalSummary.percent, passed: Boolean(finalSummary.passed),
+    total: finalSummary.total, correct, paused, domainBreakdown: finalSummary.domains,
     itemCount: finalSummary.total,
   });
   const settings = getSettings();
-  if (settings.telemetryOptIn && finalSummary.telemetryEvents.length) {
-    const payload = buildBatchPayload('exam', finalSummary.telemetryEvents);
+  if (!paused && settings.telemetryOptIn && finalSummary.telemetryEvents.length) {
+    const payload = buildBatchPayload('exam', finalSummary.telemetryEvents, {
+      bankVersion: state.manifest?.bankVersion,
+      examBand: resolveExamBand(finalSummary),
+    });
     sendTelemetryBatch(payload, { telemetryOptIn: true });
   }
   clearExam();
@@ -554,7 +548,7 @@ export function renderExamResultsScreen(container) {
     reviewAllBtn.type = 'button';
     reviewAllBtn.dataset.tone = 'violet';
     reviewAllBtn.addEventListener('click', () => {
-      openSessionReview(container, { ...reviewRun, initialFilter: 'all' }, renderExamResultsScreen);
+      openSessionReview({ ...reviewRun, initialFilter: 'all' });
     });
     reviewRow.appendChild(reviewAllBtn);
 
@@ -564,7 +558,7 @@ export function renderExamResultsScreen(container) {
       reviewMissedBtn.id = 'exam-review-missed';
       reviewMissedBtn.type = 'button';
       reviewMissedBtn.addEventListener('click', () => {
-        openSessionReview(container, { ...reviewRun, initialFilter: 'missed' }, renderExamResultsScreen);
+        openSessionReview({ ...reviewRun, initialFilter: 'missed' });
       });
       reviewRow.appendChild(reviewMissedBtn);
     }
@@ -651,7 +645,7 @@ export function renderAdaptiveSetupScreen(container) {
     }
     activeAdaptivePool = testItems;
     const seenIds = Object.keys(loadStats());
-    const session = createAdaptiveSession(testItems, { seenIds });
+    const session = Object.assign(createAdaptiveSession(testItems, { seenIds, manifest: state.manifest }), { priorSeenIds: seenIds });
     const firstItem = selectNextAdaptiveItem(session, testItems);
     session.currentItem = firstItem;
     session.currentItemId = firstItem?.id || null;
@@ -665,14 +659,8 @@ export function renderAdaptiveSetupScreen(container) {
   container.appendChild(sec);
 }
 
-// Finalize adaptive CAT session, record score history, flush telemetry batch, and show results.
-function finishAdaptiveSession(session, timedOut) {
-  if (!session || session.finished) return;
-  clearActiveTimer();
-  const finishedAt = Date.now();
-  const summary = finalizeAdaptive(session, timedOut);
-  const hist = Array.isArray(session.history) ? session.history : [];
-  const total = summary.itemsTaken || hist.length;
+// Summarize adaptive history scores and per-domain breakdown for persistent run history.
+function summarizeAdaptiveHistory(hist, total) {
   let scoreSumBp = 0;
   let correct = 0;
   const domAgg = {};
@@ -688,34 +676,36 @@ function finishAdaptiveSession(session, timedOut) {
     }
   }
   const scoreBp = total > 0 ? Math.round(scoreSumBp / total) : 0;
-  const percent = Math.round(scoreBp / 100);
   const domainBreakdown = Object.values(domAgg).map((d) => ({
-    domain: d.domain,
-    total: d.total,
-    scoreBp: d.total ? Math.round(d.scoreSumBp / d.total) : 0,
+    domain: d.domain, total: d.total, scoreBp: d.total ? Math.round(d.scoreSumBp / d.total) : 0,
   }));
+  return { scoreBp, percent: Math.round(scoreBp / 100), correct, domainBreakdown };
+}
+
+// Finalize adaptive CAT session, record score history, flush telemetry batch, and show results.
+function finishAdaptiveSession(session, timedOut) {
+  if (!session || session.finished) return;
+  clearActiveTimer();
+  const finishedAt = Date.now();
+  const summary = finalizeAdaptive(session, timedOut);
+  const hist = Array.isArray(session.history) ? session.history : [];
+  const total = summary.itemsTaken || hist.length;
+  const agg = summarizeAdaptiveHistory(hist, total);
   recordRunHistory({
-    id: session.id,
-    mode: 'adaptive',
-    ts: finishedAt,
-    scoreBp,
-    percent,
-    passed: Boolean(summary.passed),
-    total,
-    correct,
-    paused: Boolean(session.paused),
-    domainBreakdown,
-    itemCount: total,
-    scaledScore: summary.scaledScore,
+    id: session.id, mode: 'adaptive', ts: finishedAt, scoreBp: agg.scoreBp, percent: agg.percent,
+    passed: Boolean(summary.passed), total, correct: agg.correct, paused: Boolean(session.paused),
+    domainBreakdown: agg.domainBreakdown, itemCount: total, scaledScore: summary.scaledScore,
   });
 
   const settings = getSettings();
-  if (settings.telemetryOptIn && hist.length) {
-    const tel = createTelemetrySession('adaptive', { telemetryOptIn: true });
+  if (!session.paused && settings.telemetryOptIn && hist.length) {
+    const tel = createTelemetrySession('adaptive', {
+      telemetryOptIn: true,
+      priorSeenIds: Array.isArray(session.priorSeenIds) ? session.priorSeenIds : [],
+      bankVersion: state.manifest?.bankVersion,
+    });
     for (const h of hist) {
-      if (h.result) {
-        tel.record({ id: h.itemId, format: h.format }, h.result, { assisted: false, elapsedMs: h.elapsedMs });
-      }
+      if (h.result) tel.record({ id: h.itemId, format: h.format }, h.result, { assisted: false, elapsedMs: h.elapsedMs });
     }
     tel.flush();
   }
@@ -789,46 +779,43 @@ export function renderAdaptiveScreen(container) {
   const cardHost = el('div', '');
   sec.appendChild(cardHost);
   let latestResp = null;
-  const ctrl = renderAssessmentCard(cardHost, item, {
-    mode: 'adaptive',
-    seed: `${session.id}-${item.id}`,
-    number: session.n + 1,
-    onChange: (r) => { latestResp = r; }
-  });
-
+  let ctrl = null;
   const submitBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Submit Answer');
   submitBtn.type = 'button';
   submitBtn.dataset.tone = 'violet';
-  submitBtn.addEventListener('click', async () => {
+
+  // Submit the active adaptive answer and advance to the next Rasch-selected item or results.
+  const handleAdaptiveSubmit = async () => {
     if (session.finished || submitBtn.disabled) return;
     submitBtn.disabled = true;
-    const resp = ctrl.getResponse() ?? latestResp;
+    const resp = ctrl?.getResponse?.() ?? latestResp;
     const result = scoreItem(item, resp);
     const elapsedMs = Math.max(0, Date.now() - (session.itemStartedAt || Date.now()));
     recordStat(item.id, { scoreBp: result.scoreBp, assisted: false, mode: 'adaptive' });
     recordAdaptiveAnswer(session, item, result.score, { result, elapsedMs, tb: timeBucket(elapsedMs) });
     const latestHistory = session.history[session.history.length - 1];
-    if (latestHistory) {
-      latestHistory.response = resp;
-    }
-
+    if (latestHistory) latestHistory.response = resp;
     const check = shouldStopAdaptive(session, Date.now());
-    if (check.stop) {
-      finishAdaptiveSession(session, check.timedOut);
-      return;
-    }
+    if (check.stop) { finishAdaptiveSession(session, check.timedOut); return; }
     const pool = await ensureAdaptivePool();
     if (session.finished) return;
     const nextItem = selectNextAdaptiveItem(session, pool);
-    if (!nextItem) {
-      finishAdaptiveSession(session, false);
-      return;
-    }
+    if (!nextItem) { finishAdaptiveSession(session, false); return; }
     session.currentItem = nextItem;
     session.currentItemId = nextItem.id;
     saveAdaptive(session);
     renderAdaptiveScreen(container);
+  };
+
+  ctrl = renderAssessmentCard(cardHost, item, {
+    mode: 'adaptive',
+    seed: `${session.id}-${item.id}`,
+    number: session.n + 1,
+    onChange: (r) => { latestResp = r; },
+    hasSelection: () => hasNonEmptyResponse(ctrl?.getResponse?.() ?? latestResp),
+    onSubmit: () => { handleAdaptiveSubmit(); },
   });
+  submitBtn.addEventListener('click', handleAdaptiveSubmit);
   sec.appendChild(el('div', 'sofos-action-row')).appendChild(submitBtn);
   container.appendChild(sec);
   scheduleAssessmentPan(sec);
@@ -893,7 +880,7 @@ export function renderAdaptiveResultsScreen(container) {
         readyRun = buildAdaptiveReviewRun(state.adaptive, pool, filterId);
       }
       if (readyRun) {
-        openSessionReview(container, { ...readyRun, initialFilter: filterId }, renderAdaptiveResultsScreen);
+        openSessionReview({ ...readyRun, initialFilter: filterId });
       }
     };
 
@@ -925,4 +912,12 @@ export function renderAdaptiveResultsScreen(container) {
   actions.append(homeBtn, againBtn);
   sec.appendChild(actions);
   container.appendChild(sec);
+}
+
+// Return true when an Adaptive CAT response holds at least one selected option, mapping, or step order.
+function hasNonEmptyResponse(resp) {
+  if (typeof resp === 'string') return resp.length > 0;
+  if (Array.isArray(resp)) return resp.length > 0;
+  if (resp && typeof resp === 'object') return Object.values(resp).some((v) => v != null && String(v).length > 0);
+  return false;
 }

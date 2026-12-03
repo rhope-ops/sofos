@@ -30,6 +30,8 @@ const PWA_ASSETS = [
   'icon-512-maskable.png',
   'apple-touch-icon.png',
   'sofos-emblem-full.svg',
+  'epsilon-usaf.svg',
+  'epsilon-usaf-light.svg',
 ];
 const CORE_PRECACHE = [
   './',
@@ -41,6 +43,8 @@ const CORE_PRECACHE = [
   './icon-192.png',
   './icon-512.png',
   './sofos-emblem-full.svg',
+  './epsilon-usaf.svg',
+  './epsilon-usaf-light.svg',
   ...FONT_ASSETS.map((f) => `./${f}`),
 ];
 const DEFAULT_SHARDS = [
@@ -286,14 +290,14 @@ async function fetchReleaseFilesFromIndex() {
 }
 
 /** Collect all assets & shards to download for a complete Offline Pack. */
-async function resolveOfflinePackEntries(explicitFiles) {
+async function resolveOfflinePackEntries(explicitFiles, knownReleaseFiles = null) {
   const scope = self.registration.scope;
   if (Array.isArray(explicitFiles) && explicitFiles.length > 0) {
     return explicitFiles
       .filter((f) => isFlatName(f))
       .map((name) => ({ name, hash: null, url: new URL(name, scope).href, cacheName: isOnDemandShard(name) ? RELEASE : ASSETS }));
   }
-  const releaseFiles = await fetchReleaseFilesFromIndex();
+  const releaseFiles = knownReleaseFiles || await fetchReleaseFilesFromIndex();
   if (releaseFiles) {
     const entries = [];
     const seen = new Set();
@@ -333,8 +337,8 @@ async function resolveOfflinePackEntries(explicitFiles) {
 }
 
 /** Download all Offline Pack assets and shards and broadcast live progress updates. */
-async function prefetchAllShards(explicitFiles) {
-  const entries = await resolveOfflinePackEntries(explicitFiles);
+async function prefetchAllShards(explicitFiles, knownReleaseFiles = null) {
+  const entries = await resolveOfflinePackEntries(explicitFiles, knownReleaseFiles);
   const assetsCache = await caches.open(ASSETS);
   const releaseCache = await caches.open(RELEASE);
   let done = 0;
@@ -364,7 +368,7 @@ async function prefetchAllShards(explicitFiles) {
 }
 
 /** Handle navigation requests with network-first fallback guarded by the monotonic build floor. */
-async function handleNavigation(request) {
+async function handleNavigation(request, event = null) {
   const cache = await caches.open(ASSETS);
   const indexUrl = new URL('index.html', self.registration.scope).href;
   try {
@@ -377,8 +381,13 @@ async function handleNavigation(request) {
           if (b > 0) await raiseFloor(b);
           const files = listedFiles(html);
           if (files) {
+            const prevFiles = await readReleaseFiles();
+            const changed = !prevFiles || JSON.stringify(prevFiles) !== JSON.stringify(files);
             await writeReleaseFiles(files);
             await pruneStaleAssets(files);
+            if (changed && event && typeof event.waitUntil === 'function') {
+              event.waitUntil(prefetchAllShards(null, files).catch(() => {}));
+            }
           }
         } catch {
           // Ignore HTML parse errors on navigation caching.
@@ -475,6 +484,8 @@ self.addEventListener('activate', (event) => {
     const releaseFiles = await readReleaseFiles();
     if (releaseFiles) await pruneStaleAssets(releaseFiles);
     await self.clients.claim();
+    // Auto-cache all 16 JSON study shards (~750 KB gzipped) inside waitUntil so the SW stays alive.
+    await prefetchAllShards().catch(() => {});
   })());
 });
 
@@ -486,7 +497,7 @@ self.addEventListener('fetch', (event) => {
   if (name === null) return;
   if (name === 'sw.js' || name === 'refresh.html') return;
   if (req.mode === 'navigate' && (name === '' || name === 'index.html')) {
-    event.respondWith(handleNavigation(req));
+    event.respondWith(handleNavigation(req, event));
     return;
   }
   if (name !== '' && name !== 'index.html') {

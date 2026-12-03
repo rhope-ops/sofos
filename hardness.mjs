@@ -5,6 +5,10 @@
  *   - "mythic" (darker magenta): only 1 in 4 get it right (accuracy <= 0.25, missRate >= 0.75)
  * Hides difficulty badges during live Exam and Adaptive modes, and reveals a clean centered
  * pill post-answer by default in Standard Quiz with no card border or foil strip effects.
+ *
+ * Network: none (pure client UI classification and DOM helper).
+ * Writes: none (mutates passed card DOM element only).
+ * Credentials: none.
  */
 
 export const HARDNESS_TIERS = ['standard', 'legendary', 'mythic'];
@@ -45,9 +49,7 @@ export function classifyHardness(meta, opts = {}) {
   }
   if (typeof meta.tier === 'string') {
     const lower = meta.tier.trim().toLowerCase();
-    if (TIER_SET.has(lower)) {
-      return lower;
-    }
+    return TIER_SET.has(lower) ? lower : null;
   }
   if (typeof meta.accuracy === 'number' && Number.isFinite(meta.accuracy)) {
     if (meta.accuracy <= MYTHIC_MAX_ACCURACY) {

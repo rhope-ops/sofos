@@ -30,8 +30,8 @@ export const state = {
   exam: null,
   adaptive: null,
   navHistory: [],
+  lastNonQuizRoute: null,
   nickname: '',
-  offlineStatus: { ready: false, downloading: false, done: 0, total: 0, error: null },
 };
 
 const listeners = new Set();

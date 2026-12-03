@@ -12,7 +12,7 @@
       "T1.1-005"
     ],
     "summary": "Foundational security principles protect data and systems from unauthorized use, tampering, and outages. Defense in depth stacks multiple safeguards in layers so that no single failure leaves a system exposed. Core models include the CIA triad (confidentiality, integrity, availability), AAA (authentication, authorization, accounting), non-repudiation, zero trust, and least privilege.",
-    "how_it_works": "The CIA triad sets three core goals: confidentiality restricts information access and disclosure to authorized people, integrity guards data and systems against improper modification or destruction, and availability ensures timely and reliable access to information. The AAA framework controls and tracks access: authentication verifies the identity of a user, process, or device; authorization enforces approved permissions for what an authenticated subject may do; and accounting records actions in audit logs for traceability. Non-repudiation uses mechanisms such as digital signatures and message receipts so a sender cannot deny an action later. Defense in depth places overlapping controls across policy, network, identity, host, and data layers so an attacker who bypasses one control still hits the next. Zero trust evaluates requester trust and grants access to each enterprise resource on a per-session basis, while least privilege gives every user or process only the minimum resources and permissions needed for its job.",
+    "how_it_works": "The CIA triad sets three core goals: confidentiality restricts information access and disclosure to authorized people, integrity guards data and systems against improper modification or destruction, and availability ensures timely and reliable access to information. The AAA framework controls and tracks access: authentication verifies the identity of a user, process, or device; authorization enforces approved permissions for what an authenticated subject may do; and accounting records actions in audit logs for traceability.\n\nNon-repudiation uses mechanisms such as digital signatures and message receipts so a sender cannot deny an action later. Defense in depth places overlapping controls across policy, network, identity, host, and data layers so an attacker who bypasses one control still hits the next. Zero trust evaluates requester trust and grants access to each enterprise resource on a per-session basis, while least privilege gives every user or process only the minimum resources and permissions needed for its job.",
     "on_the_job": "An analyst builds a payroll portal using defense in depth across five layers. Staff sign in with strong authentication for each session under a zero trust model rather than relying on network location. Authorization rules follow least privilege so clerks get read-only views, digital signatures protect integrity and provide non-repudiation on manager approvals, redundant servers maintain availability, and central logs supply accounting.",
     "how_the_exam_asks": "Questions describe a security goal or workplace failure and ask which principle or model applies. Separate the CIA triad goals (disclosure is confidentiality, tampering is integrity, outage is availability) and the AAA steps (proving identity is authentication, enforcing permissions is authorization, logging activity is accounting). Watch for per-session trust checks pointing to zero trust, signed proof of origin pointing to non-repudiation, and layered safeguards pointing to defense in depth.",
     "guided_questions": [
@@ -366,7 +366,7 @@
       "T1.1-014"
     ],
     "summary": "Security control types describe what a safeguard does before, during, or after a policy violation. The six main types are preventive, deterrent, detective, corrective, compensating, and directive controls. Combining types helps an organization guide behavior, discourage attacks, block threats, spot incidents, and recover quickly.",
-    "how_it_works": "Preventive controls inhibit attempts to violate security policy, such as access enforcement, encryption, and authentication. Deterrent controls discourage threat actors from attempting unauthorized access, including warning banners and the threat of prosecution. Detective controls warn of violations or attempted violations through tools such as audit trails, intrusion detection methods, and checksums. Corrective controls restore systems, data, or operations to a normal secure state and repair damage after an incident, such as restoring from backups, patching exploited software, or quarantining infected hosts. Compensating controls are put in place instead of baseline controls when the standard option is not feasible, while still providing equivalent or comparable protection. Directive controls specify required or prohibited actions through written policies, standards, acceptable use rules, or posted signs to guide human behavior.",
+    "how_it_works": "Preventive controls inhibit attempts to violate security policy, such as access enforcement, encryption, and authentication. Deterrent controls discourage threat actors from attempting unauthorized access, including warning banners and the threat of prosecution. Detective controls warn of violations or attempted violations through tools such as audit trails, intrusion detection methods, and checksums. Corrective controls restore systems, data, or operations to a normal secure state and repair damage after an incident, such as restoring from backups, patching exploited software, or quarantining infected hosts.\n\nCompensating controls are put in place instead of baseline controls when the standard option is not feasible, while still providing equivalent or comparable protection. Directive controls specify required or prohibited actions through written policies, standards, acceptable use rules, or posted signs to guide human behavior.",
     "on_the_job": "A legacy server cannot run a required baseline agent, so an engineer places it on an isolated segment with strict firewall rules as a compensating control. A posted security policy acts as a directive control, a login warning banner acts as a deterrent control, authentication serves as a preventive control, central audit logs provide detective coverage, and verified backups provide a corrective control if ransomware strikes.",
     "how_the_exam_asks": "Questions describe a safeguard and ask for its control type, or ask for a replacement when a baseline control cannot be applied. Watch for timing and purpose: instructing rules is directive, discouraging beforehand is deterrent, blocking is preventive, alerting is detective, repairing or restoring afterward is corrective, and substituting equivalent protection is compensating.",
     "guided_questions": [
@@ -534,61 +534,61 @@
           {
             "label": "Preventive",
             "cells": [
-              "Firewall, MFA",
-              "Risk policy",
-              "Background checks",
-              "Locked door"
-            ]
-          },
-          {
-            "label": "Deterrent",
-            "cells": [
-              "Login banner",
-              "Sanction policy",
-              "Security briefing",
-              "Warning sign"
+              "Firewall, IPS, MFA, RBAC",
+              "SoD, background checks, risk assess.",
+              "Awareness training, change board",
+              "Badges, vestibule, locked doors"
             ]
           },
           {
             "label": "Detective",
             "cells": [
-              "IDS, SIEM logs",
-              "Audit review",
-              "Guard patrol",
-              "Motion sensor"
+              "IDS, SIEM alerts, FIM, EDR",
+              "Audits, access & vuln reviews",
+              "SOC log review, guard patrol",
+              "CCTV, motion sensors, logs"
             ]
           },
           {
             "label": "Corrective",
             "cells": [
-              "Patch, restore",
-              "IR playbook",
-              "Quarantine host",
-              "Fire suppression"
+              "Host quarantine, patching, restore",
+              "IR plan update, discipline",
+              "IR playbook, DR failover",
+              "Fire suppression, lock change"
+            ]
+          },
+          {
+            "label": "Deterrent",
+            "cells": [
+              "Login banner, lockout notice",
+              "AUP sanctions, NDA penalties",
+              "Annual recert, security briefing",
+              "Fences, warning signs, lighting"
             ]
           },
           {
             "label": "Compensating",
             "cells": [
-              "Isolated VLAN",
-              "Exception sign-off",
-              "Extra log review",
-              "Escort policy"
+              "WAF virtual patch, isolated VLAN",
+              "Dual-control exception sign-off",
+              "Manual log review (no agent)",
+              "Guard escort during repair"
             ]
           },
           {
             "label": "Directive",
             "cells": [
-              "Config baseline",
-              "Acceptable use",
-              "Posted SOP",
-              "Exit signs"
+              "Compliance policy & config notice",
+              "Policies, AUP, standards, SLAs",
+              "Standard operating procedures",
+              "Badge & restricted-area signs"
             ]
           }
         ]
       }
     },
-    "cover_terms": ["Compensating", "Detective", "Deterring", "Preventive"]
+    "cover_terms": ["Compensating", "Detective", "Deterring", "Preventive", "Corrective control", "Directive control"]
   },
   {
     "id": "SG-1.2-01",
@@ -606,7 +606,7 @@
       "T1.2-009"
     ],
     "summary": "Change management uses structured business processes to keep system updates safe and predictable. Key steps include clear ownership, impact analysis, testing, approval, stakeholder notices, scheduled windows, rollback plans, and written procedures. Following these steps prevents outages and security gaps.",
-    "how_it_works": "An information owner holds authority for specific data and establishes controls across its life cycle. Written procedures explain how policy goals are met through specific actions and results. Before a change goes live, qualified staff perform a security impact analysis to see how it affects the security posture, and teams test the change in a separate test environment. Changes occur during scheduled change windows after approval, while emergency changes made outside normal control still require retroactive analysis, testing, and approval. Stakeholders receive notice when a change interrupts service or alters functions, and previous baseline configurations are kept to support rollback if a problem occurs.",
+    "how_it_works": "An information owner holds authority for specific data and establishes controls across its life cycle. Written procedures explain how policy goals are met through specific actions and results. Before a change goes live, qualified staff perform a security impact analysis to see how it affects the security posture, and teams test the change in a separate test environment.\n\nChanges occur during scheduled change windows after approval, while emergency changes made outside normal control still require retroactive analysis, testing, and approval. Stakeholders receive notice when a change interrupts service or alters functions, and previous baseline configurations are kept to support rollback if a problem occurs.",
     "on_the_job": "An operations team plans a firewall rule update for Saturday night during the approved maintenance window. Before deployment, an analyst tests the rule set in a lab, saves the prior configuration for rollback, and sends a notice to affected business owners.",
     "how_the_exam_asks": "Questions present a change scenario and ask which step was missed or should happen next. Watch for unapproved emergency changes needing retroactive review, missing rollback baselines, testing directly in production, or failing to notify affected groups before a service interruption.",
     "guided_questions": [
@@ -792,7 +792,7 @@
         ]
       }
     },
-    "cover_terms": ["Approval process", "Backout planning", "Impact analysis", "Maintenance window", "Ownership", "Stakeholders", "Standard operating procedure", "SOP", "Test results"]
+    "cover_terms": ["Approval process", "Backout planning", "Impact analysis", "Maintenance window", "Ownership", "Stakeholders", "Standard operating procedure", "SOP", "Test results", "Change Advisory Board", "CAB"]
   },
   {
     "id": "SG-1.2-02",
@@ -809,7 +809,7 @@
       "T1.2-019"
     ],
     "summary": "System changes carry technical effects that teams must plan for before deployment. Common concerns include allow lists, restricted change access, downtime, restarts, legacy applications, software dependencies, and version control. Planning for these effects keeps services stable and traceable.",
-    "how_it_works": "Allow lists follow a deny-all, permit-by-exception policy so only authorized software can run. Access restrictions permit only qualified and authorized people to initiate system changes. Patching and updates often require scheduled downtime and can cause extra downtime if an error disrupts service, especially when patched software must restart or the host must reboot. Teams must also update dependent software that interacts with the patched component and test legacy applications that may fail under a standard secure configuration. Version control in a repository tracks every code change with accountability tied to an individual account.",
+    "how_it_works": "Allow lists follow a deny-all, permit-by-exception policy so only authorized software can run. Access restrictions permit only qualified and authorized people to initiate system changes. Patching and updates often require scheduled downtime and can cause extra downtime if an error disrupts service, especially when patched software must restart or the host must reboot.\n\nTeams must also update dependent software that interacts with the patched component and test legacy applications that may fail under a standard secure configuration. Version control in a repository tracks every code change with accountability tied to an individual account.",
     "on_the_job": "A developer commits a configuration script to a shared repository so every edit links to an individual account. When the operations team patches a web library, they check dependent plugins, schedule a brief restart window, and verify that an older billing tool still runs under the new baseline.",
     "how_the_exam_asks": "Questions describe a side effect of a patch or hardening step and ask for the technical cause or safeguard. Connect unexpected outages to restarts, dependencies, or legacy compatibility, and connect change tracking to version control.",
     "guided_questions": [
@@ -1110,7 +1110,7 @@
       "T1.3-024-M04"
     ],
     "summary": "Public key infrastructure manages asymmetric key pairs and trust between parties. It lets strangers verify identities and establish shared secrets over untrusted networks.",
-    "how_it_works": "An asymmetric algorithm creates a linked public key and private key. The public key is shared openly to encrypt data or verify signatures, while the private key stays secret to decrypt data or create signatures. Finding the private key from the public key is computationally infeasible when key lengths meet at least 112 bits of security strength, such as 2048-bit RSA or 224-bit and larger elliptic curve keys, with 3072-bit RSA or 256-bit and larger elliptic curve keys used for higher strength. A certification authority acts as a trusted third party that binds a public key to an identity. Key escrow stores a copy of an encryption private key so an organization can recover encrypted files if the owner loses access. To agree on session keys over an open network, systems use key establishment methods such as Diffie-Hellman, elliptic curve Diffie-Hellman, RSA-OAEP key transport, or post-quantum ML-KEM.",
+    "how_it_works": "An asymmetric algorithm creates a linked public key and private key. The public key is shared openly to encrypt data or verify signatures, while the private key stays secret to decrypt data or create signatures. Finding the private key from the public key is computationally infeasible when key lengths meet at least 112 bits of security strength, such as 2048-bit RSA or 224-bit and larger elliptic curve keys, with 3072-bit RSA or 256-bit and larger elliptic curve keys used for higher strength.\n\nA certification authority acts as a trusted third party that binds a public key to an identity. Key escrow stores a copy of an encryption private key so an organization can recover encrypted files if the owner loses access. To agree on session keys over an open network, systems use key establishment methods such as Diffie-Hellman, elliptic curve Diffie-Hellman, RSA-OAEP key transport, or post-quantum ML-KEM.",
     "on_the_job": "A network engineer configures an enterprise certification authority to issue encryption keys to staff laptops. The organization enables key escrow for encryption keys so the help desk can recover business files after a staff departure, while keeping signing keys out of escrow. For external web traffic, the team selects modern key exchange methods and key sizes that meet current security strength baselines.",
     "how_the_exam_asks": "Questions present a goal such as verifying identity, recovering lost encrypted files, or agreeing on a session key across an untrusted network. The right answer matches the exact role of the public key, private key, key escrow, or key exchange method. Watch for distractors that confuse encryption key recovery with signing keys or pick weak key lengths below the 112-bit strength baseline.",
     "guided_questions": [
@@ -1284,7 +1284,7 @@
         ]
       }
     },
-    "cover_terms": ["Asymmetric", "Certificate authorities", "CA", "Diffie-Hellman (DH/DHE)", "DH/DHE", "ECC key sizes: 256 and 384 bits (P-256, P-384)", "Elliptic Curve Diffie-Hellman (ECDH/ECDHE)", "ECDH/ECDHE", "Key escrow", "ML-KEM (post-quantum key encapsulation)", "Private key", "Public key", "RSA key transport", "RSA modulus: 2048 bits minimum, 3072 bits for 128-bit strength", "Security strength: 112 bits minimum, 128 bits preferred", "Third-party"]
+    "cover_terms": ["Asymmetric", "Certificate authorities", "CA", "Diffie-Hellman (DH/DHE)", "DH/DHE", "ECC key sizes: 256 and 384 bits (P-256, P-384)", "Elliptic Curve Diffie-Hellman (ECDH/ECDHE)", "ECDH/ECDHE", "Key escrow", "ML-KEM (post-quantum key encapsulation)", "Private key", "Public key", "RSA key transport", "RSA modulus: 2048 bits minimum, 3072 bits for 128-bit strength", "Security strength: 112 bits minimum, 128 bits preferred", "Third-party", "Public Key Infrastructure", "PKI"]
   },
   {
     "id": "SG-1.3-02",
@@ -1309,7 +1309,7 @@
       "T1.3-012-M09"
     ],
     "summary": "Digital certificates prove the identity of servers, users, and devices by linking a public key to a trusted issuer. Trust chains, certificate extensions such as Subject Alternative Name (SAN), revocation checks including OCSP stapling, certificate pinning, and secure protocols protect network traffic.",
-    "how_it_works": "An administrator starts by creating a certificate signing request (CSR) that holds a distinguished name, a public key, and a signature from the requester. A certification authority signs the certificate, which clients trace back to a root trust anchor at the base of the chain of trust. A self-signed certificate is verified only by its own public key, so outside clients do not trust it by default. To cover multiple hostnames on one certificate, teams use either a wildcard certificate (a single asterisk as the complete left-most DNS label) or the Subject Alternative Name (SAN) extension, which lists multiple exact DNS names, subdomains, or IP addresses and is checked by modern browsers. When a key is exposed or retired early, clients check revocation using a signed certificate revocation list (CRL) or the Online Certificate Status Protocol (OCSP). With OCSP stapling, the web server fetches a timestamped, CA-signed OCSP response and attaches it during the TLS handshake, reducing latency and keeping client browsing private from the CA. Certificate pinning binds an application or client to an expected certificate or public key so an attacker with a rogue CA cannot impersonate the server. Secure protocols build on these identities and keys: TLS 1.2 and TLS 1.3 protect web traffic under HTTPS while TLS 1.0 and TLS 1.1 are deprecated; IPsec protects network packets; SSH secures remote login; S/MIME signs and encrypts email; WPA3 secures Wi-Fi networks; and DNSSEC adds origin authentication and integrity to DNS records.",
+    "how_it_works": "An administrator starts by creating a certificate signing request (CSR) that holds a distinguished name, a public key, and a signature from the requester. A certification authority signs the certificate, which clients trace back to a root trust anchor at the base of the chain of trust. A self-signed certificate is verified only by its own public key, so outside clients do not trust it by default. To cover multiple hostnames on one certificate, teams use either a wildcard certificate (a single asterisk as the complete left-most DNS label) or the Subject Alternative Name (SAN) extension, which lists multiple exact DNS names, subdomains, or IP addresses and is checked by modern browsers.\n\nWhen a key is exposed or retired early, clients check revocation using a signed certificate revocation list (CRL) or the Online Certificate Status Protocol (OCSP). With OCSP stapling, the web server fetches a timestamped, CA-signed OCSP response and attaches it during the TLS handshake, reducing latency and keeping client browsing private from the CA. Certificate pinning binds an application or client to an expected certificate or public key so an attacker with a rogue CA cannot impersonate the server.\n\nSecure protocols build on these identities and keys: TLS 1.2 and TLS 1.3 protect web traffic under HTTPS while SSL 3.0, TLS 1.0, and TLS 1.1 are deprecated; IPsec protects network packets using Authentication Header (AH) for integrity, Encapsulating Security Payload (ESP) for encryption and integrity, and IKEv2 for key negotiation; SSH secures remote login; S/MIME signs and encrypts email; WPA3 secures Wi-Fi networks; and DNSSEC adds origin authentication and integrity to DNS records without encrypting queries.",
     "on_the_job": "A web administrator generates a CSR with SAN entries for three portal hostnames and submits it to a trusted authority. On the load balancer, the team enables OCSP stapling so clients receive fresh revocation proof inside the TLS 1.3 handshake, disables deprecated TLS 1.0 and TLS 1.1, and pins the API certificate inside the organization's mobile app. After a server key is accidentally copied to a test host, the team revokes the old certificate through CRL and OCSP.",
     "how_the_exam_asks": "Questions describe a certificate lifecycle step, a browser trust warning, or a network service that needs encryption or origin authentication. Separate enrollment requests (CSR), multi-name coverage (SAN vs. wildcard), revocation checks (CRL, OCSP, and OCSP stapling), rogue-CA defense (certificate pinning), and protocol choices (TLS, IPsec, SSH, S/MIME, WPA3, DNSSEC). Common traps include picking deprecated TLS 1.0/1.1, expecting a wildcard to match multiple subdomain levels, or confusing OCSP stapling with certificate pinning.",
     "guided_questions": [
@@ -1455,11 +1455,11 @@
     ],
     "picture": {
       "kind": "diagram",
-      "alt": "Sequence diagram of a TLS 1.3 handshake among Client, Web Server, and CA/OCSP showing OCSP stapling fetch, ClientHello with key share, ServerHello with certificate and stapled OCSP status, client chain and SAN verification, and encrypted HTTPS traffic.",
+      "alt": "Sequence diagram of a TLS 1.3 handshake among Client, Web Server, and CA/OCSP showing OCSP stapling fetch, ClientHello and ServerHello key shares, encrypted server Certificate, OCSP status, and Finished messages, Client Finished after local chain and SAN check, and encrypted HTTPS traffic.",
       "scene": {
         "layout": "handshake",
         "title": "TLS 1.3 Handshake & Certificate Validation",
-        "caption": "OCSP stapling attaches CA-signed revocation proof so clients avoid extra CA lookups.",
+        "caption": "ServerHello negotiates keys; TLS 1.3 encrypts Certificate, stapled OCSP, and Finished messages.",
         "actors": [
           {
             "id": "client",
@@ -1496,13 +1496,19 @@
           {
             "from": "server",
             "to": "client",
-            "label": "ServerHello + Cert + OCSP",
+            "label": "ServerHello + key share",
             "style": "solid"
+          },
+          {
+            "from": "server",
+            "to": "client",
+            "label": "Encrypted Cert + OCSP + Finished",
+            "style": "encrypted"
           },
           {
             "from": "client",
             "to": "server",
-            "label": "Verify chain, SAN, Finished",
+            "label": "Client Finished (after local chain & SAN check)",
             "style": "encrypted"
           },
           {
@@ -1514,7 +1520,7 @@
         ]
       }
     },
-    "cover_terms": ["Certificate revocation lists", "CRL", "Certificate signing request generation", "CSR", "DNSSEC", "HTTPS", "Internet Protocol Security (AH, ESP, IKEv2)", "IPSec", "Online Certificate Status Protocol", "OCSP", "Root of trust", "S/MIME", "Self-signed", "SSH", "SSL 3.0 / TLS 1.0 / TLS 1.1 (deprecated)", "SSL/TLS", "TLS 1.2", "TLS 1.3", "Wildcard", "WPA3"]
+    "cover_terms": ["Certificate revocation lists", "CRL", "Certificate signing request generation", "CSR", "DNSSEC", "HTTPS", "Internet Protocol Security (AH, ESP, IKEv2)", "IPSec", "Online Certificate Status Protocol", "OCSP", "Root of trust", "S/MIME", "Self-signed", "SSH", "SSL 3.0 / TLS 1.0 / TLS 1.1 (deprecated)", "SSL/TLS", "TLS 1.2", "TLS 1.3", "Wildcard", "WPA3", "Transport Layer Security", "TLS"]
   },
   {
     "id": "SG-1.3-03",
@@ -1543,7 +1549,7 @@
       "T1.3-028"
     ],
     "summary": "Symmetric encryption protects data at rest and in transit using a single shared secret key. Hardware modules, key management systems, and obfuscation help protect keys and code from theft or tampering.",
-    "how_it_works": "A symmetric-key algorithm uses the same secret key to encrypt and decrypt data. Modern systems use AES with 128-, 192-, or 256-bit keys on 128-bit blocks, or the ChaCha20 stream cipher paired with Poly1305. Legacy ciphers such as 56-bit DES, Triple DES (TDEA), and RC4 in TLS are withdrawn or prohibited because they are too weak. Organizations apply encryption at the right layer: full disk encryption protects the entire boot drive, volume or partition encryption protects a logical volume, file and folder encryption protects individual files, Transparent Data Encryption protects database data and log files on disk, client-side database encryption keeps keys away from the database engine, and transmission encryption protects data moving across a network. Dedicated tools safeguard keys and execution: a Trusted Platform Module is a motherboard chip for local keys, a hardware security module is a dedicated physical device that guards and processes keys, a key management system handles the full key lifecycle, and a trusted execution environment isolates sensitive processing inside the processor. Obfuscation makes code or designs harder and more costly to reverse engineer, though it is not a replacement for strong encryption.",
+    "how_it_works": "A symmetric-key algorithm uses the same secret key to encrypt and decrypt data. Modern systems use AES with 128-, 192-, or 256-bit keys on 128-bit blocks, or the ChaCha20 stream cipher paired with Poly1305. Legacy ciphers such as 56-bit DES, Triple DES (TDEA), and RC4 in TLS are withdrawn or prohibited because they are too weak.\n\nOrganizations apply encryption at the right layer: full disk encryption protects the entire boot drive, volume or partition encryption protects a logical volume, file and folder encryption protects individual files, Transparent Data Encryption protects database data and log files on disk, client-side database encryption keeps keys away from the database engine, and transmission encryption protects data moving across a network.\n\nDedicated tools safeguard keys and execution: a Trusted Platform Module is a motherboard chip for local keys, a hardware security module is a dedicated physical device that guards and processes keys, a key management system handles the full key lifecycle, and a trusted execution environment isolates sensitive processing inside the processor. Obfuscation makes code or designs harder and more costly to reverse engineer, though it is not a replacement for strong encryption.",
     "on_the_job": "An operations team enables full disk encryption backed by a Trusted Platform Module on all field laptops to protect lost hardware. For a central payment database, the team uses a hardware security module to guard master keys and switches an old service from RC4 and Triple DES to AES-256.",
     "how_the_exam_asks": "Questions present a data protection scope, a legacy cipher finding, or a key storage requirement. The right answer matches the exact storage layer (disk, volume, file, database, or transit), selects an approved cipher such as AES or ChaCha20, or chooses the right hardware tool (TPM, HSM, KMS, or TEE). Watch for traps that treat obfuscation as encryption or confuse a motherboard TPM with a dedicated network HSM.",
     "guided_questions": [
@@ -1744,7 +1750,7 @@
       "T1.3-029-M06"
     ],
     "summary": "Cryptographic hashes check data integrity, salts prevent reuse of precomputed password hashes, and digital signatures prove who sent a message. Together, these mechanisms detect tampering and confirm authenticity.",
-    "how_it_works": "A hash function turns input data into a fixed-length digest, such as a 256-bit digest from SHA-256, a 512-bit digest from SHA-512, or a digest from the SHA-3 family. Older hash functions like MD5 and SHA-1 are no longer acceptable for collision-resistant uses such as digital signatures. Adding a unique, non-secret salt to each password before hashing ensures that identical passwords produce different hashes and blocks attackers from reusing precomputed results. An HMAC combines a cryptographic hash function with a shared secret key to authenticate a message. A digital signature uses the signer's private key over a message digest to provide origin authentication, data integrity, and signatory non-repudiation. Approved digital signature algorithms include RSA, ECDSA, and the post-quantum ML-DSA standard.",
+    "how_it_works": "A hash function turns input data into a fixed-length digest, such as a 256-bit digest from SHA-256, a 512-bit digest from SHA-512, or a digest from the SHA-3 family. Older hash functions like MD5 and SHA-1 are no longer acceptable for collision-resistant uses such as digital signatures. Adding a unique, non-secret salt to each password before hashing ensures that identical passwords produce different hashes and blocks attackers from reusing precomputed results.\n\nAn HMAC combines a cryptographic hash function with a shared secret key to authenticate a message. A digital signature uses the signer's private key over a message digest to provide origin authentication, data integrity, and signatory non-repudiation. Approved digital signature algorithms include RSA, ECDSA, and the post-quantum ML-DSA standard.",
     "on_the_job": "A developer stores user passwords with a fresh random salt per account and replaces legacy MD5 file checks with SHA-256. Before publishing a software update, the release engineer signs the package with a code-signing key so endpoints can verify both the publisher and that no bytes changed.",
     "how_the_exam_asks": "Questions ask how to detect tampering, stop precomputed password attacks, or prove that a specific sender created a message. The right answer separates plain integrity checks (SHA-256, SHA-512, SHA-3), shared-key authentication (HMAC), password protection (salting), and non-repudiation (digital signatures with RSA, ECDSA, or ML-DSA). Watch for distractors that suggest MD5 or SHA-1 for signatures or claim that a plain hash provides non-repudiation.",
     "guided_questions": [

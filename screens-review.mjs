@@ -9,7 +9,7 @@ import { presentItem } from './presentation.mjs';
 import { renderPbq } from './pbq.mjs';
 import { renderExhibit } from './exhibit.mjs';
 import { el, arrowButton } from './setup-ui.mjs';
-import { renderQuizMc, startMissedRetry, buildAnswerToolsRow } from './screens.mjs';
+import { renderQuizMc, startMissedRetry, buildAnswerToolsRow, buildPartialCreditBanner } from './screens.mjs';
 import { loadScholarShard } from './data-load.mjs';
 import { loadAllScholarGuides } from './scholar-data.mjs';
 
@@ -71,10 +71,10 @@ function normalizePbqReviewResult(item, result, response) {
 }
 
 /**
- * Find the best matching Umbrella Scholar guide for an item using its `term_id`,
+ * Find the best matching Scholar guide for an item using its `term_id`,
  * `key_terms`, and `objective`.
  * @param {object} item Public question item.
- * @param {Array<object>} guides Loaded Umbrella Scholar guides.
+ * @param {Array<object>} guides Loaded Scholar guides.
  * @returns {object|null} Matching Scholar guide or null.
  */
 export function findScholarGuideForItem(item, guides = []) {
@@ -162,12 +162,37 @@ export function buildReviewSheet(entry, index, total, sessionId) {
     ctrl?.showFeedback?.(normalizePbqReviewResult(item, result, response));
   } else {
     const picked = new Set(Array.isArray(response) ? response.map(String) : (response ? [String(response)] : []));
-    renderQuizMc(body, item, presentItem(item, seed), null, result, picked, () => {});
+    const wrongIds = Array.isArray(entry.wrongIds) ? entry.wrongIds : (Array.isArray(result?.wrongIds) ? result.wrongIds : []);
+    renderQuizMc(body, item, presentItem(item, seed), null, result, picked, () => {}, wrongIds);
   }
-  const verdict = result?.revealed ? 'Answer shown' : (result?.partial ? `Partial credit: ${Math.round(result.scoreBp / 100)}%` : 'Incorrect');
-  card.appendChild(el('p', 'sofos-feedback is-wrong', entry.recovered ? `${verdict} on the first try. Correct on the retry.` : `${verdict} on the first try.`));
+  if (result?.partial && !result?.revealed) {
+    card.appendChild(buildPartialCreditBanner(item, result, entry.recovered ? 'recovered on retry' : 'first try'));
+  } else {
+    const verdict = result?.revealed ? 'Answer shown' : 'Incorrect';
+    card.appendChild(el('p', 'sofos-feedback is-wrong', entry.recovered ? `${verdict} on the first try. Correct on the retry.` : `${verdict} on the first try.`));
+  }
   card.appendChild(buildAnswerToolsRow(item, () => {}));
+  const scholarSlot = el('div', 'review-scholar-slot');
+  card.appendChild(scholarSlot);
   return card;
+}
+
+// Hydrate Study in Scholar buttons into a list of { slot, item } review cards once Scholar guides load.
+function hydrateReviewScholarSlots(slots, go, returnTo) {
+  loadAllScholarGuides(loadScholarShard)
+    .then((guides) => {
+      if (!Array.isArray(guides) || !guides.length) return;
+      for (const { slot, item } of slots) {
+        if (!slot || slot.childElementCount > 0) continue;
+        const matched = findScholarGuideForItem(item, guides);
+        if (matched) {
+          slot.appendChild(buildScholarLinkRow(matched, (scr, params) => go(scr, { ...params, returnTo })));
+        }
+      }
+    })
+    .catch(() => {
+      // Keep review screen functional if Scholar shards are unavailable offline.
+    });
 }
 
 /**
@@ -189,7 +214,13 @@ export function renderMissedReviewScreen(container) {
   head.appendChild(el('p', 'lede sofos-lead', `${missed.length} ${missed.length === 1 ? 'question' : 'questions'}. ✓ marks the correct answer. ✕ marks your answer.`));
   sec.appendChild(head);
 
-  missed.forEach((entry, i) => sec.appendChild(buildReviewSheet(entry, i, missed.length, state.session.id)));
+  const slots = [];
+  missed.forEach((entry, i) => {
+    const sheet = buildReviewSheet(entry, i, missed.length, state.session.id);
+    const slot = sheet.querySelector('.review-scholar-slot');
+    if (slot) slots.push({ slot, item: entry.item });
+    sec.appendChild(sheet);
+  });
 
   const actions = el('div', 'navrow actions');
   const back = arrowButton('sofos-btn', 'Results', 'back');
@@ -199,6 +230,7 @@ export function renderMissedReviewScreen(container) {
   actions.append(back, retry);
   sec.appendChild(actions);
   container.appendChild(sec);
+  hydrateReviewScholarSlots(slots, navigate, 'missed-review');
 }
 
 /** Return true if a response value is blank/unanswered. */
@@ -249,12 +281,12 @@ function resolveReviewRun(appState) {
 /** Build a clickable Scholar deep-link footer row when a matching Scholar guide exists. */
 function buildScholarLinkRow(guide, go) {
   const wrap = el('div', 'review-scholar-row');
-  const link = el('a', 'sofos-btn small scholar-deep-link', `Study in Scholar: ${guide.title}`);
+  const link = el('a', 'sofos-btn small scholar-deep-link', 'Study this in Scholar');
   link.href = `#scholar/${encodeURIComponent(guide.id)}`;
   link.dataset.guideId = guide.id;
   link.addEventListener('click', (e) => {
     e.preventDefault();
-    go('scholar', { guideId: guide.id });
+    go('scholar', { guideId: guide.id, returnTo: state.screen || 'session-review' });
   });
   wrap.appendChild(link);
   return wrap;
@@ -294,7 +326,7 @@ function buildSessionReviewCard(entry, totalItems, sessionId, guides, go) {
     'tag',
     isCorrect ? 'Correct' : (isPartial ? `Partial ${Math.round((result?.scoreBp || 0) / 100)}%` : (unanswered ? 'Unanswered' : 'Missed'))
   );
-  statusTag.dataset.tone = isCorrect ? 'good' : 'bad';
+  statusTag.dataset.tone = isCorrect ? 'good' : (isPartial ? 'gold' : 'bad');
   metaWrap.appendChild(statusTag);
 
   heading.append(qnum, metaWrap);
@@ -320,14 +352,14 @@ function buildSessionReviewCard(entry, totalItems, sessionId, guides, go) {
     renderQuizMc(body, item, presentItem(item, seed), null, effectiveResult, picked, () => {});
   }
 
-  const feedbackText = isCorrect
-    ? 'Correct.'
-    : isPartial
-      ? `Partial credit: ${Math.round((effectiveResult.scoreBp || 0) / 100)}%.`
-      : unanswered
-        ? 'Unanswered (scored 0%).'
-        : 'Incorrect.';
-  card.appendChild(el('p', isCorrect ? 'sofos-feedback is-correct' : 'sofos-feedback is-wrong', feedbackText));
+  if (isPartial) {
+    card.appendChild(buildPartialCreditBanner(item, effectiveResult));
+  } else {
+    const feedbackText = isCorrect
+      ? 'Correct.'
+      : (unanswered ? 'Unanswered (scored 0%).' : 'Incorrect.');
+    card.appendChild(el('p', isCorrect ? 'sofos-feedback is-correct' : 'sofos-feedback is-wrong', feedbackText));
+  }
   card.appendChild(buildAnswerToolsRow(item, () => {}));
 
   const scholarSlot = el('div', 'review-scholar-slot');
@@ -342,7 +374,7 @@ function buildSessionReviewCard(entry, totalItems, sessionId, guides, go) {
 /**
  * Render the full post-Exam / post-Adaptive question-by-question review screen (F-05 / GAP-3).
  * Supports `All`, `Missed`, `Flagged`, and `PBQs` filter pills with counts, full exhibits,
- * aligned PBQ `partResults` feedback, MC rationales, and clickable Umbrella Scholar deep-links.
+ * aligned PBQ `partResults` feedback, MC rationales, and clickable Scholar deep-links.
  *
  * Compatible with both `(container, state, nav)` and `(container, ctx)` calling signatures.
  * @param {HTMLElement} container Root screen container.

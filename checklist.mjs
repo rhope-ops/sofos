@@ -9,6 +9,7 @@ import { DOMAIN_NAMES } from './app-state.mjs';
 import { loadJson, saveJson, removeKey } from './storage.mjs';
 import { objectiveBreakdown, scoreTone } from './analytics.mjs';
 import { el } from './setup-ui.mjs';
+import { navigate } from './nav.mjs';
 
 export const CHECKLIST_KEY = 'sofos:checklist';
 export const EXAM_DATE_KEY = 'sofos:exam-date';
@@ -278,21 +279,70 @@ export function buildExamCountdownWidget({ stats = {}, manifest = {}, onChange }
   return panel;
 }
 
+// Build a single SY0-801 objective row with checkbox, live mastery badge, Read Scholar, and Drill actions.
+function buildObjectiveRow(obj, list, sumCount, refreshSummaryLine, onDrill, onScholar) {
+  const row = el('div', 'sofos-checklist-row');
+  row.dataset.objective = obj.code;
+
+  const left = el('label', 'sofos-checklist-label');
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.checked = obj.checked;
+  cb.setAttribute('aria-label', `Mark objective ${obj.code} complete`);
+  cb.addEventListener('change', () => {
+    obj.checked = toggleObjectiveChecked(obj.code);
+    cb.checked = obj.checked;
+    const nowChecked = list.filter((o) => o.checked).length;
+    sumCount.textContent = `(${nowChecked}/${list.length})`;
+    refreshSummaryLine();
+  });
+
+  const titleWrap = el('span', '');
+  titleWrap.append(el('strong', 'mono', `${obj.code} `), document.createTextNode(obj.title));
+  left.append(cb, titleWrap);
+
+  const right = el('div', 'sofos-checklist-actions');
+  const ratio = obj.accuracyPct !== null ? obj.scoreBp / 10000 : null;
+  const masteryTag = el(
+    'span',
+    `tag mono ${obj.attempts >= 3 ? scoreTone(ratio) : 'muted'}`,
+    obj.accuracyPct !== null ? `${obj.accuracyPct}% · ${obj.uniqueSeen}/${obj.totalItems}` : `New · 0/${obj.totalItems}`,
+  );
+  right.appendChild(masteryTag);
+
+  const scholarBtn = el('button', 'small sofos-btn', 'Read Scholar');
+  scholarBtn.type = 'button';
+  scholarBtn.dataset.tone = 'scholar';
+  scholarBtn.setAttribute('aria-label', `Read Scholar for objective ${obj.code}`);
+  scholarBtn.addEventListener('click', () => {
+    if (typeof onScholar === 'function') onScholar(obj);
+    else navigate('scholar', { domain: obj.domain });
+  });
+  right.appendChild(scholarBtn);
+
+  const drillBtn = el('button', 'small sofos-btn', 'Drill');
+  drillBtn.type = 'button';
+  drillBtn.setAttribute('aria-label', `Drill objective ${obj.code}`);
+  drillBtn.addEventListener('click', () => onDrill?.(obj));
+  right.appendChild(drillBtn);
+
+  row.append(left, right);
+  return row;
+}
+
 /**
- * Build the interactive 27-Objective SY0-801 Checklist panel with live per-objective mastery
- * and a 1-click Drill button to launch a quiz on any objective.
- * @param {object} opts `{ stats, manifest, onDrill }`.
+ * Build the interactive 27-Objective SY0-801 Checklist panel with live per-objective mastery,
+ * a Read Scholar link, and a 1-click Drill button to launch a quiz on any objective.
+ * @param {object} opts `{ stats, manifest, onDrill, onScholar }`.
  * @returns {HTMLElement} Section panel element.
  */
-export function buildObjectiveChecklistWidget({ stats = {}, manifest = {}, onDrill } = {}) {
+export function buildObjectiveChecklistWidget({ stats = {}, manifest = {}, onDrill, onScholar } = {}) {
   const panel = el('section', 'panel sofos-checklist-panel');
   panel.dataset.tone = 'scholar';
 
   const summary = getChecklistSummary(stats, manifest);
-
   const head = el('div', 'step-head');
-  head.appendChild(el('span', 'num', '27 Objectives'));
-  head.appendChild(el('h2', 'sofos-h2', 'SY0-801 Objective Checklist'));
+  head.append(el('span', 'num', '27 Objectives'), el('h2', 'sofos-h2', 'SY0-801 Objective Checklist'));
   panel.appendChild(head);
 
   const metaLine = el(
@@ -329,46 +379,7 @@ export function buildObjectiveChecklistWidget({ stats = {}, manifest = {}, onDri
 
     const rows = el('div', 'stack sofos-checklist-rows');
     for (const obj of list) {
-      const row = el('div', 'sofos-checklist-row');
-      row.dataset.objective = obj.code;
-
-      const left = el('label', 'sofos-checklist-label');
-
-      const cb = document.createElement('input');
-      cb.type = 'checkbox';
-      cb.checked = obj.checked;
-      cb.setAttribute('aria-label', `Mark objective ${obj.code} complete`);
-      cb.addEventListener('change', () => {
-        obj.checked = toggleObjectiveChecked(obj.code);
-        cb.checked = obj.checked;
-        const nowChecked = list.filter((o) => o.checked).length;
-        sumCount.textContent = `(${nowChecked}/${list.length})`;
-        refreshSummaryLine();
-      });
-
-      const titleWrap = el('span', '');
-      const codeStrong = el('strong', 'mono', `${obj.code} `);
-      titleWrap.append(codeStrong, document.createTextNode(obj.title));
-      left.append(cb, titleWrap);
-
-      const right = el('div', 'sofos-checklist-actions');
-
-      const ratio = obj.accuracyPct !== null ? obj.scoreBp / 10000 : null;
-      const masteryTag = el(
-        'span',
-        `tag mono ${obj.attempts >= 3 ? scoreTone(ratio) : 'muted'}`,
-        obj.accuracyPct !== null ? `${obj.accuracyPct}% · ${obj.uniqueSeen}/${obj.totalItems}` : `New · 0/${obj.totalItems}`,
-      );
-      right.appendChild(masteryTag);
-
-      const drillBtn = el('button', 'small sofos-btn', 'Drill');
-      drillBtn.type = 'button';
-      drillBtn.setAttribute('aria-label', `Drill objective ${obj.code}`);
-      drillBtn.addEventListener('click', () => onDrill?.(obj));
-      right.appendChild(drillBtn);
-
-      row.append(left, right);
-      rows.appendChild(row);
+      rows.appendChild(buildObjectiveRow(obj, list, sumCount, refreshSummaryLine, onDrill, onScholar));
     }
     details.appendChild(rows);
     panel.appendChild(details);

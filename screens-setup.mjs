@@ -8,6 +8,7 @@
 import { state, setState } from './app-state.mjs';
 import { loadBankShard } from './data-load.mjs';
 import { getFlaggedIds } from './flags.mjs';
+import { getSettings } from './settings.mjs';
 import { saveSession, loadStats } from './storage.mjs';
 import { navigate } from './nav.mjs';
 import { buildQuizPool, computeAutoLevelRange } from './engine.mjs';
@@ -226,7 +227,7 @@ export function renderQuizSetupScreen(container, ctx = {}) {
       errMsg.textContent = 'No questions match the selected filters.';
       return;
     }
-    const session = createQuizSession(pool, config);
+    const session = createQuizSession(pool, { ...config, studyMode: getSettings().studyMode });
     saveSession(session);
     setState({ session });
     navigate('quiz');

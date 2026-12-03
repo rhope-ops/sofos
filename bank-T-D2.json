@@ -45,6 +45,10 @@
       "IP",
       "Structured",
       "Domain"
+    ],
+    "stem_clues": [
+      "structured intelligence feed",
+      "technical artifacts signify to defenders"
     ]
   },
   {
@@ -91,6 +95,10 @@
     "logit": null,
     "key_terms": [
       "Intelligence sources"
+    ],
+    "stem_clues": [
+      "distinguishes in-house telemetry",
+      "intelligence sources"
     ]
   },
   {
@@ -136,7 +144,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hardware"
+      "Life cycle"
+    ],
+    "stem_clues": [
+      "partner governance operate"
     ]
   },
   {
@@ -186,6 +197,10 @@
     "key_terms": [
       "CVSS",
       "SLA"
+    ],
+    "stem_clues": [
+      "CVSS v4.0 base",
+      "SLA governs"
     ]
   },
   {
@@ -234,6 +249,10 @@
     "logit": null,
     "key_terms": [
       "Scoring"
+    ],
+    "stem_clues": [
+      "standardized vulnerability rating",
+      "deploys the code"
     ]
   },
   {
@@ -309,6 +328,10 @@
     "key_terms": [
       "Remediation",
       "Active"
+    ],
+    "stem_clues": [
+      "triage analyst inspects",
+      "missing active attacks and unpublished exploit"
     ]
   },
   {
@@ -364,6 +387,10 @@
     "key_terms": [
       "Operational",
       "Scoring"
+    ],
+    "stem_clues": [
+      "supplemental scoring sets",
+      "specification strongly endorse"
     ]
   },
   {
@@ -412,6 +439,10 @@
     "key_terms": [
       "EPSS",
       "Advisories"
+    ],
+    "stem_clues": [
+      "adds EPSS figures",
+      "EPSS value"
     ]
   },
   {
@@ -458,6 +489,9 @@
     "logit": null,
     "key_terms": [
       "Microservices"
+    ],
+    "stem_clues": [
+      "serialized shopping-cart payloads across stateless microservices"
     ]
   },
   {
@@ -505,6 +539,10 @@
     "logit": null,
     "key_terms": [
       "Servers"
+    ],
+    "stem_clues": [
+      "administrative privileges over production",
+      "curtails potential sabotage"
     ]
   },
   {
@@ -550,8 +588,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Insider",
-      "Reviews"
+      "Insider"
+    ],
+    "stem_clues": [
+      "fraud-and-theft threat",
+      "insider actor from an outsider"
     ]
   },
   {
@@ -599,6 +640,9 @@
     "key_terms": [
       "Advanced persistent threat",
       "Contractor"
+    ],
+    "stem_clues": [
+      "advanced persistent threat"
     ]
   },
   {
@@ -643,7 +687,13 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Email"
+    ],
+    "stem_clues": [
+      "classification"
+    ]
   },
   {
     "id": "T20014",
@@ -686,7 +736,13 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Collaboration tools"
+    ],
+    "stem_clues": [
+      "company's chat rooms"
+    ]
   },
   {
     "id": "T20016",
@@ -734,6 +790,10 @@
     "key_terms": [
       "HTTP",
       "JavaScript"
+    ],
+    "stem_clues": [
+      "token inside an HTTP",
+      "directive enforces"
     ]
   },
   {
@@ -781,6 +841,9 @@
     "logit": null,
     "key_terms": [
       "Active"
+    ],
+    "stem_clues": [
+      "active web token"
     ]
   },
   {
@@ -827,8 +890,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Hardware"
+    "stem_clues": [
+      "exfiltrated browser token",
+      "executive's cloud inbox"
     ]
   },
   {
@@ -875,6 +939,10 @@
     "logit": null,
     "key_terms": [
       "Symmetric"
+    ],
+    "stem_clues": [
+      "validates cryptographic transport",
+      "symmetric traffic secrets"
     ]
   },
   {
@@ -922,6 +990,9 @@
     "key_terms": [
       "VNC",
       "RDP"
+    ],
+    "stem_clues": [
+      "VNC differ from RDP"
     ]
   },
   {
@@ -969,6 +1040,10 @@
     "key_terms": [
       "BYOD",
       "Physical"
+    ],
+    "stem_clues": [
+      "BYOD risk assessment",
+      "physical trait leaves handheld endpoints far"
     ]
   },
   {
@@ -1015,6 +1090,10 @@
     "logit": null,
     "key_terms": [
       "Evasion"
+    ],
+    "stem_clues": [
+      "threat actor launches a malicious script",
+      "compiling a standalone binary"
     ]
   },
   {
@@ -1061,6 +1140,10 @@
     "logit": null,
     "key_terms": [
       "Operational"
+    ],
+    "stem_clues": [
+      "Forensic responders find",
+      "recurring cron job"
     ]
   },
   {
@@ -1246,6 +1329,9 @@
     "key_terms": [
       "Contractor",
       "Network"
+    ],
+    "stem_clues": [
+      "exposes unrelated corporate"
     ]
   },
   {
@@ -1316,6 +1402,10 @@
     "logit": null,
     "key_terms": [
       "NIST SP 800-53"
+    ],
+    "stem_clues": [
+      "guest logs",
+      "NIST SP 800-53"
     ]
   },
   {
@@ -1364,6 +1454,10 @@
       "Verification",
       "Biometric",
       "Scanning"
+    ],
+    "stem_clues": [
+      "biometric scanning against passwords",
+      "verification models"
     ]
   },
   {
@@ -1410,6 +1504,10 @@
     "logit": null,
     "key_terms": [
       "Cameras"
+    ],
+    "stem_clues": [
+      "tablets outside secure",
+      "embedded cameras, microphones, and GPS receivers"
     ]
   },
   {
@@ -1455,8 +1553,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Physical",
-      "Reviews"
+      "Physical"
+    ],
+    "stem_clues": [
+      "physical safeguard directly remediates"
     ]
   },
   {
@@ -1526,9 +1626,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Mandatory",
-      "Hardware",
-      "Reviews"
+      "Mandatory"
+    ],
+    "stem_clues": [
+      "hospital custodian",
+      "involving pharmacy vault"
     ]
   },
   {
@@ -1572,7 +1674,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Access vestibule"
+    ],
+    "stem_clues": [
+      "installs an access-control vestibule",
+      "design block"
+    ]
   },
   {
     "id": "T20031",
@@ -1618,6 +1727,9 @@
     "logit": null,
     "key_terms": [
       "Bluetooth"
+    ],
+    "stem_clues": [
+      "forced Bluetooth pairing"
     ]
   },
   {
@@ -1665,8 +1777,11 @@
     "logit": null,
     "key_terms": [
       "Compliance",
-      "Mandatory",
-      "Reviews"
+      "Mandatory"
+    ],
+    "stem_clues": [
+      "compliance telemetry showing nine",
+      "travel without a mandatory"
     ]
   },
   {
@@ -1713,8 +1828,11 @@
     "logit": null,
     "key_terms": [
       "NIST SP 800-53",
-      "OS",
-      "Service"
+      "OS"
+    ],
+    "stem_clues": [
+      "NIST SP 800-53",
+      "recurring component obsolescence"
     ]
   },
   {
@@ -1760,7 +1878,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Service"
+      "Telnet - TCP 23"
+    ],
+    "stem_clues": [
+      "supports Telnet exclusively",
+      "cleartext service"
     ]
   },
   {
@@ -1832,8 +1954,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "HTTP",
-      "Sensitive"
+      "HTTP"
+    ],
+    "stem_clues": [
+      "HTTP 500 payloads",
+      "staging gateway"
     ]
   },
   {
@@ -1882,6 +2007,10 @@
       "NIST SP 800-53",
       "VPN",
       "Contractor"
+    ],
+    "stem_clues": [
+      "inactivity deactivation under NIST SP 800-53",
+      "directly supports"
     ]
   },
   {
@@ -1949,7 +2078,13 @@
       "4": "Template Delta requires Protected Management Frames but still permits legacy WEP/TKIP fallback. Wi-Fi Alliance WPA3 specifications explicitly disallow outdated legacy protocols alongside requiring PMF."
     },
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "WPA3"
+    ],
+    "stem_clues": [
+      "SSID deployment templates for modern Wi-Fi"
+    ]
   },
   {
     "id": "T20042",
@@ -1992,7 +2127,10 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "home router featuring a push-button onboarding"
+    ]
   },
   {
     "id": "T20044",
@@ -2038,6 +2176,10 @@
     "logit": null,
     "key_terms": [
       "User"
+    ],
+    "stem_clues": [
+      "delivery paths",
+      "indirect variant from the user-input"
     ]
   },
   {
@@ -2111,6 +2253,9 @@
     "logit": null,
     "key_terms": [
       "SOC"
+    ],
+    "stem_clues": [
+      "direct instruction tampering"
     ]
   },
   {
@@ -2158,6 +2303,10 @@
     "logit": null,
     "key_terms": [
       "LLM"
+    ],
+    "stem_clues": [
+      "cloud architect updates threat",
+      "indirect injection from a direct injection"
     ]
   },
   {
@@ -2204,6 +2353,10 @@
     "logit": null,
     "key_terms": [
       "Verification"
+    ],
+    "stem_clues": [
+      "without independent clinical verification",
+      "human-AI risk is manifesting"
     ]
   },
   {
@@ -2251,6 +2404,10 @@
     "key_terms": [
       "Explainability",
       "Scoring"
+    ],
+    "stem_clues": [
+      "requirements from interpretability",
+      "interpretability address"
     ]
   },
   {
@@ -2320,7 +2477,13 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Hallucinations"
+    ],
+    "stem_clues": [
+      "demonstrates confabulation"
+    ]
   },
   {
     "id": "T20050",
@@ -2408,8 +2571,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Encryption",
-      "File"
+      "Encryption"
+    ],
+    "stem_clues": [
+      "stalled billing workflows",
+      "hostile file encryption"
     ]
   },
   {
@@ -2480,6 +2646,10 @@
     "logit": null,
     "key_terms": [
       "Endpoint"
+    ],
+    "stem_clues": [
+      "triage staff log",
+      "endpoint findings"
     ]
   },
   {
@@ -2568,8 +2738,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Servers",
-      "Server"
+      "Servers"
+    ],
+    "stem_clues": [
+      "kernel and userland",
+      "server displays evidence"
     ]
   },
   {
@@ -2617,6 +2790,10 @@
     "key_terms": [
       "MITRE ATT&CK",
       "Keylogger"
+    ],
+    "stem_clues": [
+      "MITRE ATT&CK T1056.001",
+      "deploying a keylogger"
     ]
   },
   {
@@ -2710,6 +2887,10 @@
     "logit": null,
     "key_terms": [
       "Endpoint"
+    ],
+    "stem_clues": [
+      "suspicious payload locations",
+      "compromised Windows endpoint"
     ]
   },
   {
@@ -2756,6 +2937,10 @@
     "logit": null,
     "key_terms": [
       "Audit"
+    ],
+    "stem_clues": [
+      "slip behind authorized",
+      "physically limits entry"
     ]
   },
   {
@@ -2801,8 +2986,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Packet captures",
-      "Service"
+      "Packet captures"
+    ],
+    "stem_clues": [
+      "packet captures",
+      "UDP queries triggers"
     ]
   },
   {
@@ -2849,6 +3037,10 @@
     "logit": null,
     "key_terms": [
       "Public"
+    ],
+    "stem_clues": [
+      "forged handshake initiations",
+      "connections stuck in half-open TCP handshake"
     ]
   },
   {
@@ -2963,7 +3155,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Evil twin"
+    ],
+    "stem_clues": [
+      "broadcasting the corporate SSID",
+      "evil-twin lure"
+    ]
   },
   {
     "id": "T20059",
@@ -3117,7 +3316,14 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Sniffing"
+    ],
+    "stem_clues": [
+      "switch mirror port",
+      "plaintext login secrets"
+    ]
   },
   {
     "id": "T20060",
@@ -3208,6 +3414,10 @@
     "key_terms": [
       "NIC",
       "Passive"
+    ],
+    "stem_clues": [
+      "staging broadcast segment",
+      "signals passive interception"
     ]
   },
   {
@@ -3251,7 +3461,15 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Direct network (volumetric) flood",
+      "DLL / process injection"
+    ],
+    "stem_clues": [
+      "carrying spoofed source",
+      "behind its aggregation edge"
+    ]
   },
   {
     "id": "T20062",
@@ -3303,7 +3521,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Server"
+      "On-path"
+    ],
+    "stem_clues": [
+      "inline adversary-in-the-middle position"
     ]
   },
   {
@@ -3481,6 +3702,9 @@
       "QR",
       "Phishing",
       "Public"
+    ],
+    "stem_clues": [
+      "evidence of a QR-code phishing swap"
     ]
   },
   {
@@ -3561,8 +3785,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "File",
       "Hash"
+    ],
+    "stem_clues": [
+      "Threat intelligence analysts",
+      "trivial binary edits defeat"
     ]
   },
   {
@@ -3613,9 +3840,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Server",
       "Active",
       "User"
+    ],
+    "stem_clues": [
+      "inspects active task",
+      "live shell capture"
     ]
   },
   {
@@ -3697,6 +3927,10 @@
     "logit": null,
     "key_terms": [
       "Detection"
+    ],
+    "stem_clues": [
+      "forensic clues pulled",
+      "stems directly from on-host"
     ]
   },
   {
@@ -3775,7 +4009,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Timestamp"
+    ],
+    "stem_clues": [
+      "forensic timeline comparison",
+      "evidence of timestomping"
+    ]
   },
   {
     "id": "T20069",
@@ -3861,7 +4102,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Excessive resource consumption"
+    ],
+    "stem_clues": [
+      "Cloud operations investigates",
+      "unauthorized resource hijacking"
+    ]
   },
   {
     "id": "T20070",
@@ -3939,7 +4187,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Plaintext strings"
+    ],
+    "stem_clues": [
+      "static string extraction",
+      "encoding to conceal readable strings"
+    ]
   },
   {
     "id": "T20071",
@@ -3986,6 +4241,10 @@
     "logit": null,
     "key_terms": [
       "User"
+    ],
+    "stem_clues": [
+      "script sends six deliberately random passwords",
+      "script stops immediately"
     ]
   },
   {
@@ -4037,9 +4296,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Reviews",
-      "File",
       "Audit"
+    ],
+    "stem_clues": [
+      "PAM faillock configuration on customer-facing jump",
+      "environment-wide lockout outage"
     ]
   },
   {
@@ -4122,6 +4383,10 @@
     "key_terms": [
       "SOC",
       "Authentication"
+    ],
+    "stem_clues": [
+      "authentication",
+      "physically infeasible transit between successive logins"
     ]
   },
   {
@@ -4189,7 +4454,15 @@
       "S4": "A contractor with 0 active sessions initiating a single portal login stays within the 1-session cap. Because no concurrent limit is breached, the portal permits the connection."
     },
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Adversary-in-the-middle phishing proxy",
+      "Rogue DHCP server"
+    ],
+    "stem_clues": [
+      "one live login",
+      "live logins"
+    ]
   },
   {
     "id": "T20075",
@@ -4269,9 +4542,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Buffer overflow",
-      "Application",
-      "Service"
+      "Buffer overflow"
+    ],
+    "stem_clues": [
+      "buffer overflow"
     ]
   },
   {
@@ -4326,6 +4600,10 @@
       "HTTP",
       "SOC",
       "Health"
+    ],
+    "stem_clues": [
+      "edge reverse-proxy access",
+      "directory path traversal"
     ]
   },
   {
@@ -4380,8 +4658,11 @@
       "SSH",
       "IP",
       "Authentication",
-      "Server",
       "User"
+    ],
+    "stem_clues": [
+      "failed SSH authentication",
+      "password-spraying pattern to avoid account lockouts"
     ]
   },
   {
@@ -4453,6 +4734,9 @@
     "logit": null,
     "key_terms": [
       "MITRE ATT&CK"
+    ],
+    "stem_clues": [
+      "Threat hunters"
     ]
   },
   {
@@ -4533,8 +4817,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Authentication",
-      "Application"
+      "Authentication"
+    ],
+    "stem_clues": [
+      "evaluates failed-login responses",
+      "submitted username exists"
     ]
   },
   {
@@ -4581,8 +4868,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hardware",
       "Active"
+    ],
+    "stem_clues": [
+      "active browser cookie",
+      "grants full dashboard"
     ]
   },
   {
@@ -4652,7 +4942,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Jailbreaking"
+    ],
+    "stem_clues": [
+      "run bypassed",
+      "filters via prompt framing"
+    ]
   },
   {
     "id": "T20103",
@@ -4696,7 +4993,15 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Cookies",
+      "Mobile devices"
+    ],
+    "stem_clues": [
+      "authenticated intranet pages without triggering",
+      "operating-system exploit"
+    ]
   },
   {
     "id": "T20104",
@@ -4744,6 +5049,10 @@
     "key_terms": [
       "Operating System",
       "Operational"
+    ],
+    "stem_clues": [
+      "specialized SCADA data",
+      "host remains operational"
     ]
   },
   {
@@ -4787,7 +5096,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "IMAP - TCP 143"
+    ],
+    "stem_clues": [
+      "audits firewall rules",
+      "TCP 143 and TCP 993"
+    ]
   },
   {
     "id": "T20106",
@@ -4841,6 +5157,10 @@
     "key_terms": [
       "Compliance",
       "Audit"
+    ],
+    "stem_clues": [
+      "require immediate algorithm",
+      "SP 800-131A Revision 2"
     ]
   },
   {
@@ -4884,7 +5204,11 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "CASB egress log",
+      "telemetry deliver"
+    ]
   },
   {
     "id": "T20108",
@@ -4930,6 +5254,10 @@
     "logit": null,
     "key_terms": [
       "Bluetooth"
+    ],
+    "stem_clues": [
+      "short-range Bluetooth abuses",
+      "sends unsolicited pop-up"
     ]
   },
   {
@@ -4983,6 +5311,10 @@
     "logit": null,
     "key_terms": [
       "Remediation"
+    ],
+    "stem_clues": [
+      "bespoke token code",
+      "open on shared"
     ]
   },
   {
@@ -5058,6 +5390,10 @@
     "logit": null,
     "key_terms": [
       "IP"
+    ],
+    "stem_clues": [
+      "Nmap TCP connect",
+      "app01.example.com during an exposure"
     ]
   },
   {
@@ -5132,8 +5468,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Remediation",
-      "Self-signed"
+      "Remediation"
+    ],
+    "stem_clues": [
+      "responder runs OpenSSL",
+      "warnings on a remote"
     ]
   },
   {
@@ -5209,8 +5548,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hardening",
-      "Server"
+      "Hardening"
     ]
   },
   {
@@ -5285,9 +5623,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Remediation",
-      "Database",
-      "Server"
+      "Remediation"
+    ],
+    "stem_clues": [
+      "scheduled maintenance"
     ]
   },
   {
@@ -5362,8 +5701,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Email",
-      "File"
+      "Email"
+    ],
+    "stem_clues": [
+      "performs static triage",
+      "suspicious email attachment"
     ]
   },
   {
@@ -5407,7 +5749,15 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Espionage",
+      "Financial"
+    ],
+    "stem_clues": [
+      "Threat intelligence links",
+      "automated wire-transfer theft"
+    ]
   },
   {
     "id": "T20117",
@@ -5454,8 +5804,11 @@
     "logit": null,
     "key_terms": [
       "VPN",
-      "Database",
       "Audit"
+    ],
+    "stem_clues": [
+      "VPN token and valid DBA credentials",
+      "threat source classification"
     ]
   },
   {
@@ -5503,6 +5856,10 @@
     "key_terms": [
       "Espionage",
       "Network"
+    ],
+    "stem_clues": [
+      "diplomatic correspondence and defense-contracting blueprints",
+      "strategic espionage campaign"
     ]
   },
   {
@@ -5548,9 +5905,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Confidential",
-      "Server",
-      "File"
+      "Confidential"
+    ],
+    "stem_clues": [
+      "covert malware",
+      "confidential cathode formulas"
     ]
   },
   {
@@ -5629,7 +5988,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Resources/funding"
+    ],
+    "stem_clues": [
+      "risk assessment team",
+      "SP 800-30 Revision 1"
+    ]
   },
   {
     "id": "T20122",
@@ -5710,6 +6076,9 @@
     "logit": null,
     "key_terms": [
       "Operational"
+    ],
+    "stem_clues": [
+      "actor demonstrates the top-tier operational capacity"
     ]
   },
   {
@@ -5754,9 +6123,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Application",
-      "Reviews"
+    "stem_clues": [
+      "negative quantity parameter",
+      "credited an attacker's wallet"
     ]
   },
   {
@@ -5805,6 +6174,10 @@
       "HTTP",
       "Endpoint",
       "Audit"
+    ],
+    "stem_clues": [
+      "valid JWT and sends DELETE",
+      "endpoint verifies the token signature"
     ]
   },
   {
@@ -5851,8 +6224,11 @@
     "logit": null,
     "key_terms": [
       "CI/CD",
-      "Customers",
-      "Server"
+      "Customers"
+    ],
+    "stem_clues": [
+      "trojanized telemetry library",
+      "signed monthly patch"
     ]
   },
   {
@@ -5903,8 +6279,12 @@
       "PDF",
       "EDR",
       "MFA",
-      "Session tokens",
-      "Hardware"
+      "Endpoint",
+      "Active"
+    ],
+    "stem_clues": [
+      "tokens are leaking despite clean EDR",
+      "broad tab-read permissions"
     ]
   },
   {
@@ -6047,8 +6427,11 @@
       "VPN",
       "Operational",
       "Remediation",
-      "Accepting",
-      "Service"
+      "Accepting"
+    ],
+    "stem_clues": [
+      "exploited perimeter VPN",
+      "trade-off between rapid"
     ]
   },
   {
@@ -6094,10 +6477,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "TLS 1.3",
       "RFC",
-      "Remediation",
-      "Compliance"
+      "Remediation"
+    ],
+    "stem_clues": [
+      "payment API gateway",
+      "IETF RFC 8996"
     ]
   },
   {
@@ -6145,6 +6530,10 @@
     "key_terms": [
       "HTTPS",
       "HTTP"
+    ],
+    "stem_clues": [
+      "Firewall egress policies block direct HTTP",
+      "58-character hex subdomains"
     ]
   },
   {
@@ -6190,9 +6579,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application",
       "Endpoint",
       "User"
+    ],
+    "stem_clues": [
+      "endpoint concatenating raw",
+      "allowing an attacker's input"
     ]
   },
   {
@@ -6332,8 +6724,11 @@
     "logit": null,
     "key_terms": [
       "Evasion",
-      "Reviews",
       "Scoring"
+    ],
+    "stem_clues": [
+      "production fraud-scoring models",
+      "AI 100-2 E2025"
     ]
   },
   {
@@ -6473,6 +6868,10 @@
     "logit": null,
     "key_terms": [
       "Training"
+    ],
+    "stem_clues": [
+      "involves corrupting training",
+      "adversarial AI lifecycle"
     ]
   },
   {
@@ -6613,8 +7012,11 @@
     "logit": null,
     "key_terms": [
       "NIST SP 800-53",
-      "Hardware",
       "Device"
+    ],
+    "stem_clues": [
+      "lost manufacturer patch",
+      "SP 800-53 SA-22"
     ]
   },
   {
@@ -6756,6 +7158,10 @@
       "SOC",
       "MITRE ATT&CK",
       "Third-party"
+    ],
+    "stem_clues": [
+      "third-party relationship under MITRE ATT&CK T1199",
+      "correlation dashboard"
     ]
   },
   {
@@ -6896,8 +7302,11 @@
     "logit": null,
     "key_terms": [
       "WAF",
-      "CWE",
-      "Application"
+      "CWE"
+    ],
+    "stem_clues": [
+      "CWE-22 path traversal",
+      "WAF telemetry dashboard"
     ]
   },
   {
@@ -7041,6 +7450,10 @@
       "Authentication",
       "MITRE ATT&CK",
       "Detection"
+    ],
+    "stem_clues": [
+      "authentication anomaly windows",
+      "password spraying under MITRE ATT&CK T1110.003"
     ]
   },
   {
@@ -7184,6 +7597,10 @@
       "Detection",
       "Network",
       "Device"
+    ],
+    "stem_clues": [
+      "creating a wired-network backdoor",
+      "NIST SP 800-153"
     ]
   },
   {
@@ -7326,6 +7743,10 @@
       "EDR",
       "MITRE ATT&CK",
       "Endpoint"
+    ],
+    "stem_clues": [
+      "endpoint forensics specialist",
+      "disk files under MITRE ATT&CK T1027.011"
     ]
   },
   {
@@ -7467,6 +7888,10 @@
       "CWE",
       "Microservices",
       "Structured"
+    ],
+    "stem_clues": [
+      "API microservices ingesting",
+      "CWE-611 XML External Entity"
     ]
   },
   {
@@ -7608,6 +8033,10 @@
       "SOC",
       "Whaling",
       "Active"
+    ],
+    "stem_clues": [
+      "NIST SP 800-83",
+      "criteria for whaling"
     ]
   },
   {
@@ -7685,11 +8114,13 @@
     "logit": null,
     "key_terms": [
       "SOC",
-      "Reviews",
       "Domain",
       "Length",
       "Audit",
       "User"
+    ],
+    "stem_clues": [
+      "credential-attack investigation"
     ]
   },
   {
@@ -7766,9 +8197,12 @@
     "key_terms": [
       "Operational",
       "Endpoint",
-      "Reviews",
       "OS",
       "Mandatory"
+    ],
+    "stem_clues": [
+      "threat hunter",
+      "below after an endpoint"
     ]
   },
   {
@@ -7850,6 +8284,10 @@
     "logit": null,
     "key_terms": [
       "Active"
+    ],
+    "stem_clues": [
+      "triage dashboard exhibit",
+      "active healthcare breach"
     ]
   }
 ]

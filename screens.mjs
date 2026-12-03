@@ -5,15 +5,14 @@
  */
 
 import { state, setState } from './app-state.mjs';
-import { loadAllBankShards, loadBankShard } from './data-load.mjs';
-import { getSettings, saveSettings, applyTheme } from './settings.mjs';
-import { recordStat, loadStats, saveSession, clearSession, saveLastResult, loadLastResult, exportAllState, importAllState, isCardSaved, toggleSavedCard } from './storage.mjs';
+import { loadAllBankShards, loadBankShard, loadScholarShard } from './data-load.mjs';
+import { getSettings, saveSettings, applyPinQuestion } from './settings.mjs';
+import { recordStat, loadStats, saveSession, clearSession, saveLastResult, loadLastResult, isCardSaved, toggleSavedCard } from './storage.mjs';
 import { toggleFlag, isFlagged, getFlaggedIds, getFlagDetail, saveFlagDetail, clearFlagDetail } from './flags.mjs';
 import { navigate, positionStudyQuestion } from './nav.mjs';
-import { downloadDiagnostics } from './diagnostics.mjs';
 import { computeReadiness, MIN_ATTEMPTS } from './readiness.mjs';
 import { scoreTone, shine, objectiveBreakdown } from './analytics.mjs';
-import { computeHint, buildQuizPool } from './engine.mjs';
+import { computeHint, buildQuizPool, extractStemClues } from './engine.mjs';
 import { presentItem, parseItemReferences } from './presentation.mjs';
 import {
   getCurrentQuizItem,
@@ -27,6 +26,12 @@ import {
   queueRetry,
   pendingRetries,
   poolItems,
+  getAssistedSchedule,
+  getStudyMode,
+  getAssistedState,
+  setSessionStudyMode,
+  recordAssistedWrongPick,
+  tickAssistedAttempt,
 } from './session.mjs';
 import { installStudyKeys } from './study-ui.mjs';
 import { renderPbq } from './pbq.mjs';
@@ -36,6 +41,8 @@ import { createTelemetrySession } from './telemetry.mjs';
 import { el, arrowButton, ARROW_BACK, ARROW_NEXT, confirmDialog } from './setup-ui.mjs';
 import { loadHistory, recordRunHistory, buildHistoryTrendWidget } from './history.mjs';
 import { buildExamCountdownWidget, buildObjectiveChecklistWidget } from './checklist.mjs';
+import { loadAllScholarGuides } from './scholar-data.mjs';
+import { findScholarGuideForItem } from './screens-review.mjs';
 
 // Hub figure tone for each scoreTone class (the tones the block-figures row understands).
 const ACCURACY_TONES = { 'score-gold': 'gold', 'correct-label': 'good', 'incorrect-label': 'bad', muted: '' };
@@ -43,13 +50,19 @@ const ACCURACY_TONES = { 'score-gold': 'gold', 'correct-label': 'good', 'incorre
 const NAMED_DOMAINS = 3;
 
 let activeKeyCleanup = null;
+let activeAssistedTimer = null;
 let activeQuizTelemetry = null;
+let cachedScholarGuides = null;
 
-// Clean up any registered study keyboard listeners.
+// Clean up any registered study keyboard listeners and active Assisted timer.
 function clearStudyKeys() {
   if (typeof activeKeyCleanup === 'function') {
     activeKeyCleanup();
     activeKeyCleanup = null;
+  }
+  if (activeAssistedTimer !== null) {
+    clearInterval(activeAssistedTimer);
+    activeAssistedTimer = null;
   }
 }
 
@@ -180,7 +193,9 @@ async function launchQuickQuiz({ domains = ['1', '2', '3', '4', '5'], objectives
       showSaveToast('No matching questions found');
       return;
     }
-    const session = createQuizSession(pool, config);
+    const priorSeenIds = Object.keys(loadStats());
+    const session = createQuizSession(pool, { ...config, studyMode: getSettings().studyMode });
+    session.priorSeenIds = priorSeenIds;
     saveSession(session);
     setState({ session });
     navigate('quiz');
@@ -278,10 +293,7 @@ export function renderHomeScreen(container) {
   facts.appendChild(mine);
   summaryPanel.appendChild(facts);
 
-  if (readiness.coverage?.readyBlockers?.length) {
-    const covLine = el('p', 'readiness-coverage muted', readiness.coverage.readyBlockers[0]);
-    facts.appendChild(covLine);
-  }
+  appendReadinessBlockers(facts, readiness.coverage?.readyBlockers);
 
   const nextLine = el('p', 'readiness-next');
   nextLine.appendChild(el('span', 'label', readiness.fallback ? 'Lowest' : 'Weak or new'));
@@ -332,12 +344,13 @@ export function renderHomeScreen(container) {
   domHead.appendChild(el('span', 'num', 'SY0-801 Blueprint'));
   domHead.appendChild(el('h2', 'sofos-h2', 'Domain Readiness Breakdown'));
   domBox.appendChild(domHead);
-  domBox.appendChild(el('p', 'label', 'All sessions on this device · tag = exam weight'));
+  domBox.appendChild(el('p', 'label', 'All sessions on this device · tag = exam weight · bar = coverage-weighted readiness'));
 
-  // One bar row per domain, as the reference unitBarsHtml: name, weight tag, accuracy bar, toned score, screen-reader line.
+  // One bar row per domain: name, exam-weight tag, honest coverage-weighted readiness bar, score, and SR breakdown.
   const bars = el('div', 'bars');
   for (const d of readiness.domains) {
-    const ratio = d.attempts > 0 ? d.scoreBp / 10000 : null;
+    const pct = d.attempts > 0 ? (Number.isFinite(d.readinessPct) ? d.readinessPct : d.accuracyPct) : null;
+    const ratio = pct === null ? null : pct / 100;
     const row = el('div', 'barrow');
     row.dataset.domain = d.id;
     const nameWrap = el('span', 'bar-name');
@@ -349,16 +362,20 @@ export function renderHomeScreen(container) {
     const track = el('span', 'b');
     track.setAttribute('aria-hidden', 'true');
     const fill = document.createElement('i');
-    fill.style.width = `${ratio === null ? 0 : Math.min(100, Math.max(0, ratio * 100)).toFixed(1)}%`;
+    fill.style.width = `${pct === null ? 0 : Math.min(100, Math.max(0, pct)).toFixed(1)}%`;
     track.appendChild(fill);
-    const score = el('span', `mono ${d.attempts >= MIN_ATTEMPTS ? scoreTone(ratio) : 'muted'}`);
-    score.setAttribute('aria-hidden', 'true');
-    if (ratio === null) score.textContent = '—';
-    else score.innerHTML = shine(`${d.accuracyPct}%`);
-    const sr = el('span', 'sr-only', `${Math.round(d.weight * 100)}% of the exam. ${ratio === null
-      ? 'Not attempted.'
-      : `${d.accuracyPct}% accuracy over ${d.attempts} ${d.attempts === 1 ? 'answer' : 'answers'}; ${d.uniqueSeen} of ${d.totalItems} questions seen.`}`);
-    row.append(nameWrap, tagWrap, track, score, sr);
+    const scoreWrap = el('span', 'bar-score-wrap');
+    scoreWrap.setAttribute('aria-hidden', 'true');
+    const score = el('span', `mono ${d.attempts >= MIN_ATTEMPTS && d.isCovered ? scoreTone(ratio) : 'muted'}`);
+    if (pct === null) score.textContent = '—';
+    else score.innerHTML = shine(`${pct}%`);
+    const targetN = d.coverageTarget || d.totalItems;
+    const seenCap = el('span', 'bar-seen', `${d.uniqueSeen}/${targetN}`);
+    scoreWrap.append(score, seenCap);
+    const sr = el('span', 'sr-only', `${Math.round(d.weight * 100)}% of the exam. ${pct === null
+      ? `Not attempted (0 of ${targetN} coverage questions).`
+      : `${pct}% readiness (${d.accuracyPct}% accuracy across ${d.uniqueSeen} of ${targetN} coverage questions).`}`);
+    row.append(nameWrap, tagWrap, track, scoreWrap, sr);
     bars.appendChild(row);
   }
   domBox.appendChild(bars);
@@ -387,7 +404,7 @@ export function renderHomeScreen(container) {
 /**
  * Render the Mode selection screen matching ICF Companion's Mode Hub:
  * 3 clickable study tiles (Quiz, Flashcards, Glossary), then "Or"-separated
- * Scholar, Exam and Adaptive Exam entry cards.
+ * Scholar Guides, Cheat Sheets, Exam, and Adaptive Exam entry cards.
  * @param {HTMLElement} container Root screen container.
  */
 export function renderModeScreen(container) {
@@ -403,7 +420,7 @@ export function renderModeScreen(container) {
   const tiles = [
     { id: 'quiz-setup', key: 'quiz', title: 'Quiz', tone: 'blue', desc: 'Answer, score and retry.' },
     { id: 'cards', key: 'cards', title: 'Flashcards', tone: 'blue', desc: 'Terms and their definitions.' },
-    { id: 'glossary', key: 'glossary', title: 'Glossary', tone: 'scholar', desc: 'Terms and their sources.' },
+    { id: 'glossary', key: 'glossary', title: 'Glossary', tone: 'scholar', desc: 'Terms, acronyms, and plain-English definitions.' },
   ];
   const grid = el('div', 'type-grid');
   grid.setAttribute('role', 'group');
@@ -421,8 +438,8 @@ export function renderModeScreen(container) {
   sec.appendChild(grid);
 
   const entries = [
-    { id: 'scholar', title: 'Scholar', tone: 'scholar', desc: 'Go deeper with interactive lessons.', cta: 'Open Scholar' },
-    { id: 'cheatsheets', title: 'Cheat Sheets', tone: 'scholar', desc: 'Ports, crypto, controls, access models, formulas and CLI.', cta: 'Open Cheat Sheets' },
+    { id: 'scholar', title: 'Scholar Guides', tone: 'scholar', desc: 'Go in-depth on core concepts.', cta: 'Open Scholar Guides' },
+    { id: 'cheatsheets', title: 'Cheat Sheets', tone: 'scholar', desc: 'Memorize the small stuff.', cta: 'Open Cheat Sheets' },
     { id: 'exam-setup', title: 'Exam', tone: 'violet', desc: 'Prove your mastery of the material.', cta: 'Take Exam' },
     { id: 'adaptive-setup', title: 'Adaptive Exam', tone: 'gold', desc: 'For the ultimate challenge.', cta: 'Take Adaptive Exam' },
   ];
@@ -485,22 +502,66 @@ function showSaveToast(message) {
   toastTimer = setTimeout(() => { toast.hidden = true; }, 2200);
 }
 
-// Convert a quiz item into a Saved Cards flashcard { id, front, back, domain, objective }.
-function itemToSavedCard(item) {
-  const keySet = new Set(Array.isArray(item.key) ? item.key.map(String) : [String(item.key || '')]);
+// Build a compact exhibit excerpt (up to 400 chars) to embed on Saved Card fronts.
+function formatSavedExhibitSnippet(exhibit) {
+  if (!exhibit || typeof exhibit !== 'object') return '';
+  const raw = String(exhibit.text || exhibit.alt || exhibit.scene?.title || '').trim();
+  if (!raw) return '';
+  const trimmed = raw.length > 400 ? `${raw.slice(0, 400).trimEnd()}…` : raw;
+  const kindLabel = String(exhibit.kind || 'exhibit').toUpperCase();
+  return `[${kindLabel}]\n${trimmed}`;
+}
+
+// Build a clean human-readable answer summary for match, place, or order PBQ Saved Cards.
+function formatSavedPbqBack(item) {
+  const rationales = item.rationales && typeof item.rationales === 'object' ? item.rationales : {};
+  if (item.format === 'order') {
+    const stepMap = new Map((item.steps || []).map((s) => [String(s.id), s.text || String(s.id)]));
+    const keyArr = Array.isArray(item.key) ? item.key : [];
+    return keyArr.map((id, i) => {
+      const txt = stepMap.get(String(id)) || String(id);
+      const rat = rationales[id] ? ` — ${rationales[id]}` : '';
+      return `${i + 1}. ${txt}${rat}`;
+    }).join('\n');
+  }
+  const leftList = item.format === 'match' ? (item.left || []) : (item.slots || []);
+  const rightList = item.format === 'match' ? (item.right || []) : (item.tokens || []);
+  const rightMap = new Map(rightList.map((r) => [String(r.id), r.text || String(r.id)]));
+  const keyObj = item.key && typeof item.key === 'object' ? item.key : {};
+  return leftList.map((t) => {
+    const ansId = keyObj[t.id];
+    const ansTxt = ansId ? (rightMap.get(String(ansId)) || String(ansId)) : '';
+    const rat = rationales[t.id] ? ` — ${rationales[t.id]}` : '';
+    return `${t.text} → ${ansTxt}${rat}`;
+  }).join('\n');
+}
+
+// Convert a quiz item (MC, PBQ, or exhibit) into a Saved Cards flashcard.
+export function itemToSavedCard(item) {
+  const isPbq = item.format === 'order' || item.format === 'match' || item.format === 'place';
+  const snippet = formatSavedExhibitSnippet(item.exhibit);
+  const front = snippet ? `${String(item.stem || '').trim()}\n\n${snippet}` : String(item.stem || '').trim();
   let back = '';
-  if (Array.isArray(item.answers) && item.answers.length) {
+  if (isPbq) {
+    back = formatSavedPbqBack(item);
+  } else if (Array.isArray(item.answers) && item.answers.length) {
+    const keySet = new Set(Array.isArray(item.key) ? item.key.map(String) : [String(item.key || '')]);
     const rights = item.answers.filter((a) => keySet.has(String(a.id)));
     back = rights.map((a) => (a.rationale ? `${a.text} — ${a.rationale}` : a.text)).join('\n\n');
   } else if (item.rationales && typeof item.rationales === 'object') {
     back = Object.values(item.rationales).join(' ');
   }
+  const scholarGuide = item.scholar_id
+    ? { id: item.scholar_id }
+    : (cachedScholarGuides ? findScholarGuideForItem(item, cachedScholarGuides) : null);
   return {
     id: item.id,
-    front: item.stem,
+    front,
     back: back || `Review objective ${item.objective || 'SY0-801'}.`,
     domain: item.domain,
     objective: item.objective || null,
+    exhibitKind: item.exhibit?.kind || null,
+    scholarId: scholarGuide?.id || null,
   };
 }
 
@@ -633,10 +694,17 @@ function appendHighlightedStem(stemEl, text, terms) {
   return matched;
 }
 
-// Return human-readable key terms for a question (filtering internal point IDs like T1.1-001.def).
+// Return Glossary key terms for post-answer dropdown links (never raw internal IDs).
 function getVisibleKeyTerms(item) {
-  const raw = computeHint(item, 1).terms || [];
+  const raw = Array.isArray(item?.key_terms) ? item.key_terms : [];
   return raw.filter((t) => typeof t === 'string' && t.trim().length >= 2 && !/^(T\d+\.\d+|Objective\s)/i.test(t.trim()));
+}
+
+// Return curated verbatim in-stem deciding clues for green Hint / Assisted highlighting.
+function getStemClues(item) {
+  const clues = extractStemClues(item);
+  if (clues.length) return clues;
+  return getVisibleKeyTerms(item);
 }
 
 // Build one collapsible dropdown (Key terms or Source) inside `.source-row`.
@@ -703,7 +771,7 @@ export function buildAnswerToolsRow(item, onUpdated) {
       const li = document.createElement('li');
       const link = el('button', 'term-link', term);
       link.type = 'button';
-      link.addEventListener('click', () => navigate('glossary', { query: term, returnTo: 'quiz' }));
+      link.addEventListener('click', () => navigate('glossary', { query: term, returnTo: state.screen || 'quiz' }));
       li.appendChild(link);
       ul.appendChild(li);
     });
@@ -739,12 +807,194 @@ function resolveQuizHardnessItem(item, index) {
   return { ...item, hardness: sample };
 }
 
-// True when the active quiz session is a standalone "Retry missed only" practice run.
+// True when the active quiz session is a standalone missed-retry or onlyMissed practice run.
 function isMissedRetrySession(session) {
-  return Boolean(session?.config?.source === 'missed' || session?.config?.isMissedRetryRun);
+  return Boolean(
+    session?.config?.source === 'missed'
+    || session?.config?.isMissedRetryRun
+    || session?.config?.onlyMissed
+  );
 }
 
-// Build the quiz pool progress ledger bar (Pool, Cleared, Retries + square cells).
+// Resolve visible .sofos-hint-box text for Study Quiz (keeping Step 1 clues visible across Steps 2-3).
+function resolveQuizHintBoxText(hint, stemMatched, visibleClues, isPbq) {
+  if (!hint || hint.step >= 4) return null;
+  if (hint.kind === 'focus') return hint.text || null;
+  if (isPbq) {
+    if (hint.step === 1) return !stemMatched && visibleClues.length ? `Key clues: ${visibleClues.join(', ')}` : null;
+    return hint.text || null;
+  }
+  if (!stemMatched && hint.step >= 1 && visibleClues.length) {
+    return `Key clues: ${visibleClues.join(', ')}`;
+  }
+  return null;
+}
+
+// Advance Study Quiz progressive hint while guaranteeing Step 1 never renders empty/invisible.
+export function applyNextQuizHint(session, item, key) {
+  const prev = Number(session.hints[key]?.step) || 0;
+  if (prev >= 3) return false;
+  const isPbq = item.format === 'order' || item.format === 'match' || item.format === 'place';
+  if (prev === 0) {
+    const visibleClues = getStemClues(item);
+    if (!visibleClues.length) {
+      const h2 = computeHint(item, 2);
+      const hasStep2Effect = isPbq
+        ? Boolean(h2.revealedParts && Object.keys(h2.revealedParts).length > 0)
+        : Boolean(Array.isArray(h2.eliminatedIds) && h2.eliminatedIds.length > 0);
+      if (hasStep2Effect) {
+        session.hints[key] = h2;
+        if (Array.isArray(session.responses?.[key]) && Array.isArray(h2.eliminatedIds) && h2.eliminatedIds.length) {
+          const elim = new Set(h2.eliminatedIds.map(String));
+          session.responses[key] = session.responses[key].filter((id) => !elim.has(String(id)));
+        }
+        return true;
+      }
+      session.hints[key] = {
+        step: 1,
+        kind: 'focus',
+        label: 'Objective focus',
+        terms: [],
+        text: `Focus on SY0-801 objective ${item.objective || 'concepts'} in the stem.`,
+        eliminatedIds: [],
+        revealedParts: null,
+        revealed: null,
+      };
+      return true;
+    }
+  }
+  advanceQuizHint(session, item);
+  return true;
+}
+
+// Append all open readiness blocker lines as a compact list on the Hub summary card.
+function appendReadinessBlockers(facts, blockers) {
+  if (!Array.isArray(blockers) || !blockers.length) return;
+  const ul = el('ul', 'readiness-coverage readiness-blockers muted');
+  for (const blocker of blockers) ul.appendChild(el('li', '', blocker));
+  facts.appendChild(ul);
+}
+
+// Derive per-part pass/fail booleans from a scoring result for elegant partial-credit pips.
+function collectPartFlags(item, result) {
+  const pr = result?.partResults;
+  if (pr && typeof pr === 'object' && Object.keys(pr).length > 0) {
+    return Object.values(pr).map((v) => (typeof v === 'boolean' ? v : Boolean(v?.correct)));
+  }
+  const total = item?.format === 'choose-n'
+    ? (Number(item?.n) || (Array.isArray(item?.key) ? item.key.length : 2))
+    : (item?.format === 'order'
+      ? (item?.key?.length || 4)
+      : Object.keys(item?.key || {}).length || 3);
+  const hits = Math.round(((Number(result?.scoreBp) || 0) / 10000) * total);
+  return Array.from({ length: total }, (_, idx) => idx < hits);
+}
+
+/**
+ * Build a warm-amber partial-credit feedback banner with per-part ✓/✕ pips (reused in Quiz, Review, Scholar).
+ * @param {object} item Public question item.
+ * @param {object} result Scoring result object with scoreBp and partResults.
+ * @param {string} [suffix] Optional trailing note (e.g. 'on the first try').
+ * @returns {HTMLElement} Styled partial-credit banner element.
+ */
+export function buildPartialCreditBanner(item, result, suffix = '') {
+  const pct = Math.round((Number(result?.scoreBp) || 0) / 100);
+  const flags = collectPartFlags(item, result);
+  const hits = flags.filter(Boolean).length;
+  const total = flags.length;
+
+  const box = el('div', 'sofos-feedback is-partial');
+  box.dataset.tone = 'gold';
+  const head = el('div', 'partial-head');
+  const title = el('strong', 'partial-title', `Partial credit · ${pct}%`);
+  const ratio = el('span', 'partial-ratio', `${hits} of ${total} correct${suffix ? ` · ${suffix}` : ''}`);
+  head.append(title, ratio);
+
+  const pips = el('div', 'partial-pips');
+  pips.setAttribute('aria-hidden', 'true');
+  for (const ok of flags) {
+    pips.appendChild(el('span', ok ? 'partial-pip is-hit' : 'partial-pip is-miss', ok ? '✓' : '✕'));
+  }
+  box.append(head, pips);
+  return box;
+}
+
+// Append post-answer feedback banner, answer tools row, and Scholar link to a Study Quiz card.
+function appendQuizResultSection(card, item, result, isPbq, isMulti, rerender) {
+  const isRevealed = Boolean(result.revealed);
+  if (result.partial && !isRevealed) {
+    card.appendChild(buildPartialCreditBanner(item, result));
+  } else {
+    const label = isRevealed
+      ? 'Answer revealed — counts as missed for mastery.'
+      : (result.solvedAfterMiss
+        ? 'Correct — retry queued from earlier miss.'
+        : (result.correct ? 'Correct!' : 'Incorrect.'));
+    const fbClass = isRevealed
+      ? 'sofos-feedback is-revealed'
+      : (result.correct ? 'sofos-feedback is-correct' : (result.solvedAfterMiss ? 'sofos-feedback is-revealed' : 'sofos-feedback is-wrong'));
+    if (isPbq || isMulti || isRevealed || result.solvedAfterMiss) {
+      card.appendChild(el('div', fbClass, label));
+    } else {
+      const sr = el('p', 'sr-only sofos-feedback', label);
+      sr.setAttribute('role', 'status');
+      card.appendChild(sr);
+    }
+  }
+  card.appendChild(buildAnswerToolsRow(item, rerender));
+  mountQuizScholarLink(card, item);
+}
+
+// Append a Study in Scholar deep-link button beneath an answered Study Quiz card without layout shift.
+function mountQuizScholarLink(card, item) {
+  const slot = el('div', 'study-scholar-row');
+  // Mount the Scholar link button once Scholar guides are available.
+  const renderBtn = (guides) => {
+    if (!Array.isArray(guides) || !guides.length || slot.childElementCount > 0) return;
+    const guide = findScholarGuideForItem(item, guides);
+    if (!guide) return;
+    const btn = el('button', 'small sofos-btn study-scholar-btn', 'Study this in Scholar');
+    btn.type = 'button';
+    btn.dataset.tone = 'scholar';
+    btn.addEventListener('click', () => navigate('scholar', { guideId: guide.id, returnTo: 'quiz' }));
+    slot.appendChild(btn);
+  };
+  if (cachedScholarGuides) {
+    renderBtn(cachedScholarGuides);
+  } else {
+    loadAllScholarGuides(loadScholarShard)
+      .then((guides) => {
+        if (Array.isArray(guides) && guides.length) cachedScholarGuides = guides;
+        if (slot.isConnected) renderBtn(cachedScholarGuides);
+      })
+      .catch(() => {});
+  }
+  card.appendChild(slot);
+}
+
+// Initialize or rehydrate the active Study Quiz telemetry collector with priorSeenIds and bankVersion.
+function ensureQuizTelemetry(session, missedOnlyRun) {
+  if (missedOnlyRun) {
+    activeQuizTelemetry = null;
+    return null;
+  }
+  if (!Array.isArray(session.priorSeenIds)) {
+    session.priorSeenIds = Object.keys(loadStats());
+  }
+  if (!activeQuizTelemetry || activeQuizTelemetry.sessionId !== session.id) {
+    activeQuizTelemetry = createTelemetrySession('quiz', {
+      initialEvents: Array.isArray(session.telemetryEvents) ? session.telemetryEvents : [],
+      priorSeenIds: session.priorSeenIds,
+      bankVersion: state.manifest?.bankVersion,
+      disabled: false,
+      isOptedIn: () => getSettings().telemetryOptIn !== false,
+    });
+    activeQuizTelemetry.sessionId = session.id;
+  }
+  return activeQuizTelemetry;
+}
+
+// Build the quiz pool progress ledger bar (Pool, Cleared, Retries + Solid Red / Retry dot cells).
 function buildQuizLedger(session) {
   const panel = el('section', 'panel ledger');
   panel.setAttribute('aria-label', 'Pool progress');
@@ -770,9 +1020,12 @@ function buildQuizLedger(session) {
   cells.setAttribute('aria-hidden', 'true');
   pool.forEach((it) => {
     const res = session.results?.[it.id];
+    const hasPendingRetry = queued.has(it.id);
+    const attMiss = Boolean(session.assistedState?.[it.id]?.firstMissRecorded);
     const cls = ['cell'];
-    if (queued.has(it.id)) cls.push('retry');
-    else if (res) cls.push(res.correct ? 'ok' : 'miss');
+    if (res) cls.push(res.correct ? 'ok' : 'miss');
+    else if (hasPendingRetry || attMiss) cls.push('miss');
+    if (hasPendingRetry) cls.push('retry');
     if (current && it.id === current.id) cls.push('now');
     cells.appendChild(el('span', cls.join(' ')));
   });
@@ -780,30 +1033,116 @@ function buildQuizLedger(session) {
 
   const legend = el('div', 'legend');
   legend.setAttribute('aria-hidden', 'true');
-  legend.innerHTML = '<span><i class="ok"></i>Correct</span><span><i class="miss"></i>Missed</span><span><i class="retry"></i>Retry queued</span><span><i class="now"></i>Now</span>';
+  legend.innerHTML = '<span><i class="ok"></i>Correct</span><span><i class="miss"></i>Missed</span><span><i class="miss retry"></i>Retry queued</span><span><i class="now"></i>Now</span>';
   panel.appendChild(legend);
   return panel;
 }
 
+// Format milliseconds as M:SS for the Assisted mode progress clock.
+function formatAssistedClock(ms) {
+  const sec = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+// Build the ICF Assisted-mode progress track with live clock, fill bar, tick marks, and stage labels.
+function buildAssistedTrack(item, att, answered) {
+  const { marks, totalMs } = getAssistedSchedule(item);
+  const ms = Number(att?.assistedMs) || 0;
+  const fillPct = Math.min(100, (ms / totalMs) * 100);
+  const wrap = el('div', 'track');
+  wrap.id = 'track';
+
+  const clock = el('span', 'mono clock', formatAssistedClock(ms));
+  clock.id = 'clock';
+  clock.setAttribute('aria-hidden', 'true');
+
+  const body = el('div', 'track-body');
+  const bar = el('div', 'track-bar');
+  const fill = el('div', 'track-fill');
+  fill.id = 'track-fill';
+  fill.style.width = `${fillPct.toFixed(1)}%`;
+  bar.appendChild(fill);
+
+  const marksRow = el('div', 'marks');
+  marksRow.setAttribute('aria-hidden', 'true');
+  for (const [at, kind, text] of marks) {
+    const pct = (at / totalMs) * 100;
+    const tick = document.createElement('i');
+    tick.className = 'tick';
+    tick.style.left = `${pct}%`;
+    bar.appendChild(tick);
+
+    const mk = el('span', `${kind}${ms >= at ? ' hit' : ''}`, text);
+    mk.dataset.at = String(at);
+    mk.style.left = `${pct}%`;
+    marksRow.appendChild(mk);
+  }
+  body.append(bar, marksRow);
+  wrap.append(clock, body);
+  if (!answered) {
+    const sr = el('span', 'sr-only', 'Assisted mode timer running');
+    sr.id = 'assisted-sr';
+    wrap.appendChild(sr);
+  }
+  return wrap;
+}
+
+// Start the 200ms active Assisted-mode ticker, updating clock/bar smoothly and re-rendering only on stage changes.
+function startAssistedTicker(session, item, sec, onReveal, rerender) {
+  if (typeof window === 'undefined') return;
+  const key = attemptKey(item);
+  if (session.results?.[key] || getStudyMode(session, item) !== 'Assisted') return;
+  const { marks, totalMs } = getAssistedSchedule(item);
+  let lastTickAt = Date.now();
+  activeAssistedTimer = setInterval(() => {
+    const now = Date.now();
+    const dt = Math.min(1000, Math.max(0, now - lastTickAt));
+    lastTickAt = now;
+    if (document.hidden || document.querySelector('dialog[open]') || session.results?.[key]) return;
+    const step = tickAssistedAttempt(session, item, dt);
+    const fillEl = sec.querySelector('#track-fill');
+    const clockEl = sec.querySelector('#clock');
+    if (fillEl) fillEl.style.width = `${Math.min(100, (step.assistedMs / totalMs) * 100).toFixed(1)}%`;
+    if (clockEl) clockEl.textContent = formatAssistedClock(step.assistedMs);
+    sec.querySelectorAll('.marks span').forEach((mk, idx) => {
+      mk.classList.toggle('hit', step.assistedMs >= marks[idx][0]);
+    });
+    if (step.revealed) {
+      clearStudyKeys();
+      onReveal();
+    } else if (step.changedStage) {
+      saveSession(session);
+      rerender();
+    }
+  }, 200);
+}
+
 // Render MC options for Study Quiz with fixed equal-height tiles, ICF SVG ✓/✕ markers, and full-width rationales.
-export function renderQuizMc(host, item, pres, hint, result, selectedSet, onPick) {
+export function renderQuizMc(host, item, pres, hint, result, selectedSet, onPick, wrongIds = []) {
   const isMulti = item.format === 'choose-n';
   const eliminated = new Set(hint?.eliminatedIds || []);
+  const wrongSet = new Set(Array.isArray(wrongIds) ? wrongIds.map(String) : []);
   const keySet = new Set(Array.isArray(item.key) ? item.key.map(String) : [String(item.key || '')]);
   const list = el('div', 'answers sofos-options');
 
   pres.answers.forEach((ans, idx) => {
     const letterChar = String.fromCharCode(65 + idx);
+    const isPriorWrong = wrongSet.has(String(ans.id));
+    const isElim = eliminated.has(ans.id);
+    const isSelected = selectedSet.has(ans.id) && !isElim && !isPriorWrong;
     const btn = el('button', 'item sofos-option-btn');
     btn.type = 'button';
-    btn.disabled = Boolean(result) || eliminated.has(ans.id);
-    btn.classList.toggle('eliminated', eliminated.has(ans.id));
-    btn.classList.toggle('selected', selectedSet.has(ans.id) && !result);
-    btn.classList.toggle('picked', selectedSet.has(ans.id) && !result);
-    btn.setAttribute('aria-pressed', String(selectedSet.has(ans.id)));
+    btn.dataset.canonicalId = ans.id;
+    btn.disabled = Boolean(result) || isElim || isPriorWrong;
+    btn.classList.toggle('eliminated', isElim && !isPriorWrong);
+    btn.classList.toggle('selected', isSelected && !result);
+    btn.classList.toggle('picked', isSelected && !result);
+    btn.setAttribute('aria-pressed', String(isSelected));
     const isRight = Boolean(result) && keySet.has(ans.id);
-    const isWrongPick = Boolean(result) && selectedSet.has(ans.id) && !isRight;
-    if (result) {
+    const isWrongPick = isPriorWrong || (Boolean(result) && isSelected && !isRight);
+    if (result || isPriorWrong) {
       btn.classList.toggle('is-correct', isRight);
       btn.classList.toggle('correct', isRight);
       btn.classList.toggle('is-wrong', isWrongPick);
@@ -816,8 +1155,9 @@ export function renderQuizMc(host, item, pres, hint, result, selectedSet, onPick
     else letterEl.textContent = letterChar;
     btn.appendChild(letterEl);
     btn.appendChild(el('span', 'answer-text sofos-opt-text', ans.text));
-    const back = el('span', result ? 'back sofos-rationale' : 'back pending sofos-rationale', ans.rationale || '\u00A0');
-    if (!result) back.setAttribute('aria-hidden', 'true');
+    const showBack = Boolean(result || isPriorWrong);
+    const back = el('span', showBack ? 'back sofos-rationale' : 'back pending sofos-rationale', ans.rationale || '\u00A0');
+    if (!showBack) back.setAttribute('aria-hidden', 'true');
     btn.appendChild(back);
     btn.addEventListener('click', () => onPick(ans.id, isMulti));
     list.appendChild(btn);
@@ -825,8 +1165,8 @@ export function renderQuizMc(host, item, pres, hint, result, selectedSet, onPick
   host.appendChild(list);
 }
 
-// Render the Quiz bottom navigation row (← Back / Next →, or Submit Answer for multi/PBQ) and tool row (Hint / Show Answer).
-function buildQuizControls(session, item, answered, callbacks) {
+// Render the Quiz bottom navigation row (← Back / Next →, or Submit Answer for multi/PBQ) and tool row.
+function buildQuizControls(session, item, answered, studyMode, callbacks) {
   const frag = document.createDocumentFragment();
   const isSingleMc = item.format !== 'choose-n' && item.format !== 'order' && item.format !== 'match' && item.format !== 'place';
 
@@ -854,32 +1194,28 @@ function buildQuizControls(session, item, answered, callbacks) {
   navRow.appendChild(nextBtn);
 
   const toolRow = el('div', 'tool-row');
-  const hintStep = Number(session.hints[attemptKey(item)]?.step) || 0;
-  const hintLabel = hintStep === 0 ? 'Hint' : `Hint (${Math.min(3, hintStep)}/3)`;
-  const hintBtn = el('button', 'small sofos-btn', hintLabel);
-  hintBtn.type = 'button';
-  hintBtn.disabled = answered || hintStep >= 3;
-  hintBtn.addEventListener('click', callbacks.onHint);
+  if (studyMode === 'Unassisted') {
+    const hintStep = Number(session.hints[attemptKey(item)]?.step) || 0;
+    const hintLabel = hintStep === 0 ? 'Hint' : `Hint (${Math.min(3, hintStep)}/3)`;
+    const hintBtn = el('button', 'small sofos-btn', hintLabel);
+    hintBtn.type = 'button';
+    hintBtn.disabled = answered || hintStep >= 3;
+    hintBtn.addEventListener('click', callbacks.onHint);
+    toolRow.appendChild(hintBtn);
+  }
 
   const revealBtn = el('button', 'small sofos-btn', 'Show Answer');
   revealBtn.type = 'button';
   revealBtn.disabled = answered;
   revealBtn.addEventListener('click', callbacks.onReveal);
-  toolRow.append(hintBtn, revealBtn);
+  toolRow.appendChild(revealBtn);
 
   frag.append(navRow, toolRow);
   return frag;
 }
 
-// Build the Study Quiz question sheet (question-focus header, stem, exhibit, hardness, MC/PBQ body, answer tools).
-function buildQuizCard(session, item, pres, selectedSet, settings, callbacks, rerender) {
-  const key = attemptKey(item);
-  const hint = session.hints[key] || null;
-  const result = session.results[key] || null;
-  const isPbq = item.format === 'order' || item.format === 'match' || item.format === 'place';
-  const isMulti = item.format === 'choose-n';
-
-  const card = el('article', 'panel q-sheet sofos-card sofos-question-card');
+// Build the .question-focus header (number, domain/objective, and optionally highlighted stem).
+function buildQuestionFocusHead(session, item, visibleClues, showClues) {
   const focusHead = el('section', 'question-focus');
   focusHead.setAttribute('aria-label', 'Current question');
   const heading = el('div', 'question-heading');
@@ -887,19 +1223,33 @@ function buildQuizCard(session, item, pres, selectedSet, settings, callbacks, re
   const number = isRetry(item) ? pool.findIndex((it) => it.id === item.id) + 1 : session.index + 1;
   const qnum = el('p', 'qnum', `#${number} `);
   qnum.appendChild(el('small', '', `of ${pool.length}${isRetry(item) ? ' · Retry' : ''}`));
-  const unitLbl = el('span', 'unit-label', `D${item.domain} · ${item.objective || 'SY0-801'}`);
-  heading.append(qnum, unitLbl);
+  heading.append(qnum, el('span', 'unit-label', `D${item.domain} · ${item.objective || 'SY0-801'}`));
   focusHead.appendChild(heading);
 
   const stemEl = el('h2', 'stem sofos-stem');
   stemEl.tabIndex = -1;
-  const visibleTerms = getVisibleKeyTerms(item);
-  const stemMatched = hint?.step >= 1
-    ? appendHighlightedStem(stemEl, item.stem, visibleTerms)
+  const stemMatched = showClues
+    ? appendHighlightedStem(stemEl, item.stem, visibleClues)
     : ((stemEl.textContent = item.stem), false);
   focusHead.appendChild(stemEl);
-  card.appendChild(focusHead);
+  return { focusHead, stemMatched };
+}
 
+// Build the Study Quiz question sheet (question-focus header, Assisted track, stem, exhibit, hardness, body, tools).
+function buildQuizCard(session, item, pres, selectedSet, settings, studyMode, callbacks, rerender) {
+  const key = attemptKey(item);
+  const hint = session.hints[key] || null;
+  const result = session.results[key] || null;
+  const att = getAssistedState(session, item);
+  const isPbq = item.format === 'order' || item.format === 'match' || item.format === 'place';
+  const isMulti = item.format === 'choose-n';
+  const visibleClues = getStemClues(item);
+  const showClues = Boolean(hint?.step >= 1 || (studyMode === 'Assisted' && att.stage >= 1));
+
+  const card = el('article', 'panel q-sheet sofos-card sofos-question-card');
+  const { focusHead, stemMatched } = buildQuestionFocusHead(session, item, visibleClues, showClues);
+  card.appendChild(focusHead);
+  if (studyMode === 'Assisted') card.appendChild(buildAssistedTrack(item, att, Boolean(result)));
   if (item.exhibit) {
     const exWrap = el('div', 'sofos-exhibit-wrap');
     renderExhibit(exWrap, item.exhibit, { mode: 'quiz' });
@@ -913,148 +1263,180 @@ function buildQuizCard(session, item, pres, selectedSet, settings, callbacks, re
     pbqCtrl = renderPbq(body, item, {
       initialResponse: session.responses[key],
       seed: `${session.id}-${item.id}`,
-      onChange: (resp) => {
-        session.responses[key] = resp;
-        saveSession(session);
-      },
+      onChange: (resp) => { session.responses[key] = resp; saveSession(session); },
     });
-    if (hint) { pbqCtrl.applyHint(hint); }
+    if (hint && !result) pbqCtrl.applyHint(hint);
     if (result) { pbqCtrl.setDisabled(true); pbqCtrl.showFeedback(result); }
   } else {
     renderQuizMc(body, item, pres, hint, result, selectedSet, (cid, multi) => {
       if (result) return;
       if (multi) {
-        if (selectedSet.has(cid)) { selectedSet.delete(cid); } else { selectedSet.add(cid); }
+        if (selectedSet.has(cid)) selectedSet.delete(cid); else selectedSet.add(cid);
         session.responses[key] = Array.from(selectedSet);
         rerender();
-      } else {
-        selectedSet.clear();
-        selectedSet.add(cid);
-        session.responses[key] = cid;
-        callbacks.onSubmit(cid);
-      }
-    });
+      } else callbacks.onSinglePick(cid);
+    }, att.wrongIds || []);
   }
 
-  if (hint && (isPbq || (!stemMatched && hint.step === 1 && visibleTerms.length))) {
-    const hintText = isPbq ? hint.text : `Key terms: ${visibleTerms.join(', ')}`;
-    card.appendChild(el('div', 'sofos-hint-box', hintText));
-  }
-  if (result) {
-    const label = result.correct ? 'Correct!' : (result.partial ? `Partial credit: ${Math.round(result.scoreBp / 100)}%` : 'Incorrect.');
-    if (isPbq || isMulti) {
-      card.appendChild(el('div', result.correct ? 'sofos-feedback is-correct' : 'sofos-feedback is-wrong', label));
-    } else {
-      const sr = el('p', 'sr-only sofos-feedback', label);
-      sr.setAttribute('role', 'status');
-      card.appendChild(sr);
-    }
-    card.appendChild(buildAnswerToolsRow(item, rerender));
-  }
+  const hintBoxText = resolveQuizHintBoxText(hint, stemMatched, visibleClues, isPbq);
+  if (hintBoxText) card.appendChild(el('div', 'sofos-hint-box', hintBoxText));
+  if (result) appendQuizResultSection(card, item, result, isPbq, isMulti, rerender);
 
-  const previewOn = isHardnessPreviewEnabled();
   const hardnessPref = settings?.hardnessDisplay || 'after';
-  const effectivePref = previewOn && hardnessPref === 'after' ? 'always' : hardnessPref;
+  const effectivePref = isHardnessPreviewEnabled() && hardnessPref === 'after' ? 'always' : hardnessPref;
   applyHardnessCard(card, resolveQuizHardnessItem(item, session.index), {
-    mode: 'quiz',
-    answered: Boolean(result),
-    preference: effectivePref,
+    mode: 'quiz', answered: Boolean(result), preference: effectivePref,
   });
-
   return { card, pbqCtrl };
 }
 
-// Create quiz submit, prev, next, hint, reveal, and flag handlers for the active question.
+// Record a single first-try stat + anonymous telemetry event onto the active quiz session.
+function recordFirstTryQuizOutcome(session, item, res, { recordFirstTry, assisted, elapsedMs }) {
+  if (!recordFirstTry) return;
+  recordStat(item.id, { scoreBp: res.scoreBp, assisted, mode: 'quiz' });
+  activeQuizTelemetry?.record?.(item, res, { assisted, elapsedMs });
+  if (activeQuizTelemetry) session.telemetryEvents = activeQuizTelemetry.getEvents();
+}
+
+// Finalize a quiz session, flush telemetry (when applicable), save history, and navigate to Results.
+function finalizeQuizToResults(session, missedOnlyRun) {
+  const summary = finishQuizSession(session);
+  if (!missedOnlyRun) activeQuizTelemetry?.flush?.();
+  activeQuizTelemetry = null;
+  clearSession();
+  recordQuizRunHistory(session, summary, missedOnlyRun);
+  saveLastResult({ kind: 'results', summary, isMissedRetryRun: missedOnlyRun, finishedAt: session.finishedAt || Date.now() });
+  setState({ session: { ...session, summary }, lastSummary: summary });
+  navigate('results');
+}
+
+// Handle a single-choice MC tap: Assisted wrong picks show rationale and keep trying; otherwise submit.
+function handleQuizSinglePick(session, item, cid, { selectedSet, recordFirstTry, studyMode, onSubmit, rerender }) {
+  const key = attemptKey(item);
+  if (session.results[key]) return;
+  const expected = Array.isArray(item.key) ? String(item.key[0] || '') : String(item.key || '');
+  if (studyMode === 'Assisted' && String(cid) !== expected) {
+    const { firstMiss } = recordAssistedWrongPick(session, item, cid);
+    if (firstMiss) {
+      const elapsedMs = Math.max(0, Date.now() - (session.itemStartedAt || Date.now()));
+      const assisted = Boolean(session.hints[key]?.step > 0 || getAssistedState(session, item).stage >= 1);
+      recordFirstTryQuizOutcome(session, item, { scoreBp: 0, correct: false, pick: cid, missMask: 0 }, { recordFirstTry, assisted, elapsedMs });
+      queueRetry(session, item);
+    }
+    saveSession(session);
+    rerender();
+    return;
+  }
+  selectedSet.clear();
+  selectedSet.add(cid);
+  session.responses[key] = cid;
+  onSubmit(cid);
+}
+
+// Create quiz submit, single-pick (Assisted/Unassisted), prev, next, hint, reveal, and flag handlers.
 function createQuizHandlers(session, item, getPbqCtrl, selectedSet, rerender) {
   const isPbq = item.format === 'order' || item.format === 'match' || item.format === 'place';
   const key = attemptKey(item);
-  const retryAttempt = isRetry(item);
   const missedOnlyRun = isMissedRetrySession(session);
-  const recordFirstTry = !retryAttempt && !missedOnlyRun;
+  const recordFirstTry = !isRetry(item) && !missedOnlyRun;
+  const studyMode = getStudyMode(session, item);
 
-  // Submit the current answer (or explicit single-tap choice), record first-try stats/telemetry, and queue retries on miss.
+  // Submit the current answer and record first-try stats/telemetry once.
   const onSubmit = (explicitChoice = undefined) => {
     if (session.results[key]) return;
-    if (explicitChoice && typeof explicitChoice === 'object' && 'preventDefault' in explicitChoice) {
-      explicitChoice = undefined;
-    }
-    const pbqCtrl = getPbqCtrl();
-    const resp = explicitChoice !== undefined
-      ? explicitChoice
-      : (isPbq
-        ? pbqCtrl?.getResponse?.()
-        : (item.format === 'choose-n' ? Array.from(selectedSet) : (Array.from(selectedSet)[0] ?? null)));
+    const choice = explicitChoice && typeof explicitChoice === 'object' && 'preventDefault' in explicitChoice
+      ? undefined : explicitChoice;
+    const resp = choice !== undefined
+      ? choice
+      : (isPbq ? getPbqCtrl()?.getResponse?.() : (item.format === 'choose-n' ? Array.from(selectedSet) : (Array.from(selectedSet)[0] ?? null)));
+    const priorMiss = Boolean(getAssistedState(session, item).firstMissRecorded);
     const res = submitQuizAnswer(session, item, resp);
-    if (recordFirstTry) {
-      recordStat(item.id, { scoreBp: res.scoreBp, assisted: res.assisted, mode: 'quiz' });
-      activeQuizTelemetry?.record?.(item, res, { assisted: res.assisted, elapsedMs: res.elapsedMs });
-    }
-    if (!res.correct) {
+    if (!priorMiss) recordFirstTryQuizOutcome(session, item, res, { recordFirstTry, assisted: res.assisted, elapsedMs: res.elapsedMs });
+    if (!res.correct && !priorMiss) queueRetry(session, item);
+    saveSession(session);
+    rerender();
+  };
+  // Handle single-choice MC pick (Assisted wrong picks reveal rationale and keep trying).
+  const onSinglePick = (cid) => handleQuizSinglePick(session, item, cid, { selectedSet, recordFirstTry, studyMode, onSubmit, rerender });
+  // Reveal the correct answer immediately and count the item as assisted/missed.
+  const onReveal = () => {
+    if (session.results[key]) return;
+    const priorMiss = Boolean(getAssistedState(session, item).firstMissRecorded);
+    session.hints[key] = computeHint(item, 4);
+    const res = submitQuizAnswer(session, item, null);
+    res.revealed = true;
+    if (!priorMiss) {
+      recordFirstTryQuizOutcome(session, item, { ...res, scoreBp: 0 }, { recordFirstTry, assisted: true, elapsedMs: res.elapsedMs });
       queueRetry(session, item);
     }
     saveSession(session);
     rerender();
   };
-
-  // Reveal the correct answer immediately (D17 step 4) and mark the item as assisted/missed.
-  const onReveal = () => {
-    if (session.results[key]) return;
-    session.hints[key] = computeHint(item, 4);
-    const res = submitQuizAnswer(session, item, null);
-    res.revealed = true;
-    if (recordFirstTry) {
-      recordStat(item.id, { scoreBp: 0, assisted: true, mode: 'quiz' });
-      activeQuizTelemetry?.record?.(item, res, { assisted: true, elapsedMs: res.elapsedMs });
-    }
-    queueRetry(session, item);
-    saveSession(session);
-    rerender();
-  };
-
   // Move to the previous question in the pool.
-  const onPrev = () => {
-    if (session.index <= 0) return;
-    moveQuizIndex(session, session.index - 1);
-    saveSession(session);
-    rerender();
-  };
-
-  // Advance to the next question or finalize the quiz and flush telemetry (non-missed-retry runs only).
+  const onPrev = () => { if (session.index > 0) { moveQuizIndex(session, session.index - 1); saveSession(session); rerender(); } };
+  // Move to the next question or finalize into Results.
   const onNext = () => {
-    if (session.index >= session.items.length - 1) {
-      const summary = finishQuizSession(session);
-      if (!missedOnlyRun) {
-        activeQuizTelemetry?.flush?.();
-      }
-      activeQuizTelemetry = null;
-      clearSession();
-      recordQuizRunHistory(session, summary, missedOnlyRun);
-      saveLastResult({ kind: 'results', summary, isMissedRetryRun: missedOnlyRun, finishedAt: session.finishedAt || Date.now() });
-      setState({ session: { ...session, summary }, lastSummary: summary });
-      navigate('results');
-      return;
-    }
+    if (session.index >= session.items.length - 1) { finalizeQuizToResults(session, missedOnlyRun); return; }
     moveQuizIndex(session, session.index + 1);
     saveSession(session);
     rerender();
   };
+  // Advance manual progressive hints (Unassisted mode only).
+  const onHint = () => { if (studyMode === 'Unassisted' && applyNextQuizHint(session, item, key)) { saveSession(session); rerender(); } };
+  // Toggle review flag on the current item.
+  const onFlag = () => { toggleFlag(item.id); rerender(); };
+  return { onSubmit, onSinglePick, onReveal, onPrev, onNext, onHint, onFlag };
+}
 
-  // Advance progressive D17 hint step (1..3) and re-render.
-  const onHint = () => {
-    const prev = Number(session.hints[key]?.step) || 0;
-    if (prev >= 3) return;
-    advanceQuizHint(session, item);
+// Build the Study Quiz top bar: [End Session] | [1st Try / Retry] | [Format Tag] + [Assisted/Unassisted Toggle].
+function buildQuizTopBar(session, item, studyMode, missedOnlyRun, rerender) {
+  const isPbq = item.format === 'order' || item.format === 'match' || item.format === 'place';
+  const topBar = el('div', 'study-top');
+  const endBtn = el('button', 'small study-end', 'End Session');
+  endBtn.type = 'button';
+  endBtn.addEventListener('click', () => {
+    const poolLeft = poolItems(session).filter((it) => !session.results?.[it.id] && !session.assistedState?.[it.id]?.firstMissRecorded).length;
+    const retriesLeft = pendingRetries(session);
+    if (poolLeft + retriesLeft === 0) { finalizeQuizToResults(session, missedOnlyRun); return; }
+    const parts = [];
+    if (poolLeft > 0) parts.push(`${poolLeft} ${poolLeft === 1 ? 'question is' : 'questions are'} not answered yet`);
+    if (retriesLeft > 0) parts.push(`${retriesLeft} ${retriesLeft === 1 ? 'retry is' : 'retries are'} pending`);
+    confirmDialog({
+      title: 'End session',
+      text: `${parts.join(' and ')}. Your first-try answers so far count in Results.`,
+      action: 'End session',
+      onConfirm: () => finalizeQuizToResults(session, missedOnlyRun),
+    });
+  });
+
+  const tryTag = el('span', 'tag', isRetry(item) ? `Retry ${item.retry}` : (missedOnlyRun ? 'Missed Retry' : '1st Try'));
+  const metaWrap = el('div', 'meta');
+  if (isPbq) {
+    const fmtTag = el('span', 'tag', `PBQ · ${item.format}`);
+    fmtTag.dataset.tone = 'gold';
+    metaWrap.appendChild(fmtTag);
+  }
+
+  const shownMode = session.nextMode || studyMode;
+  const flipTo = shownMode === 'Assisted' ? 'Unassisted' : 'Assisted';
+  const modeBtn = el('button', 'small study-mode', shownMode);
+  modeBtn.id = 'study-mode';
+  modeBtn.type = 'button';
+  modeBtn.dataset.mode = shownMode;
+  if (shownMode === 'Assisted') modeBtn.dataset.tone = 'blue';
+  else delete modeBtn.dataset.tone;
+  modeBtn.setAttribute('aria-pressed', String(shownMode === 'Assisted'));
+  modeBtn.setAttribute('aria-label', `Study mode: ${shownMode}. Switch to ${flipTo}`);
+  modeBtn.title = `Switch to ${flipTo} mode`;
+  modeBtn.addEventListener('click', () => {
+    setSessionStudyMode(session, item, flipTo);
+    setState({ settings: saveSettings({ studyMode: flipTo }) });
     saveSession(session);
     rerender();
-  };
-
-  // Toggle question review flag and re-render.
-  const onFlag = () => {
-    toggleFlag(item.id);
-    rerender();
-  };
-
-  return { onSubmit, onReveal, onPrev, onNext, onHint, onFlag };
+  });
+  metaWrap.appendChild(modeBtn);
+  topBar.append(endBtn, tryTag, metaWrap);
+  return topBar;
 }
 
 // Rehydrate an ID-only Study Quiz session (from F-17 localStorage) back into full items + retry stubs.
@@ -1091,133 +1473,95 @@ export async function hydrateQuizSession(session) {
   return session;
 }
 
+// Return active selected option IDs with any eliminated choices stripped from session.responses.
+function resolveQuizSelection(session, key, hint) {
+  const elimSet = new Set((hint?.eliminatedIds || []).map(String));
+  const savedResp = session.responses[key];
+  const rawSel = Array.isArray(savedResp) ? savedResp : (savedResp ? [savedResp] : []);
+  const selectedSet = new Set(rawSel.filter((id) => !elimSet.has(String(id))));
+  if (Array.isArray(savedResp) && selectedSet.size !== savedResp.length) {
+    session.responses[key] = Array.from(selectedSet);
+  }
+  return selectedSet;
+}
+
 /**
- * Render the active Study Quiz screen with top bar, pool ledger, question sheet,
- * progressive D17 hints (no auto-timer), keyboard shortcuts, and telemetry.
+ * Render the active Study Quiz screen with Assisted/Unassisted top toggle, live timer bar,
+ * pool ledger, question sheet, curated stem clues, keyboard shortcuts, and telemetry.
  * @param {HTMLElement} container Root screen container.
  */
 export function renderQuizScreen(container) {
   clearStudyKeys();
   container.innerHTML = '';
   const session = state.session;
-  if (!session || (!session.items?.length && !session.itemIds?.length)) {
-    navigate('quiz-setup');
-    return;
-  }
+  if (!session || (!session.items?.length && !session.itemIds?.length)) { navigate('quiz-setup'); return; }
   if (!session.items?.length && session.itemIds?.length) {
     container.appendChild(el('p', 'muted', 'Restoring study session…'));
     hydrateQuizSession(session).then((hydrated) => {
-      if (state.screen === 'quiz' && hydrated?.items?.length) {
-        renderQuizScreen(container);
-      } else if (state.screen === 'quiz') {
-        navigate('quiz-setup');
-      }
+      if (state.screen === 'quiz' && hydrated?.items?.length) renderQuizScreen(container);
+      else if (state.screen === 'quiz') navigate('quiz-setup');
     });
     return;
   }
   const item = getCurrentQuizItem(session);
-  if (!item) {
-    navigate('quiz-setup');
-    return;
-  }
+  if (!item) { navigate('quiz-setup'); return; }
 
   const settings = getSettings();
   const missedOnlyRun = isMissedRetrySession(session);
-  if (!missedOnlyRun && (!activeQuizTelemetry || activeQuizTelemetry.sessionId !== session.id)) {
-    activeQuizTelemetry = createTelemetrySession('quiz', {
-      isOptedIn: () => getSettings().telemetryOptIn !== false,
-    });
-    activeQuizTelemetry.sessionId = session.id;
+  ensureQuizTelemetry(session, missedOnlyRun);
+  if (!cachedScholarGuides) {
+    loadAllScholarGuides(loadScholarShard).then((g) => { if (Array.isArray(g) && g.length) cachedScholarGuides = g; }).catch(() => {});
   }
 
   const key = attemptKey(item);
-  const retryAttempt = isRetry(item);
+  const studyMode = getStudyMode(session, item);
   const isPbq = item.format === 'order' || item.format === 'match' || item.format === 'place';
   const pres = isPbq ? null : presentItem(item, `${session.id}-${item.id}`);
-  const savedResp = session.responses[key];
-  const selectedSet = new Set(Array.isArray(savedResp) ? savedResp : (savedResp ? [savedResp] : []));
+  const hint = session.hints[key] || null;
+  const selectedSet = resolveQuizSelection(session, key, hint);
   const rerender = () => renderQuizScreen(container);
 
   const sec = el('section', 'sofos-screen sofos-quiz-screen');
   const pool = poolItems(session);
-  sec.appendChild(el('h1', 'sr-only', `Question ${session.index + 1} of ${pool.length}`));
-
-  const topBar = el('div', 'study-top');
-  const endBtn = el('button', 'small study-end', 'End Session');
-  endBtn.type = 'button';
-  endBtn.addEventListener('click', () => {
-    const end = () => {
-      const summary = finishQuizSession(session);
-      if (!missedOnlyRun) {
-        activeQuizTelemetry?.flush?.();
-      }
-      activeQuizTelemetry = null;
-      clearSession();
-      recordQuizRunHistory(session, summary, missedOnlyRun);
-      saveLastResult({ kind: 'results', summary, isMissedRetryRun: missedOnlyRun, finishedAt: session.finishedAt || Date.now() });
-      setState({ session: { ...session, summary }, lastSummary: summary });
-      navigate('results');
-    };
-    // Ask first when pool questions or queued retries remain; with none left, end at once.
-    const poolLeft = poolItems(session).filter((it) => !session.results?.[it.id]).length;
-    const retriesLeft = pendingRetries(session);
-    if (poolLeft + retriesLeft > 0) {
-      const parts = [];
-      if (poolLeft > 0) parts.push(`${poolLeft} ${poolLeft === 1 ? 'question is' : 'questions are'} not answered yet`);
-      if (retriesLeft > 0) parts.push(`${retriesLeft} ${retriesLeft === 1 ? 'retry is' : 'retries are'} pending`);
-      confirmDialog({
-        title: 'End session',
-        text: `${parts.join(' and ')}. Your first-try answers so far count in Results.`,
-        action: 'End session',
-        onConfirm: end,
-      });
-    } else end();
-  });
-  const tryLabel = retryAttempt ? `Retry ${item.retry}` : (missedOnlyRun ? 'Missed Retry' : '1st Try');
-  const tryTag = el('span', 'tag', tryLabel);
-  const metaWrap = el('div', 'meta');
-  if (isPbq || item.format === 'choose-n') {
-    const modeTag = el('span', 'tag', isPbq ? `PBQ · ${item.format}` : `Choose ${item.n || 2}`);
-    modeTag.dataset.tone = isPbq ? 'gold' : 'blue';
-    metaWrap.appendChild(modeTag);
-  }
-  topBar.append(endBtn, tryTag, metaWrap);
-  sec.appendChild(topBar);
-
+  const qNum = isRetry(item) ? pool.findIndex((it) => it.id === item.id) + 1 : session.index + 1;
+  sec.appendChild(el('h1', 'sr-only', `Question ${qNum} of ${pool.length}${isRetry(item) ? ' (Retry)' : ''}`));
+  sec.appendChild(buildQuizTopBar(session, item, studyMode, missedOnlyRun, rerender));
   sec.appendChild(buildQuizLedger(session));
 
   let pbqCtrlRef = null;
   const handlers = createQuizHandlers(session, item, () => pbqCtrlRef, selectedSet, rerender);
-  const { card, pbqCtrl } = buildQuizCard(session, item, pres, selectedSet, settings, handlers, rerender);
+  const { card, pbqCtrl } = buildQuizCard(session, item, pres, selectedSet, settings, studyMode, handlers, rerender);
   pbqCtrlRef = pbqCtrl;
   sec.appendChild(card);
-
-  sec.appendChild(buildQuizControls(session, item, Boolean(session.results[key]), handlers));
+  sec.appendChild(buildQuizControls(session, item, Boolean(session.results[key]), studyMode, handlers));
   container.appendChild(sec);
   positionQuizViewport(sec, session);
-  const hint = session.hints[key] || null;
+
+  const att = getAssistedState(session, item);
   activeKeyCleanup = installStudyKeys(sec, {
     format: item.format,
+    enableStrikethrough: studyMode === 'Unassisted',
     isAnswered: () => Boolean(session.results[key]),
     onSelectOption: (idx) => {
       const ans = pres?.answers?.[idx];
-      if (ans && !hint?.eliminatedIds?.includes(ans.id) && !session.results[key]) {
-        selectedSet.clear();
-        selectedSet.add(ans.id);
-        session.responses[key] = ans.id;
-        handlers.onSubmit(ans.id);
-      }
+      const blocked = hint?.eliminatedIds?.includes(ans?.id) || att.wrongIds?.includes(String(ans?.id));
+      if (ans && !blocked && !session.results[key]) handlers.onSinglePick(ans.id);
     },
     onToggleOption: (idx) => {
       const ans = pres?.answers?.[idx];
       if (ans && !hint?.eliminatedIds?.includes(ans.id) && !session.results[key]) {
-        if (selectedSet.has(ans.id)) { selectedSet.delete(ans.id); } else { selectedSet.add(ans.id); }
+        if (selectedSet.has(ans.id)) selectedSet.delete(ans.id);
+        else selectedSet.add(ans.id);
         session.responses[key] = Array.from(selectedSet);
         rerender();
       }
     },
-    ...handlers
+    ...handlers,
+    onHint: studyMode === 'Unassisted' ? handlers.onHint : undefined,
   });
+  if (studyMode === 'Assisted') {
+    startAssistedTicker(session, item, sec, handlers.onReveal, rerender);
+  }
   return () => { clearStudyKeys(); lastPositionedQuizKey = null; };
 }
 
@@ -1243,6 +1587,7 @@ export function startMissedRetry(summary) {
   if (!items.length) return;
   const session = createQuizSession(items, {
     ...(state.session?.config || {}),
+    studyMode: getSettings().studyMode,
     source: 'missed',
     isMissedRetryRun: true,
   });
@@ -1351,90 +1696,9 @@ export function renderResultsScreen(container) {
   container.appendChild(sec);
 }
 
-// Build a labeled dropdown select control wrapped in .selwrap for Settings.
-function buildSelectControl(labelText, values, current, onChange) {
-  const wrap = el('label', 'field sofos-select-label', `${labelText}`);
-  const selWrap = el('span', 'selwrap');
-  const sel = document.createElement('select');
-  sel.className = 'sofos-select';
-  for (const entry of values) {
-    const val = typeof entry === 'object' ? entry.value : entry;
-    const text = typeof entry === 'object' ? entry.label : entry;
-    const opt = document.createElement('option');
-    opt.value = val;
-    opt.textContent = text;
-    opt.selected = current === val;
-    sel.appendChild(opt);
-  }
-  sel.addEventListener('change', () => onChange(sel.value));
-  selWrap.appendChild(sel);
-  wrap.appendChild(selWrap);
-  return wrap;
-}
-
-// Build diagnostics download and JSON progress export/import controls.
-function buildProgressTransferRow() {
-  const box = el('div', 'stack');
-  const actions = el('div', 'actions sofos-action-row');
-  const diagBtn = el('button', 'small sofos-btn', 'Download Diagnostics');
-  diagBtn.type = 'button';
-  diagBtn.addEventListener('click', () => downloadDiagnostics());
-
-  const exportBtn = el('button', 'small sofos-btn', 'Export Progress JSON');
-  exportBtn.type = 'button';
-  exportBtn.addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(exportAllState(), null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'sofos-progress.json';
-    a.click();
-    URL.revokeObjectURL(url);
-  });
-  actions.append(diagBtn, exportBtn);
-
-  const importLabel = el('label', 'field sofos-select-label', 'Import Progress JSON');
-  const importInput = document.createElement('input');
-  importInput.type = 'file';
-  importInput.accept = 'application/json';
-  importInput.setAttribute('aria-label', 'Import Progress JSON');
-  importInput.addEventListener('change', async () => {
-    const file = importInput.files?.[0];
-    if (!file) return;
-    try {
-      const payload = JSON.parse(await file.text());
-      confirmDialog({
-        label: 'Overwrite local progress',
-        title: 'Import progress file',
-        text: 'This replaces your current study progress, history, flags, and settings on this device.',
-        action: 'Import progress',
-        onConfirm: () => {
-          const res = importAllState(payload, state.manifest);
-          if (res?.ok !== false) {
-            const nextSettings = getSettings();
-            applyTheme(nextSettings.theme);
-            setState({ settings: nextSettings, stats: loadStats() });
-            navigate('home');
-          } else {
-            showSaveToast(res?.error || 'Invalid progress file');
-          }
-        },
-      });
-    } catch {
-      showSaveToast('Could not read progress JSON');
-    } finally {
-      importInput.value = '';
-    }
-  });
-  importLabel.appendChild(importInput);
-
-  box.append(actions, importLabel);
-  return box;
-}
-
 /**
- * Render the Settings screen (theme, hardness display, telemetry opt-in,
- * state export/import, and diagnostics download) in clean ICF panels.
+ * Render the Settings screen (Display & Study: Pin question;
+ * Privacy & Telemetry) in clean panels.
  * @param {HTMLElement} container Root screen container.
  */
 export function renderSettingsScreen(container) {
@@ -1452,35 +1716,18 @@ export function renderSettingsScreen(container) {
   displayPanel.dataset.tone = 'blue';
   displayPanel.appendChild(el('h2', '', 'Display & Study'));
 
-  const isDark = document.documentElement.dataset.theme === 'dark';
-  const themeToggle = document.createElement('label');
-  themeToggle.className = 'menu-toggle settings-theme-toggle';
-  themeToggle.htmlFor = 'settings-screen-dark';
-  themeToggle.innerHTML = '<span>Theme<span class="sr-only">: dark</span></span><input type="checkbox" id="settings-screen-dark" role="switch" class="sw-input"><span class="track-sw" aria-hidden="true"><span class="knob"><svg class="ico-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></svg><svg class="ico-moon" viewBox="0 0 16 16"><path d="M13 9.5A5.5 5.5 0 1 1 6.5 3a4.5 4.5 0 0 0 6.5 6.5z"/></svg></span></span>';
-  const themeInput = themeToggle.querySelector('#settings-screen-dark');
-  themeInput.checked = isDark;
-  themeInput.addEventListener('change', () => {
-    const nextTheme = themeInput.checked ? 'dark' : 'light';
-    saveSettings({ theme: nextTheme });
-    applyTheme(nextTheme);
+  const pinToggle = document.createElement('label');
+  pinToggle.className = 'menu-toggle settings-pin-toggle';
+  pinToggle.htmlFor = 'settings-pin-question';
+  pinToggle.innerHTML = '<span>Pin question while scrolling</span><input type="checkbox" id="settings-pin-question" role="switch" class="sw-input"><span class="track-sw" aria-hidden="true"><span class="knob"></span></span>';
+  const pinInput = pinToggle.querySelector('#settings-pin-question');
+  pinInput.checked = Boolean(settings.pinQuestion);
+  pinInput.addEventListener('change', () => {
+    const updated = saveSettings({ pinQuestion: pinInput.checked });
+    applyPinQuestion(updated.pinQuestion);
+    setState({ settings: updated });
   });
-  displayPanel.appendChild(themeToggle);
-
-  const hardnessSelect = buildSelectControl(
-    'Hard-question indicator (Study Quiz)',
-    [
-      { value: 'after', label: 'After answering (default)' },
-      { value: 'always', label: 'Always in Study Quiz' },
-      { value: 'off', label: 'Off' },
-    ],
-    settings.hardnessDisplay || 'after',
-    (val) => {
-      const updated = saveSettings({ hardnessDisplay: val });
-      setState({ settings: updated });
-    },
-  );
-  hardnessSelect.querySelector('select').id = 'settings-hardness-display';
-  displayPanel.appendChild(hardnessSelect);
+  displayPanel.appendChild(pinToggle);
   sec.appendChild(displayPanel);
 
   const privacyPanel = el('section', 'panel');
@@ -1502,11 +1749,6 @@ export function renderSettingsScreen(container) {
   );
   privacyPanel.append(telLabel, telNote);
   sec.appendChild(privacyPanel);
-
-  const dataPanel = el('section', 'panel');
-  dataPanel.appendChild(el('h2', '', 'Progress & Diagnostics'));
-  dataPanel.appendChild(buildProgressTransferRow());
-  sec.appendChild(dataPanel);
 
   container.appendChild(sec);
 }
