@@ -9,7 +9,7 @@ import { loadAllBankShards, loadBankShard, loadScholarShard } from './data-load.
 import { getSettings, saveSettings, applyPinQuestion } from './settings.mjs';
 import { recordStat, loadStats, saveSession, clearSession, saveLastResult, loadLastResult, isCardSaved, toggleSavedCard } from './storage.mjs';
 import { toggleFlag, isFlagged, getFlaggedIds, getFlagDetail, saveFlagDetail, clearFlagDetail } from './flags.mjs';
-import { navigate, positionStudyQuestion } from './nav.mjs';
+import { navigate, positionStudyQuestion, resultsTarget } from './nav.mjs';
 import { computeReadiness, MIN_ATTEMPTS } from './readiness.mjs';
 import { scoreTone, shine, objectiveBreakdown } from './analytics.mjs';
 import { computeHint, buildQuizPool, extractStemClues } from './engine.mjs';
@@ -38,10 +38,10 @@ import { renderPbq } from './pbq.mjs';
 import { renderExhibit } from './exhibit.mjs';
 import { applyHardnessCard } from './hardness.mjs';
 import { createTelemetrySession } from './telemetry.mjs';
-import { el, arrowButton, ARROW_BACK, ARROW_NEXT, confirmDialog } from './setup-ui.mjs';
+import { el, arrowButton, buildSubScreenBar, ARROW_BACK, ARROW_NEXT, confirmDialog } from './setup-ui.mjs';
 import { loadHistory, recordRunHistory, buildHistoryTrendWidget } from './history.mjs';
 import { buildObjectiveChecklistWidget } from './checklist.mjs';
-import { loadAllScholarGuides } from './scholar-data.mjs';
+import { loadAllScholarGuides, loadScholarReadIds } from './scholar-data.mjs';
 import { findScholarGuideForItem } from './screens-review.mjs';
 
 // Hub figure tone for each scoreTone class (the tones the block-figures row understands).
@@ -238,9 +238,6 @@ export function renderHomeScreen(container) {
   const readiness = computeReadiness(stats, state.manifest || {});
   const counts = countBankTotals(state.manifest);
   const nickname = state.nickname || getSettings().nickname || '';
-  const hasOpenSession = Boolean(
-    state.session && !state.session.summary && (state.session.items?.length || state.session.itemIds?.length),
-  );
   const history = readiness.totalAttempts > 0;
   const flaggedCount = getFlaggedIds().length;
   const weakestObj = pickWeakestObjective(stats, state.manifest || {});
@@ -250,21 +247,6 @@ export function renderHomeScreen(container) {
   head.appendChild(el('p', 'label', nickname ? `Welcome, ${nickname}` : 'Security+ · SY0-801'));
   head.appendChild(el('h1', 'sofos-h1', 'Home'));
   sec.appendChild(head);
-
-  if (hasOpenSession) {
-    const resumePanel = el('section', 'panel resume-panel');
-    resumePanel.dataset.tone = 'blue';
-    const info = el('div', '');
-    const totalPool = poolItems(state.session).length || state.session.itemIds?.length || 1;
-    info.appendChild(el('h2', '', 'Continue your session'));
-    info.appendChild(el('p', 'muted', `Question ${Math.min((state.session.index || 0) + 1, totalPool)} of ${totalPool} saved on this device.`));
-    const resumeBtn = el('button', 'primary', 'Resume');
-    resumeBtn.type = 'button';
-    resumeBtn.id = 'resume';
-    resumeBtn.addEventListener('click', () => navigate('quiz'));
-    resumePanel.append(info, resumeBtn);
-    sec.appendChild(resumePanel);
-  }
 
   const summaryPanel = el('section', 'panel readiness-summary');
   summaryPanel.dataset.tone = 'blue';
@@ -333,9 +315,9 @@ export function renderHomeScreen(container) {
     hubActions.appendChild(flaggedBtn);
   }
 
-  const modeBtn = arrowButton('primary', 'Mode');
-  modeBtn.addEventListener('click', () => navigate('mode'));
-  hubActions.appendChild(modeBtn);
+  const practiceBtn = arrowButton('primary', 'Practice');
+  practiceBtn.addEventListener('click', () => navigate('practice'));
+  hubActions.appendChild(practiceBtn);
   summaryPanel.appendChild(hubActions);
 
   const domDivider = el('div', 'home-domain-block');
@@ -377,8 +359,13 @@ export function renderHomeScreen(container) {
   summaryPanel.appendChild(domDivider);
   sec.appendChild(summaryPanel);
 
-  // Section 2: Persistent Score History trend widget.
-  const historyWidget = buildHistoryTrendWidget(loadHistory());
+  // Section 2: Persistent Score History trend widget with 1-tap Latest Results when available.
+  const hasSavedResult = Boolean(
+    state.session?.summary || state.exam?.summary || state.adaptive?.summary || loadLastResult(),
+  );
+  const historyWidget = buildHistoryTrendWidget(loadHistory(), {
+    onOpenLatestResults: hasSavedResult ? () => navigate(resultsTarget()) : null,
+  });
   if (historyWidget) sec.appendChild(historyWidget);
 
   // Section 3: Unified Study Planner (optional Exam Date Countdown + collapsed 27-Objective Checklist).
@@ -397,13 +384,20 @@ export function renderHomeScreen(container) {
   container.appendChild(sec);
 }
 
-// Build one full-width Mode Hub entry card with title, subtitle, and right-aligned CTA button.
-function buildModeEntryCard(entry) {
+// Build one full-width Pillar Hub entry card with title, optional badge, subtitle, and primary CTA button.
+function buildPillarEntryCard(entry) {
   const panel = el('section', 'card exam-entry');
   panel.dataset.tone = entry.tone;
+  if (entry.studyKey) panel.dataset.study = entry.studyKey;
   const textWrap = el('div', 'exam-entry-text');
-  textWrap.appendChild(el('h2', '', entry.title));
-  textWrap.appendChild(el('p', 'exam-entry-sub', entry.desc));
+  const titleRow = el('div', 'pillar-card-head');
+  titleRow.appendChild(el('h2', '', entry.title));
+  if (entry.badge) {
+    const tag = el('span', `tag sofos-badge ${entry.badgeClass || ''}`.trim(), entry.badge);
+    if (entry.badgeTone) tag.dataset.tone = entry.badgeTone;
+    titleRow.appendChild(tag);
+  }
+  textWrap.append(titleRow, el('p', 'exam-entry-sub', entry.desc));
   const btn = arrowButton('primary', entry.cta);
   btn.dataset.tone = entry.tone;
   btn.addEventListener('click', () => navigate(entry.id));
@@ -412,68 +406,111 @@ function buildModeEntryCard(entry) {
 }
 
 /**
- * Render the Mode selection screen organized into 3 clear sections:
- * Practice (Quiz, Flashcards, SRS Drill), Reference & Guides (Glossary, Scholar Guides, Cheat Sheets),
- * and Timed Exams (Exam, Adaptive Exam), preserving uniform entry CTAs without OR dividers.
+ * Render the Practice pillar hub (`#practice`): Study Quiz, Flashcards, and SRS Drill.
  * @param {HTMLElement} container Root screen container.
  */
-export function renderModeScreen(container) {
+export function renderPracticeScreen(container) {
   clearStudyKeys();
   container.innerHTML = '';
-  const sec = el('section', 'sofos-screen sofos-mode-screen');
-
+  const sec = el('section', 'sofos-screen sofos-practice-screen sofos-mode-screen');
   const head = el('div', 'page-head');
-  head.append(el('p', 'label', 'Choose How to Study'), el('h1', 'sofos-h1', 'Mode'));
-  sec.appendChild(head);
-
-  const practiceGroup = el('div', 'mode-group');
-  practiceGroup.appendChild(el('p', 'label mode-group-label', 'Practice'));
-  const practiceTiles = [
-    { id: 'quiz-setup', key: 'quiz', title: 'Quiz', tone: 'blue', desc: 'Answer, score and retry.' },
-    { id: 'cards', key: 'cards', title: 'Flashcards', tone: 'blue', desc: 'Term and definition flip cards.' },
-    { id: 'drill', key: 'drill', title: 'SRS Drill', tone: 'blue', desc: 'Spaced-repetition recall with intervals.' },
-  ];
-  const grid = el('div', 'type-grid mode-practice-grid');
-  grid.setAttribute('role', 'group');
-  grid.setAttribute('aria-label', 'Practice modes');
-  for (const t of practiceTiles) {
-    const btn = el('button', 'card');
-    btn.type = 'button';
-    btn.dataset.tone = t.tone;
-    btn.dataset.study = t.key;
-    btn.append(el('strong', '', t.title), el('span', '', t.desc));
-    btn.addEventListener('click', () => navigate(t.id));
-    grid.appendChild(btn);
-  }
-  practiceGroup.appendChild(grid);
-
-  const refGroup = el('div', 'mode-group');
-  refGroup.appendChild(el('p', 'label mode-group-label', 'Reference & Guides'));
-  const glossCard = el('button', 'card mode-ref-tile');
-  glossCard.type = 'button';
-  glossCard.dataset.tone = 'scholar';
-  glossCard.dataset.study = 'glossary';
-  const glossText = el('span', 'exam-entry-text');
-  glossText.append(el('strong', '', 'Glossary'), el('span', 'exam-entry-sub', 'Terms, acronyms, and plain-English definitions.'));
-  const glossCue = el('span', 'mode-ref-cta');
-  glossCue.setAttribute('aria-hidden', 'true');
-  glossCue.innerHTML = `<span class="lbl">Open Glossary${ARROW_NEXT}</span>`;
-  glossCard.append(glossText, glossCue);
-  glossCard.addEventListener('click', () => navigate('glossary'));
-  refGroup.append(
-    glossCard,
-    buildModeEntryCard({ id: 'scholar', title: 'Scholar Guides', tone: 'scholar', desc: 'Go in-depth on core concepts.', cta: 'Open Scholar Guides' }),
-    buildModeEntryCard({ id: 'cheatsheets', title: 'Cheat Sheets', tone: 'scholar', desc: 'Memorize the small stuff.', cta: 'Open Cheat Sheets' }),
+  head.append(
+    el('p', 'label', 'Active Recall · Standard Bank'),
+    el('h1', 'sofos-h1', 'Practice'),
+    el('p', 'lede sofos-lead', 'Build mastery with instant-feedback quizzes, flip cards, and spaced repetition.'),
   );
-
-  const examGroup = el('div', 'mode-group');
-  examGroup.append(
-    el('p', 'label mode-group-label', 'Timed Assessments'),
-    buildModeEntryCard({ id: 'exam-setup', title: 'Exam', tone: 'violet', desc: 'Prove your mastery of the material.', cta: 'Take Exam' }),
-    buildModeEntryCard({ id: 'adaptive-setup', title: 'Adaptive Exam', tone: 'gold', desc: 'For the ultimate challenge.', cta: 'Take Adaptive Exam' }),
+  sec.append(
+    head,
+    buildPillarEntryCard({
+      id: 'quiz-setup', studyKey: 'quiz', title: 'Study Quiz', tone: 'blue',
+      desc: 'Filter by domain, objective, difficulty, or PBQ format with instant feedback and retries.',
+      cta: 'Configure Quiz',
+    }),
+    buildPillarEntryCard({
+      id: 'cards', studyKey: 'cards', title: 'Flashcards', tone: 'blue',
+      desc: 'Simple term and definition flip cards derived from the SY0-801 glossary.',
+      cta: 'Open Flashcards',
+    }),
+    buildPillarEntryCard({
+      id: 'drill', studyKey: 'drill', title: 'SRS Drill', tone: 'blue',
+      desc: 'Spaced-repetition recall decks with review intervals and saved quiz questions.',
+      cta: 'Open SRS Drill',
+    }),
   );
+  container.appendChild(sec);
+}
 
-  sec.append(practiceGroup, refGroup, examGroup);
+/** Backward-compatible export alias for legacy callers of renderModeScreen. */
+export const renderModeScreen = renderPracticeScreen;
+
+/**
+ * Render the Learn pillar hub (`#learn`): Scholar Guides, SY0-801 Glossary, and Cheat Sheets.
+ * @param {HTMLElement} container Root screen container.
+ */
+export function renderLearnScreen(container) {
+  clearStudyKeys();
+  container.innerHTML = '';
+  const readCount = loadScholarReadIds().length;
+  const sec = el('section', 'sofos-screen sofos-learn-screen');
+  const head = el('div', 'page-head');
+  head.append(
+    el('p', 'label', 'Reference Library · SY0-801'),
+    el('h1', 'sofos-h1', 'Learn'),
+    el('p', 'lede sofos-lead', 'Study concept guides, look up terms and acronyms, and review quick-reference tables.'),
+  );
+  sec.append(
+    head,
+    buildPillarEntryCard({
+      id: 'scholar', studyKey: 'scholar', title: 'Scholar Guides', tone: 'scholar',
+      badge: readCount > 0 ? `${readCount} read` : '', badgeTone: 'scholar',
+      desc: 'Go in-depth on core concepts with contrast tables, diagrams, and ungraded checks.',
+      cta: 'Open Scholar Guides',
+    }),
+    buildPillarEntryCard({
+      id: 'glossary', studyKey: 'glossary', title: 'SY0-801 Glossary', tone: 'scholar',
+      desc: 'Search terms, acronyms, ports, and metrics with plain-English definitions and A–Z jump.',
+      cta: 'Open Glossary',
+    }),
+    buildPillarEntryCard({
+      id: 'cheatsheets', studyKey: 'cheatsheets', title: 'Cheat Sheets', tone: 'scholar',
+      desc: 'Six printable quick-reference tables covering ports, crypto, controls, and CLI.',
+      cta: 'Open Cheat Sheets',
+    }),
+  );
+  container.appendChild(sec);
+}
+
+/**
+ * Render the Exam pillar hub (`#exam-hub`): Practice Exam (90Q/90m) and Adaptive Exam (Beta).
+ * @param {HTMLElement} container Root screen container.
+ */
+export function renderExamHubScreen(container) {
+  clearStudyKeys();
+  container.innerHTML = '';
+  const openExam = Boolean(state.exam && !state.exam.finished && !state.exam.summary && (state.exam.items?.length || state.exam.itemIds?.length));
+  const openAdaptive = Boolean(state.adaptive && !state.adaptive.finished && !state.adaptive.summary && (state.adaptive.currentItem || state.adaptive.currentItemId));
+  const sec = el('section', 'sofos-screen sofos-exam-hub-screen');
+  const head = el('div', 'page-head');
+  head.append(
+    el('p', 'label', 'Timed Assessments · Test Bank'),
+    el('h1', 'sofos-h1', 'Exam'),
+    el('p', 'lede sofos-lead', 'Test readiness on unseen Test Bank items with full exam pacing or adaptive scoring.'),
+  );
+  sec.append(
+    head,
+    buildPillarEntryCard({
+      id: openExam ? 'exam' : 'exam-setup', studyKey: 'exam', title: 'Practice Exam', tone: 'violet',
+      badge: openExam ? 'In Progress' : '90 Q · 90 min', badgeTone: 'violet',
+      desc: 'Official SY0-801 domain weights, 4–5 PBQs first, free navigation, and full post-exam review.',
+      cta: openExam ? 'Resume Exam' : 'Take Exam',
+    }),
+    buildPillarEntryCard({
+      id: openAdaptive ? 'adaptive' : 'adaptive-setup', studyKey: 'adaptive', title: 'Adaptive Exam', tone: 'gold',
+      badge: openAdaptive ? 'In Progress' : 'Beta', badgeClass: openAdaptive ? '' : 'sofos-badge-beta', badgeTone: 'gold',
+      desc: 'Computer-adaptive estimate (30–90 items, 100–900 scale) that adjusts difficulty as you answer.',
+      cta: openAdaptive ? 'Resume Adaptive' : 'Take Adaptive Exam',
+    }),
+  );
   container.appendChild(sec);
 }
 
@@ -1632,14 +1669,13 @@ export function renderResultsScreen(container) {
   }
 
   const sec = el('section', 'sofos-screen sofos-results-screen');
+  sec.appendChild(buildSubScreenBar('Home', () => navigate('home')));
   if (!summary) {
     const head = el('div', 'page-head');
     head.append(el('p', 'label', 'Latest session results'), el('h1', 'sofos-h1', 'Results'));
     sec.appendChild(head);
     const empty = el('section', 'panel sofos-empty-results');
     empty.dataset.tone = 'blue';
-    empty.appendChild(el('h2', '', 'No completed session yet'));
-    empty.appendChild(el('p', 'muted', 'Finish a Study Quiz, Practice Exam, or Adaptive session to view your score breakdown here.'));
     const ctaRow = el('div', 'navrow actions');
     const quizBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Start Study Quiz');
     quizBtn.type = 'button';
@@ -1648,7 +1684,7 @@ export function renderResultsScreen(container) {
     examBtn.type = 'button';
     examBtn.addEventListener('click', () => navigate('exam-setup'));
     ctaRow.append(quizBtn, examBtn);
-    empty.appendChild(ctaRow);
+    empty.append(el('h2', '', 'No completed session yet'), el('p', 'muted', 'Finish a Study Quiz, Practice Exam, or Adaptive session to view your score breakdown here.'), ctaRow);
     sec.appendChild(empty);
     container.appendChild(sec);
     return;
@@ -1781,6 +1817,7 @@ export function renderSettingsScreen(container) {
   container.innerHTML = '';
   const settings = getSettings();
   const sec = el('section', 'sofos-screen sofos-settings-screen');
+  sec.appendChild(buildSubScreenBar('Home', () => navigate('home')));
 
   const head = el('div', 'page-head');
   head.append(el('p', 'label', 'Device Preferences'), el('h1', 'sofos-h1', 'Settings'));

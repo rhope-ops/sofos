@@ -4,11 +4,13 @@
  * Quiz, Flashcards, and Scholar Guides screens.
  */
 
-import { el } from './setup-ui.mjs';
+import { el, buildSubScreenBar } from './setup-ui.mjs';
 import { filterGlossary, findGlossaryEntry } from './glossary.mjs';
 import { buildGlossaryToolbar, buildGlossaryEntryCard } from './glossary-ui.mjs';
 import { loadGlossary } from './data-load.mjs';
 import { navigate, goBack } from './nav.mjs';
+
+const ALPHA_KEYS = Object.freeze(['all', '#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')]);
 
 // Resolve a deep-link entryId or termId (exact ID, acronym, or term) to a canonical glossary ID.
 function resolveDeepLinkEntryId(entries, entryById, rawId) {
@@ -18,25 +20,52 @@ function resolveDeepLinkEntryId(entries, entryById, rawId) {
   return findGlossaryEntry(entries, key)?.id || null;
 }
 
-// Build the Glossary page header row with optional Return and Flashcards buttons.
-function buildGlossaryHeader(totalCount, returnTo) {
-  const header = el('div', 'sofos-row-between');
-  const pageHead = el('div', 'page-head');
-  pageHead.append(el('p', 'label', `${totalCount} SY0-801 Terms & Acronyms`), el('h1', 'sofos-h1', 'SY0-801 Glossary'));
-  const headerActions = el('div', 'actions sofos-action-row');
-  if (returnTo) {
-    const backBtn = el('button', 'small sofos-btn', 'Return');
-    backBtn.type = 'button';
-    backBtn.addEventListener('click', () => goBack());
-    headerActions.appendChild(backBtn);
-  }
+// Compute the displayed starting letter ('#' or 'A'..'Z') for a glossary entry heading.
+function glossaryEntryLetter(entry) {
+  const display = entry?.acronym && entry.acronym !== entry.term ? entry.acronym : (entry?.term || '#');
+  const ch = String(display || '#').trim().charAt(0).toUpperCase();
+  return /[A-Z]/.test(ch) ? ch : '#';
+}
+
+// Build the uniform Glossary top breadcrumb bar (← Back to Learn, optional ← Return, Flashcards).
+function buildGlossaryTopBar(returnTo) {
   const cardsBtn = el('button', 'small sofos-btn', 'Flashcards');
   cardsBtn.type = 'button';
   cardsBtn.dataset.tone = 'blue';
   cardsBtn.addEventListener('click', () => navigate('cards'));
-  headerActions.appendChild(cardsBtn);
-  header.append(pageHead, headerActions);
-  return header;
+  return buildSubScreenBar('Learn', () => navigate('learn'), {
+    returnAction: returnTo ? { label: 'Return', onClick: () => goBack() } : null,
+    rightActions: [cardsBtn],
+  });
+}
+
+// Build the compact A–Z quick-jump strip with live enabled/active sync for matching entries.
+function buildGlossaryAlphaStrip(onSelect) {
+  const bar = el('div', 'glossary-alpha-bar');
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', 'Jump to starting letter');
+  const btns = new Map();
+  for (const key of ALPHA_KEYS) {
+    const btn = el('button', 'glossary-alpha-btn', key === 'all' ? 'All' : key);
+    btn.type = 'button';
+    btn.dataset.letter = key;
+    btn.setAttribute('aria-pressed', String(key === 'all'));
+    btn.addEventListener('click', () => onSelect(key));
+    btns.set(key, btn);
+    bar.appendChild(btn);
+  }
+  // Sync active state and disabled counts whenever base matches or active letter changes.
+  const syncAlpha = (baseMatches, activeLetter) => {
+    const present = new Set();
+    for (const entry of baseMatches) present.add(glossaryEntryLetter(entry));
+    for (const [key, btn] of btns.entries()) {
+      const on = key === activeLetter;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.disabled = key !== 'all' && !present.has(key);
+    }
+  };
+  return { bar, syncAlpha };
 }
 
 // Build the incremental Show More / Show All pager row for long Glossary result sets.
@@ -71,6 +100,28 @@ function applyGlossaryHighlight(listHost, entryId) {
   return targetEl;
 }
 
+// Render the paginated glossary cards and Show More/All controls into listHost.
+function renderGlossaryEntries(listHost, matches, shown, pageSize, callbacks) {
+  listHost.innerHTML = '';
+  if (!matches.length) {
+    listHost.appendChild(el('p', 'panel muted sofos-empty', 'No glossary entries match this filter.'));
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  for (const entry of shown) {
+    frag.appendChild(buildGlossaryEntryCard(entry, {
+      onOpenScholar: (scholarId) => navigate('scholar', { guideId: scholarId, returnTo: 'glossary' }),
+      onPracticeDomain: (domId, objective) => navigate('quiz-setup', objective ? { domains: [domId], objectives: [objective] } : { domains: [domId] }),
+      onSelectRelated: callbacks.onSelectRelated,
+      resolveEntry: callbacks.resolveEntry,
+    }));
+  }
+  if (matches.length > shown.length) {
+    frag.appendChild(buildGlossaryPagerRow(matches.length - shown.length, matches.length, pageSize, callbacks.onMore, callbacks.onAll));
+  }
+  listHost.appendChild(frag);
+}
+
 /**
  * Render the Glossary screen into the provided container.
  * @param {HTMLElement} container Root screen container.
@@ -79,30 +130,31 @@ function applyGlossaryHighlight(listHost, entryId) {
 export async function renderGlossaryScreen(container, ctx = {}) {
   container.innerHTML = '';
   const entries = await loadGlossary();
-  let filterState = {
-    query: ctx?.params?.query || '',
-    domain: ctx?.params?.domain || 'all',
-    category: ctx?.params?.category || 'all'
-  };
+  let filterState = { query: ctx?.params?.query || '', domain: ctx?.params?.domain || 'all', category: ctx?.params?.category || 'all' };
+  let activeLetter = 'all';
+  const PAGE_SIZE = 30;
+  let visibleLimit = PAGE_SIZE;
 
   const section = el('section', 'sofos-screen sofos-glossary-screen');
-  section.appendChild(buildGlossaryHeader(entries.length, ctx?.params?.returnTo));
-
+  const pageHead = el('div', 'page-head');
+  pageHead.append(el('p', 'label', `${entries.length} SY0-801 Terms & Acronyms`), el('h1', 'sofos-h1', 'SY0-801 Glossary'));
   const toolbarHost = el('div', 'sofos-toolbar-host');
   const countLine = el('p', 'status count sofos-muted', '');
   countLine.setAttribute('role', 'status');
   const listHost = el('div', 'gloss-list sofos-glossary-list');
-  section.append(toolbarHost, countLine, listHost);
+  const alpha = buildGlossaryAlphaStrip((letter) => {
+    activeLetter = activeLetter === letter && letter !== 'all' ? 'all' : letter;
+    visibleLimit = PAGE_SIZE;
+    sync();
+  });
+  section.append(buildGlossaryTopBar(ctx?.params?.returnTo), pageHead, toolbarHost, alpha.bar, countLine, listHost);
   container.appendChild(section);
-
-  const PAGE_SIZE = 30;
-  let visibleLimit = PAGE_SIZE;
 
   const entryById = new Map(entries.map((e) => [e.id, e]));
   let highlightedId = resolveDeepLinkEntryId(entries, entryById, ctx?.params?.entryId || ctx?.params?.termId || null);
-
   const toolbarEl = buildGlossaryToolbar(filterState, (next) => {
     filterState = next;
+    activeLetter = 'all';
     visibleLimit = PAGE_SIZE;
     sync();
   }, { debounceMs: 40 });
@@ -110,6 +162,7 @@ export async function renderGlossaryScreen(container, ctx = {}) {
 
   function jumpToEntry(relId, instant = false) {
     if (!entryById.has(relId)) return;
+    activeLetter = 'all';
     let matches = filterGlossary(entries, filterState);
     let idx = matches.findIndex((e) => e.id === relId);
     if (idx < 0) {
@@ -129,38 +182,23 @@ export async function renderGlossaryScreen(container, ctx = {}) {
     }
   }
 
-  // Re-render filtered entries (paginated by PAGE_SIZE) whenever filter or page limit changes.
+  // Re-render filtered entries (paginated by PAGE_SIZE) whenever filter, letter, or page limit changes.
   function sync() {
-    const matches = filterGlossary(entries, filterState);
+    const baseMatches = filterGlossary(entries, filterState);
+    if (activeLetter !== 'all' && !baseMatches.some((e) => glossaryEntryLetter(e) === activeLetter)) activeLetter = 'all';
+    alpha.syncAlpha(baseMatches, activeLetter);
+    const matches = activeLetter === 'all' ? baseMatches : baseMatches.filter((e) => glossaryEntryLetter(e) === activeLetter);
     const shown = matches.slice(0, visibleLimit);
+    const suffix = activeLetter === 'all' ? '' : ` starting with ${activeLetter}`;
     countLine.textContent = matches.length > shown.length
-      ? `Showing ${shown.length} of ${matches.length} terms`
-      : `${matches.length} ${matches.length === 1 ? 'term' : 'terms'} shown`;
-    listHost.innerHTML = '';
-
-    if (!matches.length) {
-      listHost.appendChild(el('p', 'panel muted sofos-empty', 'No glossary entries match this filter.'));
-      return;
-    }
-    const frag = document.createDocumentFragment();
-    for (const entry of shown) {
-      frag.appendChild(buildGlossaryEntryCard(entry, {
-        onOpenScholar: (scholarId) => navigate('scholar', { guideId: scholarId, returnTo: 'glossary' }),
-        onPracticeDomain: (domId, objective) => navigate('quiz-setup', objective ? { domains: [domId], objectives: [objective] } : { domains: [domId] }),
-        onSelectRelated: (relId) => jumpToEntry(relId),
-        resolveEntry: (id) => entryById.get(id) || null
-      }));
-    }
-    if (matches.length > shown.length) {
-      frag.appendChild(buildGlossaryPagerRow(
-        matches.length - shown.length,
-        matches.length,
-        PAGE_SIZE,
-        () => { visibleLimit += PAGE_SIZE; sync(); },
-        () => { visibleLimit = matches.length; sync(); },
-      ));
-    }
-    listHost.appendChild(frag);
+      ? `Showing ${shown.length} of ${matches.length} terms${suffix}`
+      : `${matches.length} ${matches.length === 1 ? 'term' : 'terms'} shown${suffix}`;
+    renderGlossaryEntries(listHost, matches, shown, PAGE_SIZE, {
+      onSelectRelated: (relId) => jumpToEntry(relId),
+      resolveEntry: (id) => entryById.get(id) || null,
+      onMore: () => { visibleLimit += PAGE_SIZE; sync(); },
+      onAll: () => { visibleLimit = matches.length; sync(); },
+    });
     if (highlightedId) applyGlossaryHighlight(listHost, highlightedId);
   }
 

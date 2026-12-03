@@ -171,7 +171,9 @@ async function dispatchScreen(main, screen, ctx) {
   if (screen === 'adaptive-results') return (await import('./screens-exam.mjs')).renderAdaptiveResultsScreen(main, ctx);
   const screens = await import('./screens.mjs');
   if (screen === 'welcome') return screens.renderWelcomeScreen(main, ctx);
-  if (screen === 'mode') return screens.renderModeScreen(main, ctx);
+  if (screen === 'practice' || screen === 'mode') return screens.renderPracticeScreen(main, ctx);
+  if (screen === 'learn') return screens.renderLearnScreen(main, ctx);
+  if (screen === 'exam-hub') return screens.renderExamHubScreen(main, ctx);
   if (screen === 'quiz') return screens.renderQuizScreen(main, ctx);
   if (screen === 'results') return screens.renderResultsScreen(main, ctx);
   if (screen === 'settings') return screens.renderSettingsScreen(main, ctx);

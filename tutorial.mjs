@@ -445,12 +445,28 @@ export function renderTutorial(container, opts = {}) {
   };
 }
 
-// Build the Back / Next / Done navigation footer for the active card (no Skip button).
+const TUT_ARROW_STROKE = 'fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"';
+const TUT_ARROW_BACK = `<svg class="ico" width="14" height="14" viewBox="1 1 14 14" aria-hidden="true" focusable="false"><path d="M14.5 8H2M7.5 2.5 2 8l5.5 5.5" ${TUT_ARROW_STROKE}/></svg>`;
+const TUT_ARROW_NEXT = `<svg class="ico" width="14" height="14" viewBox="1 1 14 14" aria-hidden="true" focusable="false"><path d="M1.5 8H14M8.5 2.5 14 8l-5.5 5.5" ${TUT_ARROW_STROKE}/></svg>`;
+
+// Build an arrow-labeled span with separate icon and text elements so textContent remains exact.
+function buildArrowLabel(doc, text, dir) {
+  const lbl = createEl(doc, 'span', { class: 'lbl' });
+  const ico = createEl(doc, 'span', { class: 'tut-ico', 'aria-hidden': 'true' });
+  ico.innerHTML = dir === 'back' ? TUT_ARROW_BACK : TUT_ARROW_NEXT;
+  const txt = createEl(doc, 'span', {}, text);
+  if (dir === 'back') lbl.append(ico, txt);
+  else lbl.append(txt, ico);
+  return lbl;
+}
+
+// Build the Back / Next / Done navigation footer with matching arrow icons (no Skip button).
 function buildNavFooter(doc, state, renderCurrent, onComplete) {
   const foot = createEl(doc, 'div', { class: 'navrow tut-footer' });
   const backBtn = createEl(doc, 'button', {
     type: 'button', class: 'tut-back-btn', style: 'min-width:44px;min-height:44px;',
-  }, 'Back');
+  });
+  backBtn.appendChild(buildArrowLabel(doc, 'Back', 'back'));
   backBtn.disabled = state.index === 0;
   backBtn.addEventListener('click', () => {
     if (state.index > 0) {
@@ -461,7 +477,8 @@ function buildNavFooter(doc, state, renderCurrent, onComplete) {
   const isLast = state.index === TUTORIAL_CARDS.length - 1;
   const nextBtn = createEl(doc, 'button', {
     type: 'button', class: 'primary tut-next-btn', style: 'min-width:44px;min-height:44px;',
-  }, isLast ? 'Done' : 'Next');
+  });
+  nextBtn.appendChild(buildArrowLabel(doc, isLast ? 'Done' : 'Next', 'next'));
   nextBtn.addEventListener('click', () => {
     if (isLast) {
       if (typeof onComplete === 'function') onComplete();

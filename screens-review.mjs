@@ -8,7 +8,7 @@ import { navigate } from './nav.mjs';
 import { presentItem } from './presentation.mjs';
 import { renderPbq } from './pbq.mjs';
 import { renderExhibit } from './exhibit.mjs';
-import { el, arrowButton } from './setup-ui.mjs';
+import { el, arrowButton, buildSubScreenBar } from './setup-ui.mjs';
 import { renderQuizMc, startMissedRetry, buildAnswerToolsRow, buildPartialCreditBanner } from './screens.mjs';
 import { loadScholarShard } from './data-load.mjs';
 import { loadAllScholarGuides } from './scholar-data.mjs';
@@ -208,6 +208,7 @@ export function renderMissedReviewScreen(container) {
     return;
   }
   const sec = el('section', 'sofos-screen sofos-review-screen');
+  sec.appendChild(buildSubScreenBar('Results', () => navigate('results')));
   const head = el('div', 'page-head');
   head.appendChild(el('p', 'label', 'Latest session results'));
   head.appendChild(el('h1', 'sofos-h1', 'Missed questions'));
@@ -399,8 +400,16 @@ function buildCompactReviewItem(entry, built, openByDefault) {
   return det;
 }
 
-// Build the Session Review header and top Back / Expand All bar.
+// Build the Session Review top breadcrumb bar (← Back to Results + Expand All) and page header.
 function buildReviewHeaderAndTopBar({ run, totalItems, missedCount, backScreen, runTone, initialExpanded, go, onToggleExpand }) {
+  const expandBtn = el('button', 'small sofos-btn', initialExpanded ? 'Collapse All' : 'Expand All');
+  expandBtn.type = 'button';
+  expandBtn.addEventListener('click', () => {
+    const next = onToggleExpand();
+    expandBtn.textContent = next ? 'Collapse All' : 'Expand All';
+  });
+  const topNav = buildSubScreenBar('Results', () => go(backScreen), { rightActions: [expandBtn] });
+
   const head = el('div', 'page-head');
   const labelRow = el('p', 'label', run.mode === 'adaptive' ? 'Adaptive Practice Review' : 'SY0-801 Practice Exam Review');
   const modeTag = el('span', 'tag', run.mode === 'adaptive' ? 'Adaptive' : 'Exam');
@@ -412,17 +421,6 @@ function buildReviewHeaderAndTopBar({ run, totalItems, missedCount, backScreen, 
     el('h1', 'sofos-h1', run.title || 'Question Review'),
     el('p', 'lede sofos-lead', `${totalItems} ${totalItems === 1 ? 'question' : 'questions'} · ${missedCount} missed · ✓ marks the correct answer, ✕ marks your answer.`)
   );
-
-  const topNav = el('div', 'sofos-row-between review-top-actions');
-  const topBack = arrowButton('small sofos-btn', 'Back to Results', 'back');
-  topBack.addEventListener('click', () => go(backScreen));
-  const expandBtn = el('button', 'small sofos-btn', initialExpanded ? 'Collapse All' : 'Expand All');
-  expandBtn.type = 'button';
-  expandBtn.addEventListener('click', () => {
-    const next = onToggleExpand();
-    expandBtn.textContent = next ? 'Collapse All' : 'Expand All';
-  });
-  topNav.append(topBack, expandBtn);
   return { head, topNav, expandBtn };
 }
 
@@ -451,12 +449,10 @@ export function renderSessionReviewScreen(container, stateArg = state, navArg = 
   if (!run || !run.entries.length) {
     const emptySec = el('section', 'sofos-screen sofos-review-screen');
     emptySec.append(
+      buildSubScreenBar('Home', () => go('home')),
       el('h1', 'sofos-h1', 'Question Review'),
       el('p', 'muted sofos-lead', 'No completed Exam or Adaptive session is loaded for question review.')
     );
-    const backBtn = arrowButton('sofos-btn', 'Return Home', 'back');
-    backBtn.addEventListener('click', () => go('home'));
-    emptySec.appendChild(backBtn);
     container.appendChild(emptySec);
     return;
   }
@@ -487,7 +483,7 @@ export function renderSessionReviewScreen(container, stateArg = state, navArg = 
       return allExpanded;
     },
   });
-  sec.append(head, topNav);
+  sec.append(topNav, head);
 
   const pillBar = el('div', 'sofos-pill-row review-filter-bar');
   pillBar.dataset.tone = runTone;
@@ -539,14 +535,12 @@ export function renderSessionReviewScreen(container, stateArg = state, navArg = 
 
   renderList();
 
-  const bottomActions = el('div', 'navrow actions');
-  const backBtn = arrowButton('sofos-btn', 'Back to Results', 'back');
-  backBtn.addEventListener('click', () => go(backScreen));
+  const bottomActions = el('div', 'actions sofos-action-row');
   const homeBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Return Home');
   homeBtn.type = 'button';
   homeBtn.dataset.tone = runTone;
   homeBtn.addEventListener('click', () => go('home'));
-  bottomActions.append(backBtn, homeBtn);
+  bottomActions.appendChild(homeBtn);
   sec.appendChild(bottomActions);
   container.appendChild(sec);
   globalThis.scrollTo?.(0, 0);

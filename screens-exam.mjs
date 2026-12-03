@@ -22,7 +22,7 @@ import {
 import { scoreItem } from './engine.mjs';
 import { timeBucket } from './analytics.mjs';
 import { createTelemetrySession, buildBatchPayload, sendTelemetryBatch } from './telemetry.mjs';
-import { el, arrowButton, ARROW_BACK, ARROW_NEXT, confirmDialog } from './setup-ui.mjs';
+import { el, arrowButton, buildSubScreenBar, ARROW_BACK, ARROW_NEXT, confirmDialog } from './setup-ui.mjs';
 import { formatCountdown, startCountdown, buildExamNavigator, renderAssessmentCard } from './exam-ui.mjs';
 import { recordRunHistory } from './history.mjs';
 
@@ -112,14 +112,14 @@ export function renderExamSetupScreen(container) {
   clearActiveTimer();
   container.innerHTML = '';
   const sec = el('section', 'sofos-screen sofos-exam-setup');
+  sec.appendChild(buildSubScreenBar('Exam', () => navigate('exam-hub')));
 
   const head = el('div', 'page-head');
   const lbl = el('p', 'label', 'Shared Test Bank · Timed Assessment');
   const tag = el('span', 'tag', 'Exam');
   tag.dataset.tone = 'violet';
   lbl.appendChild(tag);
-  head.append(lbl, el('h1', 'sofos-h1', 'SY0-801 Practice Exam'));
-  head.appendChild(el('p', 'lede sofos-lead', `${EXAM_COUNT} questions · ${EXAM_MINUTES} minutes · 4–5 PBQs placed first.`));
+  head.append(lbl, el('h1', 'sofos-h1', 'SY0-801 Practice Exam'), el('p', 'lede sofos-lead', `${EXAM_COUNT} questions · ${EXAM_MINUTES} minutes · 4–5 PBQs placed first.`));
   sec.appendChild(head);
 
   const openExam = state.exam && !state.exam.finished && !state.exam.summary
@@ -178,8 +178,8 @@ export function renderExamSetupScreen(container) {
 
   const errMsg = el('p', 'sofos-error', '');
   const actions = el('div', 'navrow actions');
-  const backBtn = arrowButton('sofos-btn', 'Mode', 'back');
-  backBtn.addEventListener('click', () => navigate('mode'));
+  const backBtn = arrowButton('sofos-btn', 'Exam', 'back');
+  backBtn.addEventListener('click', () => navigate('exam-hub'));
 
   const startBtn = arrowButton('primary sofos-btn sofos-btn-primary', 'Start 90-Minute Exam', 'next');
   startBtn.dataset.tone = 'violet';
@@ -493,7 +493,7 @@ export function renderExamResultsScreen(container) {
   tag.dataset.tone = 'violet';
   lbl.appendChild(tag);
   head.append(lbl, el('h1', 'sofos-h1', summary.passed ? 'Exam Passed' : 'Exam Complete'));
-  sec.appendChild(head);
+  sec.append(buildSubScreenBar('Home', () => navigate('home')), head);
 
   const verdict = el('section', 'panel exam-verdict');
   verdict.dataset.tone = 'violet';
@@ -605,13 +605,11 @@ export function renderAdaptiveSetupScreen(container) {
   clearActiveTimer();
   container.innerHTML = '';
   const sec = el('section', 'sofos-screen sofos-adaptive-setup');
-
   const head = el('div', 'page-head');
   const lbl = el('p', 'label', 'Rasch 1PL Computer-Adaptive Test');
   lbl.appendChild(el('span', 'tag sofos-badge sofos-badge-beta', 'Beta'));
-  head.append(lbl, el('h1', 'sofos-h1', 'Adaptive Practice Exam'));
-  head.appendChild(el('p', 'lede sofos-lead', `${MIN_ITEMS}–${MAX_ITEMS} questions · ${ADAPTIVE_MINUTES} minutes · 100–900 scale.`));
-  sec.appendChild(head);
+  head.append(lbl, el('h1', 'sofos-h1', 'Adaptive Practice Exam'), el('p', 'lede sofos-lead', `${MIN_ITEMS}–${MAX_ITEMS} questions · ${ADAPTIVE_MINUTES} minutes · 100–900 scale.`));
+  sec.append(buildSubScreenBar('Exam', () => navigate('exam-hub')), head);
 
   const openAdaptive = state.adaptive && !state.adaptive.finished && !state.adaptive.summary
     && Boolean(state.adaptive.currentItem || state.adaptive.currentItemId);
@@ -634,8 +632,8 @@ export function renderAdaptiveSetupScreen(container) {
 
   const errMsg = el('p', 'sofos-error', '');
   const actions = el('div', 'navrow actions');
-  const backBtn = arrowButton('sofos-btn', 'Mode', 'back');
-  backBtn.addEventListener('click', () => navigate('mode'));
+  const backBtn = arrowButton('sofos-btn', 'Exam', 'back');
+  backBtn.addEventListener('click', () => navigate('exam-hub'));
 
   const startBtn = arrowButton('primary sofos-btn sofos-btn-primary', 'Start Adaptive Session', 'next');
   startBtn.dataset.tone = 'gold';
@@ -856,7 +854,7 @@ export function renderAdaptiveResultsScreen(container) {
   const lbl = el('p', 'label', 'Adaptive Practice Result');
   lbl.appendChild(el('span', 'tag sofos-badge sofos-badge-beta', 'Beta'));
   head.append(lbl, el('h1', 'sofos-h1', summary.notFinished ? 'Adaptive Session Timed Out (Not Finished)' : 'Adaptive Estimate Complete'));
-  sec.appendChild(head);
+  sec.append(buildSubScreenBar('Home', () => navigate('home')), head);
 
   const verdict = el('section', 'panel exam-verdict');
   verdict.dataset.tone = 'gold';

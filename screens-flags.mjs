@@ -11,7 +11,7 @@ import { createQuizSession } from './session.mjs';
 import { getSettings } from './settings.mjs';
 import { saveSession } from './storage.mjs';
 import { navigate as defaultNavigate } from './nav.mjs';
-import { el, arrowButton } from './setup-ui.mjs';
+import { el, arrowButton, buildSubScreenBar } from './setup-ui.mjs';
 
 let renderSequence = 0;
 
@@ -150,6 +150,7 @@ export function renderFlaggedScreen(container, stateArg = defaultState, navArg =
 
   container.innerHTML = '';
   const sec = el('section', 'sofos-screen flagged-screen');
+  sec.appendChild(buildSubScreenBar('Home', () => navFn('home')));
 
   const head = el('div', 'page-head');
   const lbl = el('p', 'label', 'Review Workbench');
@@ -275,13 +276,6 @@ export function renderFlaggedScreen(container, stateArg = defaultState, navArg =
         }));
       }
       bodyHost.appendChild(listEl);
-
-      const footerActions = el('div', 'actions sofos-action-row');
-      const homeBtn = el('button', 'sofos-btn', 'Return Home');
-      homeBtn.type = 'button';
-      homeBtn.addEventListener('click', () => navFn('home'));
-      footerActions.appendChild(homeBtn);
-      bodyHost.appendChild(footerActions);
     };
 
     renderList();

@@ -4,7 +4,7 @@
  * tutorial explaining every button and setting on first visit (replayable anytime).
  */
 
-import { el, arrowButton } from './setup-ui.mjs';
+import { el, arrowButton, buildSubScreenBar } from './setup-ui.mjs';
 import { isEditableTarget } from './cards-ui.mjs';
 import { deriveDecks } from './flashcards.mjs';
 import { shuffleList } from './presentation.mjs';
@@ -210,29 +210,30 @@ function renderDrillTutorial(container, onFinish) {
   container.appendChild(wrap);
 }
 
-// Render the SRS Drill deck selection grid with mastery summaries and a "How Drill Works" button.
+// Render the SRS Drill deck selection grid with top breadcrumb bar, uniform deck badges, and Guide action.
 function renderDrillDeckPicker(container, decks, onSelect, onOpenTutorial) {
   const srsMap = loadSrs();
   const now = Date.now();
   const wrap = el('section', 'sofos-screen sofos-drill-picker');
-  const head = el('div', 'page-head');
-  const headRow = el('div', 'drill-head-row');
-  const titleBox = el('div', '');
-  titleBox.appendChild(el('p', 'label', 'Spaced Repetition'));
-  titleBox.appendChild(el('h1', 'sofos-h1', 'SRS Drill'));
   const helpBtn = el('button', 'small sofos-btn', 'How Drill Works');
   helpBtn.type = 'button';
   helpBtn.dataset.tone = 'blue';
   helpBtn.addEventListener('click', onOpenTutorial);
-  headRow.append(titleBox, helpBtn);
-  head.append(headRow, el('p', 'lede sofos-lead', 'Spaced-repetition recall decks with review intervals and saved quiz questions.'));
+  wrap.appendChild(buildSubScreenBar('Practice', () => navigate('practice'), { rightActions: [helpBtn] }));
+
+  const head = el('div', 'page-head');
+  head.append(
+    el('p', 'label', 'Spaced Repetition'),
+    el('h1', 'sofos-h1', 'SRS Drill'),
+    el('p', 'lede sofos-lead', 'Spaced-repetition recall decks with review intervals and saved quiz questions.'),
+  );
   wrap.appendChild(head);
 
   const grid = el('div', 'type-grid sofos-card-grid');
   for (const deck of decks) {
     const summary = getMasterySummary(deck.cards, now, srsMap);
     const card = el('article', 'mode-tile sofos-deck-card');
-    const top = el('div', 'sofos-row-between');
+    const top = el('div', 'sofos-deck-head');
     top.appendChild(el('h2', 'sofos-h2', deck.title));
     const countTag = el('span', 'tag sofos-badge', `${deck.cards.length} ${deck.cards.length === 1 ? 'card' : 'cards'}`);
     countTag.dataset.tone = 'blue';
@@ -251,11 +252,18 @@ function renderDrillDeckPicker(container, decks, onSelect, onOpenTutorial) {
   container.appendChild(wrap);
 }
 
-// Build SRS rating buttons (Again / Hard / Good / Easy), Known toggle, Previous/Next, and deck tools.
+// Build Flip->Rate swapped controls, Known toggle, Previous/Next, and deck tools.
 function buildDrillStageControls(isSavedDeck, handlers) {
   const frag = document.createDocumentFragment();
-  const rateHint = el('p', 'sofos-muted cards-rate-hint', 'Flip card to rate (Space)');
+  const flipBtn = el('button', 'primary sofos-btn sofos-btn-primary drill-flip-btn', 'Flip Card (Space)');
+  flipBtn.type = 'button';
+  flipBtn.dataset.tone = 'blue';
+  flipBtn.addEventListener('click', handlers.onFlip);
+
+  const rateHint = el('p', 'sofos-muted cards-rate-hint', 'Rate recall (1–4)');
+  rateHint.hidden = true;
   const rateRow = el('div', 'srs-rate-row');
+  rateRow.hidden = true;
 
   // Create one rating button wired to handlers.onRate.
   const makeRateBtn = (label, tone, rating) => {
@@ -274,7 +282,7 @@ function buildDrillStageControls(isSavedDeck, handlers) {
 
   const navRow = el('div', 'navrow actions');
   const prevBtn = arrowButton('sofos-btn', 'Previous', 'back');
-  const nextBtn = arrowButton('primary sofos-btn sofos-btn-primary', 'Next', 'next');
+  const nextBtn = arrowButton('sofos-btn', 'Next', 'next');
   prevBtn.addEventListener('click', handlers.onPrev);
   nextBtn.addEventListener('click', handlers.onNext);
   navRow.append(prevBtn, nextBtn);
@@ -297,8 +305,8 @@ function buildDrillStageControls(isSavedDeck, handlers) {
     deleteBtn.addEventListener('click', handlers.onDeleteSaved);
     toolRow.appendChild(deleteBtn);
   }
-  frag.append(rateHint, rateRow, navRow, toolRow);
-  return { frag, rateHint, prevBtn, nextBtn, againBtn, hardBtn, goodBtn, easyBtn, knownBtn, shuffleBtn, deleteBtn };
+  frag.append(flipBtn, rateHint, rateRow, navRow, toolRow);
+  return { frag, flipBtn, rateHint, rateRow, prevBtn, nextBtn, againBtn, hardBtn, goodBtn, easyBtn, knownBtn, shuffleBtn, deleteBtn };
 }
 
 // Build the Deck Complete summary panel shown after rating the final card in a drill session.
@@ -437,18 +445,20 @@ function getDrillFaceLabel(isSavedDeck, reverse, flipped) {
   return flipped ? `${backWord} — tap to flip back` : `${frontWord} — tap to flip`;
 }
 
-// Disable drill stage controls when empty or complete.
+// Disable and hide drill stage flip/rating controls when empty or complete.
 function setInactiveDrillUi(ui, rateBtns, counterText) {
   ui.counter.textContent = counterText;
   ui.flipBox.hidden = true;
   ui.backLinksRow.hidden = true;
-  ui.ctrls.rateHint.textContent = '';
+  ui.ctrls.flipBtn.hidden = true;
+  ui.ctrls.rateRow.hidden = true;
+  ui.ctrls.rateHint.hidden = true;
   for (const b of [...rateBtns, ui.ctrls.prevBtn, ui.ctrls.knownBtn, ui.ctrls.shuffleBtn]) b.disabled = true;
   if (ui.ctrls.deleteBtn) ui.ctrls.deleteBtn.disabled = true;
   ui.ctrls.nextBtn.querySelector('.lbl').firstChild.nodeValue = 'Finish';
 }
 
-// Sync rating buttons, face labels, back-links, and empty/complete panels from drill stage state.
+// Sync flip/rating swap, face labels, back-links, and empty/complete panels from drill stage state.
 function syncDrillStageUi(st, ui, onNavigate) {
   const srsMap = loadSrs();
   const summary = getMasterySummary(st.baseCards, Date.now(), srsMap);
@@ -478,8 +488,10 @@ function syncDrillStageUi(st, ui, onNavigate) {
   ui.ctrls.hardBtn.textContent = `Hard · ${iv.hard}`;
   ui.ctrls.goodBtn.textContent = `Good · ${iv.good}`;
   ui.ctrls.easyBtn.textContent = `Easy · ${iv.easy}`;
+  ui.ctrls.flipBtn.hidden = st.flipped;
+  ui.ctrls.rateRow.hidden = !st.flipped;
+  ui.ctrls.rateHint.hidden = !st.flipped;
   for (const b of rateBtns) b.disabled = !st.flipped;
-  ui.ctrls.rateHint.textContent = st.flipped ? 'Rate recall (1–4)' : 'Flip card to rate (Space)';
 
   ui.counter.textContent = `${st.index + 1} / ${st.cards.length}`;
   const showBack = st.reverse ? !st.flipped : st.flipped;
@@ -495,25 +507,20 @@ function syncDrillStageUi(st, ui, onNavigate) {
   syncDrillBackLinks(ui.backLinksRow, card, st.flipped, onNavigate);
 }
 
-// Build a single compact drill stage header row (All Decks, deck metadata, Guide).
+// Build a uniform top breadcrumb bar (← All Decks | Guide) plus compact deck metadata strip.
 function buildDrillStageHeader(deckTitle, onBack, onOpenTutorial) {
-  const topBar = el('div', 'drill-top');
-  const backBtn = el('button', 'small study-end sofos-btn', 'All Decks');
-  backBtn.type = 'button';
-  backBtn.addEventListener('click', onBack);
+  const helpBtn = el('button', 'small sofos-btn', 'Guide');
+  helpBtn.type = 'button';
+  helpBtn.title = 'How Drill Works';
+  helpBtn.setAttribute('aria-label', 'Guide: How Drill Works');
+  helpBtn.addEventListener('click', onOpenTutorial);
+  const topBar = buildSubScreenBar('Decks', onBack, { backLabel: 'All Decks', rightActions: [helpBtn] });
 
   const metaRow = el('div', 'drill-meta');
   const masteryTag = el('span', 'tag sofos-badge', '');
   masteryTag.dataset.tone = 'scholar';
   const counter = el('span', 'tag sofos-badge', '');
   metaRow.append(el('span', 'tag', deckTitle), counter, masteryTag);
-
-  const helpBtn = el('button', 'small sofos-btn', 'Guide');
-  helpBtn.type = 'button';
-  helpBtn.title = 'How Drill Works';
-  helpBtn.setAttribute('aria-label', 'Guide: How Drill Works');
-  helpBtn.addEventListener('click', onOpenTutorial);
-  topBar.append(backBtn, metaRow, helpBtn);
   return { topBar, metaRow, masteryTag, counter };
 }
 
@@ -529,6 +536,7 @@ function buildDrillHandlers(st, deck, exitStage, sync) {
     sync();
   };
   return {
+    onFlip: () => { if (st.cards.length && !st.completed) { st.flipped = !st.flipped; sync(); } },
     onPrev: () => { if (st.cards.length) { st.index = Math.max(0, st.index - 1); st.flipped = false; sync(); } },
     onNext: () => {
       if (!st.cards.length || st.completed || st.index >= st.cards.length - 1) { exitStage(); return; }
@@ -627,7 +635,7 @@ function renderDrillStage(container, deck, onBack, onOpenTutorial) {
   const ctrls = buildDrillStageControls(isSavedDeck, handlers);
   const ui = { masteryTag: hdr.masteryTag, counter: hdr.counter, emptyBox, completePanel, flipBox, sideLabel, cardBody, backLinksRow, ctrls };
 
-  wrap.append(hdr.topBar, filters.filterRow, emptyBox, completePanel.box, flipBox, backLinksRow, ctrls.frag, el('p', 'sofos-muted', 'Shortcuts: Space flip · 1–4 rate · K toggle known · ← / → prev / next'));
+  wrap.append(hdr.topBar, hdr.metaRow, filters.filterRow, emptyBox, completePanel.box, flipBox, backLinksRow, ctrls.frag, el('p', 'sofos-muted', 'Shortcuts: Space flip · 1–4 rate · K toggle known · ← / → prev / next'));
   onKeyDown = createDrillKeyHandler(st, {
     cleanup: cleanupKeyHandler,
     flip: () => { st.flipped = !st.flipped; sync(); },
