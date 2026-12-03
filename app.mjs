@@ -32,20 +32,32 @@ export function announce(message) {
   if (region) region.textContent = String(message || '');
 }
 
-/** Update the footer version label with the app version and release date. */
-function updateVersionFooter(manifest) {
-  const el = globalThis.document?.getElementById('app-version');
+const RELEASE_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** Format an ISO YYYY-MM-DD date string as 'D Mon YYYY' in UTC, or return empty string. */
+function formatReleaseDate(rawDate) {
+  const iso = String(rawDate || '').trim().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+  const dt = new Date(`${iso}T12:00:00Z`);
+  if (Number.isNaN(dt.getTime()) || dt.toISOString().slice(0, 10) !== iso) return '';
+  return `${dt.getUTCDate()} ${RELEASE_MONTHS[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`;
+}
+
+/** Update the footer version label from manifest.version and <meta name="sofos-updated">. */
+export function updateVersionFooter(manifest, doc = globalThis.document) {
+  const el = doc?.getElementById?.('app-version');
   if (!el || !manifest) return;
-  const ver = manifest.version || 'v2.0.1';
-  const rawDate = String(manifest.bankVersion || '').slice(0, 10);
-  let dateStr = '1 Dec 2026';
-  if (/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
-    const dt = new Date(`${rawDate}T12:00:00Z`);
-    if (!Number.isNaN(dt.getTime())) {
-      dateStr = dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-    }
-  }
-  el.textContent = `Sofos · ${ver} · ${dateStr}`;
+  const parts = String(el.textContent || '').split('·').map((s) => s.trim()).filter(Boolean);
+  const existingVer = parts.find((p) => /^v\d/i.test(p)) || '';
+  const existingDate = parts.length >= 3 ? parts[parts.length - 1] : '';
+  const ver = String(manifest.version || existingVer || '').trim();
+  const metaDate = doc?.querySelector?.('meta[name="sofos-updated"]')?.getAttribute?.('content') || '';
+  const dateStr = formatReleaseDate(metaDate)
+    || formatReleaseDate(manifest.releaseDate)
+    || formatReleaseDate(manifest.bankVersion)
+    || existingDate;
+  const label = ['Sofos', ver, dateStr].filter(Boolean).join(' · ');
+  if (label) el.textContent = label;
 }
 
 /** Register `./sw.js` so core assets and all study shards auto-cache silently for offline use. */
