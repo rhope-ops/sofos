@@ -3,11 +3,30 @@
  * for Sofos, enforcing live-exam navigation locks and accessible focus management.
  */
 
-import { setState, state } from './app-state.mjs';
-import { confirmDialog } from './setup-ui.mjs';
+import { setState, state, subscribe } from './app-state.mjs';
 import { loadLastResult } from './storage.mjs';
 
 const LIVE_EXAM_SCREENS = new Set(['exam', 'adaptive']);
+const NON_FLIP_SCREENS = new Set(['quiz', 'exam', 'adaptive', 'welcome', 'tutorial']);
+const FLIP_LABELS = Object.freeze({
+  home: 'Stats',
+  mode: 'Mode',
+  'quiz-setup': 'Quiz',
+  results: 'Results',
+  'exam-setup': 'Exam',
+  'exam-results': 'Results',
+  'adaptive-setup': 'Adaptive',
+  'adaptive-results': 'Results',
+  'missed-review': 'Review',
+  'session-review': 'Review',
+  scholar: 'Scholar',
+  cheatsheets: 'Sheets',
+  glossary: 'Glossary',
+  cards: 'Cards',
+  flagged: 'Flagged',
+  settings: 'Settings',
+});
+const SWAP_ICON = '<svg class="ico ctx-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4.75H14M11 1.75 14 4.75 11 7.75M14 11.25H2M5 8.25 2 11.25 5 14.25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let routeListener = null;
 
 /** Register a route change callback invoked whenever `navigate` or `goBack` runs. */
@@ -102,7 +121,46 @@ export function resultsTarget() {
   return 'results';
 }
 
-/** Sync the exam lock, the current section, and the header links. */
+/** Resolve the quick-flip context target (`#context-link`) between active Quiz and the last non-quiz screen. */
+export function contextFlipTarget(currentScreen = state.screen) {
+  if (LIVE_EXAM_SCREENS.has(currentScreen) || currentScreen === 'tutorial' || !quizOpen()) return null;
+  if (currentScreen !== 'quiz') {
+    return { screen: 'quiz', params: {}, label: 'Resume', ariaLabel: 'Resume Quiz', tone: 'blue' };
+  }
+  const last = state.lastNonQuizRoute;
+  if (!last || !last.screen || NON_FLIP_SCREENS.has(last.screen)) return null;
+  const shortName = FLIP_LABELS[last.screen] || 'Back';
+  const tone = ['scholar', 'glossary', 'cheatsheets'].includes(last.screen) ? 'scholar' : 'blue';
+  return {
+    screen: last.screen,
+    params: { ...(last.params || {}) },
+    label: shortName,
+    ariaLabel: `Return to ${shortName}`,
+    tone,
+  };
+}
+
+/** Sync the `#context-link` quick-flip button visibility, label, and tone. */
+export function syncContextLink(screen = state.screen, doc = globalThis.document) {
+  const btn = doc?.getElementById?.('context-link');
+  if (!btn) return;
+  const target = contextFlipTarget(screen);
+  btn.hidden = !target;
+  if (!target) {
+    btn.innerHTML = '';
+    delete btn.dataset.tone;
+    delete btn.dataset.context;
+    btn.removeAttribute('aria-label');
+    return;
+  }
+  btn.dataset.tone = target.tone;
+  btn.dataset.context = target.screen;
+  btn.innerHTML = `${SWAP_ICON}<span>${target.label}</span>`;
+  btn.setAttribute('aria-label', target.ariaLabel);
+  btn.title = target.ariaLabel;
+}
+
+/** Sync the exam lock, the current section, the header links, and the quick-flip button. */
 function syncHeaderIndicators(screen) {
   if (typeof globalThis.document === 'undefined') return;
   const doc = globalThis.document;
@@ -119,6 +177,7 @@ function syncHeaderIndicators(screen) {
     btn.setAttribute('aria-disabled', String(!open));
     btn.title = '';
   }
+  syncContextLink(screen, doc);
 }
 
 /** Navigate to a target screen with optional route parameters and history push. */
@@ -133,6 +192,11 @@ export function navigate(screen, params = {}, opts = {}) {
   const memory = {};
   if (nextScreen === 'quiz' || nextScreen === 'glossary') memory.lastStudy = nextScreen;
   if (RESULT_SCREENS.has(nextScreen)) memory.lastResults = nextScreen;
+  if (!NON_FLIP_SCREENS.has(nextScreen)) {
+    memory.lastNonQuizRoute = { screen: nextScreen, params: nextParams };
+  } else if (nextScreen === 'quiz' && state.screen && !NON_FLIP_SCREENS.has(state.screen)) {
+    memory.lastNonQuizRoute = { screen: state.screen, params: { ...(state.params || {}) } };
+  }
   setState({ screen: nextScreen, params: nextParams, navHistory: history, ...memory });
   syncHeaderIndicators(nextScreen);
   syncBrowserHash(nextScreen, nextParams, opts);
@@ -146,7 +210,10 @@ export function goBack(fallback = 'home') {
   const prev = history.pop();
   const target = prev ? prev.screen : fallback;
   const params = prev ? prev.params : {};
-  setState({ screen: target, params, navHistory: history });
+  const memory = !NON_FLIP_SCREENS.has(target)
+    ? { lastNonQuizRoute: { screen: target, params: { ...params } } }
+    : {};
+  setState({ screen: target, params, navHistory: history, ...memory });
   syncHeaderIndicators(target);
   syncBrowserHash(target, params, { replace: true });
   if (routeListener) routeListener(target, params);
@@ -324,6 +391,11 @@ export function renderChrome(root, opts = {}) {
       if (to && to !== state.screen) navigate(to);
     });
   }
+  bind(doc.getElementById?.('context-link'), 'click', () => {
+    closeMenu();
+    const target = contextFlipTarget(state.screen);
+    if (target) navigate(target.screen, target.params);
+  });
   bind(toggle, 'click', () => {
     if (!panel) return;
     const nextOpen = panel.hidden;
@@ -332,19 +404,7 @@ export function renderChrome(root, opts = {}) {
     if (nextOpen) navOnly(false, doc);
   });
   bind(doc.getElementById?.('menu-settings'), 'click', () => { closeMenu(); navigate('settings'); });
-  bind(doc.getElementById?.('menu-tutorial'), 'click', () => { closeMenu(); navigate('tutorial', { replay: true }); });
-  bind(doc.getElementById?.('menu-offline'), 'click', () => { closeMenu(); opts.onOfflinePack?.(); });
-  bind(doc.getElementById?.('menu-diagnostics'), 'click', () => { closeMenu(); opts.onDiagnostics?.(); });
-  bind(doc.getElementById?.('menu-reset'), 'click', () => {
-    closeMenu();
-    confirmDialog({
-      label: 'This device',
-      title: 'Delete local data',
-      text: 'Deletes your nickname, sessions, exams, scores, settings, saved cards and review notes on this device. Export notes first: Diagnostics.',
-      action: 'Delete',
-      onConfirm: () => opts.onReset?.(),
-    });
-  });
+  cleanups.push(subscribe(() => syncContextLink(state.screen, doc)));
 
   if (typeof globalThis.window !== 'undefined') {
     const win = globalThis.window;
@@ -352,7 +412,7 @@ export function renderChrome(root, opts = {}) {
     const handleHashNav = () => {
       if (LIVE_EXAM_SCREENS.has(state.screen)) { syncBrowserHash(state.screen, state.params, { replace: true }); return; }
       const parsed = parseHashRoute(win.location?.hash);
-      if (parsed && parsed.screen !== state.screen) navigate(parsed.screen, parsed.params, { replace: true, fromPopstate: true });
+      if (parsed && formatHashRoute(parsed.screen, parsed.params) !== formatHashRoute(state.screen, state.params)) navigate(parsed.screen, parsed.params, { replace: true, fromPopstate: true });
     };
     bind(win, 'popstate', handleHashNav);
     bind(win, 'hashchange', handleHashNav);

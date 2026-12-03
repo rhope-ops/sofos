@@ -141,11 +141,8 @@ export function installOptionStrikethrough(container, opts = {}) {
  */
 export function installStudyKeys(container, opts = {}) {
   const targetDoc = container?.ownerDocument || (typeof document !== 'undefined' ? document : null);
-  if (!targetDoc) {
-    return () => {};
-  }
-
-  const cleanupStrike = installOptionStrikethrough(container, opts);
+  if (!targetDoc) return () => {};
+  const cleanupStrike = opts.enableStrikethrough === false ? () => {} : installOptionStrikethrough(container, opts);
 
   // Dispatch keyboard events to the configured study handlers.
   function onKeyDown(evt) {

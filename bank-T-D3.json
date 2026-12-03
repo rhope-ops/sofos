@@ -42,7 +42,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Server"
+      "Data sovereignty",
+      "Deployment models (Hybrid, Private, Public, Community)"
+    ],
+    "stem_clues": [
+      "cloud provider allocates runtime capacity automatically"
     ]
   },
   {
@@ -86,7 +90,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Physical segmentation"
+    ],
+    "stem_clues": [
+      "environment restricted exclusively",
+      "restricted tenant group"
+    ]
   },
   {
     "id": "T30003",
@@ -260,7 +271,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Air-gapped network"
+    ],
+    "stem_clues": [
+      "remote telemetry links",
+      "standalone offline separation"
+    ]
   },
   {
     "id": "T30004",
@@ -306,8 +324,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Microservices",
-      "Service"
+      "Microservices"
+    ],
+    "stem_clues": [
+      "independent microservices communicating",
+      "adopting this distributed"
     ]
   },
   {
@@ -456,7 +477,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Physical segmentation"
+    ],
+    "stem_clues": [
+      "racks inside an automated",
+      "emergency shutoff gear"
+    ]
   },
   {
     "id": "T30006",
@@ -579,8 +607,11 @@
     "logit": null,
     "key_terms": [
       "Availability",
-      "Service",
       "Metrics"
+    ],
+    "stem_clues": [
+      "component rollups and service-level",
+      "exceeded its combined dependency"
     ]
   },
   {
@@ -624,7 +655,13 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Deployment models (Hybrid, Private, Public, Community)"
+    ],
+    "stem_clues": [
+      "security advantage distinguishes"
+    ]
   },
   {
     "id": "T30008",
@@ -670,9 +707,11 @@
     "logit": null,
     "key_terms": [
       "Uninterruptible power supply",
-      "Operational",
-      "Hardware",
-      "Server"
+      "Operational"
+    ],
+    "stem_clues": [
+      "uninterruptible power supply",
+      "municipal grid outage"
     ]
   },
   {
@@ -744,6 +783,9 @@
     "key_terms": [
       "Operational",
       "Encryption"
+    ],
+    "stem_clues": [
+      "centralized console to govern storage encryption"
     ]
   },
   {
@@ -791,6 +833,10 @@
     "key_terms": [
       "SQL",
       "Third-party"
+    ],
+    "stem_clues": [
+      "inside a cloud",
+      "accessing decryption secrets"
     ]
   },
   {
@@ -837,6 +883,10 @@
     "logit": null,
     "key_terms": [
       "Masking"
+    ],
+    "stem_clues": [
+      "support agents view",
+      "masking applied to this display"
     ]
   },
   {
@@ -886,6 +936,10 @@
       "Encryption",
       "Symmetric",
       "Hash"
+    ],
+    "stem_clues": [
+      "approved hash function against symmetric encryption",
+      "hash function apart"
     ]
   },
   {
@@ -929,7 +983,15 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Data transpose",
+      "Retention"
+    ],
+    "stem_clues": [
+      "whole-drive cipher deployment",
+      "recovery and retirement procedures"
+    ]
   },
   {
     "id": "T30014",
@@ -1052,6 +1114,10 @@
     "logit": null,
     "key_terms": [
       "Compliance"
+    ],
+    "stem_clues": [
+      "breach filings sent",
+      "reasons explaining a filing delay"
     ]
   },
   {
@@ -1096,7 +1162,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Data subprocessor"
+    ],
+    "stem_clues": [
+      "subcontract encrypted backup",
+      "secure from the client controller"
+    ]
   },
   {
     "id": "T30016",
@@ -1144,6 +1217,10 @@
       "NIST SP 800-53",
       "PDF",
       "Physical"
+    ],
+    "stem_clues": [
+      "prints visible sensitivity headers on physical",
+      "human-readable attributes"
     ]
   },
   {
@@ -1189,8 +1266,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Third-party",
-      "Reviews"
+      "Third-party"
+    ],
+    "stem_clues": [
+      "third-party platform holding squadron",
+      "limiting the geographic"
     ]
   },
   {
@@ -1239,8 +1319,11 @@
     "logit": null,
     "key_terms": [
       "NIST SP 800-53",
-      "Servers",
-      "Reviews"
+      "Servers"
+    ],
+    "stem_clues": [
+      "SP 800-53 MP-6",
+      "formal media sanitization"
     ]
   },
   {
@@ -1365,6 +1448,10 @@
     "key_terms": [
       "GDPR",
       "Privacy"
+    ],
+    "stem_clues": [
+      "inspects breach-handling summaries",
+      "violated GDPR breach notification duties"
     ]
   },
   {
@@ -1411,8 +1498,10 @@
     "logit": null,
     "key_terms": [
       "CCPA/CPRA",
-      "Service",
       "Active"
+    ],
+    "stem_clues": [
+      "keep their active"
     ]
   },
   {
@@ -1459,6 +1548,9 @@
     "logit": null,
     "key_terms": [
       "Email"
+    ],
+    "stem_clues": [
+      "collecting or disclosing"
     ]
   },
   {
@@ -1604,6 +1696,9 @@
     "key_terms": [
       "Network",
       "Device"
+    ],
+    "stem_clues": [
+      "enter its clinical subnet"
     ]
   },
   {
@@ -1676,7 +1771,13 @@
       "4": "Requiring every packet between the external router and campus core to traverse the device defines a dedicated inline sensor. Inline placement lets the appliance actively inspect and drop malicious flows before they reach internal hosts."
     },
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Device placement"
+    ],
+    "stem_clues": [
+      "assigns packet-analysis probes"
+    ]
   },
   {
     "id": "T30024",
@@ -1730,6 +1831,10 @@
     "logit": null,
     "key_terms": [
       "Local"
+    ],
+    "stem_clues": [
+      "listening socket",
+      "restricted to reduce attack"
     ]
   },
   {
@@ -1782,8 +1887,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Contractor",
-      "Hardware"
+      "Contractor"
+    ],
+    "stem_clues": [
+      "cloud root custodians",
+      "SP 800-63B-4 assurance"
     ]
   },
   {
@@ -1831,8 +1939,11 @@
     "key_terms": [
       "Endpoint",
       "Physical",
-      "Reviews",
       "Ongoing"
+    ],
+    "stem_clues": [
+      "VLAN from ongoing endpoint",
+      "physical badge controls already establish trust"
     ]
   },
   {
@@ -1879,6 +1990,10 @@
     "logit": null,
     "key_terms": [
       "Compliance"
+    ],
+    "stem_clues": [
+      "compliance spreadsheets from a cloud",
+      "SP 800-207 tenet"
     ]
   },
   {
@@ -1926,6 +2041,10 @@
     "key_terms": [
       "Extortion",
       "Public"
+    ],
+    "stem_clues": [
+      "elevating extortion-malware risk",
+      "NISTIR 8374 basic"
     ]
   },
   {
@@ -1978,9 +2097,11 @@
     "key_terms": [
       "Remediation",
       "Servers",
-      "Server",
       "IP",
       "HTTPS"
+    ],
+    "stem_clues": [
+      "legacy unencrypted terminal"
     ]
   },
   {
@@ -2027,9 +2148,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Compliance",
-      "Hardening",
-      "Database"
+      "Compliance"
+    ],
+    "stem_clues": [
+      "cloud platform architect isolates twelve",
+      "compliance requires funneling inbound"
     ]
   },
   {
@@ -2101,7 +2224,11 @@
       "4": "NIST SP 800-77 Revision 1 notes that ESP transport mode fits host-to-host virtual-machine links on a local subnet. It encrypts the payload directly while preserving the original IP header for internal delivery."
     },
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "selects packet-encapsulation settings",
+      "connections with different routing"
+    ]
   },
   {
     "id": "T30032",
@@ -2144,7 +2271,15 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "SCP",
+      "FTP (insecure)"
+    ],
+    "stem_clues": [
+      "encrypted channel using an ordinary browser",
+      "NIST SP 800-113"
+    ]
   },
   {
     "id": "T30033",
@@ -2190,6 +2325,10 @@
     "logit": null,
     "key_terms": [
       "RFC"
+    ],
+    "stem_clues": [
+      "RFC 3931 L2TPv3 and mandates IPsec",
+      "tunneling protocol"
     ]
   },
   {
@@ -2237,6 +2376,10 @@
     "key_terms": [
       "IP",
       "Public"
+    ],
+    "stem_clues": [
+      "lightweight public-key tunnel",
+      "addresses without administrators managing persistent connection"
     ]
   },
   {
@@ -2284,6 +2427,10 @@
     "key_terms": [
       "NIST SP 800-53",
       "Human Resources"
+    ],
+    "stem_clues": [
+      "SP 800-53 AC-2 lifecycle",
+      "fits this temporary"
     ]
   },
   {
@@ -2336,10 +2483,11 @@
     "logit": null,
     "key_terms": [
       "Automation",
-      "Compliance",
-      "Server",
-      "File",
-      "Service"
+      "Compliance"
+    ],
+    "stem_clues": [
+      "automation entries",
+      "excessive root elevation"
     ]
   },
   {
@@ -2416,7 +2564,6 @@
     "logit": null,
     "key_terms": [
       "Operational",
-      "Server",
       "Audit"
     ]
   },
@@ -2495,6 +2642,10 @@
     "logit": null,
     "key_terms": [
       "Network"
+    ],
+    "stem_clues": [
+      "telemetry dashboard",
+      "login passwords"
     ]
   },
   {
@@ -2541,6 +2692,10 @@
     "logit": null,
     "key_terms": [
       "NIST SP 800-53"
+    ],
+    "stem_clues": [
+      "IAM role for firewall",
+      "fulfills NIST SP 800-53"
     ]
   },
   {
@@ -2589,6 +2744,10 @@
       "NIST SP 800-53",
       "Remediation",
       "Audit"
+    ],
+    "stem_clues": [
+      "alongside current duties",
+      "matches NIST SP 800-53"
     ]
   },
   {
@@ -2636,6 +2795,10 @@
     "key_terms": [
       "Operational Technology",
       "Operational"
+    ],
+    "stem_clues": [
+      "SP 800-82 Revision 3",
+      "deploying those isolation"
     ]
   },
   {
@@ -2686,6 +2849,10 @@
     "key_terms": [
       "Hardening",
       "Network"
+    ],
+    "stem_clues": [
+      "billing container image",
+      "removes unused administrative endpoints"
     ]
   },
   {
@@ -2735,6 +2902,10 @@
       "Resilience",
       "Zero-day",
       "Active"
+    ],
+    "stem_clues": [
+      "recursive DNS resolver",
+      "distinct operating systems and resolver"
     ]
   },
   {
@@ -2785,8 +2956,11 @@
       "Impersonation",
       "On-path",
       "Network",
-      "Server",
       "User"
+    ],
+    "stem_clues": [
+      "SSH transport layer",
+      "counter server impersonation before user credentials"
     ]
   },
   {
@@ -2830,7 +3004,13 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "GRE"
+    ],
+    "stem_clues": [
+      "confidentiality guarantee"
+    ]
   },
   {
     "id": "T30046",
@@ -2944,7 +3124,14 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Hot"
+    ],
+    "stem_clues": [
+      "hub goes offline",
+      "meets this continuity requirement"
+    ]
   },
   {
     "id": "T30047",
@@ -3016,6 +3203,10 @@
     "logit": null,
     "key_terms": [
       "Operational"
+    ],
+    "stem_clues": [
+      "alternate recovery facilities",
+      "operational departments with distinct"
     ]
   },
   {
@@ -3062,6 +3253,10 @@
     "logit": null,
     "key_terms": [
       "Public"
+    ],
+    "stem_clues": [
+      "coastal port authority",
+      "federal contingency guidance"
     ]
   },
   {
@@ -3105,7 +3300,15 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Simulation",
+      "Parallel processing"
+    ],
+    "stem_clues": [
+      "hot-swappable PSU modules",
+      "fault scenarios allow"
+    ]
   },
   {
     "id": "T30050",
@@ -3148,7 +3351,10 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "addresses this extended-duration requirement"
+    ]
   },
   {
     "id": "T30051",
@@ -3221,6 +3427,10 @@
     "logit": null,
     "key_terms": [
       "Local"
+    ],
+    "stem_clues": [
+      "configures local drive",
+      "redundancy and throughput"
     ]
   },
   {
@@ -3269,6 +3479,10 @@
       "Preservation",
       "Operational",
       "Snapshot"
+    ],
+    "stem_clues": [
+      "telemetry and static",
+      "operational risk rather"
     ]
   },
   {
@@ -3312,7 +3526,15 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Replication",
+      "Parallel processing"
+    ],
+    "stem_clues": [
+      "archival mechanism ensuring incoming",
+      "earlier clean recovery points"
+    ]
   },
   {
     "id": "T30054",
@@ -3358,6 +3580,10 @@
     "logit": null,
     "key_terms": [
       "Failover"
+    ],
+    "stem_clues": [
+      "keeping live grid",
+      "verify staff readiness"
     ]
   },
   {
@@ -3436,8 +3662,11 @@
     "logit": null,
     "key_terms": [
       "Training",
-      "Reviews",
       "Metrics"
+    ],
+    "stem_clues": [
+      "post-drill summary metrics",
+      "procedural inconsistencies and personnel training"
     ]
   },
   {
@@ -3510,7 +3739,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application"
+      "Mean time to repair"
+    ],
+    "stem_clues": [
+      "permissible data-loss ceiling",
+      "meet its restoration-time commitment"
     ]
   },
   {
@@ -3628,6 +3861,10 @@
     "logit": null,
     "key_terms": [
       "MTBF"
+    ],
+    "stem_clues": [
+      "pipeline spanning self-managed",
+      "inside customer MTBF"
     ]
   },
   {
@@ -3675,6 +3912,10 @@
     "logit": null,
     "key_terms": [
       "Operational"
+    ],
+    "stem_clues": [
+      "pre-equipped recovery",
+      "operational characteristic distinguishes this alternate"
     ]
   },
   {
@@ -3719,7 +3960,11 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "inline battery backups",
+      "runtime scope"
+    ]
   },
   {
     "id": "T30060",
@@ -3768,8 +4013,11 @@
     "key_terms": [
       "RAID 0",
       "RAID 5",
-      "Resilience",
-      "Server"
+      "Resilience"
+    ],
+    "stem_clues": [
+      "RAID 0 against RAID 5",
+      "RAID 5 from RAID 0"
     ]
   },
   {
@@ -3816,8 +4064,11 @@
     "logit": null,
     "key_terms": [
       "MTD",
-      "Resilience",
-      "Service"
+      "Resilience"
+    ],
+    "stem_clues": [
+      "defines an MTD",
+      "outage limit is never"
     ]
   },
   {
@@ -3866,9 +4117,13 @@
       "Maximum Tolerable Downtime",
       "Recovery point objective",
       "Business impact analysis",
-      "Recovery time objective",
       "Impact analysis",
-      "Replication"
+      "Replication",
+      "Downtime"
+    ],
+    "stem_clues": [
+      "15-minute database replication",
+      "maximum tolerable downtime"
     ]
   },
   {
@@ -3926,6 +4181,10 @@
     "key_terms": [
       "SSH",
       "Fail-open"
+    ],
+    "stem_clues": [
+      "SSH allow rule shadows the block",
+      "unmatched traffic fails"
     ]
   },
   {
@@ -4005,8 +4264,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Server",
       "Local"
+    ],
+    "stem_clues": [
+      "hardened perimeter jump",
+      "first ACCEPT entry"
     ]
   },
   {
@@ -4087,8 +4349,11 @@
     "key_terms": [
       "Remediation",
       "Compliance",
-      "Database",
       "Audit"
+    ],
+    "stem_clues": [
+      "iptables -S INPUT",
+      "compliance scan flags an exposed"
     ]
   },
   {
@@ -4168,9 +4433,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "SSH",
-      "Reviews",
-      "Server"
+      "SSH"
     ]
   },
   {
@@ -4251,6 +4514,10 @@
     "key_terms": [
       "OT",
       "Network"
+    ],
+    "stem_clues": [
+      "separating corporate transit",
+      "segmented OT management subnet"
     ]
   },
   {
@@ -4307,8 +4574,11 @@
     "logit": null,
     "key_terms": [
       "NIST SP 800-53",
-      "Archiving",
       "Roles"
+    ],
+    "stem_clues": [
+      "drafts a repeatable",
+      "runbook from the shell"
     ]
   },
   {
@@ -4356,6 +4626,10 @@
     "key_terms": [
       "CI/CD",
       "Servers"
+    ],
+    "stem_clues": [
+      "manual console edits cause production firewall",
+      "subnet routes to drift from staging"
     ]
   },
   {
@@ -4403,9 +4677,10 @@
     "logit": null,
     "key_terms": [
       "Inventory",
-      "Database",
-      "Service",
       "Domain"
+    ],
+    "stem_clues": [
+      "legacy checkout monolith"
     ]
   },
   {
@@ -4488,6 +4763,10 @@
       "DHCP",
       "Domain",
       "Active"
+    ],
+    "stem_clues": [
+      "Firewall rules below on a corporate",
+      "poisoning and unauthorized"
     ]
   }
 ]

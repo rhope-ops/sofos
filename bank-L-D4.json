@@ -40,7 +40,14 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Access controls"
+    ],
+    "stem_clues": [
+      "grant or deny specific",
+      "obtain and use"
+    ]
   },
   {
     "id": "L04003",
@@ -91,6 +98,10 @@
     "logit": null,
     "key_terms": [
       "Hardening"
+    ],
+    "stem_clues": [
+      "hardening",
+      "directly eliminate means of attack"
     ]
   },
   {
@@ -134,7 +145,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application"
+      "Honeynet"
+    ],
+    "stem_clues": [
+      "inside a controlled environment",
+      "limits the operations"
     ]
   },
   {
@@ -179,9 +194,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Server",
-      "File"
+    "stem_clues": [
+      "deliberately designed",
+      "appealing to potential intruders"
     ]
   },
   {
@@ -228,7 +243,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Server"
+      "Honeypot"
+    ],
+    "stem_clues": [
+      "decoy web server",
+      "establishing this decoy"
     ]
   },
   {
@@ -277,6 +296,10 @@
       "Defensive",
       "Honeynet",
       "Servers"
+    ],
+    "stem_clues": [
+      "entire simulated subnet",
+      "called a honeynet"
     ]
   },
   {
@@ -318,7 +341,11 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "deception artifact",
+      "enabling access monitoring"
+    ]
   },
   {
     "id": "L04009",
@@ -359,7 +386,11 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "deception control",
+      "fabricated canary credentials"
+    ]
   },
   {
     "id": "L04012",
@@ -400,7 +431,14 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Group Policy",
+      "Extended detection and response"
+    ],
+    "stem_clues": [
+      "administrative platform centrally"
+    ]
   },
   {
     "id": "L04013",
@@ -441,7 +479,13 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Allow lists"
+    ],
+    "stem_clues": [
+      "allow-listing policy control binary"
+    ]
   },
   {
     "id": "L04014",
@@ -482,7 +526,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Host-based intrusion prevention system",
+      "Antivirus"
+    ],
+    "stem_clues": [
+      "previously linked to malicious activity"
+    ]
   },
   {
     "id": "L04015",
@@ -527,8 +578,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "LAN",
-      "Application"
+      "LAN"
+    ],
+    "stem_clues": [
+      "specific LAN",
+      "protocol activity for suspicious behavior"
     ]
   },
   {
@@ -601,8 +655,10 @@
     "key_terms": [
       "LAN",
       "Detection",
-      "Defensive",
-      "Reviews"
+      "Defensive"
+    ],
+    "stem_clues": [
+      "defensive sensor behaviors"
     ]
   },
   {
@@ -647,6 +703,9 @@
     "logit": null,
     "key_terms": [
       "Endpoint"
+    ],
+    "stem_clues": [
+      "characteristics of an individual endpoint"
     ]
   },
   {
@@ -688,7 +747,10 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "suspicious activity involving 802.11 protocols"
+    ]
   },
   {
     "id": "L04019",
@@ -739,7 +801,14 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Rate-limiting requests"
+    ],
+    "stem_clues": [
+      "perimeter firewall",
+      "grows too high"
+    ]
   },
   {
     "id": "L04020",
@@ -786,6 +855,10 @@
     "logit": null,
     "key_terms": [
       "WAF"
+    ],
+    "stem_clues": [
+      "cloud operations team",
+      "limiting on its WAF"
     ]
   },
   {
@@ -829,8 +902,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "HTTP",
-      "Server"
+      "HTTP"
+    ],
+    "stem_clues": [
+      "front of an HTTP",
+      "detect layer-7 exploits"
     ]
   },
   {
@@ -878,6 +954,10 @@
     "logit": null,
     "key_terms": [
       "Unified threat management"
+    ],
+    "stem_clues": [
+      "consolidate multiple perimeter",
+      "unified threat management"
     ]
   },
   {
@@ -925,6 +1005,10 @@
     "key_terms": [
       "HTTP",
       "Device"
+    ],
+    "stem_clues": [
+      "legacy packet filter",
+      "crafted HTTP requests"
     ]
   },
   {
@@ -995,6 +1079,9 @@
     "logit": null,
     "key_terms": [
       "DLP"
+    ],
+    "stem_clues": [
+      "DLP enforcement points"
     ]
   },
   {
@@ -1036,7 +1123,13 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Agent-based"
+    ],
+    "stem_clues": [
+      "website restrictions on those managed"
+    ]
   },
   {
     "id": "L04028",
@@ -1078,9 +1171,8 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Communication",
-      "Server"
+    "stem_clues": [
+      "intermediary component sits"
     ]
   },
   {
@@ -1125,6 +1217,9 @@
     "logit": null,
     "key_terms": [
       "SOC"
+    ],
+    "stem_clues": [
+      "actionable alerts for advanced attacks"
     ]
   },
   {
@@ -1172,6 +1267,10 @@
       "Extended detection and response",
       "Operational",
       "Detection"
+    ],
+    "stem_clues": [
+      "extended detection and response",
+      "XDR platform natively coordinate detection"
     ]
   },
   {
@@ -1220,6 +1319,10 @@
     "logit": null,
     "key_terms": [
       "Corrective"
+    ],
+    "stem_clues": [
+      "malware strain caught",
+      "full effectiveness of the installed malware"
     ]
   },
   {
@@ -1267,6 +1370,10 @@
     "logit": null,
     "key_terms": [
       "Network"
+    ],
+    "stem_clues": [
+      "program monitors a computer",
+      "code and contain"
     ]
   },
   {
@@ -1311,6 +1418,10 @@
     "logit": null,
     "key_terms": [
       "Device"
+    ],
+    "stem_clues": [
+      "device attach voluntarily",
+      "requirements are met"
     ]
   },
   {
@@ -1359,6 +1470,10 @@
     "key_terms": [
       "PKI",
       "Verification"
+    ],
+    "stem_clues": [
+      "port-based EAP verification",
+      "along with a PKI"
     ]
   },
   {
@@ -1405,6 +1520,9 @@
     "logit": null,
     "key_terms": [
       "Local"
+    ],
+    "stem_clues": [
+      "authenticated access to Ethernet and wireless"
     ]
   },
   {
@@ -1455,6 +1573,10 @@
       "LAN",
       "Endpoint",
       "Health"
+    ],
+    "stem_clues": [
+      "fails the endpoint health check",
+      "NAC guidance"
     ]
   },
   {
@@ -1496,7 +1618,11 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "full Git commit history",
+      "locate hardcoded credentials"
+    ]
   },
   {
     "id": "L04040",
@@ -1539,7 +1665,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application"
+      "Input validation"
+    ],
+    "stem_clues": [
+      "Secure attribute to its session"
     ]
   },
   {
@@ -1583,7 +1712,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Static code analysis"
+    ],
+    "stem_clues": [
+      "integrates static analysis",
+      "pre-release build pipeline"
+    ]
   },
   {
     "id": "L04043",
@@ -1635,6 +1771,10 @@
       "Servers",
       "Record",
       "Public"
+    ],
+    "stem_clues": [
+      "queries public DNS",
+      "TXT record express"
     ]
   },
   {
@@ -1682,6 +1822,10 @@
       "Record",
       "Domain",
       "Email"
+    ],
+    "stem_clues": [
+      "publish a DNS",
+      "corporate domain name"
     ]
   },
   {
@@ -1730,6 +1874,10 @@
       "Domain",
       "Email",
       "Owner"
+    ],
+    "stem_clues": [
+      "domain owner to attach a cryptographic",
+      "associates the domain"
     ]
   },
   {
@@ -1774,6 +1922,9 @@
     "logit": null,
     "key_terms": [
       "Email"
+    ],
+    "stem_clues": [
+      "brand logos next to properly authenticated"
     ]
   },
   {
@@ -1817,7 +1968,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Server"
+      "Centralized proxy",
+      "Code signing"
+    ],
+    "stem_clues": [
+      "provides centralized management and configuration"
     ]
   },
   {
@@ -1859,7 +2014,11 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "MAC kernel technology",
+      "container isolation"
+    ]
   },
   {
     "id": "L04049",
@@ -1904,8 +2063,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Operational",
-      "Hardware"
+      "Operational"
+    ],
+    "stem_clues": [
+      "entire operational life"
     ]
   },
   {
@@ -1953,6 +2114,9 @@
     "key_terms": [
       "Encryption",
       "Legal"
+    ],
+    "stem_clues": [
+      "required encryption controls"
     ]
   },
   {
@@ -2009,6 +2173,10 @@
       "HR",
       "Inventory",
       "Audit"
+    ],
+    "stem_clues": [
+      "deployed storage appliance",
+      "core switch is recorded"
     ]
   },
   {
@@ -2056,8 +2224,10 @@
     "logit": null,
     "key_terms": [
       "Physical",
-      "Sensors",
       "Servers"
+    ],
+    "stem_clues": [
+      "physical tracking tags and location"
     ]
   },
   {
@@ -2102,7 +2272,13 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Disposal/decommissioning"
+    ],
+    "stem_clues": [
+      "performing media sanitization"
+    ]
   },
   {
     "id": "L04056",
@@ -2148,6 +2324,10 @@
     "logit": null,
     "key_terms": [
       "Active"
+    ],
+    "stem_clues": [
+      "identifies active hosts",
+      "associated security weaknesses"
     ]
   },
   {
@@ -2189,7 +2369,11 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "tool suite enables",
+      "deploying, managing, and monitoring"
+    ]
   },
   {
     "id": "L04058",
@@ -2230,7 +2414,11 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "continuous visibility",
+      "cloud assets and workloads"
+    ]
   },
   {
     "id": "L04059",
@@ -2278,8 +2466,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hardware",
       "Public"
+    ],
+    "stem_clues": [
+      "trust on field",
+      "receive manual code"
     ]
   },
   {
@@ -2327,8 +2518,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application",
       "Testing"
+    ],
+    "stem_clues": [
+      "directly analyzes an application's source code"
     ]
   },
   {
@@ -2377,7 +2570,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Reviews"
+      "Source code review"
+    ],
+    "stem_clues": [
+      "secure coding guidance",
+      "lifecycle can manual code"
     ]
   },
   {
@@ -2424,7 +2621,13 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Cloud security posture management"
+    ],
+    "stem_clues": [
+      "automated static analysis with human"
+    ]
   },
   {
     "id": "L04063",
@@ -2473,6 +2676,10 @@
     "key_terms": [
       "CVSS",
       "Audit"
+    ],
+    "stem_clues": [
+      "patch team prioritizes",
+      "CVSS v3.1 qualitative severity"
     ]
   },
   {
@@ -2517,7 +2724,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Severity assessment"
+    ],
+    "stem_clues": [
+      "flaw characteristics",
+      "measures their relative severity"
+    ]
   },
   {
     "id": "L04065",
@@ -2573,6 +2787,10 @@
     "key_terms": [
       "CVSS",
       "Local"
+    ],
+    "stem_clues": [
+      "air-gapped internal appliance",
+      "released an official patch"
     ]
   },
   {
@@ -2619,6 +2837,10 @@
     "logit": null,
     "key_terms": [
       "Likelihood"
+    ],
+    "stem_clues": [
+      "elimination of a weakness",
+      "likelihood of its exploitation"
     ]
   },
   {
@@ -2660,7 +2882,15 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Responsible disclosure policies",
+      "Source code review"
+    ],
+    "stem_clues": [
+      "program compensates external individuals",
+      "errors or flaws"
+    ]
   },
   {
     "id": "L04071",
@@ -2708,6 +2938,10 @@
     "key_terms": [
       "Vulnerability disclosure",
       "Public"
+    ],
+    "stem_clues": [
+      "vulnerability disclosure guidelines so outside researchers",
+      "encourage good-faith submissions"
     ]
   },
   {
@@ -2753,7 +2987,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Public"
+      "Responsible disclosure policies"
+    ],
+    "stem_clues": [
+      "responsible disclosure handle the timing"
     ]
   },
   {
@@ -2800,6 +3037,10 @@
     "logit": null,
     "key_terms": [
       "Roles"
+    ],
+    "stem_clues": [
+      "condition triggers system-generated",
+      "alerts to designated"
     ]
   },
   {
@@ -2843,7 +3084,13 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Scanning"
+    ],
+    "stem_clues": [
+      "automated exposure discovery"
+    ]
   },
   {
     "id": "L04076",
@@ -2887,7 +3134,14 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Archiving"
+    ],
+    "stem_clues": [
+      "archival practices",
+      "activity archives event"
+    ]
   },
   {
     "id": "L04077",
@@ -2935,6 +3189,9 @@
     "key_terms": [
       "Preservation",
       "Operational"
+    ],
+    "stem_clues": [
+      "preservation differ from routine operational"
     ]
   },
   {
@@ -2983,6 +3240,9 @@
     "key_terms": [
       "Intrusion Detection System",
       "Detection"
+    ],
+    "stem_clues": [
+      "configuration to improve its detection accuracy"
     ]
   },
   {
@@ -3027,7 +3287,10 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "prescriptive configuration recommendations"
+    ]
   },
   {
     "id": "L04081",
@@ -3071,7 +3334,13 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "DISA STIGs"
+    ],
+    "stem_clues": [
+      "Technical Implementation Guide"
+    ]
   },
   {
     "id": "L04082",
@@ -3117,6 +3386,9 @@
     "logit": null,
     "key_terms": [
       "Agent-based"
+    ],
+    "stem_clues": [
+      "collection differ from agent-based collection"
     ]
   },
   {
@@ -3160,7 +3432,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Log aggregation"
+    ],
+    "stem_clues": [
+      "gathers security",
+      "components and presents actionable"
+    ]
   },
   {
     "id": "L04084",
@@ -3209,6 +3488,10 @@
       "Detection",
       "Endpoint",
       "Network"
+    ],
+    "stem_clues": [
+      "endpoint threat-detection program",
+      "computer or network"
     ]
   },
   {
@@ -3254,8 +3537,8 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Sensitive"
+    "stem_clues": [
+      "protects sensitive files in use"
     ]
   },
   {
@@ -3297,7 +3580,13 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Vulnerability scanners"
+    ],
+    "stem_clues": [
+      "vulnerability scanner from a basic port"
+    ]
   },
   {
     "id": "L04087",
@@ -3345,6 +3634,10 @@
       "Orchestration",
       "Operational",
       "Playbooks"
+    ],
+    "stem_clues": [
+      "operational purpose",
+      "security orchestration playbooks"
     ]
   },
   {
@@ -3388,8 +3681,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Communication",
       "Network"
+    ],
+    "stem_clues": [
+      "streams from individual packets and decodes"
     ]
   },
   {
@@ -3436,6 +3731,9 @@
     "logit": null,
     "key_terms": [
       "NetFlow"
+    ],
+    "stem_clues": [
+      "NetFlow version 9 provide flexible"
     ]
   },
   {
@@ -3480,6 +3778,10 @@
     "logit": null,
     "key_terms": [
       "Device"
+    ],
+    "stem_clues": [
+      "conveys device management details",
+      "managers and agents"
     ]
   },
   {
@@ -3521,7 +3823,11 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "standardizes the format",
+      "flaw and configuration"
+    ]
   },
   {
     "id": "L04093",
@@ -3565,6 +3871,10 @@
     "logit": null,
     "key_terms": [
       "Alerting"
+    ],
+    "stem_clues": [
+      "continuous oversight",
+      "inappropriate or anomalous activity"
     ]
   },
   {
@@ -3611,6 +3921,10 @@
     "logit": null,
     "key_terms": [
       "Network"
+    ],
+    "stem_clues": [
+      "switch interface",
+      "traffic passing through the switch"
     ]
   },
   {
@@ -3657,6 +3971,9 @@
     "logit": null,
     "key_terms": [
       "Dashboards"
+    ],
+    "stem_clues": [
+      "deploy security dashboards"
     ]
   },
   {
@@ -3700,8 +4017,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "RFC",
-      "Simple Network Management Protocol"
+      "RFC"
+    ],
+    "stem_clues": [
+      "RFC 3411 define"
     ]
   },
   {
@@ -3750,6 +4069,10 @@
     "key_terms": [
       "Secret",
       "Email"
+    ],
+    "stem_clues": [
+      "stop automated username",
+      "enumeration exposure and the login error"
     ]
   },
   {
@@ -3791,7 +4114,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Authentication"
+    ],
+    "stem_clues": [
+      "used to collect",
+      "subject to establish assurance"
+    ]
   },
   {
     "id": "L04102",
@@ -3837,6 +4167,10 @@
     "logit": null,
     "key_terms": [
       "OAuth"
+    ],
+    "stem_clues": [
+      "specification defines a lightweight identity",
+      "OAuth 2.0"
     ]
   },
   {
@@ -3884,6 +4218,9 @@
     "logit": null,
     "key_terms": [
       "OAuth"
+    ],
+    "stem_clues": [
+      "OAuth 2.0 extension"
     ]
   },
   {
@@ -3925,7 +4262,11 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "protocol",
+      "formats to exchange security assertions"
+    ]
   },
   {
     "id": "L04105",
@@ -3968,8 +4309,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Internet Protocol",
+      "Global",
       "Service"
+    ],
+    "stem_clues": [
+      "distributed directory services",
+      "data and service models"
     ]
   },
   {
@@ -4015,9 +4360,11 @@
     "key_terms": [
       "HTTP",
       "Third-party",
-      "Application",
-      "Service",
       "Secret"
+    ],
+    "stem_clues": [
+      "third-party application obtain limited",
+      "HTTP service"
     ]
   },
   {
@@ -4059,7 +4406,11 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "individual or a process authorized",
+      "access an information"
+    ]
   },
   {
     "id": "L04108",
@@ -4100,7 +4451,14 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Lightweight Directory Access Protocol"
+    ],
+    "stem_clues": [
+      "built-in Microsoft Entra",
+      "manage all aspects"
+    ]
   },
   {
     "id": "L04109",
@@ -4143,8 +4501,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Operating System",
-      "Server"
+      "Operating System"
+    ],
+    "stem_clues": [
+      "managing the operating system"
     ]
   },
   {
@@ -4187,8 +4547,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Server"
+    "stem_clues": [
+      "created explicitly",
+      "context for background"
     ]
   },
   {
@@ -4278,6 +4639,10 @@
     "key_terms": [
       "NIST SP 800-53",
       "Contractor"
+    ],
+    "stem_clues": [
+      "writes a lifecycle",
+      "satisfy NIST SP 800-53"
     ]
   },
   {
@@ -4325,6 +4690,10 @@
     "logit": null,
     "key_terms": [
       "NIST SP 800-53"
+    ],
+    "stem_clues": [
+      "crisis situations requiring rapid activation",
+      "SP 800-53 AC-2"
     ]
   },
   {
@@ -4373,6 +4742,10 @@
     "logit": null,
     "key_terms": [
       "Operational"
+    ],
+    "stem_clues": [
+      "cloud identity directory",
+      "operational risk"
     ]
   },
   {
@@ -4419,6 +4792,10 @@
     "logit": null,
     "key_terms": [
       "Physical"
+    ],
+    "stem_clues": [
+      "physical",
+      "generates constantly changing numeric codes"
     ]
   },
   {
@@ -4464,7 +4841,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Server"
+      "Length",
+      "Backup code"
+    ],
+    "stem_clues": [
+      "code generators to privileged",
+      "isolated form factor"
     ]
   },
   {
@@ -4513,6 +4895,10 @@
     "key_terms": [
       "IP",
       "Email"
+    ],
+    "stem_clues": [
+      "proxy sends fewer",
+      "attack pattern"
     ]
   },
   {
@@ -4561,6 +4947,10 @@
     "key_terms": [
       "MFA",
       "Operational"
+    ],
+    "stem_clues": [
+      "roll out MFA",
+      "tight onboarding timeline"
     ]
   },
   {
@@ -4631,8 +5021,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Compliance",
-      "Reviews"
+      "Length",
+      "OpenID Connect (OIDC)"
+    ],
+    "stem_clues": [
+      "proposed sign-in flows",
+      "fingerprint or facial recognition"
     ]
   },
   {
@@ -4676,7 +5070,11 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "automated recognition of individuals",
+      "behavioral"
+    ]
   },
   {
     "id": "L04121",
@@ -4724,6 +5122,10 @@
       "HMAC",
       "RFC",
       "One-time password"
+    ],
+    "stem_clues": [
+      "RFC 4226 generates one-time password",
+      "using HMAC"
     ]
   },
   {
@@ -4771,6 +5173,10 @@
     "logit": null,
     "key_terms": [
       "RFC"
+    ],
+    "stem_clues": [
+      "event-driven one-time code generator",
+      "RFC 4226 algorithm"
     ]
   },
   {
@@ -4817,6 +5223,10 @@
     "logit": null,
     "key_terms": [
       "RFC"
+    ],
+    "stem_clues": [
+      "RFC 6238 variant",
+      "one-time code algorithm"
     ]
   },
   {
@@ -4863,8 +5273,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "RFC",
-      "Server"
+      "RFC"
+    ],
+    "stem_clues": [
+      "RFC 6238 using standard",
+      "newly generated code rotates"
     ]
   },
   {
@@ -4910,6 +5323,10 @@
     "key_terms": [
       "MFA",
       "Device"
+    ],
+    "stem_clues": [
+      "backup strings for device loss",
+      "OWASP-recommended MFA fallback"
     ]
   },
   {
@@ -4953,7 +5370,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Authentication",
+      "Security Assertion Markup Language"
+    ],
+    "stem_clues": [
+      "authorization model permits"
+    ]
   },
   {
     "id": "L04127",
@@ -4994,7 +5418,10 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "authorization model binds permitted"
+    ]
   },
   {
     "id": "L04128",
@@ -5038,6 +5465,9 @@
     "logit": null,
     "key_terms": [
       "Time-based"
+    ],
+    "stem_clues": [
+      "time-based restrictions on reaching resources"
     ]
   },
   {
@@ -5079,7 +5509,11 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "model places",
+      "central authority so individual object owners"
+    ]
   },
   {
     "id": "L04130",
@@ -5123,6 +5557,9 @@
     "logit": null,
     "key_terms": [
       "Owner"
+    ],
+    "stem_clues": [
+      "authorization model allows an object's owner"
     ]
   },
   {
@@ -5171,6 +5608,9 @@
     "logit": null,
     "key_terms": [
       "Device"
+    ],
+    "stem_clues": [
+      "verifies the identity"
     ]
   },
   {
@@ -5219,6 +5659,9 @@
     "key_terms": [
       "NIST SP 800-53",
       "Logical"
+    ],
+    "stem_clues": [
+      "SP 800-53 capability applies approved authorizations"
     ]
   },
   {
@@ -5262,7 +5705,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Administrative/business"
+    ],
+    "stem_clues": [
+      "focus of administrative oversight",
+      "information system"
+    ]
   },
   {
     "id": "L04135",
@@ -5307,8 +5757,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "NIST SP 800-53",
-      "Database"
+      "NIST SP 800-53"
+    ],
+    "stem_clues": [
+      "NIST SP 800-53"
     ]
   },
   {
@@ -5362,6 +5814,10 @@
     "logit": null,
     "key_terms": [
       "Phishing"
+    ],
+    "stem_clues": [
+      "deploys FIDO2 credentials",
+      "described by OWASP"
     ]
   },
   {
@@ -5417,6 +5873,10 @@
     "key_terms": [
       "Financial",
       "Phishing"
+    ],
+    "stem_clues": [
+      "FIDO2 credentials to stop adversary-in-the-middle phishing",
+      "credentials replace"
     ]
   },
   {
@@ -5488,7 +5948,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Compliance"
+      "Expiration",
+      "HOTP (counter-based)"
+    ],
+    "stem_clues": [
+      "NIST SP 800-63B-4",
+      "verifier guidance"
     ]
   },
   {
@@ -5533,7 +5998,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Password managers"
+    ],
+    "stem_clues": [
+      "help desk encourages",
+      "built-in random generator"
+    ]
   },
   {
     "id": "L04140",
@@ -5578,6 +6050,10 @@
     "key_terms": [
       "Impersonation",
       "Phishing"
+    ],
+    "stem_clues": [
+      "FIDO2 credential type",
+      "verifier impersonation resistance"
     ]
   },
   {
@@ -5624,9 +6100,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hardware",
       "Secret",
       "Length"
+    ],
+    "stem_clues": [
+      "tokens or authenticator",
+      "SP 800-63B-4 password"
     ]
   },
   {
@@ -5697,8 +6176,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application",
       "Secret"
+    ],
+    "stem_clues": [
+      "require an authenticator",
+      "enforce different minimum"
     ]
   },
   {
@@ -5743,6 +6225,10 @@
     "logit": null,
     "key_terms": [
       "Email"
+    ],
+    "stem_clues": [
+      "email addresses as login",
+      "credential stuffing according to OWASP"
     ]
   },
   {
@@ -5788,6 +6274,10 @@
     "key_terms": [
       "Operating System",
       "Secret"
+    ],
+    "stem_clues": [
+      "days a secret can be used",
+      "operating system"
     ]
   },
   {
@@ -5840,8 +6330,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Service",
       "Secret"
+    ],
+    "stem_clues": [
+      "prospective-secret blocklist required",
+      "blocklist reject during enrollment"
     ]
   },
   {
@@ -5887,8 +6380,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Network",
-      "Server"
+      "Network"
+    ],
+    "stem_clues": [
+      "cloud capability lets",
+      "consumer unilaterally allocate"
     ]
   },
   {
@@ -5933,8 +6429,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Application"
+    "stem_clues": [
+      "engineering group separates",
+      "environment from the execution"
     ]
   },
   {
@@ -5978,7 +6475,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "AI-augmented baselines"
+    ],
+    "stem_clues": [
+      "compares profiles of normal",
+      "spot significant deviations"
+    ]
   },
   {
     "id": "L04154",
@@ -6024,6 +6528,9 @@
     "logit": null,
     "key_terms": [
       "Operational"
+    ],
+    "stem_clues": [
+      "operational platform records incident details"
     ]
   },
   {
@@ -6069,7 +6576,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Service"
+      "Agentic",
+      "AI-augmented baselines"
+    ],
+    "stem_clues": [
+      "deploy generative AI"
     ]
   },
   {
@@ -6116,6 +6627,9 @@
     "logit": null,
     "key_terms": [
       "Large language models"
+    ],
+    "stem_clues": [
+      "increasingly enabled by large language models"
     ]
   },
   {
@@ -6159,7 +6673,11 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "team enables entity",
+      "analytics in its centralized log analytics"
+    ]
   },
   {
     "id": "L04158",
@@ -6205,7 +6723,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Service"
+      "Enforcing baselines"
+    ],
+    "stem_clues": [
+      "manages 120 cloud",
+      "standardized fixes across all managed instances"
     ]
   },
   {
@@ -6254,6 +6776,9 @@
       "Functional testing",
       "Scanning",
       "Testing"
+    ],
+    "stem_clues": [
+      "automated workflow moves developer source code"
     ]
   },
   {
@@ -6295,7 +6820,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Tabletop exercises"
+    ],
+    "stem_clues": [
+      "activity informs",
+      "plan duties and teaches the skills"
+    ]
   },
   {
     "id": "L04164",
@@ -6340,6 +6872,9 @@
     "key_terms": [
       "Operational",
       "Metrics"
+    ],
+    "stem_clues": [
+      "operates properly in an operational environment"
     ]
   },
   {
@@ -6386,6 +6921,10 @@
     "logit": null,
     "key_terms": [
       "Roles"
+    ],
+    "stem_clues": [
+      "classroom or breakout group",
+      "hypothetical emergency"
     ]
   },
   {
@@ -6434,6 +6973,10 @@
     "key_terms": [
       "Operational",
       "Simulation"
+    ],
+    "stem_clues": [
+      "classroom tabletop format",
+      "operational simulation"
     ]
   },
   {
@@ -6478,6 +7021,10 @@
     "logit": null,
     "key_terms": [
       "Operational"
+    ],
+    "stem_clues": [
+      "actionable steps or tasks",
+      "specific incident scenarios"
     ]
   },
   {
@@ -6525,6 +7072,10 @@
     "logit": null,
     "key_terms": [
       "Operational"
+    ],
+    "stem_clues": [
+      "readiness drill",
+      "simulated operational environment to confirm readiness"
     ]
   },
   {
@@ -6570,6 +7121,10 @@
     "key_terms": [
       "Incident response",
       "Network"
+    ],
+    "stem_clues": [
+      "allocating emergency response funding and overseeing",
+      "SP 800-61 Revision 3"
     ]
   },
   {
@@ -6616,6 +7171,10 @@
       "NIST SP 800-53",
       "Phishing",
       "Active"
+    ],
+    "stem_clues": [
+      "active phishing campaign",
+      "SP 800-53 SI-5"
     ]
   },
   {
@@ -6661,6 +7220,10 @@
     "key_terms": [
       "NIST SP 800-53",
       "Ongoing"
+    ],
+    "stem_clues": [
+      "bulletins and emergency",
+      "SP 800-53 SI-5"
     ]
   },
   {
@@ -6707,6 +7270,10 @@
     "logit": null,
     "key_terms": [
       "Defensive"
+    ],
+    "stem_clues": [
+      "practice proactively searches",
+      "uncover stealthy advanced"
     ]
   },
   {
@@ -6754,8 +7321,11 @@
     "logit": null,
     "key_terms": [
       "SOC",
-      "Sensors",
       "Network"
+    ],
+    "stem_clues": [
+      "conducts proactive adversary",
+      "gateways and intrusion"
     ]
   },
   {
@@ -6799,7 +7369,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Quarantine/isolation"
+    ],
+    "stem_clues": [
+      "collect, examine, and analyze electronic",
+      "integrity"
+    ]
   },
   {
     "id": "L04176",
@@ -6847,7 +7424,14 @@
       "3": "Presenting documented results to stakeholders completes the four-phase sequence."
     },
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Digital forensics"
+    ],
+    "stem_clues": [
+      "investigator responds to a compromised",
+      "SP 800-86 forensic"
+    ]
   },
   {
     "id": "L04178",
@@ -6890,7 +7474,15 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Detection",
+      "Preservation"
+    ],
+    "stem_clues": [
+      "process tracks",
+      "across collection, safeguarding, and analysis"
+    ]
   },
   {
     "id": "L04179",
@@ -6933,8 +7525,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Database",
       "Legal"
+    ],
+    "stem_clues": [
+      "formal Rule 34",
+      "produce specific emails"
     ]
   },
   {
@@ -6982,8 +7577,11 @@
     "logit": null,
     "key_terms": [
       "Regulatory",
-      "Server",
       "Legal"
+    ],
+    "stem_clues": [
+      "acquired memory dumps",
+      "rule must guide"
     ]
   },
   {
@@ -7034,7 +7632,15 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Customers",
+      "Playbooks"
+    ],
+    "stem_clues": [
+      "malicious code",
+      "containment actions under NIST SP 800-61"
+    ]
   },
   {
     "id": "L04183",
@@ -7078,7 +7684,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Quarantine/isolation"
+    ],
+    "stem_clues": [
+      "compromised segment early",
+      "beginning full cleanup"
+    ]
   },
   {
     "id": "L04185",
@@ -7129,7 +7742,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Eradication/recovery"
+    ],
+    "stem_clues": [
+      "persistence mechanisms and entry points",
+      "eradication under NIST SP 800-61"
+    ]
   },
   {
     "id": "L04186",
@@ -7177,6 +7797,9 @@
     "logit": null,
     "key_terms": [
       "Servers"
+    ],
+    "stem_clues": [
+      "distinguishes recovery from eradication"
     ]
   },
   {
@@ -7222,7 +7845,14 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Eradication/recovery"
+    ],
+    "stem_clues": [
+      "SP 800-61 Revision 3",
+      "responders begin eradication"
+    ]
   },
   {
     "id": "L04188",
@@ -7268,6 +7898,10 @@
     "logit": null,
     "key_terms": [
       "Active"
+    ],
+    "stem_clues": [
+      "active breach",
+      "SP 800-61 Revision 3"
     ]
   },
   {
@@ -7312,6 +7946,10 @@
     "logit": null,
     "key_terms": [
       "Customers"
+    ],
+    "stem_clues": [
+      "confirming unauthorized disclosure",
+      "formally informs affected"
     ]
   },
   {
@@ -7358,6 +7996,10 @@
     "logit": null,
     "key_terms": [
       "GDPR"
+    ],
+    "stem_clues": [
+      "GDPR Article",
+      "supervisory authority after becoming aware"
     ]
   },
   {
@@ -7406,6 +8048,10 @@
       "HIPAA",
       "HIPAA Breach Notification Rule",
       "Health"
+    ],
+    "stem_clues": [
+      "HIPAA Breach Notification",
+      "notifying affected individuals after discovering"
     ]
   },
   {
@@ -7449,8 +8095,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Public",
-      "File"
+      "Public"
+    ],
+    "stem_clues": [
+      "SEC final rule 33-11216",
+      "Form 8-K after determining"
     ]
   },
   {
@@ -7494,7 +8143,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "CIRCIA incident reporting to CISA"
+    ],
+    "stem_clues": [
+      "covered entity take",
+      "reasonably believing a covered cyber"
+    ]
   },
   {
     "id": "L04198",
@@ -7541,6 +8197,10 @@
     "logit": null,
     "key_terms": [
       "Hardening"
+    ],
+    "stem_clues": [
+      "firewall rule gap",
+      "lesson be shared"
     ]
   },
   {
@@ -7590,6 +8250,10 @@
       "SOC",
       "Phishing",
       "Legal"
+    ],
+    "stem_clues": [
+      "major phishing breach",
+      "goal of this meeting"
     ]
   },
   {
@@ -7633,7 +8297,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Negotiation"
+    ],
+    "stem_clues": [
+      "underlying origin behind a set",
+      "risks or incidents"
+    ]
   },
   {
     "id": "L04201",
@@ -7676,7 +8347,11 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "SP 800-61 Revision 3",
+      "investigative analysis serve"
+    ]
   },
   {
     "id": "L04202",
@@ -7717,7 +8392,15 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Customers",
+      "GDPR breach notification (72 hours to the authority)"
+    ],
+    "stem_clues": [
+      "major breach",
+      "SP 800-61 Revision 3"
+    ]
   },
   {
     "id": "L04205",
@@ -7764,7 +8447,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Server"
+      "Automated reports",
+      "Windows event log queries (Get-WinEvent)"
+    ],
+    "stem_clues": [
+      "badge swipes are recorded",
+      "oversight and event-driven"
     ]
   },
   {
@@ -7813,6 +8501,9 @@
     "logit": null,
     "key_terms": [
       "Visitor"
+    ],
+    "stem_clues": [
+      "regularly examine badge-reader"
     ]
   },
   {
@@ -7857,6 +8548,10 @@
     "logit": null,
     "key_terms": [
       "Record"
+    ],
+    "stem_clues": [
+      "edge router denies",
+      "configured ACL"
     ]
   },
   {
@@ -7906,6 +8601,9 @@
       "Operating System",
       "Record",
       "Audit"
+    ],
+    "stem_clues": [
+      "operating system"
     ]
   },
   {
@@ -7949,7 +8647,14 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Communication"
+    ],
+    "stem_clues": [
+      "wireless access points",
+      "category of log generators"
+    ]
   },
   {
     "id": "L04217",
@@ -8003,7 +8708,14 @@
       "F"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Network"
+    ],
+    "stem_clues": [
+      "sources of traffic evidence",
+      "NIST SP 800-86"
+    ]
   },
   {
     "id": "L04218",
@@ -8048,7 +8760,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "File"
+      "Audit",
+      "Memory dump"
+    ],
+    "stem_clues": [
+      "term describes attributes",
+      "without being the payload"
     ]
   },
   {
@@ -8093,6 +8810,9 @@
     "logit": null,
     "key_terms": [
       "Record"
+    ],
+    "stem_clues": [
+      "vulnerability management software typically"
     ]
   },
   {
@@ -8136,7 +8856,14 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Automated reports"
+    ],
+    "stem_clues": [
+      "enterprise automates",
+      "summary report support"
+    ]
   },
   {
     "id": "L04222",
@@ -8180,7 +8907,15 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Audit",
+      "Logical"
+    ],
+    "stem_clues": [
+      "staging large outbound transfers",
+      "full packet capture is disabled"
+    ]
   },
   {
     "id": "L04223",
@@ -8226,6 +8961,9 @@
     "logit": null,
     "key_terms": [
       "IPFIX"
+    ],
+    "stem_clues": [
+      "IPFIX standard"
     ]
   },
   {
@@ -8272,8 +9010,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Endpoint",
-      "File"
+      "Endpoint"
+    ],
+    "stem_clues": [
+      "attachment was opened",
+      "endpoint agent cleaned or isolated"
     ]
   },
   {
@@ -8322,6 +9063,10 @@
     "key_terms": [
       "Dashboards",
       "Metrics"
+    ],
+    "stem_clues": [
+      "relies on security dashboards",
+      "metrics are no longer"
     ]
   },
   {
@@ -8366,6 +9111,10 @@
     "logit": null,
     "key_terms": [
       "Network"
+    ],
+    "stem_clues": [
+      "wired or wireless",
+      "captures individual datagrams"
     ]
   },
   {
@@ -8410,7 +9159,13 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Logical"
+    ],
+    "stem_clues": [
+      "detect unauthorized modifications to archived"
+    ]
   },
   {
     "id": "L04230",
@@ -8462,6 +9217,10 @@
     "logit": null,
     "key_terms": [
       "Audit"
+    ],
+    "stem_clues": [
+      "archived evidence files",
+      "finding is confirmed"
     ]
   },
   {
@@ -8531,8 +9290,9 @@
     },
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Server"
+    "stem_clues": [
+      "investigator must order collection",
+      "NIST SP 800-86"
     ]
   },
   {
@@ -8579,6 +9339,10 @@
     "logit": null,
     "key_terms": [
       "Operating System"
+    ],
+    "stem_clues": [
+      "stores memory contents",
+      "error condition"
     ]
   },
   {
@@ -8651,6 +9415,10 @@
     "logit": null,
     "key_terms": [
       "Operational"
+    ],
+    "stem_clues": [
+      "operational and investigative",
+      "NIST SP 800-86"
     ]
   },
   {
@@ -8695,7 +9463,10 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "free space and slack space"
+    ]
   },
   {
     "id": "L04235",
@@ -8744,6 +9515,10 @@
     "key_terms": [
       "Full disk",
       "Logical"
+    ],
+    "stem_clues": [
+      "logical backup",
+      "full disk image during forensic evidence"
     ]
   },
   {
@@ -8788,6 +9563,10 @@
     "logit": null,
     "key_terms": [
       "Record"
+    ],
+    "stem_clues": [
+      "running image's state",
+      "differences between a base image"
     ]
   },
   {
@@ -8859,6 +9638,10 @@
     "key_terms": [
       "Insider",
       "Servers"
+    ],
+    "stem_clues": [
+      "coordinates internal organizational",
+      "insider intrusion affecting a locked"
     ]
   },
   {
@@ -8906,6 +9689,9 @@
     "key_terms": [
       "Incident response",
       "Regulatory"
+    ],
+    "stem_clues": [
+      "evidence of unauthorized"
     ]
   },
   {
@@ -8949,7 +9735,15 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Counting with sort and uniq",
+      "Field extraction with cut / awk"
+    ],
+    "stem_clues": [
+      "searches text files",
+      "match one or more specified patterns"
+    ]
   },
   {
     "id": "L04241",
@@ -8994,8 +9788,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "HTTP",
-      "Application"
+      "HTTP"
+    ],
+    "stem_clues": [
+      "regular expression to extract",
+      "token matches any single decimal digit"
     ]
   },
   {
@@ -9040,7 +9837,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "JSON log queries with jq",
+      "Pattern search with grep"
+    ],
+    "stem_clues": [
+      "delimiter-separated fields from each line"
+    ]
   },
   {
     "id": "L04244",
@@ -9088,6 +9892,10 @@
     "logit": null,
     "key_terms": [
       "Structured"
+    ],
+    "stem_clues": [
+      "rely on the awk",
+      "transforming structured text"
     ]
   },
   {
@@ -9132,7 +9940,15 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Pattern search with grep",
+      "Field extraction with cut / awk"
+    ],
+    "stem_clues": [
+      "POSIX command orders lines",
+      "named text files and writes"
+    ]
   },
   {
     "id": "L04247",
@@ -9177,7 +9993,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Counting with sort and uniq"
+    ],
+    "stem_clues": [
+      "POSIX uniq utility",
+      "processing an input"
+    ]
   },
   {
     "id": "L04248",
@@ -9220,7 +10043,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Pattern search with grep"
+    ],
+    "stem_clues": [
+      "beginning of input",
+      "designated line or byte"
+    ]
   },
   {
     "id": "L04249",
@@ -9266,7 +10096,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "File"
+      "Metadata",
+      "Counting with sort and uniq"
+    ],
+    "stem_clues": [
+      "POSIX utility begins copying",
+      "designated offset"
     ]
   },
   {
@@ -9311,6 +10146,10 @@
     "logit": null,
     "key_terms": [
       "Structured"
+    ],
+    "stem_clues": [
+      "triage of structured",
+      "program process JSON"
     ]
   },
   {
@@ -9357,9 +10196,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application",
       "PowerShell",
       "Structured"
+    ],
+    "stem_clues": [
+      "PowerShell by passing structured key/value pairs"
     ]
   },
   {
@@ -9407,6 +10248,10 @@
     "key_terms": [
       "PowerShell",
       "Local"
+    ],
+    "stem_clues": [
+      "PowerShell cmdlet",
+      "event tracing log"
     ]
   },
   {
@@ -9461,9 +10306,11 @@
     "key_terms": [
       "RFC",
       "Structured",
-      "Reviews",
       "Authentication",
       "User"
+    ],
+    "stem_clues": [
+      "RFC 5424 message below"
     ]
   },
   {
@@ -9508,7 +10355,15 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Application",
+      "Network"
+    ],
+    "stem_clues": [
+      "NIST SP 800-92",
+      "common use of log normalization"
+    ]
   },
   {
     "id": "L04255",
@@ -9553,7 +10408,10 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "distinguishes event correlation"
+    ]
   },
   {
     "id": "L04256",
@@ -9597,6 +10455,10 @@
     "logit": null,
     "key_terms": [
       "LAN"
+    ],
+    "stem_clues": [
+      "architecture team separates",
+      "isolation through dedicated switches or VLAN"
     ]
   },
   {
@@ -9681,7 +10543,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Canary account"
+    ],
+    "stem_clues": [
+      "directory activity panel",
+      "sign-in event indicates unauthorized activity"
+    ]
   },
   {
     "id": "L04258",
@@ -9722,7 +10591,11 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "observing system",
+      "required or expected performance levels"
+    ]
   },
   {
     "id": "L04259",
@@ -9770,6 +10643,10 @@
     "key_terms": [
       "HTTPS",
       "VPN"
+    ],
+    "stem_clues": [
+      "outbound HTTPS and inbound VPN",
+      "inbound and outbound connections not expressly"
     ]
   },
   {
@@ -9817,6 +10694,10 @@
     "key_terms": [
       "Detection",
       "Network"
+    ],
+    "stem_clues": [
+      "firewall, malware detection and eradication",
+      "network probes"
     ]
   },
   {
@@ -9865,6 +10746,10 @@
       "LAN",
       "Endpoint",
       "Health"
+    ],
+    "stem_clues": [
+      "credentials and the results of endpoint",
+      "granting LAN admission"
     ]
   },
   {
@@ -9911,8 +10796,10 @@
     "logit": null,
     "key_terms": [
       "Input validation",
-      "Public",
-      "Server"
+      "Public"
+    ],
+    "stem_clues": [
+      "OWASP input validation guidance"
     ]
   },
   {
@@ -9956,7 +10843,13 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Code signing"
+    ],
+    "stem_clues": [
+      "cryptographic signature to its installer package"
+    ]
   },
   {
     "id": "L04264",
@@ -10005,8 +10898,11 @@
       "Ownership",
       "Inventory",
       "Network",
-      "Server",
       "Owner"
+    ],
+    "stem_clues": [
+      "primary operational purpose",
+      "recording ownership serve"
     ]
   },
   {
@@ -10048,7 +10944,13 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Penetration test report review"
+    ],
+    "stem_clues": [
+      "assessment team concludes an authorized"
+    ]
   },
   {
     "id": "L04267",
@@ -10092,7 +10994,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Remediation"
+    ],
+    "stem_clues": [
+      "disabling the exposed",
+      "risk response category"
+    ]
   },
   {
     "id": "L04268",
@@ -10136,8 +11045,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Server"
+    "stem_clues": [
+      "installed and has taken effect",
+      "vulnerability management lifecycle"
     ]
   },
   {
@@ -10185,6 +11095,10 @@
     "key_terms": [
       "Operational",
       "Servers"
+    ],
+    "stem_clues": [
+      "streams from firewalls",
+      "platform for unified oversight"
     ]
   },
   {
@@ -10269,8 +11183,11 @@
     "logit": null,
     "key_terms": [
       "Detection",
-      "Sensors",
       "Metrics"
+    ],
+    "stem_clues": [
+      "inherent detection tradeoff",
+      "indicate a telemetry reporting failure"
     ]
   },
   {
@@ -10312,7 +11229,15 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Network management systems",
+      "Security information and event management"
+    ],
+    "stem_clues": [
+      "specifically designed",
+      "convey event notification"
+    ]
   },
   {
     "id": "L04272",
@@ -10356,7 +11281,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Port mirroring"
+    ],
+    "stem_clues": [
+      "intrusion sensor",
+      "switch mirroring port"
+    ]
   },
   {
     "id": "L04274",
@@ -10401,10 +11333,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application",
-      "Service",
-      "Reviews",
       "Domain"
+    ],
+    "stem_clues": [
+      "holds full domain",
+      "enforces minimum-necessary access"
     ]
   },
   {
@@ -10451,6 +11384,10 @@
     "logit": null,
     "key_terms": [
       "Third-party"
+    ],
+    "stem_clues": [
+      "governance rule",
+      "administrative elevation by those third-party"
     ]
   },
   {
@@ -10494,7 +11431,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Just-in-time"
+    ],
+    "stem_clues": [
+      "approval-gated elevation requests",
+      "on-demand role activation"
+    ]
   },
   {
     "id": "L04277",
@@ -10540,6 +11484,10 @@
     "logit": null,
     "key_terms": [
       "Compliance"
+    ],
+    "stem_clues": [
+      "symbol and mixed-case",
+      "specific compliance gap"
     ]
   },
   {
@@ -10583,7 +11531,14 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Expiration"
+    ],
+    "stem_clues": [
+      "scheduled employee credential",
+      "lifecycle rule should replace"
+    ]
   },
   {
     "id": "L04279",
@@ -10627,6 +11582,10 @@
     "logit": null,
     "key_terms": [
       "Compliance"
+    ],
+    "stem_clues": [
+      "enabling, disabling, and removal actions",
+      "compliance"
     ]
   },
   {
@@ -10673,6 +11632,10 @@
     "logit": null,
     "key_terms": [
       "Operational"
+    ],
+    "stem_clues": [
+      "operational capability",
+      "modify, disable, and remove employee"
     ]
   },
   {
@@ -10723,6 +11686,10 @@
       "Orchestration",
       "Operational",
       "Phishing"
+    ],
+    "stem_clues": [
+      "phishing and brute-force",
+      "triage delays and inconsistent containment"
     ]
   },
   {
@@ -10772,6 +11739,10 @@
       "NIST SP 800-53",
       "Automation",
       "Hardening"
+    ],
+    "stem_clues": [
+      "automated hardening and baseline",
+      "automation improve"
     ]
   },
   {
@@ -10820,6 +11791,10 @@
     "key_terms": [
       "SOAR",
       "Endpoint"
+    ],
+    "stem_clues": [
+      "Microsoft Sentinel SOAR playbook",
+      "playbook design"
     ]
   },
   {
@@ -10869,6 +11844,10 @@
       "NIST SP 800-53",
       "Operational",
       "Automation"
+    ],
+    "stem_clues": [
+      "NIST SP 800-53",
+      "functions can security automation"
     ]
   },
   {
@@ -10915,7 +11894,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Preservation"
+      "Lessons learned",
+      "Law enforcement"
+    ],
+    "stem_clues": [
+      "follow formal evidence",
+      "SP 800-61 Revision 3"
     ]
   },
   {
@@ -11004,6 +11988,10 @@
     "logit": null,
     "key_terms": [
       "GDPR"
+    ],
+    "stem_clues": [
+      "breaches against GDPR Article",
+      "without a documented delay reason"
     ]
   },
   {
@@ -11092,8 +12080,11 @@
     "logit": null,
     "key_terms": [
       "Privacy",
-      "Reviews",
       "Health"
+    ],
+    "stem_clues": [
+      "health information breaches",
+      "notifying prominent media outlets"
     ]
   },
   {
@@ -11138,7 +12129,11 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "covered critical infrastructure entity",
+      "CIRCIA"
+    ]
   },
   {
     "id": "L04293",
@@ -11190,9 +12185,11 @@
     "logit": null,
     "key_terms": [
       "SSH",
-      "Authentication",
-      "Service",
-      "Reviews"
+      "Authentication"
+    ],
+    "stem_clues": [
+      "investigates an SSH",
+      "separate unauthorized probing"
     ]
   },
   {
@@ -11247,6 +12244,10 @@
     "key_terms": [
       "Authentication",
       "User"
+    ],
+    "stem_clues": [
+      "forensic analyst inspects the Linux authentication",
+      "summary of the documented escalation"
     ]
   },
   {
@@ -11298,8 +12299,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Reviews",
-      "Server"
+      "Application"
+    ],
+    "stem_clues": [
+      "assessment accurately reconstructs",
+      "sequence and outcome"
     ]
   },
   {
@@ -11343,7 +12347,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Application"
+    ],
+    "stem_clues": [
+      "SP 800-92 Section 2.1.3",
+      "applications commonly use"
+    ]
   },
   {
     "id": "L04297",
@@ -11390,8 +12401,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application",
       "Audit"
+    ],
+    "stem_clues": [
+      "design satisfies OWASP",
+      "Cheat Sheet guidance"
     ]
   },
   {
@@ -11440,8 +12454,11 @@
     "logit": null,
     "key_terms": [
       "Verification",
-      "Record",
-      "Server"
+      "Record"
+    ],
+    "stem_clues": [
+      "NIST SP 800-92",
+      "identity verification server typically"
     ]
   },
   {
@@ -11490,6 +12507,10 @@
     "key_terms": [
       "Operating System",
       "Audit"
+    ],
+    "stem_clues": [
+      "SP 800-92 Section 2.1.2",
+      "operating system"
     ]
   },
   {
@@ -11534,6 +12555,10 @@
     "logit": null,
     "key_terms": [
       "Antivirus"
+    ],
+    "stem_clues": [
+      "SP 800-92 Section 2.1.1",
+      "antivirus tool typically capture"
     ]
   },
   {
@@ -11580,9 +12605,11 @@
     "logit": null,
     "key_terms": [
       "NIST SP 800-53",
-      "Physical",
-      "Reviews",
-      "Server"
+      "Physical"
+    ],
+    "stem_clues": [
+      "SP 800-53 Rev 5 PE-6",
+      "physical monitoring examples"
     ]
   },
   {
@@ -11629,6 +12656,9 @@
     "logit": null,
     "key_terms": [
       "Defensive"
+    ],
+    "stem_clues": [
+      "SP 800-92 Executive Summary"
     ]
   },
   {
@@ -11680,7 +12710,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "File"
+      "Pattern search with grep"
+    ],
+    "stem_clues": [
+      "POSIX pattern-search command",
+      "matching lines"
     ]
   },
   {
@@ -11733,7 +12767,6 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "File",
       "Health"
     ]
   },
@@ -11788,6 +12821,10 @@
     "logit": null,
     "key_terms": [
       "HTTP"
+    ],
+    "stem_clues": [
+      "unsorted HTTP status",
+      "below without sorting"
     ]
   },
   {
@@ -11837,8 +12874,11 @@
     "logit": null,
     "key_terms": [
       "NIST SP 800-53",
-      "Operational",
-      "Server"
+      "Operational"
+    ],
+    "stem_clues": [
+      "SP 800-53 MP-6",
+      "team apply sanitization"
     ]
   },
   {
@@ -11887,6 +12927,10 @@
     "key_terms": [
       "HR",
       "Audit"
+    ],
+    "stem_clues": [
+      "specific ERP credentials",
+      "automated notification rule"
     ]
   },
   {
@@ -11928,7 +12972,13 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Negotiation"
+    ],
+    "stem_clues": [
+      "NIST IR 8374"
+    ]
   },
   {
     "id": "L04310",
@@ -11977,6 +13027,10 @@
       "Incident response",
       "Ransomware",
       "Email"
+    ],
+    "stem_clues": [
+      "plan defines escalation",
+      "handle this external notification"
     ]
   },
   {
@@ -12024,6 +13078,9 @@
     "key_terms": [
       "Record",
       "Audit"
+    ],
+    "stem_clues": [
+      "SP 800-92 Section 2.1.3"
     ]
   },
   {
@@ -12075,7 +13132,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "File"
+      "Metadata"
+    ],
+    "stem_clues": [
+      "unauthorized edit at 09:15 UTC",
+      "SP 800-86 Section 4.2.3"
     ]
   },
   {
@@ -12122,8 +13183,11 @@
       "SQL",
       "Security Operations Center",
       "Incident response",
-      "Reviews",
       "Public"
+    ],
+    "stem_clues": [
+      "continuous monitoring telemetry",
+      "SP 800-61 Revision 3"
     ]
   },
   {
@@ -12211,8 +13275,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Reviews",
       "Active"
+    ],
+    "stem_clues": [
+      "forensic resources under NIST SP 800-61",
+      "formal evidence gathering and custody"
     ]
   }
 ]

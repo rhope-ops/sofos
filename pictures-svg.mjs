@@ -668,6 +668,7 @@ const TONE_MAP = {
   good: { stroke: 'var(--good, #11683A)', badge: 'var(--good, #11683A)' },
   bad: { stroke: 'var(--bad, #A3201B)', badge: 'var(--bad, #A3201B)' },
   warn: { stroke: 'var(--warn, #9A5B00)', badge: 'var(--warn, #9A5B00)' },
+  amber: { stroke: 'var(--warn, #9A5B00)', badge: 'var(--warn, #9A5B00)' },
   violet: { stroke: 'var(--violet, #5B3EA8)', badge: 'var(--violet, #5B3EA8)' },
   scholar: { stroke: 'var(--scholar, #0E6B6E)', badge: 'var(--scholar, #0E6B6E)' },
   neutral: { stroke: 'var(--rule, #C9D2DD)', badge: 'var(--muted, #4A586B)' },
@@ -1031,7 +1032,87 @@ function renderFormulaDiagram(scene, title, caption) {
   return { vb: { x: 0, y: 0, w: width, h: foot.bottomY }, headerSvg: hdr.svg, bodySvg: parts.join(''), capSvg: foot.svg };
 }
 
-// Render a protocol sequence / handshake diagram with actor lifelines and labeled message arrows.
+const HANDSHAKE_LEGEND_LABELS = {
+  solid: 'Standard',
+  encrypted: 'Encrypted',
+  dashed: 'Indirect / Redirect',
+  alert: 'Alert / Spoofed',
+};
+
+// Render a handshake stroke segment with non-color pattern cues (WCAG 1.4.1).
+function renderHandshakeStroke(x1, x2, y, style) {
+  if (style === 'encrypted') {
+    return [
+      `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="var(--good, #11683A)" stroke-width="4.4" stroke-linecap="round"/>`,
+      `<line class="pic-edge-inner" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="var(--paper, #EDF1F5)" stroke-width="1.4"/>`,
+    ].join('');
+  }
+  if (style === 'dashed') {
+    return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="var(--blue, #00539F)" stroke-width="2" stroke-dasharray="6 4"/>`;
+  }
+  if (style === 'alert') {
+    return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="var(--bad, #A3201B)" stroke-width="2.4" stroke-dasharray="2 3" stroke-linecap="round"/>`;
+  }
+  return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="var(--blue, #00539F)" stroke-width="1.8"/>`;
+}
+
+// Render one handshake message arrow with non-color stroke pattern, optional icon glyph, and clamped label pill.
+function renderHandshakeMessage(m, x1, x2, y, width, pad) {
+  const style = m.style || 'solid';
+  const dir = x2 > x1 ? 1 : -1;
+  const stroke = style === 'encrypted' ? 'var(--good, #11683A)' : style === 'alert' ? 'var(--bad, #A3201B)' : 'var(--blue, #00539F)';
+  const arrowTipX = x2 - dir * 4;
+  const lineStartX = x1 + dir * 4;
+  const lineEndX = arrowTipX - dir * 6;
+  const parts = [
+    renderHandshakeStroke(lineStartX, lineEndX, y, style),
+    `<polygon points="${arrowTipX},${y} ${arrowTipX - dir * 8},${y - 4.5} ${arrowTipX - dir * 8},${y + 4.5}" fill="${stroke}"/>`,
+  ];
+  if (style === 'encrypted') {
+    const lx = x1 + dir * 12;
+    parts.push(`<rect x="${lx - 3.5}" y="${y - 2}" width="7" height="5.5" rx="1" fill="${stroke}"/>`);
+    parts.push(`<path d="M${lx - 2} ${y - 2}v-2a2 2 0 0 1 4 0v2" fill="none" stroke="${stroke}" stroke-width="1.2"/>`);
+  } else if (style === 'alert') {
+    const wx = x1 + dir * 12;
+    parts.push(`<polygon points="${wx},${y - 5.5} ${wx - 4.5},${y + 3} ${wx + 4.5},${y + 3}" fill="${stroke}"/>`);
+  }
+  const lbl = String(m.label || '');
+  if (lbl) {
+    const pw = Math.min(width - pad * 2, Math.max(46, Math.ceil(estimateTextWidth(lbl, 10, true) + 14)));
+    const mx = Math.max(pad + Math.ceil(pw / 2), Math.min(width - pad - Math.ceil(pw / 2), Math.round((x1 + x2) / 2)));
+    parts.push(`<g class="pic-handshake-pill">`);
+    parts.push(`<rect x="${Math.round(mx - pw / 2)}" y="${y - 21}" width="${pw}" height="17" rx="4" fill="var(--sheet, #FFFFFF)" stroke="${stroke}" stroke-width="1"/>`);
+    parts.push(`<text x="${mx}" y="${y - 9.5}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink, #0E1A2B)">${escXml(lbl)}</text>`);
+    parts.push(`</g>`);
+  }
+  return parts.join('');
+}
+
+// Render a compact non-color stroke-style legend below handshake message arrows.
+function renderHandshakeLegend(messages, width, yPos, pad) {
+  const styles = [...new Set(messages.map((m) => m.style || 'solid'))];
+  if (!styles.length) return { svg: '', height: 0 };
+  let curX = pad;
+  let curY = yPos;
+  let rows = 1;
+  const parts = [];
+  for (const st of styles) {
+    const lbl = HANDSHAKE_LEGEND_LABELS[st] || st;
+    const lblW = Math.ceil(estimateTextWidth(lbl, 10, false));
+    const itemW = 46 + lblW;
+    if (curX > pad && curX + 34 + lblW > width - pad) {
+      curX = pad;
+      curY += 18;
+      rows += 1;
+    }
+    parts.push(renderHandshakeStroke(curX, curX + 26, curY, st));
+    parts.push(`<text x="${curX + 32}" y="${curY + 3.5}" font-size="10" fill="var(--muted, #4A586B)">${escXml(lbl)}</text>`);
+    curX += itemW;
+  }
+  return { svg: `<g class="pic-handshake-legend">${parts.join('')}</g>`, height: rows * 18 + 10 };
+}
+
+// Render a protocol sequence / handshake diagram with actor lifelines, non-color arrows, and legend.
 function renderHandshakeDiagram(scene, title, caption) {
   const actors = Array.isArray(scene.actors) ? scene.actors : [];
   const messages = Array.isArray(scene.messages) ? scene.messages : [];
@@ -1046,20 +1127,16 @@ function renderHandshakeDiagram(scene, title, caption) {
   const parts = [];
 
   actors.forEach((a, idx) => {
-    const id = String(a.id || idx);
-    const cx = Math.round(pad + colW * idx + colW / 2);
-    xById.set(id, cx);
+    xById.set(String(a.id || idx), Math.round(pad + colW * idx + colW / 2));
   });
 
   const msgStepY = 38;
   const firstMsgY = actorY + actorH + 26;
   const endY = firstMsgY + Math.max(1, messages.length) * msgStepY + 8;
 
-  // Lifelines first (behind actor boxes and arrows)
   for (const cx of xById.values()) {
     parts.push(`<line x1="${cx}" y1="${actorY + actorH}" x2="${cx}" y2="${endY}" stroke="var(--rule, #C9D2DD)" stroke-dasharray="5 4" stroke-width="1.8"/>`);
   }
-  // Actor boxes
   actors.forEach((a, idx) => {
     const id = String(a.id || idx);
     const cx = xById.get(id);
@@ -1071,30 +1148,16 @@ function renderHandshakeDiagram(scene, title, caption) {
     parts.push(`</g>`);
   });
 
-  // Messages
   messages.forEach((m, idx) => {
     const x1 = xById.get(String(m.from));
     const x2 = xById.get(String(m.to));
     if (x1 === undefined || x2 === undefined || x1 === x2) return;
-    const y = firstMsgY + idx * msgStepY;
-    const dir = x2 > x1 ? 1 : -1;
-    const stroke = m.style === 'encrypted' ? 'var(--good, #11683A)' : m.style === 'alert' ? 'var(--bad, #A3201B)' : 'var(--blue, #00539F)';
-    const dash = m.style === 'dashed' ? ' stroke-dasharray="6 4"' : '';
-    const arrowTipX = x2 - dir * 4;
-    parts.push(`<line x1="${x1 + dir * 4}" y1="${y}" x2="${arrowTipX - dir * 6}" y2="${y}" stroke="${stroke}" stroke-width="2"${dash}/>`);
-    parts.push(`<polygon points="${arrowTipX},${y} ${arrowTipX - dir * 8},${y - 4.5} ${arrowTipX - dir * 8},${y + 4.5}" fill="${stroke}"/>`);
-    const lbl = String(m.label || '');
-    if (lbl) {
-      const mx = Math.round((x1 + x2) / 2);
-      const pw = Math.max(46, Math.ceil(estimateTextWidth(lbl, 10, true) + 14));
-      parts.push(`<g class="pic-handshake-pill">`);
-      parts.push(`<rect x="${Math.round(mx - pw / 2)}" y="${y - 21}" width="${pw}" height="17" rx="4" fill="var(--sheet, #FFFFFF)" stroke="${stroke}" stroke-width="1"/>`);
-      parts.push(`<text x="${mx}" y="${y - 9.5}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink, #0E1A2B)">${escXml(lbl)}</text>`);
-      parts.push(`</g>`);
-    }
+    parts.push(renderHandshakeMessage(m, x1, x2, firstMsgY + idx * msgStepY, width, pad));
   });
 
-  const foot = renderCaptionFooter(caption, width, endY + 6, pad);
+  const legend = renderHandshakeLegend(messages, width, endY + 14, pad);
+  parts.push(legend.svg);
+  const foot = renderCaptionFooter(caption, width, endY + legend.height + 4, pad);
   return { vb: { x: 0, y: 0, w: width, h: foot.bottomY }, headerSvg: hdr.svg, bodySvg: parts.join(''), capSvg: foot.svg };
 }
 

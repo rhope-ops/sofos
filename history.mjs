@@ -39,7 +39,7 @@ function writeRaw(key, value) {
       || err?.code === 1014;
     showStorageNotice(
       isQuota
-        ? 'Device storage is full. Export your progress or clear space in Settings to keep saving.'
+        ? 'Device storage is full. Clear site data in your browser settings to keep saving.'
         : 'Unable to save progress on this device.',
       'bad',
     );
@@ -301,6 +301,45 @@ function buildSparklineSvg(entries) {
   return svg;
 }
 
+// Build one recent-run list item for the Hub Score History widget.
+function buildHistoryRow(row) {
+  const li = document.createElement('li');
+  li.className = 'history-row';
+
+  const meta = modeMeta(row.mode);
+  const modeTag = document.createElement('span');
+  modeTag.className = 'tag history-mode';
+  modeTag.dataset.tone = meta.tone;
+  modeTag.textContent = meta.label;
+
+  const scoreText = row.mode === 'adaptive' && Number.isFinite(row.scaledScore)
+    ? `${row.scaledScore}/900 (${row.percent}%)`
+    : `${row.percent}%`;
+  const scoreEl = document.createElement('strong');
+  scoreEl.className = 'mono history-score';
+  scoreEl.textContent = scoreText;
+
+  const detailEl = document.createElement('span');
+  detailEl.className = 'muted history-detail';
+  const countPart = row.total > 0 ? `${row.correct}/${row.total}` : `${row.itemCount} items`;
+  const datePart = formatShortDate(row.ts);
+  detailEl.textContent = datePart ? `${countPart} · ${datePart}` : countPart;
+
+  const statusTag = document.createElement('span');
+  statusTag.className = 'tag history-status';
+  statusTag.dataset.tone = row.passed ? 'good' : 'bad';
+  statusTag.textContent = row.passed ? 'Pass' : 'Below 75%';
+
+  li.append(modeTag, scoreEl, detailEl, statusTag);
+  if (row.paused) {
+    const pausedTag = document.createElement('span');
+    pausedTag.className = 'tag history-paused';
+    pausedTag.textContent = 'Paused';
+    li.appendChild(pausedTag);
+  }
+  return li;
+}
+
 /**
  * Build an accessible `<section class="history-trend">` DOM widget displaying
  * recent completed runs and a compact SVG trend sparkline (for Home/Hub).
@@ -314,6 +353,7 @@ export function buildHistoryTrendWidget(entries) {
 
   const sec = document.createElement('section');
   sec.className = 'panel history-trend';
+  sec.dataset.tone = 'blue';
   sec.setAttribute('aria-label', 'Score history');
 
   const header = document.createElement('div');
@@ -350,44 +390,7 @@ export function buildHistoryTrendWidget(entries) {
 
   const ol = document.createElement('ol');
   ol.className = 'history-list';
-  for (const row of list.slice(0, 8)) {
-    const li = document.createElement('li');
-    li.className = 'history-row';
-
-    const meta = modeMeta(row.mode);
-    const modeTag = document.createElement('span');
-    modeTag.className = 'tag history-mode';
-    modeTag.dataset.tone = meta.tone;
-    modeTag.textContent = meta.label;
-
-    const scoreText = row.mode === 'adaptive' && Number.isFinite(row.scaledScore)
-      ? `${row.scaledScore}/900 (${row.percent}%)`
-      : `${row.percent}%`;
-    const scoreEl = document.createElement('strong');
-    scoreEl.className = 'mono history-score';
-    scoreEl.textContent = scoreText;
-
-    const detailEl = document.createElement('span');
-    detailEl.className = 'muted history-detail';
-    const countPart = row.total > 0 ? `${row.correct}/${row.total}` : `${row.itemCount} items`;
-    const datePart = formatShortDate(row.ts);
-    detailEl.textContent = datePart ? `${countPart} · ${datePart}` : countPart;
-
-    const statusTag = document.createElement('span');
-    statusTag.className = 'tag history-status';
-    statusTag.dataset.tone = row.passed ? 'good' : 'bad';
-    statusTag.textContent = row.passed ? 'Pass' : 'Below 75%';
-
-    li.append(modeTag, scoreEl, detailEl, statusTag);
-
-    if (row.paused) {
-      const pausedTag = document.createElement('span');
-      pausedTag.className = 'tag history-paused';
-      pausedTag.textContent = 'Paused';
-      li.appendChild(pausedTag);
-    }
-    ol.appendChild(li);
-  }
+  for (const row of list.slice(0, 8)) ol.appendChild(buildHistoryRow(row));
   sec.appendChild(ol);
   return sec;
 }

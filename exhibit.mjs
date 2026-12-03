@@ -20,16 +20,32 @@ const KIND_LABELS = {
   diagram: 'Diagram',
 };
 
-// Build a bordered <pre> block with non-selectable line numbers and tap-line highlight.
+// Move roving tabindex and keyboard focus to the target exhibit line index.
+function activateExhibitLine(rows, activeState, nextIdx, shouldFocus = true) {
+  if (!rows.length) return;
+  const bounded = Math.max(0, Math.min(rows.length - 1, nextIdx));
+  if (rows[activeState.index]) {
+    rows[activeState.index].setAttribute('tabindex', '-1');
+  }
+  activeState.index = bounded;
+  rows[bounded].setAttribute('tabindex', '0');
+  if (shouldFocus && typeof rows[bounded].focus === 'function') {
+    rows[bounded].focus();
+  }
+}
+
+// Build a bordered <pre> block with non-selectable line numbers, tap highlight, and roving tabindex.
 function buildTextPre(doc, text) {
-  const pre = createEl(doc, 'pre', { class: 'exhibit-pre', tabindex: '0' });
+  const pre = createEl(doc, 'pre', { class: 'exhibit-pre' });
   const lines = String(text || '').replace(/\r\n/g, '\n').split('\n');
+  const rows = [];
+  const activeState = { index: 0 };
   for (let i = 0; i < lines.length; i += 1) {
     const attrs = {
       class: 'exhibit-line',
       'data-line': i + 1,
       role: 'button',
-      tabindex: '0',
+      tabindex: i === 0 ? '0' : '-1',
       'aria-pressed': 'false',
     };
     if (!lines[i].trim()) {
@@ -44,6 +60,7 @@ function buildTextPre(doc, text) {
     const code = createEl(doc, 'span', { class: 'exhibit-code' }, lines[i]);
     // Toggle tap-line highlight state and aria-pressed attribute.
     const toggle = () => {
+      activateExhibitLine(rows, activeState, i, false);
       const next = !row.classList.toggle('is-highlighted');
       row.setAttribute('aria-pressed', String(!next));
     };
@@ -52,9 +69,22 @@ function buildTextPre(doc, text) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         toggle();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activateExhibitLine(rows, activeState, i + 1, true);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activateExhibitLine(rows, activeState, i - 1, true);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        activateExhibitLine(rows, activeState, 0, true);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        activateExhibitLine(rows, activeState, rows.length - 1, true);
       }
     });
     row.append(ln, code);
+    rows.push(row);
     pre.appendChild(row);
   }
   return pre;

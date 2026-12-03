@@ -113,7 +113,7 @@ export async function loadGlossary(opts = {}) {
   return Array.isArray(entries) ? entries : [];
 }
 
-/** Lazy-load one Umbrella Scholar domain shard (`scholar-D1..5.json`). */
+/** Lazy-load one Scholar domain shard (`scholar-D1..5.json`). */
 export async function loadScholarShard(domain, opts = {}) {
   const dom = String(domain);
   const manifest = opts.manifest || manifestCache;

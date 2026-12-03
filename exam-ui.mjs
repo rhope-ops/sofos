@@ -474,16 +474,102 @@ function mountExamPauseControl(card, toolsRow, exam) {
   }
 }
 
+// Resolve an option index (0..5) from 1-6 or A..maxLetter keys (dynamic for 4, 5, or 6 options).
+function resolveExamOptionIndex(key, lower, optCount, shiftKey) {
+  if (key >= '1' && key <= '6') {
+    const idx = Number(key) - 1;
+    return idx < optCount ? idx : -1;
+  }
+  if (!shiftKey && optCount > 0) {
+    const maxLetter = String.fromCharCode(96 + Math.min(6, optCount));
+    if (lower >= 'a' && lower <= maxLetter) {
+      return lower.charCodeAt(0) - 97;
+    }
+  }
+  return -1;
+}
+
+// Build a concise keyboard shortcut hint line tailored to the item format, option count, and mode.
+function buildExamShortcutHint(mode, item) {
+  const isPbq = item.format === 'order' || item.format === 'match' || item.format === 'place';
+  const optCount = isPbq ? 0 : (Array.isArray(item.answers) ? item.answers.length : 4);
+  const optText = optCount > 0
+    ? `1–${Math.min(6, optCount)} / A–${String.fromCharCode(64 + Math.min(6, optCount))} options · `
+    : '';
+  if (mode === 'adaptive') {
+    return `Keys: ${optText}Enter / N submit · S scratchpad`;
+  }
+  const flagKey = optCount >= 6 ? 'Shift+F' : 'F';
+  return `Keys: ${optText}${flagKey} flag · N/P next/prev · S scratchpad`;
+}
+
+// Return true when the assessment card currently has a non-empty user selection.
+function cardHasSelection(card, opts) {
+  if (typeof opts.hasSelection === 'function') {
+    return Boolean(opts.hasSelection());
+  }
+  return Boolean(card?.querySelector?.('.sofos-option-btn.selected, .sofos-option-btn.picked, .pbq-slot-btn.is-filled, .pbq-order-item'));
+}
+
+// Trigger an assessment shortcut action (next/prev/flag/scratchpad/submit) with DOM fallback.
+function dispatchExamAction(card, opts, lower, key, evt, clickNavButton) {
+  if (key === 'Enter') {
+    const tag = evt.target?.tagName?.toUpperCase();
+    if (tag === 'BUTTON' || tag === 'A' || evt.target?.getAttribute?.('role') === 'button') return;
+    if (!cardHasSelection(card, opts)) return;
+    if (typeof opts.onSubmit === 'function') {
+      evt.preventDefault();
+      opts.onSubmit();
+    } else if (clickNavButton('submit answer')) {
+      evt.preventDefault();
+    }
+    return;
+  }
+  if (lower === 'n') {
+    if (typeof opts.onNext === 'function') {
+      evt.preventDefault();
+      opts.onNext();
+    } else if (typeof opts.onSubmit === 'function') {
+      if (!cardHasSelection(card, opts)) return;
+      evt.preventDefault();
+      opts.onSubmit();
+    } else {
+      evt.preventDefault();
+      clickNavButton('next') || (cardHasSelection(card, opts) && clickNavButton('submit answer'));
+    }
+  } else if (lower === 'p') {
+    evt.preventDefault();
+    if (typeof opts.onPrev === 'function') opts.onPrev();
+    else clickNavButton('previous');
+  } else if (lower === 'f') {
+    if (typeof opts.onFlag === 'function') {
+      evt.preventDefault();
+      opts.onFlag();
+    } else {
+      const flagBtn = card?.querySelector?.('.exam-flag');
+      if (flagBtn && !flagBtn.disabled) { evt.preventDefault(); flagBtn.click(); }
+    }
+  } else if (lower === 's') {
+    if (typeof opts.onToggleScratchpad === 'function') {
+      evt.preventDefault();
+      opts.onToggleScratchpad();
+    } else {
+      const scratchBtn = card?.querySelector?.('.exam-scratchpad-toggle');
+      if (scratchBtn && !scratchBtn.disabled) { evt.preventDefault(); scratchBtn.click(); }
+    }
+  }
+}
+
 /**
  * Install keyboard shortcuts for Exam and Adaptive modes:
- * - `1–6` / `A–D`: select/toggle MC option
- * - `N`: Next question
- * - `P`: Previous question
- * - `F`: Flag/unflag question
+ * - `1–6` / `A–F` (dynamic up to visible option count): select/toggle MC option
+ * - `F` (or `Shift+F` when >= 6 options are present): Flag/unflag question
+ * - `N` / `P`: Next / Previous question (or Submit in Adaptive)
+ * - `Enter` (Adaptive): Submit when an option is selected
  * - `S`: Toggle collapsible scratchpad
  * Always ignored inside `<input>`/`<textarea>`/`<select>` or while a modal/pause overlay is open.
  * @param {HTMLElement} card Active question card element.
- * @param {object} opts Optional handlers `{ onNext, onPrev, onFlag, onToggleScratchpad, isPaused }`.
+ * @param {object} opts Optional handlers `{ onNext, onPrev, onFlag, onToggleScratchpad, onSubmit, hasSelection, isPaused }`.
  * @returns {function(): void} Cleanup function.
  */
 export function installExamKeys(card, opts = {}) {
@@ -504,7 +590,7 @@ export function installExamKeys(card, opts = {}) {
   const clickNavButton = (labelPrefix) => {
     const scope = card?.closest?.('.sofos-exam-screen, .sofos-adaptive-screen') || card?.parentElement;
     if (!scope || typeof scope.querySelectorAll !== 'function') return false;
-    const buttons = Array.from(scope.querySelectorAll('.navrow button, .actions button'));
+    const buttons = Array.from(scope.querySelectorAll('.navrow button, .actions button, .sofos-action-row button'));
     const match = buttons.find((b) => !b.disabled && b.textContent?.trim().toLowerCase().includes(labelPrefix));
     if (match) {
       match.click();
@@ -514,76 +600,27 @@ export function installExamKeys(card, opts = {}) {
   };
 
   function onKeyDown(evt) {
-    if (card?.isConnected) {
-      wasConnected = true;
-    } else if (wasConnected) {
-      cleanup();
-      return;
-    }
-    if (evt.metaKey || evt.ctrlKey || evt.altKey) {
-      return;
-    }
-    if (isTypingElement(evt.target) || isTypingElement(doc.activeElement)) {
-      return;
-    }
-    if (doc.querySelector?.('dialog[open]') || doc.querySelector?.('.exam-pause-overlay')) {
-      return;
-    }
-    if (typeof opts.isPaused === 'function' && opts.isPaused()) {
-      return;
-    }
+    if (card?.isConnected) wasConnected = true;
+    else if (wasConnected) { cleanup(); return; }
+    if (evt.metaKey || evt.ctrlKey || evt.altKey) return;
+    if (isTypingElement(evt.target) || isTypingElement(doc.activeElement)) return;
+    if (doc.querySelector?.('dialog[open]') || doc.querySelector?.('.exam-pause-overlay')) return;
+    if (typeof opts.isPaused === 'function' && opts.isPaused()) return;
 
     const key = String(evt.key || '');
     const lower = key.toLowerCase();
-
-    // 1-6 or A-D select/toggle MC option.
-    let optIdx = -1;
-    if (key >= '1' && key <= '6') {
-      optIdx = Number(key) - 1;
-    } else if (lower >= 'a' && lower <= 'd') {
-      optIdx = lower.charCodeAt(0) - 97;
-    }
+    const options = card?.querySelectorAll?.('.sofos-option-btn') || [];
+    const optIdx = resolveExamOptionIndex(key, lower, options.length, Boolean(evt.shiftKey));
     if (optIdx >= 0) {
-      const options = card?.querySelectorAll?.('.sofos-option-btn');
-      const targetBtn = options?.[optIdx];
+      const targetBtn = options[optIdx];
       if (targetBtn && !targetBtn.disabled) {
         evt.preventDefault();
         targetBtn.click();
       }
       return;
     }
-
-    if (lower === 'n') {
-      evt.preventDefault();
-      if (typeof opts.onNext === 'function') opts.onNext();
-      else clickNavButton('next');
-    } else if (lower === 'p') {
-      evt.preventDefault();
-      if (typeof opts.onPrev === 'function') opts.onPrev();
-      else clickNavButton('previous');
-    } else if (lower === 'f') {
-      if (typeof opts.onFlag === 'function') {
-        evt.preventDefault();
-        opts.onFlag();
-      } else {
-        const flagBtn = card?.querySelector?.('.exam-flag');
-        if (flagBtn && !flagBtn.disabled) {
-          evt.preventDefault();
-          flagBtn.click();
-        }
-      }
-    } else if (lower === 's') {
-      if (typeof opts.onToggleScratchpad === 'function') {
-        evt.preventDefault();
-        opts.onToggleScratchpad();
-      } else {
-        const scratchBtn = card?.querySelector?.('.exam-scratchpad-toggle');
-        if (scratchBtn && !scratchBtn.disabled) {
-          evt.preventDefault();
-          scratchBtn.click();
-        }
-      }
-    }
+    if (lower === 'f' && options.length >= 6 && !evt.shiftKey) return;
+    dispatchExamAction(card, opts, lower, key, evt, clickNavButton);
   }
 
   doc.addEventListener('keydown', onKeyDown);
@@ -597,7 +634,7 @@ export function installExamKeys(card, opts = {}) {
  * Applies hardness.mjs with live exam/adaptive mode so hardness stays hidden.
  * @param {HTMLElement} container Host container.
  * @param {object} item Public item object.
- * @param {object} opts { mode, seed, runId, exam, initialResponse, onChange, number, total, flagControl }.
+ * @param {object} opts { mode, seed, runId, exam, initialResponse, onChange, onSubmit, hasSelection, number, total, flagControl }.
  * @returns {object} Controller with { getResponse, destroy }.
  */
 export function renderAssessmentCard(container, item, opts = {}) {
@@ -645,20 +682,17 @@ export function renderAssessmentCard(container, item, opts = {}) {
   const seed = opts.seed || item.id;
   let ctrl;
   if (item.format === 'order' || item.format === 'match' || item.format === 'place') {
-    ctrl = renderPbq(body, item, {
-      seed,
-      initialResponse: opts.initialResponse,
-      onChange: opts.onChange
-    });
+    ctrl = renderPbq(body, item, { seed, initialResponse: opts.initialResponse, onChange: opts.onChange });
   } else {
-    const pres = presentItem(item, seed);
-    ctrl = renderExamMc(body, item, pres, opts.initialResponse, opts.onChange || (() => {}), seed);
+    ctrl = renderExamMc(body, item, presentItem(item, seed), opts.initialResponse, opts.onChange || (() => {}), seed);
   }
 
+  const optCount = Array.isArray(item.answers) ? item.answers.length : 0;
   const toolsRow = el('div', 'exam-flag-row exam-tools-row');
   if (opts.flagControl) {
     const flagBtn = el('button', 'small exam-flag sofos-btn');
     flagBtn.type = 'button';
+    flagBtn.title = optCount >= 6 ? 'Flag for Review (Shift+F)' : 'Flag for Review (F)';
     flagBtn.setAttribute('aria-pressed', String(Boolean(opts.flagControl.flagged)));
     flagBtn.innerHTML = `${EXAM_FLAG_SVG}<span>${opts.flagControl.flagged ? 'Unflag' : 'Flag for Review'}</span>`;
     flagBtn.addEventListener('click', opts.flagControl.onFlag);
@@ -668,19 +702,19 @@ export function renderAssessmentCard(container, item, opts = {}) {
   const runId = opts.runId || deriveRunId(seed, item.id);
   const scratchpad = buildScratchpadPanel(runId);
   toolsRow.appendChild(scratchpad.toggleBtn);
-  card.appendChild(toolsRow);
-  card.appendChild(scratchpad.drawer);
-
+  card.append(toolsRow, scratchpad.drawer, el('p', 'sofos-muted exam-kbd-hint', buildExamShortcutHint(opts.mode || 'exam', item)));
   container.appendChild(card);
 
   const examRef = opts.mode === 'exam' ? (opts.exam || activeExamRef) : null;
-  if (examRef) {
-    mountExamPauseControl(card, toolsRow, examRef);
-  }
+  if (examRef) mountExamPauseControl(card, toolsRow, examRef);
 
   const keyCleanup = installExamKeys(card, {
     onFlag: opts.flagControl?.onFlag,
     onToggleScratchpad: scratchpad.toggle,
+    onSubmit: opts.onSubmit,
+    onNext: opts.onNext,
+    onPrev: opts.onPrev,
+    hasSelection: opts.hasSelection,
     isPaused: () => Boolean(examRef?.isPaused),
   });
   activeExamKeyCleanup = keyCleanup;
@@ -689,9 +723,7 @@ export function renderAssessmentCard(container, item, opts = {}) {
     getResponse: ctrl.getResponse,
     destroy: () => {
       keyCleanup();
-      if (activeExamKeyCleanup === keyCleanup) {
-        activeExamKeyCleanup = null;
-      }
+      if (activeExamKeyCleanup === keyCleanup) activeExamKeyCleanup = null;
       ctrl.destroy?.();
     }
   };

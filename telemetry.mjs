@@ -1,7 +1,12 @@
 /**
  * Sofos anonymous first-try aggregate telemetry client (same-origin POST /v1/batch).
  * Sends Content-Type: text/plain JSON via navigator.sendBeacon at session end only.
- * Enforces first-try deduplication, assisted flagging, Scholar exclusion (R30), and opt-out.
+ * Enforces first-try deduplication (session and cross-session), reload hydration,
+ * bank_version tagging, coarse exam_band classification, Scholar exclusion (R30), and opt-out.
+ *
+ * Network: same-origin POST /v1/batch via navigator.sendBeacon when enabled and opted in.
+ * Writes: none (in-memory session buffer only).
+ * Credentials: none (zero cookies, tokens, user IDs, or PII).
  */
 
 export const TELEMETRY_ENDPOINT = '/v1/batch';
@@ -11,7 +16,9 @@ export const TELEMETRY_PAUSED = false;
 
 const VALID_MODE_SET = new Set(VALID_MODES);
 const PUBLIC_ITEM_ID = /^[LT][0-9]{5}$/;
+const BANK_VERSION_RE = /^[A-Za-z0-9._-]{1,32}$/;
 const VALID_PICKS = new Set(['A', 'B', 'C', 'D']);
+const VALID_EXAM_BANDS = new Set(['hi', 'lo', 'mid']);
 const MAX_BATCH_EVENTS = 90;
 
 // Determine whether telemetry transmission is enabled for this call.
@@ -52,31 +59,49 @@ function clampInt(val, min, max) {
   return Math.max(min, Math.min(max, num));
 }
 
-// Sanitize a single raw telemetry event into the strict Worker API wire shape.
-function sanitizeEvent(raw) {
+// Convert a final exam score in basis points (0..10000) into a coarse zero-PII score band.
+export function computeExamBand(scoreBp) {
+  const bp = clampInt(scoreBp, 0, 10000);
+  if (bp >= 7500) {
+    return 'hi';
+  }
+  if (bp < 6000) {
+    return 'lo';
+  }
+  return 'mid';
+}
+
+// Sanitize a single raw telemetry event into the strict Worker API wire shape with semantic consistency.
+function sanitizeEvent(raw, mode = null) {
   if (!raw || typeof raw !== 'object' || !PUBLIC_ITEM_ID.test(String(raw.id || ''))) {
     return null;
   }
+  if (mode === 'adaptive' && String(raw.id).startsWith('L')) {
+    return null;
+  }
   const pick = VALID_PICKS.has(raw.pick) ? raw.pick : null;
+  const rawScore = clampInt(raw.score_bp, 0, 10000);
+  const scoreBp = pick !== null ? (rawScore >= 10000 ? 10000 : 0) : rawScore;
+  const missMask = pick !== null ? 0 : clampInt(raw.miss_mask ?? 0, 0, 63);
   return {
     id: raw.id,
-    score_bp: clampInt(raw.score_bp, 0, 10000),
-    assisted: Boolean(raw.assisted),
+    score_bp: scoreBp,
+    assisted: mode && mode !== 'quiz' ? false : Boolean(raw.assisted),
     pick,
-    miss_mask: clampInt(raw.miss_mask ?? 0, 0, 63),
+    miss_mask: missMask,
     tb: clampInt(raw.tb ?? 0, 0, 3),
   };
 }
 
-// Build a validated v1 telemetry batch payload with unique public item IDs (max 90).
-export function buildBatchPayload(mode, events) {
+// Build a validated v1 telemetry batch payload with optional bank_version and exam-only exam_band.
+export function buildBatchPayload(mode, events, opts = {}) {
   if (!VALID_MODE_SET.has(mode)) {
     throw new Error(`Invalid telemetry mode: ${String(mode)}`);
   }
   const seen = new Set();
   const clean = [];
   for (const raw of Array.isArray(events) ? events : []) {
-    const ev = sanitizeEvent(raw);
+    const ev = sanitizeEvent(raw, mode);
     if (!ev || seen.has(ev.id)) {
       continue;
     }
@@ -86,7 +111,14 @@ export function buildBatchPayload(mode, events) {
       break;
     }
   }
-  return { v: 1, mode, events: clean };
+  const payload = { v: 1, mode, events: clean };
+  if (typeof opts.bankVersion === 'string' && BANK_VERSION_RE.test(opts.bankVersion)) {
+    payload.bank_version = opts.bankVersion;
+  }
+  if (mode === 'exam' && typeof opts.examBand === 'string' && VALID_EXAM_BANDS.has(opts.examBand)) {
+    payload.exam_band = opts.examBand;
+  }
+  return payload;
 }
 
 // Verify that an endpoint is strictly same-origin relative (starts with / and not //).
@@ -96,10 +128,7 @@ function isSameOriginPath(endpoint) {
 
 // Send a telemetry batch via same-origin navigator.sendBeacon with Content-Type: text/plain.
 export function sendTelemetryBatch(payload, opts = {}) {
-  if (!isTelemetryEnabled(opts)) {
-    return false;
-  }
-  if (opts.telemetryOptIn === false) {
+  if (!isTelemetryEnabled(opts) || opts.telemetryOptIn === false) {
     return false;
   }
   if (!payload || payload.v !== 1 || !VALID_MODE_SET.has(payload.mode)) {
@@ -126,59 +155,81 @@ export function sendTelemetryBatch(payload, opts = {}) {
 }
 
 // Build a single sanitized telemetry event from an item, scoring result, and attempt metadata.
-function buildSessionEvent(item, result, meta) {
+function buildSessionEvent(item, result, meta, mode) {
   const isSingle = item.format === 'single';
-  const scoreBp = result && typeof result.scoreBp === 'number'
+  const rawScore = result && typeof result.scoreBp === 'number'
     ? clampInt(result.scoreBp, 0, 10000)
     : clampInt((result?.score ?? 0) * 10000, 0, 10000);
   const pick = isSingle && VALID_PICKS.has(result?.pick) ? result.pick : null;
+  const scoreBp = isSingle ? (rawScore >= 10000 ? 10000 : 0) : rawScore;
   const missMask = isSingle ? 0 : clampInt(result?.missMask ?? 0, 0, 63);
   return {
     id: item.id,
     score_bp: scoreBp,
-    assisted: Boolean(meta.assisted),
+    assisted: mode === 'quiz' ? Boolean(meta.assisted) : false,
     pick,
     miss_mask: missMask,
     tb: computeTimeBucket(meta.elapsedMs ?? 0),
   };
 }
 
-// Create a session-scoped telemetry collector that records first tries and flushes once at session end.
+// Hydrate previously persisted telemetry events into the session buffer while honoring dedup and cap.
+function hydrateInitialEvents(initialEvents, mode, seen) {
+  const out = [];
+  for (const raw of Array.isArray(initialEvents) ? initialEvents : []) {
+    const ev = sanitizeEvent(raw, mode);
+    if (!ev || seen.has(ev.id)) {
+      continue;
+    }
+    seen.add(ev.id);
+    out.push(ev);
+    if (out.length >= MAX_BATCH_EVENTS) {
+      break;
+    }
+  }
+  return out;
+}
+
+// Convert an optional Array or Set of item IDs into a normalized Set of strings.
+function toIdSet(rawIds) {
+  if (Array.isArray(rawIds) || rawIds instanceof Set) {
+    return new Set(Array.from(rawIds, String));
+  }
+  return new Set();
+}
+
+// Create a session-scoped telemetry collector supporting reload hydration, cross-session dedup, and opt-out.
 export function createTelemetrySession(mode, opts = {}) {
   if (!VALID_MODE_SET.has(mode)) {
     throw new Error(`Invalid telemetry mode: ${String(mode)}`);
   }
+  const disabled = Boolean(opts.disabled);
+  const priorSeen = toIdSet(opts.priorSeenIds);
   const seen = new Set();
-  const events = [];
+  const events = disabled ? [] : hydrateInitialEvents(opts.initialEvents, mode, seen);
   let flushed = false;
 
-  // Record a first-try item outcome; ignores retries and Scholar S* items (R30).
+  // Record a first-try item outcome; ignores disabled sessions, cross-session repeats, retries, and Scholar S* items.
   function record(item, result, meta = {}) {
-    if (flushed || !item || typeof item.id !== 'string' || !PUBLIC_ITEM_ID.test(item.id)) {
-      return false;
-    }
-    if (seen.has(item.id) || events.length >= MAX_BATCH_EVENTS) {
-      return false;
-    }
+    if (disabled || flushed || !item || typeof item.id !== 'string' || !PUBLIC_ITEM_ID.test(item.id)) return false;
+    if (mode === 'adaptive' && item.id.startsWith('L')) return false;
+    if (priorSeen.has(item.id) || seen.has(item.id) || events.length >= MAX_BATCH_EVENTS) return false;
     seen.add(item.id);
-    events.push(buildSessionEvent(item, result, meta));
+    events.push(buildSessionEvent(item, result, meta, mode));
     return true;
   }
 
-  // Flush recorded events once at session completion; no-op when paused, opted out, or empty.
-  function flush() {
-    if (flushed) {
-      return false;
-    }
+  // Flush recorded events once at session completion; no-op when disabled, paused, opted out, or empty.
+  function flush(flushOpts = {}) {
+    if (disabled || flushed) return false;
     flushed = true;
-    if (!isTelemetryEnabled(opts)) {
-      return false;
-    }
     const optedIn = typeof opts.isOptedIn === 'function' ? Boolean(opts.isOptedIn()) : opts.telemetryOptIn !== false;
-    if (!optedIn || events.length === 0) {
-      return false;
-    }
-    return sendTelemetryBatch(buildBatchPayload(mode, events), {
+    if (!isTelemetryEnabled(opts) || !optedIn || events.length === 0) return false;
+    const payload = buildBatchPayload(mode, events, {
+      bankVersion: flushOpts.bankVersion ?? opts.bankVersion,
+      examBand: flushOpts.examBand ?? opts.examBand,
+    });
+    return sendTelemetryBatch(payload, {
       telemetryOptIn: true,
       endpoint: opts.endpoint || TELEMETRY_ENDPOINT,
       beaconFn: opts.beaconFn,
@@ -187,7 +238,7 @@ export function createTelemetrySession(mode, opts = {}) {
     });
   }
 
-  // Return a shallow copy of recorded events for inspection or diagnostics.
+  // Return a shallow copy of recorded events for inspection or reload persistence.
   function getEvents() {
     return events.map((ev) => ({ ...ev }));
   }

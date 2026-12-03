@@ -84,21 +84,13 @@ export function getCardState(cardId, srsMap = null) {
   };
 }
 
-/**
- * Apply a spaced-repetition rating (`again` | `hard` | `good` | `easy` | `known`)
- * to a card, persist the updated schedule, and return the new record.
- */
-export function rateCard(cardId, rating, now = Date.now()) {
-  const id = String(cardId || '').trim();
-  if (!id) return null;
-  const ts = Math.max(0, Math.trunc(toFiniteNumber(now, Date.now())));
-  const map = loadSrs();
-  const prev = getCardState(id, map);
+// Compute the next SRS schedule record for a rating without persisting it.
+function computeNextSchedule(prev, rating, ts) {
   const action = String(rating || 'good').toLowerCase();
-
   let { box, intervalDays, ease, reps, lapses, known } = prev;
   if (action === 'again') {
     box = 0;
+    reps = 0;
     intervalDays = 0;
     ease = clamp(Number((ease - 0.2).toFixed(2)), MIN_EASE, MAX_EASE);
     lapses += 1;
@@ -109,24 +101,30 @@ export function rateCard(cardId, rating, now = Date.now()) {
     ease = clamp(Number((ease - 0.15).toFixed(2)), MIN_EASE, MAX_EASE);
     reps += 1;
     known = false;
-  } else if (action === 'easy' || action === 'known') {
+  } else if (action === 'known') {
     box = 5;
-    const base = intervalDays > 0 ? Math.round(intervalDays * Math.max(ease, 2.5) * 1.3) : KNOWN_INTERVAL_DAYS;
-    intervalDays = Math.max(KNOWN_INTERVAL_DAYS, base);
+    intervalDays = KNOWN_INTERVAL_DAYS;
+    reps = Math.max(reps, 1);
+    known = true;
+  } else if (action === 'easy') {
+    box = Math.min(5, box + 2);
+    intervalDays = reps === 0 ? 4 : Math.max(4, Math.round(Math.max(intervalDays, 3) * ease * 1.3));
     ease = clamp(Number((ease + 0.15).toFixed(2)), MIN_EASE, MAX_EASE);
     reps += 1;
-    known = true;
+    known = box >= 4;
   } else {
-    // Default / 'good'
+    // Default / 'good': re-climb learning ladder and gradually recover ease after lapses.
     box = clamp(box + 1, 1, 5);
-    if (reps === 0 || intervalDays <= 0) intervalDays = 1;
+    if (reps >= 2) {
+      ease = clamp(Number((ease + 0.05).toFixed(2)), MIN_EASE, MAX_EASE);
+    }
+    if (reps === 0) intervalDays = 1;
     else if (reps === 1) intervalDays = 3;
-    else intervalDays = Math.max(1, Math.round(intervalDays * ease));
+    else intervalDays = Math.max(intervalDays + 1, Math.round(Math.max(intervalDays, 3) * ease));
     reps += 1;
     known = box >= 4;
   }
-
-  const next = {
+  return {
     box,
     intervalDays,
     ease,
@@ -136,6 +134,45 @@ export function rateCard(cardId, rating, now = Date.now()) {
     known,
     lastAt: ts,
   };
+}
+
+// Format a numeric interval in days into a compact label for SRS rating buttons.
+function formatIntervalDays(days) {
+  const d = Math.max(0, Math.round(Number(days) || 0));
+  if (d <= 0) return 'Now';
+  if (d < 60) return `${d}d`;
+  if (d < 365) return `${Math.round(d / 30)}mo`;
+  return `${Math.round(d / 365)}y`;
+}
+
+/**
+ * Preview the next scheduled interval label for each rating button (`again`, `hard`, `good`, `easy`).
+ * @param {string} cardId Card identifier.
+ * @param {object|null} [srsMap] Optional preloaded SRS map.
+ * @returns {{ again: string, hard: string, good: string, easy: string }} Short formatted interval labels.
+ */
+export function previewIntervals(cardId, srsMap = null) {
+  const prev = getCardState(cardId, srsMap);
+  const now = 0;
+  return {
+    again: formatIntervalDays(computeNextSchedule(prev, 'again', now).intervalDays),
+    hard: formatIntervalDays(computeNextSchedule(prev, 'hard', now).intervalDays),
+    good: formatIntervalDays(computeNextSchedule(prev, 'good', now).intervalDays),
+    easy: formatIntervalDays(computeNextSchedule(prev, 'easy', now).intervalDays),
+  };
+}
+
+/**
+ * Apply a spaced-repetition rating (`again` | `hard` | `good` | `easy` | `known`)
+ * to a card, persist the updated schedule, and return the new record.
+ */
+export function rateCard(cardId, rating, now = Date.now()) {
+  const id = String(cardId || '').trim();
+  if (!id) return null;
+  const ts = Math.max(0, Math.trunc(toFiniteNumber(now, Date.now())));
+  const map = loadSrs();
+  const prev = getCardState(id, map);
+  const next = computeNextSchedule(prev, rating, ts);
   map[id] = next;
   saveSrs(map);
   return next;
@@ -207,7 +244,7 @@ export function getMasterySummary(cards = [], now = Date.now(), srsMap = null) {
   return { total: list.length, known, due, learning, newCount, reviewed };
 }
 
-/** Explicitly mark a card as known (long interval) or unknown (immediately due). */
+/** Explicitly toggle a card as known (fixed 30d interval, non-compounding) or unknown (immediately due). */
 export function markKnown(cardId, knownFlag = true, now = Date.now()) {
   const id = String(cardId || '').trim();
   if (!id) return null;
@@ -215,13 +252,13 @@ export function markKnown(cardId, knownFlag = true, now = Date.now()) {
   const map = loadSrs();
   const prev = getCardState(id, map);
   const flag = Boolean(knownFlag);
-  const intervalDays = flag ? Math.max(prev.intervalDays, KNOWN_INTERVAL_DAYS) : 0;
+  const intervalDays = flag ? KNOWN_INTERVAL_DAYS : 0;
   const next = {
-    box: flag ? Math.max(prev.box, 5) : 0,
+    box: flag ? 5 : 0,
     intervalDays,
     ease: prev.ease,
     dueAt: flag ? ts + intervalDays * DAY_MS : ts,
-    reps: flag ? Math.max(prev.reps, 1) : prev.reps,
+    reps: flag ? Math.max(prev.reps, 1) : 0,
     lapses: prev.lapses,
     known: flag,
     lastAt: ts,

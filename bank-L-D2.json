@@ -48,8 +48,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Reviews",
-      "Server"
+      "Threat feeds"
+    ],
+    "stem_clues": [
+      "cyber threat information"
     ]
   },
   {
@@ -91,7 +93,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Exploit Prediction Scoring System"
+    ],
+    "stem_clues": [
+      "estimate of the probability",
+      "threat can exploit"
+    ]
   },
   {
     "id": "L20004",
@@ -137,6 +146,10 @@
     "logit": null,
     "key_terms": [
       "Availability"
+    ],
+    "stem_clues": [
+      "risk factor",
+      "confidentiality, integrity, or availability"
     ]
   },
   {
@@ -180,7 +193,11 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "analyzed, interpreted, or enriched",
+      "context for decisions"
+    ]
   },
   {
     "id": "L20008",
@@ -229,8 +246,11 @@
     "logit": null,
     "key_terms": [
       "CVSS",
-      "Remediation",
-      "Server"
+      "Remediation"
+    ],
+    "stem_clues": [
+      "receives a CVSS",
+      "remediation priority"
     ]
   },
   {
@@ -276,7 +296,11 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "open framework outputs",
+      "indicate the relative severity"
+    ]
   },
   {
     "id": "L20010",
@@ -326,6 +350,10 @@
     "key_terms": [
       "CVSS",
       "User"
+    ],
+    "stem_clues": [
+      "CVSS",
+      "captures intrinsic qualities"
     ]
   },
   {
@@ -382,6 +410,10 @@
       "CVSS",
       "Prioritization",
       "Local"
+    ],
+    "stem_clues": [
+      "CVSS v4.0 severity",
+      "highly recommend assessing"
     ]
   },
   {
@@ -429,9 +461,12 @@
     "logit": null,
     "key_terms": [
       "EPSS",
-      "Exploit Prediction Scoring System",
       "Remediation",
       "Scoring"
+    ],
+    "stem_clues": [
+      "severity scores during patch triage",
+      "EPSS score"
     ]
   },
   {
@@ -475,7 +510,10 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "properties needed for safe"
+    ]
   },
   {
     "id": "L20015",
@@ -516,7 +554,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Use after free"
+    ],
+    "stem_clues": [
+      "stores bytes past",
+      "intended buffer"
+    ]
   },
   {
     "id": "L20016",
@@ -557,7 +602,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Likelihood"
+    ],
+    "stem_clues": [
+      "claims an identity",
+      "claim is genuine"
+    ]
   },
   {
     "id": "L20017",
@@ -602,7 +654,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application"
+      "Likelihood"
+    ],
+    "stem_clues": [
+      "omits a permission check",
+      "reach a resource"
     ]
   },
   {
@@ -644,7 +700,11 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "passwords or cryptographic keys",
+      "management functions"
+    ]
   },
   {
     "id": "L20019",
@@ -685,7 +745,10 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "reference a previously released memory"
+    ]
   },
   {
     "id": "L20021",
@@ -731,6 +794,9 @@
     "logit": null,
     "key_terms": [
       "Structured"
+    ],
+    "stem_clues": [
+      "reconstructs structured objects from unverified"
     ]
   },
   {
@@ -775,6 +841,10 @@
     "logit": null,
     "key_terms": [
       "Public"
+    ],
+    "stem_clues": [
+      "flaw an identification",
+      "one public reference"
     ]
   },
   {
@@ -818,7 +888,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Crime syndicate/organized crime"
+    ],
+    "stem_clues": [
+      "threat actor primarily targets",
+      "monetary gain"
+    ]
   },
   {
     "id": "L20024",
@@ -859,7 +936,15 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Resources/funding",
+      "State-sponsored"
+    ],
+    "stem_clues": [
+      "threat actor category",
+      "infrastructures to threaten"
+    ]
   },
   {
     "id": "L20025",
@@ -900,7 +985,13 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Level of sophistication/capability"
+    ],
+    "stem_clues": [
+      "low-skill adversary"
+    ]
   },
   {
     "id": "L20026",
@@ -946,8 +1037,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Human Resources",
-      "Database"
+      "Human Resources"
+    ],
+    "stem_clues": [
+      "Human resources",
+      "risk of sabotage"
     ]
   },
   {
@@ -992,7 +1086,11 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "security perimeter",
+      "holds authorized access"
+    ]
   },
   {
     "id": "L20028",
@@ -1033,7 +1131,14 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Insider"
+    ],
+    "stem_clues": [
+      "threat source category consists of erroneous",
+      "taken by individuals"
+    ]
   },
   {
     "id": "L20029",
@@ -1074,7 +1179,11 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "adversarial threat source",
+      "subtype belongs"
+    ]
   },
   {
     "id": "L20030",
@@ -1120,6 +1229,10 @@
     "logit": null,
     "key_terms": [
       "Espionage"
+    ],
+    "stem_clues": [
+      "cyber tools",
+      "information gathering and espionage"
     ]
   },
   {
@@ -1163,7 +1276,15 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Crime syndicate/organized crime",
+      "Internal/external"
+    ],
+    "stem_clues": [
+      "NIST SP 800-12",
+      "chief motivators behind system fraud"
+    ]
   },
   {
     "id": "L20032",
@@ -1210,6 +1331,9 @@
     "logit": null,
     "key_terms": [
       "Intellectual property"
+    ],
+    "stem_clues": [
+      "threat activity covertly seeks to acquire"
     ]
   },
   {
@@ -1251,7 +1375,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Notoriety"
+    ],
+    "stem_clues": [
+      "SP 800-12 Revision 1",
+      "attackers to break"
+    ]
   },
   {
     "id": "L20034",
@@ -1292,7 +1423,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Espionage"
+    ],
+    "stem_clues": [
+      "SP 800-12 Revision 1",
+      "sometimes target unclassified"
+    ]
   },
   {
     "id": "L20035",
@@ -1343,6 +1481,10 @@
     "logit": null,
     "key_terms": [
       "Terrorist"
+    ],
+    "stem_clues": [
+      "SP 800-12 Revision 1",
+      "goals of terrorist cyber attacks"
     ]
   },
   {
@@ -1386,7 +1528,14 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Resources/funding"
+    ],
+    "stem_clues": [
+      "describes an adversary",
+      "limited resources, expertise, and opportunities"
+    ]
   },
   {
     "id": "L20039",
@@ -1429,7 +1578,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Fear/chaos"
+    ],
+    "stem_clues": [
+      "SP 800-30 Revision 1",
+      "continuous and coordinated attacks"
+    ]
   },
   {
     "id": "L20040",
@@ -1470,7 +1626,11 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "attack directly alters",
+      "inject malicious functionality"
+    ]
   },
   {
     "id": "L20041",
@@ -1516,6 +1676,9 @@
     "logit": null,
     "key_terms": [
       "Training"
+    ],
+    "stem_clues": [
+      "training samples by inserting"
     ]
   },
   {
@@ -1563,6 +1726,10 @@
     "logit": null,
     "key_terms": [
       "Poisoning"
+    ],
+    "stem_clues": [
+      "poisoning attacks take",
+      "AI 100-2 E2025"
     ]
   },
   {
@@ -1632,9 +1799,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Reviews",
       "Record",
       "Audit"
+    ],
+    "stem_clues": [
+      "generative AI assistant"
     ]
   },
   {
@@ -1681,8 +1850,8 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Application"
+    "stem_clues": [
+      "attack exploits the concatenation of untrusted"
     ]
   },
   {
@@ -1729,7 +1898,14 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Prompt injection"
+    ],
+    "stem_clues": [
+      "AI 100-2 E2025 distinguish the indirect",
+      "direct variant"
+    ]
   },
   {
     "id": "L20047",
@@ -1775,7 +1951,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Reviews"
+      "Hallucinations"
+    ],
+    "stem_clues": [
+      "generative AI triage",
+      "human-AI configuration risk"
     ]
   },
   {
@@ -1819,7 +1999,11 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "NIST AI 100-1",
+      "representation of the mechanisms"
+    ]
   },
   {
     "id": "L20050",
@@ -1863,7 +2047,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Explainability"
+    ],
+    "stem_clues": [
+      "NIST AI 100-1",
+      "interpretability focus"
+    ]
   },
   {
     "id": "L20051",
@@ -1909,6 +2100,10 @@
     "logit": null,
     "key_terms": [
       "Hallucinations"
+    ],
+    "stem_clues": [
+      "AI risk",
+      "colloquially called hallucinations or fabrications"
     ]
   },
   {
@@ -1983,6 +2178,10 @@
     "logit": null,
     "key_terms": [
       "Compliance"
+    ],
+    "stem_clues": [
+      "compliance officer inspects the generative",
+      "AI risk"
     ]
   },
   {
@@ -2026,7 +2225,15 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Bias",
+      "Hallucinations"
+    ],
+    "stem_clues": [
+      "restrictions placed on an AI model's",
+      "bypassing refusal behavior"
+    ]
   },
   {
     "id": "L20055",
@@ -2069,7 +2276,11 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "crafts modified inputs",
+      "arbitrary class chosen"
+    ]
   },
   {
     "id": "L20056",
@@ -2116,6 +2327,10 @@
     "logit": null,
     "key_terms": [
       "Testing"
+    ],
+    "stem_clues": [
+      "machine learning lifecycle",
+      "modify testing samples"
     ]
   },
   {
@@ -2161,8 +2376,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Sensitive",
       "Training"
+    ],
+    "stem_clues": [
+      "details about either the training",
+      "machine learning model"
     ]
   },
   {
@@ -2208,6 +2426,10 @@
     "key_terms": [
       "Operational",
       "Guardrails"
+    ],
+    "stem_clues": [
+      "establishing operational",
+      "framework designate for AI operational boundaries"
     ]
   },
   {
@@ -2254,6 +2476,10 @@
     "logit": null,
     "key_terms": [
       "Active"
+    ],
+    "stem_clues": [
+      "cookie token to fully impersonate",
+      "authenticated victim"
     ]
   },
   {
@@ -2295,7 +2521,11 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "AI 100-2 E2025",
+      "hijacks a tool-using AI agent"
+    ]
   },
   {
     "id": "L20062",
@@ -2338,7 +2568,10 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "adversary classification possesses sophisticated expertise"
+    ]
   },
   {
     "id": "L20063",
@@ -2385,6 +2618,10 @@
     "logit": null,
     "key_terms": [
       "APT"
+    ],
+    "stem_clues": [
+      "SP 800-12 Revision 1",
+      "primary objective characterizes"
     ]
   },
   {
@@ -2428,7 +2665,15 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Instant messaging",
+      "Bluetooth"
+    ],
+    "stem_clues": [
+      "malicious attachments",
+      "links to run unauthorized code"
+    ]
   },
   {
     "id": "L20065",
@@ -2473,7 +2718,13 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Email"
+    ],
+    "stem_clues": [
+      "message designed specifically"
+    ]
   },
   {
     "id": "L20066",
@@ -2517,6 +2768,10 @@
     "logit": null,
     "key_terms": [
       "SMS"
+    ],
+    "stem_clues": [
+      "cellular SMS from compromised",
+      "lure targets"
     ]
   },
   {
@@ -2558,7 +2813,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Virtual Network Computing"
+    ],
+    "stem_clues": [
+      "platform lets business agents",
+      "interactive cards"
+    ]
   },
   {
     "id": "L20068",
@@ -2602,9 +2864,11 @@
     "logit": null,
     "key_terms": [
       "MITRE ATT&CK",
-      "Phishing",
-      "Service",
-      "Reviews"
+      "Phishing"
+    ],
+    "stem_clues": [
+      "MITRE ATT&CK sub-technique",
+      "Phishing"
     ]
   },
   {
@@ -2652,6 +2916,10 @@
     "logit": null,
     "key_terms": [
       "MITRE ATT&CK"
+    ],
+    "stem_clues": [
+      "MITRE ATT&CK",
+      "adversaries search workplace messaging"
     ]
   },
   {
@@ -2695,7 +2963,13 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Quick response codes"
+    ],
+    "stem_clues": [
+      "barcode to send"
+    ]
   },
   {
     "id": "L20072",
@@ -2736,7 +3010,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Embedded content"
+    ],
+    "stem_clues": [
+      "inside digital",
+      "audio tracks, video clips, or text files"
+    ]
   },
   {
     "id": "L20073",
@@ -2780,6 +3061,10 @@
     "logit": null,
     "key_terms": [
       "Verification"
+    ],
+    "stem_clues": [
+      "Run dialog and run",
+      "execution vector"
     ]
   },
   {
@@ -2824,6 +3109,9 @@
     "logit": null,
     "key_terms": [
       "Code execution"
+    ],
+    "stem_clues": [
+      "template achieve repeated code execution"
     ]
   },
   {
@@ -2867,7 +3155,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "File"
+      "Rich Text Format documents"
+    ],
+    "stem_clues": [
+      "word inside",
+      "conceal and retrieve remote malicious code"
     ]
   },
   {
@@ -2909,7 +3201,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Portable Document Formats"
+    ],
+    "stem_clues": [
+      "weaponized .pdf invoice",
+      "embedded code"
+    ]
   },
   {
     "id": "L20077",
@@ -2953,7 +3252,14 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Embedded macros",
+      "JavaScript"
+    ],
+    "stem_clues": [
+      "adversaries frequently abuse to maintain persistent"
+    ]
   },
   {
     "id": "L20078",
@@ -3000,8 +3306,11 @@
     "logit": null,
     "key_terms": [
       "MITRE ATT&CK",
-      "Sensitive",
       "User"
+    ],
+    "stem_clues": [
+      "MITRE ATT&CK",
+      "rogue add-on immediately"
     ]
   },
   {
@@ -3043,7 +3352,15 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Embedded macros",
+      "Scheduled tasks / cron"
+    ],
+    "stem_clues": [
+      "adversaries abuse across browser",
+      "execute malicious code"
+    ]
   },
   {
     "id": "L20080",
@@ -3091,6 +3408,10 @@
     "key_terms": [
       "MITRE ATT&CK",
       "Endpoint"
+    ],
+    "stem_clues": [
+      "MITRE ATT&CK",
+      "adversaries commonly harvest stored secrets"
     ]
   },
   {
@@ -3138,6 +3459,10 @@
     "logit": null,
     "key_terms": [
       "Active"
+    ],
+    "stem_clues": [
+      "session identifier in a browser cookie",
+      "cookie attribute directly enforces"
     ]
   },
   {
@@ -3186,6 +3511,10 @@
     "key_terms": [
       "MITRE ATT&CK",
       "Active"
+    ],
+    "stem_clues": [
+      "MITRE ATT&CK",
+      "active session cookie"
     ]
   },
   {
@@ -3233,6 +3562,10 @@
     "logit": null,
     "key_terms": [
       "Network"
+    ],
+    "stem_clues": [
+      "captures an unencrypted",
+      "capturing this cookie allow the attacker"
     ]
   },
   {
@@ -3277,6 +3610,9 @@
     "logit": null,
     "key_terms": [
       "Segmentation"
+    ],
+    "stem_clues": [
+      "compromising perimeter routers or internal segmentation"
     ]
   },
   {
@@ -3320,8 +3656,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Physical",
-      "Server"
+      "Physical"
+    ],
+    "stem_clues": [
+      "breaks out of an isolated container",
+      "underlying physical"
     ]
   },
   {
@@ -3369,8 +3708,11 @@
     "key_terms": [
       "TLS 1.3",
       "TLS",
-      "Session keys",
-      "Server"
+      "Session keys"
+    ],
+    "stem_clues": [
+      "TLS 1.3 handshake",
+      "negotiated shared session keys"
     ]
   },
   {
@@ -3414,9 +3756,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Service",
-      "Reviews",
       "User"
+    ],
+    "stem_clues": [
+      "used valid credentials",
+      "attacker use"
     ]
   },
   {
@@ -3460,7 +3804,15 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Remote desktop",
+      "Rich Text Format documents"
+    ],
+    "stem_clues": [
+      "platform-independent desktop sharing",
+      "RFB protocol"
+    ]
   },
   {
     "id": "L20090",
@@ -3509,8 +3861,11 @@
       "Virtual Network Computing",
       "Remote desktop",
       "MITRE ATT&CK",
-      "Service",
       "Network"
+    ],
+    "stem_clues": [
+      "MITRE ATT&CK",
+      "Virtual Network Computing"
     ]
   },
   {
@@ -3558,6 +3913,10 @@
     "logit": null,
     "key_terms": [
       "Ongoing"
+    ],
+    "stem_clues": [
+      "adversaries leverage for initial",
+      "ongoing persistence inside"
     ]
   },
   {
@@ -3601,7 +3960,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Mobile devices"
+    ],
+    "stem_clues": [
+      "NIST SP 800-124",
+      "lost or stolen than traditional desktop"
+    ]
   },
   {
     "id": "L20093",
@@ -3645,6 +4011,10 @@
     "logit": null,
     "key_terms": [
       "Network"
+    ],
+    "stem_clues": [
+      "initial-access technique",
+      "weakness in an Internet-exposed"
     ]
   },
   {
@@ -3691,6 +4061,10 @@
     "logit": null,
     "key_terms": [
       "Operating System"
+    ],
+    "stem_clues": [
+      "proxy malicious execution through signed",
+      "unsigned custom"
     ]
   },
   {
@@ -3737,6 +4111,9 @@
     "logit": null,
     "key_terms": [
       "Automation"
+    ],
+    "stem_clues": [
+      "scripting engine and administrative task-automation framework"
     ]
   },
   {
@@ -3778,7 +4155,15 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Built-in tools",
+      "Cameras"
+    ],
+    "stem_clues": [
+      "legacy built-in Microsoft",
+      "adversaries abuse to run batch"
+    ]
   },
   {
     "id": "L20097",
@@ -3822,6 +4207,10 @@
     "logit": null,
     "key_terms": [
       "Local"
+    ],
+    "stem_clues": [
+      "administrative infrastructure",
+      "execute malicious commands and payloads"
     ]
   },
   {
@@ -3869,6 +4258,10 @@
     "key_terms": [
       "Operating System",
       "Code execution"
+    ],
+    "stem_clues": [
+      "adversaries abuse",
+      "initial or recurring malicious code execution"
     ]
   },
   {
@@ -3910,7 +4303,15 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Windows Management Instrumentation (WMI)",
+      "JavaScript"
+    ],
+    "stem_clues": [
+      "native Windows",
+      "adversaries frequently abuse during ingress"
+    ]
   },
   {
     "id": "L20101",
@@ -3953,7 +4354,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Service"
+      "certutil",
+      "PowerShell"
+    ],
+    "stem_clues": [
+      "commands or payloads",
+      "Windows host by creating a temporary"
     ]
   },
   {
@@ -3999,6 +4405,9 @@
     "key_terms": [
       "Targeted",
       "Public"
+    ],
+    "stem_clues": [
+      "trusted relationship attractive"
     ]
   },
   {
@@ -4044,7 +4453,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Service"
+      "Managed service providers"
+    ],
+    "stem_clues": [
+      "managed service provider"
     ]
   },
   {
@@ -4090,7 +4502,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hardware"
+      "Logistic providers"
+    ],
+    "stem_clues": [
+      "final customer receives"
     ]
   },
   {
@@ -4132,7 +4547,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Cookies"
+    ],
+    "stem_clues": [
+      "model provides consumers",
+      "running on cloud infrastructure"
+    ]
   },
   {
     "id": "L20106",
@@ -4176,6 +4598,10 @@
     "logit": null,
     "key_terms": [
       "USB"
+    ],
+    "stem_clues": [
+      "malware spread onto isolated",
+      "infected USB flash"
     ]
   },
   {
@@ -4222,6 +4648,9 @@
     "logit": null,
     "key_terms": [
       "Social engineering"
+    ],
+    "stem_clues": [
+      "social engineering"
     ]
   },
   {
@@ -4294,6 +4723,10 @@
       "NIST SP 800-53",
       "Physical",
       "Audit"
+    ],
+    "stem_clues": [
+      "enforces NIST SP 800-53",
+      "physical"
     ]
   },
   {
@@ -4335,7 +4768,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "PsExec"
+    ],
+    "stem_clues": [
+      "websites frequently visited by members",
+      "target group"
+    ]
   },
   {
     "id": "L20113",
@@ -4379,6 +4819,10 @@
     "logit": null,
     "key_terms": [
       "Record"
+    ],
+    "stem_clues": [
+      "abuses integrated",
+      "footage for intelligence gathering"
     ]
   },
   {
@@ -4424,8 +4868,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Cameras",
-      "Sensors"
+      "Cameras"
+    ],
+    "stem_clues": [
+      "location sensors on devices",
+      "restricted areas"
     ]
   },
   {
@@ -4498,6 +4945,10 @@
       "NIST SP 800-53",
       "Physical",
       "Device"
+    ],
+    "stem_clues": [
+      "airman audits physical",
+      "SP 800-53 PE-5"
     ]
   },
   {
@@ -4542,6 +4993,9 @@
     "logit": null,
     "key_terms": [
       "Physical"
+    ],
+    "stem_clues": [
+      "manage equipment in the physical environment"
     ]
   },
   {
@@ -4611,9 +5065,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "NIST SP 800-53",
-      "Reviews",
-      "Server"
+      "NIST SP 800-53"
+    ],
+    "stem_clues": [
+      "server-room locks under NIST SP 800-53"
     ]
   },
   {
@@ -4661,6 +5116,10 @@
     "key_terms": [
       "Physical security",
       "Physical"
+    ],
+    "stem_clues": [
+      "physical security structure",
+      "sets of interlocking doors"
     ]
   },
   {
@@ -4709,6 +5168,10 @@
     "key_terms": [
       "Physical security",
       "Physical"
+    ],
+    "stem_clues": [
+      "physical security threat",
+      "restricted facility entrance"
     ]
   },
   {
@@ -4760,6 +5223,10 @@
     "logit": null,
     "key_terms": [
       "Physical"
+    ],
+    "stem_clues": [
+      "physical access",
+      "explicitly classified as physical authorization credentials"
     ]
   },
   {
@@ -4807,6 +5274,9 @@
     "logit": null,
     "key_terms": [
       "Bluetooth"
+    ],
+    "stem_clues": [
+      "wireless attack involves sending unsolicited"
     ]
   },
   {
@@ -4854,6 +5324,10 @@
     "logit": null,
     "key_terms": [
       "Device"
+    ],
+    "stem_clues": [
+      "wireless attack forces a connection",
+      "gain unauthorized"
     ]
   },
   {
@@ -4898,6 +5372,10 @@
     "logit": null,
     "key_terms": [
       "RFID"
+    ],
+    "stem_clues": [
+      "builds upon RFID for short-range",
+      "mobile payments"
     ]
   },
   {
@@ -4942,7 +5420,14 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Obsolete systems"
+    ],
+    "stem_clues": [
+      "five-year mission platform",
+      "components from drifting into unsupported states"
+    ]
   },
   {
     "id": "L20130",
@@ -4987,8 +5472,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hardware",
       "Privacy"
+    ],
+    "stem_clues": [
+      "operate aging platform",
+      "security and privacy exposure"
     ]
   },
   {
@@ -5033,6 +5521,10 @@
     "logit": null,
     "key_terms": [
       "Endpoint"
+    ],
+    "stem_clues": [
+      "assessment boundary",
+      "unauthorized or has no assigned"
     ]
   },
   {
@@ -5083,9 +5575,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "FTP",
-      "Reviews",
-      "File"
+      "FTP"
+    ],
+    "stem_clues": [
+      "legacy File Transfer Protocol",
+      "assigned in the IANA registry"
     ]
   },
   {
@@ -5130,6 +5624,10 @@
     "logit": null,
     "key_terms": [
       "SSH"
+    ],
+    "stem_clues": [
+      "transport protocol",
+      "Secure Shell"
     ]
   },
   {
@@ -5173,7 +5671,15 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Dynamic Host Configuration Protocol (UDP 67/68)",
+      "NTP - UDP 123"
+    ],
+    "stem_clues": [
+      "transport protocol is assigned to unencrypted",
+      "via Telnet"
+    ]
   },
   {
     "id": "L20136",
@@ -5216,8 +5722,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "SMTP",
-      "Server"
+      "SMTP"
+    ],
+    "stem_clues": [
+      "transport protocol",
+      "Simple Mail Transfer Protocol"
     ]
   },
   {
@@ -5269,8 +5778,11 @@
     "logit": null,
     "key_terms": [
       "DNS",
-      "Service",
       "Domain"
+    ],
+    "stem_clues": [
+      "allow standard Domain Name",
+      "registered in IANA"
     ]
   },
   {
@@ -5321,8 +5833,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "DHCP",
-      "Server"
+      "DHCP"
+    ],
+    "stem_clues": [
+      "used by Dynamic",
+      "client-to-server and server-to-client"
     ]
   },
   {
@@ -5366,8 +5881,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "TFTP",
-      "File"
+      "TFTP"
+    ],
+    "stem_clues": [
+      "transport protocol",
+      "Trivial File Transfer Protocol"
     ]
   },
   {
@@ -5412,6 +5930,9 @@
     "logit": null,
     "key_terms": [
       "HTTP"
+    ],
+    "stem_clues": [
+      "unencrypted Hypertext Transfer Protocol"
     ]
   },
   {
@@ -5456,6 +5977,9 @@
     "logit": null,
     "key_terms": [
       "Authentication"
+    ],
+    "stem_clues": [
+      "registered in IANA for Kerberos authentication"
     ]
   },
   {
@@ -5500,6 +6024,9 @@
     "logit": null,
     "key_terms": [
       "POP3"
+    ],
+    "stem_clues": [
+      "cleartext Post Office Protocol version 3"
     ]
   },
   {
@@ -5545,6 +6072,10 @@
     "key_terms": [
       "NTP",
       "Network"
+    ],
+    "stem_clues": [
+      "transport protocol",
+      "Network Time Protocol"
     ]
   },
   {
@@ -5591,6 +6122,9 @@
     "logit": null,
     "key_terms": [
       "IMAP"
+    ],
+    "stem_clues": [
+      "cleartext Internet Message Access Protocol"
     ]
   },
   {
@@ -5637,8 +6171,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "RFC",
-      "Server"
+      "RFC"
+    ],
+    "stem_clues": [
+      "ports 143 and 993",
+      "according to RFC 9051"
     ]
   },
   {
@@ -5690,8 +6227,10 @@
     "logit": null,
     "key_terms": [
       "SNMP",
-      "Metrics",
-      "Server"
+      "Metrics"
+    ],
+    "stem_clues": [
+      "SNMP metrics and receives asynchronous SNMP"
     ]
   },
   {
@@ -5737,6 +6276,9 @@
     "key_terms": [
       "LDAP",
       "Lightweight Directory Access Protocol"
+    ],
+    "stem_clues": [
+      "cleartext Lightweight Directory Access Protocol"
     ]
   },
   {
@@ -5782,6 +6324,10 @@
     "key_terms": [
       "HTTPS",
       "TLS"
+    ],
+    "stem_clues": [
+      "transport protocol is assigned to encrypted",
+      "HTTPS"
     ]
   },
   {
@@ -5825,8 +6371,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "SMB",
-      "Server"
+      "SMB"
+    ],
+    "stem_clues": [
+      "perimeter firewalls block inbound",
+      "Server Message Block"
     ]
   },
   {
@@ -5871,6 +6420,10 @@
     "logit": null,
     "key_terms": [
       "syslog"
+    ],
+    "stem_clues": [
+      "transport protocol",
+      "registered in IANA for classic Syslog"
     ]
   },
   {
@@ -5915,6 +6468,9 @@
     "logit": null,
     "key_terms": [
       "SMTP"
+    ],
+    "stem_clues": [
+      "transport protocol is registered in IANA"
     ]
   },
   {
@@ -5961,6 +6517,10 @@
       "LDAPS",
       "LDAP",
       "TLS"
+    ],
+    "stem_clues": [
+      "transport protocol is assigned to LDAP",
+      "LDAPS"
     ]
   },
   {
@@ -6007,6 +6567,10 @@
       "IMAPS",
       "IMAP",
       "TLS"
+    ],
+    "stem_clues": [
+      "transport protocol is registered in IANA",
+      "IMAP"
     ]
   },
   {
@@ -6053,6 +6617,10 @@
       "POP3S",
       "POP3",
       "TLS"
+    ],
+    "stem_clues": [
+      "transport protocol is registered in IANA",
+      "POP3"
     ]
   },
   {
@@ -6096,8 +6664,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "SQL",
-      "Server"
+      "SQL"
+    ],
+    "stem_clues": [
+      "transport protocol is registered in IANA"
     ]
   },
   {
@@ -6150,8 +6720,11 @@
     "key_terms": [
       "RADIUS",
       "Authentication",
-      "Network",
-      "Server"
+      "Network"
+    ],
+    "stem_clues": [
+      "RADIUS authentication requests",
+      "ports are registered in IANA"
     ]
   },
   {
@@ -6195,8 +6768,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "RDP",
-      "Service"
+      "RDP"
+    ],
+    "stem_clues": [
+      "RDP service listen"
     ]
   },
   {
@@ -6241,8 +6816,11 @@
     "logit": null,
     "key_terms": [
       "Virtual Network Computing",
-      "Network",
-      "Server"
+      "Network"
+    ],
+    "stem_clues": [
+      "transport protocol",
+      "use to contact"
     ]
   },
   {
@@ -6286,8 +6864,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Service",
-      "File"
+      "Misconfiguration"
+    ],
+    "stem_clues": [
+      "verifies a file path",
+      "swaps the path"
     ]
   },
   {
@@ -6329,7 +6910,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Time-of-use"
+    ],
+    "stem_clues": [
+      "prior permission validation",
+      "shared resource"
+    ]
   },
   {
     "id": "L20161",
@@ -6370,7 +6958,15 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Obsolete systems",
+      "Sideloading"
+    ],
+    "stem_clues": [
+      "automated patching agent into downloading",
+      "installing trojanized binaries"
+    ]
   },
   {
     "id": "L20162",
@@ -6413,8 +7009,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Database",
       "Audit"
+    ],
+    "stem_clues": [
+      "find a production",
+      "password and API key embedded"
     ]
   },
   {
@@ -6460,7 +7059,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application"
+      "Zero-day"
+    ],
+    "stem_clues": [
+      "unexpected runtime fault"
     ]
   },
   {
@@ -6505,6 +7107,10 @@
     "logit": null,
     "key_terms": [
       "OS"
+    ],
+    "stem_clues": [
+      "defects in a kernel",
+      "exposed machine"
     ]
   },
   {
@@ -6548,8 +7154,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Operating System",
-      "Virtualization"
+      "Operating System"
+    ],
+    "stem_clues": [
+      "breaking out of a guest",
+      "hypervisor or underlying"
     ]
   },
   {
@@ -6594,6 +7203,10 @@
     "logit": null,
     "key_terms": [
       "Virtualization"
+    ],
+    "stem_clues": [
+      "uncontrolled proliferation of virtual",
+      "security risk"
     ]
   },
   {
@@ -6635,7 +7248,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "IMAP - TCP 143"
+    ],
+    "stem_clues": [
+      "memory buffers or storage blocks",
+      "without clearing residual"
+    ]
   },
   {
     "id": "L20169",
@@ -6678,7 +7298,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hardware"
+      "Obsolete systems",
+      "Operating system (OS)-based"
+    ],
+    "stem_clues": [
+      "exploit targeting",
+      "previously unknown"
     ]
   },
   {
@@ -6751,8 +7376,11 @@
     "key_terms": [
       "SHA-1",
       "Operational",
-      "Compliance",
-      "Reviews"
+      "Compliance"
+    ],
+    "stem_clues": [
+      "operational SHA-1 deployments",
+      "SP 800-131A Rev. 2 Table 8"
     ]
   },
   {
@@ -6800,6 +7428,10 @@
     "key_terms": [
       "SHA-1",
       "Digital signatures"
+    ],
+    "stem_clues": [
+      "SP 800-131A",
+      "SHA-1 permitted for generating new digital"
     ]
   },
   {
@@ -6847,6 +7479,10 @@
     "key_terms": [
       "DES",
       "Encryption"
+    ],
+    "stem_clues": [
+      "status of FIPS 46-3",
+      "original Data Encryption"
     ]
   },
   {
@@ -6895,6 +7531,10 @@
       "RC4",
       "TLS",
       "RFC"
+    ],
+    "stem_clues": [
+      "RFC 7465 prohibit TLS",
+      "offering RC4 cipher"
     ]
   },
   {
@@ -6939,6 +7579,10 @@
     "logit": null,
     "key_terms": [
       "RFC"
+    ],
+    "stem_clues": [
+      "RFC 7568 declare insufficiently secure",
+      "prohibit from use"
     ]
   },
   {
@@ -6993,6 +7637,10 @@
     "key_terms": [
       "RFC",
       "Hardening"
+    ],
+    "stem_clues": [
+      "RFC 8996 to disable",
+      "protocol versions are formally deprecated"
     ]
   },
   {
@@ -7038,6 +7686,9 @@
     "key_terms": [
       "Collision attack",
       "Hash"
+    ],
+    "stem_clues": [
+      "collision attack against a cryptographic hash"
     ]
   },
   {
@@ -7086,6 +7737,10 @@
       "DES",
       "Encryption",
       "Compliance"
+    ],
+    "stem_clues": [
+      "encryption compliance status",
+      "Triple DES"
     ]
   },
   {
@@ -7127,7 +7782,15 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Unmanaged systems",
+      "VM sprawl"
+    ],
+    "stem_clues": [
+      "jack without approval",
+      "unauthorized node"
+    ]
   },
   {
     "id": "L20182",
@@ -7171,8 +7834,8 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Application"
+    "stem_clues": [
+      "reviewing discovered cloud"
     ]
   },
   {
@@ -7218,6 +7881,9 @@
     "key_terms": [
       "WEP",
       "Privacy"
+    ],
+    "stem_clues": [
+      "remain vulnerable"
     ]
   },
   {
@@ -7259,7 +7925,11 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "Wi-Fi Alliance interoperable implementation",
+      "IEEE 802.11i"
+    ]
   },
   {
     "id": "L20185",
@@ -7330,7 +8000,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Compliance"
+      "WPA2",
+      "Unmanaged systems"
+    ],
+    "stem_clues": [
+      "wireless access-point profiles against Wi-Fi Alliance"
     ]
   },
   {
@@ -7377,6 +8051,10 @@
     "logit": null,
     "key_terms": [
       "WPS"
+    ],
+    "stem_clues": [
+      "Wi-Fi Protected Setup",
+      "Wi-Fi Alliance"
     ]
   },
   {
@@ -7423,6 +8101,10 @@
     "logit": null,
     "key_terms": [
       "Bluetooth"
+    ],
+    "stem_clues": [
+      "NIST SP 800-121",
+      "Pairing Just Works association model"
     ]
   },
   {
@@ -7467,6 +8149,10 @@
     "logit": null,
     "key_terms": [
       "RFID"
+    ],
+    "stem_clues": [
+      "badge with a handheld",
+      "RFID threat"
     ]
   },
   {
@@ -7511,6 +8197,9 @@
     "logit": null,
     "key_terms": [
       "Network"
+    ],
+    "stem_clues": [
+      "lightweight wireless personal area network protocol"
     ]
   },
   {
@@ -7555,7 +8244,13 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Large language models"
+    ],
+    "stem_clues": [
+      "prompt-level adversarial attack"
+    ]
   },
   {
     "id": "L20194",
@@ -7599,6 +8294,10 @@
     "logit": null,
     "key_terms": [
       "Authentication"
+    ],
+    "stem_clues": [
+      "party generates an assertion",
+      "relying party"
     ]
   },
   {
@@ -7643,6 +8342,10 @@
     "logit": null,
     "key_terms": [
       "Third-party"
+    ],
+    "stem_clues": [
+      "official mobile app",
+      "installation from unknown sources to load"
     ]
   },
   {
@@ -7684,7 +8387,13 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Jailbreaking / rooting"
+    ],
+    "stem_clues": [
+      "rooted or jailbroken"
+    ]
   },
   {
     "id": "L20197",
@@ -7727,7 +8436,11 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "NIST SP 800-128",
+      "incorrect or suboptimal"
+    ]
   },
   {
     "id": "L20198",
@@ -7771,6 +8484,10 @@
     "logit": null,
     "key_terms": [
       "MITRE ATT&CK"
+    ],
+    "stem_clues": [
+      "code repositories during reconnaissance",
+      "ATT&CK T1593.003"
     ]
   },
   {
@@ -7814,8 +8531,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "MITRE ATT&CK",
-      "Sensitive"
+      "MITRE ATT&CK"
+    ],
+    "stem_clues": [
+      "files in cloud",
+      "storage under MITRE ATT&CK T1530"
     ]
   },
   {
@@ -7859,7 +8579,11 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "supplying the recovery key",
+      "threat describes this scheme"
+    ]
   },
   {
     "id": "L20202",
@@ -7902,7 +8626,15 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Domain hijacking",
+      "Hash"
+    ],
+    "stem_clues": [
+      "class is a self-contained program",
+      "appears benign"
+    ]
   },
   {
     "id": "L20203",
@@ -7945,7 +8677,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Virus"
+    ],
+    "stem_clues": [
+      "self-contained program",
+      "without any human intervention"
+    ]
   },
   {
     "id": "L20204",
@@ -8013,7 +8752,14 @@
       "4": "Changed file-integrity hashes on three legitimate utilities after running a shared installer show file-infecting virus activity. Modifying existing executable files to embed malicious code is the defining trait of a file-infecting virus."
     },
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Timestamp",
+      "Phishing"
+    ],
+    "stem_clues": [
+      "forensic observations from affected"
+    ]
   },
   {
     "id": "L20205",
@@ -8054,7 +8800,15 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Code injection",
+      "Keylogger"
+    ],
+    "stem_clues": [
+      "covertly placed",
+      "collect details about people"
+    ]
   },
   {
     "id": "L20207",
@@ -8095,7 +8849,15 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Code injection",
+      "Logic bomb"
+    ],
+    "stem_clues": [
+      "malicious code",
+      "copies of itself inside host programs"
+    ]
   },
   {
     "id": "L20208",
@@ -8140,7 +8902,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Server"
+      "Fileless malware",
+      "Malicious processes"
+    ],
+    "stem_clues": [
+      "bundle of installed",
+      "standard operating functions"
     ]
   },
   {
@@ -8184,7 +8951,15 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Brute force",
+      "Log manipulation"
+    ],
+    "stem_clues": [
+      "malicious component monitors",
+      "entered on a keyboard"
+    ]
   },
   {
     "id": "L20211",
@@ -8228,7 +9003,13 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Keylogger"
+    ],
+    "stem_clues": [
+      "prior to lateral"
+    ]
   },
   {
     "id": "L20212",
@@ -8269,7 +9050,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Code injection"
+    ],
+    "stem_clues": [
+      "code deliberately planted",
+      "once specific conditions"
+    ]
   },
   {
     "id": "L20213",
@@ -8313,7 +9101,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Domain",
+      "Privilege escalation"
+    ],
+    "stem_clues": [
+      "attacker keeps malicious"
+    ]
   },
   {
     "id": "L20214",
@@ -8416,7 +9211,10 @@
       "4": "Artifact 4 embeds payload content inside a custom Windows Event Log record to persist outside standard filesystem executables. Event logs are explicitly listed in T1027.011 as non-volatile fileless storage on Windows systems."
     },
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "forensic triage summary"
+    ]
   },
   {
     "id": "L20215",
@@ -8462,8 +9260,11 @@
     "logit": null,
     "key_terms": [
       "Physical",
-      "Visitor",
-      "Reviews"
+      "Visitor"
+    ],
+    "stem_clues": [
+      "unauthorized visitor followed",
+      "physical control directly prevents"
     ]
   },
   {
@@ -8507,7 +9308,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Sensitive"
+      "Brute force",
+      "Keylogger"
+    ],
+    "stem_clues": [
+      "unaware person type passwords"
     ]
   },
   {
@@ -8549,7 +9354,15 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "On-path",
+      "Sniffing"
+    ],
+    "stem_clues": [
+      "concealed handheld reader",
+      "tags without the owners"
+    ]
   },
   {
     "id": "L20219",
@@ -8598,6 +9411,10 @@
       "Third-party",
       "Servers",
       "Public"
+    ],
+    "stem_clues": [
+      "victim’s source IP address",
+      "flood the victim"
     ]
   },
   {
@@ -8669,9 +9486,12 @@
     "logit": null,
     "key_terms": [
       "DDoS",
-      "Packet captures",
       "NetFlow",
       "Network"
+    ],
+    "stem_clues": [
+      "captures and NetFlow",
+      "outage against 198.51.100.14"
     ]
   },
   {
@@ -8715,8 +9535,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Service",
       "Public"
+    ],
+    "stem_clues": [
+      "botnet transmits massive volumes",
+      "denial-of-service method is occurring"
     ]
   },
   {
@@ -8788,8 +9611,10 @@
     "logit": null,
     "key_terms": [
       "RFC",
-      "Public",
-      "Server"
+      "Public"
+    ],
+    "stem_clues": [
+      "flood of spoofed TCP"
     ]
   },
   {
@@ -8835,7 +9660,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Server"
+      "Cache poisoning",
+      "Distributed denial of service"
+    ],
+    "stem_clues": [
+      "attacker forces a TCP",
+      "bogus half-open connections"
     ]
   },
   {
@@ -8880,9 +9710,11 @@
     "logit": null,
     "key_terms": [
       "Availability",
-      "Application",
-      "Customers",
-      "Server"
+      "Customers"
+    ],
+    "stem_clues": [
+      "degrade or block availability",
+      "ATT&CK technique describes this attack"
     ]
   },
   {
@@ -8926,8 +9758,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Negotiation",
-      "Server"
+      "Negotiation"
+    ],
+    "stem_clues": [
+      "backward compatibility during session",
+      "weaker operating mode"
     ]
   },
   {
@@ -8975,6 +9810,10 @@
     "key_terms": [
       "LAN",
       "Device"
+    ],
+    "stem_clues": [
+      "unauthorized wireless device",
+      "creating a backdoor into the wired"
     ]
   },
   {
@@ -9020,7 +9859,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Service"
+      "SYN flood",
+      "Application-layer exhaustion"
+    ],
+    "stem_clues": [
+      "attacker sets up a fraudulent Wi-Fi",
+      "SSID of the legitimate office wireless"
     ]
   },
   {
@@ -9066,6 +9910,9 @@
     "key_terms": [
       "LAN",
       "Device"
+    ],
+    "stem_clues": [
+      "threat component"
     ]
   },
   {
@@ -9110,7 +9957,15 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "MAC address spoofing",
+      "Application-layer exhaustion"
+    ],
+    "stem_clues": [
+      "monitor or capture traffic sent",
+      "wired or wireless"
+    ]
   },
   {
     "id": "L20232",
@@ -9194,6 +10049,10 @@
     "key_terms": [
       "Servers",
       "Passive"
+    ],
+    "stem_clues": [
+      "interface status telemetry",
+      "passive traffic capture"
     ]
   },
   {
@@ -9239,6 +10098,9 @@
     "key_terms": [
       "IP",
       "Local"
+    ],
+    "stem_clues": [
+      "intercept traffic flowing"
     ]
   },
   {
@@ -9285,8 +10147,11 @@
     "logit": null,
     "key_terms": [
       "RFC",
-      "IP",
-      "Service"
+      "IP"
+    ],
+    "stem_clues": [
+      "forged source IP addresses originating behind",
+      "RFC 2827 control addresses"
     ]
   },
   {
@@ -9330,8 +10195,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Access control",
-      "Hardware"
+      "Access control"
+    ],
+    "stem_clues": [
+      "SP 800-97 warn",
+      "solely on a wireless"
     ]
   },
   {
@@ -9376,6 +10244,9 @@
     "logit": null,
     "key_terms": [
       "SMTP"
+    ],
+    "stem_clues": [
+      "SMTP message headers"
     ]
   },
   {
@@ -9419,7 +10290,15 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Adversary-in-the-middle phishing proxy",
+      "Application-layer exhaustion"
+    ],
+    "stem_clues": [
+      "adversary sits",
+      "intercept or alter traffic"
+    ]
   },
   {
     "id": "L20239",
@@ -9462,7 +10341,15 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Plaintext strings",
+      "Application-layer exhaustion"
+    ],
+    "stem_clues": [
+      "subnet exchanges command-and-control",
+      "encoding payloads inside name-resolution"
+    ]
   },
   {
     "id": "L20240",
@@ -9507,6 +10394,10 @@
     "key_terms": [
       "DNS",
       "Reuse"
+    ],
+    "stem_clues": [
+      "adversary gains unauthorized",
+      "DNS namespace or zone"
     ]
   },
   {
@@ -9549,8 +10440,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Server"
+    "stem_clues": [
+      "hardcoding static C2",
+      "computes fresh destination"
     ]
   },
   {
@@ -9596,6 +10488,10 @@
     "key_terms": [
       "IP",
       "Public"
+    ],
+    "stem_clues": [
+      "public name resolver",
+      "resolve to an attacker-specified IP address"
     ]
   },
   {
@@ -9642,6 +10538,10 @@
       "SMS",
       "Social engineering",
       "Email"
+    ],
+    "stem_clues": [
+      "initiates a deceptive lure",
+      "text or SMS"
     ]
   },
   {
@@ -9687,6 +10587,10 @@
     "key_terms": [
       "Social engineering",
       "Email"
+    ],
+    "stem_clues": [
+      "initiates a deceptive",
+      "voice call instead of email"
     ]
   },
   {
@@ -9730,8 +10634,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Sensitive",
       "Email"
+    ],
+    "stem_clues": [
+      "fraudulent email or web solicitation",
+      "reputable person"
     ]
   },
   {
@@ -9780,6 +10687,10 @@
     "key_terms": [
       "Social engineering",
       "Targeted"
+    ],
+    "stem_clues": [
+      "targeted social engineering attack",
+      "senior executives"
     ]
   },
   {
@@ -9827,6 +10738,10 @@
     "logit": null,
     "key_terms": [
       "Targeted"
+    ],
+    "stem_clues": [
+      "attacker researches the payroll",
+      "attack describes this targeted"
     ]
   },
   {
@@ -9943,6 +10858,10 @@
     "key_terms": [
       "MITRE ATT&CK",
       "Email"
+    ],
+    "stem_clues": [
+      "inbound email campaigns",
+      "secure mail gateway"
     ]
   },
   {
@@ -9990,6 +10909,10 @@
     "logit": null,
     "key_terms": [
       "Social engineering"
+    ],
+    "stem_clues": [
+      "social engineering",
+      "steer mobile victims"
     ]
   },
   {
@@ -10095,6 +11018,10 @@
     "logit": null,
     "key_terms": [
       "Visitor"
+    ],
+    "stem_clues": [
+      "guests report credential",
+      "joining guest wireless"
     ]
   },
   {
@@ -10141,6 +11068,10 @@
     "logit": null,
     "key_terms": [
       "Social engineering"
+    ],
+    "stem_clues": [
+      "social engineering",
+      "trusted person"
     ]
   },
   {
@@ -10182,7 +11113,10 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "synthetic audiovisual content and photorealistic images"
+    ]
   },
   {
     "id": "L20254",
@@ -10225,7 +11159,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Fileless malware"
+    ],
+    "stem_clues": [
+      "one individual executable",
+      "binary content"
+    ]
   },
   {
     "id": "L20255",
@@ -10270,6 +11211,10 @@
     "key_terms": [
       "IP",
       "Operational"
+    ],
+    "stem_clues": [
+      "blocking cryptographic digests",
+      "greater operational"
     ]
   },
   {
@@ -10315,6 +11260,10 @@
     "key_terms": [
       "IP",
       "Domain"
+    ],
+    "stem_clues": [
+      "name indicator slightly",
+      "IP address indicator"
     ]
   },
   {
@@ -10395,8 +11344,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Incident response",
-      "Reviews"
+      "Incident response"
+    ],
+    "stem_clues": [
+      "entry is hardest",
+      "alter without changing the attack itself"
     ]
   },
   {
@@ -10438,7 +11390,13 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Log manipulation"
+    ],
+    "stem_clues": [
+      "selectively delete or modify host artifacts"
+    ]
   },
   {
     "id": "L20263",
@@ -10482,7 +11440,15 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Adversary-in-the-middle phishing proxy",
+      "Password spraying"
+    ],
+    "stem_clues": [
+      "repeated wrong passwords",
+      "guess real credentials"
+    ]
   },
   {
     "id": "L20266",
@@ -10553,6 +11519,10 @@
     "key_terms": [
       "NIST SP 800-53",
       "Active"
+    ],
+    "stem_clues": [
+      "enforces NIST SP 800-53 AC-10 concurrent",
+      "active"
     ]
   },
   {
@@ -10598,8 +11568,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application",
-      "Database"
+      "Buffer overflow",
+      "Tailgating"
+    ],
+    "stem_clues": [
+      "input without neutralizing"
     ]
   },
   {
@@ -10643,8 +11616,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application",
       "User"
+    ],
+    "stem_clues": [
+      "web application places",
+      "web page without proper neutralization"
     ]
   },
   {
@@ -10687,8 +11663,8 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Server"
+    "stem_clues": [
+      "vulnerability is present"
     ]
   },
   {
@@ -10732,8 +11708,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application",
-      "Service"
+      "Application-layer exhaustion",
+      "Buffer overflow"
+    ],
+    "stem_clues": [
+      "directory service filter from external input"
     ]
   },
   {
@@ -10778,6 +11757,10 @@
     "logit": null,
     "key_terms": [
       "Structured"
+    ],
+    "stem_clues": [
+      "weakness allows attackers",
+      "the syntax, content, or commands"
     ]
   },
   {
@@ -10824,6 +11807,9 @@
     "logit": null,
     "key_terms": [
       "Structured"
+    ],
+    "stem_clues": [
+      "outside the intended trust"
     ]
   },
   {
@@ -10865,7 +11851,15 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Buffer overflow",
+      "Keylogger"
+    ],
+    "stem_clues": [
+      "executable script or program segment",
+      "external input"
+    ]
   },
   {
     "id": "L20274",
@@ -10908,7 +11902,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Service"
+      "Malicious processes",
+      "Buffer overflow"
+    ],
+    "stem_clues": [
+      "Windows service to load",
+      "evade process-based defenses and potentially elevate"
     ]
   },
   {
@@ -10950,7 +11949,11 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "alternate name for improper neutralization",
+      "query logic"
+    ]
   },
   {
     "id": "L20276",
@@ -10993,7 +11996,15 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Excessive resource consumption",
+      "Fileless malware"
+    ],
+    "stem_clues": [
+      "memory",
+      "holding area than its allocated capacity"
+    ]
   },
   {
     "id": "L20278",
@@ -11038,7 +12049,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application"
+      "Cross-site request forgery (CSRF)",
+      "Distributed denial of service"
+    ],
+    "stem_clues": [
+      "attack reuses a stolen",
+      "transaction to spoof"
     ]
   },
   {
@@ -11082,7 +12098,15 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "File system artifacts",
+      "On-path"
+    ],
+    "stem_clues": [
+      "exploits a weakness",
+      "not authorized to run"
+    ]
   },
   {
     "id": "L20280",
@@ -11125,8 +12149,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application",
       "User"
+    ],
+    "stem_clues": [
+      "web vulnerability exists",
+      "intentionally submitted"
     ]
   },
   {
@@ -11168,7 +12195,15 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "ARP spoofing / poisoning",
+      "Buffer overflow"
+    ],
+    "stem_clues": [
+      "web host accepts a URL",
+      "destination on the attacker's"
+    ]
   },
   {
     "id": "L20282",
@@ -11214,7 +12249,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "File"
+      "Privilege escalation"
+    ],
+    "stem_clues": [
+      "path to resolve",
+      "outside the restricted folder"
     ]
   },
   {
@@ -11262,6 +12301,9 @@
     "logit": null,
     "key_terms": [
       "Secret"
+    ],
+    "stem_clues": [
+      "credential attack tries a single common"
     ]
   },
   {
@@ -11309,6 +12351,9 @@
     "logit": null,
     "key_terms": [
       "Secret"
+    ],
+    "stem_clues": [
+      "possible character combination for a secret"
     ]
   },
   {
@@ -11377,7 +12422,10 @@
       "4": "Running Hashcat locally against a copied SAM hive generates zero outbound authentication traffic against domain controllers. Cracking extracted password hashes locally is the defining mechanism of offline brute force under T1110."
     },
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "telemetry findings"
+    ]
   },
   {
     "id": "L20288",
@@ -11423,6 +12471,9 @@
     "logit": null,
     "key_terms": [
       "Email"
+    ],
+    "stem_clues": [
+      "valid accounts, usernames, or email addresses"
     ]
   },
   {
@@ -11469,6 +12520,10 @@
     "logit": null,
     "key_terms": [
       "Authentication"
+    ],
+    "stem_clues": [
+      "previously captured authentication",
+      "claimant and a verifier"
     ]
   },
   {
@@ -11514,6 +12569,9 @@
     "key_terms": [
       "SMS",
       "Device"
+    ],
+    "stem_clues": [
+      "repeats login attempts to flood"
     ]
   },
   {
@@ -11555,7 +12613,15 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Adversary-in-the-middle phishing proxy",
+      "On-path"
+    ],
+    "stem_clues": [
+      "victim's mobile telephone",
+      "controlled by the adversary"
+    ]
   },
   {
     "id": "L20293",
@@ -11601,6 +12667,10 @@
     "logit": null,
     "key_terms": [
       "Device"
+    ],
+    "stem_clues": [
+      "interception setup forces",
+      "attacker can collect credentials"
     ]
   },
   {
@@ -11647,6 +12717,10 @@
     "logit": null,
     "key_terms": [
       "MITRE ATT&CK"
+    ],
+    "stem_clues": [
+      "MITRE ATT&CK T1539",
+      "web session cookie from a victim's"
     ]
   },
   {
@@ -11690,7 +12764,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Intelligence sources"
+    ],
+    "stem_clues": [
+      "supply chain risk",
+      "SP 800-161 Revision 1"
+    ]
   },
   {
     "id": "L20298",
@@ -11736,7 +12817,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Service"
+      "Deserialization of untrusted data"
+    ],
+    "stem_clues": [
+      "serialized session objects",
+      "detect tampering before deserialization"
     ]
   },
   {
@@ -11780,7 +12865,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Financial"
+    ],
+    "stem_clues": [
+      "criminal group threatens",
+      "attack and encrypt"
+    ]
   },
   {
     "id": "L20300",
@@ -11823,7 +12915,13 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Internal/external"
+    ],
+    "stem_clues": [
+      "attribute distinguishes insiders from outsiders"
+    ]
   },
   {
     "id": "L20301",
@@ -11868,9 +12966,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Sensitive",
       "Phishing",
       "Email"
+    ],
+    "stem_clues": [
+      "adversary leverage alongside",
+      "malicious content and capture"
     ]
   },
   {
@@ -11917,8 +13018,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Authentication"
+    "stem_clues": [
+      "stolen web",
+      "cookie bypass some multi-factor"
     ]
   },
   {
@@ -11963,7 +13065,13 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Scheduled tasks / cron"
+    ],
+    "stem_clues": [
+      "adversary configures a scheduled"
+    ]
   },
   {
     "id": "L20304",
@@ -12053,6 +13161,10 @@
     "key_terms": [
       "Third-party",
       "Audit"
+    ],
+    "stem_clues": [
+      "Review the third-party",
+      "trusted-relationship lateral movement"
     ]
   },
   {
@@ -12099,6 +13211,10 @@
     "logit": null,
     "key_terms": [
       "Biometric"
+    ],
+    "stem_clues": [
+      "biometric characteristics fail",
+      "qualify as secrets"
     ]
   },
   {
@@ -12147,6 +13263,9 @@
     "key_terms": [
       "Authentication",
       "Biometric"
+    ],
+    "stem_clues": [
+      "biometric comparison and other authentication"
     ]
   },
   {
@@ -12191,6 +13310,10 @@
     "logit": null,
     "key_terms": [
       "NIST SP 800-53"
+    ],
+    "stem_clues": [
+      "SP 800-53",
+      "exploiting the signal parameters of wireless"
     ]
   },
   {
@@ -12238,6 +13361,10 @@
     "logit": null,
     "key_terms": [
       "Compensating"
+    ],
+    "stem_clues": [
+      "keep a legacy controller",
+      "risk of operating this component"
     ]
   },
   {
@@ -12285,6 +13412,10 @@
     "logit": null,
     "key_terms": [
       "NIST SP 800-53"
+    ],
+    "stem_clues": [
+      "unsupported system component",
+      "SP 800-53 Rev. 5"
     ]
   },
   {
@@ -12332,6 +13463,10 @@
     "logit": null,
     "key_terms": [
       "Testing"
+    ],
+    "stem_clues": [
+      "SP 800-40 Rev. 4",
+      "patches more quickly with less testing"
     ]
   },
   {
@@ -12378,8 +13513,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Service",
       "Active"
+    ],
+    "stem_clues": [
+      "legacy Telnet administration service active",
+      "SP 800-123 permits"
     ]
   },
   {
@@ -12470,6 +13608,10 @@
     "logit": null,
     "key_terms": [
       "Audit"
+    ],
+    "stem_clues": [
+      "API error-handling audit",
+      "violates secure error"
     ]
   },
   {
@@ -12517,6 +13659,10 @@
     "key_terms": [
       "MD5",
       "RFC"
+    ],
+    "stem_clues": [
+      "According to RFC 6151",
+      "MD5 algorithm no longer acceptable"
     ]
   },
   {
@@ -12565,6 +13711,10 @@
     "key_terms": [
       "Access review",
       "User"
+    ],
+    "stem_clues": [
+      "no login activity",
+      "results from disabling"
     ]
   },
   {
@@ -12611,6 +13761,10 @@
     "logit": null,
     "key_terms": [
       "MITRE ATT&CK"
+    ],
+    "stem_clues": [
+      "MITRE ATT&CK T1078",
+      "target for abuse"
     ]
   },
   {
@@ -12658,6 +13812,10 @@
     "logit": null,
     "key_terms": [
       "WPA3"
+    ],
+    "stem_clues": [
+      "Wi-Fi Alliance",
+      "WPA3-Personal on Wi-Fi"
     ]
   },
   {
@@ -12708,6 +13866,10 @@
       "Bluetooth",
       "Device",
       "User"
+    ],
+    "stem_clues": [
+      "SP 800-121 Revision 2",
+      "one sends unsolicited"
     ]
   },
   {
@@ -12753,7 +13915,11 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "indirect injection attack",
+      "model compared with a direct"
+    ]
   },
   {
     "id": "L20320",
@@ -12844,8 +14010,11 @@
     "key_terms": [
       "Encryption",
       "Endpoint",
-      "Network",
-      "File"
+      "Network"
+    ],
+    "stem_clues": [
+      "endpoint file-activity telemetry",
+      "file encryption"
     ]
   },
   {
@@ -12891,6 +14060,10 @@
     "key_terms": [
       "NIST SP 800-53",
       "Adware"
+    ],
+    "stem_clues": [
+      "SP 800-53 Rev. 5",
+      "forms of adware in its glossary"
     ]
   },
   {
@@ -12981,6 +14154,10 @@
     "logit": null,
     "key_terms": [
       "Active"
+    ],
+    "stem_clues": [
+      "telemetry of kernel API",
+      "conceal active processes"
     ]
   },
   {
@@ -13024,8 +14201,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hardware",
       "Physical"
+    ],
+    "stem_clues": [
+      "hands-on methods",
+      "defeating keyed physical"
     ]
   },
   {
@@ -13116,6 +14296,10 @@
     "logit": null,
     "key_terms": [
       "IDS"
+    ],
+    "stem_clues": [
+      "wireless IDS capture",
+      "rogue broadcaster coercing corporate"
     ]
   },
   {
@@ -13237,6 +14421,9 @@
       "Network",
       "Passive",
       "User"
+    ],
+    "stem_clues": [
+      "exposes user credentials to passive capture"
     ]
   },
   {
@@ -13283,8 +14470,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "MITRE ATT&CK",
-      "Application"
+      "MITRE ATT&CK"
+    ],
+    "stem_clues": [
+      "MITRE ATT&CK T1557",
+      "set of follow-on behaviors"
     ]
   },
   {
@@ -13375,8 +14565,11 @@
     "logit": null,
     "key_terms": [
       "Detection",
-      "Network",
-      "File"
+      "Network"
+    ],
+    "stem_clues": [
+      "immediately defeated",
+      "trivial file modification"
     ]
   },
   {
@@ -13466,6 +14659,9 @@
     "logit": null,
     "key_terms": [
       "Audit"
+    ],
+    "stem_clues": [
+      "daemon name from an unauthorized directory"
     ]
   },
   {
@@ -13540,7 +14736,10 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "forensic dashboard"
+    ]
   },
   {
     "id": "L20330",
@@ -13628,9 +14827,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Availability",
-      "Service",
-      "Server"
+      "Availability"
+    ],
+    "stem_clues": [
+      "telemetry dashboard",
+      "degrades hosted service availability"
     ]
   },
   {
@@ -13717,7 +14918,14 @@
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Plaintext strings"
+    ],
+    "stem_clues": [
+      "static binary",
+      "plain-text strings from defender discovery"
+    ]
   },
   {
     "id": "L20332",
@@ -13807,8 +15015,10 @@
     "logit": null,
     "key_terms": [
       "Authentication",
-      "Service",
       "User"
+    ],
+    "stem_clues": [
+      "directory authentication"
     ]
   },
   {
@@ -13895,7 +15105,13 @@
       "C"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Impossible travel"
+    ],
+    "stem_clues": [
+      "cloud identity sign-in dashboard"
+    ]
   },
   {
     "id": "L20334",
@@ -13985,6 +15201,10 @@
     "logit": null,
     "key_terms": [
       "Record"
+    ],
+    "stem_clues": [
+      "stack memory write",
+      "overwrote the saved instruction pointer"
     ]
   },
   {
@@ -14036,8 +15256,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Server",
-      "File"
+      "Directory traversal"
+    ],
+    "stem_clues": [
+      "entry attempts unauthorized"
     ]
   },
   {
@@ -14130,6 +15352,10 @@
       "IP",
       "Account lockout",
       "Authentication"
+    ],
+    "stem_clues": [
+      "tests one common credential",
+      "evade per-account lockout"
     ]
   },
   {
@@ -14219,8 +15445,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application",
       "Audit"
+    ],
+    "stem_clues": [
+      "enables username enumeration"
     ]
   },
   {
@@ -14269,6 +15497,10 @@
     "logit": null,
     "key_terms": [
       "Active"
+    ],
+    "stem_clues": [
+      "active browser cookie",
+      "web portal without triggering"
     ]
   },
   {
@@ -14310,7 +15542,14 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Data loss"
+    ],
+    "stem_clues": [
+      "AI 100-2 E2025",
+      "obtain through direct"
+    ]
   },
   {
     "id": "L20340",
@@ -14356,6 +15595,10 @@
     "logit": null,
     "key_terms": [
       "Bias"
+    ],
+    "stem_clues": [
+      "major categories of AI bias",
+      "NIST AI 100-1"
     ]
   },
   {
@@ -14446,6 +15689,10 @@
     "logit": null,
     "key_terms": [
       "Jailbreaking"
+    ],
+    "stem_clues": [
+      "generative AI red-team",
+      "successful jailbreaking attack"
     ]
   },
   {
@@ -14493,6 +15740,9 @@
     "logit": null,
     "key_terms": [
       "Authentication"
+    ],
+    "stem_clues": [
+      "authentication tokens against fixation and cookie"
     ]
   },
   {
@@ -14537,7 +15787,14 @@
       "B"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Intelligence sources"
+    ],
+    "stem_clues": [
+      "cyber threat information",
+      "NIST SP 800-150"
+    ]
   },
   {
     "id": "L20344",
@@ -14631,6 +15888,10 @@
       "CVSS",
       "Prioritization",
       "Public"
+    ],
+    "stem_clues": [
+      "CVSS v4.0 prioritization",
+      "no exploitation or public proof-of-concept code"
     ]
   },
   {
@@ -14674,7 +15935,10 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "SP 800-150 recommend for acquiring cyber"
+    ]
   },
   {
     "id": "L20346",
@@ -14722,6 +15986,10 @@
     "key_terms": [
       "Maintenance window",
       "Local"
+    ],
+    "stem_clues": [
+      "failed deployment job",
+      "SP 800-40 Revision 4"
     ]
   }
 ]
