@@ -73,6 +73,45 @@ export function countMatchingItems(manifest, stats, config, flaggedIds = []) {
   return count;
 }
 
+// Build Step 3 panel containing Missed-only, Flagged-only, and collapsible Difficulty Level controls.
+function buildSetupFilterPanel(config, refreshMatchCount) {
+  const filterPanel = el('section', 'panel');
+  const filterHead = el('div', 'step-head');
+  filterHead.append(el('span', 'num', 'Step 3'), el('h2', '', 'Filters & Difficulty'));
+  filterPanel.appendChild(filterHead);
+
+  // Build one filter toggle row inside Step 3.
+  const makeToggle = (title, sub, checked, onToggle) => {
+    const lbl = el('label', 'card row sofos-toggle-row');
+    lbl.dataset.tone = 'blue';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = checked;
+    cb.addEventListener('change', () => { onToggle(cb.checked); refreshMatchCount(); });
+    const txt = el('span', 'setup-toggle-copy');
+    txt.append(el('strong', '', title), el('em', 'setup-toggle-sub', sub));
+    lbl.append(cb, txt);
+    return lbl;
+  };
+  filterPanel.append(
+    makeToggle('Only Missed Questions', 'Drill only questions you missed on your most recent attempt.', config.onlyMissed, (v) => { config.onlyMissed = v; }),
+    makeToggle('Only Flagged Questions', 'Study only questions you flagged for review.', config.onlyFlagged, (v) => { config.onlyFlagged = v; }),
+  );
+  const levelDetails = document.createElement('details');
+  levelDetails.className = 'sofos-level-details';
+  levelDetails.append(
+    el('summary', 'setup-details-summary', 'Difficulty Level (L1–L4)'),
+    buildLevelControls(config, (lvlCfg) => {
+      config.autoLevel = lvlCfg.autoLevel;
+      config.minLevel = lvlCfg.minLevel;
+      config.maxLevel = lvlCfg.maxLevel;
+      refreshMatchCount();
+    }),
+  );
+  filterPanel.appendChild(levelDetails);
+  return filterPanel;
+}
+
 /**
  * Render the Study Quiz setup screen into container using Pool layout + D16 controls.
  * @param {HTMLElement} container Root screen container.
@@ -113,6 +152,7 @@ export function renderQuizSetupScreen(container, ctx = {}) {
   const startBtn = arrowButton('primary sofos-btn sofos-btn-primary', 'Study');
   startBtn.dataset.tone = 'blue';
 
+  // Refresh matching question count badge and disable Start when 0 items match.
   const refreshMatchCount = () => {
     const n = countMatchingItems(state.manifest, stats, config, flaggedIds);
     if (n === null) {
@@ -134,77 +174,25 @@ export function renderQuizSetupScreen(container, ctx = {}) {
 
   const domPanel = el('section', 'panel');
   const domHead = el('div', 'step-head');
-  domHead.appendChild(el('span', 'num', 'Step 1'));
-  domHead.appendChild(el('h2', '', 'Domains & Objectives'));
+  domHead.append(el('span', 'num', 'Step 1'), el('h2', '', 'Domains & Objectives'));
   domPanel.append(
     domHead,
-    buildDomainPicker(config.domains, (next) => {
-      config.domains = next;
-      objPicker.updateDomains(next);
-      refreshMatchCount();
-    }),
+    buildDomainPicker(config.domains, (next) => { config.domains = next; objPicker.updateDomains(next); refreshMatchCount(); }),
     objPicker.element,
   );
   sec.appendChild(domPanel);
 
   const poolPanel = el('section', 'panel');
   const poolHead = el('div', 'step-head');
-  poolHead.appendChild(el('span', 'num', 'Pool'));
-  poolHead.appendChild(el('h2', '', 'Questions & Format'));
-  poolPanel.append(
-    poolHead,
-    buildPoolKindPicker(config.poolKind, (k) => { config.poolKind = k; }),
-    buildPoolSizePicker(config.poolSize, (sz) => { config.poolSize = sz; refreshMatchCount(); }),
-    buildFormatPicker(config.formatFilter, (fmt) => { config.formatFilter = fmt; refreshMatchCount(); }),
-  );
-  sec.appendChild(poolPanel);
-
-  const levelPanel = el('section', 'panel');
-  const levelDetails = document.createElement('details');
-  levelDetails.className = 'sofos-level-details';
-  const levelSum = document.createElement('summary');
-  levelSum.style.cursor = 'pointer';
-  levelSum.style.fontWeight = '600';
-  levelSum.textContent = 'Difficulty Level (L1–L4)';
-  levelDetails.append(
-    levelSum,
-    buildLevelControls(config, (lvlCfg) => {
-      config.autoLevel = lvlCfg.autoLevel;
-      config.minLevel = lvlCfg.minLevel;
-      config.maxLevel = lvlCfg.maxLevel;
-      refreshMatchCount();
-    }),
-  );
-  levelPanel.appendChild(levelDetails);
-  sec.appendChild(levelPanel);
-
-  const missedLabel = el('label', 'card row sofos-toggle-row');
-  missedLabel.dataset.tone = 'blue';
-  const missedCb = document.createElement('input');
-  missedCb.type = 'checkbox';
-  missedCb.checked = config.onlyMissed;
-  missedCb.addEventListener('change', () => {
-    config.onlyMissed = missedCb.checked;
-    refreshMatchCount();
-  });
-  const missedText = el('span', '');
-  missedText.innerHTML = '<strong>Only Missed Questions</strong><em style="display:block;flex-basis:100%;color:var(--muted);font-size:var(--t2);font-style:normal">Drill only questions you missed on your most recent attempt.</em>';
-  missedLabel.append(missedCb, missedText);
-  sec.appendChild(missedLabel);
-
-  const flagLabel = el('label', 'card row sofos-toggle-row');
-  flagLabel.dataset.tone = 'blue';
-  const flagCb = document.createElement('input');
-  flagCb.type = 'checkbox';
-  flagCb.checked = config.onlyFlagged;
-  flagCb.addEventListener('change', () => {
-    config.onlyFlagged = flagCb.checked;
-    refreshMatchCount();
-  });
-  const flagText = el('span', '');
-  flagText.innerHTML = '<strong>Only Flagged Questions</strong><em style="display:block;flex-basis:100%;color:var(--muted);font-size:var(--t2);font-style:normal">Study only questions you flagged for review.</em>';
-  flagLabel.append(flagCb, flagText);
-  sec.appendChild(flagLabel);
+  poolHead.append(el('span', 'num', 'Step 2'), el('h2', '', 'Pool & Format'));
+  const kindField = el('div', 'setup-sub-group');
+  kindField.append(el('p', 'label', 'Selection mode'), buildPoolKindPicker(config.poolKind, (k) => { config.poolKind = k; }));
+  const sizeField = el('div', 'setup-sub-group');
+  sizeField.append(el('p', 'label', 'Questions'), buildPoolSizePicker(config.poolSize, (sz) => { config.poolSize = sz; refreshMatchCount(); }));
+  const fmtField = el('div', 'setup-sub-group');
+  fmtField.append(el('p', 'label', 'Question format'), buildFormatPicker(config.formatFilter, (fmt) => { config.formatFilter = fmt; refreshMatchCount(); }));
+  poolPanel.append(poolHead, kindField, sizeField, fmtField);
+  sec.append(poolPanel, buildSetupFilterPanel(config, refreshMatchCount));
 
   const actions = el('div', 'navrow actions sofos-action-row');
   const backBtn = arrowButton('sofos-btn', 'Mode', 'back');

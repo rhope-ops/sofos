@@ -178,11 +178,19 @@ async function dispatchScreen(main, screen, ctx) {
   return screens.renderHomeScreen(main, ctx);
 }
 
-/** Wire the header dark-theme switch and apply saved pin-question state at boot. */
+/** Wire the header dark-theme control and apply saved pin-question state at boot. */
 function wireThemeSwitch(settings) {
+  const resolved = applyTheme(settings.theme);
+  const btn = globalThis.document?.getElementById('theme-toggle');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const isDark = globalThis.document?.documentElement?.dataset?.theme === 'dark';
+      const next = saveSettings({ theme: isDark ? 'light' : 'dark' });
+      setState({ settings: next });
+    });
+  }
   const input = globalThis.document?.getElementById('settings-dark');
   if (input) {
-    const resolved = applyTheme(settings.theme);
     input.checked = resolved === 'dark';
     input.addEventListener('change', () => {
       const next = saveSettings({ theme: input.checked ? 'dark' : 'light' });

@@ -371,10 +371,65 @@ function buildSessionReviewCard(entry, totalItems, sessionId, guides, go) {
   return { card, scholarSlot, item };
 }
 
+// Wrap a full Session Review card in a compact expandable <details> row for fast 90Q scanning.
+function buildCompactReviewItem(entry, built, openByDefault) {
+  const { item, result, response, flagged, number } = entry;
+  const isCorrect = Boolean(result?.correct);
+  const isPartial = Boolean(result?.partial);
+  const unanswered = isBlankResponse(response);
+  const det = document.createElement('details');
+  det.className = 'review-item review-compact';
+  if (openByDefault) det.open = true;
+
+  const sum = document.createElement('summary');
+  sum.appendChild(el('span', 'review-number', `#${number}`));
+  sum.appendChild(el('span', 'unit-label', `D${item.domain} · ${item.objective || 'SY0-801'}`));
+  sum.appendChild(el('span', 'review-compact-stem', item.stem || ''));
+  const badgeWrap = el('span', 'review-compact-tags');
+  if (flagged) {
+    const fTag = el('span', 'tag', 'Flagged');
+    fTag.dataset.tone = 'gold';
+    badgeWrap.appendChild(fTag);
+  }
+  const sTag = el('span', 'tag', isCorrect ? 'Correct' : (isPartial ? `Partial ${Math.round((result?.scoreBp || 0) / 100)}%` : (unanswered ? 'Unanswered' : 'Missed')));
+  sTag.dataset.tone = isCorrect ? 'good' : (isPartial ? 'gold' : 'bad');
+  badgeWrap.appendChild(sTag);
+  sum.appendChild(badgeWrap);
+  det.append(sum, built.card);
+  return det;
+}
+
+// Build the Session Review header and top Back / Expand All bar.
+function buildReviewHeaderAndTopBar({ run, totalItems, missedCount, backScreen, runTone, initialExpanded, go, onToggleExpand }) {
+  const head = el('div', 'page-head');
+  const labelRow = el('p', 'label', run.mode === 'adaptive' ? 'Adaptive Practice Review' : 'SY0-801 Practice Exam Review');
+  const modeTag = el('span', 'tag', run.mode === 'adaptive' ? 'Adaptive' : 'Exam');
+  modeTag.dataset.tone = runTone;
+  labelRow.appendChild(modeTag);
+  if (run.paused) labelRow.appendChild(el('span', 'tag', 'Paused'));
+  head.append(
+    labelRow,
+    el('h1', 'sofos-h1', run.title || 'Question Review'),
+    el('p', 'lede sofos-lead', `${totalItems} ${totalItems === 1 ? 'question' : 'questions'} · ${missedCount} missed · ✓ marks the correct answer, ✕ marks your answer.`)
+  );
+
+  const topNav = el('div', 'sofos-row-between review-top-actions');
+  const topBack = arrowButton('small sofos-btn', 'Back to Results', 'back');
+  topBack.addEventListener('click', () => go(backScreen));
+  const expandBtn = el('button', 'small sofos-btn', initialExpanded ? 'Collapse All' : 'Expand All');
+  expandBtn.type = 'button';
+  expandBtn.addEventListener('click', () => {
+    const next = onToggleExpand();
+    expandBtn.textContent = next ? 'Collapse All' : 'Expand All';
+  });
+  topNav.append(topBack, expandBtn);
+  return { head, topNav, expandBtn };
+}
+
 /**
  * Render the full post-Exam / post-Adaptive question-by-question review screen (F-05 / GAP-3).
- * Supports `All`, `Missed`, `Flagged`, and `PBQs` filter pills with counts, full exhibits,
- * aligned PBQ `partResults` feedback, MC rationales, and clickable Scholar deep-links.
+ * Supports `All`, `Missed`, `Flagged`, and `PBQs` filter pills with counts, compact expandable rows
+ * with an Expand/Collapse All toggle, full exhibits, aligned PBQ feedback, and Scholar deep-links.
  *
  * Compatible with both `(container, state, nav)` and `(container, ctx)` calling signatures.
  * @param {HTMLElement} container Root screen container.
@@ -409,40 +464,33 @@ export function renderSessionReviewScreen(container, stateArg = state, navArg = 
   const entries = run.entries;
   const totalItems = entries.length;
   const backScreen = run.backScreen || (run.mode === 'adaptive' ? 'adaptive-results' : 'exam-results');
+  const runTone = run.mode === 'adaptive' ? 'gold' : 'violet';
   const counts = {
     all: totalItems,
     missed: entries.filter((e) => matchesReviewFilter(e, 'missed')).length,
     flagged: entries.filter((e) => matchesReviewFilter(e, 'flagged')).length,
     pbq: entries.filter((e) => matchesReviewFilter(e, 'pbq')).length,
   };
-
   let activeFilter = REVIEW_FILTERS.some((f) => f.id === run.initialFilter) ? run.initialFilter : 'all';
+  let allExpanded = totalItems <= 3;
   let loadedGuides = [];
   let mountedSlots = [];
 
   const sec = el('section', 'sofos-screen sofos-review-screen sofos-session-review');
-  const head = el('div', 'page-head');
-  const labelRow = el('p', 'label', run.mode === 'adaptive' ? 'Adaptive Practice Review' : 'SY0-801 Practice Exam Review');
-  const modeTag = el('span', 'tag', run.mode === 'adaptive' ? 'Adaptive' : 'Exam');
-  modeTag.dataset.tone = run.mode === 'adaptive' ? 'gold' : 'violet';
-  labelRow.appendChild(modeTag);
-  if (run.paused) {
-    labelRow.appendChild(el('span', 'tag', 'Paused'));
-  }
-  head.append(
-    labelRow,
-    el('h1', 'sofos-h1', run.title || 'Question Review'),
-    el('p', 'lede sofos-lead', `${totalItems} ${totalItems === 1 ? 'question' : 'questions'} · ${counts.missed} missed · ✓ marks the correct answer, ✕ marks your answer.`)
-  );
-  sec.appendChild(head);
-
-  const topNav = el('div', 'navrow actions review-top-actions');
-  const topBack = arrowButton('sofos-btn', 'Back to Results', 'back');
-  topBack.addEventListener('click', () => go(backScreen));
-  topNav.appendChild(topBack);
-  sec.appendChild(topNav);
+  sec.dataset.tone = runTone;
+  const listHost = el('div', 'review-cards-list');
+  const { head, topNav, expandBtn } = buildReviewHeaderAndTopBar({
+    run, totalItems, missedCount: counts.missed, backScreen, runTone, initialExpanded: allExpanded, go,
+    onToggleExpand: () => {
+      allExpanded = !allExpanded;
+      listHost.querySelectorAll('details.review-compact').forEach((d) => { d.open = allExpanded; });
+      return allExpanded;
+    },
+  });
+  sec.append(head, topNav);
 
   const pillBar = el('div', 'sofos-pill-row review-filter-bar');
+  pillBar.dataset.tone = runTone;
   pillBar.setAttribute('role', 'group');
   pillBar.setAttribute('aria-label', 'Filter reviewed questions');
   const pillButtons = new Map();
@@ -454,6 +502,7 @@ export function renderSessionReviewScreen(container, stateArg = state, navArg = 
     btn.setAttribute('aria-pressed', String(f.id === activeFilter));
     btn.addEventListener('click', () => {
       activeFilter = f.id;
+      allExpanded = false;
       for (const [id, pb] of pillButtons.entries()) {
         const on = id === activeFilter;
         pb.classList.toggle('active', on);
@@ -465,25 +514,26 @@ export function renderSessionReviewScreen(container, stateArg = state, navArg = 
     pillBar.appendChild(btn);
   }
   sec.appendChild(pillBar);
-
-  const listHost = el('div', 'review-cards-list');
   sec.appendChild(listHost);
 
-  /** Render the filtered question review cards into `listHost`. */
+  /** Render the filtered question review rows (compact expandable details) into `listHost`. */
   function renderList() {
     listHost.innerHTML = '';
     mountedSlots = [];
     const filtered = entries.filter((e) => matchesReviewFilter(e, activeFilter));
+    expandBtn.hidden = filtered.length === 0;
     if (!filtered.length) {
       const empty = el('section', 'panel review-empty');
       empty.appendChild(el('p', 'muted', 'No questions match this filter.'));
       listHost.appendChild(empty);
       return;
     }
+    allExpanded = allExpanded || filtered.length <= 3;
+    expandBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
     for (const entry of filtered) {
       const built = buildSessionReviewCard(entry, totalItems, run.id || 'review', loadedGuides, go);
       mountedSlots.push({ slot: built.scholarSlot, item: built.item });
-      listHost.appendChild(built.card);
+      listHost.appendChild(buildCompactReviewItem(entry, built, allExpanded));
     }
   }
 
@@ -494,6 +544,7 @@ export function renderSessionReviewScreen(container, stateArg = state, navArg = 
   backBtn.addEventListener('click', () => go(backScreen));
   const homeBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Return Home');
   homeBtn.type = 'button';
+  homeBtn.dataset.tone = runTone;
   homeBtn.addEventListener('click', () => go('home'));
   bottomActions.append(backBtn, homeBtn);
   sec.appendChild(bottomActions);

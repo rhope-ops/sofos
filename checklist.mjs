@@ -209,27 +209,34 @@ export function getChecklistSummary(stats = {}, manifest = {}, checkedMap = null
   };
 }
 
+// Format status prose for the optional exam countdown widget.
+function formatCountdownStatus(info) {
+  if (!info) return 'Set an optional exam date to track days remaining and daily question pace.';
+  if (info.isToday) return 'Exam day is today — do a light review of flagged questions and trust your preparation.';
+  const unit = Math.abs(info.daysRemaining) === 1 ? 'day' : 'days';
+  if (info.isPast) return `Target date (${info.targetDate}) was ${Math.abs(info.daysRemaining)} ${unit} ago. Update or clear it to plan your next target.`;
+  return `${info.daysRemaining} ${unit} remaining · Recommended pace: ${info.recommendedPerDay} questions/day (${info.remainingItems} unseen learning items left).`;
+}
+
 /**
  * Build the optional Exam Date Countdown panel (`localStorage['sofos:exam-date']`).
  * Shows days remaining and recommended daily question pace.
- * @param {object} opts `{ stats, manifest, onChange }`.
- * @returns {HTMLElement} Section panel element.
+ * @param {object} opts `{ stats, manifest, onChange, embedded }`.
+ * @returns {HTMLElement} Section panel or embedded block element.
  */
-export function buildExamCountdownWidget({ stats = {}, manifest = {}, onChange } = {}) {
-  const panel = el('section', 'panel sofos-countdown-panel');
-  panel.dataset.tone = 'violet';
-
-  const head = el('div', 'step-head');
-  head.appendChild(el('span', 'num', 'Exam Target'));
-  head.appendChild(el('h2', 'sofos-h2', 'SY0-801 Exam Countdown'));
-  panel.appendChild(head);
-
+export function buildExamCountdownWidget({ stats = {}, manifest = {}, onChange, embedded = false } = {}) {
+  const panel = el(embedded ? 'div' : 'section', embedded ? 'sofos-countdown-block' : 'panel sofos-countdown-panel');
+  if (!embedded) {
+    panel.dataset.tone = 'blue';
+    const head = el('div', 'step-head');
+    head.append(el('span', 'num', 'Exam Target'), el('h2', 'sofos-h2', 'SY0-801 Exam Countdown'));
+    panel.appendChild(head);
+  }
   const learningTotal = Object.values(manifest?.items || {}).filter((m) => m?.bank !== 'test').length || 1027;
   const seenLearning = Object.keys(stats || {}).filter((id) => manifest?.items?.[id]?.bank !== 'test').length;
   const remainingItems = Math.max(0, learningTotal - seenLearning);
 
   const controls = el('div', 'sofos-countdown-controls');
-
   const field = el('label', 'field', 'Target exam date (optional)');
   const input = document.createElement('input');
   input.type = 'date';
@@ -244,34 +251,14 @@ export function buildExamCountdownWidget({ stats = {}, manifest = {}, onChange }
   const statusBox = el('p', 'sofos-countdown-status muted', '');
   statusBox.setAttribute('aria-live', 'polite');
 
+  // Refresh countdown prose and clear-button visibility after date changes.
   const updateView = () => {
     const saved = loadExamDate();
     clearBtn.hidden = !saved;
-    const info = computeExamCountdown(saved, remainingItems);
-    if (!info) {
-      statusBox.textContent = 'Set an optional exam date to track days remaining and a recommended daily question pace.';
-      return;
-    }
-    if (info.isToday) {
-      statusBox.textContent = 'Exam day is today — do a light review of flagged questions and trust your preparation.';
-    } else if (info.isPast) {
-      statusBox.textContent = `Target date (${info.targetDate}) was ${Math.abs(info.daysRemaining)} ${Math.abs(info.daysRemaining) === 1 ? 'day' : 'days'} ago. Update or clear it to plan your next target.`;
-    } else {
-      statusBox.textContent = `${info.daysRemaining} ${info.daysRemaining === 1 ? 'day' : 'days'} remaining · Recommended pace: ${info.recommendedPerDay} questions/day (${info.remainingItems} unseen learning items left).`;
-    }
+    statusBox.textContent = formatCountdownStatus(computeExamCountdown(saved, remainingItems));
   };
-
-  input.addEventListener('change', () => {
-    saveExamDate(input.value);
-    updateView();
-    onChange?.(loadExamDate());
-  });
-  clearBtn.addEventListener('click', () => {
-    input.value = '';
-    saveExamDate('');
-    updateView();
-    onChange?.(null);
-  });
+  input.addEventListener('change', () => { saveExamDate(input.value); updateView(); onChange?.(loadExamDate()); });
+  clearBtn.addEventListener('click', () => { input.value = ''; saveExamDate(''); updateView(); onChange?.(null); });
 
   controls.append(field, clearBtn);
   panel.append(controls, statusBox);
@@ -279,7 +266,7 @@ export function buildExamCountdownWidget({ stats = {}, manifest = {}, onChange }
   return panel;
 }
 
-// Build a single SY0-801 objective row with checkbox, live mastery badge, Read Scholar, and Drill actions.
+// Build a single SY0-801 objective row with checkbox, live mastery badge, Read Scholar, and Quiz actions.
 function buildObjectiveRow(obj, list, sumCount, refreshSummaryLine, onDrill, onScholar) {
   const row = el('div', 'sofos-checklist-row');
   row.dataset.objective = obj.code;
@@ -320,9 +307,9 @@ function buildObjectiveRow(obj, list, sumCount, refreshSummaryLine, onDrill, onS
   });
   right.appendChild(scholarBtn);
 
-  const drillBtn = el('button', 'small sofos-btn', 'Drill');
+  const drillBtn = el('button', 'small sofos-btn', 'Quiz');
   drillBtn.type = 'button';
-  drillBtn.setAttribute('aria-label', `Drill objective ${obj.code}`);
+  drillBtn.setAttribute('aria-label', `Quiz objective ${obj.code}`);
   drillBtn.addEventListener('click', () => onDrill?.(obj));
   right.appendChild(drillBtn);
 
@@ -331,19 +318,26 @@ function buildObjectiveRow(obj, list, sumCount, refreshSummaryLine, onDrill, onS
 }
 
 /**
- * Build the interactive 27-Objective SY0-801 Checklist panel with live per-objective mastery,
- * a Read Scholar link, and a 1-click Drill button to launch a quiz on any objective.
- * @param {object} opts `{ stats, manifest, onDrill, onScholar }`.
+ * Build the interactive 27-Objective SY0-801 Study Planner panel with optional exam countdown,
+ * live per-objective mastery, Read Scholar link, and 1-click Quiz button (all 5 domains collapsed by default).
+ * @param {object} opts `{ stats, manifest, onDrill, onScholar, includeCountdown }`.
  * @returns {HTMLElement} Section panel element.
  */
-export function buildObjectiveChecklistWidget({ stats = {}, manifest = {}, onDrill, onScholar } = {}) {
+export function buildObjectiveChecklistWidget({ stats = {}, manifest = {}, onDrill, onScholar, includeCountdown = false } = {}) {
   const panel = el('section', 'panel sofos-checklist-panel');
-  panel.dataset.tone = 'scholar';
+  panel.dataset.tone = 'blue';
 
   const summary = getChecklistSummary(stats, manifest);
   const head = el('div', 'step-head');
-  head.append(el('span', 'num', '27 Objectives'), el('h2', 'sofos-h2', 'SY0-801 Objective Checklist'));
+  head.append(
+    el('span', 'num', includeCountdown ? 'Study Planner · 27 Objectives' : '27 Objectives'),
+    el('h2', 'sofos-h2', includeCountdown ? 'Exam Target & Objective Checklist' : 'SY0-801 Objective Checklist'),
+  );
   panel.appendChild(head);
+
+  if (includeCountdown) {
+    panel.appendChild(buildExamCountdownWidget({ stats, manifest, embedded: true }));
+  }
 
   const metaLine = el(
     'p',
@@ -369,7 +363,6 @@ export function buildObjectiveChecklistWidget({ stats = {}, manifest = {}, onDri
     const domChecked = list.filter((o) => o.checked).length;
     const details = document.createElement('details');
     details.className = 'sofos-checklist-domain';
-    if (domId === '1') details.open = true;
 
     const sum = document.createElement('summary');
     const sumTitle = el('span', 'sofos-checklist-domain-title', DOMAIN_NAMES[domId] || `Domain ${domId}`);

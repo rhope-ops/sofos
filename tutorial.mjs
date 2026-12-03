@@ -376,7 +376,7 @@ function renderCardInto(container, doc, state, opts, onRefresh) {
 
   const nodes = [head];
   if (card.demo !== 'welcome') {
-    nodes.push(createEl(doc, 'h2', { class: 'tut-title' }, card.title));
+    nodes.push(createEl(doc, 'h1', { class: 'tut-title' }, card.title));
     if (card.summary && card.demo !== 'privacy') {
       const sum = createEl(doc, 'p', { class: 'tut-summary' });
       sum.innerHTML = card.summary;

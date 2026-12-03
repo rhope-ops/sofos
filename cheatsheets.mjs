@@ -31,6 +31,10 @@ function buildTabSectionContent(doc, target, tab, rows) {
     return;
   }
 
+  const scrollHint = mk(doc, 'p', 'cheatsheet-scroll-hint muted', 'Swipe table horizontally →');
+  scrollHint.setAttribute('aria-hidden', 'true');
+  target.appendChild(scrollHint);
+
   const wrap = mk(doc, 'div', 'cheatsheet-table-wrap');
   wrap.setAttribute('role', 'region');
   wrap.setAttribute('aria-label', `${tab.label} reference table`);
@@ -107,13 +111,13 @@ function buildCheatSheetHeader(doc, ctx, section, allPrintHost) {
   const header = mk(doc, 'div', 'sofos-row-between cheatsheet-header');
   const pageHead = mk(doc, 'div', 'page-head');
   pageHead.appendChild(mk(doc, 'p', 'label', 'SY0-801 Quick Reference'));
-  pageHead.appendChild(mk(doc, 'h1', 'sofos-h1', 'Cheat Sheet Hub'));
+  pageHead.appendChild(mk(doc, 'h1', 'sofos-h1', 'Cheat Sheets'));
   header.appendChild(pageHead);
 
   const actions = mk(doc, 'div', 'actions sofos-action-row cheatsheet-actions');
-  const printBtn = mk(doc, 'button', 'small sofos-btn cheatsheet-print-btn', 'Print Cheat Sheet');
+  const printBtn = mk(doc, 'button', 'small sofos-btn cheatsheet-print-btn', 'Print Sheet');
   printBtn.type = 'button';
-  printBtn.setAttribute('data-tone', 'blue');
+  printBtn.setAttribute('data-tone', 'scholar');
   printBtn.addEventListener('click', () => {
     const win = doc.defaultView || (typeof window !== 'undefined' ? window : null);
     win?.print?.();
@@ -161,7 +165,8 @@ function buildTabList(doc, onSelect) {
 
 // Build the search filter toolbar and live status counter for the active cheat-sheet tab.
 function buildFilterToolbar(doc, onQuery) {
-  const filterRow = mk(doc, 'div', 'cheatsheet-toolbar');
+  const filterRow = mk(doc, 'div', 'panel cheatsheet-toolbar');
+  filterRow.setAttribute('data-tone', 'scholar');
   const filterLabel = mk(doc, 'label', 'sr-only', 'Filter current cheat sheet');
   filterLabel.setAttribute('for', 'cheatsheet-filter-input');
   const filterInput = mk(doc, 'input', 'cheatsheet-filter');

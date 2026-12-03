@@ -398,7 +398,7 @@ export function renderExamScreen(container) {
   timerEl.setAttribute('aria-label', 'Time remaining');
 
   const counts = examProgressCounts(exam);
-  const statusBadge = el('span', 'tag sofos-badge', `Q ${exam.index + 1} / ${exam.items.length} · ${counts.answered} answered`);
+  const statusBadge = el('span', 'tag sofos-badge', `Q ${exam.index + 1} / ${exam.items.length} · ${counts.answered} ans`);
   statusBadge.dataset.tone = 'violet';
 
   const finishBtn = el('button', 'small sofos-btn sofos-btn-danger', 'Submit Exam');
@@ -578,6 +578,25 @@ export function renderExamResultsScreen(container) {
   container.appendChild(sec);
 }
 
+// Build the in-progress Adaptive session resume banner shown on Adaptive Setup.
+function buildAdaptiveResumePanel(adaptive) {
+  const resumePanel = el('section', 'panel resume-panel');
+  resumePanel.dataset.tone = 'gold';
+  const info = el('div', '');
+  const rem = formatCountdown(Math.max(0, adaptive.durationMs - (Date.now() - adaptive.startedAt)));
+  info.append(
+    el('p', 'label', 'In Progress'),
+    el('h2', '', 'Unfinished Adaptive Session'),
+    el('p', 'muted', `${adaptive.n || 0} items completed · ${rem} remaining`)
+  );
+  const resumeBtn = arrowButton('primary sofos-btn sofos-btn-primary', 'Resume Adaptive', 'next');
+  resumeBtn.id = 'resume-adaptive';
+  resumeBtn.dataset.tone = 'gold';
+  resumeBtn.addEventListener('click', () => navigate('adaptive'));
+  resumePanel.append(info, resumeBtn);
+  return resumePanel;
+}
+
 /**
  * Render the Adaptive CAT (Beta) setup screen with R29 disclaimer.
  * @param {HTMLElement} container Root screen container.
@@ -590,32 +609,19 @@ export function renderAdaptiveSetupScreen(container) {
   const head = el('div', 'page-head');
   const lbl = el('p', 'label', 'Rasch 1PL Computer-Adaptive Test');
   lbl.appendChild(el('span', 'tag sofos-badge sofos-badge-beta', 'Beta'));
-  head.append(lbl, el('h1', 'sofos-h1', 'Adaptive Practice Exam (Beta)'));
+  head.append(lbl, el('h1', 'sofos-h1', 'Adaptive Practice Exam'));
   head.appendChild(el('p', 'lede sofos-lead', `${MIN_ITEMS}–${MAX_ITEMS} questions · ${ADAPTIVE_MINUTES} minutes · 100–900 scale.`));
   sec.appendChild(head);
 
   const openAdaptive = state.adaptive && !state.adaptive.finished && !state.adaptive.summary
     && Boolean(state.adaptive.currentItem || state.adaptive.currentItemId);
-  if (openAdaptive) {
-    const resumePanel = el('section', 'panel resume-panel');
-    resumePanel.dataset.tone = 'gold';
-    const info = el('div', '');
-    const rem = formatCountdown(Math.max(0, state.adaptive.durationMs - (Date.now() - state.adaptive.startedAt)));
-    info.append(
-      el('p', 'label', 'In Progress'),
-      el('h2', '', 'Unfinished Adaptive Session'),
-      el('p', 'muted', `${state.adaptive.n || 0} items completed · ${rem} remaining`)
-    );
-    const resumeBtn = arrowButton('primary sofos-btn sofos-btn-primary', 'Resume Adaptive', 'next');
-    resumeBtn.id = 'resume-adaptive';
-    resumeBtn.dataset.tone = 'gold';
-    resumeBtn.addEventListener('click', () => navigate('adaptive'));
-    resumePanel.append(info, resumeBtn);
-    sec.appendChild(resumePanel);
-  }
+  if (openAdaptive) sec.appendChild(buildAdaptiveResumePanel(state.adaptive));
 
   const panel = el('section', 'panel');
   panel.dataset.tone = 'gold';
+  const step = el('div', 'step-head');
+  step.append(el('span', 'num', 'Computer-Adaptive Blueprint'), el('h2', '', 'Session Format'));
+  panel.appendChild(step);
   const figs = el('dl', 'block-figures exam-figures');
   figs.append(
     figureItem('Items', `${MIN_ITEMS}–${MAX_ITEMS}`, 'gold'),
@@ -623,8 +629,7 @@ export function renderAdaptiveSetupScreen(container) {
     figureItem('Scale', '100–900'),
     figureItem('Navigation', 'Forward only')
   );
-  panel.appendChild(figs);
-  panel.appendChild(el('p', 'sofos-disclaimer', R29_DISCLAIMER));
+  panel.append(figs, el('p', 'sofos-disclaimer', R29_DISCLAIMER));
   sec.appendChild(panel);
 
   const errMsg = el('p', 'sofos-error', '');
@@ -717,6 +722,28 @@ function finishAdaptiveSession(session, timedOut) {
   navigate('adaptive-results');
 }
 
+// Build the gold-toned sticky top bar (countdown timer, item badge, End Adaptive trigger) for Live Adaptive.
+function buildAdaptiveTopBar(session) {
+  const bar = el('div', 'exam-top sofos-exam-bar');
+  bar.dataset.tone = 'gold';
+  const timerEl = el('span', 'exam-clock sofos-timer', '90:00');
+  timerEl.setAttribute('role', 'timer');
+  timerEl.setAttribute('aria-label', 'Time remaining');
+  const endBtn = el('button', 'small sofos-btn sofos-btn-danger', 'End Adaptive');
+  endBtn.type = 'button';
+  endBtn.addEventListener('click', () => {
+    confirmDialog({
+      label: `${session.n} ${session.n === 1 ? 'item' : 'items'} completed`,
+      title: 'End adaptive session',
+      text: 'Your current estimate will be scored from the items answered so far. You cannot resume after ending.',
+      action: 'End session',
+      onConfirm: () => finishAdaptiveSession(session, false),
+    });
+  });
+  bar.append(timerEl, el('span', 'tag sofos-badge sofos-badge-beta', `Adaptive · Item ${session.n + 1}`), endBtn);
+  return { bar, timerEl };
+}
+
 /**
  * Render the active Adaptive CAT (Beta) screen.
  * Rehydrates activeAdaptivePool on reload and provides a confirmed End Adaptive button.
@@ -748,32 +775,13 @@ export function renderAdaptiveScreen(container) {
     });
     return;
   }
-  if (!activeAdaptivePool.length) {
-    ensureAdaptivePool();
-  }
+  if (!activeAdaptivePool.length) ensureAdaptivePool();
 
   const item = session.currentItem;
   const sec = el('section', 'sofos-screen sofos-adaptive-screen');
+  sec.dataset.tone = 'gold';
   sec.appendChild(el('h1', 'sr-only', `Adaptive Beta Item ${session.n + 1}`));
-
-  const bar = el('div', 'exam-top sofos-exam-bar');
-  const timerEl = el('span', 'exam-clock sofos-timer', '90:00');
-  timerEl.setAttribute('role', 'timer');
-  timerEl.setAttribute('aria-label', 'Time remaining');
-  bar.appendChild(timerEl);
-  bar.appendChild(el('span', 'tag sofos-badge sofos-badge-beta', `Adaptive Beta · Item ${session.n + 1} (${MIN_ITEMS}–${MAX_ITEMS})`));
-  const endBtn = el('button', 'small sofos-btn sofos-btn-danger', 'End Adaptive');
-  endBtn.type = 'button';
-  endBtn.addEventListener('click', () => {
-    confirmDialog({
-      label: `${session.n} ${session.n === 1 ? 'item' : 'items'} completed`,
-      title: 'End adaptive session',
-      text: 'Your current estimate will be scored from the items answered so far. You cannot resume after ending.',
-      action: 'End session',
-      onConfirm: () => finishAdaptiveSession(session, false),
-    });
-  });
-  bar.appendChild(endBtn);
+  const { bar, timerEl } = buildAdaptiveTopBar(session);
   sec.appendChild(bar);
 
   const cardHost = el('div', '');
@@ -782,7 +790,7 @@ export function renderAdaptiveScreen(container) {
   let ctrl = null;
   const submitBtn = el('button', 'primary sofos-btn sofos-btn-primary', 'Submit Answer');
   submitBtn.type = 'button';
-  submitBtn.dataset.tone = 'violet';
+  submitBtn.dataset.tone = 'gold';
 
   // Submit the active adaptive answer and advance to the next Rasch-selected item or results.
   const handleAdaptiveSubmit = async () => {
@@ -816,7 +824,9 @@ export function renderAdaptiveScreen(container) {
     onSubmit: () => { handleAdaptiveSubmit(); },
   });
   submitBtn.addEventListener('click', handleAdaptiveSubmit);
-  sec.appendChild(el('div', 'sofos-action-row')).appendChild(submitBtn);
+  const submitRow = el('div', 'adaptive-submit-row sofos-action-row');
+  submitRow.appendChild(submitBtn);
+  sec.appendChild(submitRow);
   container.appendChild(sec);
   scheduleAssessmentPan(sec);
   activeExamCleanup = startCountdown(

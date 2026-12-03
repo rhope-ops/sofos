@@ -163,9 +163,7 @@ export function buildExamNavigator(exam, onJump) {
 
   const details = document.createElement('details');
   details.className = 'exam-nav-box';
-  const isWide = typeof window !== 'undefined' && window.innerWidth > 640;
-  if (isWide) details.open = true;
-  details.appendChild(el('summary', '', `Questions (${answered}/${total} answered)`));
+  details.appendChild(el('summary', '', `Question Navigator (${answered}/${total} answered)`));
 
   const nav = el('nav', 'exam-nav sofos-exam-nav');
   nav.setAttribute('aria-label', 'Exam question navigator');

@@ -357,15 +357,19 @@ export function buildHistoryTrendWidget(entries) {
   sec.setAttribute('aria-label', 'Score history');
 
   const header = document.createElement('div');
-  header.className = 'history-trend-head';
+  header.className = 'step-head history-trend-head';
+  const num = document.createElement('span');
+  num.className = 'num';
+  num.textContent = 'Recent Runs';
   const heading = document.createElement('h2');
   heading.textContent = 'Score History';
-  header.appendChild(heading);
+  header.append(num, heading);
 
   if (list.length > 0) {
     const avg = Math.round(list.reduce((sum, r) => sum + r.percent, 0) / list.length);
     const meta = document.createElement('span');
     meta.className = 'tag';
+    meta.dataset.tone = 'blue';
     meta.textContent = `${list.length} ${list.length === 1 ? 'run' : 'runs'} · ${avg}% avg`;
     header.appendChild(meta);
   }

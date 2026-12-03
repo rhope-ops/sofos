@@ -19,10 +19,12 @@ import {
 import { buildScholarList, buildScholarGuideDetail } from './scholar-ui.mjs';
 import { navigate, goBack } from './nav.mjs';
 
-// Render domain filter pills and keyword search bar for the Scholar directory.
+// Render domain filter pills and keyword search bar for the Scholar directory inside a unified .panel.
 function buildScholarToolbar(initialState, onChange) {
   const current = { domain: initialState.domain || 'all', query: initialState.query || '' };
-  const bar = el('div', 'sofos-glossary-toolbar');
+  const bar = el('div', 'panel gloss-tools sofos-glossary-toolbar');
+  bar.dataset.tone = 'scholar';
+  const searchField = el('label', 'field', 'Search');
   const input = document.createElement('input');
   input.type = 'search';
   input.className = 'sofos-input';
@@ -33,19 +35,24 @@ function buildScholarToolbar(initialState, onChange) {
     current.query = input.value;
     onChange({ ...current });
   });
-  bar.appendChild(input);
+  searchField.appendChild(input);
+  bar.appendChild(searchField);
 
   const pills = el('div', 'sofos-pill-row');
   const pillBtns = [];
   for (const id of ['all', '1', '2', '3', '4', '5']) {
     const label = id === 'all' ? 'All Domains' : `D${id}`;
-    const btn = el('button', current.domain === id ? 'sofos-pill active' : 'sofos-pill', label);
+    const isOn = current.domain === id;
+    const btn = el('button', isOn ? 'sofos-pill active' : 'sofos-pill', label);
     btn.type = 'button';
     btn.dataset.domain = id;
+    btn.setAttribute('aria-pressed', String(isOn));
     btn.addEventListener('click', () => {
       current.domain = id;
       for (const pb of pillBtns) {
-        pb.classList.toggle('active', pb.dataset.domain === id);
+        const on = pb.dataset.domain === id;
+        pb.classList.toggle('active', on);
+        pb.setAttribute('aria-pressed', String(on));
       }
       onChange({ ...current });
     });
@@ -143,21 +150,29 @@ function mountScholarGuideView(container, guides, guide, returnTo, onBack, onOpe
 function mountScholarDirectoryView(container, guides, filterState, onFilterChange, onOpenGuide) {
   container.innerHTML = '';
   const sec = el('section', 'sofos-screen sofos-scholar-screen');
-  const headRow = el('div', 'sofos-row-between');
-  headRow.appendChild(el('h1', 'sofos-h1', 'Scholar Guides'));
-  sec.appendChild(headRow);
-  sec.appendChild(el('p', 'sofos-lead', 'Go in-depth on core concepts with diagrams and ungraded practice checks.'));
+  const head = el('div', 'page-head');
+  head.append(
+    el('p', 'label', 'SY0-801 Concept Guides'),
+    el('h1', 'sofos-h1', 'Scholar Guides'),
+    el('p', 'lede sofos-lead', 'Go in-depth on core concepts with diagrams and ungraded practice checks.'),
+  );
+  sec.appendChild(head);
 
   const barHost = el('div', '');
+  const statusLine = el('p', 'status count sofos-muted', '');
+  statusLine.setAttribute('role', 'status');
   const listHost = el('div', '');
-  sec.append(barHost, listHost);
+  sec.append(barHost, statusLine, listHost);
   container.appendChild(sec);
 
   // Re-filter and render matching guides with current Read status badges.
   function sync(curFilter) {
     const readIds = new Set(loadScholarReadIds());
+    const shown = filterScholarGuides(guides, curFilter);
+    const readCount = guides.filter((g) => readIds.has(g.id)).length;
+    statusLine.textContent = `${shown.length} of ${guides.length} guides shown · ${readCount} of ${guides.length} read`;
     listHost.innerHTML = '';
-    listHost.appendChild(buildScholarList(filterScholarGuides(guides, curFilter), onOpenGuide, { readIds }));
+    listHost.appendChild(buildScholarList(shown, onOpenGuide, { readIds }));
   }
 
   barHost.appendChild(buildScholarToolbar(filterState, (next) => {
