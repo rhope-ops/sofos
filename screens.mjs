@@ -1023,7 +1023,9 @@ function mountQuizScholarLink(card, item) {
   card.appendChild(slot);
 }
 
-// Initialize or rehydrate the active Study Quiz telemetry collector with priorSeenIds and bankVersion.
+let quizPageHideBound = false;
+
+// Initialize or rehydrate the active Study Quiz telemetry collector with immediate per-answer sends.
 function ensureQuizTelemetry(session, missedOnlyRun) {
   if (missedOnlyRun) {
     activeQuizTelemetry = null;
@@ -1037,10 +1039,25 @@ function ensureQuizTelemetry(session, missedOnlyRun) {
       initialEvents: Array.isArray(session.telemetryEvents) ? session.telemetryEvents : [],
       priorSeenIds: session.priorSeenIds,
       bankVersion: state.manifest?.bankVersion,
+      immediate: true,
       disabled: false,
       isOptedIn: () => getSettings().telemetryOptIn !== false,
     });
     activeQuizTelemetry.sessionId = session.id;
+  }
+  if (!quizPageHideBound && typeof window !== 'undefined') {
+    quizPageHideBound = true;
+    window.addEventListener('pagehide', () => {
+      const pendingIds = (activeQuizTelemetry?.getEvents?.() || []).map((ev) => ev.id);
+      if (!pendingIds.length || !activeQuizTelemetry?.flushPending?.()) return;
+      const cur = state.session;
+      if (cur && cur.id === activeQuizTelemetry.sessionId) {
+        cur.telemetryEvents = [];
+        if (!Array.isArray(cur.priorSeenIds)) cur.priorSeenIds = [];
+        for (const id of pendingIds) if (!cur.priorSeenIds.includes(id)) cur.priorSeenIds.push(id);
+        saveSession(cur);
+      }
+    });
   }
   return activeQuizTelemetry;
 }
@@ -1342,12 +1359,19 @@ function buildQuizCard(session, item, pres, selectedSet, settings, studyMode, ca
   return { card, pbqCtrl };
 }
 
-// Record a single first-try stat + anonymous telemetry event onto the active quiz session.
+// Record a single first-try stat + immediate anonymous telemetry event onto the active quiz session.
 function recordFirstTryQuizOutcome(session, item, res, { recordFirstTry, assisted, elapsedMs }) {
   if (!recordFirstTry) return;
   recordStat(item.id, { scoreBp: res.scoreBp, assisted, mode: 'quiz' });
-  activeQuizTelemetry?.record?.(item, res, { assisted, elapsedMs });
-  if (activeQuizTelemetry) session.telemetryEvents = activeQuizTelemetry.getEvents();
+  const recorded = activeQuizTelemetry?.record?.(item, res, { assisted, elapsedMs });
+  if (activeQuizTelemetry) {
+    const pending = activeQuizTelemetry.getEvents();
+    session.telemetryEvents = pending;
+    if (recorded && !pending.some((ev) => ev.id === item.id)) {
+      if (!Array.isArray(session.priorSeenIds)) session.priorSeenIds = [];
+      if (!session.priorSeenIds.includes(item.id)) session.priorSeenIds.push(item.id);
+    }
+  }
 }
 
 // Finalize a quiz session, flush telemetry (when applicable), save history, and navigate to Results.
@@ -1856,7 +1880,7 @@ export function renderSettingsScreen(container) {
     el(
       'p',
       'muted',
-      'When enabled, Sofos sends anonymous first-try item counters (item ID, mode, score, option or part mask, coarse time bucket, and UTC day) at session end. Zero personal data, cookies, user IDs, or IP logs.',
+      'When enabled, Sofos sends anonymous first-try item counters (item ID, mode, score, option or part mask, coarse time bucket, and UTC day) as you answer in Quiz or Adaptive and at Exam end. Zero personal data, cookies, user IDs, or IP logs.',
     ),
   );
   sec.appendChild(privacyPanel);

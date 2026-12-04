@@ -685,7 +685,59 @@ function summarizeAdaptiveHistory(hist, total) {
   return { scoreBp, percent: Math.round(scoreBp / 100), correct, domainBreakdown };
 }
 
-// Finalize adaptive CAT session, record score history, flush telemetry batch, and show results.
+let activeAdaptiveTelemetry = null;
+let adaptivePageHideBound = false;
+
+// Initialize or rehydrate the active Adaptive CAT telemetry collector with immediate per-answer sends.
+function ensureAdaptiveTelemetry(session) {
+  if (!session || session.paused) {
+    activeAdaptiveTelemetry = null;
+    return null;
+  }
+  if (!Array.isArray(session.priorSeenIds)) session.priorSeenIds = Object.keys(loadStats());
+  if (!activeAdaptiveTelemetry || activeAdaptiveTelemetry.sessionId !== session.id) {
+    activeAdaptiveTelemetry = createTelemetrySession('adaptive', {
+      initialEvents: Array.isArray(session.telemetryEvents) ? session.telemetryEvents : [],
+      priorSeenIds: session.priorSeenIds,
+      bankVersion: state.manifest?.bankVersion,
+      immediate: true,
+      disabled: false,
+      isOptedIn: () => getSettings().telemetryOptIn !== false,
+    });
+    activeAdaptiveTelemetry.sessionId = session.id;
+  }
+  if (!adaptivePageHideBound && typeof window !== 'undefined') {
+    adaptivePageHideBound = true;
+    window.addEventListener('pagehide', () => {
+      const pendingIds = (activeAdaptiveTelemetry?.getEvents?.() || []).map((ev) => ev.id);
+      if (!pendingIds.length || !activeAdaptiveTelemetry?.flushPending?.()) return;
+      const cur = state.adaptive;
+      if (cur && cur.id === activeAdaptiveTelemetry.sessionId) {
+        cur.telemetryEvents = [];
+        if (!Array.isArray(cur.priorSeenIds)) cur.priorSeenIds = [];
+        for (const id of pendingIds) if (!cur.priorSeenIds.includes(id)) cur.priorSeenIds.push(id);
+        saveAdaptive(cur);
+      }
+    });
+  }
+  return activeAdaptiveTelemetry;
+}
+
+// Record local stat and immediately send one first-try Adaptive CAT telemetry event, guarding reload dedup.
+function recordAdaptiveOutcome(session, item, result, elapsedMs) {
+  recordStat(item.id, { scoreBp: result.scoreBp, assisted: false, mode: 'adaptive' });
+  const tel = ensureAdaptiveTelemetry(session);
+  if (!tel) return;
+  const recorded = tel.record(item, result, { assisted: false, elapsedMs });
+  const pending = tel.getEvents();
+  session.telemetryEvents = pending;
+  if (recorded && !pending.some((ev) => ev.id === item.id)) {
+    if (!Array.isArray(session.priorSeenIds)) session.priorSeenIds = [];
+    if (!session.priorSeenIds.includes(item.id)) session.priorSeenIds.push(item.id);
+  }
+}
+
+// Finalize adaptive CAT session, record score history, flush any unsent telemetry, and show results.
 function finishAdaptiveSession(session, timedOut) {
   if (!session || session.finished) return;
   clearActiveTimer();
@@ -700,18 +752,11 @@ function finishAdaptiveSession(session, timedOut) {
     domainBreakdown: agg.domainBreakdown, itemCount: total, scaledScore: summary.scaledScore,
   });
 
-  const settings = getSettings();
-  if (!session.paused && settings.telemetryOptIn && hist.length) {
-    const tel = createTelemetrySession('adaptive', {
-      telemetryOptIn: true,
-      priorSeenIds: Array.isArray(session.priorSeenIds) ? session.priorSeenIds : [],
-      bankVersion: state.manifest?.bankVersion,
-    });
-    for (const h of hist) {
-      if (h.result) tel.record({ id: h.itemId, format: h.format }, h.result, { assisted: false, elapsedMs: h.elapsedMs });
-    }
-    tel.flush();
+  if (!session.paused) {
+    const tel = ensureAdaptiveTelemetry(session);
+    tel?.flush?.();
   }
+  activeAdaptiveTelemetry = null;
   clearAdaptive();
   const finishedSession = { ...session, summary };
   const reviewRun = buildAdaptiveReviewRun(finishedSession, activeAdaptivePool, 'all');
@@ -797,7 +842,7 @@ export function renderAdaptiveScreen(container) {
     const resp = ctrl?.getResponse?.() ?? latestResp;
     const result = scoreItem(item, resp);
     const elapsedMs = Math.max(0, Date.now() - (session.itemStartedAt || Date.now()));
-    recordStat(item.id, { scoreBp: result.scoreBp, assisted: false, mode: 'adaptive' });
+    recordAdaptiveOutcome(session, item, result, elapsedMs);
     recordAdaptiveAnswer(session, item, result.score, { result, elapsedMs, tb: timeBucket(elapsedMs) });
     const latestHistory = session.history[session.history.length - 1];
     if (latestHistory) latestHistory.response = resp;
