@@ -20,7 +20,7 @@ const EXAM_BANDS = new Set(['hi', 'lo', 'mid']);
 const MAX_EVENTS = 90;
 const MAX_BODY_BYTES = 32768;
 const DEFAULT_ORIGIN = 'https://sofos.pages.dev';
-const DEFAULT_BURST_MAX_PER_MIN = 20;
+const DEFAULT_BURST_MAX_PER_MIN = 60;
 const BURST_WINDOW_MS = 60000;
 const DEFAULT_DAILY_WRITE_CAP = 50000;
 const DEFAULT_EXPORT_LIMIT = 5000;
@@ -181,6 +181,14 @@ const BUNDLED_MANIFEST_IDS = new Set([
 
 let burstTimestamps = [];
 
+// Self-healing DDL when daily_write_budget was not yet created on an older D1 database.
+const BUDGET_CREATE_SQL = `
+CREATE TABLE IF NOT EXISTS daily_write_budget (
+  day_utc TEXT PRIMARY KEY,
+  writes INTEGER NOT NULL DEFAULT 0
+)
+`.trim();
+
 const BUDGET_ENSURE_SQL = `
 INSERT OR IGNORE INTO daily_write_budget (day_utc, writes) VALUES (?, 0)
 `.trim();
@@ -309,7 +317,7 @@ function resolveDailyWriteCap(env) {
   return Number.isInteger(raw) && raw > 0 ? raw : DEFAULT_DAILY_WRITE_CAP;
 }
 
-/** Atomically reserve writeCost D1 row writes for dayUtc in daily_write_budget. */
+/** Atomically reserve writeCost D1 row writes for dayUtc in daily_write_budget, auto-creating table if missing. */
 async function reserveDailyBudget(env, dayUtc, writeCost) {
   const cap = resolveDailyWriteCap(env);
   const ensureStmt = env.DB.prepare(BUDGET_ENSURE_SQL).bind(dayUtc);
@@ -318,7 +326,12 @@ async function reserveDailyBudget(env, dayUtc, writeCost) {
   try {
     results = await env.DB.batch([ensureStmt, reserveStmt]);
   } catch {
-    return 'unavailable';
+    try {
+      await env.DB.prepare(BUDGET_CREATE_SQL).run();
+      results = await env.DB.batch([ensureStmt, reserveStmt]);
+    } catch {
+      return 'unavailable';
+    }
   }
   const changes = Number(results && results[1] && results[1].meta && results[1].meta.changes);
   return changes === 1 ? 'ok' : 'exceeded';

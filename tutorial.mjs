@@ -146,7 +146,7 @@ function buildWelcomeDemo(doc) {
 function buildPrivacyDemo(doc, state, onToggleTelemetry) {
   const box = createEl(doc, 'div', { class: 'tut-demo tut-demo-privacy' });
   const copy = createEl(doc, 'p', { class: 'tut-privacy-copy' });
-  copy.innerHTML = 'When enabled, Sofos sends anonymous first-try item counters (item ID, mode, score, option or part mask, coarse time bucket, and UTC day) at session end. <strong>Zero personal data, cookies, user IDs, or IP logs.</strong>';
+  copy.innerHTML = 'When enabled, Sofos sends anonymous first-try item counters (item ID, mode, score, option or part mask, coarse time bucket, and UTC day) as you answer in Quiz or Adaptive and at Exam end. <strong>Zero personal data, cookies, user IDs, or IP logs.</strong>';
   const label = createEl(doc, 'label', { class: 'card row tut-telemetry-toggle', style: 'min-height:44px;' });
   const input = createEl(doc, 'input', { type: 'checkbox', class: 'tut-telemetry-input' });
   input.checked = state.telemetryOptIn;

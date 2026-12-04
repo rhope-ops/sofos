@@ -1,6 +1,6 @@
 /**
  * Sofos anonymous first-try aggregate telemetry client (same-origin POST /v1/batch).
- * Sends Content-Type: text/plain JSON via navigator.sendBeacon at session end only.
+ * Sends Content-Type: text/plain JSON via navigator.sendBeacon (per answer in Quiz/Adaptive, session end in Exam).
  * Enforces first-try deduplication (session and cross-session), reload hydration,
  * bank_version tagging, coarse exam_band classification, Scholar exclusion (R30), and opt-out.
  *
@@ -198,50 +198,74 @@ function toIdSet(rawIds) {
   return new Set();
 }
 
-// Create a session-scoped telemetry collector supporting reload hydration, cross-session dedup, and opt-out.
+// Send a non-empty list of session events when enabled and opted in, returning true if beacon accepted.
+function sendSessionEvents(mode, eventList, opts, flushOpts = {}) {
+  const optedIn = typeof opts.isOptedIn === 'function' ? Boolean(opts.isOptedIn()) : opts.telemetryOptIn !== false;
+  if (!isTelemetryEnabled(opts) || !optedIn || eventList.length === 0) return false;
+  const payload = buildBatchPayload(mode, eventList, {
+    bankVersion: flushOpts.bankVersion ?? opts.bankVersion,
+    examBand: flushOpts.examBand ?? opts.examBand,
+  });
+  return sendTelemetryBatch(payload, {
+    telemetryOptIn: true,
+    endpoint: opts.endpoint || TELEMETRY_ENDPOINT,
+    beaconFn: opts.beaconFn,
+    enabled: opts.enabled,
+    paused: opts.paused,
+  });
+}
+
+// Create a session-scoped telemetry collector supporting immediate Quiz/Adaptive sends, reload hydration, dedup, and opt-out.
 export function createTelemetrySession(mode, opts = {}) {
   if (!VALID_MODE_SET.has(mode)) {
     throw new Error(`Invalid telemetry mode: ${String(mode)}`);
   }
   const disabled = Boolean(opts.disabled);
+  const immediate = Boolean(opts.immediate) && mode !== 'exam';
   const priorSeen = toIdSet(opts.priorSeenIds);
   const seen = new Set();
   const events = disabled ? [] : hydrateInitialEvents(opts.initialEvents, mode, seen);
+  let recordedCount = events.length;
   let flushed = false;
 
-  // Record a first-try item outcome; ignores disabled sessions, cross-session repeats, retries, and Scholar S* items.
+  // Record a first-try item outcome; sends immediately when opts.immediate is enabled (Quiz/Adaptive only).
   function record(item, result, meta = {}) {
     if (disabled || flushed || !item || typeof item.id !== 'string' || !PUBLIC_ITEM_ID.test(item.id)) return false;
     if (mode === 'adaptive' && item.id.startsWith('L')) return false;
-    if (priorSeen.has(item.id) || seen.has(item.id) || events.length >= MAX_BATCH_EVENTS) return false;
+    if (priorSeen.has(item.id) || seen.has(item.id) || recordedCount >= MAX_BATCH_EVENTS) return false;
     seen.add(item.id);
-    events.push(buildSessionEvent(item, result, meta, mode));
+    recordedCount += 1;
+    const ev = buildSessionEvent(item, result, meta, mode);
+    if (immediate) {
+      const optedIn = typeof opts.isOptedIn === 'function' ? Boolean(opts.isOptedIn()) : opts.telemetryOptIn !== false;
+      if (!optedIn) return true;
+      if (sendSessionEvents(mode, [ev], opts)) return true;
+    }
+    events.push(ev);
     return true;
+  }
+
+  // Flush any remaining unsent events (e.g. on pagehide) without closing the session.
+  function flushPending(flushOpts = {}) {
+    if (disabled || flushed || events.length === 0) return false;
+    const ok = sendSessionEvents(mode, events, opts, flushOpts);
+    if (ok) events.length = 0;
+    return ok;
   }
 
   // Flush recorded events once at session completion; no-op when disabled, paused, opted out, or empty.
   function flush(flushOpts = {}) {
     if (disabled || flushed) return false;
     flushed = true;
-    const optedIn = typeof opts.isOptedIn === 'function' ? Boolean(opts.isOptedIn()) : opts.telemetryOptIn !== false;
-    if (!isTelemetryEnabled(opts) || !optedIn || events.length === 0) return false;
-    const payload = buildBatchPayload(mode, events, {
-      bankVersion: flushOpts.bankVersion ?? opts.bankVersion,
-      examBand: flushOpts.examBand ?? opts.examBand,
-    });
-    return sendTelemetryBatch(payload, {
-      telemetryOptIn: true,
-      endpoint: opts.endpoint || TELEMETRY_ENDPOINT,
-      beaconFn: opts.beaconFn,
-      enabled: opts.enabled,
-      paused: opts.paused,
-    });
+    const ok = sendSessionEvents(mode, events, opts, flushOpts);
+    if (ok) events.length = 0;
+    return ok;
   }
 
-  // Return a shallow copy of recorded events for inspection or reload persistence.
+  // Return a shallow copy of unsent buffered events for inspection or reload persistence.
   function getEvents() {
     return events.map((ev) => ({ ...ev }));
   }
 
-  return { record, flush, getEvents };
+  return { record, flush, flushPending, getEvents };
 }
