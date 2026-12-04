@@ -6566,5 +6566,106 @@
     "key_terms": [
       "Salting"
     ]
+  },
+  {
+    "id": "L10148",
+    "bank": "learning",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-012",
+    "point": "T1.1-012.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "After malware alters files on an accounting server, administrators isolate the host, apply a vendor patch, and restore clean data from immutable backups. Which functional control category describes these actions?",
+    "enemies": [
+      "L10149",
+      "L56005"
+    ],
+    "ref_label": "SY0-801 Tier 2 Consensus Security Control Taxonomy (D53) — Functional Control Types — Corrective",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Corrective control",
+        "rationale": "Corrective controls restore systems and operations to a secure state after an incident has occurred, such as patching and restoring from backups."
+      },
+      {
+        "id": "B",
+        "text": "Deterrent control",
+        "rationale": "Deterrent controls discourage potential attackers before an event occurs rather than restoring affected systems afterward."
+      },
+      {
+        "id": "C",
+        "text": "Preventive control",
+        "rationale": "Preventive controls block unauthorized actions before they succeed rather than repairing damage after an intrusion."
+      },
+      {
+        "id": "D",
+        "text": "Detective control",
+        "rationale": "Detective controls identify and alert on events in progress or afterward without restoring the altered system."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Authentication, authorization, accounting"
+    ],
+    "stem_clues": [
+      "isolate the host",
+      "restore clean data from immutable backups"
+    ]
+  },
+  {
+    "id": "L10149",
+    "bank": "learning",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-015",
+    "point": "T1.1-015.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A facility posts signs above every badge reader stating that tailgating is prohibited and requires staff to sign an acceptable-use policy during onboarding. Which functional control category do these measures represent?",
+    "enemies": [
+      "L10148"
+    ],
+    "ref_label": "SY0-801 Tier 2 Consensus Security Control Taxonomy (D53) — Functional Control Types — Directive",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Compensating control",
+        "rationale": "Compensating controls substitute for a primary safeguard that cannot be implemented, rather than stating expected human behavior."
+      },
+      {
+        "id": "B",
+        "text": "Directive control",
+        "rationale": "Directive controls specify required behavior and compliance expectations through policies, procedures, and posted instructions."
+      },
+      {
+        "id": "C",
+        "text": "Detective control",
+        "rationale": "Detective controls record or alert on violations rather than instructing personnel on what rules to follow."
+      },
+      {
+        "id": "D",
+        "text": "Corrective control",
+        "rationale": "Corrective controls repair or restore systems after an incident rather than setting behavioral rules beforehand."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Tailgating"
+    ],
+    "stem_clues": [
+      "tailgating is prohibited",
+      "sign an acceptable-use policy"
+    ]
   }
 ]

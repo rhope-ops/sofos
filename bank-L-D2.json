@@ -15908,5 +15908,54 @@
       "Collaboration tools",
       "Mobile devices"
     ]
+  },
+  {
+    "id": "L20351",
+    "bank": "learning",
+    "domain": "2",
+    "objective": "2.2",
+    "term_id": "T2.2-004",
+    "point": "T2.2-004.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "An external group defaces an energy utility homepage with protest slogans and publishes internal executive emails to pressure lawmakers over a pipeline vote. Which threat actor type best matches this activity?",
+    "enemies": [],
+    "ref_label": "SY0-801 Tier 2 Consensus Threat Actor Taxonomy (D53) — Threat Actor Motivations — Hacktivist",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Shadow IT team",
+        "rationale": "Shadow IT refers to internal staff adopting unapproved technology for convenience, not external groups conducting protest defacements."
+      },
+      {
+        "id": "B",
+        "text": "Organized crime syndicate",
+        "rationale": "Organized crime groups primarily target direct financial gain such as extortion or fraud rather than public political advocacy."
+      },
+      {
+        "id": "C",
+        "text": "Hacktivist",
+        "rationale": "Hacktivists conduct website defacements, data leaks, or disruptions to promote political, ideological, or social causes."
+      },
+      {
+        "id": "D",
+        "text": "Nation-state espionage unit",
+        "rationale": "Nation-state espionage units typically prioritize covert intelligence collection over loud public protest defacements."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Internal/external",
+      "Competitor"
+    ],
+    "stem_clues": [
+      "protest slogans",
+      "pressure lawmakers over a pipeline vote"
+    ]
   }
 ]

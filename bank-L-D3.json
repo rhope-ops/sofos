@@ -9698,5 +9698,55 @@
       "NIST SP 800-34",
       "normally be shorter than the MTD"
     ]
+  },
+  {
+    "id": "L30214",
+    "bank": "learning",
+    "domain": "3",
+    "objective": "3.3",
+    "term_id": "T3.3-037-M02",
+    "point": "T3.3-037-M02.def",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "A cloud data provider wants an internationally recognized certification proving that its data-protection program meets formal requirements for an information security management system. Which standard provides this certifiable specification?",
+    "enemies": [
+      "L55042"
+    ],
+    "ref_label": "ISO/IEC 27001 Information security management systems — Overview (D53) — Scope Overview",
+    "answers": [
+      {
+        "id": "A",
+        "text": "NIST SP 800-88",
+        "rationale": "NIST SP 800-88 covers media sanitization techniques rather than certifiable enterprise information security management systems."
+      },
+      {
+        "id": "B",
+        "text": "PCI DSS",
+        "rationale": "PCI DSS applies specifically to payment card data environments rather than general-purpose ISMS certification."
+      },
+      {
+        "id": "C",
+        "text": "CIS Controls",
+        "rationale": "CIS Controls provide prioritized technical safeguards rather than an international certifiable ISMS specification."
+      },
+      {
+        "id": "D",
+        "text": "ISO/IEC 27001",
+        "rationale": "ISO/IEC 27001 is the international standard specifying certifiable requirements for establishing, implementing, maintaining, and improving an ISMS."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Information security"
+    ],
+    "stem_clues": [
+      "internationally recognized certification",
+      "information security management system"
+    ]
   }
 ]
