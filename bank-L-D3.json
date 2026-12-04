@@ -656,6 +656,183 @@
     ]
   },
   {
+    "id": "L30013",
+    "bank": "learning",
+    "domain": "3",
+    "objective": "3.1",
+    "term_id": "T3.1-010",
+    "point": "T3.1-010.app",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "An engineer audits the switch topology of a chemical plant against NIST SP 800-82 Revision 3 guidance for safety-system devices. Based on the diagram, which switch needs a hardware change?",
+    "enemies": [
+      "T30005"
+    ],
+    "exhibit": {
+      "kind": "topology",
+      "alt": "Topology diagram showing four switches: Switch SW-01 serves Office Hosts (VLAN 10) and Eng Laptops (VLAN 20); Switch SW-02 serves only Safety Controllers (VLAN 30); Switch SW-03 serves Safety Backup PLC (VLAN 32) and Safety HMI (VLAN 33); Switch SW-04 serves Office Printers (VLAN 15) and Safety Interlocks (VLAN 31).",
+      "scene": {
+        "title": "Facility Switch Allocation",
+        "viewBox": "0 0 480 240",
+        "nodes": [
+          {
+            "id": "sw1",
+            "label": "Switch SW-01",
+            "type": "switch",
+            "x": 60,
+            "y": 120
+          },
+          {
+            "id": "sw2",
+            "label": "Switch SW-02",
+            "type": "switch",
+            "x": 180,
+            "y": 120
+          },
+          {
+            "id": "sw3",
+            "label": "Switch SW-04",
+            "type": "switch",
+            "x": 420,
+            "y": 120
+          },
+          {
+            "id": "sw4",
+            "label": "Switch SW-03",
+            "type": "switch",
+            "x": 300,
+            "y": 120
+          },
+          {
+            "id": "off",
+            "label": "Office Hosts",
+            "type": "client",
+            "x": 60,
+            "y": 40
+          },
+          {
+            "id": "eng",
+            "label": "Eng Laptops",
+            "type": "endpoint",
+            "x": 60,
+            "y": 200
+          },
+          {
+            "id": "saf",
+            "label": "Safety Controllers",
+            "type": "appliance",
+            "x": 180,
+            "y": 200
+          },
+          {
+            "id": "prt",
+            "label": "Office Printers",
+            "type": "client",
+            "x": 420,
+            "y": 40
+          },
+          {
+            "id": "sis",
+            "label": "Safety Interlocks",
+            "type": "appliance",
+            "x": 420,
+            "y": 200
+          },
+          {
+            "id": "bak",
+            "label": "Safety Backup PLC",
+            "type": "appliance",
+            "x": 300,
+            "y": 40
+          },
+          {
+            "id": "shmi",
+            "label": "Safety HMI",
+            "type": "appliance",
+            "x": 300,
+            "y": 200
+          }
+        ],
+        "edges": [
+          {
+            "from": "sw1",
+            "to": "off",
+            "label": "VLAN 10",
+            "style": "solid"
+          },
+          {
+            "from": "sw1",
+            "to": "eng",
+            "label": "VLAN 20",
+            "style": "solid"
+          },
+          {
+            "from": "sw2",
+            "to": "saf",
+            "label": "VLAN 30",
+            "style": "solid"
+          },
+          {
+            "from": "sw3",
+            "to": "prt",
+            "label": "VLAN 15",
+            "style": "solid"
+          },
+          {
+            "from": "sw3",
+            "to": "sis",
+            "label": "VLAN 31",
+            "style": "solid"
+          },
+          {
+            "from": "sw4",
+            "to": "bak",
+            "label": "VLAN 32",
+            "style": "solid"
+          },
+          {
+            "from": "sw4",
+            "to": "shmi",
+            "label": "VLAN 33",
+            "style": "solid"
+          }
+        ]
+      }
+    },
+    "ref_label": "NIST SP 800-82 Rev. 3 Guide to Operational Technology (OT) Security — Appendix E.1 Network Segmentation and Isolation",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Switch SW-01",
+        "rationale": "This switch mixes two VLANs, but both carry office and engineering devices, so no safety device needs to move."
+      },
+      {
+        "id": "B",
+        "text": "Switch SW-02",
+        "rationale": "This switch already carries only safety controllers, so it is the separate hardware the guidance asks for."
+      },
+      {
+        "id": "C",
+        "text": "Switch SW-03",
+        "rationale": "This switch carries two VLANs, but both hold safety devices, so the safety system already has its own hardware."
+      },
+      {
+        "id": "D",
+        "text": "Switch SW-04",
+        "rationale": "Safety interlocks share this switch with office printers and are split only by VLANs; NIST SP 800-82 Revision 3 says to consider physically separate switches for high-criticality safety devices."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Physical segmentation"
+    ]
+  },
+  {
     "id": "L30014",
     "bank": "learning",
     "domain": "3",
@@ -1231,7 +1408,8 @@
     "setting": "neutral",
     "stem": "A network architect plans IDPS monitoring for four segments. Match each segment's need to the NIST SP 800-94 sensor type or traffic feed that fits it.",
     "enemies": [
-      "L30025"
+      "L30025",
+      "T30075"
     ],
     "ref_label": "NIST SP 800-94 Guide to Intrusion Detection and Prevention Systems (IDPS) — Section 4.2.2 Sensor Locations",
     "left": [
@@ -2243,7 +2421,8 @@
     "setting": "neutral",
     "stem": "Which term designates a special-purpose computer on a perimeter segment specifically built and hardened to withstand direct attacks?",
     "enemies": [
-      "L30205"
+      "L30205",
+      "T30076"
     ],
     "ref_label": "NIST CSRC Glossary: bastion host (source CNSSI 4009-2022) — Glossary entry",
     "answers": [
@@ -2771,7 +2950,9 @@
     "level": 3,
     "setting": "neutral",
     "stem": "A database analyst moves to the network operations group and keeps corporate employment while needing updated system privileges. Under NIST SP 800-53 AC-2, which account management action satisfies this change?",
-    "enemies": [],
+    "enemies": [
+      "T30074"
+    ],
     "ref_label": "NIST SP 800-53 Rev. 5 — AC-2 Account Management",
     "answers": [
       {
@@ -6361,6 +6542,57 @@
     ],
     "stem_clues": [
       "partially equipped alternate office space"
+    ]
+  },
+  {
+    "id": "L30130",
+    "bank": "learning",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-003",
+    "point": "T3.4-003.dis",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A regional clinic is comparing two alternate facilities for its patient scheduling servers: at the first, the servers could run only after several weeks, and at the second, within days. Finance flags that the second carries a substantially higher recurring annual budget. Which cost factor explains that difference?",
+    "enemies": [
+      "L30129",
+      "T30047"
+    ],
+    "ref_label": "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems — Section 3.4.3 Alternate Sites",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Purchased hardware must be maintained at the site",
+        "rationale": "NIST describes a warm site as more expensive than a cold site because equipment is purchased and maintained at the warm site."
+      },
+      {
+        "id": "B",
+        "text": "Floor space must be leased for the full year",
+        "rationale": "The slower first facility also needs leased floor space, so the lease does not explain the higher cost."
+      },
+      {
+        "id": "C",
+        "text": "A guard service must patrol the building nightly",
+        "rationale": "The slower first facility also needs its building protected, so a guard service does not explain the higher cost."
+      },
+      {
+        "id": "D",
+        "text": "Property tax and insurance must be paid on the building",
+        "rationale": "The slower first facility is also a building that carries property tax and insurance, so these do not explain the higher cost."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Servers"
+    ],
+    "stem_clues": [
+      "only after several weeks",
+      "substantially higher recurring annual budget"
     ]
   },
   {

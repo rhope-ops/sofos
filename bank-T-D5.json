@@ -678,6 +678,198 @@
     ]
   },
   {
+    "id": "T51019",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.1",
+    "term_id": "T5.1-010",
+    "point": "T5.1-010.def",
+    "format": "single",
+    "level": 2,
+    "setting": "rush",
+    "stem": "MSgt Rush audits a document that the forensics team lead drafted from NIST forensic guides, and every examiner must use it on every case. For each collected item, it tells the examiner to run sha256sum, then enter the digest and UTC time on the custody form, then sign the form at each handoff. Which type of document is it?",
+    "enemies": [
+      "L51043"
+    ],
+    "ref_label": "NIST SP 800-12 Rev. 1, An Introduction to Information Security (June 2017) — Section 5.1, Standards, Guidelines, and Procedures",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Evidence standard",
+        "rationale": "A standard sets a uniform requirement, but this document gives the exact commands and form entries for each collected item."
+      },
+      {
+        "id": "B",
+        "text": "Forensic guideline",
+        "rationale": "A guideline gives advice that staff may adapt, but every examiner must take these actions on every case."
+      },
+      {
+        "id": "C",
+        "text": "Acquisition plan",
+        "rationale": "NIST SP 800-86 says this plan prioritizes the sources and sets the order in which data should be acquired, but this document sets the actions on each collected item, not which source to acquire first."
+      },
+      {
+        "id": "D",
+        "text": "Written procedure",
+        "rationale": "NIST SP 800-12r1 says procedures are yet more detailed steps to be followed to accomplish security-related tasks. The exact hash, record and sign actions that every examiner must take on each collected item fit that description."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "stem_clues": [
+      "every examiner must use it on every case",
+      "tells the examiner to run sha256sum"
+    ]
+  },
+  {
+    "id": "T51021",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.1",
+    "term_id": "T5.1-006-M01",
+    "point": "T5.1-006-M01.dis",
+    "format": "single",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "An IAM compliance specialist reviews four enterprise verifier settings for a portal where a password is the only thing a user enters to sign in. Based on the dashboard, which policy meets the NIST digital-identity floor for those passwords?",
+    "enemies": [
+      "L51008",
+      "T51001"
+    ],
+    "exhibit": {
+      "kind": "dashboard",
+      "alt": "Single-factor password verifier policy dashboard: Alder policy enforces 12-character minimum, lockout after 10 tries, breached-password check enabled; Birch policy enforces 14-character minimum, lockout after 5 tries, breached-password check enabled; Cedar policy enforces 15-character minimum, lockout after 10 tries, breached-password check enabled; Larch policy enforces 8-character minimum, lockout after 5 tries, breached-password check enabled.",
+      "scene": {
+        "title": "Single-Factor Password Verifier Policy Audit",
+        "panels": [
+          {
+            "title": "Alder policy",
+            "metrics": [
+              {
+                "label": "Auth Context",
+                "value": "Single-factor password"
+              },
+              {
+                "label": "Min Length",
+                "value": "12 characters"
+              },
+              {
+                "label": "Failed Sign-in Rule",
+                "value": "Lockout after 10 tries"
+              },
+              {
+                "label": "Breach List Check",
+                "value": "Enabled"
+              }
+            ]
+          },
+          {
+            "title": "Birch policy",
+            "metrics": [
+              {
+                "label": "Auth Context",
+                "value": "Single-factor password"
+              },
+              {
+                "label": "Min Length",
+                "value": "14 characters"
+              },
+              {
+                "label": "Failed Sign-in Rule",
+                "value": "Lockout after 5 tries"
+              },
+              {
+                "label": "Breach List Check",
+                "value": "Enabled"
+              }
+            ]
+          },
+          {
+            "title": "Cedar policy",
+            "metrics": [
+              {
+                "label": "Auth Context",
+                "value": "Single-factor password"
+              },
+              {
+                "label": "Min Length",
+                "value": "15 characters"
+              },
+              {
+                "label": "Failed Sign-in Rule",
+                "value": "Lockout after 10 tries"
+              },
+              {
+                "label": "Breach List Check",
+                "value": "Enabled"
+              }
+            ]
+          },
+          {
+            "title": "Larch policy",
+            "metrics": [
+              {
+                "label": "Auth Context",
+                "value": "Single-factor password"
+              },
+              {
+                "label": "Min Length",
+                "value": "8 characters"
+              },
+              {
+                "label": "Failed Sign-in Rule",
+                "value": "Lockout after 5 tries"
+              },
+              {
+                "label": "Breach List Check",
+                "value": "Enabled"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers, requirement 1",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Alder policy",
+        "rationale": "The Alder policy allows 12-character single-factor passwords, which is below the 15-character minimum that NIST SP 800-63B-4 sets for them."
+      },
+      {
+        "id": "B",
+        "text": "Birch policy",
+        "rationale": "The Birch policy allows 14-character single-factor passwords, which is one character below the 15-character minimum that NIST SP 800-63B-4 sets for them."
+      },
+      {
+        "id": "C",
+        "text": "Cedar policy",
+        "rationale": "The Cedar policy enforces a 15-character minimum, which meets the NIST SP 800-63B-4 rule that passwords used as a single-factor authentication mechanism be a minimum of 15 characters in length."
+      },
+      {
+        "id": "D",
+        "text": "Larch policy",
+        "rationale": "NIST SP 800-63B-4 allows an eight-character minimum only for passwords used as part of multi-factor authentication, and these passwords are the only factor."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Compliance",
+      "User"
+    ],
+    "stem_clues": [
+      "password is the only thing a user enters",
+      "NIST digital-identity floor"
+    ]
+  },
+  {
     "id": "T52001",
     "bank": "test",
     "domain": "5",
@@ -2732,6 +2924,56 @@
     "logit": null,
     "key_terms": [
       "Network"
+    ]
+  },
+  {
+    "id": "T54011",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.4",
+    "term_id": "T5.4-004",
+    "point": "T5.4-004.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A customer contract requires each portal host to keep a certificate valid for at least 30 more days, and before the quarter a compliance officer sets which two hosts and which check the review covers. A check finds one certificate that expires in 10 days, operations renews it, both hosts pass every later check, and the officer reviews the results and decides that the contract clause was met. Which term describes the letter that the officer then signs and sends to the customer for the quarter?",
+    "enemies": [
+      "L54004"
+    ],
+    "ref_label": "NIST Computer Security Resource Center Glossary, term \"attestation\" — Glossary entry",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Control assessment plan",
+        "rationale": "NIST SP 800-53r5 CA-2 b says a control assessment plan describes the scope of the assessment, which the officer set before the quarter, not after the checks."
+      },
+      {
+        "id": "B",
+        "text": "Formal attestation",
+        "rationale": "The NIST CSRC Glossary defines attestation as the issue of a statement, based on a decision, that fulfillment of specified requirements has been demonstrated. The officer signs the letter after both hosts passed every check and after a decision that the contract clause was met, so the letter is that statement."
+      },
+      {
+        "id": "C",
+        "text": "Formal risk acceptance",
+        "rationale": "A risk acceptance records a decision to live with an unmet requirement, but the expiring certificate was renewed and both hosts passed."
+      },
+      {
+        "id": "D",
+        "text": "Remediation plan",
+        "rationale": "A remediation plan sets the actions that fix a failed control, such as the renewal itself, not a signed account of the results to the customer."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Compliance"
+    ],
+    "stem_clues": [
+      "decides that the contract clause was met",
+      "signs and sends to the customer"
     ]
   },
   {

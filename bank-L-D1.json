@@ -4630,6 +4630,56 @@
     ]
   },
   {
+    "id": "L10103",
+    "bank": "learning",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-023-M07",
+    "point": "T1.3-023-M07.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A vendor must let each device verify, with the vendor's public key, that a firmware image came from the vendor and was not changed. Which algorithm, specified in NIST FIPS 186-5, fits this task?",
+    "enemies": [],
+    "ref_label": "NIST FIPS 186-5 — Section 6 The Elliptic Curve Digital Signature Algorithm (ECDSA)",
+    "answers": [
+      {
+        "id": "A",
+        "text": "ECDH",
+        "rationale": "ECDH lets two parties agree on a shared secret key; it does not let a device check who produced a firmware image."
+      },
+      {
+        "id": "B",
+        "text": "AES",
+        "rationale": "AES encrypts data with a shared secret key, so it cannot let a device verify with the vendor's public key that the vendor produced the image."
+      },
+      {
+        "id": "C",
+        "text": "SHA-256",
+        "rationale": "SHA-256 makes a digest that shows a change but uses no key, so it cannot show that the vendor produced the image."
+      },
+      {
+        "id": "D",
+        "text": "ECDSA",
+        "rationale": "FIPS 186-5 specifies methods for digital signature generation and verification using ECDSA, so a device verifies the vendor's signature on the image with the vendor's public key."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Public key",
+      "Public",
+      "Device"
+    ],
+    "stem_clues": [
+      "verify, with the vendor's public key",
+      "NIST FIPS 186-5"
+    ]
+  },
+  {
     "id": "L10104",
     "bank": "learning",
     "domain": "1",

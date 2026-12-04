@@ -6634,6 +6634,56 @@
     ]
   },
   {
+    "id": "L04160",
+    "bank": "learning",
+    "domain": "4",
+    "objective": "4.6",
+    "term_id": "T4.6-023",
+    "point": "T4.6-023.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A developer's commit reaches the production servers about twenty minutes later, but a commit that breaks a unit test stops before that point. Which mechanism moves the commit along?",
+    "enemies": [
+      "T40109"
+    ],
+    "ref_label": "NIST SP 800-204C, Implementation of DevSecOps for a Microservices-based Application with Service Mesh — Executive Summary",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Change advisory board review process",
+        "rationale": "A change advisory board conducts governance reviews of proposed changes rather than carrying each commit through build and release stages."
+      },
+      {
+        "id": "B",
+        "text": "Continuous integration/delivery pipeline",
+        "rationale": "NIST SP 800-204C defines CI/CD (continuous integration and continuous delivery) pipelines as workflows moving source code through building, testing, security scanning, packaging, and deployment."
+      },
+      {
+        "id": "C",
+        "text": "Configuration baseline compliance audit",
+        "rationale": "A configuration audit verifies host settings against approved standards rather than carrying each commit through build and release stages."
+      },
+      {
+        "id": "D",
+        "text": "Incident containment and eradication playbook",
+        "rationale": "A containment and eradication playbook guides responders during an active security event rather than carrying a commit to production."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Servers"
+    ],
+    "stem_clues": [
+      "reaches the production servers",
+      "breaks a unit test stops"
+    ]
+  },
+  {
     "id": "L04163",
     "bank": "learning",
     "domain": "4",
@@ -7027,6 +7077,54 @@
     "stem_clues": [
       "active phishing campaign",
       "SP 800-53 SI-5"
+    ]
+  },
+  {
+    "id": "L04172",
+    "bank": "learning",
+    "domain": "4",
+    "objective": "4.7",
+    "term_id": "T4.7-009",
+    "point": "T4.7-009.def",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "Each morning, a vulnerability analyst reads new messages from a national cyber agency and from software makers, each naming a newly found flaw and the date by which affected systems must be fixed. Which NIST SP 800-53 capability does the analyst's team depend on?",
+    "enemies": [],
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations (September 2020, updated December 2020) — Control SI-5, Security Alerts, Advisories, and Directives",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Issuing staff conduct, leave, and discipline directives",
+        "rationale": "Internal conduct, leave, and discipline directives address employee policy, not outside messages about newly found flaws."
+      },
+      {
+        "id": "B",
+        "text": "Receiving system security alerts and advisories",
+        "rationale": "NIST SP 800-53 control SI-5 calls for receiving system security alerts, advisories, and directives."
+      },
+      {
+        "id": "C",
+        "text": "Running local forensic volatile memory captures",
+        "rationale": "Memory capture collects host artifacts, not outside messages about newly found flaws."
+      },
+      {
+        "id": "D",
+        "text": "Enforcing physical security visitor escort logs",
+        "rationale": "Visitor logs control facility entry, not outside messages about newly found flaws."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "NIST SP 800-53"
+    ],
+    "stem_clues": [
+      "newly found flaw",
+      "date by which affected systems must be fixed"
     ]
   },
   {
@@ -8675,7 +8773,7 @@
     "stem": "MSgt Rush suspects that an infected workstation talks to an outside server every night, at the same hours when the core router's CPU spikes and its uplink port has twice gone down. Full packet capture is off on the core routers. Which router-supplied telemetry best confirms the suspicion?",
     "enemies": [
       "L04223",
-      "T40067"
+      "T40155"
     ],
     "ref_label": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (April 2025) — Section 3, Table 3, DE.CM-01",
     "answers": [
@@ -11547,7 +11645,7 @@
     "stem": "A security engineering lead designs a Microsoft Sentinel playbook for high-confidence endpoint compromise alerts that fire at night. In past incidents, attackers reused the stolen sign-in from other hosts and also spread from the infected endpoint within minutes. Which automated playbook design best limits the damage?",
     "enemies": [
       "L04284",
-      "T40044"
+      "T40154"
     ],
     "ref_label": "Microsoft Learn, Automate threat response with playbooks in Microsoft Sentinel — Overview",
     "answers": [

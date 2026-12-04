@@ -1319,7 +1319,9 @@
     "level": 3,
     "setting": "neutral",
     "stem": "A research lab audits four log entries from its clean-room wing against NIST SP 800-53 PE-3(d). Match each entry to its audit determination; one determination is left over.",
-    "enemies": [],
+    "enemies": [
+      "L20350"
+    ],
     "ref_label": "SP 800-53 Rev. 5 — PE-3 Physical Access Control, control item d",
     "left": [
       {
@@ -2041,6 +2043,56 @@
     "logit": null,
     "key_terms": [
       "WPA3"
+    ]
+  },
+  {
+    "id": "T20042",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.4",
+    "term_id": "T2.4-018-M04",
+    "point": "T2.4-018-M04.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A technician presses a button on a new access point, then presses a matching button on a printer, and the printer joins the network without anyone typing its passphrase. What goal led to the creation of the standard behind this feature?",
+    "enemies": [
+      "L20187"
+    ],
+    "ref_label": "Wi-Fi Alliance: Access — Wi-Fi Protected Setup",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Easing setup of security-protected Wi-Fi in homes and tiny offices",
+        "rationale": "Wi-Fi Protected Setup was designed to ease the setup of security-protected Wi-Fi networks in home and small office environments."
+      },
+      {
+        "id": "B",
+        "text": "Replacing enterprise authentication servers in large global data centers",
+        "rationale": "Enterprise RADIUS infrastructure serves large-scale authentication rather than joining a printer to a network with a button press."
+      },
+      {
+        "id": "C",
+        "text": "Inspecting encrypted transport payloads for malware signatures",
+        "rationale": "Deep packet inspection for malware is unrelated to joining a wireless device to a network."
+      },
+      {
+        "id": "D",
+        "text": "Bonding cellular and fiber uplinks into one wide-area backbone",
+        "rationale": "Link aggregation across WAN circuits is outside the scope of joining a wireless device to a network."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Network"
+    ],
+    "stem_clues": [
+      "presses a matching button",
+      "without anyone typing its passphrase"
     ]
   },
   {
@@ -5417,6 +5469,58 @@
     "logit": null,
     "stem_clues": [
       "scheduled maintenance"
+    ]
+  },
+  {
+    "id": "T20115",
+    "bank": "test",
+    "domain": "2",
+    "objective": "2.5",
+    "term_id": "T2.5-002",
+    "point": "T2.5-002.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A user opens an email attachment named invoice_Q4.pdf, and analysts find that it is a standalone executable file. Over the next two weeks, host and firewall logs show that its only network traffic is one beacon each night to an outside server. Which form of malware is this file?",
+    "enemies": [
+      "L20202"
+    ],
+    "ref_label": "NIST SP 800-83 Rev. 1 — Section 2.1 Forms of Malware",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Network worm",
+        "rationale": "NIST SP 800-83r1 says a worm is self-replicating and usually runs without user action, but the only network traffic of this file is one nightly beacon to an outside server."
+      },
+      {
+        "id": "B",
+        "text": "File infector virus",
+        "rationale": "A file infector virus inserts its code into other files or programs, but this attachment is a standalone executable file."
+      },
+      {
+        "id": "C",
+        "text": "Trojan program",
+        "rationale": "NIST SP 800-83r1 defines a Trojan horse as a self-contained, nonreplicating program that appears benign but has a hidden malicious purpose. A standalone executable posed as an invoice, whose only traffic is a nightly beacon to an outside server, fits each part of that definition."
+      },
+      {
+        "id": "D",
+        "text": "Logic bomb",
+        "rationale": "A logic bomb is code planted in legitimate software that acts when a set condition occurs, not a standalone file sent as a disguised attachment."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Network",
+      "Email",
+      "User"
+    ],
+    "stem_clues": [
+      "named invoice_Q4.pdf",
+      "standalone executable file"
     ]
   },
   {
