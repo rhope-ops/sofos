@@ -2611,7 +2611,7 @@
       },
       {
         "id": "D",
-        "text": "Non-repudiation of origin",
+        "text": "Non-repudiation of the transaction author",
         "rationale": "A third party can verify the smart card signature as made by the holder of the card's private key, and a known password does not give the clerks that card."
       }
     ],
@@ -2929,7 +2929,7 @@
     "term_id": "T1.3-012-M03",
     "point": "T1.3-012-M03.def",
     "format": "single",
-    "level": 1,
+    "level": 3,
     "setting": "neutral",
     "stem": "A vulnerability scanner reports that a customer-facing load balancer still accepts TLS 1.0 handshakes alongside TLS 1.2 and TLS 1.3 to accommodate one legacy partner script. What action does IETF RFC 8996 require for that listener?",
     "enemies": [
@@ -2954,7 +2954,7 @@
       },
       {
         "id": "D",
-        "text": "Disable TLS 1.0 completely",
+        "text": "Prohibit TLS 1.0 negotiation entirely",
         "rationale": "RFC 8996 formally deprecates TLS 1.0 and states it MUST NOT be used; removing it from the load balancer eliminates legacy cipher and downgrade risk."
       }
     ],
