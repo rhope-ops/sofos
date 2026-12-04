@@ -1375,9 +1375,9 @@
     "term_id": "T1.2-006",
     "point": "T1.2-006.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "During a scheduled weekend window, engineers deploy a complex routing policy update across core branch routers. Shortly after cutover, several regional VPN tunnels drop and operations decides to abort the release and restore the prior routing state immediately. Which configuration management practice directly enables returning the routers to their pre-change state?",
+    "stem": "During a planned weekend outage, engineers push a complex routing policy update to the core branch routers. Soon after cutover, several regional VPN tunnels drop, so operations aborts the release and needs the tunnels up within 15 minutes. Which operational practice best supports this response?",
     "enemies": [
       "L10031",
       "T10010"
@@ -1386,23 +1386,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Capturing real-time syslog telemetry from core routers",
-        "rationale": "Centralized telemetry helps diagnose tunnel drops yet supplies no saved device configuration to restore."
+        "text": "Keeping detailed change notes so engineers can re-key the earlier policy",
+        "rationale": "Re-keying a complex routing policy by hand from notes is slow and error-prone, so it cannot meet a 15-minute recovery need."
       },
       {
         "id": "B",
-        "text": "Retaining previous versions of baseline configurations for known-good recovery",
-        "rationale": "Retaining earlier baseline versions enables rapid rollback to a known working state after a failed update without rebuilding routing rules."
+        "text": "Retaining previous versions of baseline configurations",
+        "rationale": "Retained earlier baseline versions let engineers roll the routers back quickly instead of rebuilding the routing tables by hand."
       },
       {
         "id": "C",
-        "text": "Documenting an impact analysis prior to the maintenance window",
-        "rationale": "Impact analysis estimates potential disruption beforehand yet provides no prior configuration file for recovery."
+        "text": "Running a post-change configuration audit against the new policy",
+        "rationale": "An audit checks the routers against the new policy but puts no earlier configuration back on them."
       },
       {
         "id": "D",
-        "text": "Requiring peer authorization before applying policy updates",
-        "rationale": "Formal change authorization strengthens governance oversight yet does not preserve earlier device states for recovery."
+        "text": "Raising an emergency change to fix the new policy in place",
+        "rationale": "Fixing the new policy forward goes against the decision to abort the release and gives no fast way back to the working state."
       }
     ],
     "key": [
@@ -1411,11 +1411,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "VPN"
+      "VPN",
+      "Operational"
     ],
     "stem_clues": [
-      "complex routing policy",
-      "prior routing state"
+      "tunnels up within 15 minutes"
     ]
   },
   {
@@ -1619,9 +1619,9 @@
     "term_id": "T1.2-010",
     "point": "T1.2-010.dis",
     "format": "match",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "An endpoint engineering team is standardizing software execution and change controls across corporate laptops, retail kiosks, and production servers. Match each operational requirement to the NIST SP 800-53 configuration management control it implements.",
+    "stem": "An endpoint engineering team is standardizing software execution and modification practices across corporate laptops, retail kiosks, and production servers. Match each operational requirement to the NIST SP 800-53 configuration management control it implements.",
     "enemies": [
       "L10035",
       "T10012"
@@ -1630,23 +1630,23 @@
     "left": [
       {
         "id": "1",
-        "text": "Block three prohibited peer-to-peer clients while letting all other binaries run"
+        "text": "On corporate laptops, stop three prohibited peer-to-peer clients but let staff run any other program"
       },
       {
         "id": "2",
-        "text": "Permit only signed point-of-sale binaries on kiosks and block every unlisted program"
+        "text": "On kiosks, run the signed point-of-sale program and stop every program that is not on the approved list"
       },
       {
         "id": "3",
-        "text": "Require formal board review and sign-off before deploying kernel updates"
+        "text": "Deploy kernel updates only after a group of operations, security and engineering leads votes to approve them"
       },
       {
         "id": "4",
-        "text": "Restrict production firewall rule edits so they occur only during Saturday 02:00-04:00 UTC"
+        "text": "Accept production firewall rule edits only on Saturdays from 02:00 to 04:00 UTC"
       },
       {
         "id": "5",
-        "text": "Assess security and privacy side effects of an application patch before installation"
+        "text": "Test a proposed authentication library update in a lab to see whether it breaks current encryption or data-retention controls"
       }
     ],
     "right": [
@@ -1680,11 +1680,11 @@
       "5": "E"
     },
     "rationales": {
-      "1": "Permitting general execution while explicitly blocking named prohibited programs implements NIST SP 800-53 CM-7(4) allow-all, deny-by-exception. This approach stops known unwanted software while leaving unlisted tools runnable.",
-      "2": "Blocking every unlisted executable and permitting only signed kiosk binaries enforces NIST SP 800-53 CM-7(5) deny-all, permit-by-exception. Allow-listing provides strong execution control on fixed-purpose systems.",
-      "3": "Requiring formal board review and approval prior to deployment implements NIST SP 800-53 CM-3 configuration change control. Board oversight ensures proposed changes are vetted for operational and security risk.",
-      "4": "Limiting production modifications to a scheduled Saturday maintenance window enforces NIST SP 800-53 CM-5 change window restrictions. Restricting when changes can occur reduces uncoordinated drift and simplifies anomaly detection.",
-      "5": "Evaluating potential security and privacy consequences prior to patching satisfies NIST SP 800-53 CM-4 impact analyses. Conducting impact analysis beforehand reveals unintended control regressions before rollout."
+      "1": "Letting all programs run while blocking named prohibited programs is the allow-all, deny-by-exception policy of NIST SP 800-53 CM-7(4). Programs not on the block list stay runnable.",
+      "2": "Running only listed programs and blocking all others is the deny-all, permit-by-exception policy of NIST SP 800-53 CM-7(5). This gives strong execution control on fixed-purpose systems.",
+      "3": "A cross-team group that reviews and approves proposed changes before deployment is a configuration control board under NIST SP 800-53 CM-3. It vets changes for operational and security risk.",
+      "4": "Accepting changes only during set hours is a change window under NIST SP 800-53 CM-5, where changes occur only during specified times. It limits uncoordinated changes.",
+      "5": "Analyzing a proposed change for potential security and privacy impacts before it is implemented is the impact analysis of NIST SP 800-53 CM-4. It finds control regressions before rollout."
     },
     "hardness": null,
     "logit": null,
@@ -1764,7 +1764,7 @@
     "stem": "A regional medical clinic operates an on-premises database server inside a compact single-rack wiring closet that handles active clinical transactions. Brief utility power drops have previously forced abrupt reboots before cached writes could flush to disk. Leadership wants a rack-level contingency control that provides immediate temporary power for roughly half an hour to complete clean database shutdowns. Which control best meets these constraints?",
     "enemies": [
       "L10038",
-      "T10044"
+      "T10085"
     ],
     "ref_label": "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems — Section 5.1.6 High Availability",
     "answers": [
@@ -1867,9 +1867,9 @@
     "term_id": "T1.2-017",
     "point": "T1.2-017.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "Over six months, a cloud engineering team adds an internal microservice tier, moves two database replicas into an isolated subnet, and revises east-west routing. Auditors note that the recorded architectural reference still reflects last year's flat subnet layout. Which configuration management action addresses this gap?",
+    "stem": "Over six months, a cloud engineering team adds an internal microservice tier, moves two database replicas into an isolated subnet, and alters east-west routing. An auditor now finds that the team's approved architecture documentation still shows last year's flat subnet layout. Which action addresses this finding?",
     "enemies": [
       "T10019"
     ],
@@ -1877,23 +1877,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Create a new system baseline capturing the revised topology and component placement",
-        "rationale": "Updated baselines capture revised topology and logical component placement as systems evolve, enabling accurate detection of unauthorized drift."
+        "text": "Create a new baseline for the current topology and component placement",
+        "rationale": "NIST SP 800-53 CM-2 requires new baselines as systems change, and a baseline covers network topology and logical component placement."
       },
       {
         "id": "B",
-        "text": "Enable automated packet capture across the east-west microservice tier",
-        "rationale": "Packet capture aids traffic troubleshooting yet does not update the outdated architectural reference standard."
+        "text": "Record the new microservice tier as an addendum to last year's baseline",
+        "rationale": "An addendum for the new tier alone leaves the moved replicas and the altered routing out of the record."
       },
       {
         "id": "C",
-        "text": "Rotate the service-account credentials shared by relocated replicas",
-        "rationale": "Credential rotation strengthens access hygiene yet leaves the documented system architecture out of date."
+        "text": "Audit the running hosts against last year's approved architecture documentation",
+        "rationale": "Checking hosts against an out-of-date record flags the approved changes as deviations and leaves the record wrong."
       },
       {
         "id": "D",
-        "text": "Increase retention periods for security group audit logs across subnets",
-        "rationale": "Extended audit retention preserves historical activity yet does not establish an accurate architectural reference."
+        "text": "Send the routing and subnet changes to the change control board for review",
+        "rationale": "A board reviews proposed changes, but a review of changes already made does not record the current topology and placement."
       }
     ],
     "key": [
@@ -3477,7 +3477,7 @@
     "term_id": "T1.3-014",
     "point": "T1.3-014.dis",
     "format": "match",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
     "stem": "A platform security engineer selects cryptographic primitives for five backend services. Match each operational requirement to the cryptographic mechanism that satisfies it.",
     "enemies": [
@@ -3488,23 +3488,23 @@
     "left": [
       {
         "id": "1",
-        "text": "Encrypt and decrypt multi-gigabyte archive files using one shared secret key"
+        "text": "Keep multi-gigabyte archive files confidential at rest with one secret that both sides hold"
       },
       {
         "id": "2",
-        "text": "Sign software release manifests with a private key so any client can verify origin"
+        "text": "Prove the publisher of software release manifests so any client can verify them with a publicly distributed certificate"
       },
       {
         "id": "3",
-        "text": "Produce a fixed 256-bit unkeyed digest to detect accidental corruption during downloads"
+        "text": "Publish a verification value that anyone can recompute from a download alone to spot corruption caused by network errors"
       },
       {
         "id": "4",
-        "text": "Authenticate API webhook payloads using a hash function combined with a shared secret"
+        "text": "Prove the origin and integrity of API webhook payloads with a secret held by both sender and receiver"
       },
       {
         "id": "5",
-        "text": "Establish a session secret over an untrusted network using public-private key agreement"
+        "text": "Agree on a fresh session secret with a remote server over an untrusted network during a first-time connection"
       }
     ],
     "right": [
@@ -3534,11 +3534,11 @@
       "5": "B"
     },
     "rationales": {
-      "1": "Symmetric encryption uses the same secret key for both encryption and decryption, making it well suited for bulk archive confidentiality. NIST SP 800-57 Part 1 defines symmetric-key algorithms by this shared-key inverse operation.",
-      "2": "Asymmetric cryptography uses a private key to generate a digital signature that relying parties validate with the corresponding public key. This separation allows broad verification without distributing a shared signing secret.",
-      "3": "SHA-256 produces a fixed 256-bit unkeyed message digest under NIST FIPS 180-4 to verify that downloaded bytes match the published checksum. Because no secret key is involved, it detects unintentional corruption without proving sender identity.",
-      "4": "HMAC combines an approved cryptographic hash function with a shared secret key under NIST FIPS 198-1 to provide message authentication. Only parties holding the shared secret can compute or verify the valid authentication tag.",
-      "5": "Key agreement protocols rely on asymmetric public-private key pairs as defined in IETF RFC 4949 to derive shared session material over open networks. Public-key exchange removes the need to transport a pre-shared key out of band."
+      "1": "Symmetric encryption uses the same key for encryption and decryption under NIST SP 800-57 Part 1, so one shared secret protects bulk archives efficiently.",
+      "2": "Asymmetric cryptography uses a public and private key pair for digital signatures under RFC 4949, so clients verify with the public key in the certificate and hold no signing secret.",
+      "3": "SHA-256 gives a 256-bit message digest under FIPS 180-4 with no key, so anyone can recompute it to detect transfer corruption, but it does not prove the sender.",
+      "4": "HMAC uses a hash function with a shared secret key under FIPS 198-1 to authenticate messages, so only holders of the secret can make or check a valid tag.",
+      "5": "RFC 4949 lists key agreement as a use of asymmetric cryptography, so two parties on a first-time connection derive session material over an open network without a pre-shared key."
     },
     "hardness": null,
     "logit": null,
@@ -3719,8 +3719,8 @@
     "answers": [
       {
         "id": "A",
-        "text": "It locks the entire physical disk controller until a hardware jumper is reset",
-        "rationale": "Locking the physical controller affects the whole device rather than protecting individual items."
+        "text": "It locks the disk controller and drive bays until a hardware jumper is reset",
+        "rationale": "Locking the controller and drive bays affects the whole device rather than protecting individual items."
       },
       {
         "id": "B",
@@ -3729,8 +3729,8 @@
       },
       {
         "id": "C",
-        "text": "It encrypts individual files and permits access after proper authentication",
-        "rationale": "NIST SP 800-111 defines this approach as encrypting separate files and gating access behind authentication."
+        "text": "It renders each document unreadable until proper authentication is given",
+        "rationale": "NIST SP 800-111 defines this approach as encrypting individual files and permitting access only after proper authentication."
       },
       {
         "id": "D",
@@ -3744,7 +3744,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "File"
+      "Encryption"
     ]
   },
   {
@@ -3771,8 +3771,8 @@
       },
       {
         "id": "B",
-        "text": "Encrypted master key material in the TPM",
-        "rationale": "Hardware-sealed key material resides in the platform security module and does not appear as visible directory listings."
+        "text": "Key material sealed in the TPM or a smart card",
+        "rationale": "Hardware-sealed key material resides in a TPM or smart card and does not appear as visible directory listings."
       },
       {
         "id": "C",
@@ -3781,8 +3781,8 @@
       },
       {
         "id": "D",
-        "text": "Directory names and metadata of encrypted items",
-        "rationale": "NIST SP 800-111 notes that file and folder encryption leaves filenames and metadata visible to anyone with filesystem access."
+        "text": "Names of the protected items",
+        "rationale": "NIST SP 800-111 notes that file and folder encryption leaves the names of encrypted files and folders visible to anyone with filesystem access."
       }
     ],
     "key": [
@@ -3792,6 +3792,7 @@
     "logit": null,
     "key_terms": [
       "OS",
+      "Encryption",
       "User"
     ],
     "stem_clues": [
@@ -3858,7 +3859,7 @@
     "term_id": "T1.3-018",
     "point": "T1.3-018.dis",
     "format": "match",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
     "stem": "Match each organizational stored-data protection requirement to the storage or database encryption mechanism that satisfies it.",
     "enemies": [
@@ -3869,23 +3870,23 @@
     "left": [
       {
         "id": "1",
-        "text": "Protect a laptop boot drive and operating system behind pre-boot authentication"
+        "text": "Require a laptop user to authenticate at power-on before the operating system and local data become accessible"
       },
       {
         "id": "2",
-        "text": "Encrypt an entire secondary logical data partition mounted after user login"
+        "text": "Protect one secondary data area that the OS mounts as its own drive letter after user login"
       },
       {
         "id": "3",
-        "text": "Encrypt selected payroll spreadsheets while leaving directory filenames visible"
+        "text": "Protect selected payroll spreadsheets while their names stay visible to anyone who browses the share"
       },
       {
         "id": "4",
-        "text": "Perform real-time I/O encryption of relational database data and transaction log files"
+        "text": "Protect relational database files, transaction logs and offline backups on disk while the database engine decrypts for normal queries"
       },
       {
         "id": "5",
-        "text": "Encrypt sensitive columns inside client applications so keys stay hidden from the DB engine"
+        "text": "Protect card numbers inside client software before they reach the database, so key custody stays with the client"
       }
     ],
     "right": [
@@ -3919,11 +3920,11 @@
       "5": "E"
     },
     "rationales": {
-      "1": "Full disk encryption under NIST SP 800-111 protects all data on the boot drive, including the operating system, behind pre-boot authentication. Requiring credentials before OS startup prevents offline extraction if the laptop is stolen.",
-      "2": "Volume encryption protects an entire logical partition or virtual container and unlocks access only after proper authentication. It secures secondary storage boundaries without encrypting the host boot sector.",
-      "3": "File/folder encryption selectively protects individual documents while leaving filenames and directory metadata visible to users with filesystem access. This granularity supports per-file sharing policies on multi-user hosts.",
-      "4": "Transparent data encryption performs real-time I/O encryption and decryption of relational database data and log files on disk. Protecting physical database files prevents unauthorized reading of stolen media or backups.",
-      "5": "Client-side column encryption such as Always Encrypted encrypts sensitive fields inside the client application so encryption keys are never exposed to the database engine. This architecture separates data owners from database administrators."
+      "1": "Full disk encryption under NIST SP 800-111 encrypts all data on the boot drive, the OS included, and uses pre-boot authentication before the OS starts.",
+      "2": "Volume encryption under NIST SP 800-111 encrypts an entire logical volume and permits access only after proper authentication, without covering the boot drive.",
+      "3": "File/folder encryption protects selected files, and NIST SP 800-111 notes that anyone with filesystem access can still view their names and some metadata.",
+      "4": "Transparent data encryption does real-time I/O encryption and decryption of database data and log files on disk, which protects stolen media and backups.",
+      "5": "Always Encrypted encrypts sensitive data within client applications so the encryption keys are never exposed to the database engine."
     },
     "hardness": null,
     "logit": null,
@@ -3953,7 +3954,7 @@
       },
       {
         "id": "B",
-        "text": "It encrypts and decrypts database data and log files in real time during storage operations.",
+        "text": "It encrypts the database files on the disk in real time during each storage I/O operation.",
         "rationale": "Transparent data encryption performs real-time I/O encryption and decryption of database data and log files at rest."
       },
       {
@@ -3963,8 +3964,8 @@
       },
       {
         "id": "D",
-        "text": "It wraps database client connections in a secure transport tunnel without altering files on disk.",
-        "rationale": "Transport tunnels protect traffic while moving across a link rather than encrypting database and log files stored on disk."
+        "text": "It wraps database client connections in an encrypted tunnel and leaves the files on disk unchanged.",
+        "rationale": "An encrypted tunnel protects traffic while it moves across a link rather than performing I/O encryption of the database data and log files on disk."
       }
     ],
     "key": [
@@ -4037,19 +4038,19 @@
     "setting": "neutral",
     "stem": "A financial firm sends nightly settlement batches between regional offices over public carrier circuits. Which primary security objective does cryptographic protection in transit achieve for those batches?",
     "enemies": [
-      "T10077"
+      "T10082"
     ],
     "ref_label": "SP 800-53 Rev. 5 — SC-8(1) Transmission confidentiality and integrity, cryptographic protection",
     "answers": [
       {
         "id": "A",
-        "text": "Preventing unauthorized disclosure and alteration during data transmission",
-        "rationale": "Cryptographic protection in transit uses authenticated encryption to prevent unauthorized disclosure and alteration across public links."
+        "text": "Preventing unauthorized disclosure of information during transmission",
+        "rationale": "Cryptographic protection in transit uses encryption to prevent unauthorized disclosure and modification across public links."
       },
       {
         "id": "B",
-        "text": "Preventing physical theft of backup tapes in an offsite vault",
-        "rationale": "Offsite tape protection addresses stored media at rest and does not secure active transmission circuits."
+        "text": "Preventing theft and loss of backup tapes during courier transit",
+        "rationale": "Courier transit of tapes is a physical media risk and does not secure active transmission circuits."
       },
       {
         "id": "C",
@@ -4134,7 +4135,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "Two remote gateways need a fresh session secret over an untrusted link without sending the secret itself across the wire, even in encrypted form. Which cryptographic approach fulfills this requirement?",
+    "stem": "Two remote gateways run a Diffie-Hellman exchange when they set up a VPN tunnel. What is the purpose of this key agreement step?",
     "enemies": [
       "L10090",
       "T10074"
@@ -4143,23 +4144,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Symmetric key wrapping with a static master key",
-        "rationale": "Key wrapping transmits an encrypted session key across the link instead of deriving it interactively."
+        "text": "It proves the identity of each gateway to the other gateway",
+        "rationale": "Diffie-Hellman alone does not authenticate the peers; identity comes from certificates or pre-shared keys."
       },
       {
         "id": "B",
-        "text": "Online key agreement using the Diffie-Hellman method",
-        "rationale": "Diffie-Hellman lets peers negotiate a shared key online from public values without transmitting it, preventing key interception in transit."
+        "text": "It lets both sides derive the same key without the key itself crossing the link",
+        "rationale": "RFC 4949 defines key agreement as negotiating a key value on line without transferring the key, even in an encrypted form, for example with Diffie-Hellman."
       },
       {
         "id": "C",
-        "text": "Public-key key transport using an asymmetric encryption wrapper",
-        "rationale": "Asymmetric key transport encrypts a generated secret and sends that encrypted key directly to the peer."
+        "text": "It encrypts the bulk traffic with a session key",
+        "rationale": "Bulk traffic is encrypted by a symmetric cipher that uses the agreed key; the exchange itself only produces the key."
       },
       {
         "id": "D",
-        "text": "Out-of-band delivery of a plaintext key file through a courier service",
-        "rationale": "Out-of-band courier delivery transfers a physical key offline and does not negotiate a secret over the link."
+        "text": "It signs each packet so the receiver can detect changes",
+        "rationale": "Detecting changes to packets is an integrity function, such as a MAC, not the purpose of key agreement."
       }
     ],
     "key": [
@@ -4168,11 +4169,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Secret"
+      "VPN"
     ],
     "stem_clues": [
-      "gateways need a fresh session",
-      "cryptographic approach fulfills"
+      "Diffie-Hellman exchange",
+      "VPN tunnel"
     ]
   },
   {
@@ -4595,13 +4596,13 @@
     "answers": [
       {
         "id": "A",
-        "text": "Digital signature generation and verification",
+        "text": "Generating digital signatures that recipients then verify",
         "rationale": "FIPS 186-5 Section 5 specifies the use of the RSA algorithm for digital signature generation and verification per RFC 8017."
       },
       {
         "id": "B",
-        "text": "Symmetric block encryption of database files at rest",
-        "rationale": "Database file encryption at rest relies on symmetric block ciphers rather than FIPS 186-5 signature algorithms."
+        "text": "Symmetric encryption of database files and backups at rest",
+        "rationale": "Encrypting database files and backups at rest relies on symmetric block ciphers rather than FIPS 186-5 signature algorithms."
       },
       {
         "id": "C",
@@ -4629,54 +4630,6 @@
     ]
   },
   {
-    "id": "L10103",
-    "bank": "learning",
-    "domain": "1",
-    "objective": "1.3",
-    "term_id": "T1.3-023-M07",
-    "point": "T1.3-023-M07.def",
-    "format": "single",
-    "level": 1,
-    "setting": "neutral",
-    "stem": "Which cryptographic task does NIST FIPS 186-5 Section 6 specify for ECDSA?",
-    "enemies": [],
-    "ref_label": "NIST FIPS 186-5 — Section 6 The Elliptic Curve Digital Signature Algorithm (ECDSA)",
-    "answers": [
-      {
-        "id": "A",
-        "text": "Negotiating ephemeral symmetric session keys over an untrusted network link",
-        "rationale": "Negotiating shared session keys on elliptic curves is performed by ECDH rather than a signature standard."
-      },
-      {
-        "id": "B",
-        "text": "Encrypting bulk storage partitions with hardware-accelerated block ciphers",
-        "rationale": "Bulk storage encryption uses symmetric block ciphers rather than elliptic curve signature operations."
-      },
-      {
-        "id": "C",
-        "text": "Computing fixed-length message digests without any cryptographic key material",
-        "rationale": "Keyless message digests are computed by hash functions rather than asymmetric signature algorithms."
-      },
-      {
-        "id": "D",
-        "text": "Generating and verifying digital signatures using elliptic curve cryptography",
-        "rationale": "FIPS 186-5 Section 6 specifies methods for digital signature generation and verification using ECDSA."
-      }
-    ],
-    "key": [
-      "D"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "ECC / ECDSA"
-    ],
-    "stem_clues": [
-      "NIST FIPS 186-5",
-      "specify for ECDSA"
-    ]
-  },
-  {
     "id": "L10104",
     "bank": "learning",
     "domain": "1",
@@ -4684,7 +4637,7 @@
     "term_id": "T1.3-023-M08",
     "point": "T1.3-023-M08.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
     "stem": "What cryptographic capability is provided by the ML-DSA algorithm family in NIST FIPS 204?",
     "enemies": [
@@ -4694,23 +4647,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Encapsulating shared symmetric session keys across an untrusted public channel",
-        "rationale": "Encapsulating shared session keys is the purpose of FIPS 203 key encapsulation rather than FIPS 204."
+        "text": "Encapsulating and exchanging shared session keys across an untrusted public channel",
+        "rationale": "FIPS 204 specifies ML-DSA to generate and verify digital signatures, not to encapsulate or exchange session keys."
       },
       {
         "id": "B",
-        "text": "Generating and verifying digital signatures",
+        "text": "Creating verifiable digital signatures",
         "rationale": "NIST FIPS 204 specifies ML-DSA as a set of algorithms used to generate and verify digital signatures."
       },
       {
         "id": "C",
         "text": "Encrypting relational database transaction logs in real time on local storage",
-        "rationale": "Real-time database log encryption uses symmetric ciphers at rest rather than post-quantum signature algorithms."
+        "rationale": "FIPS 204 specifies ML-DSA for digital signatures, not for encrypting database logs on local storage."
       },
       {
         "id": "D",
         "text": "Producing keyless message digests for file integrity checksum tables",
-        "rationale": "Keyless file checksums are created by cryptographic hash functions rather than signature families."
+        "rationale": "FIPS 204 specifies ML-DSA for digital signatures, not for keyless checksum digests."
       }
     ],
     "key": [
@@ -5009,7 +4962,7 @@
     "setting": "neutral",
     "stem": "How does the NIST CSRC Glossary define a salt in a cryptographic process?",
     "enemies": [
-      "L10141"
+      "L10147"
     ],
     "ref_label": "CSRC Glossary, salt — Definition (source SP 800-63-4)",
     "answers": [
@@ -5058,7 +5011,7 @@
     "setting": "neutral",
     "stem": "Which hardware security component is described by NIST as a tamper-resistant integrated circuit built into a computer motherboard for cryptographic operations such as key generation?",
     "enemies": [
-      "T10068"
+      "T10084"
     ],
     "ref_label": "NIST CSRC Glossary, Trusted Platform Module — Glossary entry (source SP 800-147)",
     "answers": [
@@ -5166,8 +5119,8 @@
     "answers": [
       {
         "id": "A",
-        "text": "Managing cryptographic keys and their metadata across generation, storage, use, revocation, and destruction",
-        "rationale": "NIST SP 800-57 Part 1 defines a key management system as managing cryptographic keys and metadata across their full lifecycle."
+        "text": "Covering cryptographic keys with their metadata from generation to destruction",
+        "rationale": "NIST SP 800-57 Part 1 defines a key management system as one for cryptographic keys and their metadata from generation through destruction."
       },
       {
         "id": "B",
@@ -5176,13 +5129,13 @@
       },
       {
         "id": "C",
-        "text": "Creating a processor-enforced memory enclave that isolates sensitive application code during execution",
-        "rationale": "Processor-enforced execution enclaves describe a trusted execution environment rather than a key lifecycle management platform."
+        "text": "Creating a processor-enforced memory enclave that isolates code, data and secrets during execution",
+        "rationale": "Processor-enforced enclaves that isolate code and data during execution describe a trusted execution environment rather than a key lifecycle management platform."
       },
       {
         "id": "D",
-        "text": "Encrypting individual network packets between regional branch routers using ephemeral session secrets",
-        "rationale": "Packet encryption between routers is performed by transport or tunnel protocols rather than a lifecycle management system."
+        "text": "Encrypting packets between branch routers with ephemeral session keys",
+        "rationale": "Packet encryption with session keys between routers is performed by transport or tunnel protocols rather than a lifecycle management system."
       }
     ],
     "key": [
@@ -5191,8 +5144,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "3DES (TDEA)",
-      "ML-KEM (post-quantum key encapsulation)"
+      "Key management system (KMS)"
     ],
     "stem_clues": [
       "scope of a key",
@@ -5267,7 +5219,7 @@
       },
       {
         "id": "B",
-        "text": "Making reverse engineering and unauthorized modification harder, slower, and more costly for adversaries",
+        "text": "Making reverse engineering of the code more time-consuming for adversaries",
         "rationale": "NIST SP 800-53 SR-9 states that obfuscation and self-checking make reverse engineering and tampering harder, slower, and costlier."
       },
       {
@@ -5277,8 +5229,8 @@
       },
       {
         "id": "D",
-        "text": "Eliminating memory-corruption vulnerabilities automatically during binary compilation",
-        "rationale": "Obfuscation complicates code inspection without removing underlying memory-safety defects in the program."
+        "text": "Eliminating overflow, format string and injection flaws at compile time",
+        "rationale": "Obfuscation complicates code inspection without removing the underlying coding defects in the program."
       }
     ],
     "key": [
@@ -6280,7 +6232,7 @@
     "stem": "MSgt Rush verifies two candidate software packages against a vendor public key and signature file as shown. Based on the terminal output, what does the check confirm about the two packages?",
     "enemies": [
       "L10110",
-      "T10051"
+      "T10083"
     ],
     "exhibit": {
       "kind": "terminal",
@@ -6321,64 +6273,6 @@
     ],
     "stem_clues": [
       "key and signature"
-    ]
-  },
-  {
-    "id": "L10141",
-    "bank": "learning",
-    "domain": "1",
-    "objective": "1.3",
-    "term_id": "T1.3-026",
-    "point": "T1.3-026.app",
-    "format": "choose-n",
-    "level": 2,
-    "setting": "neutral",
-    "stem": "An engineering team is hardening a credential database that stores salted and hashed subscriber passwords under NIST SP 800-63B-4. Which TWO requirements apply specifically to the per-password salt values?",
-    "enemies": [
-      "L10113",
-      "T10026"
-    ],
-    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers",
-    "answers": [
-      {
-        "id": "A",
-        "text": "At least 32 bits in length",
-        "rationale": "NIST SP 800-63B-4 requires password salts of at least 32 bits to prevent precomputed rainbow-table attacks against stored verifiers."
-      },
-      {
-        "id": "B",
-        "text": "At least 10,000 stretching iterations",
-        "rationale": "Iteration counts govern the computational cost of the password-hashing function, not the salt properties."
-      },
-      {
-        "id": "C",
-        "text": "Checked against breached credential lists",
-        "rationale": "Blocklist screening evaluates prospective subscriber passwords during enrollment, not generated salt values."
-      },
-      {
-        "id": "D",
-        "text": "Rate-limited to block online guessing",
-        "rationale": "Rate limiting constrains authentication endpoints against online brute-force attempts, not salt generation."
-      },
-      {
-        "id": "E",
-        "text": "Chosen to minimize collisions among stored hashes",
-        "rationale": "NIST SP 800-63B-4 requires salts that minimize hash collisions, preventing multiple subscriber accounts from sharing identical digests."
-      }
-    ],
-    "n": 2,
-    "key": [
-      "A",
-      "E"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Hardening"
-    ],
-    "stem_clues": [
-      "hardening a credential",
-      "subscriber passwords under NIST SP 800-63B-4"
     ]
   },
   {
@@ -6447,7 +6341,7 @@
     "term_id": "T1.3-011",
     "point": "T1.3-011.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
     "stem": "An organization deploys a TLS certificate whose Subject Alternative Name contains only *.example.com to serve both portal.example.com and db.east.example.com. What is the verification outcome under RFC 9525 rules?",
     "enemies": [
@@ -6499,7 +6393,7 @@
     "term_id": "T1.2-015",
     "point": "T1.2-015.ana",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
     "stem": "After a quarterly maintenance window across forty production servers, engineers review the post-change health dashboard exhibit. Which root cause best explains the failure pattern shown?",
     "enemies": [
@@ -6507,12 +6401,12 @@
     ],
     "exhibit": {
       "kind": "dashboard",
-      "alt": "Post-change server health dashboard showing 38 modern 2024 microservices hosts healthy after uniform OS hardening, while 2 legacy 2011 billing hosts abort at startup and recover after rollback.",
+      "alt": "Post-change server health dashboard. Pool 1 has 38 hosts on a 2024 container stack with the hardening profile applied and is healthy. Pool 2 has 2 hosts on a 2011 monolithic binary with the profile applied; they abort at startup and do not serve traffic. Change record CR-8841 scope is a uniform enterprise OS hardening profile, 02:00-04:00 UTC, affecting 2 of 40 hosts.",
       "scene": {
         "title": "Post-Change Server Health Summary (40 Hosts)",
         "panels": [
           {
-            "title": "Microservices Pool (38 hosts)",
+            "title": "Pool 1 (38 hosts)",
             "items": [
               "Runtime: 2024 container stack",
               "Hardening profile: Applied",
@@ -6520,11 +6414,11 @@
             ]
           },
           {
-            "title": "Billing Pool (2 hosts)",
+            "title": "Pool 2 (2 hosts)",
             "items": [
               "Runtime: 2011 monolithic binary",
               "Hardening profile: Applied",
-              "Post-change status: Startup abort; rollback restores service"
+              "Post-change status: Startup abort (not serving traffic)"
             ]
           },
           {
@@ -6542,23 +6436,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "A kernel-module regression in the 2024 container runtime",
-        "rationale": "All thirty-eight 2024 container hosts remained healthy after the change, ruling out a container-runtime regression."
+        "text": "The Pool 1 application cannot run under the new OS hardening profile",
+        "rationale": "Pool 1 has the profile applied and stays healthy, so the profile did not break its application."
       },
       {
         "id": "B",
-        "text": "A shared internal DNS outage affecting all forty hosts",
-        "rationale": "A fleet-wide DNS outage would disrupt the thirty-eight healthy microservices hosts rather than only the two 2011 billing servers."
+        "text": "The Pool 2 application cannot load a database driver updated in the window",
+        "rationale": "The change record scope is only the OS hardening profile, so no database driver change was made in the window."
       },
       {
         "id": "C",
-        "text": "A centralized log-collector overload during maintenance",
-        "rationale": "A collector overload would not abort local startup on only two 2011 hosts or resolve immediately upon profile rollback."
+        "text": "The Pool 1 application cannot load a database driver updated in the window",
+        "rationale": "Pool 1 stays healthy, and the change record scope lists only the OS hardening profile."
       },
       {
         "id": "D",
-        "text": "A legacy application incompatibility with the applied hardening profile",
-        "rationale": "NIST SP 800-128 notes that legacy applications with special operating needs often fail after a common secure configuration is applied."
+        "text": "The Pool 2 application cannot run under the new OS hardening profile",
+        "rationale": "NIST SP 800-128 notes legacy applications may not function after a common secure configuration; the change applied only the profile, and the 2011 Pool 2 binary aborts."
       }
     ],
     "key": [
@@ -6574,6 +6468,53 @@
     "stem_clues": [
       "maintenance window",
       "root cause"
+    ]
+  },
+  {
+    "id": "L10147",
+    "bank": "learning",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-026",
+    "point": "T1.3-026.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A city library designs the sign-in service for its patron app, which will keep hashed passwords for about 300,000 patrons. Storage is tight, so the team wants to add as few bits as it can, and a reviewer will check the design against NIST SP 800-63B-4. Which design should the team pick?",
+    "enemies": [
+      "L10113",
+      "T10026"
+    ],
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management — Section 3.1.1.2 Password Verifiers",
+    "answers": [
+      {
+        "id": "A",
+        "text": "One random 128-bit salt, stored once and used for every hash",
+        "rationale": "One shared salt gives every stored hash the same salt value, so salt values collide across all records."
+      },
+      {
+        "id": "B",
+        "text": "A 64-bit salt for each hash, made from the patron's join date",
+        "rationale": "Many patrons join on the same date, so their salts collide instead of being chosen to minimize salt value collisions."
+      },
+      {
+        "id": "C",
+        "text": "A new random 24-bit salt for each hash, stored with that hash",
+        "rationale": "A 24-bit salt is shorter than the 32-bit minimum length."
+      },
+      {
+        "id": "D",
+        "text": "A new random 32-bit salt for each hash, stored with that hash",
+        "rationale": "NIST SP 800-63B-4 requires a salt of at least 32 bits, chosen to minimize salt value collisions among stored hashes; a new random 32-bit salt per hash meets both with the fewest bits."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Salting"
     ]
   }
 ]
