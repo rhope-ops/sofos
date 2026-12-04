@@ -106,7 +106,7 @@ function buildRatingTutorialDemo() {
   const cardBtn = el('button', 'tut-mini-card');
   cardBtn.type = 'button';
   cardBtn.setAttribute('aria-pressed', 'false');
-  const kicker = el('span', 'label', 'Term — tap to flip');
+  const kicker = el('span', 'label', 'Term');
   const body = el('strong', 'tut-mini-card-body', 'Zero Trust');
   cardBtn.append(kicker, body);
 
@@ -131,7 +131,7 @@ function buildRatingTutorialDemo() {
   cardBtn.addEventListener('click', () => {
     flipped = !flipped;
     cardBtn.setAttribute('aria-pressed', String(flipped));
-    kicker.textContent = flipped ? 'Definition — tap to flip back' : 'Term — tap to flip';
+    kicker.textContent = flipped ? 'Definition' : 'Term';
     body.textContent = flipped ? 'Verify every requester and device per session before granting access.' : 'Zero Trust';
     for (const b of rateBtns) b.disabled = !flipped;
     if (flipped) feedback.textContent = 'Now select Again, Hard, Good, or Easy to see what each interval does.';
@@ -210,7 +210,7 @@ function renderDrillTutorial(container, onFinish) {
   container.appendChild(wrap);
 }
 
-// Render the SRS Drill deck selection grid with top breadcrumb bar, uniform deck badges, and Guide action.
+// Render the SRS Drill deck selection grid with uniform deck badges and Guide action.
 function renderDrillDeckPicker(container, decks, onSelect, onOpenTutorial) {
   const srsMap = loadSrs();
   const now = Date.now();
@@ -219,7 +219,7 @@ function renderDrillDeckPicker(container, decks, onSelect, onOpenTutorial) {
   helpBtn.type = 'button';
   helpBtn.dataset.tone = 'blue';
   helpBtn.addEventListener('click', onOpenTutorial);
-  wrap.appendChild(buildSubScreenBar('Practice', () => navigate('practice'), { rightActions: [helpBtn] }));
+  wrap.appendChild(buildSubScreenBar('', null, { rightActions: [helpBtn] }));
 
   const head = el('div', 'page-head');
   head.append(
@@ -328,25 +328,27 @@ function buildDrillCompletePanel(onStudyAgain, onBackToDecks) {
   return { box, summaryEl };
 }
 
-// Populate clickable Scholar Guide and Glossary chips beneath the card when the back face is visible.
+// Populate clickable Scholar Guide and Glossary chips inside the card's reserved bottom footer on flip.
 function syncDrillBackLinks(linksRow, card, showBack, onNavigate) {
   linksRow.innerHTML = '';
-  if (!showBack || (!card?.scholarId && !card?.glossaryId)) { linksRow.hidden = true; return; }
+  const hasLinks = Boolean(showBack && (card?.scholarId || card?.glossaryId));
+  linksRow.classList.toggle('is-visible', hasLinks);
+  linksRow.setAttribute('aria-hidden', String(!hasLinks));
+  if (!hasLinks) return;
   if (card.scholarId) {
     const sBtn = el('button', 'small sofos-btn', 'Scholar Guide');
     sBtn.type = 'button';
     sBtn.dataset.tone = 'scholar';
-    sBtn.addEventListener('click', () => onNavigate('scholar', { guideId: card.scholarId, returnTo: 'drill' }));
+    sBtn.addEventListener('click', (e) => { e.stopPropagation(); onNavigate('scholar', { guideId: card.scholarId, returnTo: 'drill' }); });
     linksRow.appendChild(sBtn);
   }
   if (card.glossaryId) {
     const gBtn = el('button', 'small sofos-btn', 'Glossary');
     gBtn.type = 'button';
     gBtn.dataset.tone = 'blue';
-    gBtn.addEventListener('click', () => onNavigate('glossary', { entryId: card.glossaryId, returnTo: 'drill' }));
+    gBtn.addEventListener('click', (e) => { e.stopPropagation(); onNavigate('glossary', { entryId: card.glossaryId, returnTo: 'drill' }); });
     linksRow.appendChild(gBtn);
   }
-  linksRow.hidden = false;
 }
 
 // Re-queue a card rated "again" 3 positions later (or at the end) so it returns in this session.
@@ -441,15 +443,14 @@ function createDrillKeyHandler(st, actions) {
 function getDrillFaceLabel(isSavedDeck, reverse, flipped) {
   const frontWord = isSavedDeck ? 'Question' : 'Term';
   const backWord = isSavedDeck ? 'Answer' : 'Definition';
-  if (reverse) return flipped ? `${frontWord} — tap to flip back` : `${backWord} — tap to flip`;
-  return flipped ? `${backWord} — tap to flip back` : `${frontWord} — tap to flip`;
+  const showBack = reverse ? !flipped : flipped;
+  return showBack ? backWord : frontWord;
 }
 
 // Disable and hide drill stage flip/rating controls when empty or complete.
 function setInactiveDrillUi(ui, rateBtns, counterText) {
   ui.counter.textContent = counterText;
   ui.flipBox.hidden = true;
-  ui.backLinksRow.hidden = true;
   ui.ctrls.flipBtn.hidden = true;
   ui.ctrls.rateRow.hidden = true;
   ui.ctrls.rateHint.hidden = true;
@@ -587,6 +588,25 @@ function buildDrillEmptyBox(st, filters, sync) {
   return emptyBox;
 }
 
+// Build the flip card shell with clickable face button and reserved inside-card back-links footer.
+function buildDrillFlipCard(initialLabel, onFlip) {
+  const flipBox = el('div', 'flash-card sofos-flip-card');
+  const flipFace = el('button', 'sofos-flip-face');
+  flipFace.type = 'button';
+  flipFace.setAttribute('aria-live', 'polite');
+  const sideLabel = el('span', 'sofos-flip-label', initialLabel);
+  const cardBody = el('div', 'sofos-flip-body', '');
+  flipFace.append(sideLabel, cardBody);
+  flipFace.addEventListener('click', onFlip);
+  const backLinksRow = el('div', 'cards-back-links');
+  backLinksRow.setAttribute('aria-hidden', 'true');
+  flipBox.append(flipFace, backLinksRow);
+  flipBox.addEventListener('click', (e) => {
+    if (!e.target.closest?.('.cards-back-links') && !e.target.closest?.('.sofos-flip-face')) onFlip();
+  });
+  return { flipBox, sideLabel, cardBody, backLinksRow };
+}
+
 // Render the interactive SRS Drill stage for a deck.
 function renderDrillStage(container, deck, onBack, onOpenTutorial) {
   const isSavedDeck = deck.id === 'saved';
@@ -618,24 +638,15 @@ function renderDrillStage(container, deck, onBack, onOpenTutorial) {
   const completePanel = buildDrillCompletePanel(() => {
     st.completed = false; st.ratedCount = 0; st.index = 0; rebuildDrillQueue(st, null); sync();
   }, exitStage);
-
-  const flipBox = el('button', 'flash-card sofos-flip-card');
-  flipBox.type = 'button';
-  flipBox.setAttribute('aria-live', 'polite');
-  const sideLabel = el('span', 'sofos-flip-label', getDrillFaceLabel(isSavedDeck, false, false));
-  const cardBody = el('div', 'sofos-flip-body', '');
-  flipBox.append(sideLabel, cardBody);
-  flipBox.addEventListener('click', () => { st.flipped = !st.flipped; sync(); });
-  const backLinksRow = el('div', 'cards-back-links');
-  backLinksRow.hidden = true;
+  const cardUi = buildDrillFlipCard(getDrillFaceLabel(isSavedDeck, false, false), () => { st.flipped = !st.flipped; sync(); });
 
   // Sync visible card face, intervals, mastery badge, and controls.
   const sync = () => syncDrillStageUi(st, ui, (scr, params) => { cleanupKeyHandler(); navigate(scr, params); });
   const handlers = buildDrillHandlers(st, deck, exitStage, sync);
   const ctrls = buildDrillStageControls(isSavedDeck, handlers);
-  const ui = { masteryTag: hdr.masteryTag, counter: hdr.counter, emptyBox, completePanel, flipBox, sideLabel, cardBody, backLinksRow, ctrls };
+  const ui = { masteryTag: hdr.masteryTag, counter: hdr.counter, emptyBox, completePanel, ...cardUi, ctrls };
 
-  wrap.append(hdr.topBar, hdr.metaRow, filters.filterRow, emptyBox, completePanel.box, flipBox, backLinksRow, ctrls.frag, el('p', 'sofos-muted', 'Shortcuts: Space flip · 1–4 rate · K toggle known · ← / → prev / next'));
+  wrap.append(hdr.topBar, hdr.metaRow, filters.filterRow, emptyBox, completePanel.box, cardUi.flipBox, ctrls.frag, el('p', 'sofos-muted', 'Shortcuts: Space flip · 1–4 rate · K toggle known · ← / → prev / next'));
   onKeyDown = createDrillKeyHandler(st, {
     cleanup: cleanupKeyHandler,
     flip: () => { st.flipped = !st.flipped; sync(); },

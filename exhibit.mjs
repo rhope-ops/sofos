@@ -399,20 +399,6 @@ function openExpandDialog(doc, figure, exhibit, triggerBtn) {
   return dialog;
 }
 
-// Close and remove any open .exhibit-dialog elements in the given document.
-export function closeExhibitDialogs(doc = typeof document !== 'undefined' ? document : null) {
-  if (!doc || typeof doc.querySelectorAll !== 'function') return;
-  for (const dlg of doc.querySelectorAll('dialog.exhibit-dialog')) {
-    disconnectExhibitObservers(dlg);
-    if (typeof dlg.close === 'function' && dlg.open) {
-      dlg.close();
-    } else {
-      dlg.removeAttribute('open');
-    }
-    dlg.remove();
-  }
-}
-
 // Render a text, dashboard, or topology exhibit into container and return the created <figure>.
 export function renderExhibit(container, exhibit, opts = {}) {
   if (!container || !exhibit) {

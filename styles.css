@@ -102,8 +102,10 @@ main:focus-visible,:is(h1,h2)[tabindex="-1"]:focus{outline:none}
 .muted,.sofos-muted{color:var(--muted)}
 .mono{font-family:var(--f-mono);font-size:var(--t2);font-weight:500;letter-spacing:.03em}
 .label{font-weight:600;font-size:var(--t2);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.label:has(>.tag){display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px}
 .label .tag{margin-left:8px}
-:is(.label,.unit-label)>.tag{translate:0 -.09em}
+.label:has(>.tag)>.tag{margin-left:0}
+.unit-label>.tag{vertical-align:middle}
 .correct-label{color:var(--good);font-weight:700}
 .incorrect-label{color:var(--bad);font-weight:700}
 .status{font-size:var(--t3);font-weight:600;color:var(--warn)}
@@ -558,11 +560,11 @@ dialog::backdrop{background:rgba(10,17,28,.65)}
 .tut-mini-card-body{font-family:var(--f-body);font-weight:600;font-size:var(--t4);line-height:1.35}
 .sofos-toggle-row,.tut-telemetry-toggle{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px}
 
-/* Hardness indicator: clean centered pill only (no card wrap, border, or header strip) */
-.hardness-badge{display:inline-flex;align-items:center;justify-content:center;padding:3px 10px;border-radius:var(--rp);font:700 var(--t1)/1.15 var(--f-display);letter-spacing:.09em;text-transform:uppercase;border:1px solid var(--tone);background:var(--tone-soft);color:var(--tone);white-space:nowrap}
-.hardness-badge--legendary{border-color:var(--gold);background:var(--gold-soft);color:var(--gold)}
-.hardness-badge--mythic{border-color:var(--magenta);background:var(--magenta-soft);color:var(--magenta)}
-@media (max-width:640px){.hardness-badge{padding:2px 8px;font-size:.75rem;letter-spacing:.07em}}
+/* Hardness indicator: Option A (no diamond) — unboxed centered micro-label + top hairline/wash in @layer screens */
+.hardness-badge{display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;font:700 var(--t1)/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--tone);white-space:nowrap}
+.hardness-badge--legendary{color:var(--gold)}
+.hardness-badge--mythic{color:var(--magenta)}
+@media (max-width:640px){.hardness-badge{font-size:.75rem;letter-spacing:.12em}}
 
 /* Warnings & Footer */
 .noscript-notice{max-width:var(--col);margin:20px auto;padding:14px 18px;border:2px solid var(--bad);border-radius:var(--r2);background:var(--bad-soft);color:var(--bad);font-weight:600}
@@ -678,6 +680,8 @@ footer .disclaimer{font-size:var(--t1);max-width:68ch}
 
 .q-sheet{gap:16px}
 .question-focus{display:grid;gap:10px;background:var(--sheet);border-bottom:1px solid var(--rule);margin:-18px -20px 0;padding:14px 20px;border-radius:var(--r3) var(--r3) 0 0}
+.hardness-card.hardness-legendary>.question-focus{border-top:2px solid var(--gold);background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 11%,transparent) 0%,transparent 46px),var(--sheet)}
+.hardness-card.hardness-mythic>.question-focus{border-top:2px solid var(--magenta);background:linear-gradient(180deg,color-mix(in srgb,var(--magenta) 10%,transparent) 0%,transparent 46px),var(--sheet)}
 @media (max-width:640px){.question-focus{gap:8px;margin:-14px -13px 0;padding:10px 13px 12px}}
 html[data-pin-question="true"]:not([data-exam="live"]) .q-sheet>.question-focus{position:sticky;top:var(--header-cover);z-index:3;max-height:28vh;overflow-y:auto;overscroll-behavior:contain}
 @media (max-height:560px){html[data-pin-question="true"]:not([data-exam="live"]) .q-sheet>.question-focus{position:static;max-height:none;overflow-y:visible}}
@@ -742,11 +746,14 @@ html[data-pin-question="true"]:not([data-exam="live"]) .q-sheet>.question-focus{
 .sofos-body{font-size:var(--t3);line-height:1.45;color:var(--ink)}
 .sofos-meta-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 
-.flash-card,.sofos-flip-card{position:relative;width:100%;min-height:14rem;display:grid;grid-template-rows:auto 1fr;align-content:stretch;justify-items:center;text-align:center;gap:12px;padding:24px;border:2px solid var(--blue);border-radius:var(--r3);background:var(--sheet);color:var(--ink);font:inherit;letter-spacing:0;text-transform:none;white-space:normal}
+.flash-card,.sofos-flip-card{position:relative;width:100%;min-height:15.5rem;display:grid;grid-template-rows:1fr auto;align-content:stretch;justify-items:stretch;text-align:center;gap:10px;padding:18px 24px 14px;border:2px solid var(--blue);border-radius:var(--r3);background:var(--sheet);color:var(--ink);font:inherit;letter-spacing:0;text-transform:none;white-space:normal}
+.sofos-flip-face{width:100%;min-height:10.5rem;display:grid;grid-template-rows:auto 1fr;align-content:stretch;justify-items:center;text-align:center;gap:12px;padding:4px 0;border:0;border-radius:var(--r2);background:transparent;color:inherit;font:inherit;letter-spacing:0;text-transform:none;white-space:normal;cursor:pointer}
+.sofos-flip-face:hover{background:transparent;border-color:transparent}
 .sofos-flip-label{font:700 var(--t1)/1.2 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
 .sofos-flip-body{align-self:center;font-family:var(--f-display);font-weight:700;font-size:var(--t7);line-height:1.15;overflow-wrap:anywhere}
 .sofos-flip-card.is-flipped .sofos-flip-body,.sofos-flip-body.is-long-face{font-family:var(--f-body);font-weight:500;font-size:var(--t4);line-height:1.45;white-space:pre-line}
-.cards-back-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cards-back-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;min-height:53px;padding-top:8px;border-top:1px solid transparent;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .15s ease}
+.cards-back-links.is-visible{border-top-color:var(--rule);visibility:visible;opacity:1;pointer-events:auto}
 .cards-rate-hint{text-align:center;font-size:var(--t2);margin:0}
 .cards-complete-box{justify-items:center;text-align:center;gap:12px}
 }
@@ -1002,7 +1009,18 @@ a.scholar-deep-link{display:inline-flex;align-items:center;justify-content:cente
 
 /* 4-Pillar Hubs, Uniform Sub-Screen Breadcrumb Bar, Flip->Rate Drill, Deck Head & Glossary A-Z Strip */
 .subscreen-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.subscreen-bar:not(:has(.subscreen-bar-left)){justify-content:flex-end;border-bottom:0;padding-bottom:0}
 .subscreen-bar-left,.subscreen-bar-right{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sofos-objective-details{margin-top:4px}
+.sofos-objective-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 14px;border:1px solid var(--control);border-radius:var(--r2);background:var(--paper);color:var(--ink);font-weight:600;cursor:pointer;list-style:none}
+.sofos-objective-summary::-webkit-details-marker{display:none}
+.sofos-objective-summary-label{display:inline-flex;align-items:center;gap:8px}
+.sofos-objective-summary-badge{margin-left:auto}
+.sofos-objective-summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);transition:transform .15s ease;flex:none;margin-top:-3px}
+.sofos-objective-details[open]>.sofos-objective-summary{border-color:var(--blue);background:var(--blue-soft)}
+.sofos-objective-details[open]>.sofos-objective-summary::after{transform:rotate(-135deg);margin-top:3px}
+.sofos-objective-list{padding-top:10px}
+@media (hover:hover){.sofos-objective-summary:hover{border-color:var(--blue);background:var(--blue-soft)}}
 .pillar-card-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .sofos-deck-card{display:flex;flex-direction:column;gap:8px}
 .sofos-deck-card>button{margin-top:auto;width:100%}

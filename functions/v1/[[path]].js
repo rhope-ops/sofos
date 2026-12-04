@@ -191,6 +191,13 @@ SET writes = writes + ?
 WHERE day_utc = ? AND writes + ? <= ?
 `.trim();
 
+// Gives back a reservation when the upsert batch fails, so failed writes do not use up the daily cap.
+const BUDGET_REFUND_SQL = `
+UPDATE daily_write_budget
+SET writes = MAX(writes - ?, 0)
+WHERE day_utc = ?
+`.trim();
+
 const UPSERT_SQL = `
 INSERT INTO item_daily_stats (
   day_utc, bank_version, item_id,
@@ -511,6 +518,11 @@ async function handleBatch(request, env) {
   try {
     await env.DB.batch(stmts);
   } catch {
+    try {
+      await env.DB.batch([env.DB.prepare(BUDGET_REFUND_SQL).bind(writeCost, dayUtc)]);
+    } catch {
+      // The reservation stays; the 503 below still reports the failed write.
+    }
     return jsonResponse({ error: 'database write failed' }, 503);
   }
   return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
