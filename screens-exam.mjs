@@ -22,7 +22,7 @@ import {
 import { scoreItem } from './engine.mjs';
 import { timeBucket } from './analytics.mjs';
 import { createTelemetrySession, buildBatchPayload, sendTelemetryBatch } from './telemetry.mjs';
-import { el, arrowButton, buildSubScreenBar, ARROW_BACK, ARROW_NEXT, confirmDialog } from './setup-ui.mjs';
+import { el, arrowButton, ARROW_BACK, ARROW_NEXT, confirmDialog } from './setup-ui.mjs';
 import { formatCountdown, startCountdown, buildExamNavigator, renderAssessmentCard } from './exam-ui.mjs';
 import { recordRunHistory } from './history.mjs';
 
@@ -112,7 +112,6 @@ export function renderExamSetupScreen(container) {
   clearActiveTimer();
   container.innerHTML = '';
   const sec = el('section', 'sofos-screen sofos-exam-setup');
-  sec.appendChild(buildSubScreenBar('Exam', () => navigate('exam-hub')));
 
   const head = el('div', 'page-head');
   const lbl = el('p', 'label', 'Shared Test Bank · Timed Assessment');
@@ -168,11 +167,12 @@ export function renderExamSetupScreen(container) {
   ].forEach((txt) => rules.appendChild(el('li', '', txt)));
   panel.appendChild(rules);
 
-  const extLabel = el('label', 'sofos-toggle-row');
-  const extToggle = document.createElement('input');
-  extToggle.type = 'checkbox';
-  extToggle.id = 'exam-include-learning';
-  extLabel.append(extToggle, el('span', '', 'Include unseen L3–L4 Learning items'));
+  const extLabel = el('label', 'card row sofos-toggle-row');
+  extLabel.dataset.tone = 'violet';
+  const extToggle = Object.assign(document.createElement('input'), { type: 'checkbox', id: 'exam-include-learning' });
+  const extCopy = el('span', 'setup-toggle-copy');
+  extCopy.append(el('strong', '', 'Include unseen L3–L4 Learning items'), el('em', 'setup-toggle-sub', 'Also draws unseen Level 3–4 scenario questions from the Learning Bank to reduce repeats after multiple exams.'));
+  extLabel.append(extToggle, extCopy);
   panel.appendChild(extLabel);
   sec.appendChild(panel);
 
@@ -493,7 +493,7 @@ export function renderExamResultsScreen(container) {
   tag.dataset.tone = 'violet';
   lbl.appendChild(tag);
   head.append(lbl, el('h1', 'sofos-h1', summary.passed ? 'Exam Passed' : 'Exam Complete'));
-  sec.append(buildSubScreenBar('Home', () => navigate('home')), head);
+  sec.appendChild(head);
 
   const verdict = el('section', 'panel exam-verdict');
   verdict.dataset.tone = 'violet';
@@ -609,7 +609,7 @@ export function renderAdaptiveSetupScreen(container) {
   const lbl = el('p', 'label', 'Rasch 1PL Computer-Adaptive Test');
   lbl.appendChild(el('span', 'tag sofos-badge sofos-badge-beta', 'Beta'));
   head.append(lbl, el('h1', 'sofos-h1', 'Adaptive Practice Exam'), el('p', 'lede sofos-lead', `${MIN_ITEMS}–${MAX_ITEMS} questions · ${ADAPTIVE_MINUTES} minutes · 100–900 scale.`));
-  sec.append(buildSubScreenBar('Exam', () => navigate('exam-hub')), head);
+  sec.appendChild(head);
 
   const openAdaptive = state.adaptive && !state.adaptive.finished && !state.adaptive.summary
     && Boolean(state.adaptive.currentItem || state.adaptive.currentItemId);
@@ -854,7 +854,7 @@ export function renderAdaptiveResultsScreen(container) {
   const lbl = el('p', 'label', 'Adaptive Practice Result');
   lbl.appendChild(el('span', 'tag sofos-badge sofos-badge-beta', 'Beta'));
   head.append(lbl, el('h1', 'sofos-h1', summary.notFinished ? 'Adaptive Session Timed Out (Not Finished)' : 'Adaptive Estimate Complete'));
-  sec.append(buildSubScreenBar('Home', () => navigate('home')), head);
+  sec.appendChild(head);
 
   const verdict = el('section', 'panel exam-verdict');
   verdict.dataset.tone = 'gold';

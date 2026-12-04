@@ -20,7 +20,6 @@ export function isEditableTarget(target) {
 // Render the clean deck selection grid for Glossary Term & Definition flashcards.
 function renderDeckPicker(container, decks, onSelect) {
   const wrap = el('section', 'sofos-screen sofos-cards-picker');
-  wrap.appendChild(buildSubScreenBar('Practice', () => navigate('practice')));
   const head = el('div', 'page-head');
   head.appendChild(el('p', 'label', 'SY0-801 Glossary'));
   head.appendChild(el('h1', 'sofos-h1', 'Flashcards'));
@@ -48,28 +47,27 @@ function renderDeckPicker(container, decks, onSelect) {
   container.appendChild(wrap);
 }
 
-// Build clickable Scholar Guide and Glossary chips beneath the card when flipped.
+// Build clickable Scholar Guide and Glossary chips inside the card's reserved bottom footer on flip.
 function syncCardBackLinks(linksRow, card, showLinks, onNavigate) {
   linksRow.innerHTML = '';
-  if (!showLinks || (!card?.scholarId && !card?.glossaryId)) {
-    linksRow.hidden = true;
-    return;
-  }
+  const hasLinks = Boolean(showLinks && (card?.scholarId || card?.glossaryId));
+  linksRow.classList.toggle('is-visible', hasLinks);
+  linksRow.setAttribute('aria-hidden', String(!hasLinks));
+  if (!hasLinks) return;
   if (card.scholarId) {
     const sBtn = el('button', 'small sofos-btn', 'Scholar Guide');
     sBtn.type = 'button';
     sBtn.dataset.tone = 'scholar';
-    sBtn.addEventListener('click', () => onNavigate('scholar', { guideId: card.scholarId, returnTo: 'cards' }));
+    sBtn.addEventListener('click', (e) => { e.stopPropagation(); onNavigate('scholar', { guideId: card.scholarId, returnTo: 'cards' }); });
     linksRow.appendChild(sBtn);
   }
   if (card.glossaryId) {
     const gBtn = el('button', 'small sofos-btn', 'Glossary');
     gBtn.type = 'button';
     gBtn.dataset.tone = 'blue';
-    gBtn.addEventListener('click', () => onNavigate('glossary', { entryId: card.glossaryId, returnTo: 'cards' }));
+    gBtn.addEventListener('click', (e) => { e.stopPropagation(); onNavigate('glossary', { entryId: card.glossaryId, returnTo: 'cards' }); });
     linksRow.appendChild(gBtn);
   }
-  linksRow.hidden = false;
 }
 
 // Build the Deck Complete summary panel shown after finishing the last card.
@@ -122,7 +120,6 @@ function syncSimpleStageUi(st, ui, onNavigate) {
     ui.completePanel.summaryEl.textContent = `Reviewed ${st.cards.length} ${st.cards.length === 1 ? 'card' : 'cards'}.`;
     ui.completePanel.box.hidden = false;
     ui.flipBox.hidden = true;
-    ui.backLinksRow.hidden = true;
     ui.counter.textContent = `${st.cards.length} / ${st.cards.length}`;
     ui.prevBtn.disabled = true;
     ui.shuffleBtn.disabled = true;
@@ -139,9 +136,7 @@ function syncSimpleStageUi(st, ui, onNavigate) {
   const card = st.cards[st.index];
   ui.counter.textContent = `${st.index + 1} / ${st.cards.length}`;
   const showDef = st.swapSides ? !st.flipped : st.flipped;
-  ui.sideLabel.textContent = st.swapSides
-    ? (st.flipped ? 'Term — tap to flip back' : 'Definition — tap to flip')
-    : (st.flipped ? 'Definition — tap to flip back' : 'Term — tap to flip');
+  ui.sideLabel.textContent = showDef ? 'Definition' : 'Term';
   const faceText = showDef ? card.back : card.front;
   ui.cardBody.textContent = faceText;
   ui.cardBody.classList.toggle('is-long-face', showDef || String(faceText || '').length > 80);
@@ -193,16 +188,22 @@ function renderSimpleCardStage(container, deck, onBack) {
     st.completed = false; st.index = 0; st.flipped = false; sync();
   }, exitStage);
 
-  const flipBox = el('button', 'flash-card sofos-flip-card');
-  flipBox.type = 'button';
-  flipBox.setAttribute('aria-live', 'polite');
-  const sideLabel = el('span', 'sofos-flip-label', 'Term — tap to flip');
+  const flipBox = el('div', 'flash-card sofos-flip-card');
+  const flipFace = el('button', 'sofos-flip-face');
+  flipFace.type = 'button';
+  flipFace.setAttribute('aria-live', 'polite');
+  const sideLabel = el('span', 'sofos-flip-label', 'Term');
   const cardBody = el('div', 'sofos-flip-body', '');
-  flipBox.append(sideLabel, cardBody);
-  flipBox.addEventListener('click', () => { st.flipped = !st.flipped; sync(); });
-
+  flipFace.append(sideLabel, cardBody);
+  flipFace.addEventListener('click', () => { st.flipped = !st.flipped; sync(); });
   const backLinksRow = el('div', 'cards-back-links');
-  backLinksRow.hidden = true;
+  backLinksRow.setAttribute('aria-hidden', 'true');
+  flipBox.append(flipFace, backLinksRow);
+  flipBox.addEventListener('click', (e) => {
+    if (e.target.closest?.('.cards-back-links') || e.target.closest?.('.sofos-flip-face')) return;
+    st.flipped = !st.flipped; sync();
+  });
+
   const ctrls = buildSimpleStageControls({
     onPrev: () => { if (st.index > 0) { st.index -= 1; st.flipped = false; sync(); } },
     onNext: () => {
@@ -214,7 +215,7 @@ function renderSimpleCardStage(container, deck, onBack) {
     onShuffle: () => { st.cards = shuffleList(st.cards); st.index = 0; st.flipped = false; st.completed = false; sync(); },
   });
 
-  wrap.append(topBar, metaRow, completePanel.box, flipBox, backLinksRow, ctrls.navRow, ctrls.toolRow, el('p', 'sofos-muted', 'Shortcuts: Space flip · ← / → prev / next'));
+  wrap.append(topBar, metaRow, completePanel.box, flipBox, ctrls.navRow, ctrls.toolRow, el('p', 'sofos-muted', 'Shortcuts: Space flip · ← / → prev / next'));
   const ui = { counter, completePanel, flipBox, sideLabel, cardBody, backLinksRow, ...ctrls };
   // Sync visible card face, counter, and controls.
   const sync = () => syncSimpleStageUi(st, ui, (scr, params) => { cleanupKeyHandler(); navigate(scr, params); });

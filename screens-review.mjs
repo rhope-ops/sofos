@@ -449,7 +449,6 @@ export function renderSessionReviewScreen(container, stateArg = state, navArg = 
   if (!run || !run.entries.length) {
     const emptySec = el('section', 'sofos-screen sofos-review-screen');
     emptySec.append(
-      buildSubScreenBar('Home', () => go('home')),
       el('h1', 'sofos-h1', 'Question Review'),
       el('p', 'muted sofos-lead', 'No completed Exam or Adaptive session is loaded for question review.')
     );

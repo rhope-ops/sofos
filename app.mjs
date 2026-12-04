@@ -20,6 +20,7 @@ import {
   loadSession,
   loadStats,
   onStateImported,
+  showStorageNotice,
   validateAgainstManifest,
 } from './storage.mjs';
 
@@ -202,6 +203,12 @@ function wireThemeSwitch(settings) {
   applyPinQuestion(settings.pinQuestion);
 }
 
+/** Empty manifest used when `manifest.json` fails to load; tells the learner why no questions show. */
+export function offlineManifest() {
+  showStorageNotice('The question list did not load. Reload the page when you are online.', 'bad');
+  return { bankVersion: 'offline', build: 1, domains: [], shards: {}, items: {} };
+}
+
 /** Boot Sofos on `manifest.json` only, validate stored IDs, and open the initial screen. */
 export async function bootApp() {
   ensureMigrated();
@@ -211,7 +218,7 @@ export async function bootApp() {
   try {
     manifest = await loadManifest();
   } catch {
-    manifest = { bankVersion: 'offline', build: 1, domains: [], shards: {}, items: {} };
+    manifest = offlineManifest();
   }
   if (manifest && manifest.bankVersion !== 'offline' && manifest.items && Object.keys(manifest.items).length > 0) {
     validateAgainstManifest(manifest);

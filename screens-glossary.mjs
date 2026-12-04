@@ -27,13 +27,13 @@ function glossaryEntryLetter(entry) {
   return /[A-Z]/.test(ch) ? ch : '#';
 }
 
-// Build the uniform Glossary top breadcrumb bar (← Back to Learn, optional ← Return, Flashcards).
+// Build the compact Glossary top utility bar (optional ← Return when jumped from a question, plus Flashcards).
 function buildGlossaryTopBar(returnTo) {
   const cardsBtn = el('button', 'small sofos-btn', 'Flashcards');
   cardsBtn.type = 'button';
   cardsBtn.dataset.tone = 'blue';
   cardsBtn.addEventListener('click', () => navigate('cards'));
-  return buildSubScreenBar('Learn', () => navigate('learn'), {
+  return buildSubScreenBar('', null, {
     returnAction: returnTo ? { label: 'Return', onClick: () => goBack() } : null,
     rightActions: [cardsBtn],
   });

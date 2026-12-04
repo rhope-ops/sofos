@@ -16,10 +16,8 @@ import { createQuizSession } from './session.mjs';
 import {
   el,
   arrowButton,
-  buildSubScreenBar,
   buildDomainPicker,
   buildObjectivePicker,
-  buildLevelControls,
   buildPoolKindPicker,
   buildPoolSizePicker,
   buildFormatPicker,
@@ -74,11 +72,11 @@ export function countMatchingItems(manifest, stats, config, flaggedIds = []) {
   return count;
 }
 
-// Build Step 3 panel containing Missed-only, Flagged-only, and collapsible Difficulty Level controls.
+// Build Step 3 panel containing Missed-only and Flagged-only toggles.
 function buildSetupFilterPanel(config, refreshMatchCount) {
   const filterPanel = el('section', 'panel');
   const filterHead = el('div', 'step-head');
-  filterHead.append(el('span', 'num', 'Step 3'), el('h2', '', 'Filters & Difficulty'));
+  filterHead.append(el('span', 'num', 'Step 3'), el('h2', '', 'Filters'));
   filterPanel.appendChild(filterHead);
 
   // Build one filter toggle row inside Step 3.
@@ -98,18 +96,6 @@ function buildSetupFilterPanel(config, refreshMatchCount) {
     makeToggle('Only Missed Questions', 'Drill only questions you missed on your most recent attempt.', config.onlyMissed, (v) => { config.onlyMissed = v; }),
     makeToggle('Only Flagged Questions', 'Study only questions you flagged for review.', config.onlyFlagged, (v) => { config.onlyFlagged = v; }),
   );
-  const levelDetails = document.createElement('details');
-  levelDetails.className = 'sofos-level-details';
-  levelDetails.append(
-    el('summary', 'setup-details-summary', 'Difficulty Level (L1–L4)'),
-    buildLevelControls(config, (lvlCfg) => {
-      config.autoLevel = lvlCfg.autoLevel;
-      config.minLevel = lvlCfg.minLevel;
-      config.maxLevel = lvlCfg.maxLevel;
-      refreshMatchCount();
-    }),
-  );
-  filterPanel.appendChild(levelDetails);
   return filterPanel;
 }
 
@@ -140,7 +126,6 @@ export function renderQuizSetupScreen(container, ctx = {}) {
   };
 
   const sec = el('section', 'sofos-screen sofos-setup-screen');
-  sec.appendChild(buildSubScreenBar('Practice', () => navigate('practice')));
 
   const head = el('div', 'page-head');
   head.append(el('p', 'label', 'Standard Bank · Instant Feedback'), el('h1', 'sofos-h1', 'Quiz'));

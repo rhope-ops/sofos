@@ -38,7 +38,7 @@ import { renderPbq } from './pbq.mjs';
 import { renderExhibit } from './exhibit.mjs';
 import { applyHardnessCard } from './hardness.mjs';
 import { createTelemetrySession } from './telemetry.mjs';
-import { el, arrowButton, buildSubScreenBar, ARROW_BACK, ARROW_NEXT, confirmDialog } from './setup-ui.mjs';
+import { el, arrowButton, ARROW_BACK, ARROW_NEXT, confirmDialog } from './setup-ui.mjs';
 import { loadHistory, recordRunHistory, buildHistoryTrendWidget } from './history.mjs';
 import { buildObjectiveChecklistWidget } from './checklist.mjs';
 import { loadAllScholarGuides, loadScholarReadIds } from './scholar-data.mjs';
@@ -1669,7 +1669,6 @@ export function renderResultsScreen(container) {
   }
 
   const sec = el('section', 'sofos-screen sofos-results-screen');
-  sec.appendChild(buildSubScreenBar('Home', () => navigate('home')));
   if (!summary) {
     const head = el('div', 'page-head');
     head.append(el('p', 'label', 'Latest session results'), el('h1', 'sofos-h1', 'Results'));
@@ -1817,7 +1816,6 @@ export function renderSettingsScreen(container) {
   container.innerHTML = '';
   const settings = getSettings();
   const sec = el('section', 'sofos-screen sofos-settings-screen');
-  sec.appendChild(buildSubScreenBar('Home', () => navigate('home')));
 
   const head = el('div', 'page-head');
   head.append(el('p', 'label', 'Device Preferences'), el('h1', 'sofos-h1', 'Settings'));

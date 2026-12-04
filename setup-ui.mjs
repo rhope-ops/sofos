@@ -62,10 +62,12 @@ export function buildSubScreenBar(parentLabel, onBack, { rightActions = [], retu
     retBtn.addEventListener('click', returnAction.onClick);
     left.appendChild(retBtn);
   }
-  const backBtn = arrowButton('small sofos-btn subscreen-back', backLabel || `Back to ${parentLabel}`, 'back');
-  backBtn.addEventListener('click', onBack);
-  left.appendChild(backBtn);
-  bar.appendChild(left);
+  if (typeof onBack === 'function') {
+    const backBtn = arrowButton('small sofos-btn subscreen-back', backLabel || `Back to ${parentLabel}`, 'back');
+    backBtn.addEventListener('click', onBack);
+    left.appendChild(backBtn);
+  }
+  if (left.childNodes.length > 0) bar.appendChild(left);
   if (Array.isArray(rightActions) && rightActions.length > 0) {
     const right = el('div', 'subscreen-bar-right actions sofos-action-row');
     for (const node of rightActions) {
@@ -308,14 +310,12 @@ export function buildObjectivePicker(manifest, selectedDomains, selectedObjectiv
   details.className = 'sofos-objective-details';
   if (selected.size > 0) details.open = true;
 
-  const summary = document.createElement('summary');
-  summary.style.cursor = 'pointer';
-  summary.style.padding = '0.35rem 0';
-  summary.style.fontWeight = '600';
-  details.appendChild(summary);
-
+  const summary = el('summary', 'sofos-objective-summary');
+  const sumBadge = el('span', 'tag sofos-objective-summary-badge', 'All');
+  sumBadge.dataset.tone = 'blue';
+  summary.append(el('span', 'sofos-objective-summary-label', 'Filter by Objectives'), sumBadge);
   const body = el('div', 'stack sofos-objective-list');
-  details.appendChild(body);
+  details.append(summary, body);
 
   const allObjectives = [];
   if (Array.isArray(manifest?.domains)) {
@@ -330,12 +330,7 @@ export function buildObjectivePicker(manifest, selectedDomains, selectedObjectiv
   }
 
   let currentDomains = new Set((selectedDomains || ['1', '2', '3', '4', '5']).map(String));
-
-  const updateSummary = () => {
-    summary.textContent = selected.size > 0
-      ? `Objectives (${selected.size} selected)`
-      : 'Objectives (All in selected domains)';
-  };
+  const updateSummary = () => { sumBadge.textContent = selected.size > 0 ? `${selected.size} selected` : 'All in selected domains'; };
 
   const renderList = () => {
     body.innerHTML = '';

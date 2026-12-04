@@ -106,21 +106,9 @@ function triggerPrintAllTabs(doc, section, allPrintHost) {
   win?.print?.();
 }
 
-const CS_ARROW_BACK = '<svg class="ico" width="14" height="14" viewBox="1 1 14 14" aria-hidden="true" focusable="false"><path d="M14.5 8H2M7.5 2.5 2 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-// Build uniform top breadcrumb bar (← Back to Learn) with Print Sheet / Print All Tabs actions.
+// Build Cheat Sheets top utility bar with Print Sheet and Print All Tabs actions.
 function buildCheatSheetTopBar(doc, ctx, section, allPrintHost) {
   const bar = mk(doc, 'div', 'subscreen-bar');
-  const left = mk(doc, 'div', 'subscreen-bar-left');
-  const backBtn = mk(doc, 'button', 'small sofos-btn subscreen-back');
-  backBtn.type = 'button';
-  const lbl = mk(doc, 'span', 'lbl');
-  lbl.innerHTML = `${CS_ARROW_BACK}Back to Learn`;
-  backBtn.appendChild(lbl);
-  backBtn.addEventListener('click', () => { ctx?.navigate?.('learn'); });
-  left.appendChild(backBtn);
-  bar.appendChild(left);
-
   const actions = mk(doc, 'div', 'subscreen-bar-right actions sofos-action-row cheatsheet-actions');
   const printBtn = mk(doc, 'button', 'small sofos-btn cheatsheet-print-btn', 'Print Sheet');
   printBtn.type = 'button';
