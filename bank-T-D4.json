@@ -5277,7 +5277,7 @@
     "stem": "A CISO asks how investing in scripted host-hardening tools strengthens enterprise oversight beyond simply pushing locked-down server templates. Which set of four continuous awareness capabilities does NIST configuration-control guidance note such tooling can deliver?",
     "enemies": [
       "L04284",
-      "T40044"
+      "T40154"
     ],
     "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control CM-6 Configuration Settings, enhancement (1) Automated Management, Application, and Verification, discussion",
     "answers": [
@@ -7437,5 +7437,134 @@
     ],
     "hardness": null,
     "logit": null
+  },
+  {
+    "id": "T40154",
+    "bank": "test",
+    "domain": "4",
+    "objective": "4.6",
+    "term_id": "T4.6-024",
+    "point": "T4.6-024.cho",
+    "format": "match",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A SOC automation engineer inspects the filtered SIEM alert output in the exhibit to assign Microsoft Sentinel SOAR playbook actions. Match each item from the workflow to the action that fits its scope.",
+    "enemies": [
+      "L04283",
+      "T40118"
+    ],
+    "exhibit": {
+      "kind": "terminal",
+      "alt": "curl and jq pipeline output returning high-severity alert AL-102 (ssh-root-attempt on db01.example.com) and critical alert AL-103 (rce-webshell on web02.example.com) while excluding low-severity alerts.",
+      "text": "$ curl -sS https://siem.example.com/api/alerts | jq -r \\\n  '.alerts[] | select(.sev==\"high\" or .sev==\"critical\")'\nAL-102 high db01.example.com ssh-root-attempt\nAL-103 critical web02.example.com rce-webshell"
+    },
+    "ref_label": "Microsoft Learn, Automate threat response with playbooks in Microsoft Sentinel — Overview",
+    "left": [
+      {
+        "id": "1",
+        "text": "Alert AL-102 in the exhibit"
+      },
+      {
+        "id": "2",
+        "text": "Alert AL-103 in the exhibit"
+      },
+      {
+        "id": "3",
+        "text": "Informational alerts omitted by the filter"
+      },
+      {
+        "id": "4",
+        "text": "Notification step after containment completes"
+      }
+    ],
+    "right": [
+      {
+        "id": "R1",
+        "text": "Automatically isolate the compromised host and block the abused account prior to SOC paging"
+      },
+      {
+        "id": "R2",
+        "text": "Send a message to the security operations channel about the incident"
+      },
+      {
+        "id": "R3",
+        "text": "Open a ServiceNow ticket only after the incident is closed"
+      },
+      {
+        "id": "R4",
+        "text": "Collect related data and attach it to the incident so the team can decide"
+      },
+      {
+        "id": "R5",
+        "text": "Run a playbook manually on demand only if needed"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "R4",
+      "2": "R1",
+      "3": "R5",
+      "4": "R2"
+    },
+    "rationales": {
+      "1": "AL-102 is a high-severity ssh-root-attempt on db01.example.com, which records an attempt rather than confirmed execution, so enrichment collects related data and attaches it to the incident for analyst decisions.",
+      "2": "AL-103 is a critical rce-webshell alert on web02.example.com, indicating active compromise; Microsoft Sentinel guidance states a playbook can automatically isolate the machine and block the account before SOC notification.",
+      "3": "The jq filter passes only high and critical alerts, so excluded informational alerts trigger no automated rule and only run playbooks manually on demand if needed.",
+      "4": "Microsoft Sentinel guidance notes that containment runs before SOC notification, and orchestration sends a message to the security operations channel so analysts know about the incident."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "SIEM",
+      "SOAR",
+      "HTTPS"
+    ]
+  },
+  {
+    "id": "T40155",
+    "bank": "test",
+    "domain": "4",
+    "objective": "4.8",
+    "term_id": "T4.8-014",
+    "point": "T4.8-014.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A branch clinic sees overnight egress spikes toward an unknown external subnet, and analysts suspect malware or data exfiltration from an internal workstation. The perimeter devices have only a few gigabytes of local storage available for retention. Under NIST SP 800-61r2, which perimeter telemetry source best helps analysts identify the anomalous activity?",
+    "enemies": [
+      "L04222"
+    ],
+    "ref_label": "NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (August 2012) — Section 3.2.3, Table 3-2, Network flows",
+    "answers": [
+      {
+        "id": "A",
+        "text": "SNMP interface utilization counters from perimeter devices",
+        "rationale": "Interface utilization counters report aggregate link throughput, not the host-to-host sessions needed to isolate anomalous activity."
+      },
+      {
+        "id": "B",
+        "text": "BGP routing table change notifications from perimeter devices",
+        "rationale": "Routing table change notifications track autonomous-system path updates rather than internal workstation traffic caused by malware or exfiltration."
+      },
+      {
+        "id": "C",
+        "text": "Network flow information from perimeter devices",
+        "rationale": "NIST SP 800-61r2 Table 3-2 states that routers and other networking devices provide network flow information to find anomalous network activity caused by malware or data exfiltration, while staying compact enough for limited storage."
+      },
+      {
+        "id": "D",
+        "text": "Full packet capture streams from perimeter devices",
+        "rationale": "Full packet capture stores entire frames and payloads, which rapidly exhausts a few gigabytes of local storage."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Retention",
+      "Local"
+    ]
   }
 ]

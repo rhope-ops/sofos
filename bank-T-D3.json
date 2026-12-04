@@ -1366,7 +1366,8 @@
     "setting": "neutral",
     "stem": "A regional hospital plans to place a network intrusion prevention device capable of dropping hostile packets before they enter its clinical subnet. Based on the diagram, which node position meets this goal?",
     "enemies": [
-      "L30025"
+      "L30025",
+      "T30075"
     ],
     "exhibit": {
       "kind": "topology",
@@ -1832,7 +1833,8 @@
     "setting": "neutral",
     "stem": "A cloud platform architect connects an untrusted partner transit link, which partner analysts use for SQL and SSH sessions, to twelve internal analytics databases. The budget cannot pay for advanced security configuration on all twelve database nodes. Compliance requires inbound partner sessions to pass through a front-end gateway before they reach any database. Which perimeter component best meets these competing constraints?",
     "enemies": [
-      "L30205"
+      "L30205",
+      "T30076"
     ],
     "ref_label": "RFC 4949, Internet Security Glossary, Version 2 — bastion host",
     "answers": [
@@ -2767,6 +2769,86 @@
     "stem_clues": [
       "hub goes offline",
       "meets this continuity requirement"
+    ]
+  },
+  {
+    "id": "T30047",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.4",
+    "term_id": "T3.4-003",
+    "point": "T3.4-003.dis",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A municipal transit authority is selecting alternate recovery facilities for four operational departments with distinct budget, readiness, and deployment constraints. Match each departmental scenario on the left to the alternate site type on the right.",
+    "enemies": [
+      "L30128",
+      "L30130",
+      "T30058"
+    ],
+    "ref_label": "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems — Section 3.4.3 Alternate Sites",
+    "left": [
+      {
+        "id": "1",
+        "text": "Fare-clearing platform that must take fares again within hours, and whose own technicians cannot travel, so people at the recovery location must run it"
+      },
+      {
+        "id": "2",
+        "text": "Fleet scheduling office whose yearly recovery budget sits between the cheapest and the costliest choices on offer"
+      },
+      {
+        "id": "3",
+        "text": "Capital-projects archive that must keep its yearly recovery cost the lowest of the four and can stay offline for weeks"
+      },
+      {
+        "id": "4",
+        "text": "Field dispatch unit in a storm corridor whose recovery point cannot be chosen in advance, because it must be wherever the storm crews end up"
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Hot site"
+      },
+      {
+        "id": "B",
+        "text": "Warm site"
+      },
+      {
+        "id": "C",
+        "text": "Cold site"
+      },
+      {
+        "id": "D",
+        "text": "Mobile site"
+      },
+      {
+        "id": "E",
+        "text": "Mirrored site"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "A",
+      "2": "B",
+      "3": "C",
+      "4": "D"
+    },
+    "rationales": {
+      "1": "Hot sites are facilities appropriately sized to support system requirements and configured with the necessary system hardware, supporting infrastructure, and support personnel, so people at the site can run the platform.",
+      "2": "Warm sites are partially equipped office spaces that contain some or all of the system hardware, software, telecommunications, and power sources. Because equipment is purchased and maintained there, they fall in the middle of the cost spectrum.",
+      "3": "Cold sites are the least expensive to maintain, although they may require substantial time to acquire and install necessary equipment.",
+      "4": "Mobile sites are self-contained, transportable shells custom-fitted with the telecommunications and system equipment the system needs, and they may be delivered to the desired location."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Operational"
+    ],
+    "stem_clues": [
+      "alternate recovery facilities",
+      "operational departments with distinct"
     ]
   },
   {
@@ -3828,6 +3910,81 @@
     ]
   },
   {
+    "id": "T30066",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-010-M01",
+    "point": "T3.2-010-M01.def",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A Linux systems engineer hardens sshd on a jump server that administrators use to reach internal database hosts. Match each requirement from the hardening plan to the sshd_config keyword whose manual entry covers it.",
+    "enemies": [
+      "L30041",
+      "T30044"
+    ],
+    "ref_label": "sshd_config(5) manual page (OpenSSH, OpenBSD manual) — PermitRootLogin",
+    "left": [
+      {
+        "id": "1",
+        "text": "No remote session may open straight into the uid 0 account; staff connect as themselves and then use sudo"
+      },
+      {
+        "id": "2",
+        "text": "A phished secret typed at the prompt must not open a session; only a registered key pair may"
+      },
+      {
+        "id": "3",
+        "text": "The server must start checking on a silent laptop after 300 seconds instead of waiting longer"
+      },
+      {
+        "id": "4",
+        "text": "A session must close once two of the server's checks on a silent laptop go unanswered"
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "PermitRootLogin"
+      },
+      {
+        "id": "B",
+        "text": "PasswordAuthentication"
+      },
+      {
+        "id": "C",
+        "text": "AllowAgentForwarding"
+      },
+      {
+        "id": "D",
+        "text": "ClientAliveInterval"
+      },
+      {
+        "id": "E",
+        "text": "ClientAliveCountMax"
+      }
+    ],
+    "reusable_targets": false,
+    "key": {
+      "1": "A",
+      "2": "B",
+      "3": "D",
+      "4": "E"
+    },
+    "rationales": {
+      "1": "The uid 0 account is root, and the sshd_config manual says PermitRootLogin specifies whether root can log in using ssh.",
+      "2": "A secret typed at the prompt is a password, and the sshd_config manual says PasswordAuthentication specifies whether password authentication is allowed.",
+      "3": "The sshd_config manual says ClientAliveInterval sets a timeout in seconds after which, if no data has been received from the client, sshd sends a message to request a response.",
+      "4": "The sshd_config manual says ClientAliveCountMax sets the number of client alive messages sent without a reply, and that sshd disconnects the client when this threshold is reached."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Hardening"
+    ]
+  },
+  {
     "id": "T30067",
     "bank": "test",
     "domain": "3",
@@ -4167,6 +4324,205 @@
     "key_terms": [
       "Attack surface",
       "Audit"
+    ]
+  },
+  {
+    "id": "T30074",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-012",
+    "point": "T3.2-012.app",
+    "format": "single",
+    "level": 3,
+    "setting": "rush",
+    "stem": "MSgt Rush learns that an airman returns Monday from a six-month deployment to the same job. The airman's account still holds the files and group rights it had before the deployment, but nobody can sign in to it, and it shows no use for six months. Under NIST SP 800-53 AC-2, which account action fits the airman's return on Monday?",
+    "enemies": [
+      "L30057"
+    ],
+    "ref_label": "NIST SP 800-53 Rev. 5 — AC-2 Account Management",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Create a new account",
+        "rationale": "A new account starts without the files and group rights that the airman's existing account still holds, so the airman could not work in that account."
+      },
+      {
+        "id": "B",
+        "text": "Modify the existing account",
+        "rationale": "AC-2 lists modify as an action separate from enable, and the airman's files and group rights need no change for the same job."
+      },
+      {
+        "id": "C",
+        "text": "Enable the existing account",
+        "rationale": "AC-2 lists enable as one of its account actions, and enabling the existing account makes it usable again with the files and group rights it kept. Nothing else about the account needs to change for the airman to return to the same job."
+      },
+      {
+        "id": "D",
+        "text": "Remove the existing account",
+        "rationale": "AC-2 lists remove as an action separate from enable, and removing the account would take away the files and group rights the airman needs on Monday."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "NIST SP 800-53"
+    ]
+  },
+  {
+    "id": "T30075",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-001",
+    "point": "T3.2-001.dis",
+    "format": "place",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A water utility adds IDPS sensors to four links, and each link states two needs. Drag the sensor setup that meets both needs into each link's slot. A setup can fit more than one slot.",
+    "enemies": [
+      "L30026",
+      "T30022"
+    ],
+    "ref_label": "NIST SP 800-94 Guide to Intrusion Detection and Prevention Systems (IDPS) — Section 4.2.2 Sensor Locations",
+    "slots": [
+      {
+        "id": "1",
+        "text": "Plant-to-plant link: a sensor reboot must never pause meter data, and the only work site is an underground vault where the link runs between the two plants"
+      },
+      {
+        "id": "2",
+        "text": "Billing segment: an attack packet must be held back before it reaches the billing servers, and the team's free rack space sits beside the segment's distribution switch"
+      },
+      {
+        "id": "3",
+        "text": "Office floor: a sensor reboot must never pause staff traffic, and the change ticket allows only a settings change on the floor's existing switch"
+      },
+      {
+        "id": "4",
+        "text": "Internet uplink: a detected attack must be stopped at the link itself, and the only work site is the vault where the uplink enters the campus"
+      }
+    ],
+    "tokens": [
+      {
+        "id": "A",
+        "text": "Inline sensor"
+      },
+      {
+        "id": "B",
+        "text": "Passive sensor on a network tap"
+      },
+      {
+        "id": "C",
+        "text": "Passive sensor on a spanning port"
+      }
+    ],
+    "reusable_targets": true,
+    "key": {
+      "1": "B",
+      "2": "A",
+      "3": "C",
+      "4": "A"
+    },
+    "rationales": {
+      "1": "No traffic passes through a passive sensor, so a reboot cannot pause meter data, and in a vault with only the link itself a network tap gives the sensor its feed by a direct connection to the network media.",
+      "2": "Traffic must pass through an inline sensor, so it can hold back an attack packet before the packet reaches the servers; a passive sensor monitors only a copy of the traffic.",
+      "3": "No traffic passes through a passive sensor, so a reboot cannot pause staff traffic, and a settings change on a switch gives the sensor a spanning port, which can see all traffic going through the switch.",
+      "4": "Traffic must pass through an inline sensor, so it can stop an attack on the link itself; a passive sensor on a tap in the same vault monitors only a copy of the traffic."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Device placement"
+    ]
+  },
+  {
+    "id": "T30076",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-010-M04",
+    "point": "T3.2-010-M04.def",
+    "format": "place",
+    "level": 4,
+    "setting": "neutral",
+    "stem": "A perimeter engineer checks the INPUT chain of a hardened jump host that faces an untrusted network. Place the outcome of each inbound packet into its slot. An outcome can fit more than one slot.",
+    "enemies": [
+      "L30046",
+      "T30030"
+    ],
+    "exhibit": {
+      "kind": "table",
+      "alt": "iptables -L INPUT -n --line-numbers table with policy DROP. Rule 1 accepts TCP destination port 8443 from 198.51.100.0/24. Rule 2 accepts packets in state RELATED or ESTABLISHED from any source. Rule 3 accepts TCP destination port 22 from 203.0.113.0/24.",
+      "text": "$ iptables -L INPUT -n --line-numbers\nChain INPUT (policy DROP)\nnum  target  prot opt source  destination\n1  ACCEPT  6  --  198.51.100.0/24  0.0.0.0/0  tcp dpt:8443\n2  ACCEPT  0  --  0.0.0.0/0  0.0.0.0/0  ctstate RELATED,ESTABLISHED\n3  ACCEPT  6  --  203.0.113.0/24  0.0.0.0/0  tcp dpt:22"
+    },
+    "ref_label": "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy — Section 4 Firewall Policy",
+    "slots": [
+      {
+        "id": "1",
+        "text": "New connection request to TCP port 22 from 203.0.113.40"
+      },
+      {
+        "id": "2",
+        "text": "New connection request to TCP port 22 from 198.51.100.9"
+      },
+      {
+        "id": "3",
+        "text": "New connection request to TCP port 8443 from 198.51.100.9"
+      },
+      {
+        "id": "4",
+        "text": "New connection request to TCP port 8443 from 203.0.113.40"
+      },
+      {
+        "id": "5",
+        "text": "Reply packet on a software-update session that the jump host opened"
+      }
+    ],
+    "tokens": [
+      {
+        "id": "A",
+        "text": "Accepted by rule 1 of the chain"
+      },
+      {
+        "id": "B",
+        "text": "Accepted by rule 2 of the chain"
+      },
+      {
+        "id": "C",
+        "text": "Accepted by rule 3 of the chain"
+      },
+      {
+        "id": "D",
+        "text": "Dropped by the chain policy"
+      },
+      {
+        "id": "E",
+        "text": "Rejected by a REJECT rule of the chain"
+      }
+    ],
+    "reusable_targets": true,
+    "key": {
+      "1": "C",
+      "2": "D",
+      "3": "A",
+      "4": "D",
+      "5": "B"
+    },
+    "rationales": {
+      "1": "Source 203.0.113.40 is in 203.0.113.0/24 and the port is TCP 22, so rule 3 permits it. NIST SP 800-41 Revision 1 says stateful inspection checks packets to see if they are permitted by an existing firewall rule.",
+      "2": "Rule 3 permits TCP port 22 only from 203.0.113.0/24, and rule 1 permits 198.51.100.0/24 only on TCP port 8443, so no rule permits this new packet and the DROP policy blocks it. NIST SP 800-41 Revision 1 says firewalls should generally block all inbound traffic that has not been expressly permitted.",
+      "3": "Source 198.51.100.9 is in 198.51.100.0/24 and the port is TCP 8443, so rule 1 permits it. NIST SP 800-41 Revision 1 says stateful inspection checks packets to see if they are permitted by an existing firewall rule.",
+      "4": "Rule 1 permits TCP port 8443 only from 198.51.100.0/24, and rule 3 permits 203.0.113.0/24 only on TCP port 22, so no rule permits this new packet and the DROP policy blocks it. NIST SP 800-41 Revision 1 says firewalls should generally block all inbound traffic that has not been expressly permitted.",
+      "5": "A reply on a session that the host opened belongs to a tracked connection, so it matches rule 2, ctstate RELATED,ESTABLISHED. NIST SP 800-41 Revision 1 says stateful inspection keeps track of each connection in a state table."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Network"
     ]
   }
 ]

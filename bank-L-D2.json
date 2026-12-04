@@ -662,6 +662,54 @@
     ]
   },
   {
+    "id": "L20018",
+    "bank": "learning",
+    "domain": "2",
+    "objective": "2.1",
+    "term_id": "T2.1-008-M05",
+    "point": "T2.1-008-M05.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A scanner signs in to the admin console of a new building-control appliance with the password printed in its public quick-start guide, which is the same on every unit sold. Which weakness does this show?",
+    "enemies": [],
+    "ref_label": "MITRE CWE-1392 Use of Default Credentials — Description",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Use after free",
+        "rationale": "Use after free is a runtime memory defect that references freed memory, not a password shared by every unit."
+      },
+      {
+        "id": "B",
+        "text": "Missing authorization",
+        "rationale": "Missing authorization omits a permission check, while this console checks the password but every unit shares a published one."
+      },
+      {
+        "id": "C",
+        "text": "Use of default credentials",
+        "rationale": "CWE-1392 describes a product that uses default credentials, such as passwords or cryptographic keys, for potentially critical functionality."
+      },
+      {
+        "id": "D",
+        "text": "Deserialization of untrusted data",
+        "rationale": "Deserialization of untrusted data rebuilds hostile serialized payloads, which a shared published password does not involve."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Public"
+    ],
+    "stem_clues": [
+      "printed in its public quick-start guide",
+      "same on every unit sold"
+    ]
+  },
+  {
     "id": "L20019",
     "bank": "learning",
     "domain": "2",
@@ -2211,6 +2259,57 @@
     ]
   },
   {
+    "id": "L20057",
+    "bank": "learning",
+    "domain": "2",
+    "objective": "2.6",
+    "term_id": "T2.6-010",
+    "point": "T2.6-010.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "An attacker sends a few thousand crafted queries to a hosted image classifier and uses its confidence scores to rebuild recognizable faces from the photos the model learned from. In NIST AI 100-2 E2025, which attacker objective does this serve?",
+    "enemies": [
+      "L51034"
+    ],
+    "ref_label": "NIST AI 100-2 E2025 Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations — Section 2.1.2 Attacker goals and objectives, privacy compromise",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Availability disruption",
+        "rationale": "Availability disruption degrades model uptime or responsiveness through resource abuse."
+      },
+      {
+        "id": "B",
+        "text": "Integrity tampering",
+        "rationale": "Integrity tampering alters model predictions, weights, or outputs to produce incorrect results."
+      },
+      {
+        "id": "C",
+        "text": "Compute and memory exhaustion",
+        "rationale": "Compute and memory exhaustion consumes excessive processing or memory capacity to slow or crash inference."
+      },
+      {
+        "id": "D",
+        "text": "Privacy compromise",
+        "rationale": "NIST AI 100-2 E2025 says attackers who learn information about the training data or the ML model carry out data privacy or model privacy attacks."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Evasion",
+      "Jailbreaking"
+    ],
+    "stem_clues": [
+      "confidence scores",
+      "rebuild recognizable faces"
+    ]
+  },
+  {
     "id": "L20058",
     "bank": "learning",
     "domain": "2",
@@ -2844,6 +2943,55 @@
     "stem_clues": [
       "inside digital",
       "audio tracks, video clips, or text files"
+    ]
+  },
+  {
+    "id": "L20073",
+    "bank": "learning",
+    "domain": "2",
+    "objective": "2.3",
+    "term_id": "T2.3-009",
+    "point": "T2.3-009.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "After a user followed steps shown on a web page, the laptop's Run history holds a PowerShell download string that the user never typed. Which execution vector did the page abuse?",
+    "enemies": [],
+    "ref_label": "ATT&CK T1204.004 User Execution: Malicious Copy and Paste — Technique description",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Drive-by download or plugin overflow",
+        "rationale": "A drive-by download or a buffer overflow runs automatically through a software flaw without asking the victim to paste a command."
+      },
+      {
+        "id": "B",
+        "text": "Malicious pasting of a command",
+        "rationale": "The reference describes fake error messages or CAPTCHA prompts that instruct users to open a terminal or Run dialog and execute an arbitrary command."
+      },
+      {
+        "id": "C",
+        "text": "Server-side request forgery",
+        "rationale": "Server-side request forgery tricks a remote server into making requests rather than instructing a local user to run commands."
+      },
+      {
+        "id": "D",
+        "text": "SQL injection payload delivery",
+        "rationale": "SQL injection targets backend database queries instead of coaxing a visitor into executing a desktop command."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "PowerShell",
+      "User"
+    ],
+    "stem_clues": [
+      "Run history holds a PowerShell download string",
+      "user never typed"
     ]
   },
   {
@@ -15688,6 +15836,77 @@
     "logit": null,
     "key_terms": [
       "User enumeration"
+    ]
+  },
+  {
+    "id": "L20350",
+    "bank": "learning",
+    "domain": "2",
+    "objective": "2.3",
+    "term_id": "T2.3-038",
+    "point": "T2.3-038.app",
+    "format": "match",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A data center's security office reviews last week's outside-guest visits. Pair each visit with the PE-3(d) or PE-8 measure from SP 800-53 that the site has to add or tighten. A measure can fit more than one visit.",
+    "enemies": [
+      "T20025"
+    ],
+    "ref_label": "SP 800-53 Rev. 5 — PE-3 Physical Access Control, control item d",
+    "left": [
+      {
+        "id": "1",
+        "text": "A trainer signs in at the lobby, walks alone to a room on the restricted floor, and stays in that room all day; the trainer's guest card opens no other door."
+      },
+      {
+        "id": "2",
+        "text": "A host stays at a cabler's side in the cage while the cabler plugs a personal laptop into a core switch that the job never named."
+      },
+      {
+        "id": "3",
+        "text": "Each guest in the server hall on Tuesday had a host beside them all day, yet a week later the security office cannot say who came in that day."
+      },
+      {
+        "id": "4",
+        "text": "A host walks with a photographer through the hall for a brochure shoot, and the photographer takes close-ups of rack labels and screens that the shoot plan never listed."
+      }
+    ],
+    "right": [
+      {
+        "id": "A",
+        "text": "Escort the visitor"
+      },
+      {
+        "id": "B",
+        "text": "Control the visitor's activity"
+      },
+      {
+        "id": "C",
+        "text": "Keep a visitor access record"
+      },
+      {
+        "id": "D",
+        "text": "Issue the visitor a guest card"
+      }
+    ],
+    "reusable_targets": true,
+    "key": {
+      "1": "A",
+      "2": "B",
+      "3": "C",
+      "4": "B"
+    },
+    "rationales": {
+      "1": "The trainer signed in, held a guest card and stayed in one room, but nobody went along onto the restricted floor. NIST SP 800-53 PE-3(d) says to escort visitors.",
+      "2": "A host was present, but the cabler still did work the job never named. NIST SP 800-53 PE-3(d) says to control visitor activity as well as to escort visitors.",
+      "3": "Every guest had a host, but the site cannot show who entered. NIST SP 800-53 PE-8 says to maintain visitor access records to the facility where the system resides.",
+      "4": "The host walked with the photographer, but the photographer still took pictures the plan never listed. NIST SP 800-53 PE-3(d) says to control visitor activity as well as to escort visitors."
+    },
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Collaboration tools",
+      "Mobile devices"
     ]
   }
 ]
