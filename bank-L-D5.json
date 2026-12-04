@@ -3298,6 +3298,55 @@
     ]
   },
   {
+    "id": "L52044",
+    "bank": "learning",
+    "domain": "5",
+    "objective": "5.2",
+    "term_id": "T5.2-025",
+    "point": "T5.2-025.cal",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A warehouse server cluster is valued at $200,000. A regional power outage causes a 25% exposure factor and is expected to occur once every two years (ARO = 0.5). What expected yearly dollar loss should the risk team budget?",
+    "enemies": [],
+    "ref_label": "SY0-801 Tier 2 Consensus Quantitative Risk Formulas (D53) — SLE, ARO, and ALE Calculation",
+    "answers": [
+      {
+        "id": "A",
+        "text": "$25,000",
+        "rationale": "SLE = $200,000 x 0.25 = $50,000; ALE = SLE x ARO = $50,000 x 0.5 = $25,000 per year."
+      },
+      {
+        "id": "B",
+        "text": "$50,000",
+        "rationale": "$50,000 is the Single Loss Expectancy (SLE) for one event, before multiplying by the 0.5 annual rate of occurrence."
+      },
+      {
+        "id": "C",
+        "text": "$100,000",
+        "rationale": "$100,000 multiplies the full asset value by 0.5 while ignoring the 25% exposure factor."
+      },
+      {
+        "id": "D",
+        "text": "$12,500",
+        "rationale": "$12,500 divides the expected annual loss in half a second time, understating ALE."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "ARO",
+      "Exposure Factor"
+    ],
+    "stem_clues": [
+      "25% exposure factor",
+      "regional power outage"
+    ]
+  },
+  {
     "id": "L53001",
     "bank": "learning",
     "domain": "5",
@@ -4465,6 +4514,155 @@
     "stem_clues": [
       "TLS 1.3",
       "compliance obligations"
+    ]
+  },
+  {
+    "id": "L53033",
+    "bank": "learning",
+    "domain": "5",
+    "objective": "5.3",
+    "term_id": "T5.3-012",
+    "point": "T5.3-012.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "An enterprise plans to hire the same managed security provider for several projects over three years and wants one overarching contract covering liability, billing, and dispute terms so each project only needs a short task schedule. Which agreement fits this role?",
+    "enemies": [],
+    "ref_label": "SY0-801 Tier 2 Consensus Third-Party Agreement Definitions (D53) — Master Services Agreement (MSA)",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Non-disclosure agreement (NDA)",
+        "rationale": "An NDA protects confidential information shared between parties, but it does not govern billing, liability, or multi-project delivery terms."
+      },
+      {
+        "id": "B",
+        "text": "Master services agreement (MSA)",
+        "rationale": "An MSA establishes overarching legal, commercial, and governance terms that apply across multiple future projects or statements of work."
+      },
+      {
+        "id": "C",
+        "text": "Service-level agreement (SLA)",
+        "rationale": "An SLA defines measurable uptime and response targets rather than the overarching legal framework for multiple future projects."
+      },
+      {
+        "id": "D",
+        "text": "Statement of work (SOW)",
+        "rationale": "An SOW details deliverables and timelines for a single specific engagement rather than the overarching multi-project legal framework."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "SOC 2 Type 1"
+    ],
+    "stem_clues": [
+      "one overarching contract",
+      "each project only needs a short task schedule"
+    ]
+  },
+  {
+    "id": "L53034",
+    "bank": "learning",
+    "domain": "5",
+    "objective": "5.3",
+    "term_id": "T5.3-018-M01",
+    "point": "T5.3-018-M01.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A newly launched SaaS vendor needs an independent Trust Services Criteria report quickly to prove its controls are properly designed as of a single snapshot date before a full observation window finishes. Which report meets this need?",
+    "enemies": [
+      "L53035"
+    ],
+    "ref_label": "AICPA SOC 2 Trust Services Criteria — Attestation Overview (D53) — SOC 2 Type 1 vs Type 2",
+    "answers": [
+      {
+        "id": "A",
+        "text": "SOC 2 Type 2 report",
+        "rationale": "SOC 2 Type 2 evaluates operating effectiveness over an observation period, not just control design on a single snapshot date."
+      },
+      {
+        "id": "B",
+        "text": "Penetration test executive summary",
+        "rationale": "A penetration test summary reports exploitable technical findings rather than formal Trust Services Criteria control design attestation."
+      },
+      {
+        "id": "C",
+        "text": "SOC 2 Type 1 report",
+        "rationale": "A SOC 2 Type 1 report evaluates the suitability of a service organization control design at a specific point in time."
+      },
+      {
+        "id": "D",
+        "text": "SOC 1 Type 2 report",
+        "rationale": "SOC 1 Type 2 focuses on internal controls over financial reporting over a period of time rather than Trust Services Criteria design at one date."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "SaaS",
+      "Snapshot"
+    ],
+    "stem_clues": [
+      "properly designed",
+      "single snapshot date"
+    ]
+  },
+  {
+    "id": "L53035",
+    "bank": "learning",
+    "domain": "5",
+    "objective": "5.3",
+    "term_id": "T5.3-018-M02",
+    "point": "T5.3-018-M02.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Before migrating regulated customer records to a hosting provider, a bank requires independent audit evidence that the provider security controls operated effectively throughout the past six months. Which attestation should the bank request?",
+    "enemies": [
+      "L53034"
+    ],
+    "ref_label": "AICPA SOC 2 Trust Services Criteria — Attestation Overview (D53) — SOC 2 Type 1 vs Type 2",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Vendor self-assessment questionnaire",
+        "rationale": "A self-assessment questionnaire is vendor-completed and does not provide independent audit proof of sustained operating effectiveness."
+      },
+      {
+        "id": "B",
+        "text": "SOC 2 Type 1 report",
+        "rationale": "SOC 2 Type 1 evaluates control design only at a single point in time, not operating effectiveness across six months."
+      },
+      {
+        "id": "C",
+        "text": "Business continuity tabletop summary",
+        "rationale": "A tabletop summary documents an internal recovery exercise rather than independent verification of security controls over six months."
+      },
+      {
+        "id": "D",
+        "text": "SOC 2 Type 2 report",
+        "rationale": "A SOC 2 Type 2 report evaluates both control design and operating effectiveness across a specified observation period."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Audit"
+    ],
+    "stem_clues": [
+      "operated effectively",
+      "throughout the past six months"
     ]
   },
   {
@@ -7511,6 +7709,205 @@
     ]
   },
   {
+    "id": "L55040",
+    "bank": "learning",
+    "domain": "5",
+    "objective": "5.5",
+    "term_id": "T5.5-007",
+    "point": "T5.5-007.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A cybersecurity analyst pivots across recurring intrusions by mapping four linked elements for each event: the actor behind it, the malware deployed, the command servers used, and the targeted organization. Which framework structures events into these four vertices?",
+    "enemies": [],
+    "ref_label": "Diamond Model of Intrusion Analysis — Core Vertices (D53) — Core Features",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Diamond Model of Intrusion Analysis",
+        "rationale": "The Diamond Model structures each intrusion event around four core vertices: adversary, capability, infrastructure, and victim."
+      },
+      {
+        "id": "B",
+        "text": "STRIDE threat modeling",
+        "rationale": "STRIDE categorizes software threat types (spoofing, tampering, repudiation, information disclosure, DoS, elevation) rather than four intrusion vertices."
+      },
+      {
+        "id": "C",
+        "text": "Cyber Kill Chain",
+        "rationale": "The Cyber Kill Chain models seven sequential intrusion stages rather than four relational vertices."
+      },
+      {
+        "id": "D",
+        "text": "Common Vulnerability Scoring System",
+        "rationale": "CVSS scores individual vulnerability severity rather than linking adversary, capability, infrastructure, and victim."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Targeted",
+      "Servers"
+    ],
+    "stem_clues": [
+      "actor behind it",
+      "malware deployed, the command servers used, and the targeted organization"
+    ]
+  },
+  {
+    "id": "L55041",
+    "bank": "learning",
+    "domain": "5",
+    "objective": "5.5",
+    "term_id": "T5.5-008",
+    "point": "T5.5-008.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Before an internal security assessment begins, the board approves a formal document granting assessors unrestricted access to logs and staff while affirming that assessors report independently of IT operations. Which governance document is this?",
+    "enemies": [],
+    "ref_label": "SY0-801 Tier 2 Consensus Audit Governance Definitions (D53) — Audit Charter",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Risk register",
+        "rationale": "A risk register tracks identified risks, owners, and mitigation status rather than granting audit authority and independence."
+      },
+      {
+        "id": "B",
+        "text": "Audit charter",
+        "rationale": "An audit charter is formally approved by senior governance to define the audit function purpose, authority, scope, and independence."
+      },
+      {
+        "id": "C",
+        "text": "System security plan",
+        "rationale": "A system security plan documents control implementations for a specific system rather than chartering audit independence."
+      },
+      {
+        "id": "D",
+        "text": "Incident response playbook",
+        "rationale": "A playbook details step-by-step response tasks during an event rather than authorizing independent audit scope."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Known environment",
+      "Questionnaires/surveys"
+    ],
+    "stem_clues": [
+      "unrestricted access to logs and staff",
+      "report independently of IT operations"
+    ]
+  },
+  {
+    "id": "L55042",
+    "bank": "learning",
+    "domain": "5",
+    "objective": "5.5",
+    "term_id": "T5.5-029-M01",
+    "point": "T5.5-029-M01.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A multinational manufacturer asks its compliance office to adopt a globally auditable management standard built around risk treatment, leadership reviews, and continuous improvement of enterprise security controls. Which standard matches this compliance goal?",
+    "enemies": [
+      "L30214",
+      "L55043"
+    ],
+    "ref_label": "ISO/IEC 27001 Information security management systems — Governance Overview (D53) — Governance and Certification",
+    "answers": [
+      {
+        "id": "A",
+        "text": "ISO/IEC 42001",
+        "rationale": "ISO/IEC 42001 focuses specifically on artificial intelligence management systems rather than broad enterprise information security governance."
+      },
+      {
+        "id": "B",
+        "text": "OWASP ASVS",
+        "rationale": "OWASP ASVS is a web application verification standard rather than an organization-wide auditable governance framework."
+      },
+      {
+        "id": "C",
+        "text": "ISO/IEC 27001 governance framework",
+        "rationale": "ISO/IEC 27001 provides the globally auditable risk-based framework for enterprise information security governance and continuous improvement."
+      },
+      {
+        "id": "D",
+        "text": "MITRE ATT&CK",
+        "rationale": "MITRE ATT&CK is a knowledge base of adversary tactics and techniques rather than an auditable compliance governance standard."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Compliance"
+    ],
+    "stem_clues": [
+      "globally auditable management standard",
+      "risk treatment, leadership reviews, and continuous improvement"
+    ]
+  },
+  {
+    "id": "L55043",
+    "bank": "learning",
+    "domain": "5",
+    "objective": "5.5",
+    "term_id": "T5.5-029-M06",
+    "point": "T5.5-029-M06.def",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "A healthcare firm deploying clinical decision-support models wants an international management system standard specifically designed to oversee artificial intelligence lifecycle risks, transparency, and accountability. Which standard applies?",
+    "enemies": [
+      "L55042"
+    ],
+    "ref_label": "ISO/IEC 42001 Artificial intelligence management system — Overview (D53) — Scope Overview",
+    "answers": [
+      {
+        "id": "A",
+        "text": "ISO/IEC 27001",
+        "rationale": "ISO/IEC 27001 governs general information security management systems rather than AI-specific lifecycle and oversight requirements."
+      },
+      {
+        "id": "B",
+        "text": "ISO/IEC 27701",
+        "rationale": "ISO/IEC 27701 extends ISO/IEC 27001 for privacy information management rather than dedicated artificial intelligence management."
+      },
+      {
+        "id": "C",
+        "text": "ISO 31000",
+        "rationale": "ISO 31000 provides general enterprise risk management guidelines rather than a certifiable AI management system standard."
+      },
+      {
+        "id": "D",
+        "text": "ISO/IEC 42001",
+        "rationale": "ISO/IEC 42001 specifies requirements for establishing, implementing, maintaining, and continually improving an artificial intelligence management system."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Artificial Intelligence"
+    ],
+    "stem_clues": [
+      "oversee artificial intelligence lifecycle risks",
+      "international management system standard"
+    ]
+  },
+  {
     "id": "L56001",
     "bank": "learning",
     "domain": "5",
@@ -7638,6 +8035,7 @@
     "setting": "neutral",
     "stem": "After evaluating simulated email lure results with a difficulty rating scale, a program lead assigns extra exercises to one department. What is the purpose of this corrective assignment?",
     "enemies": [
+      "L10148",
       "T56013"
     ],
     "ref_label": "NIST SP 800-50 Rev. 1 — Section 4",

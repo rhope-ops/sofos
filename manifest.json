@@ -1,6 +1,6 @@
 {
   "version": "v2.0.2",
-  "bankVersion": "v2-1-4b4ca1c1",
+  "bankVersion": "v2-1-474a5213",
   "build": 1,
   "canonicalUrl": "https://sofos.pages.dev",
   "domains": [
@@ -9,7 +9,7 @@
       "code": "D1",
       "name": "General Security Concepts",
       "weight": 0.16,
-      "learningCount": 126,
+      "learningCount": 128,
       "testCount": 73,
       "objectives": [
         {
@@ -31,7 +31,7 @@
       "code": "D2",
       "name": "Threats, Vulnerabilities, and Mitigations",
       "weight": 0.24,
-      "learningCount": 295,
+      "learningCount": 296,
       "testCount": 114,
       "objectives": [
         {
@@ -65,7 +65,7 @@
       "code": "D3",
       "name": "Security Architecture",
       "weight": 0.19,
-      "learningCount": 178,
+      "learningCount": 179,
       "testCount": 71,
       "objectives": [
         {
@@ -133,7 +133,7 @@
       "code": "D5",
       "name": "Security Program Management and Oversight",
       "weight": 0.14,
-      "learningCount": 173,
+      "learningCount": 181,
       "testCount": 79,
       "objectives": [
         {
@@ -3617,6 +3617,24 @@
       "hardness": null,
       "logit": null
     },
+    "L10148": {
+      "bank": "learning",
+      "domain": "1",
+      "objective": "1.1",
+      "level": 2,
+      "format": "single",
+      "hardness": null,
+      "logit": null
+    },
+    "L10149": {
+      "bank": "learning",
+      "domain": "1",
+      "objective": "1.1",
+      "level": 2,
+      "format": "single",
+      "hardness": null,
+      "logit": null
+    },
     "L20002": {
       "bank": "learning",
       "domain": "2",
@@ -6272,6 +6290,15 @@
       "hardness": null,
       "logit": null
     },
+    "L20351": {
+      "bank": "learning",
+      "domain": "2",
+      "objective": "2.2",
+      "level": 2,
+      "format": "single",
+      "hardness": null,
+      "logit": null
+    },
     "L30001": {
       "bank": "learning",
       "domain": "3",
@@ -7874,6 +7901,15 @@
       "hardness": null,
       "logit": null
     },
+    "L30214": {
+      "bank": "learning",
+      "domain": "3",
+      "objective": "3.3",
+      "level": 1,
+      "format": "single",
+      "hardness": null,
+      "logit": null
+    },
     "L51001": {
       "bank": "learning",
       "domain": "5",
@@ -8450,6 +8486,15 @@
       "hardness": null,
       "logit": null
     },
+    "L52044": {
+      "bank": "learning",
+      "domain": "5",
+      "objective": "5.2",
+      "level": 3,
+      "format": "single",
+      "hardness": null,
+      "logit": null
+    },
     "L53001": {
       "bank": "learning",
       "domain": "5",
@@ -8654,6 +8699,33 @@
       "objective": "5.3",
       "level": 3,
       "format": "choose-n",
+      "hardness": null,
+      "logit": null
+    },
+    "L53033": {
+      "bank": "learning",
+      "domain": "5",
+      "objective": "5.3",
+      "level": 2,
+      "format": "single",
+      "hardness": null,
+      "logit": null
+    },
+    "L53034": {
+      "bank": "learning",
+      "domain": "5",
+      "objective": "5.3",
+      "level": 2,
+      "format": "single",
+      "hardness": null,
+      "logit": null
+    },
+    "L53035": {
+      "bank": "learning",
+      "domain": "5",
+      "objective": "5.3",
+      "level": 2,
+      "format": "single",
       "hardness": null,
       "logit": null
     },
@@ -9193,6 +9265,42 @@
       "domain": "5",
       "objective": "5.5",
       "level": 2,
+      "format": "single",
+      "hardness": null,
+      "logit": null
+    },
+    "L55040": {
+      "bank": "learning",
+      "domain": "5",
+      "objective": "5.5",
+      "level": 2,
+      "format": "single",
+      "hardness": null,
+      "logit": null
+    },
+    "L55041": {
+      "bank": "learning",
+      "domain": "5",
+      "objective": "5.5",
+      "level": 2,
+      "format": "single",
+      "hardness": null,
+      "logit": null
+    },
+    "L55042": {
+      "bank": "learning",
+      "domain": "5",
+      "objective": "5.5",
+      "level": 2,
+      "format": "single",
+      "hardness": null,
+      "logit": null
+    },
+    "L55043": {
+      "bank": "learning",
+      "domain": "5",
+      "objective": "5.5",
+      "level": 1,
       "format": "single",
       "hardness": null,
       "logit": null
