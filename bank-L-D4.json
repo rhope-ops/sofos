@@ -952,7 +952,7 @@
     "term_id": "T4.1-021",
     "point": "T4.1-021.dis",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "Crafted HTTP requests pass the legacy firewall at the network edge and reach an internal portal. Which function of the legacy firewall let these requests through?",
     "enemies": [
@@ -967,7 +967,7 @@
       },
       {
         "id": "B",
-        "text": "Judging traffic while ignoring payload content",
+        "text": "Filtering traffic by headers without inspecting payload content",
         "rationale": "Per NIST SP 800-41 Rev 1, packet filters are not concerned about the content of packets, so a legacy packet filter passes crafted HTTP requests that an application-layer inspection engine could examine."
       },
       {
