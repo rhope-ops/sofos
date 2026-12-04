@@ -218,8 +218,8 @@
     "answers": [
       {
         "id": "A",
-        "text": "To absorb normal customer traffic during peak maintenance windows",
-        "rationale": "Decoys are not built to serve legitimate production workloads during routine maintenance."
+        "text": "To absorb customer traffic and spare live servers during maintenance windows",
+        "rationale": "Decoys are not built to serve legitimate production workloads, so they do not take load off live servers during maintenance."
       },
       {
         "id": "B",
@@ -233,7 +233,7 @@
       },
       {
         "id": "D",
-        "text": "To draw adversaries in and divert attacks from live systems",
+        "text": "To divert attacks from live systems by attracting adversaries",
         "rationale": "Decoys such as honeypots are established to attract adversaries and deflect attacks away from operational systems."
       }
     ],
@@ -258,9 +258,9 @@
     "term_id": "T4.1-006",
     "point": "T4.1-006.pur",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
-    "stem": "A defensive team builds an entire simulated subnet of fake servers and workstations called a honeynet. Why does the team deploy this multi-host deception environment?",
+    "stem": "A defensive team sets up a honeynet, a separate subnet of servers and workstations. Why does the team deploy it?",
     "enemies": [
       "L04006"
     ],
@@ -268,7 +268,7 @@
     "answers": [
       {
         "id": "A",
-        "text": "To lure attackers and steer probes away from real assets",
+        "text": "To draw attacker probes away from real assets",
         "rationale": "Honeynets are established as decoys to attract adversaries and deflect attacks away from operational systems."
       },
       {
@@ -283,8 +283,8 @@
       },
       {
         "id": "D",
-        "text": "To archive encrypted backups off the main corporate LAN",
-        "rationale": "Backup archives preserve recovery copies of real files rather than acting as deception targets."
+        "text": "To archive and encrypt backups off the main corporate LAN",
+        "rationale": "Archiving and encrypting backups preserves recovery copies of real files rather than acting as deception targets."
       }
     ],
     "key": [
@@ -296,10 +296,6 @@
       "Defensive",
       "Honeynet",
       "Servers"
-    ],
-    "stem_clues": [
-      "entire simulated subnet",
-      "called a honeynet"
     ]
   },
   {
@@ -595,7 +591,7 @@
     "format": "match",
     "level": 2,
     "setting": "neutral",
-    "stem": "A security architect reviews four defensive sensor behaviors observed across a campus LAN. Match each observed behavior to the specific detection or prevention action it demonstrates.",
+    "stem": "A security architect reviews four sensor behaviors seen across a campus LAN. Match each behavior to the process it shows. A target may be used more than once.",
     "enemies": [
       "L04015",
       "T40019"
@@ -604,61 +600,48 @@
     "left": [
       {
         "id": "P1",
-        "text": "Logs a malformed SQL payload and sends an alert to the SOC without dropping the session"
+        "text": "Logs a malformed SQL payload and opens a SOC ticket for review"
       },
       {
         "id": "P2",
-        "text": "Identifies an active exploit attempt and resets the TCP connection inline"
+        "text": "Sends TCP resets to end an exploit session in progress"
       },
       {
         "id": "P3",
-        "text": "Flags an anomalous port sweep observed from a passive switch mirror port"
+        "text": "Flags a port sweep seen in frames copied from a switch mirror port"
       },
       {
         "id": "P4",
-        "text": "Detects a buffer-overflow signature and drops the malicious packet before it reaches the server"
+        "text": "Discards a buffer-overflow packet before it reaches the server"
       }
     ],
     "right": [
       {
         "id": "R1",
-        "text": "Passive notify-only IDS (logs and signals SOC, no drop)"
+        "text": "Intrusion detection only"
       },
       {
         "id": "R2",
-        "text": "In-path IPS (terminates TCP session)"
-      },
-      {
-        "id": "R3",
-        "text": "Out-of-band IDS (SPAN port monitoring)"
-      },
-      {
-        "id": "R4",
-        "text": "Inline active IPS (pre-delivery frame drop)"
+        "text": "Intrusion prevention"
       }
     ],
-    "reusable_targets": false,
+    "reusable_targets": true,
     "key": {
       "P1": "R1",
       "P2": "R2",
-      "P3": "R3",
-      "P4": "R4"
+      "P3": "R1",
+      "P4": "R2"
     },
     "rationales": {
-      "P1": "Logging and alerting without interfering with traffic is pure intrusion detection under NIST SP 800-94. Because no blocking action occurs, the malicious session continues uninterrupted.",
-      "P2": "Resetting a live TCP connection inline attempts to stop a detected possible incident, which defines intrusion prevention. Active session termination halts exploit progression in real time.",
-      "P3": "Monitoring a passive switch mirror port allows the sensor to observe and alert on reconnaissance without sitting in the forwarding path. Out-of-band sensors perform intrusion detection only.",
-      "P4": "Dropping a malicious buffer-overflow packet before server delivery actively stops the detected attack. Inline packet dropping is a core intrusion prevention capability under NIST SP 800-94."
+      "P1": "Logging the payload and raising a ticket finds the possible incident but makes no attempt to stop it. Under NIST SP 800-94 that is detection without the added stopping step.",
+      "P2": "Ending the exploit session with TCP resets is an attempt to stop a detected possible incident. NIST SP 800-94 defines that added attempt as intrusion prevention.",
+      "P3": "A sensor that sees only copied frames from a mirror port reports what it finds but does not act on the live traffic. It performs detection with no attempt to stop the sweep.",
+      "P4": "Discarding the malicious packet before delivery is an attempt to stop the detected attack. NIST SP 800-94 defines that added attempt as intrusion prevention."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "LAN",
-      "Detection",
-      "Defensive"
-    ],
-    "stem_clues": [
-      "defensive sensor behaviors"
+      "LAN"
     ]
   },
   {
@@ -818,7 +801,7 @@
     "term_id": "T4.1-017",
     "point": "T4.1-017.pur",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "A cloud operations team enables rate limiting on its WAF gateway. What primary function does this feature perform?",
     "enemies": [
@@ -839,12 +822,12 @@
       },
       {
         "id": "C",
-        "text": "Assigning IP addresses to newly provisioned web servers",
-        "rationale": "Address provisioning configures host networking rather than controlling incoming request volume."
+        "text": "Assigning IP addresses and hostnames to new web servers",
+        "rationale": "Address and hostname provisioning configures host networking rather than controlling incoming request volume."
       },
       {
         "id": "D",
-        "text": "Detecting and blocking abnormally high traffic volumes",
+        "text": "Blocking abnormally high levels of inbound web traffic",
         "rationale": "Rate limiting on a web application firewall helps detect and block abnormally high levels of traffic."
       }
     ],
@@ -919,7 +902,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "Why do organizations consolidate multiple perimeter security features into a unified threat management appliance instead of separate boxes?",
+    "stem": "Why do organizations deploy a unified threat management appliance at the network perimeter?",
     "enemies": [
       "L04260",
       "T40130"
@@ -928,23 +911,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "It isolates each inspection engine onto dedicated physical hardware",
-        "rationale": "Consolidating features onto one appliance shares hardware, not isolating each engine on separate hosts."
+        "text": "It removes the need for host-based firewalls on internal systems",
+        "rationale": "A perimeter appliance filters traffic at the network edge only, so it does not protect hosts from traffic that is already inside the network."
       },
       {
         "id": "B",
-        "text": "It distributes policy administration across independent vendor consoles",
-        "rationale": "A consolidated appliance unifies administration, not splitting management across separate consoles."
+        "text": "It guarantees more throughput than a set of single-purpose devices",
+        "rationale": "Running many inspection features on one system adds load to that system, so a UTM appliance does not guarantee more throughput."
       },
       {
         "id": "C",
         "text": "It simplifies configuring and maintaining security policy across a single system",
-        "rationale": "Consolidating perimeter controls simplifies setting and maintaining policy on one system and reduces rule inconsistency across engines."
+        "rationale": "NIST says it is easier to set and maintain policy on a single system than on many systems, which is the benefit of a UTM appliance."
       },
       {
         "id": "D",
-        "text": "It separates traffic routing from packet inspection across distinct tiers",
-        "rationale": "Combining perimeter features into one box merges inspection and filtering, not splitting them into tiers."
+        "text": "It encrypts all traffic that crosses the network perimeter",
+        "rationale": "Encryption of traffic in transit is the job of VPN or TLS, not the purpose of combining perimeter security features."
       }
     ],
     "key": [
@@ -953,10 +936,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Unified threat management"
+      "Unified threat management",
+      "Network"
     ],
     "stem_clues": [
-      "consolidate multiple perimeter",
+      "network perimeter",
       "unified threat management"
     ]
   },
@@ -968,9 +952,9 @@
     "term_id": "T4.1-021",
     "point": "T4.1-021.dis",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "An engineer replaces a legacy packet filter with an OSI Layer-7 gateway after crafted HTTP requests reach an internal portal. Which function describes the retired device?",
+    "stem": "Crafted HTTP requests pass the legacy firewall at the network edge and reach an internal portal. Which function of the legacy firewall let these requests through?",
     "enemies": [
       "T40020"
     ],
@@ -979,22 +963,22 @@
       {
         "id": "A",
         "text": "Tracking connection states across active transport sessions",
-        "rationale": "Maintaining state tables across active transport sessions is a stateful inspection capability rather than how basic packet filters operate."
+        "rationale": "Tracking connection states records which sessions are open, which does not explain why crafted requests inside an allowed session pass."
       },
       {
         "id": "B",
-        "text": "Checking address and port fields while ignoring payload content",
-        "rationale": "Per NIST SP 800-41 Rev 1, packet filters ignore packet content, whereas application firewalls run an engine inspecting application protocols."
+        "text": "Judging traffic while ignoring payload content",
+        "rationale": "Per NIST SP 800-41 Rev 1, packet filters are not concerned about the content of packets, so a legacy packet filter passes crafted HTTP requests that an application-layer inspection engine could examine."
       },
       {
         "id": "C",
         "text": "Analyzing application protocols through a dedicated proxy engine",
-        "rationale": "Inspecting protocols at the application layer through a dedicated engine describes the replacement application firewall, not a packet filter."
+        "rationale": "An inspection engine that analyzes protocols at the application layer examines the HTTP requests themselves, so it does not explain why crafted requests passed unchecked."
       },
       {
         "id": "D",
-        "text": "Decrypting outbound tunnels to scan embedded files for signatures",
-        "rationale": "Decrypting tunnels to inspect embedded files against signatures requires higher-layer TLS inspection rather than basic packet filtering."
+        "text": "Decrypting outbound tunnels and scanning embedded files for signatures",
+        "rationale": "Decrypting tunnels and scanning embedded files against signatures examines what the traffic carries, so it does not explain why crafted requests passed unchecked."
       }
     ],
     "key": [
@@ -1004,10 +988,9 @@
     "logit": null,
     "key_terms": [
       "HTTP",
-      "Device"
+      "Network"
     ],
     "stem_clues": [
-      "legacy packet filter",
       "crafted HTTP requests"
     ]
   },
@@ -1019,7 +1002,7 @@
     "term_id": "T4.1-022",
     "point": "T4.1-022.def",
     "format": "place",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A security engineer maps four DLP enforcement points to the data state and control locus they protect. Place the matching DLP enforcement token into each slot.",
     "enemies": [
@@ -1033,15 +1016,15 @@
       },
       {
         "id": "S2",
-        "text": "Inspecting outbound SMTP attachments crossing the perimeter mail gateway"
+        "text": "Inspecting outbound SMTP attachments crossing the boundary mail gateway"
       },
       {
         "id": "S3",
-        "text": "Scanning stored archive shares on a file server for unencrypted tax IDs"
+        "text": "Searching archive shares on a departmental server for unencrypted tax IDs"
       },
       {
         "id": "S4",
-        "text": "Monitoring an endpoint browser paste action into an external web form"
+        "text": "Monitoring a client browser paste action into an external web form"
       }
     ],
     "tokens": [
@@ -1281,9 +1264,9 @@
     "term_id": "T4.1-027",
     "point": "T4.1-027.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush audits 35 field laptops that have operated offline for six months and discovers they missed a recent malware strain caught on office desktops. Which corrective action directly restores full effectiveness of the installed malware scanner?",
+    "stem": "MSgt Rush audits 35 field laptops that stayed offline for six months. A malware strain first seen last month is caught on office desktops but not on these laptops, which run the same scanner product. Which action restores the scanner's full effectiveness on the laptops?",
     "enemies": [
       "L04032",
       "L04084",
@@ -1293,23 +1276,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Switch the laptops from scheduled weekly scans to hourly scans",
-        "rationale": "Scanning more often with stale definitions still fails to recognize newer malware strains."
+        "text": "Run a full scan on each laptop every hour instead of weekly",
+        "rationale": "More frequent scans still compare files against the same six-month-old signatures, so the new strain is still missed."
       },
       {
         "id": "B",
-        "text": "Configure the client to delete infected files without logging",
-        "rationale": "Changing post-detection file handling does not improve the engine ability to recognize new threats."
+        "text": "Turn on heuristic analysis at high sensitivity on each laptop",
+        "rationale": "Heuristics may flag some unknown code, but they do not give the scanner the up-to-date signatures that make it most effective."
       },
       {
         "id": "C",
-        "text": "Update the antivirus signature definitions on the managed laptops promptly",
-        "rationale": "Antivirus software is most effective with up-to-date signatures, ensuring endpoints recognize recently discovered malware variants."
+        "text": "Load the current signature files onto each laptop",
+        "rationale": "NIST SP 800-83 Rev 1 states that antivirus software is most effective when its signatures are fully up to date. The desktops catch the strain because they have newer signatures, so the laptops need the same update."
       },
       {
         "id": "D",
-        "text": "Disable real-time file monitoring during business hours",
-        "rationale": "Turning off real-time monitoring reduces protection, not improving malware detection."
+        "text": "Reinstall the scanner on each laptop from the original media",
+        "rationale": "The original install media holds signatures older than the new strain, so a reinstall does not add detection for it."
       }
     ],
     "key": [
@@ -1318,11 +1301,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Corrective"
+      "Antivirus"
     ],
     "stem_clues": [
-      "malware strain caught",
-      "full effectiveness of the installed malware"
+      "stayed offline for six months",
+      "same scanner product"
     ]
   },
   {
@@ -2032,7 +2015,7 @@
     "setting": "neutral",
     "stem": "Which discipline manages hardware, software, services, and digital records across their entire operational life cycles?",
     "enemies": [
-      "T40101"
+      "T40153"
     ],
     "ref_label": "NIST CSWP 29, The NIST Cybersecurity Framework (CSF) 2.0 — CSF Core, IDENTIFY (ID), Asset Management (ID.AM)",
     "answers": [
@@ -2900,9 +2883,9 @@
     "term_id": "T4.3-011",
     "point": "T4.3-011.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush is drafting public vulnerability disclosure guidelines so outside researchers will safely report flaws in a web portal. Counsel asks what assurance must appear in the document to encourage good-faith submissions. Which commitment should MSgt Rush include?",
+    "stem": "MSgt Rush drafts the public vulnerability disclosure policy for an agency web portal. Few outside researchers report flaws, and those asked say they worry about how the agency will treat people who probe its systems. Which policy element should MSgt Rush add?",
     "enemies": [
       "L04072",
       "T40016"
@@ -2911,23 +2894,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Commit to refraining from legal action when reporters follow policy rules",
-        "rationale": "Vulnerability disclosure policies should commit not to pursue legal action when researchers follow stated rules, encouraging good-faith reports."
+        "text": "Promise no legal action against reporters who follow the stated testing rules",
+        "rationale": "NIST SP 800-216 says the policy should commit not to recommend or pursue legal action against the reporter if the rules are followed. This answers the researchers' worry while keeping limits on testing."
       },
       {
         "id": "B",
-        "text": "Provide dedicated staging credentials for contracted auditors",
-        "rationale": "Staging credentials apply to contracted assessments, not public good-faith disclosure policies."
+        "text": "Promise no legal action against any reporter, whatever testing methods were used",
+        "rationale": "NIST SP 800-216 ties the commitment to reporters who follow the rules, so an unconditional promise drops the condition the guidance sets."
       },
       {
         "id": "C",
-        "text": "Escalate confirmed system outages to executive leadership",
-        "rationale": "Outage escalation belongs to incident response procedures, not researcher safe-harbor commitments."
+        "text": "Offer a cash reward for each confirmed flaw that a reporter submits",
+        "rationale": "A reward can raise interest in reporting, but it does not address the researchers' worry about how the agency will respond to their probing."
       },
       {
         "id": "D",
-        "text": "Retain security incident logs for regulatory audit reviews",
-        "rationale": "Log retention governs evidentiary storage, not encouraging external researchers to report flaws."
+        "text": "Name each reporter in a public thanks list after the fix ships",
+        "rationale": "Public credit is an incentive, but it gives researchers no assurance about how the agency will respond to their probing."
       }
     ],
     "key": [
@@ -2940,8 +2923,7 @@
       "Public"
     ],
     "stem_clues": [
-      "vulnerability disclosure guidelines so outside researchers",
-      "encourage good-faith submissions"
+      "worry about how the agency will treat people"
     ]
   },
   {
@@ -2967,8 +2949,8 @@
       },
       {
         "id": "B",
-        "text": "Report the flaw privately to the vendor first and publish details once a patch exists",
-        "rationale": "Responsible disclosure reports flaws privately to the vendor first and publishes details only after a patch exists, enabling remediation first."
+        "text": "Publish full details once a patch is available",
+        "rationale": "With responsible disclosure the initial report is made privately, and the full details are published once a patch has been made available."
       },
       {
         "id": "C",
@@ -2977,7 +2959,7 @@
       },
       {
         "id": "D",
-        "text": "Publish a brief advisory header while keeping technical details restricted",
+        "text": "Publish a brief advisory header and keep technical details restricted",
         "rationale": "Withholding full details permanently differs from publishing full details after a patch is released."
       }
     ],
@@ -3016,7 +2998,7 @@
       },
       {
         "id": "B",
-        "text": "Sustained CPU utilization exceeding a capacity threshold",
+        "text": "Sustained CPU and memory use above a capacity threshold",
         "rationale": "Capacity alerts track performance headroom, not signaling security compromise conditions."
       },
       {
@@ -3026,7 +3008,7 @@
       },
       {
         "id": "D",
-        "text": "Indications of active compromise or potential compromise across monitored systems",
+        "text": "Indications of compromise found during system monitoring",
         "rationale": "Under NIST SP 800-53 SI-4(5), system alerts trigger on indications of compromise or potential compromise so designated staff respond promptly."
       }
     ],
@@ -3053,7 +3035,7 @@
     "format": "single",
     "level": 1,
     "setting": "neutral",
-    "stem": "What does automated exposure discovery identify during security monitoring?",
+    "stem": "What does automated scanning identify during security monitoring?",
     "enemies": [
       "L04056"
     ],
@@ -3061,7 +3043,7 @@
     "answers": [
       {
         "id": "A",
-        "text": "Hosts, host attributes, and security flaws",
+        "text": "Host attributes with their associated weaknesses",
         "rationale": "NIST defines vulnerability scanning as a technique used to identify hosts, host attributes, and associated vulnerabilities."
       },
       {
@@ -3071,8 +3053,8 @@
       },
       {
         "id": "C",
-        "text": "Physical badge tailgating at building turnstiles",
-        "rationale": "Turnstile tailgating is monitored by physical security controls rather than host scanners."
+        "text": "Badge tailgating, door propping and turnstile jumps",
+        "rationale": "Tailgating and door propping are monitored by physical security controls rather than host scanners."
       },
       {
         "id": "D",
@@ -3087,9 +3069,6 @@
     "logit": null,
     "key_terms": [
       "Scanning"
-    ],
-    "stem_clues": [
-      "automated exposure discovery"
     ]
   },
   {
@@ -3449,7 +3428,7 @@
     "term_id": "T4.4-013",
     "point": "T4.4-013.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "What core security function does an endpoint threat-detection program perform on a computer or network?",
     "enemies": [
@@ -3460,8 +3439,8 @@
     "answers": [
       {
         "id": "A",
-        "text": "Finds major malware types and removes infections",
-        "rationale": "NIST defines antivirus software as a program that monitors a computer or network to identify major malware types and prevent or remove infections."
+        "text": "Identifies major malware types and prevents or contains malware incidents",
+        "rationale": "NIST defines antivirus software as a program that monitors a computer or network to identify all major types of malware and prevent or contain malware incidents."
       },
       {
         "id": "B",
@@ -3837,7 +3816,7 @@
     "term_id": "T4.4-022",
     "point": "T4.4-022.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "How does event-driven alerting support continuous oversight during inappropriate or anomalous activity?",
     "enemies": [],
@@ -3851,7 +3830,7 @@
       {
         "id": "B",
         "text": "It uses organization-defined automated mechanisms to notify designated security personnel",
-        "rationale": "NIST SP 800-53 AU-5/SI-4 alerts use organization-defined automated mechanisms to notify designated staff promptly of unusual activity."
+        "rationale": "NIST SP 800-53 SI-4(12) alerts organization-defined personnel or roles, using organization-defined automated mechanisms, when indications of inappropriate or unusual activities occur."
       },
       {
         "id": "C",
@@ -4024,58 +4003,6 @@
     ]
   },
   {
-    "id": "L04099",
-    "bank": "learning",
-    "domain": "4",
-    "objective": "4.5",
-    "term_id": "T4.5-001",
-    "point": "T4.5-001.cho",
-    "format": "single",
-    "level": 4,
-    "setting": "neutral",
-    "stem": "During a web portal review at portal.example.com, a tester observes that entering an unknown email returns 'No profile found' in 18 ms while a valid email with a wrong secret returns 'Invalid secret' in 210 ms. Help-desk leads want clear troubleshooting cues for staff, while risk managers want to stop automated username harvesting. Which response design best resolves both the enumeration exposure and the login error handling?",
-    "enemies": [
-      "L04308",
-      "T40030"
-    ],
-    "ref_label": "OWASP Authentication Cheat Sheet — Authentication and Error Messages",
-    "answers": [
-      {
-        "id": "A",
-        "text": "Return one uniform failure message whether the identifier or credential is incorrect or absent",
-        "rationale": "A generic failure response hides whether the account exists and eliminates username enumeration through error messages."
-      },
-      {
-        "id": "B",
-        "text": "Enforce per-account exponential lockout delays after consecutive failed authentication attempts",
-        "rationale": "Lockout delays slow brute-force guessing but still allow distinct error strings to reveal valid accounts."
-      },
-      {
-        "id": "C",
-        "text": "Hash stored credentials with a memory-hard key derivation function and unique per-user salts",
-        "rationale": "Strong password hashing protects stolen databases offline rather than fixing login response leaks."
-      },
-      {
-        "id": "D",
-        "text": "Require TLS 1.3 with HSTS preload headers across every portal authentication endpoint",
-        "rationale": "Transport encryption protects credentials in transit without stopping an attacker from reading error messages."
-      }
-    ],
-    "key": [
-      "A"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Secret",
-      "Email"
-    ],
-    "stem_clues": [
-      "stop automated username",
-      "enumeration exposure and the login error"
-    ]
-  },
-  {
     "id": "L04101",
     "bank": "learning",
     "domain": "4",
@@ -4183,7 +4110,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "A mobile client app at app.example.net delegates login to a central authority using an OAuth 2.0 extension. What core capability does this layer give the client app?",
+    "stem": "A mobile app at app.example.net signs users in through a central authorization server that runs OAuth 2.0. The developers add a standard layer on top of OAuth 2.0, so the server returns one more signed token after each sign-in. Which capability does this layer give the app?",
     "enemies": [
       "L04102",
       "T40051"
@@ -4192,23 +4119,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Verifying end-user identity based on authentication performed by the authorization server",
-        "rationale": "OpenID Connect Core 1.0 adds an identity layer letting clients verify end-user identity from authorization server authentication and claims."
+        "text": "Proof of the end user's identity from the server's authentication",
+        "rationale": "OpenID Connect Core 1.0 states that it enables Clients to verify the identity of the End-User based on the authentication performed by an Authorization Server. Plain OAuth 2.0 does not give the client this identity result."
       },
       {
         "id": "B",
-        "text": "Encrypting local database tables on the client device with hardware-bound keys",
-        "rationale": "Storage encryption on the endpoint is handled by operating system controls, not an identity protocol layer."
+        "text": "Delegated, scope-limited access to a protected API for the user",
+        "rationale": "Scoped delegated API access is what OAuth 2.0 already provides, so it is not the capability that the OpenID Connect layer adds."
       },
       {
         "id": "C",
-        "text": "Replicating directory group memberships across on-premises domain controllers",
-        "rationale": "Directory replication synchronizes internal domain databases, not verifying web or mobile sign-ins."
+        "text": "Encryption of the SAML assertions passed between the server and the app",
+        "rationale": "SAML assertions belong to a different federation protocol, and OpenID Connect does not add SAML handling to an OAuth 2.0 flow."
       },
       {
         "id": "D",
-        "text": "Enforcing packet-level firewall filters between branch offices and cloud hosts",
-        "rationale": "Network packet filtering operates at lower transport layers and does not verify end-user sign-in assertions."
+        "text": "Automatic creation of app user identities from the corporate directory",
+        "rationale": "Account provisioning from a directory is a separate identity-management function, not the identity check that OpenID Connect adds."
       }
     ],
     "key": [
@@ -4218,9 +4145,6 @@
     "logit": null,
     "key_terms": [
       "OAuth"
-    ],
-    "stem_clues": [
-      "OAuth 2.0 extension"
     ]
   },
   {
@@ -4961,9 +4885,9 @@
     "term_id": "T4.5-016",
     "point": "T4.5-016.app",
     "format": "match",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "An identity engineer reviews four proposed sign-in flows using fingerprint or facial recognition against NIST SP 800-63B-4 Section 3.2.3. Match each proposed flow to its exact compliance determination.",
+    "stem": "An identity engineer reviews four proposed sign-in flows. Policy allows fingerprint or facial recognition only as part of multi-factor sign-in with a physical authenticator. Match each flow to its result; a result may be used more than once.",
     "enemies": [
       "L04120",
       "T40035"
@@ -4972,57 +4896,48 @@
     "left": [
       {
         "id": "1",
-        "text": "Fingerprint scan paired with a FIDO2 hardware security key"
+        "text": "Fingerprint scan plus a FIDO2 hardware security key"
       },
       {
         "id": "2",
-        "text": "Facial scan used as the sole sign-in factor for a web portal"
+        "text": "Facial scan plus a fingerprint scan"
       },
       {
         "id": "3",
-        "text": "Fingerprint scan paired with a memorized password only"
+        "text": "Fingerprint scan plus a memorized password"
       },
       {
         "id": "4",
-        "text": "Facial scan unlocking a cryptographic smart card possessed by the employee"
+        "text": "Facial scan that unlocks a smart card the employee carries"
       }
     ],
     "right": [
       {
         "id": "R1",
-        "text": "Compliant: biometric bound to a physical passkey token"
+        "text": "Compliant"
       },
       {
         "id": "R2",
-        "text": "Non-compliant: biometric used as a standalone sole check"
-      },
-      {
-        "id": "R3",
-        "text": "Non-compliant: biometric combined only with a static secret"
-      },
-      {
-        "id": "R4",
-        "text": "Compliant: biometric activating a user-held PIV/CAC"
+        "text": "Not compliant"
       }
     ],
-    "reusable_targets": false,
+    "reusable_targets": true,
     "key": {
       "1": "R1",
       "2": "R2",
-      "3": "R3",
-      "4": "R4"
+      "3": "R2",
+      "4": "R1"
     },
     "rationales": {
-      "1": "NIST SP 800-63B-4 Section 3.2.3 requires biometrics to be used only in multi-factor authentication with a physical authenticator. Pairing a fingerprint with a FIDO2 hardware key satisfies both the MFA and physical-possession rules.",
-      "2": "Using facial recognition as the sole sign-in factor violates the requirement that biometrics be part of multi-factor authentication. Standalone biometric authentication is prohibited under NIST SP 800-63B-4.",
-      "3": "Combining a fingerprint with a memorized password omits a physical authenticator (something you have). NIST SP 800-63B-4 explicitly requires a physical authenticator alongside biometrics.",
-      "4": "Unlocking a possessed cryptographic smart card with a facial scan combines a biometric factor with a physical authenticator. This flow fulfills NIST SP 800-63B-4 Section 3.2.3."
+      "1": "The FIDO2 hardware key is something you have, so the fingerprint is used in multi-factor authentication with a physical authenticator. This flow meets the rule.",
+      "2": "Two biometrics are both something you are, so the flow has no physical authenticator. The rule requires the biometric to be paired with something you have.",
+      "3": "A password is something you know, not a physical authenticator. The rule requires the biometric to be paired with something you have, so this flow fails it.",
+      "4": "The smart card the employee carries is something you have, and the facial scan unlocks it. That pairing meets the rule for biometrics."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Length",
-      "OpenID Connect (OIDC)"
+      "Physical"
     ],
     "stem_clues": [
       "proposed sign-in flows",
@@ -5626,7 +5541,7 @@
     "stem": "Which NIST SP 800-53 capability applies approved authorizations for logical entry to information and system resources according to policy?",
     "enemies": [
       "L10013",
-      "T40099"
+      "T40149"
     ],
     "ref_label": "NIST SP 800-53 Rev. 5 — Control AC-3",
     "answers": [
@@ -5887,7 +5802,7 @@
     "term_id": "T4.5-030",
     "point": "T4.5-030.app",
     "format": "place",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
     "stem": "A web team audits the login page at auth.example.com against NIST SP 800-63B-4 password verifier guidance for password-manager compatibility. Place the exact compliance finding into each configuration slot.",
     "enemies": [
@@ -5907,7 +5822,7 @@
       },
       {
         "id": "3",
-        "text": "Allowing third-party vault extensions to populate the sign-in form: ___"
+        "text": "Letting an add-on from an outside credential manager fill in the sign-in form: ___"
       },
       {
         "id": "4",
@@ -5917,11 +5832,11 @@
     "tokens": [
       {
         "id": "T1",
-        "text": "Compliant: supports native browser autofill"
+        "text": "Compliant: supports built-in automated entry"
       },
       {
         "id": "T2",
-        "text": "Non-compliant: blocks clipboard paste into secret field"
+        "text": "Non-compliant: disables copy-buffer insertion"
       },
       {
         "id": "T3",
@@ -5929,7 +5844,7 @@
       },
       {
         "id": "T4",
-        "text": "Non-compliant: obfuscates fields to defeat autofill"
+        "text": "Non-compliant: deliberately prevents tool-based fill-in"
       }
     ],
     "reusable_targets": false,
@@ -5942,14 +5857,14 @@
     "rationales": {
       "1": "NIST SP 800-63B-4 requires verifiers to allow password managers and autofill functionality. Standard browser autofill attributes enable users to enter long, unique credentials accurately.",
       "2": "Blocking clipboard paste prevents users from copying complex secrets out of a password manager. NIST SP 800-63B-4 prohibits verifier controls that obstruct password-manager workflows.",
-      "3": "Permitting third-party vault extensions to populate the sign-in form directly supports password-manager usability. Allowing automated credential entry encourages stronger, non-reused secrets.",
+      "3": "Letting an outside credential manager's add-on fill the sign-in form directly supports password-manager usability. Allowing automated credential entry encourages stronger, non-reused secrets.",
       "4": "Setting autocomplete='off' with obfuscated field names intentionally breaks password-manager autofill. This anti-pattern violates NIST SP 800-63B-4."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
       "Expiration",
-      "HOTP (counter-based)"
+      "Length"
     ],
     "stem_clues": [
       "NIST SP 800-63B-4",
@@ -5975,18 +5890,18 @@
     "answers": [
       {
         "id": "A",
-        "text": "Enforcing cryptographic origin binding that stops real-time proxy relays",
+        "text": "Enforcing origin binding that stops real-time proxy relays",
         "rationale": "Origin-bound cryptographic assertions belong to FIDO2 authenticators, not password storage vaults."
       },
       {
         "id": "B",
-        "text": "Validating subscriber identity records against authoritative public registries",
+        "text": "Validating subscriber identity and address records against public registries",
         "rationale": "Identity proofing verifies who a user is during enrollment, not improving chosen secret strength."
       },
       {
         "id": "C",
-        "text": "Increasing the likelihood that subscribers select and retain stronger unique credentials",
-        "rationale": "NIST SP 800-63B-4 notes password managers with generators help subscribers pick stronger unique credentials and reduce password reuse."
+        "text": "Increasing the likelihood that subscribers choose stronger passwords",
+        "rationale": "NIST SP 800-63B-4 notes that password managers, particularly with password generators, increase the likelihood that subscribers choose stronger passwords."
       },
       {
         "id": "D",
@@ -5999,9 +5914,6 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Password managers"
-    ],
     "stem_clues": [
       "help desk encourages",
       "built-in random generator"
@@ -6116,9 +6028,9 @@
     "term_id": "T4.5-032",
     "point": "T4.5-032.dis",
     "format": "match",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "Four internal applications require an authenticator app at every login and enforce different minimum lengths for their memorized secret. Match each application policy to its NIST SP 800-63B-4 disposition.",
+    "stem": "Four internal applications set password rules. Policy allows an 8-character minimum only for a password used solely within multi-factor sign-in, and requires a longer minimum otherwise. Match each application to its result; a result may be used more than once.",
     "enemies": [
       "L04141",
       "T40037"
@@ -6127,60 +6039,51 @@
     "left": [
       {
         "id": "1",
-        "text": "Billing portal requiring MFA plus a 6-character minimum secret"
+        "text": "VPN: 8-character minimum; authenticator app code at every login"
       },
       {
         "id": "2",
-        "text": "HR portal requiring MFA plus an 8-character minimum secret"
+        "text": "Wiki: 8-character minimum; app code asked for off-site logins"
       },
       {
         "id": "3",
-        "text": "Ticketing portal requiring MFA plus a 7-character minimum secret"
+        "text": "Billing: 6-character minimum; hardware key at every login"
       },
       {
         "id": "4",
-        "text": "Analytics portal requiring MFA plus a 12-character minimum secret"
+        "text": "Analytics: 12-character minimum; app code at every login"
       }
     ],
     "right": [
       {
         "id": "R1",
-        "text": "Non-compliant: 6-symbol floor is two short of MFA baseline"
+        "text": "Compliant"
       },
       {
         "id": "R2",
-        "text": "Compliant: meets the exact 8-symbol MFA baseline"
-      },
-      {
-        "id": "R3",
-        "text": "Non-compliant: 7-symbol floor misses the 8-symbol MFA baseline"
-      },
-      {
-        "id": "R4",
-        "text": "Compliant: 12-symbol rule exceeds the 8-symbol MFA baseline"
+        "text": "Not compliant"
       }
     ],
-    "reusable_targets": false,
+    "reusable_targets": true,
     "key": {
       "1": "R1",
       "2": "R2",
-      "3": "R3",
-      "4": "R4"
+      "3": "R2",
+      "4": "R1"
     },
     "rationales": {
-      "1": "NIST SP 800-63B-4 permits shorter passwords in multi-factor flows but mandates a strict 8-character minimum. A 6-character minimum violates this baseline and must be raised.",
-      "2": "An 8-character minimum secret paired with mandatory MFA meets the exact floor defined in NIST SP 800-63B-4. No policy remediation is required for this threshold.",
-      "3": "Although 7 characters is close to the floor, NIST SP 800-63B-4 establishes 8 characters as a mandatory SHALL minimum for MFA passwords. The ticketing portal must increase its minimum by at least one character.",
-      "4": "A 12-character minimum paired with MFA exceeds the 8-character NIST SP 800-63B-4 floor. Organizations may enforce stricter minimums above the baseline."
+      "1": "The password is always paired with the app code, so it is used only within multi-factor authentication. NIST SP 800-63B-4 lets such a password be shorter but requires at least eight characters, and 8 meets that floor.",
+      "2": "On-site logins use the password alone, so the password is not used only within multi-factor authentication. The shorter 8-character allowance therefore does not apply.",
+      "3": "The password is always paired with the hardware key, but 6 characters is below the eight-character floor that NIST SP 800-63B-4 sets even for such passwords.",
+      "4": "The password is always paired with the app code, and a 12-character minimum is above the eight-character floor. A longer minimum than the floor is allowed."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Secret"
+      "Length"
     ],
     "stem_clues": [
-      "require an authenticator",
-      "enforce different minimum"
+      "longer minimum otherwise"
     ]
   },
   {
@@ -6502,8 +6405,8 @@
     "answers": [
       {
         "id": "A",
-        "text": "Ticketing and issue tracking system",
-        "rationale": "NIST SP 800-61 Rev 3 DE.AE-06 recommends creating and assigning alerts in the ticketing system to track incident details, ownership, and status."
+        "text": "Organizational ticketing system",
+        "rationale": "NIST SP 800-61 Rev 3 DE.AE-06 recommends creating and assigning tickets in the organization's ticketing system when certain alerts occur, so the system tracks incident details, ownership, and status."
       },
       {
         "id": "B",
@@ -6512,8 +6415,8 @@
       },
       {
         "id": "C",
-        "text": "Public certificate authority",
-        "rationale": "Public certificate authorities issue and revoke cryptographic certificates and do not track operational incident tickets."
+        "text": "Certificate issuance and revocation authority",
+        "rationale": "A certificate authority issues and revokes cryptographic certificates and does not track operational incident tickets."
       },
       {
         "id": "D",
@@ -6556,13 +6459,13 @@
       },
       {
         "id": "B",
-        "text": "Using content-filtering guardrails and repeating measurement after mitigations",
-        "rationale": "Azure AI Foundry mitigation guidance uses content-filtering guardrails and repeated measurement to verify mitigation effectiveness."
+        "text": "Repeating effectiveness measurement after adding content filter guardrails",
+        "rationale": "Azure AI Foundry guidance uses content filter guardrails, then repeats measurement to test effectiveness after the mitigations are in place."
       },
       {
         "id": "C",
-        "text": "Compressing conversation history logs to reduce cloud object storage costs",
-        "rationale": "Log compression reduces storage overhead without restricting unsafe responses or testing controls."
+        "text": "Compressing and archiving conversation logs to cut storage costs",
+        "rationale": "Compressing and archiving logs manages storage overhead without restricting unsafe responses or testing controls."
       },
       {
         "id": "D",
@@ -6731,57 +6634,6 @@
     ]
   },
   {
-    "id": "L04160",
-    "bank": "learning",
-    "domain": "4",
-    "objective": "4.6",
-    "term_id": "T4.6-023",
-    "point": "T4.6-023.def",
-    "format": "single",
-    "level": 1,
-    "setting": "neutral",
-    "stem": "Which automated workflow moves developer source code through stages such as building, functional testing, security scanning, packaging, and deployment?",
-    "enemies": [
-      "T40109"
-    ],
-    "ref_label": "NIST SP 800-204C, Implementation of DevSecOps for a Microservices-based Application with Service Mesh — Executive Summary",
-    "answers": [
-      {
-        "id": "A",
-        "text": "Change advisory board review process",
-        "rationale": "A change advisory board conducts governance reviews of proposed changes rather than automating code build and release stages."
-      },
-      {
-        "id": "B",
-        "text": "Continuous integration and delivery pipeline",
-        "rationale": "NIST SP 800-204C defines CI/CD pipelines as workflows moving source code through building, testing, security scanning, packaging, and deployment."
-      },
-      {
-        "id": "C",
-        "text": "Configuration baseline compliance audit",
-        "rationale": "A configuration audit verifies host settings against approved standards rather than executing software build and deployment stages."
-      },
-      {
-        "id": "D",
-        "text": "Incident response containment playbook",
-        "rationale": "A containment playbook guides responders during an active security event rather than moving source code to production."
-      }
-    ],
-    "key": [
-      "B"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Functional testing",
-      "Scanning",
-      "Testing"
-    ],
-    "stem_clues": [
-      "automated workflow moves developer source code"
-    ]
-  },
-  {
     "id": "L04163",
     "bank": "learning",
     "domain": "4",
@@ -6946,12 +6798,12 @@
     "answers": [
       {
         "id": "A",
-        "text": "It switches live customer traffic over to a secondary backup data center",
-        "rationale": "Moving live traffic is an operational cutover, not a discussion-only session."
+        "text": "It switches live customer traffic and staff to a secondary backup data center",
+        "rationale": "Moving live traffic and staff to another site is an operational cutover, not a discussion-only session."
       },
       {
         "id": "B",
-        "text": "It relies strictly on facilitated discussion without deploying live equipment or resources",
+        "text": "It relies strictly on facilitated discussion without deploying live equipment",
         "rationale": "NIST SP 800-84 notes tabletop exercises are discussion-based with no live equipment deployed, letting teams uncover plan gaps at low cost."
       },
       {
@@ -7137,29 +6989,29 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "After spotting an active phishing campaign aimed at its workforce, a security team drafts and distributes a warning bulletin to company system owners. Which NIST SP 800-53 SI-5 activity does this represent?",
+    "stem": "After spotting an active phishing campaign aimed at its workforce, a security team shares what it knows of the campaign and the steps to take. Which NIST SP 800-53 SI-5 activity does this represent?",
     "enemies": [],
     "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations (September 2020, updated December 2020) — Control SI-5, Security Alerts, Advisories, and Directives",
     "answers": [
       {
         "id": "A",
-        "text": "Generating internal security alerts, advisories, and directives",
+        "text": "Generating internal advisories as deemed necessary",
         "rationale": "NIST SP 800-53 SI-5 directs generating internal security alerts, advisories, and directives to keep owners informed of threats and mitigations."
       },
       {
         "id": "B",
-        "text": "Submitting external regulatory breach filings",
-        "rationale": "Regulatory breach filings report confirmed legal breaches to government agencies, not warning company teams."
+        "text": "Sending breach notices, filings and reports to external regulators",
+        "rationale": "Breach notices and filings report to external regulators and do not give the targeted workforce the steps to take against the campaign."
       },
       {
         "id": "C",
         "text": "Archiving forensic disk images for litigation",
-        "rationale": "Disk imaging preserves evidentiary media, not issuing operational advisories."
+        "rationale": "Imaging disks preserves evidence for litigation and does not share what the team knows of the campaign or the steps to take."
       },
       {
         "id": "D",
         "text": "Conducting third-party supplier penetration tests",
-        "rationale": "Vendor testing probes external suppliers, not issuing internal security directives."
+        "rationale": "Supplier penetration tests probe outside vendors and do not share what the team knows of the campaign or the steps to take."
       }
     ],
     "key": [
@@ -7174,55 +7026,6 @@
     ],
     "stem_clues": [
       "active phishing campaign",
-      "SP 800-53 SI-5"
-    ]
-  },
-  {
-    "id": "L04172",
-    "bank": "learning",
-    "domain": "4",
-    "objective": "4.7",
-    "term_id": "T4.7-009",
-    "point": "T4.7-009.def",
-    "format": "single",
-    "level": 2,
-    "setting": "neutral",
-    "stem": "A vulnerability management team subscribes to ongoing security bulletins and emergency directives published by national cyber agencies and software vendors. Which NIST SP 800-53 SI-5 capability is the team implementing?",
-    "enemies": [],
-    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations (September 2020, updated December 2020) — Control SI-5, Security Alerts, Advisories, and Directives",
-    "answers": [
-      {
-        "id": "A",
-        "text": "Issuing employee disciplinary policy directives",
-        "rationale": "Disciplinary directives address employee policy violations, not ingesting outside advisories."
-      },
-      {
-        "id": "B",
-        "text": "Receiving external security alerts, advisories, and directives",
-        "rationale": "NIST SP 800-53 SI-5 requires receiving external security alerts, advisories, and directives so teams act rapidly on newly disclosed flaws."
-      },
-      {
-        "id": "C",
-        "text": "Running local forensic volatile memory captures",
-        "rationale": "Memory capture collects host artifacts, not subscribing to external advisories."
-      },
-      {
-        "id": "D",
-        "text": "Enforcing physical facility visitor escort logs",
-        "rationale": "Visitor logs control facility entry, not tracking external vulnerability bulletins."
-      }
-    ],
-    "key": [
-      "B"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "NIST SP 800-53",
-      "Ongoing"
-    ],
-    "stem_clues": [
-      "bulletins and emergency",
       "SP 800-53 SI-5"
     ]
   },
@@ -7286,7 +7089,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "A SOC lead explains to executives why the team conducts proactive adversary searches alongside existing network gateways and intrusion prevention sensors. What distinguishes this practice from perimeter controls?",
+    "stem": "Analysts at a SOC now set aside time each week to look for attackers who may already be inside the network, on top of the tools that block or flag traffic at the edge. What sets this weekly practice apart from those tools?",
     "enemies": [
       "L04173",
       "T40058"
@@ -7295,23 +7098,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "It relies on automated signature blocking at network gateways",
-        "rationale": "Signature blocking at gateways is a passive perimeter protection mechanism, not proactive hunting."
+        "text": "It starts only after a breach has been confirmed",
+        "rationale": "Threat hunting looks for adversaries who have not been found yet, so it does not wait for a confirmed breach."
       },
       {
         "id": "B",
-        "text": "It correlates archived compliance reports after quarterly audits",
-        "rationale": "Quarterly audit reviews evaluate historical policy compliance, not actively searching for adversaries."
+        "text": "It replaces the incident response plan of the organization",
+        "rationale": "Threat hunting finds adversaries; when it finds one, the incident response plan is still used to handle the incident."
       },
       {
         "id": "C",
-        "text": "It enforces static port filtering rules across perimeter routers",
-        "rationale": "Static port filtering is a traditional firewall control, not an active search discipline."
+        "text": "It is limited to scanning hosts for missing patches",
+        "rationale": "Scanning for missing patches is vulnerability scanning, which finds weaknesses, not adversaries already in the network."
       },
       {
         "id": "D",
-        "text": "It operates as an active cyber defense contrasting with passive perimeter tools",
-        "rationale": "NIST defines threat hunting as active cyber defense contrasting with passive tools like firewalls, proactively uncovering stealthy adversaries."
+        "text": "It seeks out threats on its own instead of waiting for them to arrive",
+        "rationale": "NIST says threat hunting is an active means of cyber defense, in contrast to traditional protection measures such as firewalls and intrusion detection and prevention systems."
       }
     ],
     "key": [
@@ -7324,8 +7127,8 @@
       "Network"
     ],
     "stem_clues": [
-      "conducts proactive adversary",
-      "gateways and intrusion"
+      "already be inside the network",
+      "block or flag traffic at the edge"
     ]
   },
   {
@@ -7652,7 +7455,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "Why do responders prioritize isolating a compromised segment early in an incident before beginning full cleanup?",
+    "stem": "Why do incident responders isolate a compromised network segment during an incident?",
     "enemies": [
       "L04182",
       "T40120"
@@ -7686,11 +7489,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Quarantine/isolation"
+      "Network"
     ],
     "stem_clues": [
-      "compromised segment early",
-      "beginning full cleanup"
+      "isolate a compromised network segment"
     ]
   },
   {
@@ -7771,18 +7573,18 @@
     "answers": [
       {
         "id": "A",
-        "text": "Verifying restored asset integrity, restoring systems to normal operation, and confirming function",
-        "rationale": "NIST SP 800-61 Rev 3 RC.RP-05 defines recovery as verifying restored asset integrity, restoring systems and services, and confirming operation."
+        "text": "Verifying restored asset integrity and confirming normal operation",
+        "rationale": "NIST SP 800-61 Rev 3 RC.RP-05 defines recovery as verifying the integrity of restored assets, restoring systems and services, and confirming normal operating status."
       },
       {
         "id": "B",
-        "text": "Deleting malicious scripts and revoking hijacked administrator credentials",
-        "rationale": "Deleting malicious scripts and revoking hijacked credentials eliminate persistence mechanisms during eradication under RS.MI-02."
+        "text": "Revoking hijacked administrator credentials and closing attacker accounts",
+        "rationale": "Revoking hijacked credentials and closing attacker accounts removes attacker access during eradication, before recovery restores services."
       },
       {
         "id": "C",
-        "text": "Collecting initial volatile memory dumps from suspected production hosts",
-        "rationale": "Acquiring volatile memory dumps preserves transient forensic artifacts during early detection and evidence collection."
+        "text": "Collecting memory dumps, disk images and logs from suspected hosts",
+        "rationale": "Acquiring memory dumps, disk images and logs preserves forensic artifacts during early detection and evidence collection, not recovery."
       },
       {
         "id": "D",
@@ -8160,9 +7962,9 @@
     "term_id": "T4.7-022",
     "point": "T4.7-022.pla",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "rush",
-    "stem": "Midway through a multi-week restoration, an airman discovers a firewall rule gap that let attackers pivot between VLANs while sister sites are still hardening. Under NIST SP 800-61 Revision 3, when should this lesson be shared?",
+    "stem": "Midway through a multi-week restoration, an airman finds a firewall rule gap that let attackers pivot between VLANs. The full root cause is still under study, and the team lead plans a final report after restoration. Under NIST SP 800-61 Revision 3, when should this lesson be shared?",
     "enemies": [
       "L04199",
       "T40050"
@@ -8171,23 +7973,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "As soon as the finding is identified, without waiting for full incident recovery",
-        "rationale": "NIST SP 800-61 Rev 3 states lessons learned should be shared as soon as identified, not after recovery, so teams close active weaknesses fast."
+        "text": "As soon as it is identified by responders",
+        "rationale": "NIST SP 800-61 Rev 3 states that lessons learned should often be shared as soon as they are identified, not delayed until after recovery concludes. The gap is already identified, so it is shared now."
       },
       {
         "id": "B",
-        "text": "Immediately after containment concludes and before eradication starts",
-        "rationale": "Waiting for a fixed phase transition delays protective action at sister sites when an actionable gap is already known."
+        "text": "Once the full root cause is confirmed",
+        "rationale": "The gap itself is already an identified lesson, and waiting for the root-cause study delays it, possibly past the end of recovery."
       },
       {
         "id": "C",
-        "text": "During the formal post-incident review after full service recovery",
-        "rationale": "Deferring sharing until after recovery leaves sister sites exposed to the same gap during restoration."
+        "text": "In the final report, which is written after restoration",
+        "rationale": "Revision 3 says lessons should not be delayed until after recovery concludes, and the final report waits for exactly that point."
       },
       {
         "id": "D",
-        "text": "At the next scheduled quarterly security governance committee meeting",
-        "rationale": "Quarterly governance cycles are too slow for urgent defensive findings discovered during an active response."
+        "text": "When restoration reaches its next planned milestone",
+        "rationale": "A planned milestone is an arbitrary wait for a lesson the airman has already found, and Revision 3 calls for prompt sharing instead."
       }
     ],
     "key": [
@@ -8196,7 +7998,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hardening"
+      "Lessons learned"
     ],
     "stem_clues": [
       "firewall rule gap",
@@ -8410,9 +8212,9 @@
     "term_id": "T4.8-002",
     "point": "T4.8-002.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush oversees a restricted server room where badge swipes are recorded daily and a door-forced alarm sounded after hours. The facility policy requires both routine oversight and event-driven inspection. What should MSgt Rush ensure is performed?",
+    "stem": "MSgt Rush oversees a restricted server room with a badge reader on its only door. Last night a door-forced alarm sounded after hours, and the same door sensor gave a false alarm once before. Which review should MSgt Rush ensure is performed?",
     "enemies": [
       "L04206",
       "L55017",
@@ -8422,23 +8224,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Recalibrate the door contact sensors and test alarm siren volume",
-        "rationale": "Hardware calibration checks sensor mechanics, not satisfying log-review policy requirements."
+        "text": "Review the list of people who hold badges for the room",
+        "rationale": "The badge holder list shows who may enter the room, not who entered it around the alarm."
       },
       {
         "id": "B",
-        "text": "Review physical entry logs on schedule and upon security alarms",
-        "rationale": "NIST SP 800-53 PE-6 requires reviewing physical access logs on a defined schedule and upon security events to catch unauthorized entry fast."
+        "text": "Review the physical access logs for the room",
+        "rationale": "NIST SP 800-53 Rev 5 control PE-6 directs the organization to review physical access logs. The logs show which badges were used before and after the alarm, whether the alarm was real or false."
       },
       {
         "id": "C",
-        "text": "Reissue proximity badges and rotate facility access PIN codes",
-        "rationale": "Rotating credentials updates access tokens, not performing the required entry log reviews."
+        "text": "Review the maintenance records for the door sensor",
+        "rationale": "Sensor maintenance records may explain a false alarm, but they show no entries, so a real break-in would go unseen."
       },
       {
         "id": "D",
-        "text": "Archive surveillance video to off-site storage and verify retention",
-        "rationale": "Archiving video preserves recordings without fulfilling routine and event-driven badge log inspection."
+        "text": "Review the facility access-control policy for the room",
+        "rationale": "The policy states who should be allowed in, but it records no events, so it cannot show whether anyone entered last night."
       }
     ],
     "key": [
@@ -8446,13 +8248,8 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Automated reports",
-      "Windows event log queries (Get-WinEvent)"
-    ],
     "stem_clues": [
-      "badge swipes are recorded",
-      "oversight and event-driven"
+      "door-forced alarm sounded after hours"
     ]
   },
   {
@@ -8463,7 +8260,7 @@
     "term_id": "T4.8-002",
     "point": "T4.8-002.pur",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
     "stem": "Why does a facility team regularly examine badge-reader and visitor sign-in records?",
     "enemies": [
@@ -8475,7 +8272,7 @@
     "answers": [
       {
         "id": "A",
-        "text": "To enforce strong password complexity on domain controllers",
+        "text": "To enforce strong, complex passwords on servers",
         "rationale": "Credential complexity is a logical authentication control unrelated to building entry records."
       },
       {
@@ -8485,7 +8282,7 @@
       },
       {
         "id": "C",
-        "text": "To spot suspicious activity, anomalies, or potential threats",
+        "text": "To spot suspicious activity or potential threats",
         "rationale": "Examining physical access logs helps detect unusual entry patterns and emerging security concerns."
       },
       {
@@ -8566,8 +8363,8 @@
     "setting": "neutral",
     "stem": "In an operating system log, which entry represents a system event rather than a security audit record?",
     "enemies": [
-      "L04294",
-      "T40138"
+      "L04317",
+      "T40150"
     ],
     "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.2, Operating Systems",
     "answers": [
@@ -8873,9 +8670,9 @@
     "term_id": "T4.8-014",
     "point": "T4.8-014.app",
     "format": "single",
-    "level": 2,
+    "level": 4,
     "setting": "rush",
-    "stem": "MSgt Rush suspects an infected workstation is staging large outbound transfers overnight, but full packet capture is disabled on the core routers. Which router-supplied telemetry helps detect this anomalous exfiltration?",
+    "stem": "MSgt Rush suspects that an infected workstation talks to an outside server every night, at the same hours when the core router's CPU spikes and its uplink port has twice gone down. Full packet capture is off on the core routers. Which router-supplied telemetry best confirms the suspicion?",
     "enemies": [
       "L04223",
       "T40067"
@@ -8884,23 +8681,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Physical port link-light diagnostics",
-        "rationale": "Physical port link-light diagnostics only verify Layer 1 electrical or optical link state and reveal no transfer volumes or peers."
+        "text": "Interface up/down event messages",
+        "rationale": "Up and down events record the state of the uplink, not the communications that pass over it, so they cannot show the workstation talking to the outside server."
       },
       {
         "id": "B",
-        "text": "Local console banner messages",
-        "rationale": "Local console banners display legal login notices and contain no network session telemetry."
+        "text": "CPU and memory load graphs",
+        "rationale": "CPU graphs record the router's own load, not the communications it carries, so they cannot show which host talked to the outside server."
       },
       {
         "id": "C",
-        "text": "Network flow records",
-        "rationale": "NIST SP 800-61 Rev 3 DE.CM-01 recommends monitoring network flows, which summarize endpoints and byte volumes to expose large transfers."
+        "text": "Exported network flow records",
+        "rationale": "NIST SP 800-61 Rev 3 DE.CM-01 says monitoring should include network communications and flows. Flow records are the only option here that records those communications, so they can show the workstation's nightly traffic to the outside server."
       },
       {
         "id": "D",
-        "text": "SNMP hardware fan alerts",
-        "rationale": "SNMP hardware fan alerts report chassis cooling status and provide no visibility into outbound data movement."
+        "text": "Interface error and discard counters",
+        "rationale": "Error and discard counters record damaged or dropped frames on an interface, not the communications between hosts, so they cannot show the workstation's traffic."
       }
     ],
     "key": [
@@ -8910,11 +8707,11 @@
     "logit": null,
     "key_terms": [
       "Audit",
-      "Logical"
+      "Packet captures"
     ],
     "stem_clues": [
-      "staging large outbound transfers",
-      "full packet capture is disabled"
+      "talks to an outside server every night",
+      "Full packet capture is off"
     ]
   },
   {
@@ -9136,8 +8933,8 @@
     "answers": [
       {
         "id": "A",
-        "text": "By compressing archives into smaller blocks each week",
-        "rationale": "Compression saves disk space but does not verify whether contents were tampered with."
+        "text": "By compressing archives and moving them offsite weekly",
+        "rationale": "Compression and offsite moves save disk space but do not verify whether contents were tampered with."
       },
       {
         "id": "B",
@@ -9151,7 +8948,7 @@
       },
       {
         "id": "D",
-        "text": "By calculating and storing a secure message digest per file",
+        "text": "By recording a secure message digest for each stored file",
         "rationale": "Calculating and securely storing a cryptographic message digest per archived log file lets recomputed hashes verify integrity and detect edits."
       }
     ],
@@ -9231,12 +9028,13 @@
     "term_id": "T4.8-020",
     "point": "T4.8-020.app",
     "format": "place",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "During live response on a compromised server, an investigator must order collection according to data volatility under NIST SP 800-86. Place each evidence artifact into its appropriate acquisition tier.",
+    "stem": "During live response on a compromised server, an investigator plans to order collection by data volatility, as NIST SP 800-86 advises. Before the investigator sets the acquisition order, place the evidence token that matches each artifact into its slot.",
     "enemies": [
       "L04232",
-      "T40070"
+      "T40070",
+      "T40147"
     ],
     "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Section 3.1.2, Acquiring the Data",
     "slots": [
@@ -9246,7 +9044,7 @@
       },
       {
         "id": "S2",
-        "text": "Live kernel network socket tables in memory"
+        "text": "Open communication sessions with remote hosts during the response"
       },
       {
         "id": "S3",
@@ -9260,19 +9058,19 @@
     "tokens": [
       {
         "id": "T1",
-        "text": "Tier 1 (Volatile): active RAM process memory"
+        "text": "Volatile: main memory image from the powered-on host"
       },
       {
         "id": "T2",
-        "text": "Tier 2 (Volatile): live kernel network socket tables"
+        "text": "Volatile: current incoming and outgoing connections list"
       },
       {
         "id": "T3",
-        "text": "Tier 3 (Non-volatile): local disk crash dump file"
+        "text": "Non-volatile: memory snapshot saved to the host drive"
       },
       {
         "id": "T4",
-        "text": "Tier 4 (Non-volatile): archived log bundle on attached volume"
+        "text": "Non-volatile: retained event records on secondary media"
       }
     ],
     "reusable_targets": false,
@@ -9283,15 +9081,14 @@
       "S4": "T4"
     },
     "rationales": {
-      "S1": "Active RAM holding running process state changes continuously and vanishes on power loss. Under NIST SP 800-86, volatile memory must be captured first before disk artifacts.",
-      "S2": "Live kernel network socket tables reside in volatile memory and expire as connections close or the host reboots. Investigators capture live network state immediately alongside RAM.",
-      "S3": "A crash dump already written to local disk is non-volatile and survives power cycles. It can be acquired safely after volatile RAM and live kernel tables are preserved.",
-      "S4": "Archived system logs stored on an attached volume are persistent non-volatile artifacts. They carry the lowest risk of immediate loss and are collected after volatile sources."
+      "S1": "Active RAM holding running process state exists only on the live system and is lost after power-down, which is how NIST SP 800-86 defines volatile data. The guide says that in many cases, acquiring volatile data should be given priority over non-volatile data.",
+      "S2": "Open sessions with remote hosts are the current network connections of the system. NIST SP 800-86 names current network connections as an example of volatile data that is lost after a computer is powered down.",
+      "S3": "A crash dump already written to local disk is a dump file, which NIST SP 800-86 describes as the file that holds stored memory contents. The guide covers dump files under non-volatile data, so the file is non-volatile even though its contents came from memory.",
+      "S4": "Archived system logs on an attached volume are files in a filesystem. NIST SP 800-86 names the filesystem as the primary source of non-volatile data within an OS."
     },
     "hardness": null,
     "logit": null,
     "stem_clues": [
-      "investigator must order collection",
       "NIST SP 800-86"
     ]
   },
@@ -9353,9 +9150,9 @@
     "term_id": "T4.8-021",
     "point": "T4.8-021.app",
     "format": "match",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "A forensic responder selects media-copy strategies for four distinct operational and investigative requests under NIST SP 800-86. Match each scenario to the appropriate collection method and rationale.",
+    "stem": "A forensic responder selects media-copy methods for four requests under NIST SP 800-86. Match each request to the collection method it needs. A method may be used more than once.",
     "enemies": [
       "L04234",
       "L04235",
@@ -9365,59 +9162,50 @@
     "left": [
       {
         "id": "1",
-        "text": "Evidence preservation for potential criminal prosecution"
+        "text": "Copy a drive from a fraud case that may go to criminal court"
       },
       {
         "id": "2",
-        "text": "Recovering deleted artifacts and residual slack space from a drive"
+        "text": "Recover files that a user erased from a workstation last week"
       },
       {
         "id": "3",
-        "text": "Routine nightly archive of active department documents"
+        "text": "Copy a department's current shared files to a second server each night"
       },
       {
         "id": "4",
-        "text": "Collecting evidence for formal employee disciplinary proceedings"
+        "text": "Copy a laptop drive for an HR case that may end in dismissal"
       }
     ],
     "right": [
       {
         "id": "R1",
-        "text": "Bit-stream image — preserves exact media for court trial"
+        "text": "Bit-stream image"
       },
       {
         "id": "R2",
-        "text": "Bit-stream image — captures unallocated sectors and remnants"
-      },
-      {
-        "id": "R3",
-        "text": "Logical backup — copies live files for daily archiving"
-      },
-      {
-        "id": "R4",
-        "text": "Bit-stream image — preserves forensic integrity for HR action"
+        "text": "Logical backup"
       }
     ],
-    "reusable_targets": false,
+    "reusable_targets": true,
     "key": {
       "1": "R1",
-      "2": "R2",
-      "3": "R3",
-      "4": "R4"
+      "2": "R1",
+      "3": "R2",
+      "4": "R1"
     },
     "rationales": {
-      "1": "NIST SP 800-86 Section 4.2.1 directs analysts to acquire a bit-stream image whenever evidence may be needed for criminal prosecution. A sector-level copy preserves metadata and provenance for courtroom admissibility.",
-      "2": "Recovering deleted artifacts and residual slack space requires copying every sector of the media, including unallocated blocks. A logical file copy omits unallocated and slack areas.",
-      "3": "Routine nightly archiving of active department documents requires only active filesystem objects. A logical backup meets operational recovery needs without forensic imaging overhead.",
-      "4": "NIST SP 800-86 explicitly recommends a bit-stream image when evidence may support formal employee disciplinary proceedings. Complete bit-level preservation protects against challenges to artifact completeness."
+      "1": "NIST SP 800-86 says that if evidence may be needed for prosecution, the analyst should get a bit stream image. A criminal court case is that kind of need.",
+      "2": "Erased files stay in free or slack space, which only a bit-for-bit copy captures. NIST SP 800-86 says a file-level copy does not capture deleted files or residual slack data.",
+      "3": "NIST SP 800-86 says a logical backup copies the directories and files of a logical volume. The request needs only the current files and states no evidence need, so imaging the whole media is not required.",
+      "4": "NIST SP 800-86 gives the same direction for disciplinary actions as for prosecution: get a bit stream image. A case that may end in dismissal is a disciplinary action."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Operational"
+      "Metadata"
     ],
     "stem_clues": [
-      "operational and investigative",
       "NIST SP 800-86"
     ]
   },
@@ -9488,7 +9276,7 @@
     "answers": [
       {
         "id": "A",
-        "text": "It copies unallocated sectors while skipping active filesystem directories",
+        "text": "It copies unallocated sectors and skips active filesystem directories",
         "rationale": "Logical backups copy active filesystem files and directories, not raw unallocated sectors."
       },
       {
@@ -9503,8 +9291,8 @@
       },
       {
         "id": "D",
-        "text": "It omits deleted files and residual unallocated slack space data",
-        "rationale": "NIST SP 800-86 notes logical backups copy only active filesystem files, omitting deleted files and slack space that bit-stream images capture."
+        "text": "It does not capture deleted files that are still on the source media",
+        "rationale": "NIST SP 800-86 notes a logical backup does not capture other data on the media, such as deleted files or slack space that bit-stream images capture."
       }
     ],
     "key": [
@@ -9652,9 +9440,9 @@
     "term_id": "T4.8-025",
     "point": "T4.8-025.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "An incident response team uncovers evidence of unauthorized data theft that may lead to suspect prosecution and regulatory litigation. Which internal group's guidance should the team seek?",
+    "stem": "An incident response team finds that a staff member's stolen credentials were used to copy customer records. A partner agency will share indicators only if the company signs a memorandum of understanding that sets data-handling duties for staff and a joint public statement. Which internal group's guidance should the team seek on the memorandum?",
     "enemies": [
       "T40073"
     ],
@@ -9662,23 +9450,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Facilities maintenance",
-        "rationale": "Facilities maintenance teams manage building infrastructure and physical plant operations, not legal or regulatory strategy."
+        "text": "Public affairs office",
+        "rationale": "Public affairs can draft the joint statement, but it does not advise on the company's duties under a binding agreement as a whole."
       },
       {
         "id": "B",
-        "text": "General counsel or legal",
-        "rationale": "NIST SP 800-61 Rev 3 Sec 2.2 advises consulting legal counsel when an incident has legal ramifications to protect admissibility and compliance."
+        "text": "Legal department",
+        "rationale": "NIST SP 800-61 Rev 3 says responders can seek guidance from the legal department when an incident may have legal ramifications, such as situations that need an MOU or other binding agreement. The memorandum binds the company to its terms."
       },
       {
         "id": "C",
-        "text": "Help desk tier one",
-        "rationale": "Tier-one help desk staff resolve routine user support tickets and do not provide prosecution or litigation guidance."
+        "text": "Human resources",
+        "rationale": "Human resources can apply the staff data-handling duties, but it does not advise on whether the company should bind itself to them."
       },
       {
         "id": "D",
-        "text": "Procurement and receiving",
-        "rationale": "Procurement and receiving teams manage vendor purchasing orders and do not advise on legal liability or courtroom proceedings."
+        "text": "Enterprise risk management",
+        "rationale": "Risk management can rate the exposure from sharing with the partner, but NIST points responders to the organization's legal counsel for binding agreements."
       }
     ],
     "key": [
@@ -9687,11 +9475,13 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "Memorandum of understanding",
       "Incident response",
-      "Regulatory"
+      "Public"
     ],
     "stem_clues": [
-      "evidence of unauthorized"
+      "memorandum of understanding",
+      "data-handling duties"
     ]
   },
   {
@@ -9975,13 +9765,13 @@
       },
       {
         "id": "B",
-        "text": "Querying remote DNS servers for reverse pointer records",
-        "rationale": "DNS lookups are performed by resolver tools instead of text stream filters."
+        "text": "Querying remote DNS servers for forward and reverse records",
+        "rationale": "DNS forward and reverse lookups are performed by resolver tools instead of text stream filters."
       },
       {
         "id": "C",
-        "text": "Comparing adjacent lines and suppressing repeated neighbors",
-        "rationale": "POSIX uniq reads input, compares neighboring lines, and suppresses repeated adjacent copies."
+        "text": "Collapsing duplicate neighboring lines into a single copy",
+        "rationale": "POSIX uniq compares adjacent lines and writes one copy of each input line, so duplicate neighboring lines are collapsed into one."
       },
       {
         "id": "D",
@@ -10262,7 +10052,7 @@
     "term_id": "T4.8-026-M08",
     "point": "T4.8-026-M08.ana",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
     "stem": "An investigator reviews the RFC 5424 message below before correlating it with events from other hosts. Based on the structured data in the message, what can the investigator conclude about this host's timestamps?",
     "enemies": [
@@ -10395,8 +10185,8 @@
       },
       {
         "id": "C",
-        "text": "It converts timestamps from different vendors into one consistent date string",
-        "rationale": "Converting fields into a single uniform representation is normalization, not correlation."
+        "text": "It encrypts log entries while they travel to the central server",
+        "rationale": "Encrypting logs in transit protects their confidentiality; it does not find relationships between log entries."
       },
       {
         "id": "D",
@@ -10409,6 +10199,9 @@
     ],
     "hardness": null,
     "logit": null,
+    "key_terms": [
+      "Timestamp normalization and correlation"
+    ],
     "stem_clues": [
       "distinguishes event correlation"
     ]
@@ -10473,7 +10266,7 @@
     "setting": "neutral",
     "stem": "An analyst inspects the 24-hour directory activity panel after an overnight shift. Based on the panel, which account's sign-in event indicates unauthorized activity and should trigger an immediate alert?",
     "enemies": [
-      "T40001"
+      "T40151"
     ],
     "exhibit": {
       "kind": "dashboard",
@@ -11249,7 +11042,7 @@
     "format": "single",
     "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush connects a single intrusion sensor to a switch mirroring port. What capability does this provide?",
+    "stem": "MSgt Rush plugs one spare intrusion sensor into port 48 of a switch whose 40 servers use ports 1 to 40. The switch's monitor settings list ports 1 to 40 as the source and port 48 as the destination. What capability does this placement give?",
     "enemies": [
       "L04095",
       "T40018"
@@ -11258,23 +11051,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Inline blocking of encrypted outbound sessions",
-        "rationale": "A sensor on a mirroring port receives copied frames and cannot block traffic inline."
+        "text": "Inline drop of hostile packets for all the servers on the switch",
+        "rationale": "Monitor settings send port 48 a duplicate of the source ports' frames, so the sensor is not in the traffic path and cannot drop packets inline."
       },
       {
         "id": "B",
-        "text": "Automatic patching of vulnerable switch firmware",
-        "rationale": "Port mirroring observes packets rather than updating switch firmware."
+        "text": "Passive view of the traffic to and from one chosen server",
+        "rationale": "The source list covers ports 1 to 40, so the sensor sees all the server ports, not one chosen server."
       },
       {
         "id": "C",
-        "text": "Unintrusive inspection across multiple hosts",
-        "rationale": "NIST SP 800-94 notes that connecting a sensor to a spanning port allows it to monitor traffic going to and from many hosts."
+        "text": "Passive view of the traffic to and from many servers at once",
+        "rationale": "NIST SP 800-94 states that connecting a sensor to a spanning port can allow it to monitor traffic going to and from many hosts. Port 48 is that kind of port, fed from all 40 server ports."
       },
       {
         "id": "D",
-        "text": "Hardware encryption of all VLAN trunk frames",
-        "rationale": "A mirroring port copies frames for inspection rather than encrypting VLAN trunks."
+        "text": "Decrypted view of TLS payloads for all the servers on the switch",
+        "rationale": "The destination port receives frames as they were sent, so TLS payloads reach the sensor still encrypted."
       }
     ],
     "key": [
@@ -11286,8 +11079,7 @@
       "Port mirroring"
     ],
     "stem_clues": [
-      "intrusion sensor",
-      "switch mirroring port"
+      "monitor settings list ports 1 to 40 as the source"
     ]
   },
   {
@@ -11300,7 +11092,7 @@
     "format": "single",
     "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush reviews an automated service account that holds full domain administrator rights even though it only pushes application packages. Which change best enforces minimum-necessary access?",
+    "stem": "MSgt Rush reviews an automated service account that is a member of Domain Admins. Its only job is to copy approved packages to a deployment share, and a separate service installs them on workstations. Which change most reduces the harm if an attacker takes over this account?",
     "enemies": [
       "T40031"
     ],
@@ -11308,23 +11100,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Require monthly password rotation on the account",
-        "rationale": "Password rotation limits credential lifetime but leaves excessive domain-wide privileges intact."
+        "text": "Move it from Domain Admins to the Account Operators group",
+        "rationale": "Account Operators can still create and change many domain accounts, which is far more than copying packages to a share needs."
       },
       {
         "id": "B",
-        "text": "Scope permissions strictly to package publishing",
-        "rationale": "Least privilege restricts user or process privileges to the minimum necessary to accomplish assigned tasks."
+        "text": "Limit its rights to what the publishing task needs",
+        "rationale": "Least privilege restricts the access privileges of a process to the minimum necessary to accomplish its assigned tasks. A taken-over account then can only publish packages."
       },
       {
         "id": "C",
-        "text": "Move the account into a different organizational unit",
-        "rationale": "Changing the organizational unit alone does not reduce the account's domain administrator permissions."
+        "text": "Rotate its password daily through a credential vault",
+        "rationale": "Daily rotation shortens how long a stolen password works, but a taken-over account still holds full domain rights while in use."
       },
       {
         "id": "D",
-        "text": "Enable verbose logon auditing on domain controllers",
-        "rationale": "Logging records activity after the fact rather than reducing excessive privileges on the service account."
+        "text": "Make it a local administrator on each workstation instead",
+        "rationale": "The separate service does the installs, so local administrator rights on every workstation are rights this account does not need."
       }
     ],
     "key": [
@@ -11336,8 +11128,8 @@
       "Domain"
     ],
     "stem_clues": [
-      "holds full domain",
-      "enforces minimum-necessary access"
+      "member of Domain Admins",
+      "Its only job"
     ]
   },
   {
@@ -11498,9 +11290,9 @@
     "term_id": "T4.5-035",
     "point": "T4.5-035.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "A help desk faces recurring lockout spikes every ninety days because of scheduled employee credential expirations. Under NIST SP 800-63B-4, which lifecycle rule should replace that schedule?",
+    "stem": "A help desk sees lockout spikes every ninety days, when employee passwords expire on a fixed schedule. The security officer wants fewer lockouts but will not accept a drop in account protection. Which forced-change rule should the help desk adopt?",
     "enemies": [
       "T40040"
     ],
@@ -11508,23 +11300,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Permit copy-and-paste input to support password managers",
-        "rationale": "Supporting password managers improves usability, not defining when credential changes are forced."
+        "text": "Force a change once a year rather than every 90 days",
+        "rationale": "NIST SP 800-63B-4 says verifiers shall not require periodic password changes, and a yearly change is still periodic."
       },
       {
         "id": "B",
-        "text": "Require password changes upon documented evidence of compromise",
-        "rationale": "NIST SP 800-63B-4 prohibits arbitrary periodic password rotation and requires changes only upon evidence of compromise, curbing weak patterns."
+        "text": "Force a change upon evidence the password was compromised",
+        "rationale": "NIST SP 800-63B-4 says verifiers shall not require periodic changes but shall force a change if there is evidence that the authenticator has been compromised."
       },
       {
         "id": "C",
-        "text": "Reject proposed secrets found in known breach corpuses",
-        "rationale": "Blocklist screening stops weak selections during enrollment, not replacing calendar-based rotation."
+        "text": "Force a change whenever an employee transfers to a new role",
+        "rationale": "A role change is not evidence of compromise, so NIST SP 800-63B-4 gives no basis for forcing a new password then."
       },
       {
         "id": "D",
-        "text": "Avoid truncating long passphrases during verification",
-        "rationale": "Preserving full passphrase length strengthens entropy, not governing rotation intervals."
+        "text": "Force a change after each lockout caused by failed logins",
+        "rationale": "Failed logins show guessing attempts, not evidence that the password itself was compromised, so a forced change is not required."
       }
     ],
     "key": [
@@ -11536,8 +11328,7 @@
       "Expiration"
     ],
     "stem_clues": [
-      "scheduled employee credential",
-      "lifecycle rule should replace"
+      "will not accept a drop in account protection"
     ]
   },
   {
@@ -11700,34 +11491,34 @@
     "term_id": "T4.6-018",
     "point": "T4.6-018.pur",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A systems team deploys automated hardening and baseline tooling across its Linux fleet under NIST SP 800-53 CM-6(1). Which trio of configuration-setting qualities does that automation improve?",
+    "stem": "A systems team starts using automated hardening and baseline configuration tools across its Linux fleet. What is the main benefit of these tools for the fleet's configuration settings?",
     "enemies": [
       "L04158",
-      "T40108"
+      "T40146"
     ],
     "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control CM-6 Configuration Settings, enhancement (1) Automated Management, Application, and Verification, discussion",
     "answers": [
       {
         "id": "A",
-        "text": "Accuracy, consistency, and availability",
-        "rationale": "NIST SP 800-53 CM-6(1) states automated hardening tools improve the accuracy, consistency, and availability of configuration settings data."
+        "text": "The settings become more accurate, consistent and available",
+        "rationale": "NIST SP 800-53 CM-6(1) says automated hardening and baseline configuration tools can improve the accuracy, consistency and availability of configuration settings information."
       },
       {
         "id": "B",
-        "text": "Confidentiality, anonymity, and nonrepudiation",
-        "rationale": "Anonymity and nonrepudiation are cryptographic and privacy properties rather than configuration-setting qualities cited in CM-6(1)."
+        "text": "Changes to the settings no longer need change-management approval",
+        "rationale": "Automation applies approved settings; it does not remove the need to approve changes to them."
       },
       {
         "id": "C",
-        "text": "Elasticity, scalability, and portability",
-        "rationale": "Cloud deployment traits such as elasticity and portability are not the configuration-setting benefits described in NIST SP 800-53 CM-6(1)."
+        "text": "Vulnerability scans of the servers are no longer necessary",
+        "rationale": "Configuration tools set and check settings; scans still find flaws that the settings do not cover."
       },
       {
         "id": "D",
-        "text": "Redundancy, throughput, and fault tolerance",
-        "rationale": "Network and hardware resilience metrics do not describe the configuration-setting improvements attributed to automated hardening tools in CM-6(1)."
+        "text": "The configuration files are encrypted while they are stored on disk",
+        "rationale": "Encrypting files at rest is a data protection control, not the benefit that NIST gives for configuration automation."
       }
     ],
     "key": [
@@ -11736,13 +11527,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "NIST SP 800-53",
-      "Automation",
       "Hardening"
     ],
     "stem_clues": [
       "automated hardening and baseline",
-      "automation improve"
+      "configuration tools"
     ]
   },
   {
@@ -11755,7 +11544,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A security engineering lead designs a Microsoft Sentinel SOAR playbook for high-confidence endpoint compromises so the blast radius is stopped before overnight analysts are woken. Which automated playbook design satisfies this requirement?",
+    "stem": "A security engineering lead designs a Microsoft Sentinel playbook for high-confidence endpoint compromise alerts that fire at night. In past incidents, attackers reused the stolen sign-in from other hosts and also spread from the infected endpoint within minutes. Which automated playbook design best limits the damage?",
     "enemies": [
       "L04284",
       "T40044"
@@ -11764,22 +11553,22 @@
     "answers": [
       {
         "id": "A",
-        "text": "Enrich the alert with threat-intelligence lookups, open a priority ticket, and wait for analyst approval before blocking the account",
-        "rationale": "Waiting for manual analyst approval delays containment and leaves both the compromised host and abused identity active."
+        "text": "Enrich the alert with threat-intelligence lookups, open a priority ticket, and block the account once an analyst approves",
+        "rationale": "Waiting for analyst approval at night delays containment, and the infected host stays connected while the ticket waits."
       },
       {
         "id": "B",
-        "text": "Quarantine the affected host on an isolated VLAN while leaving the compromised user account active until the morning shift reviews logs",
-        "rationale": "Isolating only the host allows the attacker to continue abusing the valid account across other cloud or network services."
+        "text": "Quarantine the affected host on an isolated VLAN automatically and open a high-priority review task for the morning shift",
+        "rationale": "Isolating only the host leaves the stolen sign-in usable, and past attackers reused it from other hosts."
       },
       {
         "id": "C",
-        "text": "Disable the suspected user account automatically, send a Slack summary to the SOC, and rely on endpoint antivirus to clean the host later",
-        "rationale": "Leaving the compromised machine connected to the network permits lateral movement via local tokens or persistence mechanisms."
+        "text": "Disable the suspected user account automatically, post a Slack summary to the SOC, and queue a full antivirus scan of the host",
+        "rationale": "The host stays on the network until the scan runs, and past attackers spread from the infected endpoint within minutes."
       },
       {
         "id": "D",
-        "text": "Automatically isolate the compromised machine from the network and block the abused user account before the SOC team is notified",
+        "text": "Automatically isolate the compromised machine from the network and block the abused account before the SOC is notified",
         "rationale": "Microsoft Sentinel playbooks can isolate a compromised machine and block the abused account before SOC notification, halting both immediately."
       }
     ],
@@ -11789,12 +11578,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "SOAR",
       "Endpoint"
     ],
     "stem_clues": [
-      "Microsoft Sentinel SOAR playbook",
-      "playbook design"
+      "spread from the infected endpoint within minutes"
     ]
   },
   {
@@ -11860,7 +11647,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "During a major intrusion where criminal prosecution is possible, responders follow formal evidence preservation procedures aligned with NIST SP 800-61 Revision 3 RS.AN-07. What is the primary goal of adhering to those formal procedures?",
+    "stem": "During a major intrusion, responders hash each disk image and record every handoff, as formal procedures require (NIST SP 800-61 Revision 3, RS.AN-07). An executive asks why they do this before the servers are rebuilt. What is the main goal of these procedures?",
     "enemies": [
       "L04180",
       "T40119"
@@ -11869,23 +11656,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Preserving forensic artifact admissibility in court",
-        "rationale": "NIST SP 800-61 Rev 3 RS.AN-07 requires preserving incident data integrity and provenance so forensic artifacts remain admissible in court."
+        "text": "Keeping the collected data admissible in later legal proceedings",
+        "rationale": "NIST SP 800-86 says evidence procedures should support the admissibility of evidence into legal proceedings, including proper handling, integrity and the chain of custody. RS.AN-07 adds that collection should consider the possibility of prosecution, which is the legal proceeding these hashes and handoff records protect."
       },
       {
         "id": "B",
-        "text": "Minimizing storage consumption for full disk images",
-        "rationale": "Minimizing disk-image storage consumption is a capacity optimization concern unrelated to evidentiary provenance."
+        "text": "Verifying that the disk images are not corrupted before the restore",
+        "rationale": "Hashes can show an image is intact, but a restore check does not need a record of every handoff; together the two steps protect evidence for legal use."
       },
       {
         "id": "C",
-        "text": "Shortening mean time to restore affected services",
-        "rationale": "Formal evidence preservation often extends restoration timelines because forensic capture must precede host rebuilds."
+        "text": "Shortening the mean time to restore affected services",
+        "rationale": "Formal evidence handling usually adds time before rebuilds, so it does not serve faster restoration."
       },
       {
         "id": "D",
-        "text": "Normalizing event schemas for central log ingestion",
-        "rationale": "Normalizing event schemas supports SIEM ingestion and correlation, not courtroom admissibility of collected artifacts."
+        "text": "Tracking which responder holds each drive for asset inventory",
+        "rationale": "Handoff records show who holds each drive, but an asset inventory does not need a hash of each disk image; together the two steps protect evidence for legal use."
       }
     ],
     "key": [
@@ -11894,12 +11681,13 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Lessons learned",
-      "Law enforcement"
+      "Servers",
+      "Record",
+      "Hash"
     ],
     "stem_clues": [
-      "follow formal evidence",
-      "SP 800-61 Revision 3"
+      "hash each disk image",
+      "record every handoff"
     ]
   },
   {
@@ -11910,7 +11698,7 @@
     "term_id": "T4.7-021-M01",
     "point": "T4.7-021-M01.ana",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
     "stem": "A data protection officer audits four EU personal data breaches against GDPR Article 33(1) as of 2026-11-29 18:00 UTC. Which incident has exceeded the 72-hour supervisory authority deadline without a documented delay reason?",
     "enemies": [
@@ -12002,7 +11790,7 @@
     "term_id": "T4.7-021-M02",
     "point": "T4.7-021-M02.app",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
     "stem": "A healthcare privacy team reviews four unsecured protected health information breaches under 45 CFR 164.406(a). Which incident requires notifying prominent media outlets serving the affected state?",
     "enemies": [
@@ -12136,121 +11924,6 @@
     ]
   },
   {
-    "id": "L04293",
-    "bank": "learning",
-    "domain": "4",
-    "objective": "4.8",
-    "term_id": "T4.8-001",
-    "point": "T4.8-001.ide",
-    "format": "single",
-    "level": 3,
-    "setting": "neutral",
-    "stem": "A security analyst investigates an SSH alert on `gw01` to separate unauthorized probing from confirmed service access before locking accounts. The analyst reviews the gateway authentication log excerpt below. Which finding should the analyst report to the response lead?",
-    "enemies": [
-      "L04311",
-      "T40061"
-    ],
-    "exhibit": {
-      "kind": "log",
-      "alt": "Gateway syslog excerpt showing six failed SSH password attempts from 203.0.113.44 against admin, analyst, deploy, backup, svc-web, and netops, followed by one accepted publickey login for ops from 192.0.2.10.",
-      "text": "Nov 29 17:14:59 gw01 sshd: Failed password for admin from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Failed password for analyst from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Failed password for deploy from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Failed password for backup from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Failed password for svc-web from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Failed password for netops from 203.0.113.44\nNov 29 17:14:59 gw01 sshd: Accepted publickey for ops from 192.0.2.10"
-    },
-    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.3, Applications",
-    "answers": [
-      {
-        "id": "A",
-        "text": "Host 203.0.113.44 compromised the ops account after six failed password attempts against earlier users.",
-        "rationale": "The accepted login for ops came from 192.0.2.10 using a public key rather than from 203.0.113.44."
-      },
-      {
-        "id": "B",
-        "text": "Host 192.0.2.10 generated six failed password entries before authenticating as admin and deploy.",
-        "rationale": "The six failed password entries originated from 203.0.113.44, and neither admin nor deploy authenticated."
-      },
-      {
-        "id": "C",
-        "text": "Host 203.0.113.44 succeeded on netops after five failed password attempts against other accounts.",
-        "rationale": "Every entry from 203.0.113.44, including the attempt against netops, resulted in a failed password."
-      },
-      {
-        "id": "D",
-        "text": "Host 203.0.113.44 ran a password-guessing sweep across six accounts, while ops logged in from 192.0.2.10.",
-        "rationale": "Per NIST SP 800-92 Sec 2.1.3, logs identify brute-force guessing and service use; 203.0.113.44 failed six times while ops used 192.0.2.10."
-      }
-    ],
-    "key": [
-      "D"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "SSH",
-      "Authentication"
-    ],
-    "stem_clues": [
-      "investigates an SSH",
-      "separate unauthorized probing"
-    ]
-  },
-  {
-    "id": "L04294",
-    "bank": "learning",
-    "domain": "4",
-    "objective": "4.8",
-    "term_id": "T4.8-004",
-    "point": "T4.8-004.ide",
-    "format": "single",
-    "level": 3,
-    "setting": "neutral",
-    "stem": "Following an overnight intrusion alert, a forensic analyst inspects the Linux authentication and command-execution transcript below. Two superuser sessions appear nine seconds apart, and leadership wants a precise summary of the documented escalation. Which statement matches the transcript?",
-    "enemies": [
-      "L04208",
-      "L04299",
-      "T40063"
-    ],
-    "exhibit": {
-      "kind": "log",
-      "alt": "Systemd journalctl excerpt on srv01: 16:54:03 sudo PAM session opened for root; 16:54:06 session closed; 16:54:06 ops executed /usr/bin/id as root from /opt; 16:54:06 session opened; 16:54:12 session closed.",
-      "text": "$ journalctl -q -n 5 --no-pager\nNov 29 16:54:03 srv01 sudo: pam_unix(sudo:session): session opened root\nNov 29 16:54:06 srv01 sudo: pam_unix(sudo:session): session closed root\nNov 29 16:54:06 srv01 sudo: ops : PWD=/opt ; USER=root ; CMD=/usr/bin/id\nNov 29 16:54:06 srv01 sudo: pam_unix(sudo:session): session opened root\nNov 29 16:54:12 srv01 sudo: pam_unix(sudo:session): session closed root"
-    },
-    "ref_label": "SP 800-92 — Section 2.1.2 Operating Systems",
-    "answers": [
-      {
-        "id": "A",
-        "text": "Account ops opened a root session at 16:54:03 and closed it six seconds later without running a logged command.",
-        "rationale": "The 16:54:03 session closed at 16:54:06 (three seconds later), and the journal does not attribute that earlier session to ops."
-      },
-      {
-        "id": "B",
-        "text": "Account ops invoked /usr/bin/id as root from /opt at 16:54:06, followed by a root session lasting six seconds.",
-        "rationale": "NIST SP 800-92 Sec 2.1.2 notes OS audit logs record privilege use; the journal shows ops running /usr/bin/id as root from /opt at 16:54:06."
-      },
-      {
-        "id": "C",
-        "text": "Account root modified /opt permissions at 16:54:06 before terminating an earlier PAM session at 16:54:12.",
-        "rationale": "The journal shows /opt as the working directory (PWD=/opt) for a command execution, not a file permission modification by root."
-      },
-      {
-        "id": "D",
-        "text": "Account ops failed authentication at 16:54:03 before gaining root access through a second session at 16:54:06.",
-        "rationale": "No failed authentication attempt appears in the excerpt; all five lines record sudo session events and one privilege-use command."
-      }
-    ],
-    "key": [
-      "B"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Authentication",
-      "User"
-    ],
-    "stem_clues": [
-      "forensic analyst inspects the Linux authentication",
-      "summary of the documented escalation"
-    ]
-  },
-  {
     "id": "L04295",
     "bank": "learning",
     "domain": "4",
@@ -12258,9 +11931,9 @@
     "term_id": "T4.8-005",
     "point": "T4.8-005.app",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "rush",
-    "stem": "MSgt Rush reviews the web server access log below after an intrusion alert on an external-facing portal. Two client addresses interacted with the server within a nine-second window, and leadership wants to know whether the hostile requests succeeded. Which assessment accurately reconstructs the event sequence and outcome?",
+    "stem": "MSgt Rush reviews the web server access log below after an intrusion alert on an external-facing portal. Leadership wants the order of the hostile requests and their outcome. Which assessment accurately reconstructs the event sequence and outcome?",
     "enemies": [
       "L04296",
       "T40096"
@@ -12274,23 +11947,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Client 192.0.2.77 bypassed /admin authentication on the fourth attempt after probing /etc/passwd and /item.",
-        "rationale": "All four GET /admin requests from 192.0.2.77, including the 14:10:09Z attempt, returned 401 Unauthorized rather than succeeding."
+        "text": "Client 192.0.2.77 sent traversal and injection probes first, then tried /admin; all three /admin tries and both probes were refused.",
+        "rationale": "The log shows 192.0.2.77 tried /admin at 14:10:02Z before its probes, and it sent four /admin requests, not three."
       },
       {
         "id": "B",
-        "text": "Client 192.0.2.77 failed /admin authentication, then attempted path traversal and query-string injection that were blocked.",
-        "rationale": "Per NIST SP 800-92 Sec 2.1.3, request and response logs show outcomes; 192.0.2.77 got 401 on /admin and 403 on both injection probes."
+        "text": "Client 192.0.2.77 tried /admin first, then sent traversal and injection probes; all four /admin tries and both probes were refused.",
+        "rationale": "Per NIST SP 800-92 Sec 2.1.3, request and response logs show sequence and outcome; 192.0.2.77 got 401 on four /admin tries and 403 on both probes."
       },
       {
         "id": "C",
-        "text": "Client 192.0.2.15 retrieved /robots.txt and the root page after 192.0.2.77 exploited the /item query string.",
-        "rationale": "Client 192.0.2.15 received 404 Not Found on /robots.txt, and 192.0.2.77 received 403 Forbidden on the /item SQL injection probe."
+        "text": "Client 192.0.2.15 tried /admin first, then sent traversal and injection probes; all three /admin tries and both probes were refused.",
+        "rationale": "The /admin requests and both probes came from 192.0.2.77, which sent four /admin requests; 192.0.2.15 only requested / and /robots.txt."
       },
       {
         "id": "D",
-        "text": "Client 192.0.2.77 enumerated /robots.txt and /admin before receiving forbidden responses on two directory-traversal requests.",
-        "rationale": "The /robots.txt request came from 192.0.2.15, and the 14:10:06Z forbidden response blocked a SQL injection probe on /item."
+        "text": "Client 192.0.2.15 sent traversal and injection probes first, then tried /admin; all four /admin tries and both probes were refused.",
+        "rationale": "The probes came from 192.0.2.77, not 192.0.2.15, and that client tried /admin at 14:10:02Z before it sent the probes."
       }
     ],
     "key": [
@@ -12366,7 +12039,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A freight tracking API must remain available to dispatchers even if its logging subsystem fails. An audit also found raw session identification values written directly to application logs. Which logging design satisfies OWASP Logging Cheat Sheet guidance?",
+    "stem": "A freight tracking API serves live dispatcher traffic, and its logging subsystem has had short outages. An audit also found raw session identification values in the application logs. The team must decide how the API behaves during a logging outage and how session IDs appear in logs. Which design follows the OWASP Logging Cheat Sheet?",
     "enemies": [
       "L04132",
       "L04298",
@@ -12377,22 +12050,22 @@
       {
         "id": "A",
         "text": "Redact session IDs and halt transactions if logging fails",
-        "rationale": "Halting transactions on logging errors contradicts OWASP guidance that logging failures must not stop the application from running."
+        "rationale": "Halting transactions on a logging error goes against OWASP guidance that logging failures must not stop the application from running."
       },
       {
         "id": "B",
         "text": "Encrypt session IDs and block requests if logging fails",
-        "rationale": "Blocking requests during a logging outage violates OWASP guidance requiring applications to continue running when logging fails."
+        "rationale": "Blocking requests during a logging outage goes against OWASP guidance that the application continue to run when logging fails."
       },
       {
         "id": "C",
-        "text": "Store session IDs with strict controls and keep running",
-        "rationale": "Recording session identification values directly in logs contradicts OWASP guidance to remove, mask, sanitize, hash, or encrypt them."
+        "text": "Store session IDs under strict access and keep running if logging fails",
+        "rationale": "Writing raw session identification values to logs goes against OWASP guidance to remove, mask, sanitize, hash or encrypt them."
       },
       {
         "id": "D",
         "text": "Mask session IDs and keep running if logging fails",
-        "rationale": "The OWASP Logging Cheat Sheet advises masking or sanitizing session IDs and ensuring logging failures do not stop the application running."
+        "rationale": "OWASP advises masking or sanitizing session IDs and making sure logging failures do not stop the application from running."
       }
     ],
     "key": [
@@ -12404,8 +12077,7 @@
       "Audit"
     ],
     "stem_clues": [
-      "design satisfies OWASP",
-      "Cheat Sheet guidance"
+      "live dispatcher traffic"
     ]
   },
   {
@@ -12422,7 +12094,7 @@
     "enemies": [
       "L04132",
       "L04297",
-      "T40100"
+      "T40148"
     ],
     "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.1, Security Software",
     "answers": [
@@ -12473,7 +12145,7 @@
     "setting": "neutral",
     "stem": "Under NIST SP 800-92 Section 2.1.2, which set of security events is stored in operating system audit records?",
     "enemies": [
-      "L04294",
+      "L04317",
       "T40137"
     ],
     "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.2, Operating Systems",
@@ -12669,7 +12341,7 @@
     "term_id": "T4.8-026-M01",
     "point": "T4.8-026-M01.ide",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
     "stem": "An investigator inspects the log file and runs the POSIX pattern-search command shown below. How many matching lines does the utility report?",
     "enemies": [
@@ -12778,7 +12450,7 @@
     "term_id": "T4.8-026-M04",
     "point": "T4.8-026-M04.ana",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
     "stem": "An analyst runs `uniq -c status-seq.txt` directly on the unsorted HTTP status list below without sorting first. How many output lines does POSIX `uniq` write?",
     "enemies": [
@@ -12889,34 +12561,34 @@
     "term_id": "T4.5-001",
     "point": "T4.5-001.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "A logistics firm is integrating its HR platform and enterprise directory to close gaps found during a recent identity-governance audit. Auditors flagged prolonged delays before account managers learned that specific ERP credentials required review or revocation. Which automated notification rule directly resolves this finding?",
+    "stem": "A logistics firm links its HR platform to its enterprise directory so HR events can trigger automated notices. Only the staff who administer ERP access can disable or modify it, and auditors found that ERP access often stayed in place for weeks after HR records changed. Which alert rule resolves this finding?",
     "enemies": [
-      "L04099",
-      "T40029"
+      "L04315",
+      "T40145"
     ],
     "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control AC-2 Account Management, item h",
     "answers": [
       {
         "id": "A",
-        "text": "Send time-bound alerts to account managers whenever an employee completes mandatory annual security awareness training",
-        "rationale": "Completing periodic awareness training updates compliance records without changing whether the individual's access remains valid."
+        "text": "Send time-bound alerts to each employee's direct supervisor when the employee is terminated or transferred",
+        "rationale": "A supervisor cannot change ERP accounts, and NIST SP 800-53 AC-2(h) requires that the account managers get the notice."
       },
       {
         "id": "B",
-        "text": "Send time-bound alerts to account managers whenever an employee replaces a damaged workstation authentication token",
-        "rationale": "Reissuing a hardware authenticator updates a user's credential factor rather than requiring account modification or removal."
+        "text": "Send time-bound alerts to account managers when a new employee is hired and completes onboarding",
+        "rationale": "A new hire is not one of the AC-2(h) notice events, which cover accounts no longer required and users terminated or transferred."
       },
       {
         "id": "C",
-        "text": "Send time-bound alerts to account managers whenever an employee updates payroll or emergency contact records",
-        "rationale": "Updating payroll or emergency contact details changes HR administrative records without altering system access eligibility."
+        "text": "Send time-bound alerts to account managers whenever an employee updates payroll, tax or emergency contact records",
+        "rationale": "Payroll and contact updates change HR records but are not AC-2(h) notice events, because they do not end the need for an account."
       },
       {
         "id": "D",
-        "text": "Send time-bound alerts to account managers whenever an employee is terminated, transferred, or no longer requires an account",
-        "rationale": "NIST SP 800-53 AC-2(h) requires notifying account managers within a defined period when accounts are unneeded or users leave or transfer."
+        "text": "Send time-bound alerts to account managers when an employee leaves, transfers or no longer needs an account",
+        "rationale": "NIST SP 800-53 AC-2(h) requires notice to account managers within a set period when accounts are no longer required or users are terminated or transferred."
       }
     ],
     "key": [
@@ -12925,12 +12597,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "HR",
-      "Audit"
+      "HR"
     ],
     "stem_clues": [
-      "specific ERP credentials",
-      "automated notification rule"
+      "ERP access often stayed in place",
+      "Only the staff who administer ERP access"
     ]
   },
   {
@@ -12981,59 +12652,6 @@
     ]
   },
   {
-    "id": "L04310",
-    "bank": "learning",
-    "domain": "4",
-    "objective": "4.7",
-    "term_id": "T4.7-020",
-    "point": "T4.7-020.app",
-    "format": "single",
-    "level": 2,
-    "setting": "neutral",
-    "stem": "During a ransomware investigation, a SOC analyst uncovers evidence of suspected criminal intrusion and drafts an email to federal law enforcement. The incident response plan defines escalation thresholds for external reporting, but leadership has not yet reviewed the findings. How should the organization handle this external notification?",
-    "enemies": [
-      "T40047"
-    ],
-    "ref_label": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (April 2025) — Section 3, Table 3, RS.CO-02",
-    "answers": [
-      {
-        "id": "A",
-        "text": "Have the lead incident handler contact law enforcement immediately using the technical evidence-collection playbook",
-        "rationale": "Technical incident handlers execute containment and forensic tasks and are not automatically authorized to initiate external referrals."
-      },
-      {
-        "id": "B",
-        "text": "Have public affairs notify law enforcement and regulators under the organization's external media communications guide",
-        "rationale": "Public affairs personnel coordinate press statements and media inquiries rather than formal law enforcement notifications."
-      },
-      {
-        "id": "C",
-        "text": "Have designated personnel contact law enforcement once management approves, following legal rules and internal policy",
-        "rationale": "NIST SP 800-61 Rev 3 directs designated individuals to notify law enforcement with management approval per legal rules and internal policy."
-      },
-      {
-        "id": "D",
-        "text": "Have the affected system administrator submit a referral to law enforcement after completing host containment changes",
-        "rationale": "System administrators perform host isolation and recovery changes and do not initiate formal legal referrals to outside authorities."
-      }
-    ],
-    "key": [
-      "C"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "SOC",
-      "Incident response",
-      "Ransomware",
-      "Email"
-    ],
-    "stem_clues": [
-      "plan defines escalation",
-      "handle this external notification"
-    ]
-  },
-  {
     "id": "L04311",
     "bank": "learning",
     "domain": "4",
@@ -13045,7 +12663,7 @@
     "setting": "neutral",
     "stem": "A developer instruments a custom web portal to record security-relevant staff activity per NIST SP 800-92 Section 2.1.3. Which pair of events belongs in those audit records?",
     "enemies": [
-      "L04293"
+      "L04316"
     ],
     "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.3, Applications",
     "answers": [
@@ -13093,7 +12711,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "An examiner checks timestamps across four acquired files after a suspected unauthorized edit at 09:15 UTC. Per NIST SP 800-86 Section 4.2.3, which file was written to or changed most recently?",
+    "stem": "An examiner checks timestamps on four acquired files after a suspected unauthorized edit at 09:15 UTC. A user without a need to know may have read one of these files after the edit. Per NIST SP 800-86 Section 4.2.3, which file was most recently viewed or opened?",
     "enemies": [
       "L04218",
       "T40097"
@@ -13108,31 +12726,31 @@
       {
         "id": "A",
         "text": "batch-01.dat",
-        "rationale": "Although this file has the latest Access timestamp at 09:44:18 UTC from being viewed or opened, its Modify timestamp is the earliest at 08:12:04 UTC."
+        "rationale": "NIST SP 800-86 Sec 4.2.3 defines access time as the last access such as a view or open, and batch-01.dat has the latest Access time at 09:44:18 UTC."
       },
       {
         "id": "B",
         "text": "batch-02.dat",
-        "rationale": "This file was accessed at 09:27:35 UTC, but its Modify timestamp of 08:41:29 UTC precedes the suspected edit window."
+        "rationale": "This file's Access time of 09:27:35 UTC is earlier than the latest Access time in the listing, 09:44:18 UTC."
       },
       {
         "id": "C",
         "text": "batch-03.dat",
-        "rationale": "This file was accessed at 09:38:06 UTC, but its Modify timestamp of 08:59:12 UTC precedes the latest file change."
+        "rationale": "This file's Access time of 09:38:06 UTC is earlier than the latest Access time in the listing, 09:44:18 UTC."
       },
       {
         "id": "D",
         "text": "batch-04.dat",
-        "rationale": "NIST SP 800-86 Sec 4.2.3 defines modification time as last write or change, and batch-04.dat has the latest Modify time at 09:21:15 UTC."
+        "rationale": "This file has the latest Modify time at 09:21:15 UTC, which records a change, but its Access time of 09:08:41 UTC is the earliest."
       }
     ],
     "key": [
-      "D"
+      "A"
     ],
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Metadata"
+      "User"
     ],
     "stem_clues": [
       "unauthorized edit at 09:15 UTC",
@@ -13198,7 +12816,7 @@
     "term_id": "T4.7-012",
     "point": "T4.7-012.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "rush",
     "stem": "MSgt Rush reviews four active incident tickets to decide where to allocate limited forensic resources under NIST SP 800-61 Revision 3. Which incident most strongly warrants formal evidence gathering and custody documentation?",
     "enemies": [
@@ -13280,6 +12898,199 @@
     "stem_clues": [
       "forensic resources under NIST SP 800-61",
       "formal evidence gathering and custody"
+    ]
+  },
+  {
+    "id": "L04315",
+    "bank": "learning",
+    "domain": "4",
+    "objective": "4.5",
+    "term_id": "T4.5-001",
+    "point": "T4.5-001.cho",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A retail portal at shop.example.com replies 'Wrong password' at sign-in when an email has an account, 'Unknown user' when it does not, and 'Account locked' for a locked account; its reset form gives the same replies. Automated probes are testing thousands of emails across both forms. Which change best stops the probes from learning which emails have accounts?",
+    "enemies": [
+      "L04308",
+      "T40030"
+    ],
+    "ref_label": "OWASP Authentication Cheat Sheet — Authentication and Error Messages: Authentication Responses",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Return one generic failure reply on both forms, whatever the cause",
+        "rationale": "OWASP says login, password reset and recovery must give a generic error whether the credentials are wrong, the account does not exist or it is locked, so neither form shows which emails have accounts."
+      },
+      {
+        "id": "B",
+        "text": "Return a generic failure reply at sign-in but keep the specific replies on the reset form",
+        "rationale": "The reset form still replies 'Unknown user' for an email with no account, so the probes still learn which emails have accounts."
+      },
+      {
+        "id": "C",
+        "text": "Return a generic failure reply for wrong passwords and locked accounts but still state when no account exists",
+        "rationale": "Stating that no account exists is the leak itself, so every other email is shown to have an account."
+      },
+      {
+        "id": "D",
+        "text": "Replace each reply with a distinct number code on both forms",
+        "rationale": "A distinct code for each cause still differs between known and unknown emails, so the probes learn the same thing from the codes."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Testing",
+      "Email",
+      "User"
+    ]
+  },
+  {
+    "id": "L04316",
+    "bank": "learning",
+    "domain": "4",
+    "objective": "4.8",
+    "term_id": "T4.8-001",
+    "point": "T4.8-001.ide",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An HR clerk reports that an employee's pay rate in the payroll portal was raised on Tuesday from a shared PC in the HR office. The analyst must find out which staff member made the edit. Which record should the analyst review?",
+    "enemies": [
+      "L04311",
+      "T40152"
+    ],
+    "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.3, Applications",
+    "answers": [
+      {
+        "id": "A",
+        "text": "The portal's own record of each user's logins and the actions taken",
+        "rationale": "NIST SP 800-92 Sec 2.1.3 says account information in application logs can be used to identify who has used the application, so it ties the edit to one user."
+      },
+      {
+        "id": "B",
+        "text": "The portal's list of managers who are allowed to approve pay rate changes",
+        "rationale": "An approver list shows who is allowed to approve a change, not the account that actually entered this edit."
+      },
+      {
+        "id": "C",
+        "text": "The portal database's history of old and new pay values by time",
+        "rationale": "The value history shows what changed and when, but not which account made the change."
+      },
+      {
+        "id": "D",
+        "text": "The firewall's record of each connection made to the portal server",
+        "rationale": "Firewall records show which address connected to the portal server, and a shared PC address does not show which portal account made the edit."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "HR"
+    ]
+  },
+  {
+    "id": "L04317",
+    "bank": "learning",
+    "domain": "4",
+    "objective": "4.8",
+    "term_id": "T4.8-004",
+    "point": "T4.8-004.ide",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An incident responder checks a department file server after a tip from the help desk. The responder must learn whether someone made a new account on the server, gave it administrator rights, and then used it to open the payroll folder. Which source holds all three events?",
+    "enemies": [
+      "L04208",
+      "L04299",
+      "T40063"
+    ],
+    "ref_label": "SP 800-92 — Section 2.1.2 Operating Systems",
+    "answers": [
+      {
+        "id": "A",
+        "text": "The tool that alerts when system files on the server change",
+        "rationale": "A file change alert can show that account files were changed, but not that someone opened and read the payroll folder."
+      },
+      {
+        "id": "B",
+        "text": "The central sign-in server's log of account and group changes",
+        "rationale": "The central sign-in server records changes to its own accounts, not an account made on the file server or a folder opened there."
+      },
+      {
+        "id": "C",
+        "text": "The audit records kept by the server's operating system",
+        "rationale": "NIST SP 800-92 Sec 2.1.2 says operating system audit records hold events such as file accesses, account creation, account privilege assignment and use of privileges."
+      },
+      {
+        "id": "D",
+        "text": "The network sensor's records of file-share traffic to the server",
+        "rationale": "Network records can show traffic to the file share, but not an account being made or given administrator rights on the server."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Communication",
+      "Human Resources"
+    ]
+  },
+  {
+    "id": "L04318",
+    "bank": "learning",
+    "domain": "4",
+    "objective": "4.7",
+    "term_id": "T4.7-020",
+    "point": "T4.7-020.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A SOC team finds proof that a former contractor copied patient records, and the incident meets the response plan's criteria for a police report. The CIO approves the report. Who should contact law enforcement, and how?",
+    "enemies": [
+      "T40047"
+    ],
+    "ref_label": "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (April 2025) — Section 3, Table 3, RS.CO-02",
+    "answers": [
+      {
+        "id": "A",
+        "text": "The CIO who approved the report, by a direct call or email to the police chief",
+        "rationale": "Approving the report does not make the CIO the designated contact, and a direct call or email skips the organization's procedures."
+      },
+      {
+        "id": "B",
+        "text": "The staff member designated for this duty, by lawful internal procedures",
+        "rationale": "NIST SP 800-61 Rev. 3 Section 3 bases the notice on plan criteria and management approval, and has designated individuals contact law enforcement in a manner consistent with the law and the organization's procedures."
+      },
+      {
+        "id": "C",
+        "text": "Any shift lead on the team, by sending the plan's report form to the police",
+        "rationale": "The plan gives this contact to named individuals, so letting any shift lead send the form breaks that control of who speaks for the organization."
+      },
+      {
+        "id": "D",
+        "text": "The owner of the affected server, by a report to the local police desk",
+        "rationale": "Server owners answer for their own systems; a direct report from them to a local desk skips the organization's procedures for outside contact."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "SOC",
+      "Law enforcement",
+      "Contractor"
     ]
   }
 ]

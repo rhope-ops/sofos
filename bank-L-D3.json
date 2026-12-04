@@ -213,8 +213,8 @@
     "answers": [
       {
         "id": "A",
-        "text": "Manual console provisioning",
-        "rationale": "Manual console workflows rely on interactive clicks without declarative templates parsed by automation."
+        "text": "Configuration drift monitoring",
+        "rationale": "Drift monitoring detects changes away from a baseline on running systems; it does not define and build the infrastructure from templates."
       },
       {
         "id": "B",
@@ -223,7 +223,7 @@
       },
       {
         "id": "C",
-        "text": "Automated infrastructure as code",
+        "text": "Infrastructure as code",
         "rationale": "NIST SP 800-204C explains that IaC models environments declaratively in versioned templates to automate consistent subnets, gateways, and nodes."
       },
       {
@@ -238,7 +238,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Version control"
+      "Version control",
+      "Automation"
     ],
     "stem_clues": [
       "declarative template files in version control",
@@ -348,16 +349,16 @@
     "term_id": "T3.1-007",
     "point": "T3.1-007.app",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "rush",
-    "stem": "MSgt Rush reviews the facility network diagram for a manufacturing site. Based on the topology, which controller zone can no longer rely on traditional air-gap isolation to protect against cyber attacks?",
+    "stem": "MSgt Rush reviews the facility network diagram for a manufacturing site. Based on the topology, which controller zone has lost its air-gap isolation from outside networks?",
     "enemies": [
       "L30201",
-      "T30003"
+      "T30072"
     ],
     "exhibit": {
       "kind": "topology",
-      "alt": "Facility diagram showing four controller zones: Zone A connects only to Local HMI-A on an isolated switch; Zone B connects through an OT Switch and Historian Bridge via an active TCP/IP link to the IT/OT Firewall and Corporate LAN; Zone C sends outbound-only logs through a One-Way Diode; Zone D exchanges files only through an Offline Transfer Station via manual media.",
+      "alt": "Facility diagram showing four controller zones: Zone A has a TCP/IP link to the Historian Bridge, which links by telemetry to the IT/OT Firewall, which links by TCP/IP to the Corporate LAN; Zone B has a TCP/IP link to Local HMI-B and no other link; Zone C sends outbound-only data to a One-Way Diode; Zone D gets files from Offline Media by manual transfer.",
       "scene": {
         "title": "Plant Controller Zone Interconnections",
         "viewBox": "0 0 480 280",
@@ -367,42 +368,42 @@
             "label": "Corporate LAN",
             "type": "subnet",
             "x": 65,
-            "y": 110
+            "y": 40
           },
           {
             "id": "fw",
             "label": "IT/OT Firewall",
             "type": "firewall",
             "x": 180,
-            "y": 110
+            "y": 40
           },
           {
             "id": "hist",
             "label": "Historian Bridge",
             "type": "server",
             "x": 295,
-            "y": 110
+            "y": 40
           },
           {
             "id": "za",
-            "label": "Zone A (PLC-01)",
-            "type": "appliance",
-            "x": 415,
-            "y": 40
-          },
-          {
-            "id": "hmia",
-            "label": "Local HMI-A",
-            "type": "endpoint",
-            "x": 295,
-            "y": 40
-          },
-          {
-            "id": "zb",
             "label": "Zone B (PLC-02)",
             "type": "appliance",
             "x": 415,
             "y": 110
+          },
+          {
+            "id": "hmia",
+            "label": "Local HMI-B",
+            "type": "endpoint",
+            "x": 295,
+            "y": 110
+          },
+          {
+            "id": "zb",
+            "label": "Zone A (PLC-01)",
+            "type": "appliance",
+            "x": 415,
+            "y": 40
           },
           {
             "id": "zc",
@@ -437,7 +438,7 @@
           {
             "from": "hmia",
             "to": "za",
-            "label": "Local only",
+            "label": "TCP/IP",
             "style": "solid"
           },
           {
@@ -455,7 +456,7 @@
           {
             "from": "hist",
             "to": "zb",
-            "label": "Active TCP/IP",
+            "label": "TCP/IP",
             "style": "solid"
           },
           {
@@ -478,35 +479,31 @@
       {
         "id": "A",
         "text": "Zone A",
-        "rationale": "This controller segment connects only to its local operator terminal with no external network path."
+        "rationale": "Its TCP/IP link reaches the historian bridge, which connects through the firewall to the Corporate LAN, so the zone is connected and no longer air gapped. NIST SP 800-82 Revision 3 says that air gapped means devices are not connected."
       },
       {
         "id": "B",
         "text": "Zone B",
-        "rationale": "An active TCP/IP path via the historian bridge and firewall breaks isolation; NIST SP 800-82 Rev. 3 warns air-gap reliance is insufficient."
+        "rationale": "This segment uses TCP/IP only to its local operator terminal, and that terminal has no link to any outside network."
       },
       {
         "id": "C",
         "text": "Zone C",
-        "rationale": "This segment emits data through an outbound-only diode without an active bidirectional corporate link."
+        "rationale": "This segment only sends data out through a one-way diode, which blocks any path back into the controller."
       },
       {
         "id": "D",
         "text": "Zone D",
-        "rationale": "This segment relies solely on manual offline media transfers with no live routed connection to the corporate LAN."
+        "rationale": "This segment gets files only by manual media transfer and has no live network link to an outside network."
       }
     ],
     "key": [
-      "B"
+      "A"
     ],
     "hardness": null,
     "logit": null,
     "key_terms": [
       "Network"
-    ],
-    "stem_clues": [
-      "no longer rely",
-      "traditional air-gap isolation"
     ]
   },
   {
@@ -656,161 +653,6 @@
     "stem_clues": [
       "stateful inspection firewalls and unidirectional gateways",
       "segmentation"
-    ]
-  },
-  {
-    "id": "L30013",
-    "bank": "learning",
-    "domain": "3",
-    "objective": "3.1",
-    "term_id": "T3.1-010",
-    "point": "T3.1-010.app",
-    "format": "single",
-    "level": 3,
-    "setting": "neutral",
-    "stem": "An engineer audits the facility switch topology for a chemical plant to verify physical separation of high-criticality safety devices. Based on the diagram, which switch requires moving its safety controllers onto physically separate switching hardware?",
-    "enemies": [
-      "T30005"
-    ],
-    "exhibit": {
-      "kind": "topology",
-      "alt": "Topology diagram showing four switches: Switch SW-01 serves only Office Hosts (VLAN 10); Switch SW-02 serves only Eng Laptops (VLAN 20); Switch SW-03 shares a single chassis between Office Printers (VLAN 15) and Safety Controllers (VLAN 30); Switch SW-04 serves only Safety Backup PLC on dedicated hardware.",
-      "scene": {
-        "title": "Facility Switch Allocation",
-        "viewBox": "0 0 480 240",
-        "nodes": [
-          {
-            "id": "sw1",
-            "label": "Switch SW-01",
-            "type": "switch",
-            "x": 65,
-            "y": 55
-          },
-          {
-            "id": "sw2",
-            "label": "Switch SW-02",
-            "type": "switch",
-            "x": 185,
-            "y": 55
-          },
-          {
-            "id": "sw3",
-            "label": "Switch SW-03",
-            "type": "switch",
-            "x": 310,
-            "y": 55
-          },
-          {
-            "id": "sw4",
-            "label": "Switch SW-04",
-            "type": "switch",
-            "x": 425,
-            "y": 55
-          },
-          {
-            "id": "off",
-            "label": "Office Hosts",
-            "type": "client",
-            "x": 65,
-            "y": 175
-          },
-          {
-            "id": "eng",
-            "label": "Eng Laptops",
-            "type": "endpoint",
-            "x": 185,
-            "y": 175
-          },
-          {
-            "id": "prt",
-            "label": "Office Printers",
-            "type": "client",
-            "x": 270,
-            "y": 175
-          },
-          {
-            "id": "saf",
-            "label": "Safety Controllers",
-            "type": "appliance",
-            "x": 350,
-            "y": 175
-          },
-          {
-            "id": "bak",
-            "label": "Safety Backup PLC",
-            "type": "appliance",
-            "x": 425,
-            "y": 175
-          }
-        ],
-        "edges": [
-          {
-            "from": "sw1",
-            "to": "off",
-            "label": "VLAN 10",
-            "style": "solid"
-          },
-          {
-            "from": "sw2",
-            "to": "eng",
-            "label": "VLAN 20",
-            "style": "solid"
-          },
-          {
-            "from": "sw3",
-            "to": "prt",
-            "label": "VLAN 15",
-            "style": "solid"
-          },
-          {
-            "from": "sw3",
-            "to": "saf",
-            "label": "VLAN 30",
-            "style": "solid"
-          },
-          {
-            "from": "sw4",
-            "to": "bak",
-            "label": "Dedicated",
-            "style": "solid"
-          }
-        ]
-      }
-    },
-    "ref_label": "NIST SP 800-82 Rev. 3 Guide to Operational Technology (OT) Security — Appendix E.1 Network Segmentation and Isolation",
-    "answers": [
-      {
-        "id": "A",
-        "text": "Switch SW-01",
-        "rationale": "This switch connects only standard office hosts and carries no safety controller traffic."
-      },
-      {
-        "id": "B",
-        "text": "Switch SW-02",
-        "rationale": "This switch serves only engineering laptops and isolates no safety controllers alongside general office devices."
-      },
-      {
-        "id": "C",
-        "text": "Switch SW-03",
-        "rationale": "Safety controllers share this switch chassis with printers using only VLANs; NIST SP 800-82 Rev. 3 recommends physically separate switches."
-      },
-      {
-        "id": "D",
-        "text": "Switch SW-04",
-        "rationale": "This switch already dedicates separate physical switching hardware exclusively to the backup safety PLC."
-      }
-    ],
-    "key": [
-      "C"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Physical"
-    ],
-    "stem_clues": [
-      "physical separation of high-criticality safety",
-      "safety controllers onto physically separate"
     ]
   },
   {
@@ -1046,7 +888,7 @@
     "term_id": "T3.1-019",
     "point": "T3.1-019.def",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
     "stem": "A multinational firm adopts a public hosting service to store customer files subject to national residency laws. Why does this hosting arrangement commonly complicate legal compliance verification?",
     "enemies": [],
@@ -1059,8 +901,8 @@
       },
       {
         "id": "B",
-        "text": "Self-service provisioning increases configuration drift on workloads",
-        "rationale": "Configuration drift complicates baseline enforcement without concealing where files physically reside."
+        "text": "Self-service provisioning causes configuration drift and sprawl",
+        "rationale": "Configuration drift and sprawl complicate baseline enforcement without concealing where files physically reside."
       },
       {
         "id": "C",
@@ -1069,8 +911,8 @@
       },
       {
         "id": "D",
-        "text": "Detailed physical storage location information is unavailable or undisclosed",
-        "rationale": "NIST SP 800-144 notes that undisclosed physical storage locations prevent organizations from verifying compliance with national residency laws."
+        "text": "Detailed data location information is not disclosed by providers",
+        "rationale": "NIST SP 800-144 notes that detailed information about data location is often unavailable or not disclosed, which prevents organizations from verifying compliance with national residency laws."
       }
     ],
     "key": [
@@ -1143,7 +985,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "A security architect reviews NIST SP 800-53 PE-14 requirements for maintaining defined physical operating levels within the facility where an information system resides. Which safeguard category does this control address?",
+    "stem": "A security architect reviews NIST SP 800-53 PE-14 requirements to keep server-room temperature and humidity within set ranges. Which safeguard category does this control address?",
     "enemies": [],
     "ref_label": "NIST SP 800-53 Rev. 5 — PE-14 Environmental Controls",
     "answers": [
@@ -1174,12 +1016,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "NIST SP 800-53",
-      "Physical"
+      "NIST SP 800-53"
     ],
     "stem_clues": [
-      "SP 800-53 PE-14 requirements for maintaining",
-      "physical operating levels"
+      "NIST SP 800-53 PE-14",
+      "temperature and humidity"
     ]
   },
   {
@@ -1388,46 +1229,45 @@
     "format": "match",
     "level": 3,
     "setting": "neutral",
-    "stem": "A network architect is designing intrusion monitoring across four segments with competing uptime and inspection constraints. Match each operational scenario to the specific NIST SP 800-94 IDPS sensor deployment method it requires.",
+    "stem": "A network architect plans IDPS monitoring for four segments. Match each segment's need to the NIST SP 800-94 sensor type or traffic feed that fits it.",
     "enemies": [
-      "L30025",
-      "T30023"
+      "L30025"
     ],
     "ref_label": "NIST SP 800-94 Guide to Intrusion Detection and Prevention Systems (IDPS) — Section 4.2.2 Sensor Locations",
     "left": [
       {
         "id": "1",
-        "text": "A perimeter web tier routes all inbound client flows directly through a dual-power bypass appliance so traffic continues flowing if the inspection engine loses power."
+        "text": "Web tier: the sensor must be able to hold back an attack packet before the packet reaches the servers."
       },
       {
         "id": "2",
-        "text": "A clinical imaging segment forbids any inspection appliance in the forwarding path, so engineers mirror a duplicated frame stream from a switch port to an off-path analyzer."
+        "text": "Office segment: the team wants to use what the installed network gear already offers."
       },
       {
         "id": "3",
-        "text": "An enterprise gateway inserts a dedicated inspection bridge directly between the edge router and core switch so every live production packet must traverse the sensor for active blocking."
+        "text": "Database segment: a sensor fault must never delay a live query, yet the sensor must still analyze the real traffic."
       },
       {
         "id": "4",
-        "text": "A low-latency trading backbone cannot tolerate switch port-mirroring load or added hop delay, so operators attach a physical fiber splitter to copy live traffic to an out-of-band sensor."
+        "text": "Campus link: the only place to watch is the fiber run between two buildings, and the team can buy add-on hardware."
       }
     ],
     "right": [
       {
         "id": "A",
-        "text": "Inline fail-open switch with dual-PSU relay"
+        "text": "Inline sensor"
       },
       {
         "id": "B",
-        "text": "Passive monitor fed by SPAN port mirroring"
+        "text": "Switch spanning port"
       },
       {
         "id": "C",
-        "text": "In-path bump-in-the-wire filtering appliance"
+        "text": "Passive sensor"
       },
       {
         "id": "D",
-        "text": "Out-of-band monitor fed by passive optical TAP"
+        "text": "Network tap"
       }
     ],
     "reusable_targets": false,
@@ -1438,19 +1278,15 @@
       "4": "D"
     },
     "rationales": {
-      "1": "Routing live client flows through a dual-power bypass appliance places the sensor inline so monitored traffic must pass through it. Adding a hardware bypass switch preserves perimeter forwarding continuity if the inspection engine fails or loses power.",
-      "2": "Mirroring frames from a switch port feeds a copy of actual network traffic to an off-path passive sensor. This SPAN-based deployment avoids inserting any inspection device into the clinical forwarding path.",
-      "3": "Inserting a dedicated bridge between the edge router and core switch forces all live production packets to pass directly through the sensor. NIST SP 800-94 defines this in-path placement as an inline sensor capable of stopping malicious traffic.",
-      "4": "Attaching a physical fiber splitter delivers an exact copy of live traffic to an out-of-band passive sensor. Using an optical network TAP avoids switch CPU overhead and introduces zero forwarding hop delay on the trading backbone."
+      "1": "NIST SP 800-94 says an inline sensor is deployed so that the traffic it monitors must pass through it. Only a sensor in that path has each packet in hand before delivery.",
+      "2": "NIST SP 800-94 says many switches have a spanning port that can see all traffic going through the switch. It is already in the installed gear, while taps are bought as add-ons.",
+      "3": "NIST SP 800-94 says a passive sensor monitors a copy of the actual traffic. Live queries never depend on it, yet it still sees the real traffic.",
+      "4": "NIST SP 800-94 says a network tap is a direct connection between a sensor and the physical media, such as a fiber optic cable. Taps are purchased as add-ons, which the team can buy."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Operational",
-      "Network"
-    ],
-    "stem_clues": [
-      "uptime and inspection"
+      "Device placement"
     ]
   },
   {
@@ -1510,7 +1346,7 @@
     "term_id": "T3.2-002",
     "point": "T3.2-002.pla",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
     "stem": "An industrial plant plans to enforce network segmentation using boundary filtering appliances and unidirectional gateways. Under NIST SP 800-82 Revision 3, which precursor activity must precede applying those isolation devices?",
     "enemies": [
@@ -1531,13 +1367,13 @@
       },
       {
         "id": "C",
-        "text": "Grouping system components into logical levels, tiers, or zones",
-        "rationale": "NIST SP 800-82 Rev. 3 requires grouping components into logical zones first to define trust boundaries before placing isolation devices."
+        "text": "Grouping system components into logical zones",
+        "rationale": "NIST SP 800-82 Rev. 3 requires grouping components into levels, tiers, or zones first to define trust boundaries before placing isolation devices."
       },
       {
         "id": "D",
-        "text": "Hardening controller firmware baselines",
-        "rationale": "Securing individual controller configurations reduces host exposure without defining inter-zone segmentation."
+        "text": "Hardening controller firmware, ports and baselines",
+        "rationale": "Securing individual controller settings reduces host exposure without defining inter-zone segmentation."
       }
     ],
     "key": [
@@ -1627,7 +1463,7 @@
     "enemies": [
       "L30029",
       "L30031",
-      "T30071"
+      "T30073"
     ],
     "ref_label": "NIST CSRC Glossary: attack surface (source NIST SP 800-53 Rev. 5) — Glossary entry",
     "answers": [
@@ -1838,7 +1674,7 @@
     "term_id": "T3.2-005",
     "point": "T3.2-005.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
     "stem": "Under zero trust architecture tenets, how are authentication and authorization handled before a requester reaches a protected resource?",
     "enemies": [
@@ -1848,8 +1684,8 @@
     "answers": [
       {
         "id": "A",
-        "text": "Established once at perimeter sign-in via federated tokens",
-        "rationale": "Relying solely on an initial perimeter sign-in reflects static boundary-based session trust."
+        "text": "Established once at perimeter sign-in and reused for the session",
+        "rationale": "Relying on one initial perimeter sign-in for the whole session reflects static boundary-based trust."
       },
       {
         "id": "B",
@@ -1858,7 +1694,7 @@
       },
       {
         "id": "C",
-        "text": "Evaluated dynamically and strictly enforced prior to granting entry",
+        "text": "Strictly enforced through dynamic evaluation prior to access",
         "rationale": "NIST SP 800-207 tenet 6 states authentication and authorization are dynamic and strictly enforced before access, regardless of network location."
       },
       {
@@ -1888,9 +1724,9 @@
     "term_id": "T3.2-006",
     "point": "T3.2-006.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "A corporate laptop connects from an on-premises office port and requests access to a payroll database. Under zero trust architecture, which check must the policy engine perform on the endpoint before permitting the connection?",
+    "stem": "A corporate laptop that joined the domain two years ago plugs into an office port that also serves contractor devices. It requests access to a payroll database through the enterprise policy engine. Which check must the policy engine make before it permits this connection?",
     "enemies": [
       "T30026"
     ],
@@ -1898,23 +1734,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Evaluate the device's current security posture during the request",
-        "rationale": "NIST SP 800-207 grants no implicit location trust, requiring the policy engine to evaluate the laptop's security posture on every request."
+        "text": "Evaluate the laptop's current security posture",
+        "rationale": "NIST SP 800-207 says no asset is inherently trusted, so the enterprise evaluates the asset's security posture when it evaluates each resource request."
       },
       {
         "id": "B",
         "text": "Verify the switch port certificate for segment assignment",
-        "rationale": "Port-based admission authenticates the link attachment at the switch layer."
+        "rationale": "Port admission only shows the laptop reached a segment that contractor devices also use, so it says nothing about the laptop's state for this request."
       },
       {
         "id": "C",
-        "text": "Confirm directory group membership for payroll read rights",
-        "rationale": "Checking directory group membership validates user role authorization without assessing endpoint health."
+        "text": "Confirm the laptop joined the corporate domain at enrollment",
+        "rationale": "Domain membership from two years ago is a one-time status, so trusting it treats the asset as inherently trusted without checking its state now."
       },
       {
         "id": "D",
-        "text": "Enforce transport encryption to the database listener",
-        "rationale": "Encrypting the network channel protects data in transit without verifying the device's current posture."
+        "text": "Confirm the source is an on-premises address",
+        "rationale": "Contractor devices share the same office addresses, so an on-premises address shows only location and not whether this laptop is safe."
       }
     ],
     "key": [
@@ -1923,11 +1759,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Endpoint"
+      "Contractor",
+      "Domain"
     ],
     "stem_clues": [
-      "zero trust architecture",
-      "engine perform on the endpoint"
+      "also serves contractor devices"
     ]
   },
   {
@@ -2355,7 +2191,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "An operations engineer audits a Linux file host that accepts department document uploads, forwards audit records to a central collector, and listens on TCP port 23 for legacy terminal sessions. All administrators already connect through an encrypted shell on TCP port 22 from a dedicated management subnet. Under NIST SP 800-123 Section 4.2.1, which hardening step removes the weakly protected interactive access risk?",
+    "stem": "An operations engineer audits a Linux file host that stores department documents. A scan shows TCP ports 22, 23, and 445 open. Which hardening step should the engineer take?",
     "enemies": [
       "T30029"
     ],
@@ -2363,23 +2199,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Enforce TLS on audit forwarding",
-        "rationale": "Protecting log transport secures telemetry in transit without removing an unencrypted remote-access daemon."
+        "text": "Move the SSH daemon from port 22 to port 2222",
+        "rationale": "A new port number only hides the encrypted shell and leaves the unencrypted service on port 23 running."
       },
       {
         "id": "B",
-        "text": "Disable the unencrypted Telnet remote service",
-        "rationale": "NIST SP 800-123 Section 4.2.1 directs disabling unencrypted remote access; turning off Telnet removes cleartext exposure on port 23."
+        "text": "Disable the Telnet daemon",
+        "rationale": "Port 23 is Telnet, a remote access program that does not encrypt its traffic; NIST SP 800-123 names such programs as services to remove or disable."
       },
       {
         "id": "C",
-        "text": "Restrict SSH to management subnets",
-        "rationale": "Limiting source addresses for the encrypted shell narrows SSH reachability while leaving the cleartext port 23 daemon open."
+        "text": "Disable the SSH daemon",
+        "rationale": "SSH encrypts its sessions, so turning it off removes the protected administration path and leaves the unencrypted one."
       },
       {
         "id": "D",
-        "text": "Tighten permissions on upload shares",
-        "rationale": "Tightening directory access controls protects stored department files without disabling the legacy terminal daemon."
+        "text": "Disable the Samba file service",
+        "rationale": "Port 445 serves the host's department documents, so turning it off removes the host's business function."
       }
     ],
     "key": [
@@ -2388,12 +2224,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hardening",
-      "Audit"
+      "Hardening"
     ],
     "stem_clues": [
-      "TCP port 23 for legacy",
-      "encrypted shell on TCP port 22"
+      "TCP ports 22, 23, and 445 open",
+      "stores department documents"
     ]
   },
   {
@@ -2408,8 +2243,7 @@
     "setting": "neutral",
     "stem": "Which term designates a special-purpose computer on a perimeter segment specifically built and hardened to withstand direct attacks?",
     "enemies": [
-      "L30205",
-      "T30064"
+      "L30205"
     ],
     "ref_label": "NIST CSRC Glossary: bastion host (source CNSSI 4009-2022) — Glossary entry",
     "answers": [
@@ -2501,9 +2335,9 @@
     "term_id": "T3.2-011-M01",
     "point": "T3.2-011-M01.dis",
     "format": "match",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "An infrastructure team deploys IPsec ESP across four enterprise links with distinct network and packet-handling constraints. Match each operational requirement to the NIST SP 800-77 Revision 1 deployment profile that satisfies it.",
+    "stem": "An infrastructure team deploys IPsec ESP on four links. Match each link to the ESP mode and the reason that fits its main need.",
     "enemies": [
       "L30047",
       "T30031"
@@ -2512,37 +2346,37 @@
     "left": [
       {
         "id": "1",
-        "text": "Connecting two branch-office security gateways across a carrier WAN that performs NAT on outer headers"
+        "text": "Two branch offices link their edge firewalls over a carrier WAN, and the carrier gives each site one shared public address."
       },
       {
         "id": "2",
-        "text": "Securing host-to-host database replication inside a flat data-center VLAN with no NAT and strict header-overhead limits"
+        "text": "Database replicas in one data-center subnet replicate over a link that is already near its bandwidth limit."
       },
       {
         "id": "3",
-        "text": "Protecting traveling employees' remote-access sessions while concealing internal source and destination IP addresses"
+        "text": "Traveling staff laptops connect to headquarters, and the internal addresses they reach must stay hidden from anyone watching the path."
       },
       {
         "id": "4",
-        "text": "Encrypting payloads directly between two internal Linux VMs on a local subnet while keeping the original IP header"
+        "text": "Two VMs on one local subnet talk directly, and a flow monitor must read their real source and destination addresses."
       }
     ],
     "right": [
       {
         "id": "A",
-        "text": "ESP transport mode (flat VLAN host-to-host low cost)"
+        "text": "Transport mode: less overhead per packet"
       },
       {
         "id": "B",
-        "text": "ESP tunnel mode (gateway-to-gateway with NAT traversal)"
+        "text": "Tunnel mode: works through NAT"
       },
       {
         "id": "C",
-        "text": "ESP tunnel mode (mobile worker VPN hiding inner IPs)"
+        "text": "Tunnel mode: protects the original IP header"
       },
       {
         "id": "D",
-        "text": "ESP transport mode (flat-LAN VM-to-VM retaining outer IP)"
+        "text": "Transport mode: reuses the original IP header"
       }
     ],
     "reusable_targets": false,
@@ -2553,20 +2387,19 @@
       "4": "D"
     },
     "rationales": {
-      "1": "NIST SP 800-77 Revision 1 specifies ESP tunnel mode for gateway-to-gateway deployments connecting branch sites. Tunnel mode is also required whenever IPsec traffic must traverse a NAT device on the carrier path.",
-      "2": "NIST SP 800-77 Revision 1 notes that ESP transport mode fits host-to-host deployments inside data centers without NAT. Because transport mode avoids creating a new outer IP header, it satisfies strict overhead budgets.",
-      "3": "NIST SP 800-77 Revision 1 designates ESP tunnel mode for remote-access VPN clients connecting over untrusted networks. Encapsulating the original IP header encrypts and conceals internal source and destination addresses.",
-      "4": "NIST SP 800-77 Revision 1 identifies ESP transport mode for local virtual-machine host-to-host links where no NAT is present. It protects the upper-layer payload while reusing the original IP header for internal routing."
+      "1": "A shared public address means the carrier uses NAT on the path. NIST SP 800-77 Revision 1 says tunnel mode is required when the IPsec connection must traverse a NAT.",
+      "2": "A link near its bandwidth limit needs the smallest added size. NIST SP 800-77 Revision 1 says transport mode has less overhead because it does not create a new IP header.",
+      "3": "Hiding internal addresses needs the original header inside the protected packet. NIST SP 800-77 Revision 1 says tunnel mode can encrypt and protect the original IP header and is used for remote access VPNs.",
+      "4": "A flow monitor that reads the real addresses needs them in the visible header. NIST SP 800-77 Revision 1 says transport mode uses the original IP header and fits host-to-host links between virtual machines."
     },
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Operational",
-      "Network"
+      "L2TP",
+      "Out-of-band management"
     ],
     "stem_clues": [
-      "team deploys IPsec",
-      "links with distinct"
+      "team deploys IPsec"
     ]
   },
   {
@@ -2577,9 +2410,9 @@
     "term_id": "T3.2-011-M02",
     "point": "T3.2-011-M02.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "Remote employees using unmanaged kiosks need secure access to several internal web and file services through a standard web browser without installing a dedicated IPsec client. Which remote-access deployment fits this requirement?",
+    "stem": "Traveling staff must reach several internal web and file services from shared airport and hotel kiosks. The kiosks let users run only the installed Web browser, and staff use a different kiosk each day. Which remote-access deployment fits these constraints?",
     "enemies": [
       "L30050",
       "T30032"
@@ -2588,23 +2421,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Site-to-site GRE tunnel",
-        "rationale": "GRE encapsulates router-to-router packets without encryption or browser-based client access."
+        "text": "HTTPS access to one published intranet site",
+        "rationale": "A browser can open this site securely, but it reaches only one web application and not the internal file services."
       },
       {
         "id": "B",
-        "text": "Clientless SSL tunnel VPN",
-        "rationale": "NIST SP 800-113 describes an SSL tunnel VPN as letting standard browsers reach internal services securely without installing an IPsec client."
+        "text": "VPN tunnel that runs under SSL",
+        "rationale": "NIST SP 800-113 says an SSL tunnel VPN lets a user use a typical Web browser to securely access multiple network services through a tunnel running under SSL."
       },
       {
         "id": "C",
-        "text": "Unencrypted L2TPv3 circuit",
-        "rationale": "L2TPv3 tunnels Layer 2 frames without native encryption or browser-based multi-service access."
+        "text": "IPsec remote-access VPN client",
+        "rationale": "This VPN reaches many services, but it needs its own client software, which the kiosks cannot run."
       },
       {
         "id": "D",
-        "text": "Local serial console port",
-        "rationale": "A serial console requires physical or dedicated terminal-server attachment on site."
+        "text": "GRE over IPsec",
+        "rationale": "GRE over IPsec joins two fixed routers, so it does not serve users who move to a new kiosk each day."
       }
     ],
     "key": [
@@ -2613,12 +2446,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "FTP (insecure)",
-      "FTPS"
+      "SFTP"
     ],
     "stem_clues": [
-      "kiosks need secure",
-      "browser without installing a dedicated IPsec"
+      "different kiosk each day",
+      "only the installed Web browser"
     ]
   },
   {
@@ -2939,9 +2771,7 @@
     "level": 3,
     "setting": "neutral",
     "stem": "A database analyst moves to the network operations group and keeps corporate employment while needing updated system privileges. Under NIST SP 800-53 AC-2, which account management action satisfies this change?",
-    "enemies": [
-      "T30035"
-    ],
+    "enemies": [],
     "ref_label": "NIST SP 800-53 Rev. 5 — AC-2 Account Management",
     "answers": [
       {
@@ -4513,9 +4343,9 @@
     "term_id": "T3.3-013",
     "point": "T3.3-013.pur",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "A retail receipt prints only the final four digits of a customer's payment card because clerks have no business need to view the full PAN. Which protection purpose is being fulfilled?",
+    "stem": "A retailer wants each receipt to let the customer tell which payment card was used, while a lost receipt must not reveal the full card number. Which protection purpose meets this need?",
     "enemies": [
       "L30088",
       "T30011"
@@ -4524,23 +4354,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Masking a displayed or printed PAN segment",
-        "rationale": "Concealing part of a payment card number on screens or receipts applies when viewing the entire number is unnecessary."
+        "text": "Masking a segment of the PAN on any customer output",
+        "rationale": "Masking conceals a segment of the PAN when it is printed, so the rest stays visible and the customer can still tell which card was used."
       },
       {
         "id": "B",
         "text": "Replacing a PAN with a vault-indexed random token",
-        "rationale": "Vault-backed substitution replaces the entire account number with a mapped lookup value rather than hiding digits on display."
+        "rationale": "A vault-indexed token replaces the entire account number, so the customer could not tell from the receipt which card was used."
       },
       {
         "id": "C",
         "text": "Computing a one-way mathematical digest of the PAN",
-        "rationale": "Producing a fixed numeric digest verifies integrity rather than selectively hiding displayed digits."
+        "rationale": "A one-way digest replaces the whole PAN with a value that shows no card digits, so the customer could not tell which card was used."
       },
       {
         "id": "D",
-        "text": "Swapping card attributes across customer receipts",
-        "rationale": "Exchanging values between similar records supports statistical privacy rather than concealing digits on a receipt."
+        "text": "Swapping card attributes and dates across customer receipts",
+        "rationale": "Swapping values between customer records puts other customers' data on the receipt rather than hiding part of this card number."
       }
     ],
     "key": [
@@ -4550,10 +4380,6 @@
     "logit": null,
     "key_terms": [
       "PCI DSS"
-    ],
-    "stem_clues": [
-      "customer's payment card",
-      "view the full"
     ]
   },
   {
@@ -5837,7 +5663,7 @@
     "answers": [
       {
         "id": "A",
-        "text": "Technical and operational rules for account data",
+        "text": "Baseline technical requirements to protect account data",
         "rationale": "PCI DSS provides a baseline of technical and operational requirements designed to protect payment account data."
       },
       {
@@ -5852,7 +5678,7 @@
       },
       {
         "id": "D",
-        "text": "Consumer opt-out rights for California residents",
+        "text": "Consumer opt-out and deletion rights for California residents",
         "rationale": "California consumer privacy rights are established by CCPA/CPRA rather than card-industry rules."
       }
     ],
@@ -6125,7 +5951,7 @@
     "term_id": "T3.3-041-M03",
     "point": "T3.3-041-M03.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
     "stem": "Before an educational institution discloses personally identifiable records from a student's education files under FERPA, what must the parent or eligible student provide?",
     "enemies": [],
@@ -6133,8 +5959,8 @@
     "answers": [
       {
         "id": "A",
-        "text": "An oral confirmation recorded by a counselor",
-        "rationale": "Spoken permission fails to satisfy the statutory writing and signature requirement."
+        "text": "An oral confirmation recorded and filed by a counselor",
+        "rationale": "Spoken permission fails to satisfy the statutory writing and signature requirement, even when a counselor records and files it."
       },
       {
         "id": "B",
@@ -6143,8 +5969,8 @@
       },
       {
         "id": "C",
-        "text": "Signed and dated written consent",
-        "rationale": "Title 34 CFR 99 requires signed and dated written consent prior to disclosing student education records."
+        "text": "Written consent with a dated signature",
+        "rationale": "Title 34 CFR 99 requires signed and dated written consent prior to disclosing student education records, so the written consent must bear a dated signature."
       },
       {
         "id": "D",
@@ -6535,57 +6361,6 @@
     ],
     "stem_clues": [
       "partially equipped alternate office space"
-    ]
-  },
-  {
-    "id": "L30130",
-    "bank": "learning",
-    "domain": "3",
-    "objective": "3.4",
-    "term_id": "T3.4-003",
-    "point": "T3.4-003.dis",
-    "format": "single",
-    "level": 3,
-    "setting": "neutral",
-    "stem": "A regional clinic is choosing between an unequipped shell and a partially outfitted alternate facility for its patient scheduling servers. Finance flags that the partially outfitted option carries a substantially higher recurring annual budget. Which cost factor explains that difference?",
-    "enemies": [
-      "L30129",
-      "T30047"
-    ],
-    "ref_label": "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems — Section 3.4.3 Alternate Sites",
-    "answers": [
-      {
-        "id": "A",
-        "text": "Hardware must be purchased and maintained onsite",
-        "rationale": "Acquiring and sustaining pre-staged equipment raises recurring expense above an unequipped shell."
-      },
-      {
-        "id": "B",
-        "text": "Production traffic must be balanced continuously",
-        "rationale": "Continuous active load balancing applies to a live redundant location rather than a partially outfitted standby space."
-      },
-      {
-        "id": "C",
-        "text": "Staff must occupy the facility around the clock",
-        "rationale": "Around-the-clock occupancy is not required for a standby facility that activates only during recovery."
-      },
-      {
-        "id": "D",
-        "text": "Database links must synchronize in real time",
-        "rationale": "Real-time database synchronization characterizes a continuously running primary-grade alternate environment rather than a partially equipped space."
-      }
-    ],
-    "key": [
-      "A"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Servers"
-    ],
-    "stem_clues": [
-      "unequipped shell",
-      "substantially higher recurring"
     ]
   },
   {
@@ -7964,7 +7739,7 @@
     "term_id": "T3.4-021",
     "point": "T3.4-021.pur",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
     "stem": "An operator tests four backup archives before offsite rotation using the commands shown in the terminal output. Which archive passed both media reliability and information integrity verification?",
     "enemies": [
@@ -9239,7 +9014,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A network engineer secures remote vendor administration for nine internal billing servers that already sit behind a traffic-distribution cluster and send audit events to a regional SIEM. Staffing limits prevent applying intensive external hardening to every backend server, yet policy mandates exposing a single strongly defended gateway machine to external connections. Which RFC 4949 architecture element satisfies these competing constraints?",
+    "stem": "A network engineer must let an outside vendor administer nine internal billing servers over SSH and RDP. The organization's endpoint and log monitoring licenses cover only two internet-facing systems. The billing subnet accepts connections only from systems inside the DMZ. Which architecture element meets these competing constraints?",
     "enemies": [
       "L30046",
       "T30030"
@@ -9249,22 +9024,22 @@
       {
         "id": "A",
         "text": "Reverse proxy",
-        "rationale": "Terminating client requests for backend servers is not defined in RFC 4949 as concentrating direct attack exposure and hardening on one node."
+        "rationale": "A reverse proxy relays web requests to backend services, so it does not carry the vendor's SSH and RDP sessions."
       },
       {
         "id": "B",
-        "text": "Forward proxy",
-        "rationale": "An outbound intermediary relays internal user traffic to external destinations rather than serving as the sole hardened inbound exposure point."
+        "text": "Remote-access VPN gateway",
+        "rationale": "A remote-access VPN puts the vendor's own device on an internal address, so its sessions do not come from a system inside the DMZ."
       },
       {
         "id": "C",
-        "text": "Load balancer",
-        "rationale": "Distributing incoming traffic across server pools optimizes capacity and uptime rather than concentrating perimeter hardening on one system."
+        "text": "Port forwarding to each server",
+        "rationale": "Forwarding ports to all nine servers exposes nine systems to the internet, more than the monitoring licenses cover."
       },
       {
         "id": "D",
         "text": "Bastion host",
-        "rationale": "RFC 4949 characterizes a bastion host as the single exposed entry system that can be directly attacked and therefore requires very strong protection."
+        "rationale": "RFC 4949 says that with a bastion host only this one host can be directly attacked and needs very strong protection, so one monitored system in the DMZ can carry all vendor sessions."
       }
     ],
     "key": [
@@ -9273,16 +9048,14 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "SIEM",
-      "RFC",
-      "Hardening",
+      "SSH",
+      "RDP",
+      "Endpoint",
       "Servers",
-      "Network",
-      "Audit"
+      "Network"
     ],
     "stem_clues": [
-      "strongly defended gateway",
-      "RFC 4949 architecture"
+      "nine internal billing servers"
     ]
   },
   {
@@ -9293,9 +9066,9 @@
     "term_id": "T3.2-011-M05",
     "point": "T3.2-011-M05.app",
     "format": "single",
-    "level": 2,
+    "level": 4,
     "setting": "rush",
-    "stem": "MSgt Rush links two remote squadron branches across an untrusted carrier backbone using L2TPv3 pseudowires to extend Layer 2 circuits. Branch workstations authenticate locally and send sensitive operational files across the tunnel. Under RFC 3931, which capability must a companion protocol supply for the L2TPv3 data channel?",
+    "stem": "MSgt Rush links two squadron branches with L2TPv3 pseudowires over a leased carrier backbone that carries sensitive operational files. Some frames arrive out of order, voice calls share the circuits, and a failed session can go unnoticed for minutes. Which capability must a second protocol supply for the L2TPv3 data channel?",
     "enemies": [
       "L30054",
       "T30033"
@@ -9304,23 +9077,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Endpoint posture assessment capability",
-        "rationale": "Checking host patch and compliance status before admission is a network access control function, not the missing L2TPv3 data capability."
+        "text": "Frame sequencing capability",
+        "rationale": "L2TPv3 can number data packets itself to keep them in order, so sequencing is not the gap a second protocol must fill."
       },
       {
         "id": "B",
-        "text": "Application payload inspection capability",
-        "rationale": "Deep filtering of upper-layer protocol requests is handled by perimeter inspection engines rather than being the RFC 3931 data-channel gap."
+        "text": "Session keepalive capability",
+        "rationale": "L2TPv3 sends its own keepalive messages on the control connection, so failure detection is not the gap a second protocol must fill."
       },
       {
         "id": "C",
         "text": "Cryptographic protection capability",
-        "rationale": "RFC 3931 states that the L2TP data channel provides no cryptographic security of any kind, so IPsec supplies encryption and integrity."
+        "rationale": "RFC 3931 states that the L2TP data channel does not provide cryptographic security of any kind, so a protocol such as IPsec must supply it."
       },
       {
         "id": "D",
-        "text": "Role-based access control capability",
-        "rationale": "Assigning user permissions by job function governs authorization policy rather than supplying missing tunnel frame security."
+        "text": "Traffic priority marking capability",
+        "rationale": "Priority marks help the voice calls compete for carrier bandwidth, but they do not secure the sensitive files on the backbone."
       }
     ],
     "key": [
@@ -9329,11 +9102,9 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "RFC",
       "Operational"
     ],
     "stem_clues": [
-      "RFC 3931",
       "supply for the L2TPv3 data channel"
     ]
   },
@@ -9440,7 +9211,7 @@
     "term_id": "T3.3-036",
     "point": "T3.3-036.pla",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
     "stem": "An operations team updates its NIST SP 800-53 MP-6 hardware handling procedure for enterprise storage drives. At which lifecycle transition must media sanitization occur?",
     "enemies": [
@@ -9457,8 +9228,8 @@
       },
       {
         "id": "B",
-        "text": "Scheduled array replication",
-        "rationale": "Synchronizing active storage volumes for continuity keeps drives in production rather than triggering clearing procedures."
+        "text": "Scheduled array backup or replication",
+        "rationale": "Backing up or synchronizing active storage volumes keeps drives in production rather than triggering clearing procedures."
       },
       {
         "id": "C",
@@ -9467,7 +9238,7 @@
       },
       {
         "id": "D",
-        "text": "Disposal or reuse release",
+        "text": "Final hardware disposal",
         "rationale": "NIST SP 800-53 MP-6 requires sanitizing media prior to disposal, release out of organizational control, or release for reuse."
       }
     ],
