@@ -78,39 +78,111 @@ export function buildSubScreenBar(parentLabel, onBack, { rightActions = [], retu
   return bar;
 }
 
+const STUDY_MODES = [
+  { id: 'Assisted', title: 'Assisted', help: 'Timed key terms, then removes wrong choices.' },
+  { id: 'Unassisted', title: 'Unassisted', help: 'No timed help. Hint and cross-outs are available.' },
+];
+
 /**
- * Render checkboxes for SY0-801 Domains 1..5 showing official exam weights.
+ * Render the Assisted / Unassisted study mode radio cards.
+ * @param {string} selectedMode Active study mode ('Assisted' | 'Unassisted').
+ * @param {function(string): void} onChange Callback with the newly selected mode.
+ * @returns {HTMLElement} Fieldset element containing mode radio cards.
+ */
+export function buildStudyModePicker(selectedMode, onChange) {
+  const current = selectedMode === 'Unassisted' ? 'Unassisted' : 'Assisted';
+  const fs = el('fieldset', 'modes mode-options');
+  fs.appendChild(el('legend', 'sr-only', 'Study mode'));
+
+  for (const mode of STUDY_MODES) {
+    const card = el('label', 'card');
+    card.dataset.tone = 'blue';
+    card.dataset.studyMode = mode.id;
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'study-mode';
+    radio.value = mode.id;
+    radio.checked = mode.id === current;
+    radio.addEventListener('change', () => {
+      if (radio.checked) onChange(mode.id);
+    });
+    card.append(radio, el('strong', '', mode.title), el('span', '', mode.help));
+    fs.appendChild(card);
+  }
+  return fs;
+}
+
+// Build one domain checkbox row with its D-code, name, item count, and official exam weight.
+function buildDomainRow(id, set, domainCounts, onToggle) {
+  const label = el('label', 'card row sofos-check-card');
+  label.dataset.tone = 'blue';
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.value = id;
+  cb.checked = set.has(id);
+  cb.addEventListener('change', () => onToggle(id, cb.checked));
+  const pct = Math.round((DOMAIN_WEIGHTS[id] || 0) * 100);
+  const titleWrap = el('span', 'sofos-check-title');
+  titleWrap.appendChild(el('span', 'unit-number', `D${id}`));
+  titleWrap.appendChild(document.createTextNode(DOMAIN_NAMES[id]));
+  const metaWrap = el('span', 'sofos-domain-meta mono');
+  metaWrap.dataset.tone = 'blue';
+  const qCount = domainCounts?.byDomain?.[id];
+  metaWrap.textContent = Number.isFinite(qCount) ? `${qCount} Qs · ${pct}%` : `${pct}%`;
+  label.append(cb, titleWrap, metaWrap);
+  return { label, cb };
+}
+
+/**
+ * Render checkboxes for SY0-801 Domains 1..5 with an All-domains master toggle, exam weights, and optional item counts.
  * @param {Array<string>} selectedDomains Currently selected domain IDs.
  * @param {function(Array<string>): void} onChange Callback with updated domain IDs.
+ * @param {object|null} [domainCounts] Optional `{ all: number, byDomain: Record<string, number> }`.
  * @returns {HTMLElement} Fieldset element.
  */
-export function buildDomainPicker(selectedDomains, onChange) {
+export function buildDomainPicker(selectedDomains, onChange, domainCounts = null) {
+  const allIds = ['1', '2', '3', '4', '5'];
   const set = new Set(selectedDomains.map(String));
   const fs = el('fieldset', 'sofos-fieldset');
-  fs.appendChild(el('legend', 'label sofos-legend', 'SY0-801 Domains'));
-  const grid = el('div', 'units sofos-domain-grid');
+  fs.appendChild(el('legend', 'sr-only', 'SY0-801 Domains'));
 
-  for (const id of ['1', '2', '3', '4', '5']) {
-    const label = el('label', 'card row sofos-check-card');
-    label.dataset.tone = 'blue';
-    const cb = document.createElement('input');
-    cb.type = 'checkbox';
-    cb.value = id;
-    cb.checked = set.has(id);
-    cb.addEventListener('change', () => {
-      if (cb.checked) set.add(id);
-      else set.delete(id);
+  const allLabel = el('label', 'card row all-row sofos-check-card');
+  allLabel.dataset.tone = 'blue';
+  const allCb = document.createElement('input');
+  allCb.type = 'checkbox';
+  allCb.dataset.allDomains = 'true';
+  const allTitle = el('span', 'sofos-check-title');
+  allTitle.appendChild(el('strong', '', 'All domains'));
+  const allBadge = el('span', 'mono', domainCounts && Number.isFinite(domainCounts.all) ? `${domainCounts.all} Qs` : '100%');
+  allBadge.dataset.tone = 'blue';
+  allLabel.append(allCb, allTitle, allBadge);
+  fs.appendChild(allLabel);
+
+  const grid = el('div', 'units sofos-domain-grid');
+  const checkboxes = [];
+  // Sync the All-domains master checkbox (checked, indeterminate, or clear) from the active set.
+  const syncAllState = () => {
+    allCb.checked = set.size === allIds.length;
+    allCb.indeterminate = set.size > 0 && set.size < allIds.length;
+  };
+  allCb.addEventListener('change', () => {
+    set.clear();
+    if (allCb.checked) allIds.forEach((id) => set.add(id));
+    checkboxes.forEach((cb) => { cb.checked = allCb.checked; });
+    syncAllState();
+    onChange(Array.from(set));
+  });
+  for (const id of allIds) {
+    const { label, cb } = buildDomainRow(id, set, domainCounts, (domId, checked) => {
+      if (checked) set.add(domId);
+      else set.delete(domId);
+      syncAllState();
       onChange(Array.from(set));
     });
-    const pct = Math.round((DOMAIN_WEIGHTS[id] || 0) * 100);
-    const titleWrap = el('span', 'sofos-check-title');
-    titleWrap.appendChild(el('span', 'unit-number', `D${id}`));
-    titleWrap.appendChild(document.createTextNode(DOMAIN_NAMES[id]));
-    const weightBadge = el('span', 'mono', `${pct}%`);
-    weightBadge.dataset.tone = 'blue';
-    label.append(cb, titleWrap, weightBadge);
+    checkboxes.push(cb);
     grid.appendChild(label);
   }
+  syncAllState();
   fs.appendChild(grid);
   return fs;
 }
@@ -330,7 +402,7 @@ export function buildObjectivePicker(manifest, selectedDomains, selectedObjectiv
   }
 
   let currentDomains = new Set((selectedDomains || ['1', '2', '3', '4', '5']).map(String));
-  const updateSummary = () => { sumBadge.textContent = selected.size > 0 ? `${selected.size} selected` : 'All in selected domains'; };
+  const updateSummary = () => { sumBadge.textContent = selected.size > 0 ? `${selected.size} selected` : 'All'; };
 
   const renderList = () => {
     body.innerHTML = '';

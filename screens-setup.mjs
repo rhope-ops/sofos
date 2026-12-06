@@ -8,7 +8,7 @@
 import { state, setState } from './app-state.mjs';
 import { loadBankShard } from './data-load.mjs';
 import { getFlaggedIds } from './flags.mjs';
-import { getSettings } from './settings.mjs';
+import { getSettings, saveSettings } from './settings.mjs';
 import { saveSession, loadStats } from './storage.mjs';
 import { navigate } from './nav.mjs';
 import { buildQuizPool, computeAutoLevelRange } from './engine.mjs';
@@ -16,6 +16,7 @@ import { createQuizSession } from './session.mjs';
 import {
   el,
   arrowButton,
+  buildStudyModePicker,
   buildDomainPicker,
   buildObjectivePicker,
   buildPoolKindPicker,
@@ -28,6 +29,35 @@ async function loadSelectedShards(domains) {
   const list = domains.length ? domains : ['1', '2', '3', '4', '5'];
   const shards = await Promise.all(list.map((d) => loadBankShard('learning', d).catch(() => [])));
   return shards.flat();
+}
+
+// Compute per-domain Learning Bank totals and missed count from manifest.items + stats.
+function computeDomainAndFilterCounts(manifest, stats, flaggedIds) {
+  const itemsMap = manifest?.items || {};
+  const entries = Object.entries(itemsMap);
+  if (!entries.length) return { domainCounts: null, missedCount: 0, flaggedCount: flaggedIds.length };
+
+  const byDomain = { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 };
+  let all = 0;
+  let missedCount = 0;
+  const flagSet = new Set(flaggedIds);
+  let flaggedInBank = 0;
+
+  for (const [id, meta] of entries) {
+    if (!meta || meta.bank === 'test') continue;
+    const d = String(meta.domain);
+    if (d in byDomain) byDomain[d] += 1;
+    all += 1;
+    if (flagSet.has(id)) flaggedInBank += 1;
+    const rec = stats?.[id];
+    if (rec && rec.attempts > 0) {
+      const score = rec.lastScoreBp !== undefined
+        ? Number(rec.lastScoreBp)
+        : (Number(rec.scoreSumBp) || 0) / rec.attempts;
+      if (score < 10000) missedCount += 1;
+    }
+  }
+  return { domainCounts: { all, byDomain }, missedCount, flaggedCount: flaggedInBank };
 }
 
 // Compute live count of Learning Bank items matching the active D16 filters using manifest.items.
@@ -72,15 +102,17 @@ export function countMatchingItems(manifest, stats, config, flaggedIds = []) {
   return count;
 }
 
-// Build Step 3 panel containing Missed-only and Flagged-only toggles.
-function buildSetupFilterPanel(config, refreshMatchCount) {
+// Build Step 3 panel containing Missed-only and Flagged-only toggles in a compact 2-column grid.
+function buildSetupFilterPanel(config, counts, refreshMatchCount) {
   const filterPanel = el('section', 'panel');
   const filterHead = el('div', 'step-head');
   filterHead.append(el('span', 'num', 'Step 3'), el('h2', '', 'Filters'));
   filterPanel.appendChild(filterHead);
 
+  const grid = el('div', 'setup-filter-grid');
+
   // Build one filter toggle row inside Step 3.
-  const makeToggle = (title, sub, checked, onToggle) => {
+  const makeToggle = (title, sub, count, checked, onToggle) => {
     const lbl = el('label', 'card row sofos-toggle-row');
     lbl.dataset.tone = 'blue';
     const cb = document.createElement('input');
@@ -89,32 +121,42 @@ function buildSetupFilterPanel(config, refreshMatchCount) {
     cb.addEventListener('change', () => { onToggle(cb.checked); refreshMatchCount(); });
     const txt = el('span', 'setup-toggle-copy');
     txt.append(el('strong', '', title), el('em', 'setup-toggle-sub', sub));
-    lbl.append(cb, txt);
+    const badge = el('span', 'mono', String(count));
+    badge.dataset.tone = count > 0 ? 'blue' : '';
+    lbl.append(cb, txt, badge);
     return lbl;
   };
-  filterPanel.append(
-    makeToggle('Only Missed Questions', 'Drill only questions you missed on your most recent attempt.', config.onlyMissed, (v) => { config.onlyMissed = v; }),
-    makeToggle('Only Flagged Questions', 'Study only questions you flagged for review.', config.onlyFlagged, (v) => { config.onlyFlagged = v; }),
+  grid.append(
+    makeToggle('Only Missed', 'Missed on your last attempt.', counts.missedCount, config.onlyMissed, (v) => { config.onlyMissed = v; }),
+    makeToggle('Only Flagged', 'Questions you flagged for review.', counts.flaggedCount, config.onlyFlagged, (v) => { config.onlyFlagged = v; }),
   );
+  filterPanel.appendChild(grid);
   return filterPanel;
 }
 
-/**
- * Render the Study Quiz setup screen into container using Pool layout + D16 controls.
- * @param {HTMLElement} container Root screen container.
- * @param {object} ctx Screen context with optional { params: { domains, objectives, onlyMissed, formatFilter } }.
- */
-export function renderQuizSetupScreen(container, ctx = {}) {
-  container.innerHTML = '';
-  const stats = loadStats();
-  const flaggedIds = getFlaggedIds();
-  const config = {
-    domains: Array.isArray(ctx?.params?.domains) && ctx.params.domains.length
-      ? ctx.params.domains.map(String)
-      : ['1', '2', '3', '4', '5'],
-    objectives: Array.isArray(ctx?.params?.objectives) && ctx.params.objectives.length
-      ? ctx.params.objectives.map(String)
-      : [],
+// Build Step 2 panel containing Selection mode, Questions count, and Question format.
+function buildSetupPoolPanel(config, refreshMatchCount) {
+  const poolPanel = el('section', 'panel');
+  const poolHead = el('div', 'step-head');
+  poolHead.append(el('span', 'num', 'Step 2'), el('h2', '', 'Pool & Format'));
+  const kindField = el('div', 'setup-sub-group');
+  kindField.append(el('p', 'label', 'Selection mode'), buildPoolKindPicker(config.poolKind, (k) => { config.poolKind = k; }));
+  const pairRow = el('div', 'setup-pair');
+  const sizeField = el('div', 'setup-sub-group');
+  sizeField.append(el('p', 'label', 'Questions'), buildPoolSizePicker(config.poolSize, (sz) => { config.poolSize = sz; refreshMatchCount(); }));
+  const fmtField = el('div', 'setup-sub-group');
+  fmtField.append(el('p', 'label', 'Question format'), buildFormatPicker(config.formatFilter, (fmt) => { config.formatFilter = fmt; refreshMatchCount(); }));
+  pairRow.append(sizeField, fmtField);
+  poolPanel.append(poolHead, kindField, pairRow);
+  return poolPanel;
+}
+
+// Build initial quiz setup config from route params and saved user settings.
+function buildInitialSetupConfig(ctx, settings) {
+  return {
+    studyMode: settings.studyMode === 'Unassisted' ? 'Unassisted' : 'Assisted',
+    domains: Array.isArray(ctx?.params?.domains) && ctx.params.domains.length ? ctx.params.domains.map(String) : ['1', '2', '3', '4', '5'],
+    objectives: Array.isArray(ctx?.params?.objectives) && ctx.params.objectives.length ? ctx.params.objectives.map(String) : [],
     poolKind: 'smart',
     formatFilter: ctx?.params?.formatFilter || 'all',
     autoLevel: false,
@@ -124,91 +166,82 @@ export function renderQuizSetupScreen(container, ctx = {}) {
     onlyFlagged: Boolean(ctx?.params?.onlyFlagged),
     poolSize: 20,
   };
+}
+
+/**
+ * Render the Study Quiz setup screen into container with Assisted/Unassisted cards and Pool layout.
+ * @param {HTMLElement} container Root screen container.
+ * @param {object} ctx Screen context with optional { params: { domains, objectives, onlyMissed, formatFilter } }.
+ */
+export function renderQuizSetupScreen(container, ctx = {}) {
+  container.innerHTML = '';
+  const stats = loadStats();
+  const flaggedIds = getFlaggedIds();
+  const counts = computeDomainAndFilterCounts(state.manifest, stats, flaggedIds);
+  const config = buildInitialSetupConfig(ctx, getSettings());
 
   const sec = el('section', 'sofos-screen sofos-setup-screen');
-
   const head = el('div', 'page-head');
   head.append(el('p', 'label', 'Standard Bank · Instant Feedback'), el('h1', 'sofos-h1', 'Quiz'));
   sec.appendChild(head);
 
-  const matchLine = el('p', 'label sofos-match-count', '');
-  matchLine.setAttribute('aria-live', 'polite');
+  sec.appendChild(buildStudyModePicker(config.studyMode, (mode) => {
+    config.studyMode = mode;
+    setState({ settings: saveSettings({ studyMode: mode }) });
+  }));
 
+  const matchBar = el('div', 'sofos-match-bar');
+  const matchLine = el('p', 'sofos-match-count', '');
+  matchLine.setAttribute('aria-live', 'polite');
+  matchBar.appendChild(matchLine);
   const errMsg = el('p', 'sofos-error', '');
   const startBtn = arrowButton('primary sofos-btn sofos-btn-primary', 'Study');
   startBtn.dataset.tone = 'blue';
 
-  // Refresh matching question count badge and disable Start when 0 items match.
+  // Refresh matching question count badge and disable Start when 0 items match or no domains are selected.
   const refreshMatchCount = () => {
-    const n = countMatchingItems(state.manifest, stats, config, flaggedIds);
-    if (n === null) {
-      matchLine.textContent = '';
-      startBtn.disabled = false;
+    if (!config.domains.length) {
+      matchLine.textContent = 'Select at least 1 domain to start.';
+      matchBar.classList.add('is-empty');
+      startBtn.disabled = true;
       return;
     }
+    const n = countMatchingItems(state.manifest, stats, config, flaggedIds);
+    if (n === null) { matchLine.textContent = ''; matchBar.classList.remove('is-empty'); startBtn.disabled = false; return; }
     const effectiveSize = config.poolSize > 0 ? Math.min(config.poolSize, n) : n;
+    matchBar.classList.toggle('is-empty', n === 0);
     matchLine.textContent = n === 0
       ? '0 matching questions — broaden a filter to start.'
-      : `${n} matching ${n === 1 ? 'question' : 'questions'} available${config.poolSize > 0 && n > config.poolSize ? ` (drawing ${effectiveSize})` : ''}`;
+      : `${n.toLocaleString()} matching ${n === 1 ? 'question' : 'questions'} available${config.poolSize > 0 && n > config.poolSize ? ` · drawing ${effectiveSize}` : ''}`;
     startBtn.disabled = n === 0;
   };
 
-  const objPicker = buildObjectivePicker(state.manifest, config.domains, config.objectives, (nextObjs) => {
-    config.objectives = nextObjs;
-    refreshMatchCount();
-  });
-
+  const objPicker = buildObjectivePicker(state.manifest, config.domains, config.objectives, (nextObjs) => { config.objectives = nextObjs; refreshMatchCount(); });
   const domPanel = el('section', 'panel');
   const domHead = el('div', 'step-head');
   domHead.append(el('span', 'num', 'Step 1'), el('h2', '', 'Domains & Objectives'));
-  domPanel.append(
-    domHead,
-    buildDomainPicker(config.domains, (next) => { config.domains = next; objPicker.updateDomains(next); refreshMatchCount(); }),
-    objPicker.element,
-  );
-  sec.appendChild(domPanel);
-
-  const poolPanel = el('section', 'panel');
-  const poolHead = el('div', 'step-head');
-  poolHead.append(el('span', 'num', 'Step 2'), el('h2', '', 'Pool & Format'));
-  const kindField = el('div', 'setup-sub-group');
-  kindField.append(el('p', 'label', 'Selection mode'), buildPoolKindPicker(config.poolKind, (k) => { config.poolKind = k; }));
-  const sizeField = el('div', 'setup-sub-group');
-  sizeField.append(el('p', 'label', 'Questions'), buildPoolSizePicker(config.poolSize, (sz) => { config.poolSize = sz; refreshMatchCount(); }));
-  const fmtField = el('div', 'setup-sub-group');
-  fmtField.append(el('p', 'label', 'Question format'), buildFormatPicker(config.formatFilter, (fmt) => { config.formatFilter = fmt; refreshMatchCount(); }));
-  poolPanel.append(poolHead, kindField, sizeField, fmtField);
-  sec.append(poolPanel, buildSetupFilterPanel(config, refreshMatchCount));
+  domPanel.append(domHead, buildDomainPicker(config.domains, (next) => { config.domains = next; objPicker.updateDomains(next); refreshMatchCount(); }, counts.domainCounts), objPicker.element);
 
   const actions = el('div', 'navrow actions sofos-action-row');
   const backBtn = arrowButton('sofos-btn', 'Practice', 'back');
   backBtn.addEventListener('click', () => navigate('practice'));
-
   startBtn.addEventListener('click', async () => {
     errMsg.textContent = '';
+    if (!config.domains.length) { errMsg.textContent = 'Select at least 1 domain to start.'; return; }
     startBtn.disabled = true;
     const items = await loadSelectedShards(config.domains);
-    const hasStrictFilter = Boolean(
-      config.onlyFlagged || config.onlyMissed || config.formatFilter !== 'all' || config.objectives.length > 0,
-    );
-    const pool = buildQuizPool(items, loadStats(), {
-      ...config,
-      flaggedIds: getFlaggedIds(),
-      allowFallback: !hasStrictFilter,
-    });
+    const hasStrictFilter = Boolean(config.onlyFlagged || config.onlyMissed || config.formatFilter !== 'all' || config.objectives.length > 0);
+    const pool = buildQuizPool(items, loadStats(), { ...config, flaggedIds: getFlaggedIds(), allowFallback: !hasStrictFilter });
     startBtn.disabled = false;
-    if (!pool.length) {
-      errMsg.textContent = 'No questions match the selected filters.';
-      return;
-    }
-    const session = createQuizSession(pool, { ...config, studyMode: getSettings().studyMode });
+    if (!pool.length) { errMsg.textContent = 'No questions match the selected filters.'; return; }
+    const session = createQuizSession(pool, { ...config, studyMode: config.studyMode });
     saveSession(session);
     setState({ session });
     navigate('quiz');
   });
 
   actions.append(backBtn, startBtn);
-  sec.append(matchLine, errMsg, actions);
+  sec.append(domPanel, buildSetupPoolPanel(config, refreshMatchCount), buildSetupFilterPanel(config, counts, refreshMatchCount), matchBar, errMsg, actions);
   container.appendChild(sec);
   refreshMatchCount();
 }

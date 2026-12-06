@@ -1034,4 +1034,27 @@ a.scholar-deep-link{display:inline-flex;align-items:center;justify-content:cente
 .glossary-alpha-btn:disabled{opacity:.35;cursor:default}
 @media (hover:hover){.glossary-alpha-btn:hover:not(:disabled):not(.active){border-color:var(--scholar);color:var(--scholar);background:var(--scholar-soft)}}
 @media (max-width:640px){.glossary-alpha-bar{gap:4px;padding:8px}.glossary-alpha-btn{min-width:32px;min-height:34px;font-size:var(--t2)}.subscreen-bar .cheatsheet-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}}
+
+/* Quiz Configuration: Assisted/Unassisted mode cards + tidy setup layout */
+.modes.mode-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modes.mode-options>.card{padding:14px 16px;gap:4px}
+.modes.mode-options>.card>input[type="radio"]{position:absolute;opacity:0;pointer-events:none}
+.modes.mode-options>.card::after{content:"";position:absolute;top:14px;right:14px;width:18px;height:18px;border-radius:50%;border:2px solid var(--control);background:var(--sheet);transition:border-color .15s,background .15s}
+.modes.mode-options>.card:has(input:checked)::after{border-color:var(--tone);background:var(--tone);box-shadow:inset 0 0 0 3px var(--tone-soft)}
+.modes.mode-options>.card>strong{padding-right:26px}
+@media (max-width:560px){.modes.mode-options{grid-template-columns:1fr}}
+.all-row{margin-bottom:8px;background:var(--paper)}
+.card.row>.sofos-check-title{flex:1 1 0;min-width:0}
+.sofos-domain-meta{flex:none;font-variant-numeric:tabular-nums;text-align:right}
+@media (max-width:480px){.sofos-domain-meta{font-size:var(--t1);letter-spacing:0}}
+.setup-pair{display:grid;grid-template-columns:1fr auto;gap:14px 20px;align-items:start}
+@media (max-width:640px){.setup-pair{grid-template-columns:1fr;gap:12px}}
+.setup-filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.setup-filter-grid{grid-template-columns:1fr}}
+.sofos-match-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--rule);border-radius:var(--r2);background:var(--sheet)}
+.sofos-match-bar:has(.sofos-match-count:empty){display:none}
+.sofos-match-bar.is-empty{border-color:var(--warn);background:var(--gold-soft)}
+.sofos-match-count{font-family:var(--f-display);font-weight:600;font-size:var(--t3);letter-spacing:.04em;color:var(--ink)}
+.sofos-match-bar.is-empty .sofos-match-count{color:var(--warn)}
 }
+
