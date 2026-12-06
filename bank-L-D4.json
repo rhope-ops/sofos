@@ -591,7 +591,7 @@
     "format": "match",
     "level": 2,
     "setting": "neutral",
-    "stem": "A security architect reviews four sensor behaviors seen across a campus LAN. Match each behavior to the process it shows. A target may be used more than once.",
+    "stem": "Match each campus sensor behavior below to the process it shows; a target may be used more than once.",
     "enemies": [
       "L04015",
       "T40019"
@@ -641,7 +641,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "LAN"
+      "Web application firewall"
+    ],
+    "stem_clues": [
+      "each campus sensor behavior",
+      "below to the process"
     ]
   },
   {
@@ -745,7 +749,7 @@
     "format": "choose-n",
     "level": 2,
     "setting": "rush",
-    "stem": "An airman sees a sudden burst of requests hitting an inbound API rule on the perimeter firewall. Under activity-based policy guidance, which two actions can the firewall take when the observed rate grows too high? (Choose two.)",
+    "stem": "An airman observes an inbound API burst hitting a perimeter firewall rule above its activity threshold. Under SP 800-41 guidance, which TWO actions can the firewall take?",
     "enemies": [
       "L04020",
       "T40002"
@@ -789,8 +793,8 @@
       "Rate-limiting requests"
     ],
     "stem_clues": [
-      "perimeter firewall",
-      "grows too high"
+      "airman observes an inbound",
+      "burst hitting a perimeter"
     ]
   },
   {
@@ -1266,7 +1270,7 @@
     "format": "single",
     "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush audits 35 field laptops that stayed offline for six months. A malware strain first seen last month is caught on office desktops but not on these laptops, which run the same scanner product. Which action restores the scanner's full effectiveness on the laptops?",
+    "stem": "MSgt Rush audits 35 field laptops offline for six months that miss a recent malware strain caught by office desktops using the same scanner. What restores full detection?",
     "enemies": [
       "L04032",
       "L04084",
@@ -1301,11 +1305,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Antivirus"
+      "Detection"
     ],
     "stem_clues": [
-      "stayed offline for six months",
-      "same scanner product"
+      "offline for six months",
+      "that miss a recent"
     ]
   },
   {
@@ -1419,8 +1423,7 @@
     "setting": "neutral",
     "stem": "A campus wireless team plans to replace shared Wi-Fi passphrases with port-based EAP verification across all branch buildings. Which supporting infrastructure component does this deployment require, potentially along with a PKI?",
     "enemies": [
-      "L04035",
-      "T40005"
+      "L04035"
     ],
     "ref_label": "SP 800-97 — Body text, recommendation on IEEE 802.1X instead of pre-shared keys",
     "answers": [
@@ -2060,9 +2063,9 @@
     "term_id": "T4.2-003",
     "point": "T4.2-003.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "rush",
-    "stem": "MSgt Rush is preparing to purchase a hosted analytics platform from a new vendor for a mission unit. Legal and engineering teams have finalized the required encryption controls, uptime criteria, and support descriptions. Where should MSgt Rush ensure those security specifications are formally placed?",
+    "stem": "MSgt Rush is purchasing a hosted analytics platform whose required encryption controls, uptime criteria, and support descriptions are finalized. Where must he formally place those specifications?",
     "enemies": [
       "T40008"
     ],
@@ -2095,11 +2098,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Encryption",
-      "Legal"
+      "Encryption"
     ],
     "stem_clues": [
-      "required encryption controls"
+      "a hosted analytics platform",
+      "whose required encryption controls"
     ]
   },
   {
@@ -2112,7 +2115,7 @@
     "format": "choose-n",
     "level": 3,
     "setting": "neutral",
-    "stem": "During a quarterly audit of a production inventory, reviewers discover two discrepancies: a newly deployed storage appliance is absent from the list, and a core switch is recorded under both the finance and HR registers. Which TWO inventory criteria are violated? (Choose two.)",
+    "stem": "An inventory audit finds an omitted storage appliance and a core switch listed under both finance and HR registers. Which TWO inventory criteria are violated?",
     "enemies": [
       "L04053",
       "T40009"
@@ -2158,8 +2161,8 @@
       "Audit"
     ],
     "stem_clues": [
-      "deployed storage appliance",
-      "core switch is recorded"
+      "An inventory audit finds",
+      "appliance and a core"
     ]
   },
   {
@@ -2413,7 +2416,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "An engineering group maintains forty internal utilities, a public marketing site, and an embedded bootloader that controls hardware trust on field devices. Staffing allows human reviewers to inspect only a small portion of the codebase each quarter. Which target should receive manual code review?",
+    "stem": "With scarce human review hours across forty utilities, a marketing site, and an embedded hardware-trust bootloader, which target should receive manual code review?",
     "enemies": [
       "L04060",
       "L04061",
@@ -2449,11 +2452,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Public"
+      "Verification"
     ],
     "stem_clues": [
-      "trust on field",
-      "receive manual code"
+      "With scarce human review",
+      "hours across forty utilities"
     ]
   },
   {
@@ -2622,7 +2625,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "A patch team prioritizes flaws using CVSS v3.1 qualitative severity ratings before scheduling maintenance. During a quarterly audit, a scanner flags a billing server flaw with a Base Score of 8.4 and a secondary utility flaw with a Base Score of 5.6. How should the team classify the billing server and utility flaws, respectively?",
+    "stem": "A scanner reports CVSS v3.1 Base Scores of 8.4 for a billing server and 5.6 for a utility host. Using qualitative severity ratings, how should the patch team classify them respectively?",
     "enemies": [
       "L04064",
       "L04065",
@@ -2657,12 +2660,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "CVSS",
-      "Audit"
+      "CVSS"
     ],
     "stem_clues": [
-      "patch team prioritizes",
-      "CVSS v3.1 qualitative severity"
+      "A scanner reports CVSS",
+      "Base Scores of 8.4"
     ]
   },
   {
@@ -2724,9 +2726,9 @@
     "term_id": "T4.3-005",
     "point": "T4.3-005.dis",
     "format": "choose-n",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A vendor publishes a CVSS v3.1 Base Score of 8.8 for a library used on an air-gapped internal appliance, and the vendor already released an official patch. To calculate a severity that accurately reflects local risk, which TWO score groups should supplement the Base Score? (Choose two.)",
+    "stem": "A vendor publishes an 8.8 Base Score and an official patch for an air-gapped appliance library. Which TWO score groups adjust severity for local risk?",
     "enemies": [
       "L04063",
       "L04064",
@@ -2768,12 +2770,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "CVSS",
       "Local"
     ],
     "stem_clues": [
-      "air-gapped internal appliance",
-      "released an official patch"
+      "vendor publishes an 8.8",
+      "air-gapped appliance library. Which"
     ]
   },
   {
@@ -3315,7 +3316,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "DISA STIGs"
+      "Defense Information Systems Agency Security Technical Implementation Guides (DISA STIGs)"
     ],
     "stem_clues": [
       "Technical Implementation Guide"
@@ -4110,7 +4111,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "A mobile app at app.example.net signs users in through a central authorization server that runs OAuth 2.0. The developers add a standard layer on top of OAuth 2.0, so the server returns one more signed token after each sign-in. Which capability does this layer give the app?",
+    "stem": "Developers add a standard protocol layer onto an OAuth 2.0 server at app.example.net so sign-ins return an extra signed token. Which capability does this layer provide?",
     "enemies": [
       "L04102",
       "T40051"
@@ -4145,6 +4146,10 @@
     "logit": null,
     "key_terms": [
       "OAuth"
+    ],
+    "stem_clues": [
+      "Developers add a standard",
+      "layer onto an OAuth"
     ]
   },
   {
@@ -4837,8 +4842,7 @@
     "setting": "neutral",
     "stem": "A regional university must roll out MFA to 6,000 off-campus students before next semester under a strict procurement budget and tight onboarding timeline. Which token option best meets these operational constraints?",
     "enemies": [
-      "L04117",
-      "T40033"
+      "L04117"
     ],
     "ref_label": "OWASP Cheat Sheet Series, Multifactor Authentication Cheat Sheet — Software OTP Tokens",
     "answers": [
@@ -5743,9 +5747,9 @@
     "term_id": "T4.5-029",
     "point": "T4.5-029.pur",
     "format": "choose-n",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A financial firm migrates remote staff to FIDO2 credentials to stop adversary-in-the-middle phishing kits. According to Microsoft Entra guidance, which TWO phishable methods do these credentials replace?",
+    "stem": "Which TWO legacy login factors do FIDO2 passkeys replace to stop remote phishing?",
     "enemies": [
       "L04136",
       "T40125"
@@ -5786,12 +5790,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Financial",
       "Phishing"
     ],
     "stem_clues": [
-      "FIDO2 credentials to stop adversary-in-the-middle phishing",
-      "credentials replace"
+      "legacy login factors do",
+      "passkeys replace to stop"
     ]
   },
   {
@@ -5863,8 +5866,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Expiration",
-      "Length"
+      "NIST SP 800-63B"
     ],
     "stem_clues": [
       "NIST SP 800-63B-4",
@@ -5914,6 +5916,9 @@
     ],
     "hardness": null,
     "logit": null,
+    "key_terms": [
+      "NIST SP 800-63B"
+    ],
     "stem_clues": [
       "help desk encourages",
       "built-in random generator"
@@ -6012,6 +6017,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "NIST SP 800-63B",
       "Secret",
       "Length"
     ],
@@ -6233,6 +6239,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "NIST SP 800-63B",
       "Secret"
     ],
     "stem_clues": [
@@ -6592,7 +6599,7 @@
     "format": "single",
     "level": 2,
     "setting": "rush",
-    "stem": "MSgt Rush manages 120 cloud virtual machines that repeatedly drift from approved firewall and service settings after patching. He wants a repeatable way for the cloud management service to apply standardized fixes across all managed instances. Which mechanism should he author?",
+    "stem": "MSgt Rush needs a repeatable way for the cloud management service to fix post-patch configuration drift across 120 virtual machines. Which mechanism should he author?",
     "enemies": [
       "L04282",
       "T40144"
@@ -6629,8 +6636,8 @@
       "Enforcing baselines"
     ],
     "stem_clues": [
-      "manages 120 cloud",
-      "standardized fixes across all managed instances"
+      "needs a repeatable way",
+      "for the cloud management"
     ]
   },
   {
@@ -7087,9 +7094,9 @@
     "term_id": "T4.7-009",
     "point": "T4.7-009.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Each morning, a vulnerability analyst reads new messages from a national cyber agency and from software makers, each naming a newly found flaw and the date by which affected systems must be fixed. Which NIST SP 800-53 capability does the analyst's team depend on?",
+    "stem": "Each morning, an analyst reads vendor and agency bulletins listing newly found flaws and fix deadlines. Which NIST SP 800-53 capability does this describe?",
     "enemies": [],
     "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations (September 2020, updated December 2020) — Control SI-5, Security Alerts, Advisories, and Directives",
     "answers": [
@@ -7123,8 +7130,8 @@
       "NIST SP 800-53"
     ],
     "stem_clues": [
-      "newly found flaw",
-      "date by which affected systems must be fixed"
+      "Each morning, an analyst",
+      "reads vendor and agency"
     ]
   },
   {
@@ -7187,7 +7194,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "Analysts at a SOC now set aside time each week to look for attackers who may already be inside the network, on top of the tools that block or flag traffic at the edge. What sets this weekly practice apart from those tools?",
+    "stem": "SOC analysts proactively search weekly for intruders already inside the network alongside edge tools that flag boundary traffic. What sets this practice apart from those tools?",
     "enemies": [
       "L04173",
       "T40058"
@@ -7225,8 +7232,8 @@
       "Network"
     ],
     "stem_clues": [
-      "already be inside the network",
-      "block or flag traffic at the edge"
+      "SOC analysts proactively search",
+      "weekly for intruders already"
     ]
   },
   {
@@ -7995,6 +8002,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "SEC",
       "Public"
     ],
     "stem_clues": [
@@ -8045,7 +8053,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "CIRCIA incident reporting to CISA"
+      "CIRCIA"
     ],
     "stem_clues": [
       "covered entity take",
@@ -8062,7 +8070,7 @@
     "format": "single",
     "level": 3,
     "setting": "rush",
-    "stem": "Midway through a multi-week restoration, an airman finds a firewall rule gap that let attackers pivot between VLANs. The full root cause is still under study, and the team lead plans a final report after restoration. Under NIST SP 800-61 Revision 3, when should this lesson be shared?",
+    "stem": "Midway through restoration, an airman discovers a firewall rule gap enabling VLAN pivoting while the final report waits for closure. Under NIST SP 800-61r3, when should this lesson be shared?",
     "enemies": [
       "L04199",
       "T40050"
@@ -8099,8 +8107,8 @@
       "Lessons learned"
     ],
     "stem_clues": [
-      "firewall rule gap",
-      "lesson be shared"
+      "through restoration, an airman",
+      "discovers a firewall rule"
     ]
   },
   {
@@ -8312,7 +8320,7 @@
     "format": "single",
     "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush oversees a restricted server room with a badge reader on its only door. Last night a door-forced alarm sounded after hours, and the same door sensor gave a false alarm once before. Which review should MSgt Rush ensure is performed?",
+    "stem": "MSgt Rush oversees a badge-controlled server room where an after-hours door-forced alarm sounded, even though the sensor once gave a false alert. Which review must he ensure occurs?",
     "enemies": [
       "L04206",
       "L55017",
@@ -8338,7 +8346,7 @@
       {
         "id": "D",
         "text": "Review the facility access-control policy for the room",
-        "rationale": "The policy states who should be allowed in, but it records no events, so it cannot show whether anyone entered last night."
+        "rationale": "The policy states who should be allowed in, but it records no events, so it cannot show whether anyone entered after hours."
       }
     ],
     "key": [
@@ -8347,7 +8355,8 @@
     "hardness": null,
     "logit": null,
     "stem_clues": [
-      "door-forced alarm sounded after hours"
+      "oversees a badge-controlled server",
+      "where an after-hours door-forced"
     ]
   },
   {
@@ -8768,9 +8777,9 @@
     "term_id": "T4.8-014",
     "point": "T4.8-014.app",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush suspects that an infected workstation talks to an outside server every night, at the same hours when the core router's CPU spikes and its uplink port has twice gone down. Full packet capture is off on the core routers. Which router-supplied telemetry best confirms the suspicion?",
+    "stem": "MSgt Rush suspects a workstation contacts an external server nightly, while full packet capture is disabled on the core router. Which router telemetry confirms this communication?",
     "enemies": [
       "L04223",
       "T40155"
@@ -8780,12 +8789,12 @@
       {
         "id": "A",
         "text": "Interface up/down event messages",
-        "rationale": "Up and down events record the state of the uplink, not the communications that pass over it, so they cannot show the workstation talking to the outside server."
+        "rationale": "Up and down events record link state changes rather than host-to-host communications passing over the interface."
       },
       {
         "id": "B",
         "text": "CPU and memory load graphs",
-        "rationale": "CPU graphs record the router's own load, not the communications it carries, so they cannot show which host talked to the outside server."
+        "rationale": "CPU and memory graphs measure router utilization rather than which internal host communicated with an external server."
       },
       {
         "id": "C",
@@ -8808,8 +8817,8 @@
       "Packet captures"
     ],
     "stem_clues": [
-      "talks to an outside server every night",
-      "Full packet capture is off"
+      "suspects a workstation contacts",
+      "an external server nightly"
     ]
   },
   {
@@ -8873,8 +8882,7 @@
     "setting": "neutral",
     "stem": "A workstation alert indicates a suspicious attachment was opened, and the response team needs to confirm whether the endpoint agent cleaned or isolated the file. Which log source directly records those outcomes?",
     "enemies": [
-      "L04303",
-      "T40068"
+      "L04303"
     ],
     "ref_label": "SP 800-92 — Section 2.1.1 Security Software",
     "answers": [
@@ -11190,7 +11198,7 @@
     "format": "single",
     "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush reviews an automated service account that is a member of Domain Admins. Its only job is to copy approved packages to a deployment share, and a separate service installs them on workstations. Which change most reduces the harm if an attacker takes over this account?",
+    "stem": "MSgt Rush audits a Domain Admins service account whose only job is copying approved packages to a deployment share. Which change best reduces impact if compromised?",
     "enemies": [
       "T40031"
     ],
@@ -11214,7 +11222,7 @@
       {
         "id": "D",
         "text": "Make it a local administrator on each workstation instead",
-        "rationale": "The separate service does the installs, so local administrator rights on every workstation are rights this account does not need."
+        "rationale": "This account only copies packages to the deployment share, so local administrator rights on every workstation are rights it does not need."
       }
     ],
     "key": [
@@ -11223,11 +11231,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "Impact",
       "Domain"
     ],
     "stem_clues": [
-      "member of Domain Admins",
-      "Its only job"
+      "audits a Domain Admins",
+      "copying approved packages to a deployment share"
     ]
   },
   {
@@ -11373,6 +11382,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "NIST SP 800-63B",
       "Compliance"
     ],
     "stem_clues": [
@@ -11388,9 +11398,9 @@
     "term_id": "T4.5-035",
     "point": "T4.5-035.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A help desk sees lockout spikes every ninety days, when employee passwords expire on a fixed schedule. The security officer wants fewer lockouts but will not accept a drop in account protection. Which forced-change rule should the help desk adopt?",
+    "stem": "To eliminate 90-day credential expiration lockouts without weakening account security, which forced-change rule should the help desk adopt?",
     "enemies": [
       "T40040"
     ],
@@ -11426,7 +11436,8 @@
       "Expiration"
     ],
     "stem_clues": [
-      "will not accept a drop in account protection"
+      "To eliminate 90-day credential",
+      "expiration lockouts without weakening"
     ]
   },
   {
@@ -11745,7 +11756,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "During a major intrusion, responders hash each disk image and record every handoff, as formal procedures require (NIST SP 800-61 Revision 3, RS.AN-07). An executive asks why they do this before the servers are rebuilt. What is the main goal of these procedures?",
+    "stem": "Before rebuilding compromised servers, responders hash each disk image and log every handoff under NIST SP 800-61r3 RS.AN-07. What is the main goal of these procedures?",
     "enemies": [
       "L04180",
       "T40119"
@@ -11780,12 +11791,11 @@
     "logit": null,
     "key_terms": [
       "Servers",
-      "Record",
       "Hash"
     ],
     "stem_clues": [
-      "hash each disk image",
-      "record every handoff"
+      "Before rebuilding compromised servers",
+      "servers, responders hash each"
     ]
   },
   {
@@ -12016,6 +12026,9 @@
     ],
     "hardness": null,
     "logit": null,
+    "key_terms": [
+      "CIRCIA"
+    ],
     "stem_clues": [
       "covered critical infrastructure entity",
       "CIRCIA"
@@ -12031,50 +12044,50 @@
     "format": "single",
     "level": 4,
     "setting": "rush",
-    "stem": "MSgt Rush reviews the web server access log below after an intrusion alert on an external-facing portal. Leadership wants the order of the hostile requests and their outcome. Which assessment accurately reconstructs the event sequence and outcome?",
+    "stem": "MSgt Rush reviews the web access log below after an intrusion alert. Which summary accurately states the order and HTTP outcomes of the hostile requests?",
     "enemies": [
       "L04296",
       "T40096"
     ],
     "exhibit": {
       "kind": "log",
-      "alt": "HTTP access log with nine entries between 14:10:01Z and 14:10:09Z showing 192.0.2.15 receiving 200 on / and 404 on /robots.txt, and 192.0.2.77 receiving 401 on /admin, 403 at 14:10:05Z on /dl/../../etc/passwd, and 403 at 14:10:06Z on /item?id=1%20OR%201=1.",
-      "text": "192.0.2.15 [29/Nov/2026:14:10:01Z] \"GET /\" 200\n192.0.2.77 [29/Nov/2026:14:10:02Z] \"GET /admin\" 401\n192.0.2.77 [29/Nov/2026:14:10:03Z] \"GET /admin\" 401\n192.0.2.77 [29/Nov/2026:14:10:04Z] \"GET /admin\" 401\n192.0.2.77 [29/Nov/2026:14:10:05Z] \"GET /dl/../../etc/passwd\" 403\n192.0.2.77 [29/Nov/2026:14:10:06Z] \"GET /item?id=1%20OR%201=1\" 403\n192.0.2.15 [29/Nov/2026:14:10:07Z] \"GET /robots.txt\" 404\n192.0.2.15 [29/Nov/2026:14:10:08Z] \"GET /\" 200\n192.0.2.77 [29/Nov/2026:14:10:09Z] \"GET /admin\" 401"
+      "alt": "HTTP access log with nine entries between 03:28:34Z and 03:28:42Z showing 192.0.2.77 receiving 200 on / and 404 on /robots.txt, and 192.0.2.15 receiving 403 at 03:28:35Z on /dl/../../etc/passwd, 403 at 03:28:36Z on /item?id=1%20OR%201=1, and 401 on four /admin tries from 03:28:37Z to 03:28:42Z.",
+      "text": "192.0.2.77 [06/Dec/2026:03:28:34Z] \"GET /\" 200\n192.0.2.15 [06/Dec/2026:03:28:35Z] \"GET /dl/../../etc/passwd\" 403\n192.0.2.15 [06/Dec/2026:03:28:36Z] \"GET /item?id=1%20OR%201=1\" 403\n192.0.2.15 [06/Dec/2026:03:28:37Z] \"GET /admin\" 401\n192.0.2.15 [06/Dec/2026:03:28:38Z] \"GET /admin\" 401\n192.0.2.77 [06/Dec/2026:03:28:39Z] \"GET /robots.txt\" 404\n192.0.2.15 [06/Dec/2026:03:28:40Z] \"GET /admin\" 401\n192.0.2.77 [06/Dec/2026:03:28:41Z] \"GET /\" 200\n192.0.2.15 [06/Dec/2026:03:28:42Z] \"GET /admin\" 401"
     },
     "ref_label": "NIST SP 800-92, Guide to Computer Security Log Management (September 2006) — Section 2.1.3, Applications",
     "answers": [
       {
         "id": "A",
         "text": "Client 192.0.2.77 sent traversal and injection probes first, then tried /admin; all three /admin tries and both probes were refused.",
-        "rationale": "The log shows 192.0.2.77 tried /admin at 14:10:02Z before its probes, and it sent four /admin requests, not three."
+        "rationale": "Both probes and all /admin requests came from 192.0.2.15, which sent four /admin tries, while 192.0.2.77 only requested / and /robots.txt."
       },
       {
         "id": "B",
         "text": "Client 192.0.2.77 tried /admin first, then sent traversal and injection probes; all four /admin tries and both probes were refused.",
-        "rationale": "Per NIST SP 800-92 Sec 2.1.3, request and response logs show sequence and outcome; 192.0.2.77 got 401 on four /admin tries and 403 on both probes."
+        "rationale": "The hostile requests came from 192.0.2.15, not 192.0.2.77, and 192.0.2.15 sent its probes at 03:28:35Z-03:28:36Z before trying /admin."
       },
       {
         "id": "C",
         "text": "Client 192.0.2.15 tried /admin first, then sent traversal and injection probes; all three /admin tries and both probes were refused.",
-        "rationale": "The /admin requests and both probes came from 192.0.2.77, which sent four /admin requests; 192.0.2.15 only requested / and /robots.txt."
+        "rationale": "The log shows 192.0.2.15 sent both probes at 03:28:35Z-03:28:36Z before its /admin attempts, and it sent four /admin requests, not three."
       },
       {
         "id": "D",
         "text": "Client 192.0.2.15 sent traversal and injection probes first, then tried /admin; all four /admin tries and both probes were refused.",
-        "rationale": "The probes came from 192.0.2.77, not 192.0.2.15, and that client tried /admin at 14:10:02Z before it sent the probes."
+        "rationale": "Per NIST SP 800-92 Sec 2.1.3, request and response logs show sequence and outcome; 192.0.2.15 got 403 on both probes first and then 401 on four /admin tries."
       }
     ],
     "key": [
-      "B"
+      "D"
     ],
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application"
+      "HTTP"
     ],
     "stem_clues": [
-      "assessment accurately reconstructs",
-      "sequence and outcome"
+      "reviews the web access",
+      "below after an intrusion"
     ]
   },
   {
@@ -12807,9 +12820,9 @@
     "term_id": "T4.8-011",
     "point": "T4.8-011.ide",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
-    "stem": "An examiner checks timestamps on four acquired files after a suspected unauthorized edit at 09:15 UTC. A user without a need to know may have read one of these files after the edit. Per NIST SP 800-86 Section 4.2.3, which file was most recently viewed or opened?",
+    "stem": "After a suspected unauthorized edit at 09:15 UTC, an examiner checks four acquired files under NIST SP 800-86 Section 4.2.3. Which file was most recently viewed or opened?",
     "enemies": [
       "L04218",
       "T40097"
@@ -12848,11 +12861,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "User"
+      "Metadata"
     ],
     "stem_clues": [
-      "unauthorized edit at 09:15 UTC",
-      "SP 800-86 Section 4.2.3"
+      "After a suspected unauthorized",
+      "edit at 09:15 UTC"
     ]
   },
   {

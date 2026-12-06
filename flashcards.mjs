@@ -5,25 +5,12 @@
  * without any separate cards.json asset.
  */
 
+import { stripPortFromFront, formatGlossaryTitle, stripAcronymFromTitle } from './glossary.mjs';
+
+export { stripPortFromFront };
+
 const PORT_NUMBER_RE = /\b(?:tcp|udp)\s*(?:\/\s*(?:tcp|udp)\s*)?(?:ports?\s*)?\d{1,5}\b|\bports?\s+\d{1,5}\b/i;
 const METRIC_RE = /\b(rto|rpo|mttr|mtbf|mttf|mttd|mtd|ale|sle|aro|ef|av|bia|sla|slo|cvss|epss|kpi|kri|roi|tco|exposure factor|asset value|annualized|recovery time|recovery point|maximum tolerable downtime)\b/i;
-
-const TRAILING_DASH_PORT_RE = /\s+[-–—]\s+(?:(?:tcp|udp)(?:\s*\/\s*(?:tcp|udp))?\s+)?(?:ports?\s+)?\d{1,5}(?:\s*[/,–-]\s*\d{1,5})*\s*$/i;
-const TRAILING_PAREN_PORT_RE = /\s*\((?:(?:tcp|udp)(?:\s*\/\s*(?:tcp|udp))?\s+)?(?:ports?\s*)?\d{1,5}(?:\s*[/,–-]\s*\d{1,5})*\)\s*$/i;
-
-/**
- * Strip trailing port numbers (e.g. "SSH (22)", "HTTPS - TCP 443",
- * "DHCP (UDP 67/68)") from flashcard front text so fronts do not spoil answers.
- * @param {string} text Raw term or card front text.
- * @returns {string} Front text without trailing port numbers.
- */
-export function stripPortFromFront(text) {
-  let out = String(text || '').trim();
-  if (!out) return '';
-  out = out.replace(TRAILING_DASH_PORT_RE, '').trim();
-  out = out.replace(TRAILING_PAREN_PORT_RE, '').trim();
-  return out || String(text || '').trim();
-}
 
 const DOMAIN_LABELS = {
   '1': 'Domain 1: General Security Concepts',
@@ -33,9 +20,9 @@ const DOMAIN_LABELS = {
   '5': 'Domain 5: Security Program Management'
 };
 
-// Escape a literal string for safe insertion into a RegExp.
-function escapeRegExp(str) {
-  return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Normalize slash spacing and casing when comparing an acronym to a full term.
+function normSlash(str) {
+  return String(str || '').replace(/\s*\/\s*/g, '/').toLowerCase();
 }
 
 // Convert a glossary entry into a flip-card object scoped to its deck.
@@ -45,22 +32,19 @@ function toFlashcard(entry, preferAcronymFront = false, deckId = '') {
   const portStripped = cleanTerm !== rawTerm;
   const acronym = entry.acronym ? String(entry.acronym).trim() : '';
   const hasAcronym = Boolean(acronym);
-  const sameAsAcronym = hasAcronym && cleanTerm.toLowerCase() === acronym.toLowerCase();
-  const acronymInTerm = hasAcronym && (
-    sameAsAcronym
-    || cleanTerm.toLowerCase().includes(`(${acronym.toLowerCase()})`)
-    || new RegExp(`^${escapeRegExp(acronym)}(?:\\b|\\s|\\(|-)`, 'i').test(cleanTerm)
-  );
+  const sameAsAcronym = hasAcronym && normSlash(cleanTerm) === normSlash(acronym);
 
-  const rawFront = preferAcronymFront && hasAcronym
+  const front = preferAcronymFront && hasAcronym
     ? acronym
-    : (hasAcronym && !acronymInTerm ? `${acronym} — ${cleanTerm}` : cleanTerm);
-  const front = stripPortFromFront(rawFront);
+    : formatGlossaryTitle(entry, { stripPort: true });
 
   const def = String(entry.plain_definition || '').trim();
   let back;
   if (preferAcronymFront && hasAcronym && !sameAsAcronym) {
-    back = `${rawTerm}: ${def}`;
+    const fullTitle = stripAcronymFromTitle(cleanTerm, acronym);
+    back = fullTitle && normSlash(fullTitle) !== normSlash(acronym)
+      ? `${fullTitle}: ${def}`
+      : def;
   } else if (portStripped && !def.toLowerCase().includes(rawTerm.toLowerCase())) {
     back = `${rawTerm} — ${def}`;
   } else {

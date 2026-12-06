@@ -58,17 +58,17 @@ export function pendingRetries(session) {
 }
 
 export const ASSISTED_MC_MARKS = Object.freeze([
-  [20000, 'mk-terms', 'Terms'],
-  [30000, 'mk-x', '✕'],
-  [40000, 'mk-x', '✕'],
-  [50000, 'mk-ok', '✓'],
+  [35000, 'mk-terms', 'Terms'],
+  [45000, 'mk-x', '✕'],
+  [55000, 'mk-x', '✕'],
+  [65000, 'mk-ok', '✓'],
 ]);
 
 export const ASSISTED_PBQ_MARKS = Object.freeze([
-  [30000, 'mk-terms', 'Terms'],
-  [45000, 'mk-ok', '✓1'],
-  [60000, 'mk-ok', '✓2'],
-  [75000, 'mk-ok', '✓'],
+  [45000, 'mk-terms', 'Terms'],
+  [60000, 'mk-ok', '✓1'],
+  [75000, 'mk-ok', '✓2'],
+  [90000, 'mk-ok', '✓'],
 ]);
 
 const VALID_MODES = new Set(['Assisted', 'Unassisted']);

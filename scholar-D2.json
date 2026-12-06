@@ -1186,7 +1186,7 @@
       "takeaway": "Stolen session cookies bypass MFA because authentication already finished; protecting cookies with HttpOnly and restricting extensions closes the path.",
       "title": "Stopping Session Cookie Theft from a Browser Extension"
     },
-    "cover_terms": ["Advanced persistent threat", "APT", "Cookies", "Extensions", "Infrastructure devices", "JavaScript", "Password managers", "Remote desktop", "Session keys", "Session tokens", "Virtual Network Computing", "VNC", "Virtual private network", "VPN", "Virtualized devices"]
+    "cover_terms": ["Advanced persistent threat", "APT", "Cookies", "Extensions", "Infrastructure devices", "JavaScript", "Password managers", "Remote desktop", "Session keys", "Session tokens", "Virtual Network Computing (VNC)", "VNC", "Virtual private network", "VPN", "Virtualized devices"]
   },
   {
     "id": "SG-2.3-03",
@@ -1499,7 +1499,7 @@
       "takeaway": "Segmenting and monitoring third-party connections stops a supplier breach from cascading into core enterprise networks.",
       "title": "Closing a Third-Party Contractor Network Exposure"
     },
-    "cover_terms": ["Biometric", "Contractor", "Impersonation", "Logistic providers", "Managed service providers", "Software as a service providers", "SaaS", "Third-party providers", "Visitor", "Watering hole"]
+    "cover_terms": ["Biometric", "Contractor", "Impersonation", "Logistic providers", "Managed service providers (MSPs)", "MSP", "Software as a service providers", "SaaS", "Third-party providers", "Visitor", "Watering hole"]
   },
   {
     "id": "SG-2.3-05",
@@ -1989,7 +1989,7 @@
       "DHCP clients send lease requests to server UDP port 67 and receive replies on client UDP port 68.",
       "Core UDP infrastructure ports to remember: DNS (53, UDP/TCP), DHCP (67/68), TFTP (69), and NTP (123)."
     ],
-    "cover_terms": ["Dynamic Host Configuration Protocol (UDP 67/68)", "DHCP", "Domain Name System (UDP/TCP 53)", "DNS", "FTP - TCP 20/21", "FTP", "HTTP - TCP 80", "HTTP", "HTTPS - TCP 443", "HTTPS", "IMAP - TCP 143", "IMAP", "IMAPS - TCP 993", "IMAPS", "NTP - UDP 123", "NTP", "POP3 - TCP 110", "POP3", "POP3S - TCP 995", "POP3S", "SMTP - TCP 25", "SMTP", "SMTP submission - TCP 587", "SSH (also SFTP, SCP) - TCP 22", "SSH", "Telnet - TCP 23", "TFTP - UDP 69", "TFTP"]
+    "cover_terms": ["Dynamic Host Configuration Protocol (DHCP) - UDP 67/68", "DHCP", "Domain Name System (DNS) - UDP/TCP 53", "DNS", "File Transfer Protocol (FTP) - TCP 20/21", "FTP", "Hypertext Transfer Protocol (HTTP) - TCP 80", "HTTP", "Hypertext Transfer Protocol Secure (HTTPS) - TCP 443", "HTTPS", "Internet Message Access Protocol (IMAP) - TCP 143", "IMAP", "Internet Message Access Protocol Secure (IMAPS) - TCP 993", "IMAPS", "Network Time Protocol (NTP) - UDP 123", "NTP", "Post Office Protocol version 3 (POP3) - TCP 110", "POP3", "Post Office Protocol version 3 Secure (POP3S) - TCP 995", "POP3S", "Simple Mail Transfer Protocol (SMTP) - TCP 25", "SMTP", "Simple Mail Transfer Protocol (SMTP) submission - TCP 587", "Secure Shell (SSH; also SFTP, SCP) - TCP 22", "SSH", "Telnet - TCP 23", "Trivial File Transfer Protocol (TFTP) - UDP 69", "TFTP"]
   },
   {
     "id": "SG-2.4-03",
@@ -2152,7 +2152,7 @@
       "Kerberos runs on TCP/UDP 88; RADIUS authentication and accounting run on UDP 1812 and 1813.",
       "SNMP uses UDP 161/162, classic Syslog uses UDP 514, SQL Server uses TCP 1433, and VNC uses TCP 5900."
     ],
-    "cover_terms": ["Kerberos - TCP/UDP 88", "LDAP - TCP 389", "LDAP", "LDAPS - TCP 636", "LDAPS", "Microsoft SQL Server - TCP 1433", "RADIUS - UDP 1812/1813", "RADIUS", "RDP - TCP/UDP 3389", "RDP", "SMB - TCP 445", "SMB", "SNMP - UDP 161/162", "SNMP", "Syslog - UDP 514", "VNC - TCP 5900", "VNC", "TACACS+ - TCP 49", "TACACS+"]
+    "cover_terms": ["Kerberos - TCP/UDP 88", "Lightweight Directory Access Protocol (LDAP) - TCP 389", "LDAP", "Lightweight Directory Access Protocol Secure (LDAPS) - TCP 636", "LDAPS", "Microsoft SQL Server - TCP 1433", "Remote Authentication Dial-In User Service (RADIUS) - UDP 1812/1813", "RADIUS", "Remote Desktop Protocol (RDP) - TCP/UDP 3389", "RDP", "Server Message Block (SMB) - TCP 445", "SMB", "Simple Network Management Protocol (SNMP) - UDP 161/162", "SNMP", "Syslog - UDP 514", "Virtual Network Computing (VNC) - TCP 5900", "VNC", "Terminal Access Controller Access-Control System Plus (TACACS+) - TCP 49", "TACACS+"]
   },
   {
     "id": "SG-2.4-04",
@@ -2352,7 +2352,7 @@
         ]
       }
     },
-    "cover_terms": ["Hardcoded secrets", "Identity providers", "Large language models", "LLM", "Malicious update", "Public object storage", "Public repositories", "Resource reuse", "Time-of-check", "TOC", "Time-of-use", "TOU", "Unsafe exception handling", "VM escape", "VM sprawl"]
+    "cover_terms": ["Hardcoded secrets", "Identity providers (IdPs)", "IdP", "Large language models", "LLM", "Malicious update", "Public object storage", "Public repositories", "Resource reuse", "Time-of-check", "TOC", "Time-of-use", "TOU", "Unsafe exception handling", "VM escape", "VM sprawl"]
   },
   {
     "id": "SG-2.4-05",
@@ -2503,7 +2503,7 @@
       "RC4 is banned in TLS because keystream biases leak repeatedly encrypted plaintext.",
       "SSL 3.0, TLS 1.0, and TLS 1.1 are formally deprecated; enforce TLS 1.2 or TLS 1.3."
     ],
-    "cover_terms": ["Collision attack", "MD5 collisions", "SHA-1 collisions / deprecation", "SSL 3.0", "TLS 1.0 and 1.1", "TLS"]
+    "cover_terms": ["Collision attack", "MD5 collisions", "SHA-1 collisions / deprecation", "Secure Sockets Layer version 3.0 (SSL 3.0)", "SSL 3.0", "Transport Layer Security 1.0 and 1.1 (TLS)", "TLS"]
   },
   {
     "id": "SG-2.4-06",
@@ -2659,7 +2659,7 @@
       "takeaway": "Enforcing WPA3 with PMF on wireless networks and blocking rooting and sideloading on mobile devices closes edge gaps.",
       "title": "Hardening Branch Wi-Fi and Corporate Smartphones"
     },
-    "cover_terms": ["Bluetooth and Bluetooth Low Energy", "BLE", "Jailbreaking / rooting", "RFID", "Sideloading", "WEP", "Wi-Fi Protected Setup (WPS)", "WPS", "WPA2", "Zigbee"]
+    "cover_terms": ["Bluetooth and Bluetooth Low Energy", "BLE", "Jailbreaking / rooting", "Radio-frequency identification (RFID)", "RFID", "Sideloading", "Wired Equivalent Privacy (WEP)", "WEP", "Wi-Fi Protected Setup (WPS)", "WPS", "Wi-Fi Protected Access 2 (WPA2)", "WPA2", "Zigbee"]
   },
   {
     "id": "SG-2.5-01",
@@ -4045,7 +4045,7 @@
         ]
       }
     },
-    "cover_terms": ["Adversary-in-the-middle phishing proxy", "Brute force", "MFA fatigue (push bombing)", "Password spraying", "Session cookie / token theft", "SIM swapping", "User enumeration"]
+    "cover_terms": ["Adversary-in-the-middle (AiTM) phishing proxy", "AiTM", "Brute force", "MFA fatigue (push bombing)", "Password spraying", "Session cookie / token theft", "SIM swapping", "User enumeration"]
   },
   {
     "id": "SG-2.6-01",

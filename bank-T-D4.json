@@ -9,7 +9,7 @@
     "format": "choose-n",
     "level": 2,
     "setting": "neutral",
-    "stem": "A financial clearinghouse configures activity thresholds on its gateway filter to manage partner payment surges when packet volume crosses an approved ceiling. Which TWO traffic-handling measures can the policy apply? (Choose two.)",
+    "stem": "A clearinghouse sets activity thresholds on its gateway filter to handle partner payment surges above an approved packet ceiling. Which TWO traffic-handling measures can the policy apply?",
     "enemies": [
       "L04019",
       "T40124"
@@ -50,12 +50,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Financial",
-      "Volume"
+      "Centralized proxy",
+      "Domain-based Message Authentication, Reporting, and Conformance"
     ],
     "stem_clues": [
-      "thresholds on its gateway filter",
-      "traffic-handling measures"
+      "A clearinghouse sets activity",
+      "thresholds on its gateway"
     ]
   },
   {
@@ -68,7 +68,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A maritime shipping carrier reconnects twelve vessel workstations after an extended ocean voyage without satellite connectivity. During harbor sync, port analysts note that a newly circulating trojan bypassed endpoint protection on those hosts. What step immediately restores peak detection capability?",
+    "stem": "After vessel workstations return from an offline ocean voyage without satellite connectivity, harbor sync shows a circulating trojan bypassed endpoint protection. Which action immediately restores peak detection?",
     "enemies": [
       "L04031"
     ],
@@ -106,59 +106,8 @@
       "Trojan"
     ],
     "stem_clues": [
-      "voyage without satellite",
-      "trojan bypassed endpoint"
-    ]
-  },
-  {
-    "id": "T40005",
-    "bank": "test",
-    "domain": "4",
-    "objective": "4.1",
-    "term_id": "T4.1-029",
-    "point": "T4.1-029.app",
-    "format": "single",
-    "level": 3,
-    "setting": "neutral",
-    "stem": "A defense contractor replaces pre-shared keys in three lab buildings with IEEE 802.1X and certificate-based EAP, so unmanaged laptops cannot join the access points. Engineers have already set up the access points to relay EAP messages and installed the 802.1X client on each laptop. What must the team still provision on the back end to complete this deployment?",
-    "enemies": [
-      "L04034"
-    ],
-    "ref_label": "SP 800-97 — Body text, recommendation on IEEE 802.1X instead of pre-shared keys",
-    "answers": [
-      {
-        "id": "A",
-        "text": "An authentication server backed by a PKI",
-        "rationale": "NIST SP 800-97 states IEEE 802.1X with EAP requires an authentication server and may necessitate a PKI to validate certificate-based credentials."
-      },
-      {
-        "id": "B",
-        "text": "A captive-portal web server backed by a local guest VLAN",
-        "rationale": "Captive portals authenticate users at Layer 7 after network association rather than adjudicating IEEE 802.1X EAP handshakes."
-      },
-      {
-        "id": "C",
-        "text": "A DHCP snooping database backed by static MAC reservations",
-        "rationale": "DHCP snooping and MAC reservations bind IP leases to hardware addresses without performing 802.1X EAP credential validation."
-      },
-      {
-        "id": "D",
-        "text": "A split-horizon DNS resolver backed by DNSSEC signing keys",
-        "rationale": "Internal DNS resolvers and DNSSEC protect name resolution after admission rather than validating 802.1X wireless clients."
-      }
-    ],
-    "key": [
-      "A"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Contractor",
-      "802.1X"
-    ],
-    "stem_clues": [
-      "replaces pre-shared keys",
-      "IEEE 802.1X and certificate-based EAP"
+      "After vessel workstations return",
+      "from an offline ocean"
     ]
   },
   {
@@ -171,7 +120,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A traveling contractor docks a workstation at a headquarters conference room. Identity verification succeeds, yet posture inspection flags an outdated endpoint firewall configuration. Under network access control policy, how should the network treat this host?",
+    "stem": "A traveling contractor's workstation passes identity verification at headquarters, yet posture inspection flags an outdated endpoint firewall. Under network access control policy, how should the network treat it?",
     "enemies": [
       "L04036"
     ],
@@ -211,8 +160,8 @@
       "Network"
     ],
     "stem_clues": [
-      "Identity verification succeeds",
-      "outdated endpoint firewall"
+      "A traveling contractor's workstation",
+      "identity verification at headquarters"
     ]
   },
   {
@@ -274,7 +223,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "A municipal utility is procuring a cloud-hosted billing engine from an external supplier. Governance leads have drafted mandatory cryptographic baselines, vulnerability-reporting duties, and service acceptance criteria. Where must these provisions be incorporated under NIST SP 800-53 SA-4?",
+    "stem": "A municipal utility procuring a cloud billing engine has drafted cryptographic baselines and service acceptance criteria. Under NIST SP 800-53 SA-4, where must these provisions be incorporated?",
     "enemies": [
       "L04050"
     ],
@@ -308,12 +257,11 @@
     "logit": null,
     "key_terms": [
       "NIST SP 800-53",
-      "Mandatory",
       "Baselines"
     ],
     "stem_clues": [
-      "service acceptance criteria",
-      "incorporated under NIST SP 800-53 SA-4"
+      "A municipal utility procuring",
+      "cloud billing engine has"
     ]
   },
   {
@@ -539,7 +487,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A fintech delivery team building a payment-settlement service across twelve sprints proposes deferring security inspections until Sprint 11, arguing that manual inspection cannot start until the full application is assembled for system testing. How should the security lead adjust the test schedule under NIST SP 800-115?",
+    "stem": "A fintech team proposes deferring security code inspections until Sprint 11, when all payment modules assemble for system testing. Under NIST SP 800-115, how should the lead adjust this schedule?",
     "enemies": [
       "L04061",
       "T40011",
@@ -577,8 +525,8 @@
       "Testing"
     ],
     "stem_clues": [
-      "assembled for system testing",
-      "NIST SP 800-115"
+      "A fintech team proposes",
+      "inspections until Sprint 11"
     ]
   },
   {
@@ -591,7 +539,7 @@
     "format": "choose-n",
     "level": 2,
     "setting": "neutral",
-    "stem": "A biomedical engineering clinic evaluates a newly disclosed CVE with an immutable CVSS v3.1 Base Score of 7.8 on an isolated MRI console where no exploit proof-of-concept exists. Which TWO metric groups should analysts add to refine this score for their own situation? (Choose two.)",
+    "stem": "A biomedical clinic evaluates an isolated MRI console defect lacking an exploit proof-of-concept alongside its 7.8 severity score. Which TWO metric groups tailor this rating?",
     "enemies": [
       "L04065",
       "T40014"
@@ -632,11 +580,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "CVSS",
-      "CVE"
+      "Severity assessment"
     ],
     "stem_clues": [
-      "no exploit proof-of-concept"
+      "A biomedical clinic evaluates",
+      "an isolated MRI console"
     ]
   },
   {
@@ -649,7 +597,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A logistics firm assigns remediation deadlines from FIRST CVSS v3.1 tiers: 1-day for Critical, 14-day for High, 30-day for Medium, and 90-day for Low. Two advisories arrive: an edge router defect at 9.0 and a mail relay defect at 3.9. Which deadlines apply to the router and mail relay?",
+    "stem": "A firm maps CVSS v3.1 tiers to remediation windows: 1-day Critical, 14-day High, 30-day Medium, 90-day Low. What deadlines apply to a 9.0 router flaw and a 3.9 mail flaw?",
     "enemies": [
       "L04063",
       "T40013"
@@ -684,11 +632,11 @@
     "logit": null,
     "key_terms": [
       "CVSS",
-      "Remediation",
-      "Advisories"
+      "Remediation"
     ],
     "stem_clues": [
-      "CVSS v3.1 tiers"
+      "A firm maps CVSS",
+      "v3.1 tiers to remediation"
     ]
   },
   {
@@ -896,9 +844,9 @@
     "term_id": "T4.4-023",
     "point": "T4.4-023.app",
     "format": "single",
-    "level": 4,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A campus network architect connects one passive packet analyzer to the spanning port of a rack switch that serves forty virtualized hosts, one of which is under suspicion. A second rack switch in the same room carries the traffic among the backup servers. Per NIST SP 800-94, which traffic can the analyzer monitor from that port?",
+    "stem": "A network architect connects a passive packet analyzer to the spanning port of a switch serving forty hosts. Per NIST SP 800-94, which traffic can the analyzer monitor?",
     "enemies": [
       "L04272"
     ],
@@ -921,8 +869,8 @@
       },
       {
         "id": "D",
-        "text": "Traffic among the backup servers on the second switch",
-        "rationale": "A spanning port sees the traffic going through its own switch, and the traffic among the backup servers goes through the second switch."
+        "text": "Traffic passing through a separate rack switch",
+        "rationale": "A spanning port sees traffic going through its own switch, not traffic passing through a separate switch."
       }
     ],
     "key": [
@@ -932,12 +880,12 @@
     "logit": null,
     "key_terms": [
       "Packet analyzer",
-      "Servers",
       "Network",
       "Passive"
     ],
     "stem_clues": [
-      "passive packet analyzer"
+      "A network architect connects",
+      "analyzer to the spanning"
     ]
   },
   {
@@ -1192,9 +1140,9 @@
     "term_id": "T4.2-005",
     "point": "T4.2-005.pur",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "After audits find unreturned mobile imaging carts and diagnostic laptops off-site, a biomedical campus adds passive RFID tags at building exits and GPS transponders inside transport cases to satisfy NIST SP 800-53 PE-20. What security outcome do these controls directly enforce?",
+    "stem": "Under NIST SP 800-53 PE-20, what governance objective does continuous movement-tracking of portable equipment support?",
     "enemies": [
       "L04053",
       "T40009"
@@ -1203,23 +1151,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Encrypting patient imaging files stored on removable flash drives",
-        "rationale": "Storage encryption protects data confidentiality on media and does not track the physical location of mobile hardware."
+        "text": "Validating maintenance warranty expiration dates on clinical imaging hardware",
+        "rationale": "Warranty administration tracks vendor support coverage rather than verifying that portable hardware stays within authorized locations."
       },
       {
         "id": "B",
-        "text": "Enforcing role-based login policies on clinical workstation operating systems",
-        "rationale": "Logical access controls restrict user privileges inside the OS without monitoring physical asset movement."
+        "text": "Enforcing role-based inventory sign-off for retired hardware disposal",
+        "rationale": "Disposal sign-off controls end-of-life custody transfers rather than continuously tracking active asset locations."
       },
       {
         "id": "C",
         "text": "Ensuring critical hardware assets remain within authorized physical locations",
-        "rationale": "NIST SP 800-53 PE-20 notes asset location technologies ensure critical assets stay in authorized locations; RFID and GPS alert on exits."
+        "rationale": "NIST SP 800-53 PE-20 states that asset location technologies help ensure critical equipment remains in authorized locations."
       },
       {
         "id": "D",
-        "text": "Automating kernel security patch installation across wireless clinical endpoints",
-        "rationale": "Patch management remediates software vulnerabilities and does not track physical custody of portable devices."
+        "text": "Balancing electrical load distribution across mobile cart charging bays",
+        "rationale": "Power capacity planning manages facility circuits rather than monitoring where portable equipment is physically located."
       }
     ],
     "key": [
@@ -1228,13 +1176,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "NIST SP 800-53",
-      "RFID",
-      "Passive"
+      "NIST SP 800-53"
     ],
     "stem_clues": [
-      "passive RFID tags at building exits",
-      "SP 800-53 PE-20"
+      "NIST SP 800-53 PE-20"
     ]
   },
   {
@@ -1349,9 +1294,9 @@
     "term_id": "T4.4-011",
     "point": "T4.4-011.dis",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "An industrial manufacturer connects legacy SCADA gateways and locked-down network appliances to a central SIEM, and the vendor warranty covers each appliance only while it runs its factory image. The SOC must see gateway events at the SIEM console within minutes. Under NIST SP 800-92 Section 3.4, which collection approach meets both needs?",
+    "stem": "Under NIST SP 800-92 Section 3.4, how does a central SIEM platform receive event data from enterprise network appliances?",
     "enemies": [
       "L04082"
     ],
@@ -1359,23 +1304,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Kernel-mode agents installed on each gateway that forward events to the SIEM",
-        "rationale": "Agents installed on the gateways change the factory image, so the appliances lose warranty coverage."
+        "text": "Kernel-mode agents installed on each appliance forward events to the SIEM",
+        "rationale": "NIST SP 800-92 Section 3.4 defines SIEM servers as receiving log data without needing special software installed on the sending hosts."
       },
       {
         "id": "B",
-        "text": "Technicians copy each gateway's logs to USB media weekly and upload them",
-        "rationale": "Weekly manual copies do not get events to the SIEM console within minutes."
+        "text": "Technicians copy each appliance's logs to USB drives for weekly upload",
+        "rationale": "Manual USB transfers rely on offline media instead of direct server-based telemetry reception from appliances."
       },
       {
         "id": "C",
         "text": "A log server receives data from the hosts without special software on them",
-        "rationale": "NIST SP 800-92 Section 3.4 states the SIEM server receives data from log-generating hosts without special software installed on them, so the factory image stays as it is."
+        "rationale": "NIST SP 800-92 Section 3.4 states the SIEM server receives data from log-generating hosts without special software installed on them."
       },
       {
         "id": "D",
-        "text": "Each gateway keeps its events in local storage for review at quarterly audits",
-        "rationale": "Local storage reviewed each quarter does not get events to the SIEM console within minutes."
+        "text": "Each appliance archives events locally for quarterly manual audit review",
+        "rationale": "Quarterly local archival stores events on the appliance instead of sending them to a central SIEM server."
       }
     ],
     "key": [
@@ -1385,8 +1330,10 @@
     "logit": null,
     "key_terms": [
       "SIEM",
-      "SOC",
       "Network"
+    ],
+    "stem_clues": [
+      "enterprise network appliances"
     ]
   },
   {
@@ -1593,57 +1540,6 @@
     ]
   },
   {
-    "id": "T40033",
-    "bank": "test",
-    "domain": "4",
-    "objective": "4.5",
-    "term_id": "T4.5-015",
-    "point": "T4.5-015.dis",
-    "format": "single",
-    "level": 3,
-    "setting": "neutral",
-    "stem": "A mining operator is deploying two-factor authentication for 1,800 field technicians who work inside shielded subterranean shafts where devices operate strictly offline during shifts. The rollout must provision directly onto the company-issued smartphones technicians already carry before next week's shift change. Which second-factor method meets both operational requirements?",
-    "enemies": [
-      "L04118",
-      "T40034"
-    ],
-    "ref_label": "OWASP Cheat Sheet Series, Multifactor Authentication Cheat Sheet — Software OTP Tokens",
-    "answers": [
-      {
-        "id": "A",
-        "text": "SMS text-message one-time codes",
-        "rationale": "SMS codes work on existing company smartphones, but they require cellular coverage that is unavailable inside shielded underground shafts."
-      },
-      {
-        "id": "B",
-        "text": "Mobile push-notification approval prompts",
-        "rationale": "Push prompts install on existing smartphones for rapid rollout, but they require active network connectivity to deliver authentication requests."
-      },
-      {
-        "id": "C",
-        "text": "Software TOTP authenticator apps",
-        "rationale": "OWASP notes software TOTP generation is cheaper and easier than hardware tokens and operates offline on existing company smartphones."
-      },
-      {
-        "id": "D",
-        "text": "Hardware OTP keyfob tokens",
-        "rationale": "Hardware keyfobs work offline in shielded shafts, but they require procuring and issuing dedicated devices instead of using existing smartphones."
-      }
-    ],
-    "key": [
-      "C"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Operational"
-    ],
-    "stem_clues": [
-      "operate strictly offline",
-      "meets both operational"
-    ]
-  },
-  {
     "id": "T40034",
     "bank": "test",
     "domain": "4",
@@ -1655,8 +1551,7 @@
     "setting": "neutral",
     "stem": "A streaming provider observes thousands of automated sign-ins from rotating consumer routers using leaked username-and-secret pairs from an external retail breach. Static IP blocklists miss the distributed sources, and product leaders reject measures that disrupt direct app links. Which primary safeguard best defeats this password-replay campaign?",
     "enemies": [
-      "L04117",
-      "T40033"
+      "L04117"
     ],
     "ref_label": "OWASP Credential Stuffing Prevention Cheat Sheet — Multi-Factor Authentication",
     "answers": [
@@ -1823,6 +1718,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "NIST SP 800-63B",
       "MFA",
       "Length"
     ],
@@ -1921,6 +1817,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "NIST SP 800-63B",
       "Compliance"
     ],
     "stem_clues": [
@@ -1971,6 +1868,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "NIST SP 800-63B",
       "Expiration",
       "Mandatory",
       "Network"
@@ -2051,8 +1949,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Complexity",
-      "Expiration"
+      "NIST SP 800-63B"
     ],
     "stem_clues": [
       "NIST SP 800-63B-4"
@@ -2114,7 +2011,7 @@
     "format": "single",
     "level": 4,
     "setting": "neutral",
-    "stem": "After a suspected breach that is likely to reach criminal court, a forensic analyst runs the commands shown in the exhibit on one item of seized data. Under NIST SP 800-61r3 (RS.AN-07), which option gives the right handling and the item that the outputs describe?",
+    "stem": "For a suspected breach likely to reach criminal court, an analyst runs the commands below on seized data. Under NIST SP 800-61r3 (RS.AN-07), which handling and artifact type apply?",
     "enemies": [
       "L04314"
     ],
@@ -2152,8 +2049,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Preservation",
-      "SEC cyber incident disclosure (Form 8-K Item 1.05)"
+      "Preservation"
+    ],
+    "stem_clues": [
+      "For a suspected breach",
+      "likely to reach criminal"
     ]
   },
   {
@@ -2166,7 +2066,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "After unauthorized database exports from a cargo-manifest server, an incident responder captures volatile memory dumps, disk images, and firewall logs. The storage team proposes the standard 30-day cloud lifecycle purge, or deleting the copies once root-cause analysis ends. Which approach should the responder take under NIST SP 800-61 Revision 3?",
+    "stem": "After unauthorized database exports, responders capture memory dumps, disk images, and logs, while storage proposes a 30-day cloud purge. Which handling rule applies under NIST SP 800-61r3?",
     "enemies": [
       "L04180",
       "T40119"
@@ -2200,11 +2100,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Root cause analysis",
-      "Customers"
+      "Training"
     ],
     "stem_clues": [
-      "30-day cloud lifecycle"
+      "After unauthorized database exports",
+      "exports, responders capture memory"
     ]
   },
   {
@@ -2217,7 +2117,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A triage analyst at an energy utility uncovers fraudulent wire-transfer scripts on a treasury server and prepares to email the forensic summary directly to local law enforcement so investigators can act immediately. What should the incident lead require before contacting authorities under NIST SP 800-61 Revision 3?",
+    "stem": "After finding fraudulent transfer scripts, an analyst prepares to email the forensic summary directly to police. Under NIST SP 800-61r3, what must the incident lead require first?",
     "enemies": [
       "L04318"
     ],
@@ -2250,13 +2150,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Law enforcement",
-      "Email",
-      "Local"
+      "Email"
     ],
     "stem_clues": [
-      "email the forensic summary",
-      "authorities under NIST SP 800-61"
+      "After finding fraudulent transfer",
+      "scripts, an analyst prepares"
     ]
   },
   {
@@ -2269,7 +2167,7 @@
     "format": "single",
     "level": 4,
     "setting": "neutral",
-    "stem": "Privacy counsel reviews four European personal-data breach records under GDPR Art. 33(1) at 2026-10-15 12:00 UTC. From the register below, which entry does not comply with Art. 33(1)?",
+    "stem": "Privacy counsel reviews multiple European confidentiality-event records under GDPR Article 33(1) at 2026-10-15 12:00 UTC. From the register below, which entry violates Article 33(1)?",
     "enemies": [
       "L04289"
     ],
@@ -2351,7 +2249,8 @@
       "Privacy"
     ],
     "stem_clues": [
-      "breach records under GDPR"
+      "Privacy counsel reviews multiple",
+      "European confidentiality-event records under"
     ]
   },
   {
@@ -2364,7 +2263,7 @@
     "format": "single",
     "level": 4,
     "setting": "neutral",
-    "stem": "A hospital compliance officer checks the triage dashboard below after a records exposure. Which event counts more than 500 residents of one State or jurisdiction, the threshold that the federal breach rule sets for this notice?",
+    "stem": "A compliance officer reviews the HIPAA breach triage dashboard below. Which event affects more than 500 residents of a single State or jurisdiction?",
     "enemies": [
       "L04290"
     ],
@@ -2438,7 +2337,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "HIPAA",
       "Compliance"
+    ],
+    "stem_clues": [
+      "A compliance officer reviews",
+      "the HIPAA breach triage"
     ]
   },
   {
@@ -2449,9 +2353,9 @@
     "term_id": "T4.7-022",
     "point": "T4.7-022.pla",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Partway through a lengthy ERP restoration, an engineer discovers an overly permissive service trust that enabled lateral movement while regional plants still run the same configuration. Under NIST SP 800-61 Revision 3, when should this finding be distributed?",
+    "stem": "During an ERP restoration, an engineer finds an overly permissive service trust that enabled lateral movement on peer plants. Under NIST SP 800-61r3, when should this finding be shared?",
     "enemies": [
       "L04198",
       "T40127"
@@ -2484,12 +2388,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Playbooks"
-    ],
     "stem_clues": [
-      "enabled lateral movement",
-      "SP 800-61 Revision 3"
+      "During an ERP restoration",
+      "overly permissive service trust"
     ]
   },
   {
@@ -2500,9 +2401,9 @@
     "term_id": "T4.5-004-M01",
     "point": "T4.5-004-M01.pur",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A federated travel marketplace already uses OAuth 2.0 to let partner apps read itinerary APIs, but the product team now needs the portal to confirm who signed in and retrieve basic profile attributes from an external directory provider without building custom token parsers. Which capability does layering OpenID Connect over OAuth 2.0 supply?",
+    "stem": "A travel portal already using OAuth 2.0 for delegated API access needs to confirm who signed in and fetch profile claims. What capability does layering OpenID Connect add?",
     "enemies": [
       "L04103"
     ],
@@ -2538,8 +2439,8 @@
       "OAuth"
     ],
     "stem_clues": [
-      "OAuth 2.0 to let",
-      "OpenID Connect over OAuth 2.0 supply"
+      "A travel portal already",
+      "OAuth 2.0 for delegated"
     ]
   },
   {
@@ -2601,9 +2502,9 @@
     "term_id": "T4.5-024",
     "point": "T4.5-024.pur",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "rush",
-    "stem": "MSgt Rush enables Microsoft Entra Privileged Identity Management so that twelve help-desk technicians activate the Global Administrator role for a set time with manager approval. Which core risk does this deployment directly reduce?",
+    "stem": "MSgt Rush turns on Microsoft Entra Privileged Identity Management for temporary, manager-approved Global Admin elevation. Which core risk does this cut?",
     "enemies": [
       "L04276"
     ],
@@ -2639,7 +2540,8 @@
       "Global"
     ],
     "stem_clues": [
-      "Microsoft Entra Privileged Identity"
+      "turns on Microsoft Entra",
+      "Identity Management for temporary"
     ]
   },
   {
@@ -2904,9 +2806,9 @@
     "term_id": "T4.7-017",
     "point": "T4.7-017.dis",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Ransomware hit a logistics ERP cluster. Responders rebuilt each node from a clean image and reloaded the order database from last night's backup, and warehouse managers now wait to enter orders. Which task belongs to the stage this response has now reached?",
+    "stem": "Under NIST SP 800-61r3, which task belongs to incident recovery rather than containment, eradication, or evidence preservation?",
     "enemies": [
       "L04186",
       "T40121"
@@ -2916,22 +2818,22 @@
       {
         "id": "A",
         "text": "Check the restored nodes and database for integrity and confirm normal operation",
-        "rationale": "NIST SP 800-61r3 lists, as an incident recovery outcome, that the integrity of restored assets is verified, systems and services are restored, and normal operating status is confirmed."
+        "rationale": "NIST SP 800-61r3 defines recovery as verifying the integrity of restored assets, restoring services, and confirming normal operating status."
       },
       {
         "id": "B",
         "text": "Block the attacker's command server address at the perimeter firewall",
-        "rationale": "Blocking the attacker's server limits the attack's reach, which is a containment step from an earlier stage, not a check of restored assets."
+        "rationale": "Blocking an external command server stops expansion during containment rather than verifying restored systems during recovery."
       },
       {
         "id": "C",
-        "text": "Copy the full disk images of the replaced nodes to a write-protected evidence store",
-        "rationale": "Preserving disk images supports evidence handling and analysis; it does not verify the rebuilt systems or confirm normal operation."
+        "text": "Copy full disk images of affected nodes to a write-protected evidence store",
+        "rationale": "Preserving disk images supports forensic analysis rather than verifying restored assets and confirming normal operation."
       },
       {
         "id": "D",
-        "text": "Reset the database and domain administrator passwords that the attacker used",
-        "rationale": "Removing the attacker's stolen access is eradication work that belongs before the rebuild; it does not verify restored assets or confirm normal status."
+        "text": "Reset compromised database and domain administrator passwords",
+        "rationale": "Removing stolen credentials eliminates attacker access during eradication rather than confirming normal operation after restoration."
       }
     ],
     "key": [
@@ -2940,7 +2842,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Ransomware"
+      "Preservation"
+    ],
+    "stem_clues": [
+      "Under NIST SP 800-61r3",
+      "task belongs to incident"
     ]
   },
   {
@@ -2986,6 +2892,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "CIRCIA",
       "Extortion",
       "Servers"
     ],
@@ -3049,55 +2956,6 @@
     "stem_clues": [
       "systemd journal excerpt",
       "invoked a privileged"
-    ]
-  },
-  {
-    "id": "T40068",
-    "bank": "test",
-    "domain": "4",
-    "objective": "4.8",
-    "term_id": "T4.8-016",
-    "point": "T4.8-016.ide",
-    "format": "single",
-    "level": 4,
-    "setting": "neutral",
-    "stem": "A finance laptop runs an endpoint agent with antivirus, host firewall and device control features, and a loader program ran from a USB drive and then tried to reach an outside server. Later the program is gone from the drive, and the agent console lists it as one that an administrator can restore. Which record in the agent's antivirus log matches what the agent did with the program?",
-    "enemies": [
-      "L04226"
-    ],
-    "ref_label": "SP 800-92 — Section 2.1.1 Security Software",
-    "answers": [
-      {
-        "id": "A",
-        "text": "A record of a file quarantine",
-        "rationale": "NIST SP 800-92 says antivirus software typically records file quarantines, and NIST SP 800-83 says quarantined files are stored in isolation. Microsoft says a quarantined file can be restored, which fits a program that is gone from the drive and that an administrator can restore."
-      },
-      {
-        "id": "B",
-        "text": "A record of a file disinfection",
-        "rationale": "NIST SP 800-83 says disinfecting removes malware from within a file, which leaves the file on the drive, but this program is gone from the drive."
-      },
-      {
-        "id": "C",
-        "text": "A record of a blocked connection",
-        "rationale": "The program did try to reach an outside server, but the question asks for an antivirus record, and blocking a connection is the host firewall feature's job."
-      },
-      {
-        "id": "D",
-        "text": "A record of a blocked USB device",
-        "rationale": "The program did run from a USB drive, but the question asks for an antivirus record, and blocking a device is the device control feature's job."
-      }
-    ],
-    "key": [
-      "A"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "USB",
-      "Antivirus",
-      "Endpoint",
-      "Device"
     ]
   },
   {
@@ -3167,7 +3025,7 @@
     "format": "single",
     "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush directs an airman to preserve a workstation drive. An insider deleted payroll spreadsheets from it, and prosecutors may subpoena the drive for court proceedings. Which technique should the airman use?",
+    "stem": "MSgt Rush asks an airman to preserve a drive from which an insider deleted payroll spreadsheets that prosecutors may subpoena. Which imaging technique should the airman use?",
     "enemies": [
       "L04233",
       "T40083"
@@ -3204,8 +3062,8 @@
       "Insider"
     ],
     "stem_clues": [
-      "insider deleted payroll",
-      "prosecutors may subpoena"
+      "an airman to preserve",
+      "a drive from which"
     ]
   },
   {
@@ -3268,7 +3126,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A responder searches a multi-line Java stack trace with POSIX `grep 'Timeout.*Retry' app.log`, yet zero results return even though `Timeout` appears in one frame of the trace and `Retry` appears in the next frame. Why did the search return nothing?",
+    "stem": "Searching a multi-line Java stack trace with POSIX `grep 'Timeout.*Retry' app.log` returns zero matches despite `Timeout` and `Retry` on adjacent frames. Why did it miss?",
     "enemies": [
       "L04304"
     ],
@@ -3300,10 +3158,8 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "JSON log queries with jq"
-    ],
     "stem_clues": [
+      "Searching a multi-line Java",
       "stack trace with POSIX"
     ]
   },
@@ -3672,9 +3528,9 @@
     "term_id": "T4.8-017",
     "point": "T4.8-017.pur",
     "format": "single",
-    "level": 4,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A financial services board reviews a continuous-monitoring dashboard each quarter that gives one summary score for each of twelve cloud environments, while the operations staff work through several hundred tool alerts a week. Last year one red score led the board to fund a new control; this quarter all twelve scores are green, but nobody has checked the metrics behind them since a major architecture migration. Which strategic failure does federal continuous-monitoring guidance warn that such dashboards and metrics can cause?",
+    "stem": "A board sees all green scores on a continuous-monitoring dashboard even though nobody has verified the underlying metrics after a cloud migration. Which failure can such dashboards cause?",
     "enemies": [
       "L04227"
     ],
@@ -3683,12 +3539,12 @@
       {
         "id": "A",
         "text": "Alert fatigue that leads analysts to dismiss real warnings",
-        "rationale": "Alert fatigue comes from the alert queue that the operations staff work, but the board sees only summary scores, and the guidance warns about what dashboards and metrics do to that view."
+        "rationale": "Alert fatigue affects staff working raw alert queues, whereas the guidance warns about what high-level dashboards and metrics do to leadership perception."
       },
       {
         "id": "B",
         "text": "Undue alarm that drives spending on unneeded controls",
-        "rationale": "Last year's red score led to spending, but this quarter every score is green, which makes risk look lower, not higher."
+        "rationale": "Every score on the dashboard is green, which makes risk appear lower rather than causing undue alarm."
       },
       {
         "id": "C",
@@ -3708,8 +3564,11 @@
     "logit": null,
     "key_terms": [
       "Dashboards",
-      "Financial",
       "Metrics"
+    ],
+    "stem_clues": [
+      "A board sees all",
+      "continuous-monitoring dashboard even though"
     ]
   },
   {
@@ -3720,9 +3579,9 @@
     "term_id": "T4.8-021",
     "point": "T4.8-021.dis",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A technician copies the files on a suspect drive with a standard OS backup utility instead of making a sector-by-sector clone. Which item on the drive will that copy miss?",
+    "stem": "Which items on a drive are skipped by an OS file-copy utility compared to a sector-by-sector clone?",
     "enemies": [
       "L04235",
       "T40071"
@@ -3731,23 +3590,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "A report the user permanently deleted last week",
-        "rationale": "NIST SP 800-86 states that a logical backup does not capture other data on the media, such as deleted files, so the deleted report is not in the copy."
+        "text": "Deleted files in slack space",
+        "rationale": "NIST SP 800-86 states that a logical backup does not capture deleted files or residual data stored in slack space."
       },
       {
         "id": "B",
-        "text": "A report the user saved to the desktop last week",
-        "rationale": "A saved report is an active file that the file system shows, so a standard backup utility copies it."
+        "text": "Active documents saved in user folders",
+        "rationale": "Active documents visible in the file system are copied by a standard logical backup."
       },
       {
         "id": "C",
-        "text": "A report the user renamed on the desktop last week",
-        "rationale": "A renamed report is still an active file under its new name, so a standard backup utility copies it."
+        "text": "Renamed spreadsheets stored on the volume",
+        "rationale": "Renamed spreadsheets remain active files in the file system and are captured by a logical backup."
       },
       {
         "id": "D",
-        "text": "A report the user zipped into an archive last week",
-        "rationale": "The zip archive is an active file that the file system shows, so a standard backup utility copies it with the report inside."
+        "text": "Compressed archives in shared directories",
+        "rationale": "Compressed archives are active volume files and are included in a standard logical backup."
       }
     ],
     "key": [
@@ -3757,6 +3616,10 @@
     "logit": null,
     "key_terms": [
       "OS"
+    ],
+    "stem_clues": [
+      "items on a drive",
+      "skipped by an OS"
     ]
   },
   {
@@ -4032,36 +3895,36 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A systems operator inspects the post-patching audit report below for the openssh-server package across four cluster nodes. Which node failed patch verification?",
+    "stem": "Under NIST SP 800-40 Revision 4, patch verification confirms a fix is both installed and active. Based on the audit table, which cluster node completed verification?",
     "enemies": [
       "L04268"
     ],
     "exhibit": {
       "kind": "table",
-      "alt": "Audit table comparing target and installed openssh-server package versions across node-w01 through node-w04; node-w01, node-w02, and node-w03 match 1:9.6p1-3ubuntu13.9 while node-w04 remains on 1:9.6p1-3ubuntu13.8.",
-      "text": "$ python3 audit_nodes.py --pkg openssh-server\nnode      target                 installed              active\n--------  ---------------------  ---------------------  ------\nnode-w01  1:9.6p1-3ubuntu13.9    1:9.6p1-3ubuntu13.9    yes\nnode-w02  1:9.6p1-3ubuntu13.9    1:9.6p1-3ubuntu13.9    yes\nnode-w03  1:9.6p1-3ubuntu13.9    1:9.6p1-3ubuntu13.9    yes\nnode-w04  1:9.6p1-3ubuntu13.9    1:9.6p1-3ubuntu13.8    yes"
+      "alt": "Audit table comparing target and installed openssh-server package versions and active status across node-w01 through node-w04; target is 1:9.6p1-3ubuntu13.9: node-w01 has 1:9.6p1-3ubuntu13.8 and active yes, node-w02 has 1:9.6p1-3ubuntu13.9 and active no, node-w03 has 1:9.6p1-3ubuntu13.8 and active no, and node-w04 has 1:9.6p1-3ubuntu13.9 and active yes.",
+      "text": "$ python3 audit_nodes.py --pkg openssh-server\nnode      target                 installed              active\n--------  ---------------------  ---------------------  ------\nnode-w01  1:9.6p1-3ubuntu13.9    1:9.6p1-3ubuntu13.8    yes\nnode-w02  1:9.6p1-3ubuntu13.9    1:9.6p1-3ubuntu13.9    no\nnode-w03  1:9.6p1-3ubuntu13.9    1:9.6p1-3ubuntu13.8    no\nnode-w04  1:9.6p1-3ubuntu13.9    1:9.6p1-3ubuntu13.9    yes"
     },
     "ref_label": "NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning — Section 2.2 Software Vulnerability Management Life Cycle, step c",
     "answers": [
       {
         "id": "A",
         "text": "node-w01",
-        "rationale": "node-w01 runs the exact target version 1:9.6p1-3ubuntu13.9 with the service active."
+        "rationale": "node-w01 shows the service active but remains on 1:9.6p1-3ubuntu13.8 instead of target 1:9.6p1-3ubuntu13.9."
       },
       {
         "id": "B",
         "text": "node-w02",
-        "rationale": "node-w02 runs the exact target version 1:9.6p1-3ubuntu13.9 with the service active."
+        "rationale": "node-w02 has 1:9.6p1-3ubuntu13.9 installed, but its active status is no, so the patch has not taken effect."
       },
       {
         "id": "C",
         "text": "node-w03",
-        "rationale": "node-w03 runs the exact target version 1:9.6p1-3ubuntu13.9 with the service active."
+        "rationale": "node-w03 remains on 1:9.6p1-3ubuntu13.8 and has active status no, failing both checks."
       },
       {
         "id": "D",
         "text": "node-w04",
-        "rationale": "node-w04 remains on 1:9.6p1-3ubuntu13.8 instead of target 1:9.6p1-3ubuntu13.9, failing patch verification."
+        "rationale": "node-w04 has target version 1:9.6p1-3ubuntu13.9 installed and active set to yes, confirming the patch is installed and has taken effect per NIST SP 800-40 Revision 4."
       }
     ],
     "key": [
@@ -4071,11 +3934,12 @@
     "logit": null,
     "key_terms": [
       "Verification",
-      "Audit",
-      "Active"
+      "Active",
+      "Audit"
     ],
     "stem_clues": [
-      "failed patch verification"
+      "patch verification",
+      "installed and active"
     ]
   },
   {
@@ -4121,8 +3985,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Access review",
-      "Expiration"
+      "NIST SP 800-63B"
     ],
     "stem_clues": [
       "deter shared-terminal capture",
@@ -4137,9 +4000,9 @@
     "term_id": "T4.8-002",
     "point": "T4.8-002.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A colocation facility records every badge entry to its data vault, but the security office reads these records only after a confirmed break-in. To meet federal guidance on monitoring physical access, which additional practice must the facility establish?",
+    "stem": "A colocation vault logs every badge entry, yet staff review those records only after confirmed break-ins. Which practice satisfies federal physical-access monitoring guidance?",
     "enemies": [
       "L04205",
       "T40080"
@@ -4173,7 +4036,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Surveillance footage"
+      "Communication",
+      "Logical"
+    ],
+    "stem_clues": [
+      "every badge entry, yet",
+      "those records only after"
     ]
   },
   {
@@ -4237,7 +4105,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "After a suspected account-takeover campaign against an online benefits portal, an incident responder must rebuild the steps each attacker took inside the portal, in order. The responder must also learn which of those steps the portal accepted. Which log source most directly supports this work?",
+    "stem": "After a benefits-portal takeover, an analyst must reconstruct an attacker's sequential actions and verify which requests the portal accepted. Which log source most directly supports this?",
     "enemies": [
       "L04295"
     ],
@@ -4271,6 +4139,10 @@
     "logit": null,
     "key_terms": [
       "Application"
+    ],
+    "stem_clues": [
+      "After a benefits-portal takeover",
+      "takeover, an analyst must"
     ]
   },
   {
@@ -4283,7 +4155,7 @@
     "format": "choose-n",
     "level": 4,
     "setting": "neutral",
-    "stem": "A forensic analyst reviews the UTC timestamp output below for five preserved evidence bundles collected after a maintenance window ended at 13:00:00Z. Which TWO archives had their contents changed after 13:00:00Z? (Choose two.)",
+    "stem": "A forensic analyst checks UTC timestamps for five evidence bundles collected after a 13:00:00Z maintenance window. From the output below, which TWO archives changed contents after 13:00:00Z?",
     "enemies": [
       "L04312"
     ],
@@ -4328,12 +4200,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Maintenance window",
-      "Timestamp"
+      "Maintenance window"
     ],
     "stem_clues": [
-      "UTC timestamp output",
-      "changed after 13:00:00Z"
+      "A forensic analyst checks",
+      "UTC timestamps for five"
     ]
   },
   {
@@ -4403,9 +4274,9 @@
     "term_id": "T4.4-004",
     "point": "T4.4-004.pur",
     "format": "single",
-    "level": 3,
+    "level": 1,
     "setting": "neutral",
-    "stem": "A distributed fintech operates 60 Kubernetes clusters, 12 cloud firewalls, and 4 identity providers across three regions; during incidents, analysts sign in to each host one at a time to read its logs. Which architecture does the OWASP Logging Cheat Sheet recommend for this environment?",
+    "stem": "To avoid reviewing logs on individual hosts one by one, which logging architecture does the OWASP Logging Cheat Sheet recommend?",
     "enemies": [
       "L04269"
     ],
@@ -4437,12 +4308,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Identity providers"
-    ],
     "stem_clues": [
-      "sign in to each host one at a time",
-      "OWASP Logging Cheat Sheet"
+      "To avoid reviewing logs",
+      "on individual hosts one"
     ]
   },
   {
@@ -4453,9 +4321,9 @@
     "term_id": "T4.4-005",
     "point": "T4.4-005.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
-    "stem": "An aerospace supplier's continuous monitoring stack tracks 1,800 endpoints, but engineers currently review audit summaries only during monthly compliance meetings, missing active credential theft for weeks. Under NIST SP 800-53 SI-4(5), what specific trigger should cause the system to immediately dispatch automated notifications to designated security staff?",
+    "stem": "Under NIST SP 800-53 SI-4(5), which monitored event requires an enterprise tool to send immediate automated notifications to security personnel?",
     "enemies": [
       "L04074"
     ],
@@ -4463,18 +4331,18 @@
     "answers": [
       {
         "id": "A",
-        "text": "Routine completion of scheduled nightly OS package updates",
-        "rationale": "Normal maintenance completions are operational status messages and do not warrant high-priority security alerts."
+        "text": "Scheduled quarterly user access certification campaign completions",
+        "rationale": "Routine access-review completions are scheduled governance milestones rather than indicators of active compromise."
       },
       {
         "id": "B",
         "text": "Indications of potential compromise as they occur",
-        "rationale": "NIST SP 800-53 SI-4(5) requires automated alerts on indications of compromise or potential compromise, eliminating monthly review detection gaps."
+        "rationale": "NIST SP 800-53 SI-4(5) specifies system-generated alerts when indications of compromise or potential compromise occur."
       },
       {
         "id": "C",
-        "text": "Annual expiration reminders for corporate software volume licenses",
-        "rationale": "License renewal notices support procurement planning and are unrelated to active security compromise detection."
+        "text": "Completed annual enterprise compliance audit sign-offs",
+        "rationale": "Annual compliance audit sign-offs reflect routine governance milestones rather than security compromise indicators."
       },
       {
         "id": "D",
@@ -4488,14 +4356,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "NIST SP 800-53",
-      "Compliance",
-      "Active",
-      "Audit"
+      "NIST SP 800-53"
     ],
     "stem_clues": [
-      "missing active credential",
-      "immediately dispatch automated"
+      "monitored event",
+      "automated notifications"
     ]
   },
   {
@@ -4508,7 +4373,7 @@
     "format": "single",
     "level": 1,
     "setting": "neutral",
-    "stem": "After deploying a new network monitoring appliance across a hospital medical-imaging VLAN, SOC analysts are overwhelmed by 9,000 daily false alarms triggered by legitimate DICOM transfers while a simulated exploit test went undetected. Under NIST SP 800-94 Section 2.2, which iterative engineering activity adjusts rules and thresholds to raise detection fidelity?",
+    "stem": "Under NIST SP 800-94 Section 2.2, which routine practice adjusts IDPS alert thresholds and rule sets to reduce false alarms and catch real attacks?",
     "enemies": [
       "L04079",
       "T40017"
@@ -4528,7 +4393,7 @@
       {
         "id": "C",
         "text": "Tuning the intrusion sensor configuration",
-        "rationale": "NIST SP 800-94 Section 2.2 defines tuning as altering IDPS configuration to improve accuracy, suppressing DICOM false positives and sharpening rules."
+        "rationale": "NIST SP 800-94 Section 2.2 defines tuning as altering IDPS configuration to improve its detection accuracy."
       },
       {
         "id": "D",
@@ -4541,14 +4406,8 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "SOC",
-      "Detection",
-      "Network"
-    ],
     "stem_clues": [
-      "false alarms triggered by legitimate DICOM",
-      "SP 800-94 Section 2.2"
+      "NIST SP 800-94 Section 2.2"
     ]
   },
   {
@@ -4559,9 +4418,9 @@
     "term_id": "T4.4-018",
     "point": "T4.4-018.def",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A telecom carrier migrates its core infrastructure to dual-stack IPv4/IPv6 with MPLS labels and needs a telemetry-export design that adapts to newly introduced header fields without upgrading collector parsing software every time a field changes. Under IETF RFC 3954, which structural feature enables this adaptability?",
+    "stem": "Under IETF RFC 3954, which NetFlow v9 feature lets exporters send new IP flow fields without requiring collector parser upgrades?",
     "enemies": [
       "L04089"
     ],
@@ -4594,11 +4453,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "RFC"
+      "RFC",
+      "NetFlow"
     ],
     "stem_clues": [
-      "fields without upgrading collector",
-      "IETF RFC 3954"
+      "Under IETF RFC 3954",
+      "which NetFlow v9 feature"
     ]
   },
   {
@@ -4609,9 +4469,9 @@
     "term_id": "T4.6-001",
     "point": "T4.6-001.def",
     "format": "single",
-    "level": 3,
+    "level": 1,
     "setting": "neutral",
-    "stem": "A logistics firm hires 300 seasonal warehouse contractors each month, and an audit finds 42 contractor identities still active weeks after their contracts ended. Under NIST SP 800-53 AC-2(1), which capability closes this gap?",
+    "stem": "Under NIST SP 800-53 AC-2(1), which capability handles provisioning, modifying, disabling, and deleting user identities without manual administration?",
     "enemies": [
       "L04280"
     ],
@@ -4620,22 +4480,22 @@
       {
         "id": "A",
         "text": "Automated tools that create and remove user accounts",
-        "rationale": "NIST SP 800-53 AC-2(1) describes automated system account management as using automated mechanisms to create, enable, modify, disable, and remove accounts, so contractor accounts can be removed when contracts end."
+        "rationale": "NIST SP 800-53 AC-2(1) defines automated system account management as using automated mechanisms to create, enable, modify, disable, and remove user accounts."
       },
       {
         "id": "B",
         "text": "Central tools that let users sign in once to every app",
-        "rationale": "Single sign-on centralizes how contractors sign in, but it does not create or remove their accounts when a contract ends."
+        "rationale": "Single sign-on centralizes user authentication across applications rather than automating account provisioning, modification, or removal."
       },
       {
         "id": "C",
         "text": "Second-factor tools that check and confirm each sign-in",
-        "rationale": "Multifactor checks make each sign-in stronger, but a departed contractor's account stays active."
+        "rationale": "Multifactor authentication strengthens sign-in verification rather than provisioning, modifying, disabling, or removing user identities."
       },
       {
         "id": "D",
         "text": "Logging tools that record each user sign-in",
-        "rationale": "Sign-in logs record activity for later review, but they do not remove a departed contractor's account."
+        "rationale": "Authentication logging records sign-in events for review rather than automating user account lifecycle management."
       }
     ],
     "key": [
@@ -4644,10 +4504,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "NIST SP 800-53",
-      "Contractor",
-      "Active",
-      "Audit"
+      "NIST SP 800-53"
+    ],
+    "stem_clues": [
+      "Under NIST SP 800-53",
+      "which capability handles provisioning"
     ]
   },
   {
@@ -4658,9 +4519,9 @@
     "term_id": "T4.6-023",
     "point": "T4.6-023.def",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
-    "stem": "A release auditor inspects four microservice delivery workflows to verify which group automates compilation, functional checks, flaw scanning, artifact packaging, and rollout end to end. From the audit dashboard, which workflow satisfies all five stages?",
+    "stem": "From the audit dashboard, which CI/CD workflow automates building, testing, security scanning, packaging, and deployment?",
     "enemies": [
       "L04160"
     ],
@@ -4786,12 +4647,14 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "CI/CD",
       "Scanning",
+      "Testing",
       "Audit"
     ],
     "stem_clues": [
-      "group automates compilation",
-      "satisfies all five stages"
+      "From the audit dashboard",
+      "automates building, testing, security"
     ]
   },
   {
@@ -4944,9 +4807,9 @@
     "term_id": "T4.4-007",
     "point": "T4.4-007.def",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Each Sunday, a healthcare network's IT run book has staff move the past week's firewall and sign-in logs to tape. Under NIST SP 800-92, which activity is this?",
+    "stem": "Under NIST SP 800-92, what describes moving firewall and audit records to offline storage every week as routine maintenance?",
     "enemies": [
       "L04076",
       "T40026"
@@ -4956,22 +4819,22 @@
       {
         "id": "A",
         "text": "Keeping chosen logs that would normally be discarded for an inquiry",
-        "rationale": "The run book moves every firewall and sign-in log each week, not a few chosen logs kept for one inquiry."
+        "rationale": "Log preservation saves chosen logs for an investigation rather than routinely moving weekly firewall and audit records to offline storage."
       },
       {
         "id": "B",
         "text": "Archiving logs on a regular basis as part of standard operations",
-        "rationale": "NIST SP 800-92 states that log retention is archiving logs on a regular basis as part of standard operational activities, which fits the weekly run-book task."
+        "rationale": "NIST SP 800-92 defines log retention as archiving logs on a regular basis as part of standard operational activities, matching weekly routine offline storage."
       },
       {
         "id": "C",
         "text": "Masking sensitive values in logs before they are shared outside",
-        "rationale": "Masking values changes what a log record shows and does not describe a weekly move of logs to tape."
+        "rationale": "Masking alters sensitive log fields prior to sharing rather than describing routine weekly archival to offline storage."
       },
       {
         "id": "D",
         "text": "Sending each new log entry to a central server as it is written",
-        "rationale": "Forwarding sends each record to a collector as it is written and does not describe a weekly move of logs to tape."
+        "rationale": "Log forwarding streams entries to a collector in real time rather than performing routine weekly moves to offline storage."
       }
     ],
     "key": [
@@ -4980,7 +4843,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Network"
+      "Audit"
+    ],
+    "stem_clues": [
+      "Under NIST SP 800-92",
+      "what describes moving firewall"
     ]
   },
   {
@@ -4991,9 +4858,9 @@
     "term_id": "T4.4-010-M02",
     "point": "T4.4-010-M02.def",
     "format": "single",
-    "level": 3,
+    "level": 1,
     "setting": "neutral",
-    "stem": "Before go-live of a new Linux database server, a federal agency's auditor finds sample accounts and unused network services still enabled. Under NIST SP 800-70 Rev 4, which resource should the team use to close these gaps?",
+    "stem": "Under NIST SP 800-70 Rev 4, which resource provides step-by-step instructions to harden an IT product before deployment?",
     "enemies": [
       "L04081"
     ],
@@ -5002,22 +4869,22 @@
       {
         "id": "A",
         "text": "A list of the software parts inside the product",
-        "rationale": "A software bill of materials lists the components in a product but gives no steps to remove sample accounts or turn off unused services."
+        "rationale": "A software bill of materials lists the components in a product rather than providing instructions to harden it before deployment."
       },
       {
         "id": "B",
         "text": "Procedures to restore the product after it fails in service",
-        "rationale": "A recovery procedure brings a failed product back into service but gives no steps to remove sample accounts or turn off unused services."
+        "rationale": "A recovery procedure explains how to restore a failed system rather than providing step-by-step pre-deployment hardening instructions."
       },
       {
         "id": "C",
         "text": "Procedures to configure the product for where it operates",
-        "rationale": "NIST SP 800-70 Rev 4 describes a checklist such as a STIG or benchmark as a document that contains instructions or procedures for configuring an IT product to an operational environment, which covers the account and service settings."
+        "rationale": "NIST SP 800-70 Rev 4 defines a security configuration checklist such as a STIG or benchmark as a document containing instructions or procedures for configuring an IT product to an operational environment."
       },
       {
         "id": "D",
         "text": "A list of the support and end-of-life dates for the product",
-        "rationale": "A lifecycle record tells when vendor support ends but gives no steps to remove sample accounts or turn off unused services."
+        "rationale": "A lifecycle record tracks vendor support and end-of-life dates rather than providing instructions to harden an IT product."
       }
     ],
     "key": [
@@ -5026,7 +4893,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Network"
+      "Defense Information Systems Agency Security Technical Implementation Guides (DISA STIGs)"
+    ],
+    "stem_clues": [
+      "Under NIST SP 800-70",
+      "which resource provides step-by-step"
     ]
   },
   {
@@ -5084,9 +4955,9 @@
     "term_id": "T4.4-014",
     "point": "T4.4-014.def",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A pharmaceutical firm must stop formula spreadsheets from being emailed outside, copied to thumb drives on laptops, or left on file shares without encryption. Which capability does the firm need?",
+    "stem": "Which security capability safeguards sensitive files stored on servers, sent across networks, and opened on endpoint devices?",
     "enemies": [
       "L04085"
     ],
@@ -5095,22 +4966,22 @@
       {
         "id": "A",
         "text": "Monitor and protect data in use, in motion and at rest",
-        "rationale": "The NIST CSRC Glossary defines data loss prevention as the ability to identify, monitor, and protect data in use, data in motion, and data at rest, which covers the thumb-drive copies, the outbound emails and the file shares."
+        "rationale": "The NIST CSRC Glossary defines data loss prevention as a system's ability to identify, monitor, and protect data in use on endpoints, data in motion across networks, and data at rest on servers."
       },
       {
         "id": "B",
         "text": "Scan, hold and release inbound mail that carries malware",
-        "rationale": "Mail scanning checks messages that come in for malware, but the firm must stop files that go out by email, thumb drive or share."
+        "rationale": "Inbound malware scanning inspects incoming email messages rather than protecting sensitive files stored on servers, sent across networks, and opened on endpoints."
       },
       {
         "id": "C",
         "text": "Encrypt, copy and back up files at rest on shared servers",
-        "rationale": "Encryption and backup protect the files on the shares, but they do not stop staff from emailing the files or copying them to thumb drives."
+        "rationale": "Server encryption and backup safeguard files at rest, leaving data in motion across networks and data in use on endpoints unprotected."
       },
       {
         "id": "D",
         "text": "Inventory, patch and update laptop software",
-        "rationale": "Patching keeps laptop software current, but it does not watch or stop file copies to thumb drives or outbound email."
+        "rationale": "Endpoint patching keeps laptop software updated rather than monitoring or protecting sensitive files across endpoints, networks, and servers."
       }
     ],
     "key": [
@@ -5119,7 +4990,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Encryption"
+      "Endpoint",
+      "Servers"
+    ],
+    "stem_clues": [
+      "Which security capability safeguards",
+      "files stored on servers"
     ]
   },
   {
@@ -5130,9 +5006,9 @@
     "term_id": "T4.6-002",
     "point": "T4.6-002.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "During a sudden seasonal traffic surge, a retailer's DevOps engineer uses a cloud portal API to spin up 20 additional compute nodes and 4 TB of block storage in three minutes without filing a ticket or speaking to provider staff. Which NIST SP 800-145 essential cloud characteristic does this demonstrate?",
+    "stem": "During a traffic surge, an engineer uses a cloud API to spin up 20 compute nodes without provider interaction. Which NIST SP 800-145 characteristic does this demonstrate?",
     "enemies": [
       "L04150"
     ],
@@ -5168,8 +5044,8 @@
       "Resource provisioning"
     ],
     "stem_clues": [
-      "additional compute nodes",
-      "SP 800-145 essential cloud"
+      "During a traffic surge",
+      "surge, an engineer uses"
     ]
   },
   {
@@ -5180,9 +5056,9 @@
     "term_id": "T4.6-004",
     "point": "T4.6-004.def",
     "format": "single",
-    "level": 3,
+    "level": 1,
     "setting": "neutral",
-    "stem": "A plant's network sensor records weekday traffic volumes and protocol mixes for two weeks, then raises an alert when Saturday traffic jumps to five times that level. Which process does the sensor use?",
+    "stem": "Which detection process flags unusual traffic spikes by comparing live network behavior against an established baseline?",
     "enemies": [
       "L04152"
     ],
@@ -5191,22 +5067,22 @@
       {
         "id": "A",
         "text": "Compare events with a list of known attack patterns to flag matches",
-        "rationale": "Matching known attack patterns is signature-based detection, and a traffic surge measured against two weeks of recorded volumes is not a pattern match."
+        "rationale": "Matching known attack patterns describes signature-based detection rather than comparing live traffic against an established baseline."
       },
       {
         "id": "B",
         "text": "Compare file hashes with a list of known bad digests to flag matches",
-        "rationale": "Hash blocklisting matches exact file digests and does not measure traffic volumes against a recorded level."
+        "rationale": "Hash blocklisting matches known bad file digests rather than measuring live network behavior against an established baseline."
       },
       {
         "id": "C",
         "text": "Compare events with a normal activity profile to flag big deviations",
-        "rationale": "NIST SP 800-94 Section 2.3.2 defines anomaly-based detection as comparing definitions of normal activity against observed events to identify significant deviations, which is how the sensor flagged the Saturday surge."
+        "rationale": "NIST SP 800-94 Section 2.3.2 defines anomaly-based detection as comparing definitions of normal activity against observed events to identify significant deviations such as traffic spikes."
       },
       {
         "id": "D",
         "text": "Compare open ports with an approved list to flag new services",
-        "rationale": "Port review checks which services listen against an approved list and does not measure traffic volumes against a recorded level."
+        "rationale": "Port auditing compares listening services against an approved list rather than comparing live traffic against an established baseline."
       }
     ],
     "key": [
@@ -5215,7 +5091,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "Detection",
       "Network"
+    ],
+    "stem_clues": [
+      "Which detection process flags",
+      "live network behavior against"
     ]
   },
   {
@@ -5470,7 +5351,7 @@
     "format": "single",
     "level": 4,
     "setting": "neutral",
-    "stem": "A SOC director reviews the first action each of four branch offices took in the first 20 minutes of a worm outbreak. Based on the response dashboard, which branch's action gave every result that NIST SP 800-61 Revision 3 RS.MI-01 says containment provides?",
+    "stem": "A SOC director reviews four branch responses to a worm outbreak on the dashboard. Which branch contained the spread without overwhelming SOC resources?",
     "enemies": [
       "L04183"
     ],
@@ -5600,7 +5481,8 @@
       "Worm"
     ],
     "stem_clues": [
-      "worm outbreak"
+      "A SOC director reviews",
+      "outbreak on the dashboard"
     ]
   },
   {
@@ -5613,7 +5495,7 @@
     "format": "single",
     "level": 4,
     "setting": "neutral",
-    "stem": "A response lead audits four cleanup tracks after a web-shell breach. Each track reports its state on the same four checks. From the cleanup dashboard, which track meets every NIST SP 800-61 Revision 3 RS.MI-02 criterion, in the right order?",
+    "stem": "After a web-shell breach, a responder audits four cleanup tracks on the dashboard. Which track isolates the host before removing malware, disabling breached accounts, and patching the entry flaw?",
     "enemies": [
       "L04187",
       "T40059"
@@ -5743,7 +5625,8 @@
       "Eradication/recovery"
     ],
     "stem_clues": [
-      "SP 800-61 Revision 3"
+      "After a web-shell breach",
+      "on the dashboard. Which"
     ]
   },
   {
@@ -5754,16 +5637,16 @@
     "term_id": "T4.5-013",
     "point": "T4.5-013.pur",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
-    "stem": "A cloud identity architect audits four tenant resilience designs after a misconfigured conditional-access policy locked out standard administrators in a peer division. Based on the tenant dashboard, which configuration follows Microsoft Entra emergency-access guidance to prevent accidental loss of administrative control?",
+    "stem": "Which tenant setup in the resilience dashboard meets Microsoft Entra emergency-access guidance for surviving an identity outage?",
     "enemies": [
       "L04114",
       "T40032"
     ],
     "exhibit": {
       "kind": "dashboard",
-      "alt": "Cloud tenant emergency-access dashboard: Tenant 1 has 0 emergency accounts; Tenant 2 has 1 cloud-only emergency account; Tenant 3 has 2 cloud-only emergency accounts; Tenant 4 has 1 federated emergency account.",
+      "alt": "Cloud tenant emergency-access dashboard: Tenant 1 has 2 cloud-only emergency accounts with cloud native auth and CA policy enforced on all; Tenant 2 has 2 federated emergency accounts with on-prem ADFS auth and both excluded from CA policy; Tenant 3 has 2 cloud-only emergency accounts with cloud native auth and both excluded from CA policy; Tenant 4 has 1 cloud-only emergency account with cloud native auth and 1 excluded from CA policy.",
       "scene": {
         "title": "Cloud Tenant Administrative Resilience Audit",
         "panels": [
@@ -5772,15 +5655,15 @@
             "metrics": [
               {
                 "label": "Emergency Accounts",
-                "value": "0 configured"
+                "value": "2 cloud-only"
               },
               {
                 "label": "Auth Dependency",
-                "value": "Federated SSO"
+                "value": "Cloud native"
               },
               {
                 "label": "CA Policy Scope",
-                "value": "All admins"
+                "value": "Enforced on all"
               },
               {
                 "label": "Admin Count",
@@ -5793,15 +5676,15 @@
             "metrics": [
               {
                 "label": "Emergency Accounts",
-                "value": "1 cloud-only"
+                "value": "2 federated"
               },
               {
                 "label": "Auth Dependency",
-                "value": "Cloud native"
+                "value": "On-prem ADFS"
               },
               {
                 "label": "CA Policy Scope",
-                "value": "1 excluded"
+                "value": "Both excluded"
               },
               {
                 "label": "Admin Count",
@@ -5835,15 +5718,15 @@
             "metrics": [
               {
                 "label": "Emergency Accounts",
-                "value": "1 federated"
+                "value": "1 cloud-only"
               },
               {
                 "label": "Auth Dependency",
-                "value": "On-prem ADFS"
+                "value": "Cloud native"
               },
               {
                 "label": "CA Policy Scope",
-                "value": "Enforced on all"
+                "value": "1 excluded"
               },
               {
                 "label": "Admin Count",
@@ -5859,22 +5742,22 @@
       {
         "id": "A",
         "text": "Tenant 1",
-        "rationale": "Tenant 1 configures zero emergency access accounts, leaving the organization exposed to accidental administrative lockout."
+        "rationale": "Tenant 1 keeps Conditional Access policies enforced on all accounts instead of excluding emergency access accounts from policies that restrict sign-in."
       },
       {
         "id": "B",
         "text": "Tenant 2",
-        "rationale": "Tenant 2 configures only a single emergency access account, falling short of the baseline for redundant emergency access."
+        "rationale": "Tenant 2 relies on federated on-premises ADFS authentication instead of cloud-only emergency access accounts."
       },
       {
         "id": "C",
         "text": "Tenant 3",
-        "rationale": "Microsoft Entra guidance recommends creating two or more emergency access accounts to reduce the impact of accidental loss of admin access."
+        "rationale": "Tenant 3 configures two cloud-only emergency access accounts and excludes both from Conditional Access policies, matching Microsoft Entra emergency access guidance."
       },
       {
         "id": "D",
         "text": "Tenant 4",
-        "rationale": "Tenant 4 configures only one emergency access account, which does not meet the redundancy threshold for administrative recovery."
+        "rationale": "Tenant 4 configures only one emergency access account instead of creating two or more accounts to reduce lockout risk."
       }
     ],
     "key": [
@@ -5886,8 +5769,7 @@
       "Resilience"
     ],
     "stem_clues": [
-      "Microsoft Entra emergency-access guidance",
-      "accidental loss of administrative"
+      "resilience dashboard"
     ]
   },
   {
@@ -5898,15 +5780,15 @@
     "term_id": "T4.5-017-M01",
     "point": "T4.5-017-M01.dis",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
-    "stem": "An authentication engineer audits four hardware token deployments across air-gapped industrial facilities to identify which token family operates according to the RFC 4226 HOTP specification. Based on the token telemetry dashboard, which deployment implements RFC 4226 HOTP?",
+    "stem": "An identity architect audits four token deployments across air-gapped facilities against RFC 4226. Based on the token telemetry dashboard, which fleet meets all HOTP design criteria?",
     "enemies": [
       "L04122"
     ],
     "exhibit": {
       "kind": "dashboard",
-      "alt": "Hardware token dashboard: Fleet 1 uses 30-second UTC clock step + static symmetric key (TOTP); Fleet 2 uses server-issued random nonce + asymmetric ECDSA private key (FIDO2); Fleet 3 uses static printed scratch card codes with no shared cryptographic key; Fleet 4 uses monotonically increasing event counter + static symmetric key shared between token and validation server.",
+      "alt": "Hardware token dashboard comparing four fleets across Moving Factor, Key Type, and Key Scope: Fleet 1 uses a 30-sec UTC clock, static symmetric key, and token & auth server scope; Fleet 2 uses an increasing counter, asymmetric ECDSA pair, and token & auth server scope; Fleet 3 uses an increasing counter, static symmetric key, and key shared across branch; Fleet 4 uses an increasing counter, static symmetric key, and token & auth server scope.",
       "scene": {
         "title": "Industrial Facility Hardware Token Audit",
         "panels": [
@@ -5918,12 +5800,12 @@
                 "value": "30-sec UTC clock"
               },
               {
-                "label": "Shared Secret",
+                "label": "Key Type",
                 "value": "Static symmetric key"
               },
               {
-                "label": "Sync Method",
-                "value": "NTP time window"
+                "label": "Key Scope",
+                "value": "Token & auth server"
               },
               {
                 "label": "Issued Units",
@@ -5936,15 +5818,15 @@
             "metrics": [
               {
                 "label": "Moving Factor",
-                "value": "Server random nonce"
+                "value": "Increasing counter"
               },
               {
                 "label": "Key Type",
-                "value": "Asymmetric ECDSA"
+                "value": "Asymmetric ECDSA pair"
               },
               {
-                "label": "Sync Method",
-                "value": "Challenge-response"
+                "label": "Key Scope",
+                "value": "Token & auth server"
               },
               {
                 "label": "Issued Units",
@@ -5957,19 +5839,19 @@
             "metrics": [
               {
                 "label": "Moving Factor",
-                "value": "Grid row/col index"
+                "value": "Increasing counter"
               },
               {
-                "label": "Shared Secret",
-                "value": "Printed static list"
+                "label": "Key Type",
+                "value": "Static symmetric key"
               },
               {
-                "label": "Sync Method",
-                "value": "Manual lookup"
+                "label": "Key Scope",
+                "value": "Shared across branch"
               },
               {
                 "label": "Issued Units",
-                "value": "60 cards"
+                "value": "60 tokens"
               }
             ]
           },
@@ -5981,12 +5863,12 @@
                 "value": "Increasing counter"
               },
               {
-                "label": "Shared Secret",
+                "label": "Key Type",
                 "value": "Static symmetric key"
               },
               {
-                "label": "Sync Method",
-                "value": "Look-ahead window"
+                "label": "Key Scope",
+                "value": "Token & auth server"
               },
               {
                 "label": "Issued Units",
@@ -6002,22 +5884,22 @@
       {
         "id": "A",
         "text": "Fleet 1",
-        "rationale": "Fleet 1 derives codes from a 30-second UTC time interval instead of an event-driven increasing counter."
+        "rationale": "Fleet 1 uses a 30-second UTC clock rather than an increasing counter value."
       },
       {
         "id": "B",
         "text": "Fleet 2",
-        "rationale": "Fleet 2 relies on an asymmetric ECDSA key and server-issued challenge nonces instead of a shared symmetric HMAC secret."
+        "rationale": "Fleet 2 uses an asymmetric ECDSA key pair instead of a static symmetric key."
       },
       {
         "id": "C",
         "text": "Fleet 3",
-        "rationale": "Fleet 3 uses static printed coordinate cards with no cryptographic HMAC calculation or counter progression."
+        "rationale": "Fleet 3 shares its key across the branch instead of limiting the static symmetric key to only the token and validation service."
       },
       {
         "id": "D",
         "text": "Fleet 4",
-        "rationale": "Fleet 4 pairs a monotonically increasing event counter with a shared static symmetric key, matching the RFC 4226 Section 5.2 HOTP algorithm."
+        "rationale": "Fleet 4 combines an increasing counter value with a static symmetric key known only to the token and validation service, matching RFC 4226 Section 5.2."
       }
     ],
     "key": [
@@ -6027,12 +5909,11 @@
     "logit": null,
     "key_terms": [
       "HOTP",
-      "RFC",
-      "Authentication"
+      "RFC"
     ],
     "stem_clues": [
-      "RFC 4226 HOTP",
-      "token telemetry dashboard"
+      "token telemetry dashboard",
+      "RFC 4226"
     ]
   },
   {
@@ -6043,9 +5924,9 @@
     "term_id": "T4.1-017",
     "point": "T4.1-017.pur",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
-    "stem": "During a login flood of about 4,200 requests per minute from five source addresses, a security engineer compares four web-edge reverse proxies in front of the customer portal. From the proxy dashboard, which proxy is set to stop this flood at the edge?",
+    "stem": "From the proxy dashboard, which reverse proxy is configured to detect and block an abnormally high login request rate?",
     "enemies": [
       "L04020",
       "T40002"
@@ -6148,22 +6029,22 @@
       {
         "id": "A",
         "text": "Proxy 1",
-        "rationale": "The flood averages about 840 requests per minute per address, far above the 100 limit, so Proxy 1 rejects the excess. The cited WAF guidance says rate limiting helps detect and block abnormally high levels of traffic."
+        "rationale": "Proxy 1 enforces a request counter on /login above 100 req/min per IP and rejects excess requests, applying rate limiting to detect and block abnormally high traffic."
       },
       {
         "id": "B",
         "text": "Proxy 2",
-        "rationale": "Proxy 2 drops requests that carry SQL injection patterns, and plain login attempts in a flood do not match those signatures."
+        "rationale": "Proxy 2 inspects request bodies for SQL injection signatures rather than counting or blocking excessive login request rates."
       },
       {
         "id": "C",
         "text": "Proxy 3",
-        "rationale": "Proxy 3 refuses only weak cipher handshakes, so flood clients that use TLS 1.3 pass through at full volume."
+        "rationale": "Proxy 3 only refuses handshakes below TLS 1.3 and does not detect or block high login request rates."
       },
       {
         "id": "D",
         "text": "Proxy 4",
-        "rationale": "Proxy 4 counts the excess requests and writes them to a log, but it lets every request reach the backend."
+        "rationale": "Proxy 4 counts requests above 120 req/min per IP on /login, but it only writes a log entry instead of blocking excess requests."
       }
     ],
     "key": [
@@ -6173,6 +6054,10 @@
     "logit": null,
     "key_terms": [
       "Rate-limiting requests"
+    ],
+    "stem_clues": [
+      "is configured to detect",
+      "and block an abnormally"
     ]
   },
   {
@@ -6326,15 +6211,15 @@
     "term_id": "T4.1-034",
     "point": "T4.1-034.pur",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
-    "stem": "An assurance lead reviews four pre-release security checks that engineering squads run. From the assurance dashboard, which squad performs static code analysis?",
+    "stem": "Release policy requires a static code analysis gate on every pull request to catch code weaknesses before merge. Based on the assurance dashboard, which squad satisfies both rules?",
     "enemies": [
       "L04041"
     ],
     "exhibit": {
       "kind": "dashboard",
-      "alt": "Pre-release assurance dashboard: Team 1 fuzzes HTTP inputs of the staging web app nightly and looks for crashes and injection; Team 2 runs a weekly TCP port scan of the staging VIP and looks for open sockets; Team 3 reviews each pull request diff by syntax tree and data flow and looks for injection and unsafe calls; Team 4 watches the runtime behavior of the built binary in a sandbox each release and looks for unsafe calls and crashes.",
+      "alt": "Pre-release assurance dashboard: Team 1 fuzzes HTTP inputs on the staging web app on each pull request; Team 2 runs syntax tree and data flow analysis for injection and unsafe calls on the source repository monthly post-release; Team 3 runs syntax tree and data flow analysis for injection and unsafe calls on each pull request diff; Team 4 checks style and license linting on each pull request diff.",
       "scene": {
         "title": "Pre-Release Application Assurance Telemetry",
         "panels": [
@@ -6355,7 +6240,7 @@
               },
               {
                 "label": "Run Cadence",
-                "value": "Nightly"
+                "value": "Each pull request"
               }
             ]
           },
@@ -6364,19 +6249,19 @@
             "metrics": [
               {
                 "label": "Target Artifact",
-                "value": "Staging VIP IP"
+                "value": "Source repository"
               },
               {
                 "label": "Analysis Method",
-                "value": "TCP port scan"
+                "value": "Syntax tree & data flow"
               },
               {
                 "label": "Weakness Scope",
-                "value": "Open sockets"
+                "value": "Injection, unsafe calls"
               },
               {
                 "label": "Run Cadence",
-                "value": "Weekly"
+                "value": "Monthly post-release"
               }
             ]
           },
@@ -6406,19 +6291,19 @@
             "metrics": [
               {
                 "label": "Target Artifact",
-                "value": "Built binary in sandbox"
+                "value": "Pull request diff"
               },
               {
                 "label": "Analysis Method",
-                "value": "Runtime behavior watch"
+                "value": "Syntax tree & style rules"
               },
               {
                 "label": "Weakness Scope",
-                "value": "Unsafe calls, crashes"
+                "value": "Style & license linter"
               },
               {
                 "label": "Run Cadence",
-                "value": "Per release"
+                "value": "Each pull request"
               }
             ]
           }
@@ -6430,22 +6315,22 @@
       {
         "id": "A",
         "text": "Team 1",
-        "rationale": "Team 1 sends malformed inputs to a running app, which is dynamic testing and does not review the code itself."
+        "rationale": "Team 1 runs dynamic HTTP fuzzing against a staging app rather than analyzing source code statically."
       },
       {
         "id": "B",
         "text": "Team 2",
-        "rationale": "Team 2 checks exposed network sockets on a deployed staging VIP without any review of the code."
+        "rationale": "Team 2 performs static code weakness analysis only monthly post-release rather than gating every pull request before merge."
       },
       {
         "id": "C",
         "text": "Team 3",
-        "rationale": "NIST SP 800-53 SA-11(1) says static code analysis supports security reviews and includes checking for weaknesses in the code. Team 3 parses the changed code of each pull request by syntax tree and data flow before anything runs."
+        "rationale": "Team 3 runs static syntax tree and data flow checks for code weaknesses on every pull request, satisfying both the SA-11(1) review practice and the merge gate."
       },
       {
         "id": "D",
         "text": "Team 4",
-        "rationale": "Team 4 watches a built binary while it runs in a sandbox, which is dynamic analysis and does not check the code itself."
+        "rationale": "Team 4 runs on every pull request but checks only style and license rules rather than security weaknesses in the code."
       }
     ],
     "key": [
@@ -6455,6 +6340,9 @@
     "logit": null,
     "key_terms": [
       "Static code analysis"
+    ],
+    "stem_clues": [
+      "assurance dashboard"
     ]
   },
   {
@@ -6467,7 +6355,7 @@
     "format": "single",
     "level": 4,
     "setting": "neutral",
-    "stem": "An enterprise CISO audits four closure records after major security breaches. The CISO checks when each division looked back at its incident and what that work produced. Based on the closure dashboard, which division matched both the timing and the output that NIST SP 800-61 Revision 3 ID.IM-03 describes?",
+    "stem": "A CISO reviews four major-incident closure records on the dashboard. Which division held its review as recovery concluded and documented concrete security improvements?",
     "enemies": [
       "L04199",
       "T40050"
@@ -6595,6 +6483,10 @@
     "logit": null,
     "key_terms": [
       "Lessons learned"
+    ],
+    "stem_clues": [
+      "records on the dashboard",
+      "its review as recovery"
     ]
   },
   {
@@ -6878,9 +6770,9 @@
     "term_id": "T4.8-026-M05",
     "point": "T4.8-026-M05.dis",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "While triaging a busy reverse-proxy server, an engineer wants to show the newest part of a growing HTTP access log, not the whole log from the top. Which utility behavior meets this need?",
+    "stem": "Which command behavior reads from a chosen point near the trailing edge of an active HTTP access transcript?",
     "enemies": [
       "L04249"
     ],
@@ -6913,7 +6805,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "HTTP"
+      "HTTP",
+      "Active"
+    ],
+    "stem_clues": [
+      "Which command behavior reads",
+      "from a chosen point"
     ]
   },
   {
@@ -6975,9 +6872,9 @@
     "term_id": "T4.6-018",
     "point": "T4.6-018.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A cloud operations team oversees four hundred servers whose configurations drift after emergency patches. It needs repeatable remediation that reaches the running servers and also their security groups and volume snapshots. Which operational artifact fits this need?",
+    "stem": "A cloud team needs standardized post-patch remediation across 400 servers that also updates security groups and volume snapshots. Which operational artifact fits this need?",
     "enemies": [
       "L04158",
       "T40146"
@@ -7017,7 +6914,8 @@
       "Volume"
     ],
     "stem_clues": [
-      "drift after emergency"
+      "A cloud team needs",
+      "standardized post-patch remediation across"
     ]
   },
   {
@@ -7169,9 +7067,9 @@
     "term_id": "T4.8-006",
     "point": "T4.8-006.def",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
-    "stem": "An analyst suspects that an outsider guessed a staff password at the remote-access gateway overnight, and the staff member denies making any logon tries. The outsider may also have browsed internal pages, and the help desk reset the password at 08:00. The analyst has the authentication server's records for that night. Which question can these records answer?",
+    "stem": "After suspected overnight password guessing at a remote-access gateway, an analyst inspects the authentication server's records for that night. Which question can these records answer?",
     "enemies": [
       "L04298",
       "T40094"
@@ -7206,6 +7104,10 @@
     "logit": null,
     "key_terms": [
       "Authentication"
+    ],
+    "stem_clues": [
+      "After suspected overnight password",
+      "guessing at a remote-access"
     ]
   },
   {
@@ -7216,9 +7118,9 @@
     "term_id": "T4.5-026",
     "point": "T4.5-026.def",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A clinic rule limits payroll files to payroll staff. An auditor reads one week of the clinic's security notes, which also record a power cut on Tuesday. Which note shows a logical access control at work?",
+    "stem": "Which event demonstrates a logical access control enforcing an organization's data-access policy?",
     "enemies": [
       "L04133"
     ],
@@ -7232,7 +7134,7 @@
       {
         "id": "B",
         "text": "The file server refused a nurse's request to open a payroll file",
-        "rationale": "NIST SP 800-53 control AC-3 calls for systems to enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies. The file server did this when it refused a request from a nurse, who is not payroll staff under the clinic rule."
+        "rationale": "NIST SP 800-53 AC-3 calls for systems to enforce approved authorizations for logical access to information and resources, which the file server did by refusing an unauthorized request."
       },
       {
         "id": "C",
@@ -7242,7 +7144,7 @@
       {
         "id": "D",
         "text": "The quarterly review took a nurse off the payroll access list",
-        "rationale": "The quarterly review changed who is approved, but it did not itself act on a request to open a payroll file."
+        "rationale": "An access review updates approved permissions on paper or in a directory rather than enforcing a logical access request in real time."
       }
     ],
     "key": [
@@ -7252,8 +7154,11 @@
     "logit": null,
     "key_terms": [
       "Access control",
-      "Logical",
-      "Record"
+      "Logical"
+    ],
+    "stem_clues": [
+      "event demonstrates a logical",
+      "control enforcing an organization's"
     ]
   },
   {
@@ -7264,9 +7169,9 @@
     "term_id": "T4.8-004",
     "point": "T4.8-004.def",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
-    "stem": "A file server restarted by itself at 02:10, and its print queue service is still down. Earlier that night, an admin signed in to push a security policy change, and staff had files open on the share. Which records should the analyst read to trace the restart and the print queue service?",
+    "stem": "A file server restarted unexpectedly at 02:10, and its print queue service remains stopped. Which server log records should an analyst read to trace both events?",
     "enemies": [
       "L04208",
       "T40063"
@@ -7276,17 +7181,17 @@
       {
         "id": "A",
         "text": "Records of each account's logon attempts",
-        "rationale": "Logon attempt records show account sign-ins, such as the admin's, rather than the restart and the state of a service."
+        "rationale": "Logon attempt records show account sign-ins rather than an unexpected server restart and stopped service."
       },
       {
         "id": "B",
         "text": "Records of who opened each shared file",
-        "rationale": "File open records show staff use of the share rather than the restart and the state of a service."
+        "rationale": "File open records show share access rather than an unexpected server restart and stopped service."
       },
       {
         "id": "C",
         "text": "Records of changes to the security policy",
-        "rationale": "Policy change records show the admin's change rather than the restart and the state of a service."
+        "rationale": "Policy change records show administrative configuration updates rather than an unexpected server restart and stopped service."
       },
       {
         "id": "D",
@@ -7301,6 +7206,10 @@
     "logit": null,
     "key_terms": [
       "Server"
+    ],
+    "stem_clues": [
+      "A file server restarted",
+      "at 02:10, and its"
     ]
   },
   {
@@ -7311,9 +7220,9 @@
     "term_id": "T4.1-009",
     "point": "T4.1-009.ide",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
-    "stem": "At 03:00 one night, the identity system logs a sign-in by an admin account from a home address, by a service account soon after its password reset, by a clerk account after two failed tries, and by an account that has no owner and does no work. Which sign-in should raise a security alert at once?",
+    "stem": "During an overnight review, an analyst sees a sign-in to a dormant decoy account that performs no operational work. How should the SOC respond?",
     "enemies": [
       "L04257"
     ],
@@ -7321,23 +7230,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "The admin account's sign-in from home",
-        "rationale": "A sign-in from home at night is worth a look, but it comes from an account in active use, so it is not an alert by itself."
+        "text": "Wait for a second failed logon before escalating",
+        "rationale": "Any sign-in to a dormant honeytoken account already indicates malicious activity rather than requiring repeated failures."
       },
       {
         "id": "B",
-        "text": "The ownerless account's sign-in",
-        "rationale": "Microsoft says honeytoken accounts are usually dormant and that any sign-in from a honeytoken account triggers an alert. An account with no owner and no work use is that kind of dormant account, so its sign-in raises the alert."
+        "text": "Raise an immediate security alert",
+        "rationale": "Microsoft Defender for Identity states honeytoken accounts are usually dormant and any sign-in triggers an alert."
       },
       {
         "id": "C",
-        "text": "The service account's sign-in after reset",
-        "rationale": "A sign-in soon after a reset is common for an account in active use, so it does not call for an alert by itself."
+        "text": "Reset the account password and close the ticket",
+        "rationale": "Resetting the password without escalating misses the malicious sign-in on a dormant decoy account."
       },
       {
         "id": "D",
-        "text": "The clerk account's sign-in after typos",
-        "rationale": "A few failed tries before a success are common for an account in active use, so they do not call for an alert by themselves."
+        "text": "Log the event for inclusion in the monthly baseline",
+        "rationale": "Deferring a honeytoken sign-in to monthly baseline reporting misses the immediate signal of unauthorized activity."
       }
     ],
     "key": [
@@ -7346,7 +7255,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Honeytoken"
+      "SOC",
+      "Operational"
+    ],
+    "stem_clues": [
+      "During an overnight review",
+      "dormant decoy account"
     ]
   },
   {
@@ -7357,9 +7271,9 @@
     "term_id": "T4.8-001",
     "point": "T4.8-001.ide",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
-    "stem": "A warehouse clerk asked the help desk about a forgotten password at 15:00, and a nightly role sync runs at 23:00. That night, the inventory app's account entries show 600 failed logons to the clerk's ID from one outside address, then a success, then a change from that same address that added the clerk's ID to the Admins role. Which finding do these entries support?",
+    "stem": "An inventory app's account log shows 600 failed sign-ins to a clerk's ID from one external address, then a success, then addition to the Admins role. Which finding do these entries support?",
     "enemies": [
       "L04316"
     ],
@@ -7373,17 +7287,17 @@
       {
         "id": "B",
         "text": "A forgotten password followed by a help desk password reset",
-        "rationale": "A forgotten password does not explain 600 failed logons from one outside address."
+        "rationale": "A routine forgotten password does not produce 600 failed sign-ins from an external address or an Admins role addition."
       },
       {
         "id": "C",
         "text": "A nightly role sync followed by a role change",
-        "rationale": "A role sync is a scheduled internal job, but the role change came from the same outside address right after the failed logons."
+        "rationale": "A scheduled internal role sync does not follow 600 failed sign-ins from an external address."
       },
       {
         "id": "D",
         "text": "Brute-force guessing followed by privilege escalation",
-        "rationale": "NIST SP 800-92 says the account information in application records helps identify security events such as brute force password guessing and escalation of privileges. The 600 failed logons from one address, then a success, then a role change from that same address show both."
+        "rationale": "NIST SP 800-92 says the account information in application records helps identify security events such as brute force password guessing and escalation of privileges. The 600 failed logons from one address, then a success, then a role change show both."
       }
     ],
     "key": [
@@ -7393,6 +7307,10 @@
     "logit": null,
     "key_terms": [
       "Inventory"
+    ],
+    "stem_clues": [
+      "An inventory app's account",
+      "log shows 600 failed"
     ]
   },
   {
@@ -7403,9 +7321,9 @@
     "term_id": "T4.2-001",
     "point": "T4.2-001.def",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "An insurance office with 40 staff and two branch sites starts one tracking program. Its first month of records shows a laptop bought, repaired and then wiped for a new hire; a design app license taken back from a clerk who left; a cloud mail box shut down when a branch closed; and a box of old claim files shredded on its due date. Which description fits the program?",
+    "stem": "Under NIST CSF 2.0 ID.AM-08, which description accurately defines organizational asset management?",
     "enemies": [
       "L04049"
     ],
@@ -7414,29 +7332,36 @@
       {
         "id": "A",
         "text": "Managing hardware, software and cloud services through their life cycles",
-        "rationale": "The laptop, app license and mail box records fit these assets, but the records also track claim files shredded on their due date."
+        "rationale": "ID.AM-08 explicitly includes systems and data alongside hardware, software, and services across their life cycles."
       },
       {
         "id": "B",
         "text": "Managing hardware, software, services and data during daily use",
-        "rationale": "The laptop, app license, mail box and claim files fit these asset kinds, but the records also follow them through purchase, shutdown and shredding."
+        "rationale": "ID.AM-08 covers full life-cycle management from acquisition through disposal rather than daily use alone."
       },
       {
         "id": "C",
         "text": "Managing software, services and data through their life cycles",
-        "rationale": "The app license, mail box and claim files records fit these assets, but the records also track a laptop bought, repaired and wiped."
+        "rationale": "ID.AM-08 covers hardware and systems as well as software, services, and data throughout their life cycles."
       },
       {
         "id": "D",
         "text": "Managing hardware, software, services and data through their life cycles",
-        "rationale": "NIST CSF 2.0 states under ID.AM-08 that systems, hardware, software, services, and data are managed throughout their life cycles. The records follow a laptop, an app license, a mail box and claim files from purchase or first use to disposal."
+        "rationale": "NIST CSF 2.0 ID.AM-08 specifies that systems, hardware, software, services, and data are managed throughout their life cycles."
       }
     ],
     "key": [
       "D"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "NIST CSF"
+    ],
+    "stem_clues": [
+      "Under NIST CSF 2.0",
+      "ID.AM-08, which description accurately"
+    ]
   },
   {
     "id": "T40154",
@@ -7516,8 +7441,7 @@
     "logit": null,
     "key_terms": [
       "SIEM",
-      "SOAR",
-      "HTTPS"
+      "SOAR"
     ]
   },
   {

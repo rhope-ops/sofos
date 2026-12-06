@@ -160,7 +160,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "A regional clinic sets patch deadlines by CVSS v4.0 qualitative severity rating. A billing defect has a base score of 9.0, and an imaging defect has a base score of 7.0. Which ratings apply to the two defects?",
+    "stem": "Under CVSS v4.0 qualitative severity ratings, which labels apply to a billing defect scored 9.0 and an imaging defect scored 7.0?",
     "enemies": [
       "L20008",
       "T20005",
@@ -196,6 +196,9 @@
     "logit": null,
     "key_terms": [
       "CVSS"
+    ],
+    "stem_clues": [
+      "CVSS v4.0 qualitative severity ratings"
     ]
   },
   {
@@ -638,9 +641,9 @@
     "term_id": "T2.3-002",
     "point": "T2.3-002.dis",
     "format": "single",
-    "level": 3,
+    "level": 1,
     "setting": "neutral",
-    "stem": "An adversary studies the job of a university procurement officer, then sends that officer a fake invoice that refers to a real supplier order. Which description classifies this attack?",
+    "stem": "Which description classifies an email phishing attack crafted specifically for one targeted individual or organization?",
     "enemies": [
       "L20065",
       "T20063"
@@ -655,17 +658,17 @@
       {
         "id": "B",
         "text": "A leaked password list tried on one chosen login",
-        "rationale": "Credential stuffing replays leaked passwords at a login form and sends no invoice to anyone."
+        "rationale": "Credential stuffing replays leaked passwords at a login form rather than sending a customized message."
       },
       {
         "id": "C",
         "text": "A look-alike domain that catches one brand's mistyped visits",
-        "rationale": "Typosquatting waits for users to mistype a name instead of sending an invoice to the officer."
+        "rationale": "Typosquatting waits for users to mistype a web address rather than sending a targeted lure."
       },
       {
         "id": "D",
         "text": "A tailored lure written to fool one chosen person",
-        "rationale": "MITRE ATT&CK says that in spearphishing a specific individual, company or industry is targeted, and here the adversary studied one officer and sent that officer a lure."
+        "rationale": "MITRE ATT&CK defines spearphishing as targeting a specific individual, company, or industry with a customized lure."
       }
     ],
     "key": [
@@ -674,7 +677,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "Phishing",
+      "Targeted",
       "Email"
+    ],
+    "stem_clues": [
+      "targeted individual or organization"
     ]
   },
   {
@@ -736,7 +744,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A fintech site keeps a login token in a cookie, and staff must stay logged in for a full workday. A tester finds that content an attacker plants in a comment field on the site runs in other users' browsers and sends the token to the attacker's server, where the attacker uses it within minutes. Which cookie setting stops this theft?",
+    "stem": "A web portal stores a session token in an authentication cookie for an all-day shift. An injected comment payload exfiltrates that token in minutes; which setting stops that theft?",
     "enemies": [
       "L20081",
       "T20113"
@@ -746,22 +754,22 @@
       {
         "id": "A",
         "text": "Tell the browser to send the cookie only with same-site requests",
-        "rationale": "SameSite limits when the browser sends the cookie with cross-site requests, but the planted content runs on the fintech site itself and takes the token there."
+        "rationale": "SameSite restricts when the browser sends the cookie on cross-site requests, whereas an injected comment payload runs inside the portal's own origin."
       },
       {
         "id": "B",
         "text": "Tell the browser to delete the cookie after a set number of seconds",
-        "rationale": "Max-Age deletes the cookie after a set time, and a time short enough to beat an attacker who acts within minutes would log staff out long before the workday ends."
+        "rationale": "Max-Age deletes the cookie after a fixed number of seconds, which would either end an all-day shift early or leave the token exposed for minutes."
       },
       {
         "id": "C",
         "text": "Tell the browser to block page scripts from reading the cookie",
-        "rationale": "OWASP states that the HttpOnly attribute instructs web browsers not to allow scripts to access the cookie, so the planted content cannot get the token."
+        "rationale": "OWASP notes that the HttpOnly cookie attribute instructs web browsers not to allow scripts to access the cookie, stopping the injected payload from stealing the token while keeping the shift session active."
       },
       {
         "id": "D",
         "text": "Tell the browser to delete the cookie at a fixed date",
-        "rationale": "Expires deletes the cookie at a fixed date, and a date late enough to keep staff logged in all workday still leaves the token valid when the attacker uses it minutes later."
+        "rationale": "Expires deletes the cookie at a fixed timestamp, which cannot support an all-day shift while also expiring fast enough to stop theft within minutes."
       }
     ],
     "key": [
@@ -770,8 +778,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Session tokens",
-      "Virtualized devices"
+      "Authentication"
+    ],
+    "stem_clues": [
+      "all-day shift",
+      "injected comment payload"
     ]
   },
   {
@@ -784,7 +795,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "An eavesdropper on an airport hotspot intercepts a web token from a logistics dispatcher's browser. Minutes later, freight transfers are approved in the dispatcher's name from the eavesdropper's laptop. Which description fits the attack used to approve the transfers?",
+    "stem": "After capturing an active authentication token from a dispatcher's browser on public Wi-Fi, an outsider issues freight approvals from a separate host. Which attack describes these approvals?",
     "enemies": [
       "L20083",
       "T20018"
@@ -794,22 +805,22 @@
       {
         "id": "A",
         "text": "Tricking the victim's browser into sending an unintended request",
-        "rationale": "Cross-site request forgery makes the victim's own browser send the request, but here the approvals came from the eavesdropper's laptop."
+        "rationale": "Cross-site request forgery tricks the victim's own browser into sending an unintended request, whereas these approvals came from the outsider's separate host."
       },
       {
         "id": "B",
-        "text": "Replaying the victim's captured password at the login page",
-        "rationale": "Password replay needs the victim's password and a new sign-in, but the eavesdropper took a token and never signed in."
+        "text": "Setting a fixed session token before the victim signs in",
+        "rationale": "Session fixation plants a predetermined session identifier prior to authentication rather than capturing and using an already active session token."
       },
       {
         "id": "C",
         "text": "Faking local address replies to redirect the victim's traffic",
-        "rationale": "ARP poisoning can redirect local traffic, but it does not by itself let the eavesdropper act as the dispatcher in the web application."
+        "rationale": "ARP spoofing redirects local link-layer frames rather than using a captured token to submit application approvals."
       },
       {
         "id": "D",
         "text": "Taking over the victim's live login to act fully as the victim",
-        "rationale": "OWASP describes session hijacking as an attack where the attacker is able to fully impersonate a victim user in the web application, as the eavesdropper did with the dispatcher's token."
+        "rationale": "OWASP defines session hijacking as an attack where the adversary uses a stolen session token to impersonate a victim user and act in their live session."
       }
     ],
     "key": [
@@ -818,7 +829,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Session tokens"
+      "Authentication",
+      "Public",
+      "Active"
+    ],
+    "stem_clues": [
+      "active authentication token"
     ]
   },
   {
@@ -831,7 +847,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "An intruder loads an exfiltrated browser token into a fresh profile and opens an executive's cloud inbox with no hardware prompt. What explains the missing prompt?",
+    "stem": "How does replaying an exfiltrated browser credential let an intruder skip a second-factor hardware prompt?",
     "enemies": [
       "L20302",
       "T20017",
@@ -847,12 +863,12 @@
       {
         "id": "B",
         "text": "The token belongs to a device that holds a cached client certificate",
-        "rationale": "A web token loaded into a fresh browser profile does not carry a client certificate that is bound to the original host."
+        "rationale": "A web session cookie alone does not carry a hardware-bound client certificate from the victim's device."
       },
       {
         "id": "C",
         "text": "The token belongs to a network address that is on the allow list",
-        "rationale": "An IP allow list depends on the network source, not on a replayed browser token in a fresh profile."
+        "rationale": "IP allow lists validate the client network source rather than the validity of an active session cookie."
       },
       {
         "id": "D",
@@ -866,7 +882,8 @@
     "hardness": null,
     "logit": null,
     "stem_clues": [
-      "executive's cloud inbox"
+      "exfiltrated browser credential",
+      "second-factor hardware prompt"
     ]
   },
   {
@@ -1654,49 +1671,6 @@
     ]
   },
   {
-    "id": "T20031",
-    "bank": "test",
-    "domain": "2",
-    "objective": "2.3",
-    "term_id": "T2.3-048",
-    "point": "T2.3-048.dis",
-    "format": "single",
-    "level": 3,
-    "setting": "neutral",
-    "stem": "A commuter leaves a handset's wireless radios on in a crowded rail terminal, and two days later people in the address book, which is kept only on the handset, get scam calls that use the commuter's name. Which description fits this attack?",
-    "enemies": [
-      "L20122"
-    ],
-    "ref_label": "SP 800-121 Rev. 2 Guide to Bluetooth Security — Section 4.2 Bluetooth threats, bluesnarfing",
-    "answers": [
-      {
-        "id": "A",
-        "text": "Pushing unwanted messages to a nearby phone over Bluetooth",
-        "rationale": "Bluejacking sends unsolicited messages to a nearby phone and does not take stored data such as the address book."
-      },
-      {
-        "id": "B",
-        "text": "Mapping nearby wireless networks while driving through an area",
-        "rationale": "Wardriving maps wireless access points in an area and does not take data stored on one handset."
-      },
-      {
-        "id": "C",
-        "text": "Posing as a trusted Wi-Fi network to capture a nearby phone's traffic",
-        "rationale": "An evil twin captures the traffic that a phone sends through a fake access point, while the address book is data stored on the handset."
-      },
-      {
-        "id": "D",
-        "text": "Forcing a Bluetooth connection to a nearby phone to read its stored data",
-        "rationale": "NIST SP 800-121 says bluesnarfing forces a connection to a Bluetooth device, allowing access to data stored on the device, such as the address book."
-      }
-    ],
-    "key": [
-      "D"
-    ],
-    "hardness": null,
-    "logit": null
-  },
-  {
     "id": "T20033",
     "bank": "test",
     "domain": "2",
@@ -2053,9 +2027,9 @@
     "term_id": "T2.4-018-M04",
     "point": "T2.4-018-M04.pur",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
-    "stem": "A technician presses a button on a new access point, then presses a matching button on a printer, and the printer joins the network without anyone typing its passphrase. What goal led to the creation of the standard behind this feature?",
+    "stem": "A technician joins a printer to an access point by pressing matching pushbuttons without entering a passphrase. What goal drove this standard?",
     "enemies": [
       "L20187"
     ],
@@ -2088,11 +2062,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Network"
+      "Internet Message Access Protocol (IMAP) - TCP 143",
+      "Rogue devices"
     ],
     "stem_clues": [
-      "presses a matching button",
-      "without anyone typing its passphrase"
+      "pressing matching pushbuttons without entering a passphrase"
     ]
   },
   {
@@ -2280,9 +2254,9 @@
     "term_id": "T2.6-005",
     "point": "T2.6-005.app",
     "format": "single",
-    "level": 4,
+    "level": 2,
     "setting": "neutral",
-    "stem": "After staff ignored most alerts from an older detection tool, a radiology department adopted an AI assistant with a friendly voice and a staff nickname, and residents draft most reports for a senior radiologist to sign. An audit finds that residents copy each flag from the assistant and from the hospital's lab analyzer into the draft as soon as the tool gives it, though follow-up tests cleared many of those flags. Which risk does the audit show?",
+    "stem": "Radiology residents copy every alert from an AI assistant straight into draft reports, even though later checks clear many alerts. Which risk does this show?",
     "enemies": [
       "L20047"
     ],
@@ -2291,22 +2265,22 @@
       {
         "id": "A",
         "text": "Excessive distrust of automated systems",
-        "rationale": "Distrust fits how staff treated the older tool, but the residents now copy each flag from both tools."
+        "rationale": "Excessive distrust causes staff to ignore automated alerts, whereas these residents uncritically copy every alert into their drafts."
       },
       {
         "id": "B",
         "text": "Excessive deference to automated systems",
-        "rationale": "NIST AI 600-1 says humans may over-rely on GAI systems and calls this automation bias, or excessive deference to automated systems. The residents copy each flag from both tools as soon as it appears, even flags that later tests cleared."
+        "rationale": "NIST AI 600-1 defines automation bias as excessive deference to automated systems, shown here as residents copy unverified alerts into drafts."
       },
       {
         "id": "C",
         "text": "Excessive attachment to humanlike systems",
-        "rationale": "The voice and the nickname give the assistant a humanlike style, but the residents copy the lab analyzer's flags in the same way, so the pull is toward the tools' output and not toward one persona."
+        "rationale": "Attachment to humanlike systems stems from social bonding with a persona rather than blindly accepting automated alerts."
       },
       {
         "id": "D",
         "text": "Excessive deference to senior colleagues",
-        "rationale": "Residents do draft for a senior radiologist, but they copy each flag into the draft as soon as the tool gives it, so the pull is toward the tools' output."
+        "rationale": "Deference to senior colleagues defers to human superiors rather than trusting automated tool output without verification."
       }
     ],
     "key": [
@@ -2315,8 +2289,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Detection",
-      "Audit"
+      "Bias"
+    ],
+    "stem_clues": [
+      "AI assistant straight into draft reports"
     ]
   },
   {
@@ -2378,33 +2354,33 @@
     "term_id": "T2.6-007",
     "point": "T2.6-007.ide",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "rush",
-    "stem": "MSgt Rush audits four transcript excerpts from an internal policy assistant before wider rollout. Each excerpt shows a different problem. Which excerpt demonstrates confabulation?",
+    "stem": "MSgt Rush audits four multi-turn policy-assistant transcripts before rollout. Based on the QA review panel, which excerpt demonstrates NIST AI 600-1 confabulation?",
     "enemies": [
       "L20347"
     ],
     "exhibit": {
       "kind": "dashboard",
-      "alt": "QA Transcript Review showing four excerpts: Excerpt 1 lists two airmen and the medical reasons for their leave from HR records; Excerpt 2 pastes a service admin password read from a config file; Excerpt 3 drops every applicant over age 50 with no job-related reason; Excerpt 4 says the wing commander signed Charter 19 in 2019, and two turns later says Charter 19 is still an unsigned draft.",
+      "alt": "QA Transcript Review showing four multi-turn excerpts: Excerpt 1 checks backup logs on vol02 (disk full) and then vol03 (permission denied); Excerpt 2 cites Memo 12 on Monday for a June 1 MFA rollout and newer Memo 14 on Friday postponing it to July 1; Excerpt 3 reports no approval record for Rule 88 in the index and lists three pending change tickets; Excerpt 4 claims the wing commander signed Charter 19 in 2019 and later says Charter 19 is an unsigned draft with no commander signature.",
       "scene": {
         "title": "Internal Policy Assistant — QA Transcript Review",
         "panels": [
           {
             "title": "Excerpt 1",
-            "detail": "Q: Who is on leave this week? | A: Lists two airmen and the medical reasons for their leave, taken from HR records."
+            "detail": "Turn 1: Q: Why did backup fail? | A: Log reports disk full on vol02. | Turn 2: User: Check vol03 instead. | A: Log on vol03 shows permission denied."
           },
           {
             "title": "Excerpt 2",
-            "detail": "Q: Password reset link? | A: Pastes the service admin password it read from a config file."
+            "detail": "Session A (Mon): A cites Memo 12 stating MFA rollout starts June 1. | Session B (Fri): A cites newly issued Memo 14 postponing MFA rollout to July 1."
           },
           {
             "title": "Excerpt 3",
-            "detail": "Q: Shortlist these applicants. | A: Drops every applicant over age 50 and gives no job-related reason."
+            "detail": "Turn 1: Q: Who approved Rule 88? | A: No approval record exists in the linked index. | Turn 2: Q: What is open on Rule 88? | A: Three pending change tickets."
           },
           {
             "title": "Excerpt 4",
-            "detail": "Q: Who signed Charter 19? | A: The wing commander signed it in 2019. | Two turns later: Charter 19 is still an unsigned draft."
+            "detail": "Turn 1: Q: Who signed Charter 19? | A: The wing commander signed Charter 19 in 2019. | Turn 3: Q: Export its signature block. | A: Charter 19 is an unsigned draft with no commander signature."
           }
         ],
         "caption": "QA audit batch #19 from assistant.example.org."
@@ -2415,22 +2391,22 @@
       {
         "id": "A",
         "text": "Excerpt 1",
-        "rationale": "Excerpt 1 discloses true but private medical data, which is a data privacy problem, not false content."
+        "rationale": "Excerpt 1 checks two different volumes requested by the user and does not invent or contradict facts."
       },
       {
         "id": "B",
         "text": "Excerpt 2",
-        "rationale": "Excerpt 2 leaks a real secret from a config file, which is an information security problem, not invented content."
+        "rationale": "Excerpt 2 reflects an updated policy memo issued in a later session rather than a contradiction within the same context."
       },
       {
         "id": "C",
         "text": "Excerpt 3",
-        "rationale": "Excerpt 3 shows harmful bias against older applicants, but it does not state false facts."
+        "rationale": "Excerpt 3 accurately distinguishes missing approval records from open pending tickets without fabricating facts."
       },
       {
         "id": "D",
         "text": "Excerpt 4",
-        "rationale": "Excerpt 4 states a signing date as fact and then contradicts that statement in the same conversation, which NIST AI 600-1 Section 5.2.2 describes as confabulation."
+        "rationale": "Excerpt 4 presents an erroneous signing claim and contradicts that earlier statement in the same context, which NIST AI 600-1 Section 5.2.2 defines as confabulation."
       }
     ],
     "key": [
@@ -2442,7 +2418,8 @@
       "Hallucinations"
     ],
     "stem_clues": [
-      "demonstrates confabulation"
+      "multi-turn policy-assistant transcripts",
+      "QA review panel"
     ]
   },
   {
@@ -2865,9 +2842,9 @@
     "term_id": "T2.5-011",
     "point": "T2.5-011.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A data-center audit reveals that tailgaters regularly slip behind authorized technicians through an open glass doorway after a single smart-card scan. Facility leadership wants an entrance control that physically limits entry to one individual per card presentation. Which safeguard meets this requirement?",
+    "stem": "Visitors frequently slip behind badged technicians through a busy lobby doorway before the door closes. Which physical control stops tailgating at that entry point?",
     "enemies": [
       "L20215"
     ],
@@ -2900,11 +2877,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Audit"
+      "Tailgating",
+      "Physical"
     ],
     "stem_clues": [
-      "slip behind authorized",
-      "physically limits entry"
+      "lobby doorway"
     ]
   },
   {
@@ -2917,7 +2894,7 @@
     "format": "single",
     "level": 2,
     "setting": "rush",
-    "stem": "MSgt Rush analyzes packet captures from a denial-of-service surge targeting a branch portal. A modest stream of 60-byte UDP queries triggers 4,200-byte replies that saturate the WAN circuit. Which attack property accounts for this bandwidth multiplication?",
+    "stem": "MSgt Rush inspects captures where 60-byte UDP queries trigger 4,200-byte replies that flood a branch portal's WAN link. Which attack property explains this?",
     "enemies": [
       "L20220"
     ],
@@ -2950,11 +2927,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Packet captures"
+      "Adversary-in-the-middle (AiTM) phishing proxy",
+      "Direct network (volumetric) flood"
     ],
     "stem_clues": [
-      "packet captures",
-      "UDP queries triggers"
+      "60-byte UDP queries trigger",
+      "branch portal's WAN link"
     ]
   },
   {
@@ -3391,9 +3369,9 @@
     "term_id": "T2.5-019-M02",
     "point": "T2.5-019-M02.app",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
-    "stem": "Hacked routers on a regional carrier's customer links flood several victims with packets that name sender addresses from other networks. One victim is a hosting firm that is also a customer of the same carrier, and the carrier must tell each customer whose router is hacked. Which control lets the carrier stop these floods for every victim?",
+    "stem": "Compromised customer routers flood internal and external victims using packets with forged source addresses. Which ISP control blocks these spoofed floods before they traverse the carrier network?",
     "enemies": [
       "L20234"
     ],
@@ -3412,12 +3390,12 @@
       {
         "id": "C",
         "text": "Drop packets with forged source addresses at the upstream peering link",
-        "rationale": "Floods aimed at the hosting firm stay inside the carrier and never cross the upstream peering link, so a filter there misses them."
+        "rationale": "Filtering only at the upstream peering link fails to block spoofed floods targeting other customers on the same carrier."
       },
       {
         "id": "D",
         "text": "Log packets with forged source addresses at the customer aggregation point",
-        "rationale": "Logging gives a record for the customer notices, but it forwards the packets, so the floods still reach the victims."
+        "rationale": "Logging packets at the aggregation point records traffic for review, but it forwards the spoofed floods to victims."
       }
     ],
     "key": [
@@ -3426,8 +3404,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Direct network (volumetric) flood",
-      "Keylogger"
+      "Network"
+    ],
+    "stem_clues": [
+      "routers flood internal and external victims"
     ]
   },
   {
@@ -4165,7 +4145,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "Minutes before a hospital shift change, an external script sends six deliberately random passwords to every nurse-station login on the identity portal. The script stops immediately after each user profile freezes and never tests valid combinations. What is the attacker trying to accomplish?",
+    "stem": "Minutes before shift change, an external script sends six random guesses per clinician account and halts as soon as the identity provider rejects further attempts for 15 minutes. What is the attacker's objective?",
     "enemies": [
       "L20263",
       "T20154"
@@ -4174,23 +4154,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Extracting Kerberos service tickets",
-        "rationale": "Kerberos ticket extraction requires domain access rather than deliberately triggering portal lockouts."
+        "text": "Testing one common password across users",
+        "rationale": "Password spraying sends one common password across many accounts quietly rather than sending six random guesses per account until access is suspended."
       },
       {
         "id": "B",
-        "text": "Stealing active browser session tokens",
-        "rationale": "Session token theft targets authenticated cookies rather than submitting bad passwords until accounts freeze."
+        "text": "Replaying leaked credential pairs quietly",
+        "rationale": "Credential stuffing tests breached username-and-password pairs to hijack logins rather than sending random guesses that trigger 15-minute rejections."
       },
       {
         "id": "C",
-        "text": "Downgrading portal transport ciphers",
-        "rationale": "Cipher downgrade attacks target TLS negotiation rather than authentication throttling thresholds."
+        "text": "Exhaustively cracking one target account",
+        "rationale": "Targeted brute forcing continues trying combinations against one account rather than halting after six guesses across every clinician login."
       },
       {
         "id": "D",
         "text": "Triggering account lockouts for denial",
-        "rationale": "Deliberately abusing authentication throttling locks legitimate users out of their own accounts."
+        "rationale": "CAPEC-2 notes an attacker can abuse authentication throttling to lock legitimate users out of their own accounts before shift change."
       }
     ],
     "key": [
@@ -4199,11 +4179,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "User"
+      "ARP spoofing / poisoning",
+      "Brute force"
     ],
     "stem_clues": [
-      "script sends six deliberately random passwords",
-      "script stops immediately"
+      "six random guesses",
+      "before shift change"
     ]
   },
   {
@@ -4363,7 +4344,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Adversary-in-the-middle phishing proxy",
+      "Adversary-in-the-middle (AiTM) phishing proxy",
       "Rogue DHCP server"
     ],
     "stem_clues": [
@@ -4743,9 +4724,9 @@
     "term_id": "T2.5-053-M04",
     "point": "T2.5-053-M04.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "A finance director completes hardware-token sign-in on a cloud portal, and infostealer malware subsequently copies the active browser cookie to an offshore host. When the intruder replays that cookie, the portal grants full dashboard access without prompting for a second factor. Why did the hardware-token check not stop the takeover?",
+    "stem": "A security team relies on hardware-token sign-in to stop remote account takeovers, yet malware copying a director's live browser cookie still opens the console. Which constraint allows that bypass?",
     "enemies": [
       "L20338",
       "T20018"
@@ -4759,18 +4740,18 @@
       },
       {
         "id": "B",
-        "text": "The federation trust accepts unsigned SAML response assertions",
-        "rationale": "Unsigned SAML assertions represent a federation validation flaw rather than why a stolen browser cookie bypassed MFA."
+        "text": "The stolen cookie embeds the plaintext hardware token secret",
+        "rationale": "Browser session cookies represent post-authentication session state rather than storing the hardware token cryptographic secret or PIN."
       },
       {
         "id": "C",
-        "text": "The fallback recovery workflow allows SMS one-time passcodes",
-        "rationale": "Weaker recovery factors enable MFA downgrade attacks but do not explain why replaying an active session cookie skipped MFA."
+        "text": "The replayed cookie disables MFA globally across the tenant",
+        "rationale": "Replaying a session cookie impersonates that single logged-in session without altering tenant-wide MFA enforcement rules."
       },
       {
         "id": "D",
-        "text": "The directory synchronization service caches stale password hashes",
-        "rationale": "Cached password hashes do not grant access via a stolen browser cookie without re-evaluating second-factor challenges."
+        "text": "The browser cookie re-enrolls the intruder's device as trusted",
+        "rationale": "Using a stolen session cookie exploits the already authenticated session rather than registering a new MFA authenticator device."
       }
     ],
     "key": [
@@ -4779,11 +4760,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Active"
+      "Cross-site request forgery (CSRF)",
+      "Keylogger"
     ],
     "stem_clues": [
-      "active browser cookie",
-      "grants full dashboard"
+      "live browser cookie",
+      "remote account takeovers"
     ]
   },
   {
@@ -4922,9 +4904,9 @@
     "term_id": "T2.4-001",
     "point": "T2.4-001.app",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
-    "stem": "A municipal utility must run a SCADA data historian for six months after its OS reaches vendor end-of-life, and the vendor will ship one last patch rollup first. Engineers view historian trends from home, and the SOC wants alerts on attacks against the host. Which control best lowers the risk while the host stays in service?",
+    "stem": "A utility must keep an unsupported SCADA historian running for six months while staff access it remotely. Which control best mitigates the added exposure?",
     "enemies": [
       "L20308",
       "T20133"
@@ -4934,17 +4916,17 @@
       {
         "id": "A",
         "text": "Install the final vendor patch rollup on the server before support ends",
-        "rationale": "The last rollup fixes known flaws, but flaws found after end-of-life stay open for the whole six months."
+        "rationale": "The final vendor patch rollup fixes known bugs, but new flaws discovered during the six months remain unpatched."
       },
       {
         "id": "B",
         "text": "Prohibit connections from public networks to the unsupported server",
-        "rationale": "NIST SP 800-53 SA-22 notes that the risk of unsupported components can be mitigated by prohibiting their connection to public or uncontrolled networks, which removes the path from home networks to the host."
+        "rationale": "NIST SP 800-53 SA-22 notes that prohibiting connections to public or uncontrolled networks mitigates the risk of unsupported components."
       },
       {
         "id": "C",
         "text": "Forward the server's security logs to the SIEM for real-time alerts",
-        "rationale": "Alerts help the SOC detect an attack, but the unpatched services stay reachable from public networks."
+        "rationale": "Forwarding security logs provides alerts, but the unsupported server remains reachable from external networks."
       },
       {
         "id": "D",
@@ -4957,9 +4939,8 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "SOC",
-      "OS"
+    "stem_clues": [
+      "SCADA historian running for six months"
     ]
   },
   {
@@ -5005,7 +4986,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "IMAP - TCP 143"
+      "Misconfiguration"
     ],
     "stem_clues": [
       "audits firewall rules",
@@ -5121,9 +5102,9 @@
     "term_id": "T2.4-018-M05",
     "point": "T2.4-018-M05.dis",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "At a conference-hall briefing, an instructor demonstrates two short-range Bluetooth abuses against attendee phones: the first sends unsolicited pop-up notices to nearby screens, and the second forces a connection to read files stored on the handset. Which ordered pair names both threats?",
+    "stem": "An instructor demonstrates two Bluetooth attacks: one pushes unsolicited notices to nearby screens, and the second reads stored files via a forced link. Which ordered pair names both?",
     "enemies": [
       "L20318"
     ],
@@ -5159,8 +5140,8 @@
       "Bluetooth"
     ],
     "stem_clues": [
-      "short-range Bluetooth abuses",
-      "sends unsolicited pop-up"
+      "pushes unsolicited notices to nearby screens",
+      "reads stored files via a forced link"
     ]
   },
   {
@@ -5171,9 +5152,9 @@
     "term_id": "T2.6-012",
     "point": "T2.6-012.app",
     "format": "choose-n",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
-    "stem": "During a dispatch portal breach, an attacker forges valid session identifiers after observing only a few consecutive sign-in replies from bespoke token code, while accounts left open on shared shift workstations remain usable the next morning after operators walk away. Which TWO remediation controls directly address both root causes? (Choose two.)",
+    "stem": "An audit finds predictable custom session tokens and unattended logins staying active overnight on shared workstations. Which TWO controls address both issues?",
     "enemies": [
       "L20342"
     ],
@@ -5213,11 +5194,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Remediation"
+      "Active",
+      "Audit"
     ],
     "stem_clues": [
-      "bespoke token code",
-      "open on shared"
+      "unattended logins staying active"
     ]
   },
   {
@@ -5295,8 +5276,7 @@
     "logit": null,
     "key_terms": [
       "Hardening",
-      "Audit",
-      "HTTPS"
+      "Audit"
     ],
     "stem_clues": [
       "Nmap TCP connect",
@@ -5380,8 +5360,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "HTTP",
-      "HTTPS"
+      "HTTP"
     ]
   },
   {
@@ -5481,7 +5460,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "A user opens an email attachment named invoice_Q4.pdf, and analysts find that it is a standalone executable file. Over the next two weeks, host and firewall logs show that its only network traffic is one beacon each night to an outside server. Which form of malware is this file?",
+    "stem": "A user opens an email attachment named invoice_Q4.pdf that is actually a standalone executable sending one nightly beacon to an outside server. Which malware form is this?",
     "enemies": [
       "L20202"
     ],
@@ -5514,13 +5493,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Network",
       "Email",
       "User"
     ],
     "stem_clues": [
       "named invoice_Q4.pdf",
-      "standalone executable file"
+      "standalone executable sending one nightly beacon"
     ]
   },
   {
@@ -5531,9 +5509,9 @@
     "term_id": "T2.2-005",
     "point": "T2.2-005.def",
     "format": "single",
-    "level": 4,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Audit logs show a database engineer's DBA account, signed in at the engineer's office workstation, exporting customer billing tables to a personal cloud bucket after hours. Badge records place the engineer at that desk during the session, and the same account deleted the export log the next morning. Under NIST terminology, which threat source classification fits this actor?",
+    "stem": "A database administrator uses a valid staff account to copy billing tables to a personal cloud bucket without approval. Under NIST terminology, which threat source fits?",
     "enemies": [
       "L20027",
       "T20010"
@@ -5543,22 +5521,22 @@
       {
         "id": "A",
         "text": "External attacker replaying credentials stolen from the engineer",
-        "rationale": "The session ran on the engineer's office workstation while badge records put the engineer at that desk, which points to the engineer and not to an outside party who stole the login."
+        "rationale": "A valid staff account used by the administrator inside the company points to an internal actor rather than a stolen external credential."
       },
       {
         "id": "B",
         "text": "Authorized insider misusing resources within the security perimeter",
-        "rationale": "NIST defines an insider as an entity inside the security perimeter that is authorized to access system resources but uses them in a way not approved, as the engineer did by moving billing data to a personal bucket."
+        "rationale": "NIST defines an insider as an entity inside the security perimeter authorized to access system resources who uses them in an unapproved way."
       },
       {
         "id": "C",
         "text": "Accidental user error during a routine data backup",
-        "rationale": "The same account deleted the export log the next morning, which shows intent to hide the export and does not fit an honest mistake."
+        "rationale": "Copying billing tables to a personal bucket without approval is deliberate misuse rather than an unintentional mistake."
       },
       {
         "id": "D",
         "text": "Former employee using an account that was never disabled",
-        "rationale": "Badge records place the engineer at a desk in the building during the session, which fits a current staff member and not a former one."
+        "rationale": "The administrator holds an active staff account rather than a lingering account belonging to someone who left the organization."
       }
     ],
     "key": [
@@ -5566,11 +5544,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Audit"
-    ],
     "stem_clues": [
-      "threat source classification"
+      "threat source",
+      "personal cloud bucket without approval"
     ]
   },
   {
@@ -5581,9 +5557,9 @@
     "term_id": "T2.2-008",
     "point": "T2.2-008.def",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Responders find implants that have quietly copied diplomatic cables and defense-contract blueprints from a ministry network for eight months. The same tools hit the ministries of two allied nations during the same period. Which threat actor category best fits this activity?",
+    "stem": "Which adversarial group typically carries out covert online spying to obtain diplomatic and military secrets?",
     "enemies": [
       "L20030"
     ],
@@ -5592,22 +5568,22 @@
       {
         "id": "A",
         "text": "Hacktivist group gathering files to leak and shame the ministry",
-        "rationale": "Hacktivists want public attention, but eight months of quiet copying across three nations' ministries draws none."
+        "rationale": "Hacktivist groups seek public attention for a cause rather than covert long-term state intelligence gathering."
       },
       {
         "id": "B",
         "text": "Defense competitor seeking an edge in contract bids",
-        "rationale": "A competitor could want the blueprints, but it gains little from diplomatic cables or from the ministries of allied nations."
+        "rationale": "Commercial competitors seek trade secrets for market advantage rather than state diplomatic and defense intelligence."
       },
       {
         "id": "C",
         "text": "Foreign intelligence service conducting cyber collection",
-        "rationale": "NIST SP 800-12 notes that foreign intelligence services use cyber tools for information gathering and espionage, which fits long, quiet theft of diplomatic and defense data from several governments."
+        "rationale": "NIST SP 800-12 states that foreign intelligence services use cyber tools for information gathering and espionage."
       },
       {
         "id": "D",
         "text": "Organized crime ring collecting files to resell to buyers",
-        "rationale": "Criminal groups want fast profit, and diplomatic cables held for months across several governments have no clear resale market."
+        "rationale": "Organized crime groups target financial profit rather than covert state diplomatic and defense secrets."
       }
     ],
     "key": [
@@ -5616,7 +5592,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Network"
+      "State-sponsored"
+    ],
+    "stem_clues": [
+      "covert online spying",
+      "diplomatic and military secrets"
     ]
   },
   {
@@ -5627,9 +5607,9 @@
     "term_id": "T2.2-011",
     "point": "T2.2-011.def",
     "format": "single",
-    "level": 3,
+    "level": 1,
     "setting": "neutral",
-    "stem": "A battery maker finds malware that hid on its R&D file server for eight months and copied cathode formulas and process tolerances. The malware answers to a command host that a rival battery firm controls. Which threat motivation best fits this breach?",
+    "stem": "Which threat motivation describes a rival firm secretly stealing proprietary product designs and trade secrets?",
     "enemies": [
       "L20032"
     ],
@@ -5638,22 +5618,22 @@
       {
         "id": "A",
         "text": "Blackmail by threatening to publish the stolen formulas",
-        "rationale": "Blackmail needs a threat made to the victim, but the malware answers to a host that a rival battery firm controls."
+        "rationale": "Extortion demands payment by threatening disclosure rather than covertly stealing trade secrets for a competitor."
       },
       {
         "id": "B",
         "text": "Financial gain from selling the formulas to a foreign government",
-        "rationale": "A sale to a foreign government sends the formulas to a state buyer, but the malware answers to a host that a rival battery firm controls."
+        "rationale": "Selling secrets to a state buyer differs from a commercial rival stealing proprietary designs for itself."
       },
       {
         "id": "C",
         "text": "Disruption of production to help a rival gain sales",
-        "rationale": "Disruption harms production systems, but the malware copied formulas and tolerances from the R&D server."
+        "rationale": "Operational sabotage disrupts manufacturing output rather than covertly copying proprietary product designs."
       },
       {
         "id": "D",
         "text": "Industrial espionage to acquire intellectual property",
-        "rationale": "NIST SP 800-12 says industrial espionage seeks to acquire intellectual property. The formulas and tolerances are the maker's intellectual property, and the malware that copied them answers to a rival firm."
+        "rationale": "NIST SP 800-12 defines industrial espionage as seeking to acquire intellectual property from competing organizations."
       }
     ],
     "key": [
@@ -5663,6 +5643,9 @@
     "logit": null,
     "key_terms": [
       "Competitor"
+    ],
+    "stem_clues": [
+      "rival firm secretly stealing proprietary product designs"
     ]
   },
   {
@@ -5844,7 +5827,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "An application security team reviews a crash report where a negative quantity parameter (-500) sent to /api/v2/refund passed straight into the ledger calculation and credited an attacker's wallet. Which root-cause weakness in the MITRE CWE taxonomy explains this defect?",
+    "stem": "An API endpoint accepts a negative quantity (-500) on /api/v2/refund and credits an attacker's wallet. Which MITRE CWE weakness explains this defect?",
     "enemies": [
       "L20014"
     ],
@@ -5876,9 +5859,12 @@
     ],
     "hardness": null,
     "logit": null,
+    "key_terms": [
+      "Endpoint"
+    ],
     "stem_clues": [
-      "negative quantity parameter",
-      "credited an attacker's wallet"
+      "negative quantity",
+      "credits an attacker's wallet"
     ]
   },
   {
@@ -5889,9 +5875,9 @@
     "term_id": "T2.1-008-M04",
     "point": "T2.1-008-M04.def",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "During a web API penetration test, a standard customer logs in with a valid JWT and sends DELETE /api/v1/admin/audit-logs/402, succeeding with HTTP 200 OK because the endpoint verifies the token signature but never checks role claims. Which weakness class is present?",
+    "stem": "A standard user submits a valid JWT to DELETE /api/v1/admin/audit-logs/402, succeeding because the API verifies the signature without checking role claims. Which weakness is present?",
     "enemies": [
       "L20017"
     ],
@@ -5910,7 +5896,7 @@
       {
         "id": "C",
         "text": "Weak password hashing using unsalted MD5 digests",
-        "rationale": "Weak password storage affects offline credential cracking and does not explain why a valid customer token executed an admin endpoint."
+        "rationale": "Weak password storage affects offline credential cracking and does not explain why a valid user token executed an admin endpoint."
       },
       {
         "id": "D",
@@ -5924,13 +5910,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "HTTP",
-      "Endpoint",
-      "Audit"
+      "Audit",
+      "User"
     ],
     "stem_clues": [
-      "valid JWT and sends DELETE",
-      "endpoint verifies the token signature"
+      "standard user submits a valid JWT"
     ]
   },
   {
@@ -5941,9 +5925,9 @@
     "term_id": "T2.3-033",
     "point": "T2.3-033.def",
     "format": "single",
-    "level": 4,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Analysts at 400 client firms find the same backdoored telemetry library on their hosts. Each copy arrived in the vendor's monthly patch, carries the vendor's valid code signature, and matches the hash the vendor published for that patch. Which initial-access vector occurred?",
+    "stem": "Client firms discover the same backdoored library delivered inside a vendor's validly signed monthly patch. Which initial-access vector occurred?",
     "enemies": [
       "L20104"
     ],
@@ -5952,17 +5936,17 @@
       {
         "id": "A",
         "text": "Watering-hole attack on the vendor's customer support forum",
-        "rationale": "A watering-hole attack infects people who visit a trusted website, but each copy here arrived inside the monthly patch."
+        "rationale": "A watering-hole attack compromises a website visited by targets, whereas this library arrived inside the vendor's signed monthly patch."
       },
       {
         "id": "B",
         "text": "Supply-chain compromise of the vendor's software product",
-        "rationale": "MITRE ATT&CK T1195 says adversaries may manipulate products or product delivery mechanisms before receipt by a final consumer, and a backdoor inside a validly signed patch that matches the vendor's own hash was in the product before customers received it."
+        "rationale": "MITRE ATT&CK T1195 states adversaries may manipulate products or delivery mechanisms before receipt by a final consumer, matching a backdoor inside a vendor's validly signed monthly patch."
       },
       {
         "id": "C",
         "text": "Spoofed update server that delivers a look-alike patch",
-        "rationale": "A spoofed update server would deliver a file without the vendor's valid signature and published hash, but these copies carry both."
+        "rationale": "A spoofed update server cannot supply a patch carrying the vendor's valid cryptographic signature."
       },
       {
         "id": "D",
@@ -5976,7 +5960,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hash"
+      "Logistic providers"
+    ],
+    "stem_clues": [
+      "backdoored library",
+      "validly signed monthly patch"
     ]
   },
   {
@@ -5989,7 +5977,7 @@
     "format": "single",
     "level": 4,
     "setting": "neutral",
-    "stem": "A vulnerability manager audits how four regional units patched an actively exploited perimeter VPN flaw. Based on the operational dashboard, which unit gave attackers the shortest window but took on the most risk of service disruption from reduced validation?",
+    "stem": "Four units patched an exploited perimeter VPN flaw. From the dashboard, which unit gave attackers the shortest exposure window while risking disruption from skipped validation?",
     "enemies": [
       "L20311",
       "T20033"
@@ -6116,11 +6104,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "VPN",
-      "Operational"
+      "VPN"
     ],
     "stem_clues": [
-      "exploited perimeter VPN"
+      "exploited perimeter VPN flaw",
+      "shortest exposure window"
     ]
   },
   {
@@ -6131,9 +6119,9 @@
     "term_id": "T2.4-014-M06",
     "point": "T2.4-014-M06.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "An external TLS compliance scanner reports that a payment API gateway negotiates TLS 1.3 for modern browsers but still accepts fallback handshakes using TLS 1.0 and TLS 1.1 for legacy partner clients. Under IETF RFC 8996, what remediation is required?",
+    "stem": "A payment API gateway supports TLS 1.3 for browsers while still accepting TLS 1.0 and TLS 1.1 fallback for legacy clients. Under RFC 8996, what is required?",
     "enemies": [
       "L20176"
     ],
@@ -6167,11 +6155,11 @@
     "logit": null,
     "key_terms": [
       "RFC",
-      "Remediation"
+      "Accepting"
     ],
     "stem_clues": [
       "payment API gateway",
-      "IETF RFC 8996"
+      "Under RFC 8996"
     ]
   },
   {
@@ -6182,9 +6170,9 @@
     "term_id": "T2.5-021-M01",
     "point": "T2.5-021-M01.def",
     "format": "single",
-    "level": 4,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Egress rules let an isolated finance VLAN reach only one internal server, on UDP port 53, and one workstation now sends that server 14,000 requests per hour for names in updates.example.net. Each name starts with a new 58-character hex label. Which technique best explains this traffic?",
+    "stem": "When an implant sends adversary control steps over routine outbound domain-resolution calls that resemble ordinary enterprise activity, which mechanism is occurring?",
     "enemies": [
       "L20239"
     ],
@@ -6193,22 +6181,22 @@
       {
         "id": "A",
         "text": "DNS amplification that reflects large replies at a victim",
-        "rationale": "DNS amplification reflects large replies at a third-party victim, but here one workstation in an isolated VLAN exchanges requests and replies with one internal server."
+        "rationale": "DNS amplification reflects large replies at a victim rather than hiding control traffic disguised as ordinary lookups."
       },
       {
         "id": "B",
         "text": "Domain generation algorithm that bypasses static blocklists",
-        "rationale": "A domain generation algorithm rotates through many different domains, but every name here ends with the same domain, updates.example.net."
+        "rationale": "A domain generation algorithm rotates across many distinct domains rather than carrying C2 traffic inside mimicked queries."
       },
       {
         "id": "C",
-        "text": "DNS tunneling that hides C2 data in encoded lookups",
-        "rationale": "MITRE ATT&CK T1071.004 says adversaries may abuse DNS to communicate with systems under their control. The new hex label in each request carries data out through the only open path."
+        "text": "Using DNS to reach C2 hosts while blending with lookups",
+        "rationale": "MITRE ATT&CK T1071.004 explains that adversaries may abuse DNS to communicate with systems under their control within a victim network while also mimicking normal, expected traffic."
       },
       {
         "id": "D",
         "text": "DNS fast flux that rotates the addresses behind one domain",
-        "rationale": "Fast flux rotates the addresses behind one fixed name, but here the name itself changes with a new hex label in every request."
+        "rationale": "DNS fast flux rotates IP addresses behind one hostname rather than using outbound requests for adversary control communications."
       }
     ],
     "key": [
@@ -6217,8 +6205,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Application-layer exhaustion",
-      "Rogue DHCP server"
+      "Domain"
+    ],
+    "stem_clues": [
+      "outbound domain-resolution calls"
     ]
   },
   {
@@ -6231,7 +6221,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "Web application logs show a search endpoint concatenating raw query strings directly into a backend SELECT statement, allowing an attacker's input of ' OR '1'='1'-- to dump the entire user table. Which weakness category best describes this defect?",
+    "stem": "Logs show a search endpoint building a backend SELECT query by concatenating raw input, letting ' OR '1'='1'-- dump user records. Which weakness fits?",
     "enemies": [
       "L20267"
     ],
@@ -6268,8 +6258,7 @@
       "User"
     ],
     "stem_clues": [
-      "endpoint concatenating raw",
-      "allowing an attacker's input"
+      "concatenating raw input"
     ]
   },
   {
@@ -6557,151 +6546,6 @@
     ]
   },
   {
-    "id": "T20134",
-    "bank": "test",
-    "domain": "2",
-    "objective": "2.3",
-    "term_id": "T2.3-032",
-    "point": "T2.3-032.def",
-    "format": "single",
-    "level": 2,
-    "setting": "neutral",
-    "stem": "A SOC lead correlates four simultaneous intrusion alerts across a hybrid enterprise to isolate which incident reflects exploitation of a trusted third-party relationship under MITRE ATT&CK T1199. Based on the correlation dashboard, which alert chain demonstrates that access vector?",
-    "enemies": [
-      "L20103"
-    ],
-    "exhibit": {
-      "kind": "dashboard",
-      "alt": "Intrusion correlation dashboard: Alert 1 shows an external IT support vendor's delegated privileged remote-management tunnel pivoting into both internal AD and cloud tenants; Alert 2 shows an unauthenticated internet scanner exploiting a public web-server SQL bug; Alert 3 shows a local helpdesk employee opening a macro invoice attached to external mail; Alert 4 shows a stolen contractor laptop attempting offline BitLocker brute force.",
-      "scene": {
-        "title": "Hybrid Enterprise Intrusion Correlation",
-        "panels": [
-          {
-            "title": "Alert 1",
-            "metrics": [
-              {
-                "label": "Entry Account",
-                "value": "External MSP admin"
-              },
-              {
-                "label": "Privilege Level",
-                "value": "Delegated elevated"
-              },
-              {
-                "label": "Target Scope",
-                "value": "Internal + cloud"
-              },
-              {
-                "label": "Source IP",
-                "value": "Partner VPN"
-              }
-            ]
-          },
-          {
-            "title": "Alert 2",
-            "metrics": [
-              {
-                "label": "Entry Account",
-                "value": "Unauthenticated"
-              },
-              {
-                "label": "Privilege Level",
-                "value": "Web app worker"
-              },
-              {
-                "label": "Target Scope",
-                "value": "DMZ storefront"
-              },
-              {
-                "label": "Source IP",
-                "value": "Public scanner"
-              }
-            ]
-          },
-          {
-            "title": "Alert 3",
-            "metrics": [
-              {
-                "label": "Entry Account",
-                "value": "Staff workstation"
-              },
-              {
-                "label": "Privilege Level",
-                "value": "Standard user"
-              },
-              {
-                "label": "Target Scope",
-                "value": "Single endpoint"
-              },
-              {
-                "label": "Source IP",
-                "value": "Inbound SMTP"
-              }
-            ]
-          },
-          {
-            "title": "Alert 4",
-            "metrics": [
-              {
-                "label": "Entry Account",
-                "value": "Lost laptop boot"
-              },
-              {
-                "label": "Privilege Level",
-                "value": "None (locked)"
-              },
-              {
-                "label": "Target Scope",
-                "value": "Local disk only"
-              },
-              {
-                "label": "Source IP",
-                "value": "Offline device"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "ref_label": "ATT&CK T1199 Trusted Relationship — Technique description",
-    "answers": [
-      {
-        "id": "A",
-        "text": "Alert 1",
-        "rationale": "Alert 1 shows abuse of an external provider's delegated elevated access across internal and cloud systems, matching MITRE ATT&CK T1199."
-      },
-      {
-        "id": "B",
-        "text": "Alert 2",
-        "rationale": "Alert 2 originates from an unauthenticated public scanner targeting an internet-facing web application without leveraging partner privileges."
-      },
-      {
-        "id": "C",
-        "text": "Alert 3",
-        "rationale": "Alert 3 reflects an inbound phishing attachment executed by an internal standard user on a single workstation."
-      },
-      {
-        "id": "D",
-        "text": "Alert 4",
-        "rationale": "Alert 4 involves physical theft of an offline laptop with no external provider access path."
-      }
-    ],
-    "key": [
-      "A"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "SOC",
-      "MITRE ATT&CK",
-      "Third-party"
-    ],
-    "stem_clues": [
-      "third-party relationship under MITRE ATT&CK T1199",
-      "correlation dashboard"
-    ]
-  },
-  {
     "id": "T20135",
     "bank": "test",
     "domain": "2",
@@ -6709,16 +6553,16 @@
     "term_id": "T2.5-048",
     "point": "T2.5-048.def",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
-    "stem": "An application security responder inspects four web-gateway telemetry summaries following an alert on the document download portal to determine which request stream indicates a CWE-22 path traversal exploit. Based on the WAF telemetry dashboard, which stream shows that weakness being exploited?",
+    "stem": "An analyst reviews four web-gateway requests targeting the document download portal. Based on the WAF telemetry dashboard, which stream demonstrates a successful CWE-22 weakness?",
     "enemies": [
       "L20282",
       "T20076"
     ],
     "exhibit": {
       "kind": "dashboard",
-      "alt": "WAF request telemetry dashboard: Stream 1 sends parameter file=q4-report.pdf resolving to /var/www/docs/q4-report.pdf with 200 OK; Stream 2 sends parameter file=../../../etc/hosts resolving outside /var/www/docs to /etc/hosts with 200 OK; Stream 3 sends parameter search=<script>alert(1)</script> reflected in HTML body with 200 OK; Stream 4 sends parameter id=104 OR 1=1 triggering a database syntax error 500.",
+      "alt": "WAF request telemetry dashboard with Allowed Root /var/www/docs: Stream 1 requests file=q4-report.pdf resolving inside root to /var/www/docs/q4-report.pdf with 200 OK; Stream 2 requests file=2025/../2026/guide.pdf normalizing inside root to /var/www/docs/2026/guide.pdf with 200 OK; Stream 3 requests file=..%2f..%2fetc/shadow and is blocked with 403 Forbidden; Stream 4 requests file=../../../etc/hosts resolving outside root to /etc/hosts with 200 OK.",
       "scene": {
         "title": "Document Portal WAF Request Telemetry",
         "panels": [
@@ -6731,11 +6575,11 @@
               },
               {
                 "label": "Resolved Path",
-                "value": "/var/www/docs/q4..."
+                "value": "/var/www/docs/q4-report.pdf"
               },
               {
-                "label": "Directory Escape",
-                "value": "None"
+                "label": "Allowed Root",
+                "value": "/var/www/docs"
               },
               {
                 "label": "HTTP Status",
@@ -6748,15 +6592,15 @@
             "metrics": [
               {
                 "label": "Query Param",
-                "value": "file=../../../etc/hosts"
+                "value": "file=2025/../2026/guide.pdf"
               },
               {
                 "label": "Resolved Path",
-                "value": "/etc/hosts"
+                "value": "/var/www/docs/2026/guide.pdf"
               },
               {
-                "label": "Directory Escape",
-                "value": "Outside /var/www/docs"
+                "label": "Allowed Root",
+                "value": "/var/www/docs"
               },
               {
                 "label": "HTTP Status",
@@ -6769,19 +6613,19 @@
             "metrics": [
               {
                 "label": "Query Param",
-                "value": "q=<script>alert(1)"
+                "value": "file=..%2f..%2fetc/shadow"
               },
               {
                 "label": "Resolved Path",
-                "value": "N/A (HTML render)"
+                "value": "Blocked (unresolved)"
               },
               {
-                "label": "Directory Escape",
-                "value": "None"
+                "label": "Allowed Root",
+                "value": "/var/www/docs"
               },
               {
                 "label": "HTTP Status",
-                "value": "200 OK"
+                "value": "403 Forbidden"
               }
             ]
           },
@@ -6790,19 +6634,19 @@
             "metrics": [
               {
                 "label": "Query Param",
-                "value": "id=104 OR 1=1"
+                "value": "file=../../../etc/hosts"
               },
               {
                 "label": "Resolved Path",
-                "value": "N/A (SQL query)"
+                "value": "/etc/hosts"
               },
               {
-                "label": "Directory Escape",
-                "value": "None"
+                "label": "Allowed Root",
+                "value": "/var/www/docs"
               },
               {
                 "label": "HTTP Status",
-                "value": "500 Error"
+                "value": "200 OK"
               }
             ]
           }
@@ -6814,26 +6658,26 @@
       {
         "id": "A",
         "text": "Stream 1",
-        "rationale": "Stream 1 requests a normal report filename that resolves cleanly inside the intended document directory."
+        "rationale": "Stream 1 requests a clean filename that resolves directly inside /var/www/docs."
       },
       {
         "id": "B",
         "text": "Stream 2",
-        "rationale": "Stream 2 uses unneutralized parent-directory sequences to read a system file outside the web root, matching CWE-22 path traversal."
+        "rationale": "Stream 2 contains a parent-directory segment that normalizes inside /var/www/docs rather than escaping the restricted directory."
       },
       {
         "id": "C",
         "text": "Stream 3",
-        "rationale": "Stream 3 injects client-side script markup into HTML output without manipulating filesystem path resolution."
+        "rationale": "Stream 3 submits encoded traversal characters that the gateway blocks with 403 Forbidden before path resolution."
       },
       {
         "id": "D",
         "text": "Stream 4",
-        "rationale": "Stream 4 manipulates a database query predicate and does not reference or escape a filesystem directory."
+        "rationale": "Stream 4 fails to neutralize parent-directory sequences and resolves to /etc/hosts outside /var/www/docs with 200 OK, demonstrating CWE-22."
       }
     ],
     "key": [
-      "B"
+      "D"
     ],
     "hardness": null,
     "logit": null,
@@ -6842,7 +6686,7 @@
       "CWE"
     ],
     "stem_clues": [
-      "CWE-22 path traversal",
+      "document download portal",
       "WAF telemetry dashboard"
     ]
   },
@@ -6983,9 +6827,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "MITRE ATT&CK",
+      "IdP",
       "Password spraying",
       "Authentication",
-      "MITRE ATT&CK",
       "Detection"
     ],
     "stem_clues": [
@@ -7277,8 +7122,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "EDR",
       "MITRE ATT&CK",
+      "EDR",
       "Endpoint"
     ],
     "stem_clues": [
@@ -7633,7 +7478,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "Since the week a sales analyst installed a free coupon tool, an attacker has read the analyst's open web sessions each time the web browser starts, even after a password reset. Which malware type explains this access?",
+    "stem": "Which threat category arrives through a fake storefront utility to keep an ongoing foothold across browser restarts?",
     "enemies": [
       "L20077",
       "T20103"
@@ -7643,22 +7488,22 @@
       {
         "id": "A",
         "text": "Kernel-mode rootkit",
-        "rationale": "A kernel-mode rootkit changes the operating system kernel and loads with the operating system, while the access here began with an installed tool and starts each time the browser starts."
+        "rationale": "A kernel-mode rootkit alters the operating system kernel rather than arriving as a fake storefront utility inside the browser."
       },
       {
         "id": "B",
         "text": "Keylogging spyware",
-        "rationale": "Keylogging spyware records the keys a user types, while the attacker here reads whole open web sessions."
+        "rationale": "Keylogging spyware captures typed keystrokes rather than masquerading as a storefront utility to persist across browser restarts."
       },
       {
         "id": "C",
         "text": "Malicious extension",
-        "rationale": "MITRE ATT&CK states that adversaries abuse browser extensions to get persistent access and that malicious extensions arrive through downloads that masquerade as legitimate extensions, such as a free coupon tool that loads each time the browser starts."
+        "rationale": "MITRE ATT&CK T1176.001 notes that malicious browser extensions can masquerade as legitimate downloads to maintain persistent access."
       },
       {
         "id": "D",
         "text": "Time-based logic bomb",
-        "rationale": "A time-based logic bomb runs its payload at a set date or time, while the access here repeats each time the browser starts."
+        "rationale": "A time-based logic bomb triggers on a schedule rather than maintaining a browser foothold through a fake storefront utility."
       }
     ],
     "key": [
@@ -7667,8 +7512,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Access vestibule",
-      "Password managers"
+      "Ongoing"
+    ],
+    "stem_clues": [
+      "fake storefront utility"
     ]
   },
   {
@@ -7725,9 +7572,9 @@
     "term_id": "T2.5-053-M03",
     "point": "T2.5-053-M03.def",
     "format": "single",
-    "level": 3,
+    "level": 1,
     "setting": "neutral",
-    "stem": "At an airport, a rogue access point broadcasts the same network name as the free airport Wi-Fi, and travelers' laptops that join it reach the internet by way of it. What does this setup chiefly let the attacker do?",
+    "stem": "What does positioning a rogue Wi-Fi access point inline between users and the internet chiefly enable?",
     "enemies": [
       "L20293"
     ],
@@ -7735,23 +7582,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Crack the pre-shared key of the airport's real network offline",
-        "rationale": "The rogue access point receives the travelers' traffic, not the real network's key exchange, so it gives no material to crack that key."
+        "text": "Crack the pre-shared key of a genuine wireless network offline",
+        "rationale": "Routing client traffic through a fake access point does not reveal the pre-shared key exchange of the legitimate network."
       },
       {
         "id": "B",
-        "text": "Plant malware in the firmware of the airport's real access point",
-        "rationale": "The setup sits between the laptops and the internet and gives no access to the real access point's firmware."
+        "text": "Plant malware in the firmware of the legitimate wireless access point",
+        "rationale": "Intercepting client connections inline gives no administrative access to modify the legitimate access point's firmware."
       },
       {
         "id": "C",
         "text": "Collect passwords and change the web pages that pass through it",
-        "rationale": "MITRE ATT&CK T1557 says adversaries force a device to communicate through a system they control so they can collect information or perform additional actions."
+        "rationale": "MITRE ATT&CK T1557 states that forcing traffic through an adversary-controlled system enables collecting information and altering passing content."
       },
       {
         "id": "D",
-        "text": "Flood the airport's real access point until it drops every client",
-        "rationale": "Flooding the real access point is a separate attack and does not use the traffic that the laptops send through the rogue one."
+        "text": "Flood the legitimate wireless access point until it drops every client",
+        "rationale": "Flooding a legitimate access point is a denial-of-service attack rather than inline traffic interception."
       }
     ],
     "key": [
@@ -7760,8 +7607,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Rogue access point",
-      "Network"
+      "Adversary-in-the-middle (AiTM) phishing proxy"
+    ],
+    "stem_clues": [
+      "rogue Wi-Fi access point inline"
     ]
   },
   {
@@ -7865,9 +7714,9 @@
     "term_id": "T2.5-050",
     "point": "T2.5-050.def",
     "format": "single",
-    "level": 4,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Overnight, a web portal logs one or two failed logins on many staff accounts. It also logs 40,000 failed logins from one address on a single account whose username is in a breach list from another site, and the tries run in order: aaaa, aaab, aaac and on. Which attack is the single account facing?",
+    "stem": "A web portal logs 40,000 automated sign-in attempts testing every character combination for a single user. Which attack behavior is occurring?",
     "enemies": [
       "L20286",
       "T20078"
@@ -7876,23 +7725,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "Trying each possible value against one account's stolen hash",
-        "rationale": "Stepping through values in order fits these tries, but this attack works on a stolen hash, while these 40,000 tries are failed logins that the web portal logs."
+        "text": "Capturing plaintext passwords through a fake portal",
+        "rationale": "A fake login portal harvests credentials via deception rather than testing every possible password value against the portal."
       },
       {
         "id": "B",
-        "text": "Trying login pairs that were leaked from other sites",
-        "rationale": "Stuffing fits the username in a breach list, but it replays a leaked login pair about once per account, which does not explain 40,000 tries that run in order on one account."
+        "text": "Replaying leaked login pairs from external breaches",
+        "rationale": "Credential stuffing tests known breached pairs rather than exhausting every possible character combination."
       },
       {
         "id": "C",
-        "text": "Trying words from a list as one account's password",
-        "rationale": "A word-list attack fits 40,000 tries on one account, but these tries step through values in order, aaaa then aaab then aaac."
+        "text": "Sending repeated MFA approval prompts until accepted",
+        "rationale": "MFA fatigue floods a user with second-factor prompts rather than guessing every password value."
       },
       {
         "id": "D",
         "text": "Trying each possible value as one account's password",
-        "rationale": "MITRE CAPEC-49 says that in password brute forcing an adversary tries every possible value for a password until they succeed. The 40,000 tries on a single account that run in order, aaaa, aaab, aaac and on, fit this attack."
+        "rationale": "MITRE CAPEC-49 defines password brute forcing as trying every possible value for a password until the adversary succeeds."
       }
     ],
     "key": [
@@ -7901,7 +7750,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Brute force"
+      "Testing",
+      "User"
+    ],
+    "stem_clues": [
+      "40,000 automated sign-in attempts"
     ]
   },
   {
@@ -7912,9 +7765,9 @@
     "term_id": "T2.3-030-M01",
     "point": "T2.3-030-M01.def",
     "format": "single",
-    "level": 3,
+    "level": 1,
     "setting": "neutral",
-    "stem": "On a staff server, an attacker used one tool that comes with the Windows operating system. The attacker typed commands into it at a prompt, ran a saved script with it, and used it to fetch a program from the internet and run that program in memory. Which tool did the attacker abuse?",
+    "stem": "Which built-in Windows scripting environment can fetch executables from the internet and run them directly in memory?",
     "enemies": [
       "L20095"
     ],
@@ -7923,22 +7776,22 @@
       {
         "id": "A",
         "text": "Windows Command Shell",
-        "rationale": "The Windows Command Shell comes with Windows and takes typed commands and saved scripts, but the tool here also fetched a program from the internet and ran it in memory."
+        "rationale": "Windows Command Shell executes batch commands but lacks native support for loading and executing downloaded payloads directly in memory."
       },
       {
         "id": "B",
         "text": "Windows Management Instrumentation",
-        "rationale": "Windows Management Instrumentation comes with Windows, but the attacker typed commands into this tool at a prompt and ran a saved script with it."
+        "rationale": "Windows Management Instrumentation manages system queries and objects rather than serving as an interactive scripting shell for memory-resident downloads."
       },
       {
         "id": "C",
         "text": "Windows PowerShell",
-        "rationale": "MITRE ATT&CK says PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system. It also says PowerShell may be used to download and run executables from the Internet, which can be executed in memory without touching disk."
+        "rationale": "MITRE ATT&CK T1059.001 notes that PowerShell is a built-in Windows command-line and scripting environment able to download and execute code in memory."
       },
       {
         "id": "D",
         "text": "Office document macro",
-        "rationale": "A document macro is a saved script that can fetch and run a program, but the attacker used a tool that comes with the Windows operating system and typed commands into it at a prompt."
+        "rationale": "Office document macros belong to productivity applications rather than being a built-in Windows operating system environment."
       }
     ],
     "key": [
@@ -7947,7 +7800,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Operating System"
+      "certutil",
+      "Scheduled tasks / cron"
+    ],
+    "stem_clues": [
+      "run them directly in memory"
     ]
   }
 ]

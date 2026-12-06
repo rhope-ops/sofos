@@ -12,7 +12,7 @@
 
 export const STEP = 1.0;
 export const DOMAIN_SHARE = { '1': 0.16, '2': 0.24, '3': 0.19, '4': 0.27, '5': 0.14 };
-export const MIX = [0.05, 0.25, 0.50, 0.20];
+export const MIX = [0.10, 0.40, 0.40, 0.10];
 export const MIN_ITEMS = 30;
 export const MAX_ITEMS = 90;
 export const CANDIDATES = 5;
