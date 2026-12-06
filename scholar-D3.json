@@ -1138,7 +1138,7 @@
         "caption": "Pair tunnel mode with IPsec for VPN gateways; choose full or split routing by inspection needs."
       }
     },
-    "cover_terms": ["GRE", "IPsec tunnel mode", "Jump server / bastion host", "L2TP", "Remote Desktop Protocol (RDP)", "RDP", "SSH tunneling (port forwarding)", "Telnet (insecure)", "TLS (SSL) VPN", "TLS/SSL VPN", "WireGuard"]
+    "cover_terms": ["Generic Routing Encapsulation (GRE)", "GRE", "IPsec tunnel mode", "Jump server / bastion host", "Layer 2 Tunneling Protocol (L2TP)", "L2TP", "Remote Desktop Protocol (RDP)", "RDP", "SSH tunneling (port forwarding)", "Telnet (insecure)", "Transport Layer Security / Secure Sockets Layer Virtual Private Network (TLS/SSL VPN)", "TLS/SSL VPN", "WireGuard"]
   },
   {
     "id": "SG-3.2-04",
@@ -1296,7 +1296,7 @@
       "Out-of-band management uses local non-network consoles or physically separate paths apart from operational traffic.",
       "End-to-end encryption keeps message content readable only by endpoints, while routing metadata remains visible."
     ],
-    "cover_terms": ["End-to-end encrypted messaging", "FTP (insecure)", "FTP", "FTPS", "Out-of-band management", "SCP", "Security Service Edge", "SSE", "SFTP", "TFTP (insecure)", "TFTP", "User management"]
+    "cover_terms": ["End-to-end encrypted messaging", "File Transfer Protocol (FTP, insecure)", "FTP", "File Transfer Protocol Secure (FTPS)", "FTPS", "Out-of-band management", "Secure Copy Protocol (SCP)", "SCP", "Security Service Edge", "SSE", "SSH File Transfer Protocol (SFTP)", "SFTP", "Trivial File Transfer Protocol (TFTP, insecure)", "TFTP", "User management"]
   },
   {
     "id": "SG-3.3-01",
@@ -1971,7 +1971,7 @@
       "Under GDPR, processors must notify the controller without undue delay after becoming aware of a personal data breach.",
       "COPPA requires verifiable parental consent for children under 13, while GDPR Article 8 sets a baseline age of 16."
     ],
-    "cover_terms": ["CCPA / CPRA", "CCPA/CPRA", "COPPA", "FERPA", "GDPR", "GDPR Article 8", "Gramm-Leach-Bliley Act (GLBA)", "GLBA", "HIPAA", "PCI DSS", "Sarbanes-Oxley Act (SOX)", "SOX"]
+    "cover_terms": ["California Consumer Privacy Act / California Privacy Rights Act (CCPA/CPRA)", "CCPA/CPRA", "Children's Online Privacy Protection Act (COPPA)", "COPPA", "Family Educational Rights and Privacy Act (FERPA)", "FERPA", "General Data Protection Regulation (GDPR)", "GDPR", "GDPR Article 8", "Gramm-Leach-Bliley Act (GLBA)", "GLBA", "Health Insurance Portability and Accountability Act (HIPAA)", "HIPAA", "Payment Card Industry Data Security Standard (PCI DSS)", "PCI DSS", "Sarbanes-Oxley Act (SOX)", "SOX"]
   },
   {
     "id": "SG-3.4-01",
@@ -2516,7 +2516,7 @@
         "caption": "Use RAID for disk fault tolerance and immutable tested backups for point-in-time recovery."
       }
     },
-    "cover_terms": ["Immutability", "RAID 0 (striping, no redundancy)", "RAID 0", "RAID 1 (mirroring)", "RAID 1", "RAID 10 (mirrored stripes)", "RAID 10", "RAID 5 (striping with parity)", "RAID 5", "RAID 6 (double parity)", "RAID 6", "Replication", "Restoration testing"]
+    "cover_terms": ["Immutability", "Redundant Array of Independent Disks 0 (RAID 0; striping, no redundancy)", "RAID 0", "Redundant Array of Independent Disks 1 (RAID 1; mirroring)", "RAID 1", "Redundant Array of Independent Disks 10 (RAID 10; mirrored stripes)", "RAID 10", "Redundant Array of Independent Disks 5 (RAID 5; striping with parity)", "RAID 5", "Redundant Array of Independent Disks 6 (RAID 6; double parity)", "RAID 6", "Replication", "Restoration testing"]
   },
   {
     "id": "SG-3.4-04",

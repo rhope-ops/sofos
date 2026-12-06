@@ -5,6 +5,7 @@
  */
 
 import { el } from './setup-ui.mjs';
+import { formatGlossaryTitle } from './glossary.mjs';
 
 const FILTER_OPTIONS = [
   { id: 'all', label: 'All' },
@@ -126,9 +127,8 @@ export function buildGlossaryEntryCard(entry, callbacks = {}) {
   card.id = `glossary-${entry.id}`;
 
   const head = el('div', 'sofos-row-between');
-  const heading = entry.acronym && entry.acronym !== entry.term
-    ? `${entry.acronym} — ${entry.term}`
-    : entry.term;
+  // Format heading uniformly as "Full Term (ACRONYM)" without "ACRONYM —" duplication.
+  const heading = formatGlossaryTitle(entry);
   head.appendChild(el('h2', 'sofos-h3', heading));
 
   const badgeText = entry.domain ? `D${entry.domain}${entry.objective ? ` · ${entry.objective}` : ''}` : 'Standalone Acronym';
@@ -144,9 +144,8 @@ export function buildGlossaryEntryCard(entry, callbacks = {}) {
       if (typeof callbacks.resolveEntry === 'function') {
         const target = callbacks.resolveEntry(relId);
         if (!target) continue;
-        const label = target.acronym && target.acronym !== target.term
-          ? `${target.acronym} (${target.term})`
-          : target.term;
+        // Format related chip uniformly as "Full Term (ACRONYM)" without nested parens.
+        const label = formatGlossaryTitle(target);
         resolved.push({ id: relId, label });
       } else {
         resolved.push({ id: relId, label: relId });
@@ -183,6 +182,8 @@ export function buildGlossaryEntryCard(entry, callbacks = {}) {
     qBtn.addEventListener('click', () => callbacks.onPracticeDomain(String(entry.domain), entry.objective || null));
     actions.appendChild(qBtn);
   }
-  if (actions.childElementCount > 0) card.appendChild(actions);
+  if (actions.childElementCount > 0) {
+    card.appendChild(actions);
+  }
   return card;
 }

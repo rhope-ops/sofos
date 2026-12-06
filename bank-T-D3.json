@@ -54,9 +54,9 @@
     "term_id": "T3.1-003",
     "point": "T3.1-003.dis",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A state rail authority hires one provider to run a cloud that only the rail carriers licensed to run trains on the state's lines may use for their train control systems. Under NIST SP 800-145, which consumer scope fits this cloud?",
+    "stem": "Several licensed rail carriers use a cloud provisioned exclusively for their joint operations. Under NIST SP 800-145, which deployment model audience does this describe?",
     "enemies": [
       "L30004"
     ],
@@ -88,8 +88,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Serverless"
+    "stem_clues": [
+      "licensed rail carriers",
+      "joint operations"
     ]
   },
   {
@@ -153,7 +154,7 @@
     "format": "single",
     "level": 4,
     "setting": "neutral",
-    "stem": "A transit reviewer examines the layer-2 chassis in an automated rail depot, where each chassis is one physical unit. Using the map shown, which chassis must be physically split under NIST guidance for the devices it serves?",
+    "stem": "A transit reviewer inspects the layer-2 switch enclosures shown on the rail depot map. Which chassis lacks physical isolation for its safety equipment?",
     "enemies": [
       "L30013"
     ],
@@ -292,6 +293,10 @@
     "logit": null,
     "key_terms": [
       "Physical"
+    ],
+    "stem_clues": [
+      "rail depot map",
+      "safety equipment"
     ]
   },
   {
@@ -610,7 +615,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A medical claims portal stores patient records inside a cloud SQL instance operated by third-party staff holding elevated platform rights. Operations must run rich lookups over protected fields while blocking the back-end process from ever accessing decryption secrets. Which design meets both needs?",
+    "stem": "A claims portal stores patient records in a third-party cloud SQL database requiring rich queries without exposing decryption keys to the engine. Which design fits?",
     "enemies": [
       "L30080"
     ],
@@ -647,8 +652,8 @@
       "Third-party"
     ],
     "stem_clues": [
-      "inside a cloud",
-      "accessing decryption secrets"
+      "third-party cloud SQL database",
+      "decryption keys"
     ]
   },
   {
@@ -764,7 +769,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A freight operator schedules a phased whole-drive cipher deployment across 400 handheld scanners at three regional depots, and supervisors want to start hub one this week while deferring recovery and retirement procedures until phase two. How should the architect revise this schedule?",
+    "stem": "A freight firm plans phased full-disk encryption across 400 scanners, starting this week while deferring recovery and retirement planning until later. How should the architect respond?",
     "enemies": [
       "L30095"
     ],
@@ -797,12 +802,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Data transpose",
-      "Retention"
+      "Data at rest",
+      "Data in transit"
     ],
     "stem_clues": [
-      "whole-drive cipher deployment",
-      "recovery and retirement procedures"
+      "400 scanners",
+      "deferring recovery and retirement"
     ]
   },
   {
@@ -940,9 +945,9 @@
     "term_id": "T3.3-026",
     "point": "T3.3-026.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A European analytics provider processes subscriber records on behalf of several retail firms. It plans to move encrypted backup storage to a specialist cloud firm that the current contracts do not name. Which GDPR condition must the provider meet before it signs with that cloud firm?",
+    "stem": "A European analytics company processes subscriber records on behalf of retail businesses and plans to subcontract backups to another storage provider. Under GDPR, what prerequisite applies before delegating to that subprocessor?",
     "enemies": [
       "L30104",
       "L30105"
@@ -952,7 +957,7 @@
       {
         "id": "A",
         "text": "Written approval from the retail firms",
-        "rationale": "GDPR Article 28(2) says a processor shall not engage another processor without prior specific or general written authorisation of the controller. The provider processes the records on behalf of the retail firms, so the firms are the controllers and the cloud firm is another processor."
+        "rationale": "GDPR Article 28(2) says a processor shall not engage another processor without prior specific or general written authorisation of the controller. The firm processes the records on behalf of the retail businesses, so the businesses are the controllers and the storage service is another processor."
       },
       {
         "id": "B",
@@ -977,6 +982,10 @@
     "logit": null,
     "key_terms": [
       "GDPR"
+    ],
+    "stem_clues": [
+      "subcontract backups",
+      "subprocessor"
     ]
   },
   {
@@ -987,9 +996,9 @@
     "term_id": "T3.3-028",
     "point": "T3.3-028.dis",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A records officer stamps a handling caveat on the cover of each physical briefing binder and prints the same caveat at the top of each page of every exported PDF report. Under NIST SP 800-53, which kind of security attributes is the officer applying?",
+    "stem": "An officer stamps handling caveats on printed reports and physical binder covers. Under NIST SP 800-53, which category of security attributes does this represent?",
     "enemies": [
       "L30106"
     ],
@@ -1023,8 +1032,10 @@
     "logit": null,
     "key_terms": [
       "NIST SP 800-53",
-      "PDF",
       "Physical"
+    ],
+    "stem_clues": [
+      "printed reports and physical binder covers"
     ]
   },
   {
@@ -1087,7 +1098,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A regional credit union reviews four scheduled maintenance tickets affecting branch teller servers that store unencrypted customer account ledgers. Under NIST SP 800-53 MP-6, which storage action requires formal media sanitization before it can proceed?",
+    "stem": "Servers holding unencrypted customer ledgers undergo routine maintenance. Under NIST SP 800-53 MP-6, which action transfers media outside organizational control and requires prior clearing or destruction?",
     "enemies": [
       "L30209",
       "T40010",
@@ -1126,8 +1137,8 @@
       "Servers"
     ],
     "stem_clues": [
-      "SP 800-53 MP-6",
-      "formal media sanitization"
+      "unencrypted customer ledgers",
+      "prior clearing or destruction"
     ]
   },
   {
@@ -1266,9 +1277,9 @@
     "term_id": "T3.3-039-M02",
     "point": "T3.3-039-M02.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A streaming platform serving California subscribers builds a self-service account center to satisfy CCPA/CPRA mandates. A subscriber reports that their saved billing address and contact name contain outdated errors while asking to keep their active subscription and analytics preferences unchanged. Which statutory right directly addresses this request?",
+    "stem": "A California subscriber finds outdated errors in their billing address and contact name while asking to keep their active subscription and analytics preferences intact. Which CCPA/CPRA consumer right fulfills this request?",
     "enemies": [
       "L30210"
     ],
@@ -1287,7 +1298,7 @@
       {
         "id": "C",
         "text": "Right to opt out of data sale or sharing",
-        "rationale": "Halting third-party data brokerage stops external disclosure rather than fixing outdated contact details kept for billing."
+        "rationale": "Halting third-party data brokerage stops external disclosure rather than updating outdated contact details when analytics preferences stay intact."
       },
       {
         "id": "D",
@@ -1305,7 +1316,8 @@
       "Active"
     ],
     "stem_clues": [
-      "keep their active"
+      "outdated errors in their billing address",
+      "active subscription and analytics preferences intact"
     ]
   },
   {
@@ -1316,9 +1328,9 @@
     "term_id": "T3.3-041-M01",
     "point": "T3.3-041-M01.app",
     "format": "single",
-    "level": 4,
+    "level": 2,
     "setting": "neutral",
-    "stem": "An educational publisher's science website for students under age 13 asks each student at signup for a home address and email and an 'I agree' tick. The site mails an experiment kit two weeks after signup, and the publisher plans to send each parent a letter about its data practices. What must the operator obtain for this signup to be lawful?",
+    "stem": "A science website for children under age 13 collects each student's home address and email at signup. What must the operator obtain before collecting that data?",
     "enemies": [
       "L30120"
     ],
@@ -1332,17 +1344,17 @@
       {
         "id": "B",
         "text": "Verifiable consent from a child before any collection",
-        "rationale": "The students are under 13, and the rule requires consent from a parent, so the student's own 'I agree' tick does not meet it."
+        "rationale": "The rule requires verifiable consent from a parent for children under 13, so consent from the child does not satisfy it."
       },
       {
         "id": "C",
-        "text": "Verifiable consent from a parent before the kits ship",
-        "rationale": "The kits ship two weeks after signup, so consent at that time comes after the address and email are already collected."
+        "text": "Verifiable consent from a parent after account setup",
+        "rationale": "Waiting until after account setup collects the home address and email before obtaining consent, violating the rule."
       },
       {
         "id": "D",
         "text": "Written notice to a parent before any collection",
-        "rationale": "A letter informs a parent about data practices, but the rule requires the operator to obtain the parent's consent."
+        "rationale": "Notifying a parent in writing informs them of practices, whereas the rule requires verifiable parental consent before collecting data."
       }
     ],
     "key": [
@@ -1352,6 +1364,10 @@
     "logit": null,
     "key_terms": [
       "Email"
+    ],
+    "stem_clues": [
+      "children under age 13",
+      "home address and email at signup"
     ]
   },
   {
@@ -1364,7 +1380,7 @@
     "format": "single",
     "level": 4,
     "setting": "neutral",
-    "stem": "A regional hospital plans to place a network intrusion prevention device capable of dropping hostile packets before they enter its clinical subnet. Based on the diagram, which node position meets this goal?",
+    "stem": "A hospital plans an inline intrusion prevention deployment to drop hostile packets entering its clinical switch. Using the map, which node sits in that path?",
     "enemies": [
       "L30025",
       "T30075"
@@ -1495,11 +1511,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Network",
-      "Device"
+      "Device placement"
     ],
     "stem_clues": [
-      "enter its clinical subnet"
+      "drop hostile packets",
+      "clinical switch"
     ]
   },
   {
@@ -1610,6 +1626,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "NIST SP 800-63B",
       "Contractor"
     ],
     "stem_clues": [
@@ -1627,7 +1644,7 @@
     "format": "single",
     "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush reviews a proposal to let corporate tablets on the wired headquarters VLAN open a maintenance portal under an exemption from the normal access rule. The proposal argues that badge readers at the building doors already make the tablets trusted. Which design decision aligns with NIST SP 800-207?",
+    "stem": "MSgt Rush reviews a proposal exempting wired headquarters tablets from normal portal rules because building badge readers guard the doors. Which decision aligns with NIST SP 800-207?",
     "enemies": [
       "L30035"
     ],
@@ -1645,7 +1662,7 @@
       },
       {
         "id": "C",
-        "text": "Reject the exemption and validate the portal's server certificate on each access",
+        "text": "Reject the exemption and validate the server certificate on each tablet access",
         "rationale": "A server certificate check authenticates the portal to the tablet, not the security state of the requesting tablet."
       },
       {
@@ -1659,8 +1676,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Fail in known state / fail-safe"
+    "stem_clues": [
+      "wired headquarters",
+      "building badge readers guard the doors"
     ]
   },
   {
@@ -1721,9 +1739,9 @@
     "term_id": "T3.2-009",
     "point": "T3.2-009.app",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
-    "stem": "Traveling dispatchers at a logistics firm carry laptops and reach the corporate warehouse hosts directly across public internet endpoints, while office clerks and the barcode scanners share the warehouse LAN that reaches the same hosts. To cut extortion-malware risk, the board wants one NISTIR 8374 basic preventative step that applies to the dispatchers and that acts before any file is encrypted. Which step meets both needs?",
+    "stem": "Traveling dispatchers use company laptops across public networks to reach corporate warehouse hosts. Under NISTIR 8374, what basic safeguard stops extortion malware on those links?",
     "enemies": [
       "L30039"
     ],
@@ -1732,22 +1750,22 @@
       {
         "id": "A",
         "text": "Allow laptop restores only from offline immutable copies",
-        "rationale": "This step applies to the dispatchers' laptops, but a restore from offline copies helps only after files are encrypted."
+        "rationale": "Restoring from offline copies aids recovery after an attack rather than preventing unauthorized remote access."
       },
       {
         "id": "B",
-        "text": "Allow internal access only through secure VPN connections",
-        "rationale": "A VPN rule for internal access acts before encryption, but it applies to the clerks on the warehouse LAN, not to the dispatchers who come in across the internet."
+        "text": "Allow external access directly via static IP allowlists",
+        "rationale": "Static IP allowlists fail to encrypt traffic or accommodate roaming travelers on public networks."
       },
       {
         "id": "C",
         "text": "Allow external access only through secure VPN connections",
-        "rationale": "NISTIR 8374 lists allowing external access to internal network resources via secure VPN connections only as a basic preventative step. It applies to the dispatchers, who reach the hosts across the internet."
+        "rationale": "NISTIR 8374 lists allowing external access to internal network resources via secure VPN connections only as a basic preventative step."
       },
       {
         "id": "D",
-        "text": "Allow scanner traffic only inside its own VLAN",
-        "rationale": "A scanner VLAN acts before encryption, but it applies to the barcode scanners, not to the dispatchers."
+        "text": "Allow local workstation traffic only inside its own VLAN",
+        "rationale": "Segmenting local workstations into a VLAN governs internal traffic rather than connections coming across public networks."
       }
     ],
     "key": [
@@ -1756,12 +1774,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "LAN",
       "Extortion",
       "Public"
     ],
     "stem_clues": [
-      "NISTIR 8374 basic"
+      "company laptops across public networks"
     ]
   },
   {
@@ -1814,8 +1831,7 @@
     "key_terms": [
       "Remediation",
       "Servers",
-      "IP",
-      "HTTPS"
+      "IP"
     ],
     "stem_clues": [
       "legacy unencrypted terminal"
@@ -1943,7 +1959,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "Guest scientists bring partner laptops to a laboratory. They must securely reach several laboratory applications without installing custom client software on the laptops. Which design meets this goal?",
+    "stem": "Visiting researchers must reach multiple internal applications from partner laptops without installing custom client software. Which remote-access method meets this need?",
     "enemies": [
       "L30049"
     ],
@@ -1957,7 +1973,7 @@
       {
         "id": "B",
         "text": "Clientless SSH gateway",
-        "rationale": "A clientless SSH gateway gives browser access to shell sessions on servers, not tunneled access to several laboratory applications."
+        "rationale": "A clientless SSH gateway gives browser access to shell sessions on servers, not tunneled access to multiple internal applications."
       },
       {
         "id": "C",
@@ -1974,7 +1990,14 @@
       "A"
     ],
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "key_terms": [
+      "Remote Desktop Protocol (RDP)",
+      "Telnet (insecure)"
+    ],
+    "stem_clues": [
+      "without installing custom client software"
+    ]
   },
   {
     "id": "T30033",
@@ -1986,7 +2009,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "A telecom architect bridges office Ethernet segments over a shared provider WAN with RFC 3931 L2TPv3 and mandates IPsec on every link. Because external transit hops cannot be trusted, the pairing closes a fundamental gap in the tunneling protocol. What protection is absent from the encapsulation plane itself?",
+    "stem": "An architect pairs RFC 3931 L2TPv3 with IPsec over a shared provider WAN because transit hops are untrusted. What protection is absent from L2TPv3 itself?",
     "enemies": [
       "L30206"
     ],
@@ -2022,8 +2045,8 @@
       "RFC"
     ],
     "stem_clues": [
-      "RFC 3931 L2TPv3 and mandates IPsec",
-      "tunneling protocol"
+      "RFC 3931 L2TPv3",
+      "shared provider WAN"
     ]
   },
   {
@@ -2220,37 +2243,37 @@
     "format": "single",
     "level": 4,
     "setting": "neutral",
-    "stem": "A media studio monitors four overnight archive jobs pushing video assets to off-site storage nodes. Based on the telemetry dashboard, which job transmits login passwords in a form readable by a network sniffer?",
+    "stem": "A media studio audits four password-authenticated backup jobs to off-site nodes. Based on the telemetry panel, which job exposes login credentials on the wire?",
     "enemies": [
       "L30067"
     ],
     "exhibit": {
       "kind": "dashboard",
-      "alt": "Dashboard titled Overnight Archive Job Telemetry listing four transfers: Transfer A on port 22 using SFTP over SSHv2, Transfer B on port 443 using HTTPS TLS 1.3, Transfer C on port 990 using implicit FTPS TLS 1.3, and Transfer D on port 21 showing a plaintext USER/PASS control channel.",
+      "alt": "Dashboard titled Overnight Archive Job Telemetry listing four password-authenticated transfers: Transfer A on port 22 using SSHv2 SFTP with SSH password auth, Transfer B on port 443 using HTTPS (TLS 1.3) with HTTP Basic auth, Transfer C on port 990 using Implicit FTPS (TLS 1.3) with USER/PASS auth, and Transfer D on port 21 using Standard FTP with USER/PASS auth.",
       "scene": {
         "title": "Overnight Archive Job Telemetry",
         "panels": [
           {
-            "title": "Transfer A: 203.0.113.10 -> 198.51.100.41:22  | SFTP over SSHv2 encrypted stream"
+            "title": "Transfer A: 203.0.113.10 -> 198.51.100.41:22  | SSHv2 SFTP | Auth: SSH password"
           },
           {
-            "title": "Transfer B: 203.0.113.11 -> 198.51.100.42:443 | HTTPS TLS 1.3 PUT upload"
+            "title": "Transfer B: 203.0.113.11 -> 198.51.100.42:443 | HTTPS (TLS 1.3) | Auth: HTTP Basic"
           },
           {
-            "title": "Transfer C: 203.0.113.12 -> 198.51.100.43:990 | Implicit FTPS TLS 1.3 channel"
+            "title": "Transfer C: 203.0.113.12 -> 198.51.100.43:990 | Implicit FTPS (TLS 1.3) | Auth: USER/PASS"
           },
           {
-            "title": "Transfer D: 203.0.113.13 -> 198.51.100.44:21  | Plaintext USER/PASS control channel"
+            "title": "Transfer D: 203.0.113.13 -> 198.51.100.44:21  | Standard FTP | Auth: USER/PASS"
           }
         ],
         "metrics": [
           {
-            "label": "Encrypted jobs",
-            "value": "3"
+            "label": "Active archive jobs",
+            "value": "4"
           },
           {
-            "label": "Plaintext PASS observed",
-            "value": "1"
+            "label": "Password-authenticated jobs",
+            "value": "4"
           }
         ]
       }
@@ -2260,22 +2283,22 @@
       {
         "id": "A",
         "text": "Transfer A",
-        "rationale": "This job uses SFTP inside an encrypted SSHv2 stream on port 22, protecting authentication data from sniffers."
+        "rationale": "This job wraps SSH password authentication inside SSHv2 on port 22 rather than sending credentials in clear text."
       },
       {
         "id": "B",
         "text": "Transfer B",
-        "rationale": "This job uploads assets over HTTPS with TLS 1.3 encryption on port 443 rather than sending plaintext credentials."
+        "rationale": "This job sends HTTP Basic credentials inside a TLS 1.3 tunnel on port 443 rather than exposing them on the wire."
       },
       {
         "id": "C",
         "text": "Transfer C",
-        "rationale": "This job encrypts its control and data channels with implicit FTPS TLS 1.3 on port 990."
+        "rationale": "This job sends USER/PASS inside an implicit FTPS TLS 1.3 session on port 990 rather than over an unprotected channel."
       },
       {
         "id": "D",
         "text": "Transfer D",
-        "rationale": "RFC 2577 notes that standard FTP sends passwords in clear text using the PASS command, matching the port 21 control channel observed here."
+        "rationale": "Transfer D uses Standard FTP on port 21, and RFC 2577 notes standard FTP sends passwords in clear text using the PASS command."
       }
     ],
     "key": [
@@ -2283,12 +2306,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Network"
-    ],
     "stem_clues": [
-      "telemetry dashboard",
-      "login passwords"
+      "telemetry panel",
+      "backup jobs"
     ]
   },
   {
@@ -2507,7 +2527,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "After a zero-day kernel defect crashes all standard recursive DNS resolvers in a regional cluster simultaneously, a resilience architect redesigns each active-active pair to run two distinct operating systems and resolver daemons. Which architectural failure class does this heterogeneous design specifically counter?",
+    "stem": "After a kernel defect crashes identical DNS resolvers simultaneously, an architect pairs two distinct operating systems and resolver daemons. Which fault class does this design counter?",
     "enemies": [
       "L30032"
     ],
@@ -2531,7 +2551,7 @@
       {
         "id": "D",
         "text": "Cache poisoning from spoofed upstream authoritative responses",
-        "rationale": "Cache poisoning is countered by validating responses, not by running different software in each regional pair."
+        "rationale": "Cache poisoning is countered by validating responses, not by running different software in each resolver pair."
       }
     ],
     "key": [
@@ -2540,13 +2560,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "DNS",
-      "Resilience",
-      "Zero-day",
-      "Active"
+      "DNS"
     ],
     "stem_clues": [
-      "distinct operating systems and resolver"
+      "distinct operating systems and resolver daemons"
     ]
   },
   {
@@ -2559,7 +2576,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "A network engineer migrates branch router and Linux server administration off plaintext telnet onto Secure Shell across a shared colocation transit segment where an on-path adversary can read or change traffic. Which protection does the SSH transport layer itself provide in this migration?",
+    "stem": "An engineer replaces plaintext telnet with Secure Shell for branch router management across an untrusted shared transit link. Which safeguard does the SSH transport layer furnish?",
     "enemies": [
       "L30042",
       "T30066"
@@ -2593,9 +2610,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "SSH",
-      "On-path",
-      "Network"
+      "SSH"
     ],
     "stem_clues": [
       "SSH transport layer"
@@ -2644,7 +2659,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "GRE"
+      "Generic Routing Encapsulation (GRE)"
     ],
     "stem_clues": [
       "confidentiality guarantee"
@@ -2660,13 +2675,13 @@
     "format": "single",
     "level": 4,
     "setting": "neutral",
-    "stem": "A regional freight-rail dispatch center needs an alternate operations facility able to absorb full train-routing traffic instantaneously if the main hub goes offline. Based on the architecture diagram, which candidate facility meets this continuity requirement?",
+    "stem": "A rail dispatch center needs a hot site with full capacity and continuous synchronization for immediate failover. Based on the diagram, which candidate site qualifies?",
     "enemies": [
       "L30125"
     ],
     "exhibit": {
       "kind": "topology",
-      "alt": "Architecture diagram connecting Main Hub (Active 100%) to four candidates: Site A (Empty Floor) with No Network Link, Site B (Active 100%) with encrypted Real-Time Mirror, Site C (Partial Racks) with Daily Snapshot, and Site D (Offsite Vault) with Monthly Tape.",
+      "alt": "Architecture diagram connecting Main Hub (Active 100%) to four candidates: Site A (Active 100%) with Daily Snapshot, Site B (Active 100%) with encrypted Real-Time Mirror, Site C (Partial Racks) with encrypted Real-Time Mirror, and Site D (Empty Floor) with No Network Link.",
       "scene": {
         "title": "Freight-Rail Alternate Facility Candidates",
         "viewBox": "0 0 460 240",
@@ -2680,8 +2695,8 @@
           },
           {
             "id": "a",
-            "label": "Site A (Empty Floor)",
-            "type": "zone",
+            "label": "Site A (Active 100%)",
+            "type": "server",
             "x": 65,
             "y": 150
           },
@@ -2701,8 +2716,8 @@
           },
           {
             "id": "d",
-            "label": "Site D (Offsite Vault)",
-            "type": "storage",
+            "label": "Site D (Empty Floor)",
+            "type": "zone",
             "x": 395,
             "y": 150
           }
@@ -2711,8 +2726,8 @@
           {
             "from": "hub",
             "to": "a",
-            "label": "No Link",
-            "style": "dashed"
+            "label": "Daily Snapshot",
+            "style": "solid"
           },
           {
             "from": "hub",
@@ -2723,14 +2738,14 @@
           {
             "from": "hub",
             "to": "c",
-            "label": "Daily Snapshot",
-            "style": "solid"
+            "label": "Real-Time Mirror",
+            "style": "encrypted"
           },
           {
             "from": "hub",
             "to": "d",
-            "label": "Monthly Tape",
-            "style": "dotted"
+            "label": "No Link",
+            "style": "dashed"
           }
         ]
       }
@@ -2740,7 +2755,7 @@
       {
         "id": "A",
         "text": "Site A",
-        "rationale": "An empty floor with no network link functions as a cold shell that requires lengthy hardware procurement before serving traffic."
+        "rationale": "Site A provides full compute capacity but relies on daily snapshots, lacking continuous synchronization for immediate failover."
       },
       {
         "id": "B",
@@ -2750,12 +2765,12 @@
       {
         "id": "C",
         "text": "Site C",
-        "rationale": "Partial racks updated by daily snapshots represent a warm standby that lacks immediate full-load readiness and current state."
+        "rationale": "Site C provides real-time mirroring but has only partial racks, lacking full capacity for immediate workload cutover."
       },
       {
         "id": "D",
         "text": "Site D",
-        "rationale": "An offsite vault receiving monthly tapes stores archival media rather than live compute capacity capable of instant cutover."
+        "rationale": "An empty floor with no network link functions as a cold shell requiring hardware procurement and link provisioning."
       }
     ],
     "key": [
@@ -2764,11 +2779,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Hot"
+      "Failover"
     ],
     "stem_clues": [
-      "hub goes offline",
-      "meets this continuity requirement"
+      "continuous synchronization for immediate failover"
     ]
   },
   {
@@ -2861,7 +2875,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A coastal port authority runs a public historical tide catalog and a real-time vessel-traffic control platform under strict capital-expense limits. Engineering leadership must decide where to place an automatic failover cluster that costs much to set up and run. Which allocation follows federal contingency guidance?",
+    "stem": "A port authority runs a public tide catalog and a critical vessel-traffic platform under tight budgets. Under NIST SP 800-34, where should costly high-availability clustering be deployed?",
     "enemies": [
       "L30138"
     ],
@@ -2870,7 +2884,7 @@
       {
         "id": "A",
         "text": "Place it on vessel-traffic control",
-        "rationale": "NIST SP 800-34 Rev. 1 says high availability options are expensive and should be considered only for high-impact systems such as real-time vessel-traffic control."
+        "rationale": "NIST SP 800-34 Rev. 1 says high availability options are expensive and should be considered only for high-impact systems such as the critical vessel-traffic platform."
       },
       {
         "id": "B",
@@ -2880,12 +2894,12 @@
       {
         "id": "C",
         "text": "Skip it and take nightly snapshots of vessel-traffic control",
-        "rationale": "Nightly snapshots leave a real-time high-impact navigation platform with hours of downtime and data loss after an outage."
+        "rationale": "Nightly snapshots leave a critical high-impact navigation platform with hours of downtime and data loss after an outage."
       },
       {
         "id": "D",
         "text": "Skip it and share a cold site for both workloads",
-        "rationale": "A cold site needs equipment set up after an outage, so it cannot keep a high-impact real-time platform running."
+        "rationale": "A cold site needs equipment set up after an outage, so it cannot keep a high-impact critical platform running."
       }
     ],
     "key": [
@@ -2894,12 +2908,13 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Failover",
+      "Availability",
+      "Clustering",
       "Public"
     ],
     "stem_clues": [
-      "coastal port authority",
-      "federal contingency guidance"
+      "public tide catalog",
+      "costly high-availability clustering"
     ]
   },
   {
@@ -2912,7 +2927,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A manufacturing plant equips a telemetry collector with dual hot-swappable PSU modules fed from a shared substation line without battery storage. Operations leads review which fault scenarios allow continuous host operation. Which event will the collector survive without interruption?",
+    "stem": "A plant telemetry collector runs two hot-swappable PSU modules fed by a shared substation line and no UPS. Which outage event leaves it operating uninterrupted?",
     "enemies": [
       "L30143"
     ],
@@ -2945,12 +2960,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Simulation",
-      "Parallel processing"
+      "UPS"
     ],
     "stem_clues": [
       "hot-swappable PSU modules",
-      "fault scenarios allow"
+      "shared substation line and no UPS"
     ]
   },
   {
@@ -2961,9 +2975,9 @@
     "term_id": "T3.4-015",
     "point": "T3.4-015.dis",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush audits a hilltop weather-radar outpost where every power cable to the station climbs one ridge road that winter ice coats, the rack battery arrays run for half an hour, and a lightning surge caused a short outage last spring. Each winter, blizzards leave the station without electricity for three days at a time. Which upgrade keeps the station running through the blizzard outages?",
+    "stem": "MSgt Rush audits a remote weather-radar outpost whose rack batteries last thirty minutes, while winter storms cut utility power for days. Which addition sustains operations during multi-day blackouts?",
     "enemies": [
       "L30146"
     ],
@@ -2972,22 +2986,22 @@
       {
         "id": "A",
         "text": "A battery module that adds rack runtime",
-        "rationale": "NIST SP 800-34 describes uninterruptible power supplies as short-term backup power, so more battery modules do not carry the station through three days."
+        "rationale": "NIST SP 800-34 describes uninterruptible power supplies as short-term backup power, so extra battery modules cannot sustain multi-day outages."
       },
       {
         "id": "B",
         "text": "A generator that burns diesel fuel",
-        "rationale": "NIST SP 800-34 says gasoline- or diesel-powered generators provide long-term backup power, which the station needs for three days without electricity."
+        "rationale": "NIST SP 800-34 says gasoline- or diesel-powered generators provide long-term backup power, which the outpost needs for multi-day blackouts."
       },
       {
         "id": "C",
         "text": "A line from a second substation",
-        "rationale": "A feed from a second substation would also climb the ridge road that winter ice coats, so it fails in the same blizzards."
+        "rationale": "Utility substations in the same storm area remain vulnerable to regional winter weather blackouts."
       },
       {
         "id": "D",
         "text": "A suppressor that clips voltage spikes",
-        "rationale": "A surge suppressor protects against spikes such as the lightning surge, but it gives no power during the three-day outages."
+        "rationale": "A surge suppressor protects equipment from voltage spikes rather than supplying power during multi-day blackouts."
       }
     ],
     "key": [
@@ -2996,8 +3010,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Uninterruptible power supply",
-      "Mean time to repair"
+      "Uninterruptible power supply"
+    ],
+    "stem_clues": [
+      "rack batteries last thirty minutes",
+      "winter storms cut utility power for days"
     ]
   },
   {
@@ -3089,9 +3106,9 @@
     "term_id": "T3.4-018",
     "point": "T3.4-018.app",
     "format": "single",
-    "level": 4,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A pharmaceutical laboratory is designing snapshot cadence and long-term preservation policies for clinical trial telemetry and static equipment schematics, and leadership wants archive intervals aligned with operational risk rather than uniform calendar defaults. The backup link is busy during lab hours, the storage array has a four-hour repair contract, and only two admins may start a restore. Which pair of criteria should govern those schedules?",
+    "stem": "A pharmaceutical lab plans snapshot cadence and preservation rules for clinical trial telemetry and static schematics. Which pair of criteria should determine those schedules?",
     "enemies": [
       "L30212"
     ],
@@ -3125,63 +3142,10 @@
     "logit": null,
     "key_terms": [
       "Preservation",
-      "Operational",
       "Snapshot"
     ],
     "stem_clues": [
-      "telemetry and static",
-      "operational risk rather"
-    ]
-  },
-  {
-    "id": "T30053",
-    "bank": "test",
-    "domain": "3",
-    "objective": "3.4",
-    "term_id": "T3.4-019",
-    "point": "T3.4-019.app",
-    "format": "single",
-    "level": 3,
-    "setting": "neutral",
-    "stem": "A municipal water utility defends its SCADA historian against destructive malware capable of injecting corrupted updates into live storage tables. Engineers require an archival mechanism ensuring incoming updates cannot replace earlier clean recovery points. Which storage architecture fulfills this safeguard?",
-    "enemies": [
-      "L30158"
-    ],
-    "ref_label": "NISTIR 8374, Ransomware Risk Management: A Cybersecurity Framework Profile — Section 2 Basic Preventative Steps",
-    "answers": [
-      {
-        "id": "A",
-        "text": "Synchronous active-active clustering",
-        "rationale": "Active-active replication propagates corrupted writes across peer nodes immediately rather than preserving prior clean states."
-      },
-      {
-        "id": "B",
-        "text": "Striped high-throughput cache array",
-        "rationale": "Striped caching accelerates read and write performance without preventing new updates from overwriting previous blocks."
-      },
-      {
-        "id": "C",
-        "text": "Automated differential file mirroring",
-        "rationale": "Standard mirroring copies modified blocks onto target volumes without locking earlier recovery points against alteration."
-      },
-      {
-        "id": "D",
-        "text": "Write-once immutable backup format",
-        "rationale": "Storing backup data in an immutable format prevents incoming writes from automatically overwriting earlier clean recovery points."
-      }
-    ],
-    "key": [
-      "D"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Replication",
-      "Parallel processing"
-    ],
-    "stem_clues": [
-      "archival mechanism ensuring incoming",
-      "earlier clean recovery points"
+      "clinical trial telemetry and static schematics"
     ]
   },
   {
@@ -3192,9 +3156,9 @@
     "term_id": "T3.4-023",
     "point": "T3.4-023.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "During an electric cooperative's annual continuity event, a controller gives the dispatch shift a feeder outage that has not happened, while a standby crew runs the real grid from another desk. The dispatchers follow last month's new storm procedure, radio orders to field crews, and are scored on each order and handoff. Which description fits the activity that the cooperative is planning?",
+    "stem": "Dispatchers practice storm procedures by issuing radio orders during a staged feeder outage while a standby crew runs the live grid. Which description matches this exercise?",
     "enemies": [
       "L30163"
     ],
@@ -3203,22 +3167,22 @@
       {
         "id": "A",
         "text": "Personnel talk through their roles in a facilitated discussion meeting",
-        "rationale": "In a tabletop discussion the teams talk through their roles and steps, but here the dispatchers carry out their duties and radio orders to crews."
+        "rationale": "In a tabletop discussion teams talk through their roles, whereas here dispatchers practice procedures by issuing radio orders during a staged outage."
       },
       {
         "id": "B",
         "text": "Personnel learn the new procedure from an instructor in a classroom",
-        "rationale": "A training class teaches the new procedure, but here the dispatchers already use last month's procedure while evaluators score each order and handoff."
+        "rationale": "A classroom lesson teaches procedures conceptually, whereas here dispatchers practice storm procedures in a staged outage while a standby crew runs the live grid."
       },
       {
         "id": "C",
         "text": "Personnel validate readiness in a simulated operational environment",
-        "rationale": "NIST SP 800-84 says functional exercises allow personnel to validate their operational readiness for emergencies in a simulated operational environment. Here the outage has not happened, and a standby crew runs the real grid while the dispatchers act."
+        "rationale": "NIST SP 800-84 states functional exercises allow personnel to validate operational readiness in a simulated operational environment, matching dispatchers practicing radio orders during a staged outage while a standby crew runs the live grid."
       },
       {
         "id": "D",
         "text": "Engineers verify that a backup control system takes over on failure",
-        "rationale": "A failover check proves that a system component switches over, but here the evaluators score the dispatchers' orders and handoffs."
+        "rationale": "A failover check tests whether backup hardware takes over on failure rather than having dispatchers practice storm procedures during a staged outage."
       }
     ],
     "key": [
@@ -3226,8 +3190,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Business continuity"
+    "stem_clues": [
+      "staged feeder outage",
+      "standby crew runs the live grid"
     ]
   },
   {
@@ -3323,7 +3288,7 @@
     "format": "single",
     "level": 4,
     "setting": "neutral",
-    "stem": "A cloud reliability engineer analyzes post-recovery telemetry from four enterprise applications after a regional storage outage. Management requires identifying which application satisfied its permissible data-loss ceiling while failing to meet its restoration-time commitment. Based on the dashboard, which application matches that outcome?",
+    "stem": "After a storage outage, an engineer reviews the recovery dashboard for four applications. Which application met its data-loss ceiling while exceeding its restoration-time target?",
     "enemies": [
       "L30175",
       "L30176"
@@ -3386,8 +3351,8 @@
       "Mean time to repair"
     ],
     "stem_clues": [
-      "permissible data-loss ceiling",
-      "meet its restoration-time commitment"
+      "data-loss ceiling",
+      "restoration-time target"
     ]
   },
   {
@@ -3672,9 +3637,9 @@
     "term_id": "T3.4-028",
     "point": "T3.4-028.dis",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A hospital resilience architect sets a maximum tolerable downtime (MTD) of four hours for an emergency dispatch service. Per NIST SP 800-34, which planning target keeps a dispatch outage inside that four-hour MTD?",
+    "stem": "A hospital emergency dispatch service sets a four-hour maximum tolerable downtime (MTD). Which recovery objective keeps restoration inside that four-hour ceiling?",
     "enemies": [
       "L30213"
     ],
@@ -3709,7 +3674,6 @@
     "key_terms": [
       "MTD",
       "Maximum Tolerable Downtime",
-      "Resilience",
       "Downtime"
     ]
   },
@@ -3723,7 +3687,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "During a business impact analysis for a regional logistics hub, a junior planner adds the hub database's 15-minute recovery point objective into the outage total that the team checks against the 6-hour maximum tolerable downtime. Why must the architect remove the 15-minute figure from that total?",
+    "stem": "During a business impact analysis, a planner adds a database's 15-minute recovery point objective into total outage time against maximum tolerable downtime. Why must it be removed?",
     "enemies": [
       "L30174"
     ],
@@ -3736,7 +3700,7 @@
       },
       {
         "id": "B",
-        "text": "It measures the amount of data loss the process tolerates",
+        "text": "It measures the amount of data loss the process sustains",
         "rationale": "NIST SP 800-34 Rev. 1 states that, unlike RTO, RPO is not part of MTD; it is a factor of how much data loss the mission/business process can tolerate."
       },
       {
@@ -3756,72 +3720,15 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "Maximum Tolerable Downtime",
       "Recovery point objective",
       "Business impact analysis",
       "Impact analysis",
       "Downtime",
       "Impact"
-    ]
-  },
-  {
-    "id": "T30063",
-    "bank": "test",
-    "domain": "3",
-    "objective": "3.2",
-    "term_id": "T3.2-021-M02",
-    "point": "T3.2-021-M02.def",
-    "format": "order",
-    "level": 4,
-    "setting": "neutral",
-    "stem": "A perimeter engineer audits the nftables input chain shown in the exhibit and discovers two defects: the chain uses a fail-open accept policy, and an unrestricted SSH allow rule shadows the block against 198.51.100.0/24. Order the four corrected input-chain elements from first evaluated to last evaluated so authorized sessions work, 198.51.100.0/24 is blocked on port 22, and unmatched traffic fails securely.",
-    "enemies": [
-      "L30074"
-    ],
-    "exhibit": {
-      "kind": "config",
-      "alt": "nftables inet filter input chain with policy accept and an unconditional tcp dport 22 accept rule placed before the 198.51.100.0/24 tcp dport 22 drop rule, shadowing the block.",
-      "text": "$ nft list ruleset\ntable inet filter {\n  chain input {\n    type filter hook input priority filter; policy accept;\n    ct state established,related accept\n    tcp dport 22 accept\n    ip saddr 198.51.100.0/24 tcp dport 22 drop\n    tcp dport 443 accept\n  }\n}"
-    },
-    "ref_label": "NIST SP 800-53 Rev. 5 — SC-7(18) Boundary Protection | Fail Secure",
-    "steps": [
-      {
-        "id": "S1",
-        "text": "ip saddr 198.51.100.0/24 tcp dport 22 drop"
-      },
-      {
-        "id": "S2",
-        "text": "Default chain verdict: policy drop"
-      },
-      {
-        "id": "S3",
-        "text": "ct state established,related accept"
-      },
-      {
-        "id": "S4",
-        "text": "tcp dport { 22, 443 } accept"
-      }
-    ],
-    "key": [
-      "S3",
-      "S1",
-      "S4",
-      "S2"
-    ],
-    "rationales": {
-      "S3": "Evaluating stateful return traffic first permits established and related connections without repeatedly scanning lower rules. Placing connection-tracking acceptance at the top preserves active sessions before new-connection filters run.",
-      "S1": "Placing the specific SSH drop rule for 198.51.100.0/24 ahead of broader service allows prevents first-match shadowing. Packets from the blocked subnet are discarded immediately before reaching any general port-22 acceptance rule.",
-      "S4": "Permitting authorized TCP ports 22 and 443 after explicit source blocks allows legitimate administration and web traffic from non-blocked sources. Evaluating this rule below the subnet drop guarantees blocked hosts never match it.",
-      "S2": "Enforcing a default drop policy at the end of the chain ensures unmatched traffic fails securely. Under NIST SP 800-53 SC-7(18), boundary protection must prevent systems from entering unsecure states when traffic is not explicitly authorized."
-    },
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "SSH",
-      "Fail-open"
     ],
     "stem_clues": [
-      "SSH allow rule shadows the block",
-      "unmatched traffic fails"
+      "15-minute recovery point objective"
     ]
   },
   {
@@ -4137,9 +4044,9 @@
     "term_id": "T3.1-004",
     "point": "T3.1-004.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "rush",
-    "stem": "After manual console edits cause production firewall rules and subnet routes to drift from staging, MSgt Rush's platform team replaces ad-hoc clicks with peer-reviewed declarative definitions pushed through a CI/CD pipeline. Which architectural methodology models cloud networks and servers as repeatable software artifacts?",
+    "stem": "MSgt Rush stores text manifests describing desired cloud firewalls and servers in a repository so a runner recreates the environment on demand. Which practice does this illustrate?",
     "enemies": [
       "L30005"
     ],
@@ -4152,8 +4059,8 @@
       },
       {
         "id": "B",
-        "text": "Template-driven provisioning (IaC)",
-        "rationale": "NIST SP 800-204C notes IaC models resources declaratively; version-controlled templates deployed via CI/CD eliminate manual console drift."
+        "text": "Template-driven provisioning",
+        "rationale": "NIST SP 800-204C notes infrastructure as code models resources declaratively so templates can build the platform on demand."
       },
       {
         "id": "C",
@@ -4162,8 +4069,8 @@
       },
       {
         "id": "D",
-        "text": "Physical hardware air-gapping",
-        "rationale": "Air-gapping physically isolates network segments and does not automate repeatable cloud resource provisioning."
+        "text": "Golden-image snapshot cloning",
+        "rationale": "Cloning pre-built VM snapshots copies disk images rather than building infrastructure from declarative resource definitions."
       }
     ],
     "key": [
@@ -4172,12 +4079,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "CI/CD",
       "Servers"
     ],
     "stem_clues": [
-      "manual console edits cause production firewall",
-      "subnet routes to drift from staging"
+      "recreates the environment"
     ]
   },
   {
@@ -4241,7 +4146,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A food factory built the control network for its packaging line with no link to any other network. Last year it added a link to the office network so output counts flow to the sales system. What should the security lead advise?",
+    "stem": "A food factory added a link from its isolated packaging control network to the office network so output counts reach sales. What should the security lead advise?",
     "enemies": [
       "L30008"
     ],
@@ -4275,6 +4180,10 @@
     "logit": null,
     "key_terms": [
       "Air-gapped network"
+    ],
+    "stem_clues": [
+      "isolated packaging control network",
+      "output counts reach sales"
     ]
   },
   {
@@ -4285,9 +4194,9 @@
     "term_id": "T3.2-003",
     "point": "T3.2-003.def",
     "format": "single",
-    "level": 4,
+    "level": 2,
     "setting": "neutral",
-    "stem": "An audit flagged a web order server's stored card data and its admin port, which draws many probes. To shrink the server's attack surface, the team made one change to the flagged port, and a fresh external scan now lists one fewer reachable service. Which change did the team make?",
+    "stem": "To shrink a web server's attack surface after an audit, engineers alter its exposed admin port so external scans find one fewer service. Which action did they take?",
     "enemies": [
       "L30030",
       "T30024",
@@ -4298,22 +4207,22 @@
       {
         "id": "A",
         "text": "Encrypting the stored card data on the server",
-        "rationale": "Encrypting the stored card data acts on the other audit finding, but the team made its change to the flagged port and the scan now lists one fewer reachable service."
+        "rationale": "Encrypting stored data protects confidentiality at rest rather than removing a reachable service on the flagged port."
       },
       {
         "id": "B",
         "text": "Moving the admin port to a new port number",
-        "rationale": "Moving the admin port acts on the flagged port, but the admin service still answers at its new number, so the scan would list the same number of services."
+        "rationale": "Moving the admin service to another port still leaves it listening, so external scans detect the same number of reachable services."
       },
       {
         "id": "C",
         "text": "Closing the admin port to outside traffic",
-        "rationale": "NIST defines the attack surface as the set of points on the boundary of a system where an attacker can try to enter. Closing the flagged admin port to outside traffic removes one such point, so the external scan lists one fewer reachable service."
+        "rationale": "NIST defines the attack surface as boundary entry points where an attacker can try to enter. Closing the admin port to outside traffic removes one entry point, reducing reachable services."
       },
       {
         "id": "D",
         "text": "Closing the shop's web port to outside traffic",
-        "rationale": "Closing a web port would also remove a reachable service from the scan, but the team made its one change to the flagged admin port."
+        "rationale": "Closing the web port removes a service, but the team specifically altered the exposed admin port."
       }
     ],
     "key": [
@@ -4324,6 +4233,9 @@
     "key_terms": [
       "Attack surface",
       "Audit"
+    ],
+    "stem_clues": [
+      "external scans find one fewer service"
     ]
   },
   {
@@ -4334,9 +4246,9 @@
     "term_id": "T3.2-012",
     "point": "T3.2-012.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "rush",
-    "stem": "MSgt Rush learns that an airman returns Monday from a six-month deployment to the same job. The airman's account still holds the files and group rights it had before the deployment, but nobody can sign in to it, and it shows no use for six months. Under NIST SP 800-53 AC-2, which account action fits the airman's return on Monday?",
+    "stem": "MSgt Rush prepares for an airman returning to the same role whose dormant account still retains its files and permissions. Under NIST SP 800-53 AC-2, which account step applies?",
     "enemies": [
       "L30057"
     ],
@@ -4360,7 +4272,7 @@
       {
         "id": "D",
         "text": "Remove the existing account",
-        "rationale": "AC-2 lists remove as an action separate from enable, and removing the account would take away the files and group rights the airman needs on Monday."
+        "rationale": "AC-2 lists remove as an action separate from enable, and removing the account would discard the files and permissions the returning airman needs."
       }
     ],
     "key": [
@@ -4370,6 +4282,9 @@
     "logit": null,
     "key_terms": [
       "NIST SP 800-53"
+    ],
+    "stem_clues": [
+      "returning to the same role"
     ]
   },
   {

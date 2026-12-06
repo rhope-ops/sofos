@@ -106,7 +106,7 @@
     "format": "single",
     "level": 2,
     "setting": "rush",
-    "stem": "During a morning shift, MSgt Rush reviews alerts showing that a scheduling portal hosting sensitive personnel rosters is timing out for all squadron workstations after an unplanned storage failover. Database write queues are paused during recovery, leaving staff unable to reach the portal for two hours. Which security objective is primarily affected by this outage?",
+    "stem": "After a storage failover pauses database queues, MSgt Rush sees a scheduling portal time out for squadron workstations for two hours. Which security objective is affected?",
     "enemies": [
       "L10001",
       "L10002",
@@ -117,7 +117,7 @@
       {
         "id": "A",
         "text": "Confidentiality",
-        "rationale": "Although the portal holds sensitive rosters, the incident disrupts service reachability rather than disclosing records."
+        "rationale": "Although the portal stores scheduling records, the incident disrupts service reachability rather than disclosing records."
       },
       {
         "id": "B",
@@ -144,8 +144,8 @@
       "Failover"
     ],
     "stem_clues": [
-      "unplanned storage failover",
-      "unable to reach"
+      "storage failover",
+      "squadron workstations"
     ]
   },
   {
@@ -209,9 +209,9 @@
     "term_id": "T1.1-002",
     "point": "T1.1-002.dis",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
-    "stem": "After a help-desk technician signs in with a smart card and PIN, the file server checks an access control list to determine whether the account may open the finance share. Which AAA function grants that approval to open the share?",
+    "stem": "After a technician signs in, a file server checks an ACL to see if the account may open a finance share. Which AAA function grants that approval?",
     "enemies": [
       "L10004",
       "L10006",
@@ -227,7 +227,7 @@
       {
         "id": "B",
         "text": "Authentication",
-        "rationale": "The smart card and PIN sign-in already completed identity verification before the file server checked share rights."
+        "rationale": "The initial sign-in already completed identity verification before the file server checked the ACL."
       },
       {
         "id": "C",
@@ -246,12 +246,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "AAA",
-      "Access control"
+      "AAA"
     ],
     "stem_clues": [
-      "AAA function grants",
-      "approval to open"
+      "AAA function grants"
     ]
   },
   {
@@ -476,7 +474,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "An engineering team is modernizing access to internal payroll, billing, and HR applications for both campus and remote staff. The design requires evaluating requester eligibility before granting a separate session to each individual application. Which security architecture specifies this per-session approach?",
+    "stem": "An engineering team requires checking user eligibility before opening a separate session to each internal payroll or HR application. Which security architecture specifies this approach?",
     "enemies": [
       "L10011",
       "L30038",
@@ -511,11 +509,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "HR"
+      "HR",
+      "User"
     ],
     "stem_clues": [
-      "evaluating requester eligibility",
-      "granting a separate session"
+      "separate session"
     ]
   },
   {
@@ -1273,7 +1271,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "An engineering squad plans to expose a new telemetry endpoint on a customer-facing API gateway during Friday maintenance. The squad is mapping required governance gates across the release timeline. At which lifecycle stage must the security and privacy impact evaluation occur?",
+    "stem": "A squad plans to expose a new API gateway endpoint during Friday maintenance. At which release stage must the security and privacy impact evaluation occur?",
     "enemies": [
       "L10026",
       "T10007"
@@ -1312,7 +1310,7 @@
       "Impact"
     ],
     "stem_clues": [
-      "governance gates across the release timeline",
+      "API gateway endpoint",
       "privacy impact evaluation"
     ]
   },
@@ -1709,7 +1707,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A manufacturing plant schedules monthly operating-system patching for its assembly-line control servers, which run legacy vendor software and handle continuous production telemetry. Operations leadership plans a two-hour maintenance pause and reserves an additional contingency window in the production schedule. Which operational risk justifies reserving that contingency window?",
+    "stem": "A manufacturing plant schedules a two-hour Sunday maintenance slot on assembly-line servers to install vendor security fixes and reserves an extra fallback period. What justifies that extra period?",
     "enemies": [
       "L10039",
       "T10014"
@@ -1743,12 +1741,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Operational",
       "Servers"
     ],
     "stem_clues": [
-      "schedules monthly operating-system patching",
-      "operational risk justifies"
+      "extra fallback period"
     ]
   },
   {
@@ -1869,7 +1865,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "Over six months, a cloud engineering team adds an internal microservice tier, moves two database replicas into an isolated subnet, and alters east-west routing. An auditor now finds that the team's approved architecture documentation still shows last year's flat subnet layout. Which action addresses this finding?",
+    "stem": "A cloud group deployed a microservice tier, moved database replicas, and altered routing, leaving last year's flat subnet diagram out of date. How should they resolve this?",
     "enemies": [
       "T10019"
     ],
@@ -1905,8 +1901,7 @@
       "Updating diagrams"
     ],
     "stem_clues": [
-      "isolated subnet",
-      "east-west routing"
+      "database replicas"
     ]
   },
   {
@@ -2177,7 +2172,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "DNSSEC",
+      "Domain Name System Security Extensions (DNSSEC)",
       "Self-signed"
     ],
     "stem_clues": [
@@ -2449,9 +2444,9 @@
     "term_id": "T1.3-006",
     "point": "T1.3-006.ide",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush inspects a packet trace showing an online status responder returning \"good\" for serial number 4A19 during a server handshake. The responder signs the reply with its delegated key, and the server's active date window is current. What does that \"good\" state confirm?",
+    "stem": "MSgt Rush inspects a TLS handshake where an online status responder returns a signed \"good\" reply for the presented leaf credential. What does that state confirm?",
     "enemies": [
       "L10052",
       "L10053",
@@ -2486,11 +2481,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Active"
+      "TLS"
     ],
     "stem_clues": [
-      "delegated key",
-      "server's active date"
+      "online status responder"
     ]
   },
   {
@@ -2906,7 +2900,7 @@
     "format": "single",
     "level": 4,
     "setting": "rush",
-    "stem": "An airman audits a server's enabled cipher list against NIST SP 800-52 Rev. 2 protocol version guidance. Based on the terminal output, which finding accurately describes the server's TLS 1.2 and TLS 1.3 posture?",
+    "stem": "An airman checks a server's cipher list against NIST SP 800-52 Revision 2, which mandates TLS 1.2 and recommends TLS 1.3. Based on the terminal output, what is the posture?",
     "enemies": [
       "T10045"
     ],
@@ -2951,8 +2945,7 @@
       "RSA"
     ],
     "stem_clues": [
-      "SP 800-52 Rev. 2 protocol",
-      "TLS 1.2 and TLS 1.3"
+      "SP 800-52 Revision 2"
     ]
   },
   {
@@ -3759,8 +3752,7 @@
     "setting": "neutral",
     "stem": "An administrator protects sensitive project folders with OS-native file and folder encryption rather than an encrypted container. Under NIST SP 800-111, what remains visible to another user who has filesystem access?",
     "enemies": [
-      "L10083",
-      "T10071"
+      "L10083"
     ],
     "ref_label": "SP 800-111 Guide to Storage Encryption Technologies for End User Devices — Section 3.1.3 File/folder encryption",
     "answers": [
@@ -4261,8 +4253,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "ECC / ECDSA",
-      "Security strength: 112 bits minimum, 128 bits preferred"
+      "Security strength: 112 bits minimum, 128 bits preferred",
+      "Secure Sockets Layer 3.0 / Transport Layer Security 1.0 and 1.1 (SSL/TLS, deprecated)"
     ],
     "stem_clues": [
       "cryptographic scheme forms",
@@ -4313,8 +4305,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "ML-KEM and ML-DSA (post-quantum)",
-      "SHA-1"
+      "ML-KEM"
     ],
     "stem_clues": [
       "standard is specified",
@@ -4722,7 +4713,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "ML-KEM and ML-DSA (post-quantum)"
+      "Secure Hash Algorithm 256 (SHA-256)",
+      "Secure Hash Algorithm 3 (SHA-3)"
     ],
     "stem_clues": [
       "algorithm family in NIST FIPS 204"
@@ -4929,8 +4921,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "ECC / ECDSA",
-      "3DES (TDEA)"
+      "Elliptic Curve Cryptography / Elliptic Curve Digital Signature Algorithm (ECC/ECDSA)",
+      "Triple Data Encryption Standard (3DES / TDEA)"
     ],
     "stem_clues": [
       "SP 800-131A Revision 2",
@@ -4993,8 +4985,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "ECC / ECDSA",
-      "ML-KEM and ML-DSA (post-quantum)"
+      "Triple Data Encryption Standard (3DES / TDEA)",
+      "Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM)"
     ],
     "stem_clues": [
       "properties can a digital"
@@ -5092,8 +5084,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "ML-KEM and ML-DSA (post-quantum)",
-      "Transport/communication"
+      "Transport/communication",
+      "Data Encryption Standard (DES)"
     ],
     "stem_clues": [
       "integrated circuit built",
@@ -5863,7 +5855,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A security team prepares to deploy a critical patch to a shared cryptographic library on a billing server. Staging tests show that an internal reporting tool calls a deprecated function removed in the patched release. Under enterprise patch management planning, which action resolves this compatibility issue before rollout?",
+    "stem": "Before patching a cryptographic library on a billing server, staging tests show an internal reporting tool calls a removed function. Under patch management, which action resolves this?",
     "enemies": [
       "T10018"
     ],
@@ -5899,8 +5891,7 @@
       "Dependencies"
     ],
     "stem_clues": [
-      "deploy a critical patch",
-      "enterprise patch management"
+      "patch management"
     ]
   },
   {
@@ -6261,8 +6252,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "ECC / ECDSA",
-      "AES"
+      "Elliptic Curve Cryptography / Elliptic Curve Digital Signature Algorithm (ECC/ECDSA)",
+      "Advanced Encryption Standard (AES)"
     ],
     "stem_clues": [
       "digital signature algorithm",
@@ -6333,9 +6324,9 @@
     "term_id": "T1.2-008",
     "point": "T1.2-008.ide",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
-    "stem": "During a routine reconciliation review, an analyst compares an application server's approved baseline file against its active configuration and inspects the diff output shown. The change management database records no approved change request or scheduled maintenance window for this host during the reporting period. Which configuration controls show unauthorized modifications?",
+    "stem": "An analyst compares an application server's approved baseline against its running config with no approved change or maintenance window recorded. Which controls show unauthorized modifications?",
     "enemies": [
       "L10032",
       "T10043"
@@ -6375,12 +6366,10 @@
     "logit": null,
     "key_terms": [
       "Maintenance window",
-      "Active",
       "Audit"
     ],
     "stem_clues": [
-      "active configuration and inspects the diff",
-      "scheduled maintenance window"
+      "maintenance window"
     ]
   },
   {
@@ -6530,7 +6519,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A city library designs the sign-in service for its patron app, which will keep hashed passwords for about 300,000 patrons. Storage is tight, so the team wants to add as few bits as it can, and a reviewer will check the design against NIST SP 800-63B-4. Which design should the team pick?",
+    "stem": "A municipal library upgrades its patron login database so members who pick common passphrases still produce distinct database digests under NIST SP 800-63B-4. Which verifier design should the team implement?",
     "enemies": [
       "L10113",
       "T10026"
@@ -6539,23 +6528,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "One random 128-bit salt, stored once and used for every hash",
-        "rationale": "One shared salt gives every stored hash the same salt value, so salt values collide across all records."
+        "text": "Append one site-wide 128-bit random value to every record",
+        "rationale": "One site-wide value reuses the same salt across all accounts, so identical passphrases still yield colliding salt values and matching digests."
       },
       {
         "id": "B",
-        "text": "A 64-bit salt for each hash, made from the patron's join date",
-        "rationale": "Many patrons join on the same date, so their salts collide instead of being chosen to minimize salt value collisions."
+        "text": "Derive a 64-bit value from each member's enrollment date",
+        "rationale": "Members who enroll on the same day receive identical derived salts, failing the NIST SP 800-63B-4 rule to minimize salt value collisions."
       },
       {
         "id": "C",
-        "text": "A new random 24-bit salt for each hash, stored with that hash",
-        "rationale": "A 24-bit salt is shorter than the 32-bit minimum length."
+        "text": "Prepend a fixed four-character tag per membership tier",
+        "rationale": "Tier tags are both shorter than 32 bits and shared across every member in the same tier, causing widespread salt collisions."
       },
       {
         "id": "D",
-        "text": "A new random 32-bit salt for each hash, stored with that hash",
-        "rationale": "NIST SP 800-63B-4 requires a salt of at least 32 bits, chosen to minimize salt value collisions among stored hashes; a new random 32-bit salt per hash meets both with the fewest bits."
+        "text": "Assign a per-record random 64-bit value stored with each digest",
+        "rationale": "NIST SP 800-63B-4 requires salts of at least 32 bits chosen to minimize salt value collisions among stored hashes, which a per-record random 64-bit salt satisfies."
       }
     ],
     "key": [
@@ -6564,7 +6553,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Salting"
+      "NIST SP 800-63B"
+    ],
+    "stem_clues": [
+      "common passphrases"
     ]
   },
   {

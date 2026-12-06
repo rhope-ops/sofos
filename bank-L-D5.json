@@ -331,6 +331,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "NIST SP 800-63B",
       "Authentication",
       "Length"
     ],
@@ -352,8 +353,7 @@
     "stem": "When a password is used exclusively as part of a multi-factor authentication process under NIST SP 800-63B-4, what minimum length applies?",
     "enemies": [
       "L51007",
-      "L51035",
-      "T51021"
+      "L51035"
     ],
     "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management (July 2025) — Section 3.1.1.2, Password Verifiers",
     "answers": [
@@ -384,6 +384,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "NIST SP 800-63B",
       "Authentication",
       "Length"
     ],
@@ -482,6 +483,9 @@
     ],
     "hardness": null,
     "logit": null,
+    "key_terms": [
+      "National Institute of Standards and Technology Special Publication 800-63B (NIST SP 800-63B; Digital Identity Guidelines: Authentication)"
+    ],
     "stem_clues": [
       "archival",
       "documents Internet technical specifications"
@@ -612,7 +616,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "FIPS 140-3"
+      "Federal Information Processing Standard 140-3 (FIPS 140-3)"
     ],
     "stem_clues": [
       "validated cryptographic",
@@ -1343,7 +1347,7 @@
     "format": "single",
     "level": 3,
     "setting": "rush",
-    "stem": "An internal audit of a portal managed by MSgt Rush finds that users routinely reuse the same base passphrase with incrementing trailing numbers each quarter, weakening credential entropy. Which NIST SP 800-63B-4 password verifier rule addresses the root cause of this habit?",
+    "stem": "An audit of MSgt Rush's portal finds users append incrementing digits to the same passphrase each quarter. Which NIST SP 800-63B-4 verifier rule addresses this?",
     "enemies": [
       "L51007",
       "L51008",
@@ -1378,12 +1382,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Reuse",
+      "NIST SP 800-63B",
       "Audit"
     ],
     "stem_clues": [
-      "passphrase with incrementing",
-      "SP 800-63B-4 password verifier rule"
+      "incrementing digits",
+      "SP 800-63B-4 verifier rule"
     ]
   },
   {
@@ -1668,7 +1672,7 @@
     "format": "choose-n",
     "level": 2,
     "setting": "neutral",
-    "stem": "A security engineer is updating media-handling procedures to align with NIST SP 800-53 Revision 5 control MP-6. Before which TWO lifecycle events must the organization sanitize system media? (Choose two.)",
+    "stem": "To align media-handling procedures with NIST SP 800-53 control MP-6, before which TWO lifecycle events must an organization sanitize system media? (Choose two.)",
     "enemies": [
       "L04307",
       "L30209",
@@ -1714,8 +1718,8 @@
       "NIST SP 800-53"
     ],
     "stem_clues": [
-      "SP 800-53 Revision 5 control MP-6",
-      "lifecycle events must the organization sanitize"
+      "SP 800-53 control MP-6",
+      "lifecycle events"
     ]
   },
   {
@@ -1775,7 +1779,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "After a quarterly review, a medical clinic flags unpatched imaging workstations and an outdated billing portal. Remediation work has stalled across clinical and administrative units with competing priorities. What action should enterprise leadership take next?",
+    "stem": "After a quarterly review flags unpatched imaging workstations and an outdated billing portal, clinical and administrative units stall over competing priorities. What should leadership do next?",
     "enemies": [
       "T52001"
     ],
@@ -1807,11 +1811,8 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Remediation"
-    ],
     "stem_clues": [
-      "enterprise leadership take"
+      "competing priorities"
     ]
   },
   {
@@ -2169,7 +2170,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "Three regional divisions track software flaws in separate spreadsheets with inconsistent status labels. The board's oversight committee wants one consistent view to weigh the divisions' exposure and choose responses. Which practice addresses this gap?",
+    "stem": "Three regional divisions track software flaws in separate spreadsheets with inconsistent labels, preventing the oversight committee from weighing enterprise exposure. Which practice fixes this?",
     "enemies": [
       "L52039",
       "T52003"
@@ -2207,7 +2208,7 @@
     ],
     "stem_clues": [
       "regional divisions track",
-      "inconsistent status labels"
+      "inconsistent labels"
     ]
   },
   {
@@ -3070,9 +3071,9 @@
     "term_id": "T5.2-011",
     "point": "T5.2-011.def",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A company's cybersecurity risk register is the input to a quarterly review. Senior leaders attend the review, results are compared with operational performance targets, and a summary goes to the external auditor. Which statement BEST characterizes the register itself under NIST IR 8286?",
+    "stem": "Under NIST IR 8286, what best characterizes how a cybersecurity risk register changes over time?",
     "enemies": [
       "L52013"
     ],
@@ -3081,22 +3082,22 @@
       {
         "id": "A",
         "text": "It establishes senior leadership's broad willingness to accept risk when setting strategic objectives",
-        "rationale": "Senior leaders attend the review, but the broad willingness to accept risk that they set is enterprise risk appetite rather than the register."
+        "rationale": "Senior leadership's broad willingness to accept risk defines enterprise risk appetite rather than the register."
       },
       {
         "id": "B",
         "text": "It defines acceptable variance thresholds around specific operational performance targets",
-        "rationale": "The review compares results with performance targets, but acceptable variance around those targets is risk tolerance rather than the register."
+        "rationale": "Acceptable variance around operational targets defines risk tolerance rather than the register."
       },
       {
         "id": "C",
         "text": "It is revised again and again as risk work across the enterprise continues",
-        "rationale": "NISTIR 8286 Section 2.1.2 states that each register evolves and matures as other risk activities take place, so each quarterly review works on a register that keeps being revised."
+        "rationale": "NIST IR 8286 states that each risk register evolves and matures as other risk activities take place."
       },
       {
         "id": "D",
         "text": "It communicates compliance control mappings to auditors and external oversight bodies",
-        "rationale": "A summary goes to the auditor, but compliance reporting to auditors is a separate assurance output rather than what characterizes the register."
+        "rationale": "Compliance mapping summaries serve audit reporting rather than describing how a risk register evolves."
       }
     ],
     "key": [
@@ -3105,7 +3106,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Operational"
+      "Reviews"
+    ],
+    "stem_clues": [
+      "changes over time"
     ]
   },
   {
@@ -3261,9 +3265,9 @@
     "term_id": "T5.2-021",
     "point": "T5.2-021.def",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A company's security lead builds the organizational context part of its NIST CSF 2.0 program and lists the cybersecurity requirements the company must understand and manage. Which three sources of such requirements does CSF 2.0 name for that list?",
+    "stem": "While defining organizational context in NIST CSF 2.0, a security lead inventories binding external compliance and agreement mandates. Which three requirement sources does CSF 2.0 name for these obligations?",
     "enemies": [],
     "ref_label": "The NIST Cybersecurity Framework (CSF) 2.0, NIST CSWP 29 (February 2024) — Appendix A, CSF Core, GV.OC-03",
     "answers": [
@@ -3294,7 +3298,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "NIST CSF"
+      "NIST CSF",
+      "Compliance"
+    ],
+    "stem_clues": [
+      "organizational context",
+      "compliance and agreement mandates"
     ]
   },
   {
@@ -3305,9 +3314,9 @@
     "term_id": "T5.2-025",
     "point": "T5.2-025.cal",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A warehouse server cluster is valued at $200,000. A regional power outage causes a 25% exposure factor and is expected to occur once every two years (ARO = 0.5). What expected yearly dollar loss should the risk team budget?",
+    "stem": "A $200,000 server cluster faces a 25% exposure factor from power outages occurring once every two years (ARO = 0.5). What yearly loss should be budgeted?",
     "enemies": [],
     "ref_label": "SY0-801 Tier 2 Consensus Quantitative Risk Formulas (D53) — SLE, ARO, and ALE Calculation",
     "answers": [
@@ -3343,7 +3352,7 @@
     ],
     "stem_clues": [
       "25% exposure factor",
-      "regional power outage"
+      "power outages"
     ]
   },
   {
@@ -3399,12 +3408,10 @@
     "term_id": "T5.3-002",
     "point": "T5.3-002.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "rush",
-    "stem": "MSgt Rush is planning a future cloud migration and wants to compare vendor pricing, delivery schedules, and market capabilities before seeking acquisition funding. Because the agency has no immediate intent to award a contract, which solicitation document should MSgt Rush issue?",
-    "enemies": [
-      "T53001"
-    ],
+    "stem": "MSgt Rush needs vendor pricing, delivery, and capability estimates for a planned cloud migration before intending to award a contract. Which solicitation document should MSgt Rush issue?",
+    "enemies": [],
     "ref_label": "48 CFR Part 15, Subpart 15.2, Solicitation and Receipt of Proposals and Information (eCFR, 2026-11-16) — 48 CFR 15.201(e)",
     "answers": [
       {
@@ -3433,12 +3440,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Expression of interest"
-    ],
     "stem_clues": [
-      "market capabilities before seeking",
-      "intent to award a contract"
+      "capability estimates",
+      "award a contract"
     ]
   },
   {
@@ -4153,7 +4157,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A healthcare organization runs patient billing on an outsourced SaaS platform. The vendor filled in a written security self-assessment at onboarding, signed a multi-year contract, and publishes release notes after each major update. Which post-onboarding practice should the organization adopt for this vendor?",
+    "stem": "A clinic runs billing on a SaaS platform whose vendor completed an onboarding self-assessment, signed a multi-year contract, and publishes update notes. Which post-onboarding practice applies?",
     "enemies": [
       "T53004"
     ],
@@ -4189,7 +4193,7 @@
       "SaaS"
     ],
     "stem_clues": [
-      "outsourced SaaS platform",
+      "SaaS platform",
       "post-onboarding"
     ]
   },
@@ -4389,7 +4393,6 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Rules of engagement",
       "Operational"
     ],
     "stem_clues": [
@@ -4526,7 +4529,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "An enterprise plans to hire the same managed security provider for several projects over three years and wants one overarching contract covering liability, billing, and dispute terms so each project only needs a short task schedule. Which agreement fits this role?",
+    "stem": "An enterprise hiring a provider for multiple future projects wants one overarching contract covering liability and billing so each project needs only a short schedule. Which fits?",
     "enemies": [],
     "ref_label": "SY0-801 Tier 2 Consensus Third-Party Agreement Definitions (D53) — Master Services Agreement (MSA)",
     "answers": [
@@ -4557,11 +4560,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "SOC 2 Type 1"
+      "Expression of interest"
     ],
     "stem_clues": [
-      "one overarching contract",
-      "each project only needs a short task schedule"
+      "liability and billing",
+      "short schedule"
     ]
   },
   {
@@ -4864,7 +4867,7 @@
     "format": "single",
     "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush is provisioning accounts for visiting contractors who will access a controlled network enclave. The enclave already publishes its acceptable conduct expectations on the intranet homepage, yet several contractors bypassed file-transfer restrictions last quarter. What must be collected before authorizing system access?",
+    "stem": "MSgt Rush provisions enclave accounts for visiting contractors who previously bypassed transfer limits despite intranet conduct banners. What must be collected before authorizing access?",
     "enemies": [
       "L51038",
       "T51016",
@@ -4898,12 +4901,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Network"
-    ],
     "stem_clues": [
-      "provisioning accounts for visiting",
-      "bypassed file-transfer restrictions"
+      "visiting contractors",
+      "bypassed transfer limits"
     ]
   },
   {
@@ -4916,7 +4916,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "An internal review shows two employees repeatedly emailed sensitive customer spreadsheets to personal webmail accounts despite clear written handling rules. Supervisors previously responded only with informal verbal reminders, producing inconsistent accountability across teams. Which governance control should the organization employ?",
+    "stem": "After two employees repeatedly emailed sensitive spreadsheets to personal webmail despite written rules, supervisors gave only informal verbal reminders. Which governance control should the organization employ?",
     "enemies": [
       "T54003"
     ],
@@ -4948,10 +4948,6 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "Legal orders",
-      "Right to be forgotten"
-    ],
     "stem_clues": [
       "governance control",
       "organization employ"
@@ -5499,7 +5495,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A credit union plans to send customer account details to a nonaffiliated retail partner. The partner will use the details for its own marketing offers. What must the credit union give its customers?",
+    "stem": "A credit union plans to share customer account details with an unaffiliated retail partner for the partner's own marketing offers. What must it give customers?",
     "enemies": [
       "L54011",
       "T54005"
@@ -5536,7 +5532,7 @@
       "Customers"
     ],
     "stem_clues": [
-      "nonaffiliated retail partner"
+      "unaffiliated retail partner"
     ]
   },
   {
@@ -5598,9 +5594,9 @@
     "term_id": "T5.4-015",
     "point": "T5.4-015.def",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A patient pays the full bill for a clinic procedure out of pocket. The patient fears the health plan would raise premiums if it learned of the procedure. Which HIPAA Privacy Rule right should the clinic tell the patient to use?",
+    "stem": "Under the HIPAA Privacy Rule, which right lets a patient ask a clinic to limit disclosures of visit records?",
     "enemies": [
       "L54016"
     ],
@@ -5614,7 +5610,7 @@
       {
         "id": "B",
         "text": "Request an accounting of disclosures made to the insurer",
-        "rationale": "An accounting lists disclosures after they happen, so it cannot keep claim data from going to the health plan."
+        "rationale": "An accounting lists disclosures after they occur, so it cannot restrict the clinic from sharing visit records."
       },
       {
         "id": "C",
@@ -5634,8 +5630,7 @@
     "logit": null,
     "key_terms": [
       "HIPAA",
-      "Privacy",
-      "Health"
+      "Privacy"
     ],
     "stem_clues": [
       "HIPAA Privacy Rule"
@@ -6259,7 +6254,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "ISO/IEC 27001",
+      "International Organization for Standardization / International Electrotechnical Commission 27001 (ISO 27001)",
       "Benchmarking"
     ],
     "stem_clues": [
@@ -6382,10 +6377,7 @@
       "4": "Current findings from an outside firm cover every control, so no new or partial assessment is needed; SP 800-37 makes the authorizing official's explicit acceptance of risk the final action before the system is placed into operation."
     },
     "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "ISO/IEC 27001"
-    ]
+    "logit": null
   },
   {
     "id": "L55012",
@@ -6674,7 +6666,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "FedRAMP (US federal cloud)"
+      "Federal Risk and Authorization Management Program (FedRAMP, US federal cloud)"
     ],
     "stem_clues": [
       "Authorized evaluators attempt",
@@ -6914,7 +6906,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "PCI DSS"
+      "Payment Card Industry Data Security Standard (PCI DSS)"
     ],
     "stem_clues": [
       "transaction standard designed"
@@ -7010,7 +7002,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "CIS Critical Security Controls"
+      "Center for Internet Security (CIS) Critical Security Controls"
     ],
     "stem_clues": [
       "safeguard framework",
@@ -7059,7 +7051,7 @@
     "logit": null,
     "key_terms": [
       "Cyber Kill Chain",
-      "ISO 31000"
+      "Network and Information Security Directive 2 (NIS2, European Union)"
     ],
     "stem_clues": [
       "organizes 197",
@@ -7107,8 +7099,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "EU AI Act",
-      "CCPA / CPRA (California)"
+      "European Union Artificial Intelligence Act (EU AI Act)",
+      "California Consumer Privacy Act / California Privacy Rights Act (CCPA/CPRA, California)"
     ],
     "stem_clues": [
       "rules protecting natural persons with regard"
@@ -7260,7 +7252,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "NIST Cybersecurity Framework 2.0 (United States)"
+      "National Institute of Standards and Technology Cybersecurity Framework 2.0 (NIST CSF, United States)"
     ],
     "stem_clues": [
       "organize cybersecurity",
@@ -7463,7 +7455,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "SOC 2",
+      "System and Organization Controls 2 (SOC 2)",
       "Benchmarking"
     ],
     "stem_clues": [
@@ -7511,8 +7503,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "FedRAMP (US federal cloud)",
-      "ISO/IEC 27001"
+      "Federal Risk and Authorization Management Program (FedRAMP, US federal cloud)",
+      "International Organization for Standardization / International Electrotechnical Commission 27001 (ISO 27001)"
     ],
     "stem_clues": [
       "subcontractors to safeguard Federal Contract Information"
@@ -7716,9 +7708,9 @@
     "term_id": "T5.5-007",
     "point": "T5.5-007.def",
     "format": "single",
-    "level": 2,
+    "level": 1,
     "setting": "neutral",
-    "stem": "A cybersecurity analyst pivots across recurring intrusions by mapping four linked elements for each event: the actor behind it, the malware deployed, the command servers used, and the targeted organization. Which framework structures events into these four vertices?",
+    "stem": "An investigator maps each recurring event across four linked vertices: adversary actor, deployed malware, command infrastructure, and targeted organization. Which framework uses these four vertices?",
     "enemies": [],
     "ref_label": "Diamond Model of Intrusion Analysis — Core Vertices (D53) — Core Features",
     "answers": [
@@ -7749,12 +7741,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Targeted",
-      "Servers"
+      "Targeted"
     ],
     "stem_clues": [
-      "actor behind it",
-      "malware deployed, the command servers used, and the targeted organization"
+      "adversary actor",
+      "targeted organization"
     ]
   },
   {
@@ -8736,9 +8727,9 @@
     "term_id": "T5.6-002",
     "point": "T5.6-002.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "Eight months into the fiscal year, an enterprise migrates its workforce to a newly deployed cloud collaboration platform with a redesigned authentication workflow. Under NIST SP 800-53 Revision 5 control AT-2, which training trigger applies to this transition?",
+    "stem": "Midyear, an enterprise migrates staff onto a new cloud collaboration platform with redesigned authentication. Under NIST SP 800-53 AT-2, which literacy training trigger applies?",
     "enemies": [
       "T56002"
     ],
@@ -8776,7 +8767,7 @@
       "Training"
     ],
     "stem_clues": [
-      "SP 800-53 Revision 5 control AT-2",
+      "SP 800-53 AT-2",
       "training trigger"
     ]
   },
@@ -8982,6 +8973,9 @@
     ],
     "hardness": null,
     "logit": null,
+    "key_terms": [
+      "NIST SP 800-63B"
+    ],
     "stem_clues": [
       "blocking browser-assisted credential",
       "SP 800-63B-4 verifier"
@@ -9046,7 +9040,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "An employee finds an unmarked flash drive with no asset label in the parking garage and asks whether it can be plugged into a workstation to locate who dropped it. Which NIST SP 800-53 Revision 5 control MP-7 rule governs this situation?",
+    "stem": "An employee finds an unmarked flash drive in the garage and asks to plug it in to trace who dropped it. Which NIST SP 800-53 MP-7 rule applies?",
     "enemies": [
       "L56022",
       "T56011"
@@ -9083,8 +9077,8 @@
       "NIST SP 800-53"
     ],
     "stem_clues": [
-      "no asset label",
-      "SP 800-53 Revision 5 control MP-7"
+      "unmarked flash drive",
+      "SP 800-53 MP-7"
     ]
   },
   {
@@ -9097,7 +9091,7 @@
     "format": "choose-n",
     "level": 2,
     "setting": "neutral",
-    "stem": "An organization updates its security awareness curriculum to satisfy NIST SP 800-53 Revision 5 control enhancement AT-2(3) covering interpersonal manipulation and public-account scraping. Which TWO actions must the literacy training prepare personnel to perform? (Choose two.)",
+    "stem": "To satisfy NIST SP 800-53 enhancement AT-2(3) against interpersonal manipulation and public-account scraping, which TWO actions must literacy training teach staff? (Choose two.)",
     "enemies": [
       "L56014",
       "T56018"
@@ -9144,7 +9138,7 @@
     ],
     "stem_clues": [
       "satisfy NIST SP 800-53",
-      "literacy training prepare"
+      "literacy training teach"
     ]
   },
   {

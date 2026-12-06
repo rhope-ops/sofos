@@ -1,7 +1,7 @@
 /**
  * Exam drawer for Sofos (D48: strictly 90 questions / 90 minutes).
  * Places 4-5 PBQs first, enforces 16/24/19/27/14% domain weights and
- * 5/25/50/20% level mix with nearest-level fallback (E3), and guarantees
+ * 10/40/40/10% level mix with nearest-level fallback (E3), and guarantees
  * zero enemy item pairs (A3) on any drawn exam.
  */
 
@@ -10,7 +10,7 @@ import { createRng, shuffleList } from './presentation.mjs';
 export const EXAM_COUNT = 90;
 export const EXAM_MINUTES = 90;
 export const EXAM_WEIGHTS = { '1': 0.16, '2': 0.24, '3': 0.19, '4': 0.27, '5': 0.14 };
-export const EXAM_LEVEL_MIX = { 1: 0.05, 2: 0.25, 3: 0.50, 4: 0.20 };
+export const EXAM_LEVEL_MIX = { 1: 0.10, 2: 0.40, 3: 0.40, 4: 0.10 };
 const PBQ_FORMATS = new Set(['order', 'match', 'place']);
 
 // Return true if an item is a performance-based question (order, match, place).
@@ -402,7 +402,7 @@ function fillMcSlots(mcPool, targetTotal, pbqCount, domQuotas, levelQuotas, stat
 
 /**
  * Draw a 90-question SY0-801 practice exam with 4-5 PBQs placed first,
- * domain weights 16/24/19/27/14%, 2D domain×level allocation targeting 5/25/50/20%
+ * domain weights 16/24/19/27/14%, 2D domain×level allocation targeting 10/40/40/10%
  * (E3 nearest-level fallback), cross-session unseen-first exposure (seenIds),
  * and zero A3 enemy pairs.
  * @param {Array<object>} items Available test bank items.

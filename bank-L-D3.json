@@ -1065,9 +1065,9 @@
     "term_id": "T3.1-019",
     "point": "T3.1-019.def",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A multinational firm adopts a public hosting service to store customer files subject to national residency laws. Why does this hosting arrangement commonly complicate legal compliance verification?",
+    "stem": "An organization stores customer files in a public cloud despite national residency laws. Why is verifying geographic compliance often difficult with public cloud hosting?",
     "enemies": [],
     "ref_label": "NIST SP 800-144 Guidelines on Security and Privacy in Public Cloud Computing — Section 4.3 Compliance, Data Location",
     "answers": [
@@ -1098,14 +1098,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Verification",
       "Compliance",
-      "Public",
-      "Legal"
+      "Public"
     ],
     "stem_clues": [
-      "subject to national residency laws",
-      "complicate legal compliance verification"
+      "national residency laws",
+      "verifying geographic compliance"
     ]
   },
   {
@@ -1524,9 +1522,9 @@
     "term_id": "T3.2-002",
     "point": "T3.2-002.pla",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "An industrial plant plans to enforce network segmentation using boundary filtering appliances and unidirectional gateways. Under NIST SP 800-82 Revision 3, which precursor activity must precede applying those isolation devices?",
+    "stem": "An industrial facility is designing segmented networks using unidirectional gateways and boundary filters. Which planning task comes before placing those separation mechanisms?",
     "enemies": [
       "L30027",
       "T30041"
@@ -1560,13 +1558,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Segmentation",
-      "Filtering",
-      "Network"
+      "IPsec tunnel mode"
     ],
     "stem_clues": [
-      "segmentation using boundary",
-      "precede applying those isolation"
+      "segmented networks",
+      "unidirectional gateways and boundary filters"
     ]
   },
   {
@@ -1904,7 +1900,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A corporate laptop that joined the domain two years ago plugs into an office port that also serves contractor devices. It requests access to a payroll database through the enterprise policy engine. Which check must the policy engine make before it permits this connection?",
+    "stem": "A domain-joined corporate laptop on a port shared with contractor devices requests payroll database access. Which check must the policy engine perform before permitting it?",
     "enemies": [
       "T30026"
     ],
@@ -1923,7 +1919,7 @@
       {
         "id": "C",
         "text": "Confirm the laptop joined the corporate domain at enrollment",
-        "rationale": "Domain membership from two years ago is a one-time status, so trusting it treats the asset as inherently trusted without checking its state now."
+        "rationale": "Prior domain membership is a one-time status, so trusting it treats the asset as inherently trusted without checking its state now."
       },
       {
         "id": "D",
@@ -1941,7 +1937,7 @@
       "Domain"
     ],
     "stem_clues": [
-      "also serves contractor devices"
+      "shared with contractor devices"
     ]
   },
   {
@@ -2244,8 +2240,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "FTP (insecure)",
-      "GRE"
+      "Generic Routing Encapsulation (GRE)",
+      "IPsec tunnel mode"
     ],
     "stem_clues": [
       "secure remote login",
@@ -2574,7 +2570,6 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "L2TP",
       "Out-of-band management"
     ],
     "stem_clues": [
@@ -2625,7 +2620,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "SFTP"
+      "SSH File Transfer Protocol (SFTP)"
     ],
     "stem_clues": [
       "different kiosk each day",
@@ -3110,7 +3105,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "A treasury workflow requires one clerk to initiate wire transfers and a second clerk to approve release so no single user can commit fraud alone. Which NIST SP 800-12 Revision 1 principle primarily reduces malevolent activity without collusion?",
+    "stem": "A payment workflow requires one clerk to initiate wires and another to approve release. Which NIST SP 800-12 Revision 1 principle reduces fraud without collusion?",
     "enemies": [
       "L10012",
       "L30058",
@@ -3145,12 +3140,9 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "User"
-    ],
     "stem_clues": [
-      "SP 800-12 Revision 1",
-      "reduces malevolent activity without collusion"
+      "NIST SP 800-12 Revision 1",
+      "reduces fraud without collusion"
     ]
   },
   {
@@ -3294,8 +3286,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "FTP (insecure)",
-      "FTPS"
+      "File Transfer Protocol (FTP, insecure)",
+      "File Transfer Protocol Secure (FTPS)"
     ],
     "stem_clues": [
       "transfer",
@@ -3392,8 +3384,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "FTP (insecure)",
-      "SFTP"
+      "File Transfer Protocol (FTP, insecure)",
+      "SSH File Transfer Protocol (SFTP)"
     ],
     "stem_clues": [
       "OpenSSH command-line utility",
@@ -3789,9 +3781,7 @@
     "level": 1,
     "setting": "neutral",
     "stem": "What outcome does NIST SP 800-53 SC-7(18) require when a boundary protection appliance experiences an operational failure?",
-    "enemies": [
-      "T30063"
-    ],
+    "enemies": [],
     "ref_label": "NIST SP 800-53 Rev. 5 — SC-7(18) Boundary Protection | Fail Secure",
     "answers": [
       {
@@ -4524,9 +4514,9 @@
     "term_id": "T3.3-013",
     "point": "T3.3-013.pur",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A retailer wants each receipt to let the customer tell which payment card was used, while a lost receipt must not reveal the full card number. Which protection purpose meets this need?",
+    "stem": "A store wants printed receipts to hide most of a payment card number while leaving a few digits visible for customers. Which protection achieves this?",
     "enemies": [
       "L30088",
       "T30011"
@@ -4560,7 +4550,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "PCI DSS"
+      "General Data Protection Regulation (GDPR)"
+    ],
+    "stem_clues": [
+      "leaving a few digits visible"
     ]
   },
   {
@@ -4755,7 +4748,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "HIPAA"
+      "Health Insurance Portability and Accountability Act (HIPAA)"
     ],
     "stem_clues": [
       "random lookup value",
@@ -5677,7 +5670,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "GDPR"
+      "GDPR Article 8",
+      "Data controller"
     ],
     "stem_clues": [
       "European Union",
@@ -5869,7 +5863,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "PCI DSS"
+      "Payment Card Industry Data Security Standard (PCI DSS)"
     ],
     "stem_clues": [
       "card-industry security",
@@ -5979,9 +5973,9 @@
     "term_id": "T3.3-041-M01",
     "point": "T3.3-041-M01.app",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "rush",
-    "stem": "An airman advises a base youth coding club launching a public mobile game directed to players aged 9 to 12. The signup flow collects each player's username and email address. Which compliance prerequisite must the operator obtain before collecting or using those records?",
+    "stem": "An airman advises a youth club's mobile game for players aged 9 to 12 that collects usernames and emails at signup. What must the operator obtain first?",
     "enemies": [
       "L30121",
       "T30021"
@@ -6015,13 +6009,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Compliance",
-      "Public",
-      "Email"
+      "Children's Online Privacy Protection Act (COPPA)"
     ],
     "stem_clues": [
-      "signup flow collects",
-      "obtain before collecting"
+      "players aged 9 to 12",
+      "usernames and emails at signup"
     ]
   },
   {
@@ -6554,7 +6546,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A regional clinic is comparing two alternate facilities for its patient scheduling servers: at the first, the servers could run only after several weeks, and at the second, within days. Finance flags that the second carries a substantially higher recurring annual budget. Which cost factor explains that difference?",
+    "stem": "A clinic compares a recovery facility needing weeks to restore servers against a much costlier option needing days. Which factor accounts for the higher recurring expense?",
     "enemies": [
       "L30129",
       "T30047"
@@ -6591,8 +6583,8 @@
       "Servers"
     ],
     "stem_clues": [
-      "only after several weeks",
-      "substantially higher recurring annual budget"
+      "needing weeks to restore servers",
+      "costlier option needing days"
     ]
   },
   {
@@ -6872,7 +6864,7 @@
     "logit": null,
     "key_terms": [
       "Autoscaling",
-      "Redundant power supply"
+      "Redundant Array of Independent Disks 0 (RAID 0; striping, no redundancy)"
     ],
     "stem_clues": [
       "independent server nodes",
@@ -7222,7 +7214,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "RAID 0 (striping, no redundancy)",
+      "Redundant Array of Independent Disks 0 (RAID 0; striping, no redundancy)",
       "Warm"
     ],
     "stem_clues": [
@@ -7858,7 +7850,7 @@
     "logit": null,
     "key_terms": [
       "Immutability",
-      "RAID 6 (double parity)"
+      "Redundant Array of Independent Disks 6 (RAID 6; double parity)"
     ],
     "stem_clues": [
       "storage protection process",
@@ -7877,8 +7869,7 @@
     "setting": "rush",
     "stem": "MSgt Rush wants recovery points protected against ransomware that injects encrypted writes into production databases. Which backup design prevents incoming writes from automatically overwriting earlier recovery points?",
     "enemies": [
-      "L30159",
-      "T30053"
+      "L30159"
     ],
     "ref_label": "NISTIR 8374, Ransomware Risk Management: A Cybersecurity Framework Profile — Section 2 Basic Preventative Steps",
     "answers": [
@@ -9037,7 +9028,7 @@
     "logit": null,
     "key_terms": [
       "Autoscaling",
-      "RAID 0 (striping, no redundancy)"
+      "Redundant Array of Independent Disks 0 (RAID 0; striping, no redundancy)"
     ],
     "stem_clues": [
       "metric tracks",
@@ -9298,9 +9289,9 @@
     "term_id": "T3.2-011-M05",
     "point": "T3.2-011-M05.app",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush links two squadron branches with L2TPv3 pseudowires over a leased carrier backbone that carries sensitive operational files. Some frames arrive out of order, voice calls share the circuits, and a failed session can go unnoticed for minutes. Which capability must a second protocol supply for the L2TPv3 data channel?",
+    "stem": "MSgt Rush links two squadron branches using L2TPv3 pseudowires across an untrusted carrier network carrying sensitive files. Which capability must a paired protocol supply for that tunnel?",
     "enemies": [
       "L30054",
       "T30033"
@@ -9310,12 +9301,12 @@
       {
         "id": "A",
         "text": "Frame sequencing capability",
-        "rationale": "L2TPv3 can number data packets itself to keep them in order, so sequencing is not the gap a second protocol must fill."
+        "rationale": "L2TPv3 already numbers data packets to handle ordering itself, so sequencing is not the missing capability a paired protocol must supply."
       },
       {
         "id": "B",
         "text": "Session keepalive capability",
-        "rationale": "L2TPv3 sends its own keepalive messages on the control connection, so failure detection is not the gap a second protocol must fill."
+        "rationale": "L2TPv3 already sends keepalive messages on the control connection, so failure detection is not the missing capability a paired protocol must supply."
       },
       {
         "id": "C",
@@ -9325,7 +9316,7 @@
       {
         "id": "D",
         "text": "Traffic priority marking capability",
-        "rationale": "Priority marks help the voice calls compete for carrier bandwidth, but they do not secure the sensitive files on the backbone."
+        "rationale": "Priority marking helps schedule carrier bandwidth, but it does not encrypt or authenticate sensitive files across an untrusted carrier."
       }
     ],
     "key": [
@@ -9334,10 +9325,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Operational"
+      "Network"
     ],
     "stem_clues": [
-      "supply for the L2TPv3 data channel"
+      "L2TPv3 pseudowires",
+      "untrusted carrier network"
     ]
   },
   {
@@ -9586,7 +9578,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "RAID 6 (double parity)",
+      "Redundant Array of Independent Disks 6 (RAID 6; double parity)",
       "Immutability"
     ],
     "stem_clues": [

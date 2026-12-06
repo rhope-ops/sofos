@@ -480,7 +480,7 @@
   },
   {
     "id": "G-D1-031",
-    "term": "3DES (TDEA)",
+    "term": "Triple Data Encryption Standard (3DES / TDEA)",
     "acronym": "3DES",
     "domain": "1",
     "objective": "1.3",
@@ -496,7 +496,7 @@
   },
   {
     "id": "G-D1-032",
-    "term": "AES",
+    "term": "Advanced Encryption Standard (AES)",
     "acronym": "AES",
     "domain": "1",
     "objective": "1.3",
@@ -624,7 +624,7 @@
   },
   {
     "id": "G-D1-040",
-    "term": "DES",
+    "term": "Data Encryption Standard (DES)",
     "acronym": "DES",
     "domain": "1",
     "objective": "1.3",
@@ -672,7 +672,7 @@
   },
   {
     "id": "G-D1-043",
-    "term": "DNSSEC",
+    "term": "Domain Name System Security Extensions (DNSSEC)",
     "acronym": "DNSSEC",
     "domain": "1",
     "objective": "1.3",
@@ -688,7 +688,7 @@
   },
   {
     "id": "G-D1-044",
-    "term": "ECC / ECDSA",
+    "term": "Elliptic Curve Cryptography / Elliptic Curve Digital Signature Algorithm (ECC/ECDSA)",
     "acronym": "ECC/ECDSA",
     "domain": "1",
     "objective": "1.3",
@@ -784,7 +784,7 @@
   },
   {
     "id": "G-D1-050",
-    "term": "HMAC",
+    "term": "Hash-based Message Authentication Code (HMAC)",
     "acronym": "HMAC",
     "domain": "1",
     "objective": "1.3",
@@ -800,7 +800,7 @@
   },
   {
     "id": "G-D1-051",
-    "term": "HTTPS",
+    "term": "Hypertext Transfer Protocol Secure (HTTPS)",
     "acronym": "HTTPS",
     "domain": "1",
     "objective": "1.3",
@@ -816,7 +816,7 @@
   },
   {
     "id": "G-D1-052",
-    "term": "Internet Protocol Security (AH, ESP, IKEv2)",
+    "term": "Internet Protocol Security (IPsec; AH, ESP, IKEv2)",
     "acronym": "IPSec",
     "domain": "1",
     "objective": "1.3",
@@ -864,7 +864,7 @@
   },
   {
     "id": "G-D1-055",
-    "term": "MD5",
+    "term": "Message Digest 5 (MD5)",
     "acronym": "MD5",
     "domain": "1",
     "objective": "1.3",
@@ -880,8 +880,8 @@
   },
   {
     "id": "G-D1-056",
-    "term": "ML-KEM (post-quantum key encapsulation)",
-    "acronym": null,
+    "term": "Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM)",
+    "acronym": "ML-KEM",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "ML-KEM (Module-Lattice-Based Key-Encapsulation Mechanism) is a NIST post-quantum standard defined in FIPS 203 for establishing shared symmetric keys securely. It is designed to resist attacks from both classical computers and future cryptanalytically relevant quantum computers.",
@@ -896,8 +896,8 @@
   },
   {
     "id": "G-D1-057",
-    "term": "ML-KEM and ML-DSA (post-quantum)",
-    "acronym": null,
+    "term": "Module-Lattice-Based Key-Encapsulation Mechanism and Digital Signature Algorithm (ML-KEM/ML-DSA)",
+    "acronym": "ML-KEM/ML-DSA",
     "domain": "1",
     "objective": "1.3",
     "plain_definition": "ML-KEM (FIPS 203) and ML-DSA (FIPS 204) are NIST's core lattice-based post-quantum cryptographic standards. ML-KEM handles quantum-resistant key encapsulation, whereas ML-DSA provides algorithms for generating and verifying digital signatures.",
@@ -991,7 +991,7 @@
   },
   {
     "id": "G-D1-063",
-    "term": "RC4",
+    "term": "Rivest Cipher 4 (RC4)",
     "acronym": "RC4",
     "domain": "1",
     "objective": "1.3",
@@ -1039,7 +1039,7 @@
   },
   {
     "id": "G-D1-066",
-    "term": "RSA",
+    "term": "Rivest-Shamir-Adleman (RSA)",
     "acronym": "RSA",
     "domain": "1",
     "objective": "1.3",
@@ -1087,7 +1087,7 @@
   },
   {
     "id": "G-D1-069",
-    "term": "S/MIME",
+    "term": "Secure/Multipurpose Internet Mail Extensions (S/MIME)",
     "acronym": "S/MIME",
     "domain": "1",
     "objective": "1.3",
@@ -1167,7 +1167,7 @@
   },
   {
     "id": "G-D1-074",
-    "term": "SHA-1",
+    "term": "Secure Hash Algorithm 1 (SHA-1)",
     "acronym": "SHA-1",
     "domain": "1",
     "objective": "1.3",
@@ -1183,7 +1183,7 @@
   },
   {
     "id": "G-D1-075",
-    "term": "SHA-256",
+    "term": "Secure Hash Algorithm 256 (SHA-256)",
     "acronym": "SHA-256",
     "domain": "1",
     "objective": "1.3",
@@ -1199,7 +1199,7 @@
   },
   {
     "id": "G-D1-076",
-    "term": "SHA-3",
+    "term": "Secure Hash Algorithm 3 (SHA-3)",
     "acronym": "SHA-3",
     "domain": "1",
     "objective": "1.3",
@@ -1215,7 +1215,7 @@
   },
   {
     "id": "G-D1-077",
-    "term": "SHA-512",
+    "term": "Secure Hash Algorithm 512 (SHA-512)",
     "acronym": "SHA-512",
     "domain": "1",
     "objective": "1.3",
@@ -1231,7 +1231,7 @@
   },
   {
     "id": "G-D1-078",
-    "term": "SSH",
+    "term": "Secure Shell (SSH)",
     "acronym": "SSH",
     "domain": "1",
     "objective": "1.3",
@@ -1247,7 +1247,7 @@
   },
   {
     "id": "G-D1-079",
-    "term": "SSL 3.0 / TLS 1.0 / TLS 1.1 (deprecated)",
+    "term": "Secure Sockets Layer 3.0 / Transport Layer Security 1.0 and 1.1 (SSL/TLS, deprecated)",
     "acronym": "SSL/TLS",
     "domain": "1",
     "objective": "1.3",
@@ -1295,7 +1295,7 @@
   },
   {
     "id": "G-D1-082",
-    "term": "TLS 1.2",
+    "term": "Transport Layer Security 1.2 (TLS 1.2)",
     "acronym": "TLS 1.2",
     "domain": "1",
     "objective": "1.3",
@@ -1311,7 +1311,7 @@
   },
   {
     "id": "G-D1-083",
-    "term": "TLS 1.3",
+    "term": "Transport Layer Security 1.3 (TLS 1.3)",
     "acronym": "TLS 1.3",
     "domain": "1",
     "objective": "1.3",
@@ -1391,7 +1391,7 @@
   },
   {
     "id": "G-D1-088",
-    "term": "WPA3",
+    "term": "Wi-Fi Protected Access 3 (WPA3)",
     "acronym": "WPA3",
     "domain": "1",
     "objective": "1.3",
@@ -2316,8 +2316,8 @@
   },
   {
     "id": "G-D2-056",
-    "term": "Managed service providers",
-    "acronym": null,
+    "term": "Managed service providers (MSPs)",
+    "acronym": "MSP",
     "domain": "2",
     "objective": "2.3",
     "plain_definition": "Managed service providers (MSPs) are external vendors granted privileged access to administer a client's on-premises or cloud infrastructure. Because MSPs hold elevated permissions across many customers, compromising one provider can enable widespread supply chain attacks.",
@@ -2668,7 +2668,7 @@
   },
   {
     "id": "G-D2-078",
-    "term": "Virtual Network Computing",
+    "term": "Virtual Network Computing (VNC)",
     "acronym": "VNC",
     "domain": "2",
     "objective": "2.3",
@@ -2810,7 +2810,7 @@
   },
   {
     "id": "G-D2-087",
-    "term": "Dynamic Host Configuration Protocol (UDP 67/68)",
+    "term": "Dynamic Host Configuration Protocol (DHCP) - UDP 67/68",
     "acronym": "DHCP",
     "domain": "2",
     "objective": "2.4",
@@ -2826,7 +2826,7 @@
   },
   {
     "id": "G-D2-088",
-    "term": "Domain Name System (UDP/TCP 53)",
+    "term": "Domain Name System (DNS) - UDP/TCP 53",
     "acronym": "DNS",
     "domain": "2",
     "objective": "2.4",
@@ -2842,7 +2842,7 @@
   },
   {
     "id": "G-D2-089",
-    "term": "FTP - TCP 20/21",
+    "term": "File Transfer Protocol (FTP) - TCP 20/21",
     "acronym": "FTP",
     "domain": "2",
     "objective": "2.4",
@@ -2874,7 +2874,7 @@
   },
   {
     "id": "G-D2-091",
-    "term": "HTTP - TCP 80",
+    "term": "Hypertext Transfer Protocol (HTTP) - TCP 80",
     "acronym": "HTTP",
     "domain": "2",
     "objective": "2.4",
@@ -2890,7 +2890,7 @@
   },
   {
     "id": "G-D2-092",
-    "term": "HTTPS - TCP 443",
+    "term": "Hypertext Transfer Protocol Secure (HTTPS) - TCP 443",
     "acronym": "HTTPS",
     "domain": "2",
     "objective": "2.4",
@@ -2906,8 +2906,8 @@
   },
   {
     "id": "G-D2-093",
-    "term": "Identity providers",
-    "acronym": null,
+    "term": "Identity providers (IdPs)",
+    "acronym": "IdP",
     "domain": "2",
     "objective": "2.4",
     "plain_definition": "Identity providers (IdPs) are trusted services in federated authentication that verify a user's identity and issue signed assertions to relying applications. Compromising an IdP gives attackers the ability to forge logins across every connected service.",
@@ -2922,7 +2922,7 @@
   },
   {
     "id": "G-D2-094",
-    "term": "IMAP - TCP 143",
+    "term": "Internet Message Access Protocol (IMAP) - TCP 143",
     "acronym": "IMAP",
     "domain": "2",
     "objective": "2.4",
@@ -2938,7 +2938,7 @@
   },
   {
     "id": "G-D2-095",
-    "term": "IMAPS - TCP 993",
+    "term": "Internet Message Access Protocol Secure (IMAPS) - TCP 993",
     "acronym": "IMAPS",
     "domain": "2",
     "objective": "2.4",
@@ -3002,7 +3002,7 @@
   },
   {
     "id": "G-D2-099",
-    "term": "LDAP - TCP 389",
+    "term": "Lightweight Directory Access Protocol (LDAP) - TCP 389",
     "acronym": "LDAP",
     "domain": "2",
     "objective": "2.4",
@@ -3018,7 +3018,7 @@
   },
   {
     "id": "G-D2-100",
-    "term": "LDAPS - TCP 636",
+    "term": "Lightweight Directory Access Protocol Secure (LDAPS) - TCP 636",
     "acronym": "LDAPS",
     "domain": "2",
     "objective": "2.4",
@@ -3098,7 +3098,7 @@
   },
   {
     "id": "G-D2-105",
-    "term": "NTP - UDP 123",
+    "term": "Network Time Protocol (NTP) - UDP 123",
     "acronym": "NTP",
     "domain": "2",
     "objective": "2.4",
@@ -3146,7 +3146,7 @@
   },
   {
     "id": "G-D2-108",
-    "term": "POP3 - TCP 110",
+    "term": "Post Office Protocol version 3 (POP3) - TCP 110",
     "acronym": "POP3",
     "domain": "2",
     "objective": "2.4",
@@ -3162,7 +3162,7 @@
   },
   {
     "id": "G-D2-109",
-    "term": "POP3S - TCP 995",
+    "term": "Post Office Protocol version 3 Secure (POP3S) - TCP 995",
     "acronym": "POP3S",
     "domain": "2",
     "objective": "2.4",
@@ -3210,7 +3210,7 @@
   },
   {
     "id": "G-D2-112",
-    "term": "RADIUS - UDP 1812/1813",
+    "term": "Remote Authentication Dial-In User Service (RADIUS) - UDP 1812/1813",
     "acronym": "RADIUS",
     "domain": "2",
     "objective": "2.4",
@@ -3226,7 +3226,7 @@
   },
   {
     "id": "G-D2-113",
-    "term": "RDP - TCP/UDP 3389",
+    "term": "Remote Desktop Protocol (RDP) - TCP/UDP 3389",
     "acronym": "RDP",
     "domain": "2",
     "objective": "2.4",
@@ -3258,7 +3258,7 @@
   },
   {
     "id": "G-D2-115",
-    "term": "RFID",
+    "term": "Radio-frequency identification (RFID)",
     "acronym": "RFID",
     "domain": "2",
     "objective": "2.4",
@@ -3338,7 +3338,7 @@
   },
   {
     "id": "G-D2-120",
-    "term": "SMB - TCP 445",
+    "term": "Server Message Block (SMB) - TCP 445",
     "acronym": "SMB",
     "domain": "2",
     "objective": "2.4",
@@ -3354,7 +3354,7 @@
   },
   {
     "id": "G-D2-121",
-    "term": "SMTP - TCP 25",
+    "term": "Simple Mail Transfer Protocol (SMTP) - TCP 25",
     "acronym": "SMTP",
     "domain": "2",
     "objective": "2.4",
@@ -3370,7 +3370,7 @@
   },
   {
     "id": "G-D2-122",
-    "term": "SMTP submission - TCP 587",
+    "term": "Simple Mail Transfer Protocol (SMTP) submission - TCP 587",
     "acronym": "SMTP",
     "domain": "2",
     "objective": "2.4",
@@ -3386,7 +3386,7 @@
   },
   {
     "id": "G-D2-123",
-    "term": "SNMP - UDP 161/162",
+    "term": "Simple Network Management Protocol (SNMP) - UDP 161/162",
     "acronym": "SNMP",
     "domain": "2",
     "objective": "2.4",
@@ -3402,7 +3402,7 @@
   },
   {
     "id": "G-D2-124",
-    "term": "SSH (also SFTP, SCP) - TCP 22",
+    "term": "Secure Shell (SSH; also SFTP, SCP) - TCP 22",
     "acronym": "SSH",
     "domain": "2",
     "objective": "2.4",
@@ -3418,7 +3418,7 @@
   },
   {
     "id": "G-D2-125",
-    "term": "SSL 3.0",
+    "term": "Secure Sockets Layer version 3.0 (SSL 3.0)",
     "acronym": "SSL 3.0",
     "domain": "2",
     "objective": "2.4",
@@ -3466,7 +3466,7 @@
   },
   {
     "id": "G-D2-128",
-    "term": "TFTP - UDP 69",
+    "term": "Trivial File Transfer Protocol (TFTP) - UDP 69",
     "acronym": "TFTP",
     "domain": "2",
     "objective": "2.4",
@@ -3512,7 +3512,7 @@
   },
   {
     "id": "G-D2-131",
-    "term": "TLS 1.0 and 1.1",
+    "term": "Transport Layer Security 1.0 and 1.1 (TLS)",
     "acronym": "TLS",
     "domain": "2",
     "objective": "2.4",
@@ -3638,7 +3638,7 @@
   },
   {
     "id": "G-D2-139",
-    "term": "VNC - TCP 5900",
+    "term": "Virtual Network Computing (VNC) - TCP 5900",
     "acronym": "VNC",
     "domain": "2",
     "objective": "2.4",
@@ -3654,7 +3654,7 @@
   },
   {
     "id": "G-D2-140",
-    "term": "WEP",
+    "term": "Wired Equivalent Privacy (WEP)",
     "acronym": "WEP",
     "domain": "2",
     "objective": "2.4",
@@ -3686,7 +3686,7 @@
   },
   {
     "id": "G-D2-142",
-    "term": "WPA2",
+    "term": "Wi-Fi Protected Access 2 (WPA2)",
     "acronym": "WPA2",
     "domain": "2",
     "objective": "2.4",
@@ -3750,8 +3750,8 @@
   },
   {
     "id": "G-D2-146",
-    "term": "Adversary-in-the-middle phishing proxy",
-    "acronym": null,
+    "term": "Adversary-in-the-middle (AiTM) phishing proxy",
+    "acronym": "AiTM",
     "domain": "2",
     "objective": "2.5",
     "plain_definition": "An adversary-in-the-middle (AiTM) phishing proxy sits transparently between a victim's browser and the real login portal to relay traffic in real time. By forwarding both credentials and MFA responses, the proxy captures valid session cookies after authentication succeeds.",
@@ -5137,7 +5137,7 @@
   },
   {
     "id": "G-D2-233",
-    "term": "TACACS+ - TCP 49",
+    "term": "Terminal Access Controller Access-Control System Plus (TACACS+) - TCP 49",
     "acronym": "TACACS+",
     "domain": "2",
     "objective": "2.4",
@@ -5598,7 +5598,7 @@
   },
   {
     "id": "G-D3-029",
-    "term": "FTP (insecure)",
+    "term": "File Transfer Protocol (FTP, insecure)",
     "acronym": "FTP",
     "domain": "3",
     "objective": "3.2",
@@ -5614,7 +5614,7 @@
   },
   {
     "id": "G-D3-030",
-    "term": "FTPS",
+    "term": "File Transfer Protocol Secure (FTPS)",
     "acronym": "FTPS",
     "domain": "3",
     "objective": "3.2",
@@ -5630,7 +5630,7 @@
   },
   {
     "id": "G-D3-031",
-    "term": "GRE",
+    "term": "Generic Routing Encapsulation (GRE)",
     "acronym": "GRE",
     "domain": "3",
     "objective": "3.2",
@@ -5725,7 +5725,7 @@
   },
   {
     "id": "G-D3-037",
-    "term": "L2TP",
+    "term": "Layer 2 Tunneling Protocol (L2TP)",
     "acronym": "L2TP",
     "domain": "3",
     "objective": "3.2",
@@ -5805,7 +5805,7 @@
   },
   {
     "id": "G-D3-042",
-    "term": "SCP",
+    "term": "Secure Copy Protocol (SCP)",
     "acronym": "SCP",
     "domain": "3",
     "objective": "3.2",
@@ -5853,7 +5853,7 @@
   },
   {
     "id": "G-D3-045",
-    "term": "SFTP",
+    "term": "SSH File Transfer Protocol (SFTP)",
     "acronym": "SFTP",
     "domain": "3",
     "objective": "3.2",
@@ -5901,7 +5901,7 @@
   },
   {
     "id": "G-D3-048",
-    "term": "TFTP (insecure)",
+    "term": "Trivial File Transfer Protocol (TFTP, insecure)",
     "acronym": "TFTP",
     "domain": "3",
     "objective": "3.2",
@@ -5917,7 +5917,7 @@
   },
   {
     "id": "G-D3-049",
-    "term": "TLS (SSL) VPN",
+    "term": "Transport Layer Security / Secure Sockets Layer Virtual Private Network (TLS/SSL VPN)",
     "acronym": "TLS/SSL VPN",
     "domain": "3",
     "objective": "3.2",
@@ -5981,7 +5981,7 @@
   },
   {
     "id": "G-D3-053",
-    "term": "CCPA / CPRA",
+    "term": "California Consumer Privacy Act / California Privacy Rights Act (CCPA/CPRA)",
     "acronym": "CCPA/CPRA",
     "domain": "3",
     "objective": "3.3",
@@ -6013,7 +6013,7 @@
   },
   {
     "id": "G-D3-055",
-    "term": "COPPA",
+    "term": "Children's Online Privacy Protection Act (COPPA)",
     "acronym": "COPPA",
     "domain": "3",
     "objective": "3.3",
@@ -6236,7 +6236,7 @@
   },
   {
     "id": "G-D3-069",
-    "term": "FERPA",
+    "term": "Family Educational Rights and Privacy Act (FERPA)",
     "acronym": "FERPA",
     "domain": "3",
     "objective": "3.3",
@@ -6268,7 +6268,7 @@
   },
   {
     "id": "G-D3-071",
-    "term": "GDPR",
+    "term": "General Data Protection Regulation (GDPR)",
     "acronym": "GDPR",
     "domain": "3",
     "objective": "3.3",
@@ -6348,7 +6348,7 @@
   },
   {
     "id": "G-D3-076",
-    "term": "HIPAA",
+    "term": "Health Insurance Portability and Accountability Act (HIPAA)",
     "acronym": "HIPAA",
     "domain": "3",
     "objective": "3.3",
@@ -6396,8 +6396,8 @@
   },
   {
     "id": "G-D3-079",
-    "term": "PCI DSS",
-    "acronym": null,
+    "term": "Payment Card Industry Data Security Standard (PCI DSS)",
+    "acronym": "PCI DSS",
     "domain": "3",
     "objective": "3.3",
     "plain_definition": "The Payment Card Industry Data Security Standard (PCI DSS) sets baseline technical and operational security controls for entities that handle payment card accounts. Compliance helps protect cardholder data from theft and fraud across processing environments.",
@@ -6841,7 +6841,7 @@
   },
   {
     "id": "G-D3-107",
-    "term": "RAID 0 (striping, no redundancy)",
+    "term": "Redundant Array of Independent Disks 0 (RAID 0; striping, no redundancy)",
     "acronym": "RAID 0",
     "domain": "3",
     "objective": "3.4",
@@ -6857,7 +6857,7 @@
   },
   {
     "id": "G-D3-108",
-    "term": "RAID 1 (mirroring)",
+    "term": "Redundant Array of Independent Disks 1 (RAID 1; mirroring)",
     "acronym": "RAID 1",
     "domain": "3",
     "objective": "3.4",
@@ -6873,7 +6873,7 @@
   },
   {
     "id": "G-D3-109",
-    "term": "RAID 10 (mirrored stripes)",
+    "term": "Redundant Array of Independent Disks 10 (RAID 10; mirrored stripes)",
     "acronym": "RAID 10",
     "domain": "3",
     "objective": "3.4",
@@ -6889,7 +6889,7 @@
   },
   {
     "id": "G-D3-110",
-    "term": "RAID 5 (striping with parity)",
+    "term": "Redundant Array of Independent Disks 5 (RAID 5; striping with parity)",
     "acronym": "RAID 5",
     "domain": "3",
     "objective": "3.4",
@@ -6905,7 +6905,7 @@
   },
   {
     "id": "G-D3-111",
-    "term": "RAID 6 (double parity)",
+    "term": "Redundant Array of Independent Disks 6 (RAID 6; double parity)",
     "acronym": "RAID 6",
     "domain": "3",
     "objective": "3.4",
@@ -8136,8 +8136,8 @@
   },
   {
     "id": "G-D4-064",
-    "term": "CIS Benchmarks",
-    "acronym": null,
+    "term": "Center for Internet Security (CIS) Benchmarks",
+    "acronym": "CIS",
     "domain": "4",
     "objective": "4.4",
     "plain_definition": "Consensus-driven, step-by-step hardening guides published by the Center for Internet Security covering operating systems, cloud platforms, and network devices. Organizations use them as auditable baselines to lock down default vendor settings.",
@@ -8168,8 +8168,8 @@
   },
   {
     "id": "G-D4-066",
-    "term": "DISA STIGs",
-    "acronym": null,
+    "term": "Defense Information Systems Agency Security Technical Implementation Guides (DISA STIGs)",
+    "acronym": "DISA STIGs",
     "domain": "4",
     "objective": "4.4",
     "plain_definition": "Detailed configuration standards published by the Defense Information Systems Agency specifying how to harden IT products for operational use. They provide concrete checklists and remediation checks for military and high-security networks.",
@@ -8583,7 +8583,7 @@
   },
   {
     "id": "G-D4-092",
-    "term": "HOTP (counter-based)",
+    "term": "HMAC-Based One-Time Password (HOTP, counter-based)",
     "acronym": "HOTP",
     "domain": "4",
     "objective": "4.5",
@@ -8903,7 +8903,7 @@
   },
   {
     "id": "G-D4-112",
-    "term": "TOTP (time-based)",
+    "term": "Time-Based One-Time Password (TOTP)",
     "acronym": "TOTP",
     "domain": "4",
     "objective": "4.5",
@@ -9142,8 +9142,8 @@
   },
   {
     "id": "G-D4-127",
-    "term": "CIRCIA incident reporting to CISA",
-    "acronym": null,
+    "term": "Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA) incident reporting to CISA",
+    "acronym": "CIRCIA",
     "domain": "4",
     "objective": "4.7",
     "plain_definition": "A federal reporting mandate requiring covered critical infrastructure organizations to notify CISA within 72 hours of reasonably believing a major cyber incident occurred. Rapid reporting helps federal defenders warn other sectors about active threats.",
@@ -9446,8 +9446,8 @@
   },
   {
     "id": "G-D4-146",
-    "term": "SEC cyber incident disclosure (Form 8-K Item 1.05)",
-    "acronym": null,
+    "term": "Securities and Exchange Commission (SEC) cyber incident disclosure (Form 8-K Item 1.05)",
+    "acronym": "SEC",
     "domain": "4",
     "objective": "4.7",
     "plain_definition": "A federal securities rule requiring public companies to file Form 8-K Item 1.05 within four business days after determining a cybersecurity incident is material. The filing informs investors about the incident's nature, scope, and likely impact.",
@@ -10100,8 +10100,8 @@
   },
   {
     "id": "G-D5-006",
-    "term": "CIS Critical Security Controls",
-    "acronym": null,
+    "term": "Center for Internet Security (CIS) Critical Security Controls",
+    "acronym": "CIS",
     "domain": "5",
     "objective": "5.1",
     "plain_definition": "The CIS Critical Security Controls are a ranked, practical catalog of defensive measures published by the Center for Internet Security. Organizations apply these focused safeguards to systematically reduce common cyber risks and harden their infrastructure.",
@@ -10163,8 +10163,8 @@
   },
   {
     "id": "G-D5-010",
-    "term": "FIPS 140-3",
-    "acronym": null,
+    "term": "Federal Information Processing Standard 140-3 (FIPS 140-3)",
+    "acronym": "FIPS 140-3",
     "domain": "5",
     "objective": "5.1",
     "plain_definition": "FIPS 140-3 is the US federal benchmark defining strict security criteria for hardware and software cryptographic modules. Vendors validate their encryption products against this standard to prove they safeguard keys and algorithms reliably.",
@@ -10179,7 +10179,7 @@
   },
   {
     "id": "G-D5-011",
-    "term": "FIPS 197 (AES)",
+    "term": "Federal Information Processing Standard 197 (FIPS 197, Advanced Encryption Standard)",
     "acronym": "FIPS 197",
     "domain": "5",
     "objective": "5.1",
@@ -10227,8 +10227,8 @@
   },
   {
     "id": "G-D5-014",
-    "term": "NIST SP 800-63B (Digital Identity Guidelines: Authentication)",
-    "acronym": null,
+    "term": "National Institute of Standards and Technology Special Publication 800-63B (NIST SP 800-63B; Digital Identity Guidelines: Authentication)",
+    "acronym": "NIST SP 800-63B",
     "domain": "5",
     "objective": "5.1",
     "plain_definition": "NIST SP 800-63B provides federal technical standards for digital authentication and credential lifecycle management. In revision 4, it directs systems relying on single-factor passwords to enforce at least 15 characters to resist guessing and cracking.",
@@ -10893,8 +10893,8 @@
   },
   {
     "id": "G-D5-056",
-    "term": "Rules of engagement",
-    "acronym": null,
+    "term": "Rules of engagement (RoE)",
+    "acronym": "RoE",
     "domain": "5",
     "objective": "5.3",
     "plain_definition": "Rules of engagement (RoE) establish the exact scope, approved techniques, timing, and operational limits governing an authorized security test. Clear boundaries prevent testers from disrupting production systems or crossing legal lines.",
@@ -10957,7 +10957,7 @@
   },
   {
     "id": "G-D5-060",
-    "term": "SOC 2 Type 1",
+    "term": "System and Organization Controls 2 Type 1 (SOC 2 Type 1)",
     "acronym": "SOC 2 Type 1",
     "domain": "5",
     "objective": "5.3",
@@ -10973,7 +10973,7 @@
   },
   {
     "id": "G-D5-061",
-    "term": "SOC 2 Type 2",
+    "term": "System and Organization Controls 2 Type 2 (SOC 2 Type 2)",
     "acronym": "SOC 2 Type 2",
     "domain": "5",
     "objective": "5.3",
@@ -11352,8 +11352,8 @@
   },
   {
     "id": "G-D5-085",
-    "term": "CCPA / CPRA (California)",
-    "acronym": null,
+    "term": "California Consumer Privacy Act / California Privacy Rights Act (CCPA/CPRA, California)",
+    "acronym": "CCPA/CPRA",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "The California Consumer Privacy Act and its CPRA expansion grant California residents statutory rights over how businesses collect, share, and sell their personal data. Consumers gain transparency into gathered records along with rights to request deletion or limit sensitive data use.",
@@ -11368,8 +11368,8 @@
   },
   {
     "id": "G-D5-086",
-    "term": "Cloud Controls Matrix (CSA CCM)",
-    "acronym": null,
+    "term": "Cloud Security Alliance Cloud Controls Matrix (CSA CCM)",
+    "acronym": "CSA CCM",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "The Cloud Security Alliance Cloud Controls Matrix (CSA CCM) is a cybersecurity framework built specifically for cloud environments. It organizes 197 control objectives across 17 domains to help providers and customers align cloud security with global regulations.",
@@ -11384,7 +11384,7 @@
   },
   {
     "id": "G-D5-087",
-    "term": "CMMC (US defense contractors)",
+    "term": "Cybersecurity Maturity Model Certification (CMMC, US defense contractors)",
     "acronym": "CMMC",
     "domain": "5",
     "objective": "5.5",
@@ -11464,7 +11464,7 @@
   },
   {
     "id": "G-D5-092",
-    "term": "EU AI Act",
+    "term": "European Union Artificial Intelligence Act (EU AI Act)",
     "acronym": null,
     "domain": "5",
     "objective": "5.5",
@@ -11480,7 +11480,7 @@
   },
   {
     "id": "G-D5-093",
-    "term": "FedRAMP (US federal cloud)",
+    "term": "Federal Risk and Authorization Management Program (FedRAMP, US federal cloud)",
     "acronym": "FedRAMP",
     "domain": "5",
     "objective": "5.5",
@@ -11544,7 +11544,7 @@
   },
   {
     "id": "G-D5-097",
-    "term": "GDPR (European Union)",
+    "term": "General Data Protection Regulation (GDPR, European Union)",
     "acronym": "GDPR",
     "domain": "5",
     "objective": "5.5",
@@ -11560,7 +11560,7 @@
   },
   {
     "id": "G-D5-098",
-    "term": "HIPAA (United States)",
+    "term": "Health Insurance Portability and Accountability Act (HIPAA, United States)",
     "acronym": "HIPAA",
     "domain": "5",
     "objective": "5.5",
@@ -11608,7 +11608,7 @@
   },
   {
     "id": "G-D5-101",
-    "term": "ISO 31000",
+    "term": "International Organization for Standardization 31000 (ISO 31000)",
     "acronym": "ISO 31000",
     "domain": "5",
     "objective": "5.5",
@@ -11624,7 +11624,7 @@
   },
   {
     "id": "G-D5-102",
-    "term": "ISO/IEC 27001",
+    "term": "International Organization for Standardization / International Electrotechnical Commission 27001 (ISO 27001)",
     "acronym": "ISO 27001",
     "domain": "5",
     "objective": "5.5",
@@ -11640,7 +11640,7 @@
   },
   {
     "id": "G-D5-103",
-    "term": "ISO/IEC 27002",
+    "term": "International Organization for Standardization / International Electrotechnical Commission 27002 (ISO 27002)",
     "acronym": "ISO 27002",
     "domain": "5",
     "objective": "5.5",
@@ -11656,7 +11656,7 @@
   },
   {
     "id": "G-D5-104",
-    "term": "ISO/IEC 27017 and 27018",
+    "term": "International Organization for Standardization / International Electrotechnical Commission 27017 and 27018 (ISO 27017/27018)",
     "acronym": "ISO 27017/27018",
     "domain": "5",
     "objective": "5.5",
@@ -11672,7 +11672,7 @@
   },
   {
     "id": "G-D5-105",
-    "term": "ISO/IEC 27701",
+    "term": "International Organization for Standardization / International Electrotechnical Commission 27701 (ISO 27701)",
     "acronym": "ISO 27701",
     "domain": "5",
     "objective": "5.5",
@@ -11688,7 +11688,7 @@
   },
   {
     "id": "G-D5-106",
-    "term": "ISO/IEC 42001",
+    "term": "International Organization for Standardization / International Electrotechnical Commission 42001 (ISO 42001)",
     "acronym": "ISO 42001",
     "domain": "5",
     "objective": "5.5",
@@ -11720,8 +11720,8 @@
   },
   {
     "id": "G-D5-108",
-    "term": "MITRE ATT&CK",
-    "acronym": null,
+    "term": "MITRE Adversarial Tactics, Techniques, and Common Knowledge (MITRE ATT&CK)",
+    "acronym": "MITRE ATT&CK",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "MITRE ATT&CK is a publicly accessible knowledge base cataloging real-world adversary tactics, techniques, and procedures across the intrusion lifecycle. Defenders use its common taxonomy to map detections, hunt threats, and evaluate defensive coverage.",
@@ -11736,8 +11736,8 @@
   },
   {
     "id": "G-D5-109",
-    "term": "NERC CIP",
-    "acronym": null,
+    "term": "North American Electric Reliability Corporation Critical Infrastructure Protection (NERC CIP)",
+    "acronym": "NERC CIP",
     "domain": "5",
     "objective": "5.5",
     "plain_definition": "NERC CIP is a mandatory collection of reliability and cybersecurity standards protecting North American Bulk Electric Systems, including power generation plants and transmission lines above 100 kV. Utilities must enforce strict physical, electronic, and supply-chain safeguards to prevent grid disruption.",
@@ -11751,7 +11751,7 @@
   },
   {
     "id": "G-D5-110",
-    "term": "NIS2 Directive (European Union)",
+    "term": "Network and Information Security Directive 2 (NIS2, European Union)",
     "acronym": "NIS2",
     "domain": "5",
     "objective": "5.5",
@@ -11767,7 +11767,7 @@
   },
   {
     "id": "G-D5-111",
-    "term": "NIST AI Risk Management Framework (United States)",
+    "term": "National Institute of Standards and Technology AI Risk Management Framework (NIST AI RMF, United States)",
     "acronym": "NIST AI RMF",
     "domain": "5",
     "objective": "5.5",
@@ -11783,7 +11783,7 @@
   },
   {
     "id": "G-D5-112",
-    "term": "NIST Cybersecurity Framework 2.0 (United States)",
+    "term": "National Institute of Standards and Technology Cybersecurity Framework 2.0 (NIST CSF, United States)",
     "acronym": "NIST CSF",
     "domain": "5",
     "objective": "5.5",
@@ -11799,7 +11799,7 @@
   },
   {
     "id": "G-D5-113",
-    "term": "NIST SP 800-53 Rev. 5 (US federal)",
+    "term": "National Institute of Standards and Technology Special Publication 800-53 Rev. 5 (NIST SP 800-53, US federal)",
     "acronym": "NIST SP 800-53",
     "domain": "5",
     "objective": "5.5",
@@ -11910,7 +11910,7 @@
   },
   {
     "id": "G-D5-120",
-    "term": "SOC 2",
+    "term": "System and Organization Controls 2 (SOC 2)",
     "acronym": "SOC 2",
     "domain": "5",
     "objective": "5.5",

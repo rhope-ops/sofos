@@ -5,7 +5,7 @@
  */
 
 import { el, buildSubScreenBar } from './setup-ui.mjs';
-import { filterGlossary, findGlossaryEntry } from './glossary.mjs';
+import { filterGlossary, findGlossaryEntry, glossaryHeadingLetter } from './glossary.mjs';
 import { buildGlossaryToolbar, buildGlossaryEntryCard } from './glossary-ui.mjs';
 import { loadGlossary } from './data-load.mjs';
 import { navigate, goBack } from './nav.mjs';
@@ -22,9 +22,7 @@ function resolveDeepLinkEntryId(entries, entryById, rawId) {
 
 // Compute the displayed starting letter ('#' or 'A'..'Z') for a glossary entry heading.
 function glossaryEntryLetter(entry) {
-  const display = entry?.acronym && entry.acronym !== entry.term ? entry.acronym : (entry?.term || '#');
-  const ch = String(display || '#').trim().charAt(0).toUpperCase();
-  return /[A-Z]/.test(ch) ? ch : '#';
+  return glossaryHeadingLetter(entry);
 }
 
 // Build the compact Glossary top utility bar (optional ← Return when jumped from a question, plus Flashcards).

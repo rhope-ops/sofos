@@ -7,9 +7,9 @@
     "term_id": "T1.1-001",
     "point": "T1.1-001.ide",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A municipal water utility suffers a fiber cut at its telemetry hub during peak demand, blocking pump operators from viewing live pressure dashboards or issuing remote valve commands for ninety minutes. Meanwhile, the hub sensors keep logging readings to a local buffer that syncs to the central historian afterward. Which core security objective is directly compromised by this event?",
+    "stem": "A ninety-minute fiber cut blocks pump operators from dashboards and valve commands, though hub sensors keep logging locally for later sync. Which core security objective is compromised?",
     "enemies": [
       "L10003",
       "T10028",
@@ -25,7 +25,7 @@
       {
         "id": "B",
         "text": "Stored sensor records stay free of improper change",
-        "rationale": "Integrity guards against improper alteration or destruction of records, and the sensors kept logging readings that later reached the historian, with no record changed."
+        "rationale": "Integrity guards against improper alteration or destruction of records, and the sensors kept logging locally for later sync with no record changed."
       },
       {
         "id": "C",
@@ -44,12 +44,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Dashboards",
-      "Local"
+      "Dashboards"
     ],
     "stem_clues": [
-      "telemetry hub during peak",
-      "dashboards or issuing remote valve"
+      "hub sensors",
+      "valve commands"
     ]
   },
   {
@@ -169,9 +168,9 @@
     "term_id": "T1.2-001",
     "point": "T1.2-001.app",
     "format": "choose-n",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "Amid a denial-of-service flood hitting a ticketing gateway, a network responder edits a border routing filter bypassing formal governance channels to shed hostile packets immediately. After normal flow returns, pick TWO retroactive governance steps mandated for that emergency edit.",
+    "stem": "During a DoS flood, a responder modifies a border routing filter bypassing formal change channels. After normal flow returns, pick TWO mandated retroactive governance steps.",
     "enemies": [
       "L10021",
       "T10005",
@@ -213,10 +212,9 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Network"
+      "DoS"
     ],
     "stem_clues": [
-      "routing filter bypassing formal governance",
       "normal flow returns"
     ]
   },
@@ -335,9 +333,9 @@
     "term_id": "T1.2-004",
     "point": "T1.2-004.pla",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A health insurer will add a vendor's claims-scoring module to its member portal next week, and the portal handles health records and automated eligibility decisions. The insurer's annual compliance recertification is due in two months, and the vendor offers a live pilot with 5% of members. When should the security team analyze the module's security and privacy impacts?",
+    "stem": "An insurer plans to add a vendor module to its member portal next week, with a 5% pilot and recertification in two months. When must security and privacy impacts be analyzed?",
     "enemies": [
       "L10027"
     ],
@@ -370,10 +368,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Compliance",
-      "Privacy",
-      "Scoring",
-      "Health"
+      "Privacy"
     ]
   },
   {
@@ -584,9 +579,9 @@
     "term_id": "T1.2-011",
     "point": "T1.2-011.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "A retail bank's tier-one call center staff ask for direct administrative write access to core payment-switch tables so they can adjust merchant routing parameters during weekend inquiries. Which administrative-access safeguard directly governs whether this privilege can be granted?",
+    "stem": "Call center staff request direct write access to payment-switch tables to adjust merchant routing during inquiries. Which safeguard governs granting this privilege?",
     "enemies": [
       "L10130"
     ],
@@ -622,7 +617,6 @@
       "Restricted activities"
     ],
     "stem_clues": [
-      "direct administrative write",
       "adjust merchant routing"
     ]
   },
@@ -634,9 +628,9 @@
     "term_id": "T1.2-012",
     "point": "T1.2-012.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "neutral",
-    "stem": "An international airline books a Sunday outage slot to install hypervisor security updates across its baggage-routing cluster and also negotiates an extended buffer with terminal operations. What operational reality of software updates accounts for reserving that extended buffer?",
+    "stem": "An airline allocates a weekend engineering block to upgrade hypervisors on its baggage cluster and builds in post-change recovery margin. What operational risk justifies that margin?",
     "enemies": [
       "L10038",
       "T10085"
@@ -673,8 +667,7 @@
       "Operational"
     ],
     "stem_clues": [
-      "outage slot to install hypervisor",
-      "buffer with terminal"
+      "recovery margin"
     ]
   },
   {
@@ -687,7 +680,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "A database administrator installs a critical security update for a running PostgreSQL engine on a production server, yet vulnerability telemetry continues reporting the prior vulnerable version on the listening port. Which operational step is needed for the installed update to take effect?",
+    "stem": "After installing a PostgreSQL security update on a production server, vulnerability scans still report the old version running. Which step makes the update take effect?",
     "enemies": [
       "L10040"
     ],
@@ -720,10 +713,9 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Operational"
+      "Vulnerability scans"
     ],
     "stem_clues": [
-      "vulnerability telemetry continues",
       "take effect"
     ]
   },
@@ -832,9 +824,9 @@
     "term_id": "T1.2-017",
     "point": "T1.2-017.app",
     "format": "single",
-    "level": 2,
+    "level": 3,
     "setting": "rush",
-    "stem": "An airman auditing a base communications enclave discovers that engineers recently inserted an inspection proxy tier, relocated syslog collectors into a management enclave, and segmented voice gateways onto dedicated switches. The approved configuration record still depicts the prior single-tier layout. Which governance action corrects this discrepancy?",
+    "stem": "An airman finds that engineers added an inspection proxy tier and segmented voice switches, while approved records still show the old layout. Which governance action fixes this?",
     "enemies": [
       "L10043"
     ],
@@ -867,12 +859,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Record",
-      "syslog"
+      "Updating diagrams"
     ],
     "stem_clues": [
-      "inspection proxy tier",
-      "approved configuration record"
+      "inspection proxy tier"
     ]
   },
   {
@@ -931,7 +921,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "A browser security engineer inspects a stapled OCSP payload returned during an HTTPS connection and observes a signed \"good\" status for X.509 credential identifier 7C2B during its active lifetime. What does that status value specifically confirm under RFC 6960?",
+    "stem": "A browser engineer inspects a stapled OCSP payload showing a signed \"good\" status for an active X.509 certificate under RFC 6960. What does that status confirm?",
     "enemies": [
       "L10054",
       "T10036",
@@ -966,14 +956,12 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "HTTPS",
       "OCSP",
       "RFC",
       "Active"
     ],
     "stem_clues": [
-      "stapled OCSP payload",
-      "X.509 credential identifier"
+      "stapled OCSP payload"
     ]
   },
   {
@@ -1112,8 +1100,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "AES",
-      "ChaCha20-Poly1305"
+      "ChaCha20-Poly1305",
+      "Database"
     ],
     "stem_clues": [
       "architect assigns confidentiality"
@@ -1129,7 +1117,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "Auditing a test export of its password verifier table, a cloud identity provider finds identical entries for two accounts that use the same passphrase. The service configuration holds one fixed value, named hash_extra, that it applies to every record. Which remediation fixes the verifier design?",
+    "stem": "A cloud identity provider finds identical password hashes for two accounts sharing a passphrase because one fixed hash_extra value is applied everywhere. Which remediation fixes the design?",
     "enemies": [
       "L10147"
     ],
@@ -1162,8 +1150,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Remediation",
-      "Record"
+      "Remediation"
     ],
     "stem_clues": [
       "cloud identity provider"
@@ -1578,7 +1565,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "A firmware build server attaches a digital signature to an update image before publishing it to field devices. Under FIPS 186-5, which pair of keys is used by the sender to generate the signature and by each device to verify it?",
+    "stem": "A build server signs a firmware image before publishing it to field devices. Under FIPS 186-5, which keys generate and verify that digital signature?",
     "enemies": [
       "L10048"
     ],
@@ -1611,11 +1598,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Device"
+      "Digital signatures",
+      "Elliptic Curve Cryptography / Elliptic Curve Digital Signature Algorithm (ECC/ECDSA)"
     ],
     "stem_clues": [
-      "digital signature to an update image",
-      "generate the signature"
+      "digital signature"
     ]
   },
   {
@@ -2047,7 +2034,7 @@
     "format": "single",
     "level": 4,
     "setting": "neutral",
-    "stem": "A systems integrator tests a federal agency's public web portal using two protocol-pinned probes before production cutover. Agency policy requires the portal to support each TLS version that the two probes test. Based on the terminal capture, which configuration change aligns the endpoint with this policy?",
+    "stem": "Agency policy requires a public web portal to support both TLS versions tested in the terminal capture. Based on the output, which configuration change is needed?",
     "enemies": [
       "L10066"
     ],
@@ -2085,7 +2072,6 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Endpoint",
       "Public"
     ],
     "stem_clues": [
@@ -2135,8 +2121,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Third-party",
-      "Certificate authorities"
+      "Secure Hash Algorithm 3 (SHA-3)",
+      "Third-party"
     ]
   },
   {
@@ -2489,7 +2475,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "An employee saves a spreadsheet of merger valuations and patient record numbers to a cloud bucket that a teammate had set to public read. Access logs then show 40 downloads from unknown outside addresses within one hour. Which security objective did this event compromise?",
+    "stem": "A spreadsheet of patient records saved to a public cloud bucket is downloaded 40 times by unknown outside addresses. Which security objective is compromised?",
     "enemies": [
       "L10001",
       "T10001",
@@ -2524,8 +2510,10 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Record",
       "Public"
+    ],
+    "stem_clues": [
+      "public cloud bucket"
     ]
   },
   {
@@ -2536,9 +2524,9 @@
     "term_id": "T1.1-002",
     "point": "T1.1-002.def",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "An automated backup daemon runs under a service account that IT created last month. Every night it opens a session to a storage API, and the gateway checks that the client TLS certificate it presents chains to the internal CA. Which IAM function must succeed at the gateway before the daemon can use the storage API?",
+    "stem": "Before letting an automated backup daemon use a storage API, a gateway checks its client TLS certificate. Which IAM function is this?",
     "enemies": [
       "L10004",
       "T10029",
@@ -2564,7 +2552,7 @@
       {
         "id": "D",
         "text": "Provisioning of the daemon's service account",
-        "rationale": "Provisioning creates and configures the account once during onboarding, and the nightly certificate check happens on each connection after the account exists."
+        "rationale": "Provisioning creates and configures the account once during onboarding, and the certificate check happens on each connection after the account exists."
       }
     ],
     "key": [
@@ -2573,8 +2561,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "TLS",
-      "CA"
+      "TLS"
     ]
   },
   {
@@ -2585,9 +2572,9 @@
     "term_id": "T1.1-003",
     "point": "T1.1-003.pur",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
-    "stem": "Auditors who review a $400,000 wire order learn that three clerks knew the approving officer's account password. The order went over an encrypted link, sits on three replicated ledger nodes, passed the approver-role check, and carries a signature made with the officer's smart card after a PIN entry. Which security property best settles the auditors' concern about this approval?",
+    "stem": "Three clerks knew an officer's password, yet a $400,000 wire order carries a smart card signature tied to that officer's PIN. Which property proves who approved it?",
     "enemies": [
       "L10009",
       "T10002"
@@ -2597,17 +2584,17 @@
       {
         "id": "A",
         "text": "Confidentiality of the order in transit",
-        "rationale": "The encrypted link hides the order from observers in transit, but it does not show which person made the approval."
+        "rationale": "Confidentiality hides the order in transit, so it does not prove which person authorized the transaction."
       },
       {
         "id": "B",
         "text": "Availability of the replicated order ledger",
-        "rationale": "Replicated ledger nodes keep the record reachable for the auditors, but they store whatever approval was submitted without proof of its author."
+        "rationale": "Availability keeps the order ledger reachable, without proving which user signed the approval."
       },
       {
         "id": "C",
         "text": "Authorization of the approver role",
-        "rationale": "The role check shows that the account may approve orders, but three clerks knew its password, so the check does not tie the approval to one person."
+        "rationale": "Authorization confirms the account role may approve orders, but three clerks shared that account's password."
       },
       {
         "id": "D",
@@ -2619,10 +2606,7 @@
       "D"
     ],
     "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Zero Trust principles"
-    ]
+    "logit": null
   },
   {
     "id": "T10056",
@@ -2634,7 +2618,7 @@
     "format": "single",
     "level": 3,
     "setting": "rush",
-    "stem": "MSgt Rush reviews a proposed design in which remote laptops reach an internal HR application through VPN concentrators and pass MFA and a device-posture check on each request, while branch workstations reach it with no such checks. Why does this design violate NIST SP 800-207?",
+    "stem": "MSgt Rush sees remote laptops require MFA and posture checks to reach an HR app, while branch workstations connect without checks. Why does this violate NIST SP 800-207?",
     "enemies": [
       "L10011",
       "T10003"
@@ -2668,10 +2652,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "VPN",
       "MFA",
-      "HR",
-      "Device"
+      "HR"
     ]
   },
   {
@@ -2684,7 +2666,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "An audit of the payroll system finds weak locks on the server room doors, servers with no patch-level checks, unlogged backup tape handoffs, and a security plan last updated in 2019. The team drafts one follow-up task for each finding. Under FIPS 200, which task is a management control?",
+    "stem": "A payroll audit flags weak server-room locks, missing patch checks, unlogged tape handoffs, and an outdated security plan. Under FIPS 200, which follow-up task is a management control?",
     "enemies": [
       "L10014"
     ],
@@ -2717,7 +2699,6 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Servers",
       "Audit"
     ]
   },
@@ -2731,7 +2712,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "Enterprise policy requires MFA on every admin login, but installing the MFA agent on a medical imaging controller would void its FDA certification. The architect puts the controller on its own VLAN that admins reach only through a jump host with MFA and session recording. Against the MFA requirement, how does the security team classify this arrangement?",
+    "stem": "Because an MFA agent would void a medical controller's certification, admins must reach its isolated VLAN through an MFA-enforced jump host. How is this arrangement classified against the MFA policy?",
     "enemies": [
       "L10020"
     ],
@@ -2777,7 +2758,7 @@
     "format": "single",
     "level": 3,
     "setting": "neutral",
-    "stem": "An executive leaves the company, and the smart card that held the executive's e-mail keys is wiped. The legal team must now read three years of archived mail that partners sent to the executive, and the mail client can no longer open any of it since the card was wiped. Which PKI practice, if set up at enrollment, lets the team do this?",
+    "stem": "After an executive leaves and the smart card is wiped, legal staff need to open archived mail. Which PKI practice at enrollment makes this possible?",
     "enemies": [
       "L10049"
     ],
@@ -2791,12 +2772,12 @@
       {
         "id": "B",
         "text": "Escrow of the private key of the executive's encryption certificate",
-        "rationale": "Key escrow retains the private key of the subscriber's encryption certificate to support key recovery, so the legal team can recover that key and open the archived mail."
+        "rationale": "Key escrow retains the private key of the subscriber's encryption certificate to support key recovery, so legal staff can recover that key and open the archived mail."
       },
       {
         "id": "C",
         "text": "Escrow of the private key of the executive's signing certificate",
-        "rationale": "A signing key only makes signatures on the executive's outgoing mail, so it does not open the mail that partners sent to the executive."
+        "rationale": "A signing key only makes signatures on the executive's outgoing mail, so it does not open archived mail."
       },
       {
         "id": "D",
@@ -2879,7 +2860,7 @@
     "format": "single",
     "level": 2,
     "setting": "rush",
-    "stem": "MSgt Rush reviews a junior technician's enrollment ticket for a new internal web portal before submitting it to the enterprise CA. To comply with IETF RFC 2986, which contents belong inside the signed PKCS #10 file sent to the CA?",
+    "stem": "MSgt Rush checks a portal enrollment ticket before submitting it to the enterprise CA. Under IETF RFC 2986, which contents belong in the signed PKCS #10 file?",
     "enemies": [
       "L10060",
       "T10039"
@@ -3031,9 +3012,9 @@
     "term_id": "T1.3-012-M09",
     "point": "T1.3-012-M09.dis",
     "format": "single",
-    "level": 3,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A network auditor captures traffic on a branch Wi-Fi link where DNSSEC protects all external lookups and the resolver validates every response. From the capture alone, the auditor rebuilds each laptop's browsing list. Which DNSSEC limitation explains this result?",
+    "stem": "Even when DNSSEC validates every response on a branch Wi-Fi link, a packet capture still reveals each laptop's browsing list. Which DNSSEC limitation explains this?",
     "enemies": [
       "L10136"
     ],
@@ -3066,7 +3047,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Network"
+      "Full disk"
     ]
   },
   {
@@ -3112,6 +3093,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "ML-KEM",
       "VPN",
       "Contractor"
     ]
@@ -3227,7 +3209,7 @@
     "format": "single",
     "level": 1,
     "setting": "rush",
-    "stem": "MSgt Rush architects an enterprise root certification authority that must generate, store, and perform high-throughput signing with its master CA private secret inside a tamper-responsive appliance so raw credentials never enter general-purpose server RAM. Which device meets this requirement?",
+    "stem": "MSgt Rush selects a tamper-responsive appliance to generate, store, and sign with an enterprise CA's master private key outside server RAM. Which device fits?",
     "enemies": [
       "L10115"
     ],
@@ -3261,12 +3243,8 @@
     "logit": null,
     "key_terms": [
       "CA",
-      "Secret",
+      "Private key",
       "Device"
-    ],
-    "stem_clues": [
-      "root certification authority",
-      "perform high-throughput signing"
     ]
   },
   {
@@ -3277,9 +3255,9 @@
     "term_id": "T1.3-029-M06",
     "point": "T1.3-029-M06.dis",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
-    "stem": "A payment webhook sends a plain SHA-256 digest of its JSON body in a header. In a test, an attacker who controls a store-and-forward message relay changes the transfer amount and recomputes the digest, and the receiver accepts the request. Which change lets the receiver reject altered bodies?",
+    "stem": "A webhook sends a plain SHA-256 digest of its body, letting a relay alter the payload and recompute the hash. Which change lets the receiver reject tampering?",
     "enemies": [
       "L10126"
     ],
@@ -3288,12 +3266,12 @@
       {
         "id": "A",
         "text": "Add a random salt to the body digest and send the salt in a header",
-        "rationale": "The salt travels with the message, so the attacker can read it and compute a matching salted digest over the changed body."
+        "rationale": "The salt travels with the message, so the relay can read it and compute a matching salted digest over the changed body."
       },
       {
         "id": "B",
         "text": "Require TLS 1.3 on each hop between sender and receiver",
-        "rationale": "TLS protects each hop only, and the attacker controls the relay where each hop ends, so the relay can still change the body."
+        "rationale": "TLS protects each hop only, and the relay terminates each hop, so it can still alter the body."
       },
       {
         "id": "C",
@@ -3303,7 +3281,7 @@
       {
         "id": "D",
         "text": "Add an HMAC of the body keyed by a secret key shared with the partner",
-        "rationale": "FIPS 198-1 describes HMAC as an approved hash function used with a shared secret key, so an attacker at the relay who lacks that secret cannot make a valid tag for a changed body."
+        "rationale": "FIPS 198-1 describes HMAC as an approved hash function used with a shared secret key, so a relay lacking that secret cannot forge a valid tag for a changed body."
       }
     ],
     "key": [
@@ -3312,147 +3290,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "SHA-256"
-    ]
-  },
-  {
-    "id": "T10071",
-    "bank": "test",
-    "domain": "1",
-    "objective": "1.3",
-    "term_id": "T1.3-017",
-    "point": "T1.3-017.dis",
-    "format": "single",
-    "level": 4,
-    "setting": "neutral",
-    "stem": "A privacy engineer audits four engineering workstations that hold merger drafts and that other employees sign in to with their own local accounts. Based on the storage dashboard, on which workstation can those other accounts see the names of the merger drafts?",
-    "enemies": [
-      "L10084"
-    ],
-    "exhibit": {
-      "kind": "dashboard",
-      "alt": "Workstation storage dashboard with four hosts. Host A: whole-disk encryption unlocked at power-on, data volume open to the owner account only, PIN at power-on, 410 GB free. Host B: OS file/folder encryption, data volume open to all local accounts, unlocked at owner logon, 380 GB free. Host C: OS file/folder encryption, data volume open to the owner account only, unlocked at owner logon, 355 GB free. Host D: encrypted virtual disk container, data volume open to all local accounts, passphrase at mount, 490 GB free.",
-      "scene": {
-        "title": "Workstation Storage Protection Audit",
-        "panels": [
-          {
-            "title": "Host A",
-            "metrics": [
-              {
-                "label": "Protection",
-                "value": "Whole-disk encryption"
-              },
-              {
-                "label": "Data Volume Access",
-                "value": "Owner account only"
-              },
-              {
-                "label": "Unlock",
-                "value": "PIN at power-on"
-              },
-              {
-                "label": "Free Capacity",
-                "value": "410 GB"
-              }
-            ]
-          },
-          {
-            "title": "Host B",
-            "metrics": [
-              {
-                "label": "Protection",
-                "value": "OS file/folder encryption"
-              },
-              {
-                "label": "Data Volume Access",
-                "value": "All local accounts"
-              },
-              {
-                "label": "Unlock",
-                "value": "Owner logon"
-              },
-              {
-                "label": "Free Capacity",
-                "value": "380 GB"
-              }
-            ]
-          },
-          {
-            "title": "Host C",
-            "metrics": [
-              {
-                "label": "Protection",
-                "value": "OS file/folder encryption"
-              },
-              {
-                "label": "Data Volume Access",
-                "value": "Owner account only"
-              },
-              {
-                "label": "Unlock",
-                "value": "Owner logon"
-              },
-              {
-                "label": "Free Capacity",
-                "value": "355 GB"
-              }
-            ]
-          },
-          {
-            "title": "Host D",
-            "metrics": [
-              {
-                "label": "Protection",
-                "value": "Encrypted virtual disk"
-              },
-              {
-                "label": "Data Volume Access",
-                "value": "All local accounts"
-              },
-              {
-                "label": "Unlock",
-                "value": "Passphrase at mount"
-              },
-              {
-                "label": "Free Capacity",
-                "value": "490 GB"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "ref_label": "SP 800-111 Guide to Storage Encryption Technologies for End User Devices — Section 3.1.3 File/folder encryption",
-    "answers": [
-      {
-        "id": "A",
-        "text": "Host A",
-        "rationale": "Host A gives no other local account access to its data volume, so other accounts cannot reach the drafts or their names."
-      },
-      {
-        "id": "B",
-        "text": "Host B",
-        "rationale": "Host B uses OS file/folder encryption on a volume all local accounts can read; per NIST SP 800-111, anyone with filesystem access can view the names of the encrypted files."
-      },
-      {
-        "id": "C",
-        "text": "Host C",
-        "rationale": "Host C uses the same file/folder encryption, but only the owner account can access the data volume, so other accounts have no filesystem access to view the names."
-      },
-      {
-        "id": "D",
-        "text": "Host D",
-        "rationale": "Host D keeps the drafts inside an encrypted virtual disk, so other accounts see only the container itself, not the names of the drafts inside it."
-      }
-    ],
-    "key": [
-      "B"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Privacy",
-      "Local"
+      "SHA-256",
+      "Hash"
     ]
   },
   {
@@ -3642,7 +3481,7 @@
     "logit": null,
     "key_terms": [
       "Digital signatures",
-      "Internet Protocol Security (AH, ESP, IKEv2)"
+      "Elliptic Curve Cryptography / Elliptic Curve Digital Signature Algorithm (ECC/ECDSA)"
     ]
   },
   {
@@ -3744,15 +3583,15 @@
     "term_id": "T1.3-027-M03",
     "point": "T1.3-027-M03.def",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
-    "stem": "A cloud cryptography architect evaluates four candidate enterprise platforms to verify which offering provides full-lifecycle management of cryptographic keys and metadata—including generation, storage, backup, recovery, revocation, and destruction—under NIST guidance. Based on the capability dashboard, which platform delivers complete lifecycle coverage?",
+    "stem": "An architect evaluates four platforms for full-lifecycle management of cryptographic keys and metadata under NIST guidance. Based on the capability dashboard, which qualifies?",
     "enemies": [
       "L10116"
     ],
     "exhibit": {
       "kind": "dashboard",
-      "alt": "Cryptographic platform capability dashboard: Platform 1 supports create and store and backup and recovery, but not revoke and destroy, with partial metadata tracking; Platform 2 supports create and distribute only, with no backup, recovery, revocation or destruction, and tracks issuance metadata only; Platform 3 supports backup and archive only, with no creation, distribution, revocation or destruction; Platform 4 supports create and distribute, store, backup and recover, and use, revoke and destroy, with full lifecycle metadata tracking.",
+      "alt": "Cryptographic platform capability dashboard: Platform 1 supports create and distribute, store, backup and recover, and use, revoke and destroy, but tracks issuance metadata only; Platform 2 supports create and distribute, store, backup and recover, and use, revoke and destroy, with full lifecycle metadata tracking; Platform 3 supports create and distribute and store, backup and recover, with full lifecycle metadata tracking, but does not support revoke and destroy; Platform 4 supports create and distribute only, with archive-only metadata tracking.",
       "scene": {
         "title": "Enterprise Key Lifecycle Platform Audit",
         "panels": [
@@ -3760,37 +3599,16 @@
             "title": "Platform 1",
             "metrics": [
               {
-                "label": "Create & Store",
-                "value": "Supported"
-              },
-              {
-                "label": "Backup & Recovery",
-                "value": "Supported"
-              },
-              {
-                "label": "Revoke & Destroy",
-                "value": "Not supported"
-              },
-              {
-                "label": "Metadata Tracking",
-                "value": "Partial"
-              }
-            ]
-          },
-          {
-            "title": "Platform 2",
-            "metrics": [
-              {
                 "label": "Create & Distribute",
                 "value": "Supported"
               },
               {
-                "label": "Backup & Recovery",
-                "value": "Not supported"
+                "label": "Store/Backup/Recover",
+                "value": "Supported"
               },
               {
-                "label": "Revoke & Destroy",
-                "value": "Not supported"
+                "label": "Use/Revoke/Destroy",
+                "value": "Supported"
               },
               {
                 "label": "Metadata Tracking",
@@ -3799,28 +3617,7 @@
             ]
           },
           {
-            "title": "Platform 3",
-            "metrics": [
-              {
-                "label": "Create & Distribute",
-                "value": "Not supported"
-              },
-              {
-                "label": "Backup & Archive",
-                "value": "Supported"
-              },
-              {
-                "label": "Revoke & Destroy",
-                "value": "Not supported"
-              },
-              {
-                "label": "Metadata Tracking",
-                "value": "Archive only"
-              }
-            ]
-          },
-          {
-            "title": "Platform 4",
+            "title": "Platform 2",
             "metrics": [
               {
                 "label": "Create & Distribute",
@@ -3839,6 +3636,48 @@
                 "value": "Full lifecycle"
               }
             ]
+          },
+          {
+            "title": "Platform 3",
+            "metrics": [
+              {
+                "label": "Create & Distribute",
+                "value": "Supported"
+              },
+              {
+                "label": "Store/Backup/Recover",
+                "value": "Supported"
+              },
+              {
+                "label": "Use/Revoke/Destroy",
+                "value": "Not supported"
+              },
+              {
+                "label": "Metadata Tracking",
+                "value": "Full lifecycle"
+              }
+            ]
+          },
+          {
+            "title": "Platform 4",
+            "metrics": [
+              {
+                "label": "Create & Distribute",
+                "value": "Supported"
+              },
+              {
+                "label": "Store/Backup/Recover",
+                "value": "Not supported"
+              },
+              {
+                "label": "Use/Revoke/Destroy",
+                "value": "Not supported"
+              },
+              {
+                "label": "Metadata Tracking",
+                "value": "Archive only"
+              }
+            ]
           }
         ]
       }
@@ -3848,26 +3687,26 @@
       {
         "id": "A",
         "text": "Platform 1",
-        "rationale": "Platform 1 supports creation, storage, backup and recovery, yet omits revocation and destruction."
+        "rationale": "Platform 1 supports every key lifecycle stage but tracks issuance metadata only rather than full metadata lifecycle management."
       },
       {
         "id": "B",
         "text": "Platform 2",
-        "rationale": "Platform 2 covers creation and distribution but lacks backup, recovery, revocation and destruction."
+        "rationale": "Platform 2 manages keys and metadata from generation through backup, revocation, and destruction, matching a KMS per NIST SP 800-57 Part 1 Rev. 5."
       },
       {
         "id": "C",
         "text": "Platform 3",
-        "rationale": "Platform 3 provides backup and archival storage without handling key generation, distribution, or revocation."
+        "rationale": "Platform 3 tracks full lifecycle metadata yet omits use, revocation, and destruction for cryptographic keys."
       },
       {
         "id": "D",
         "text": "Platform 4",
-        "rationale": "Platform 4 manages keys and metadata from generation through backup, revocation, and destruction, matching a KMS per NIST SP 800-57 Part 1 Rev. 5."
+        "rationale": "Platform 4 handles creation and distribution only without storage, backup, revocation, destruction, or full metadata tracking."
       }
     ],
     "key": [
-      "D"
+      "B"
     ],
     "hardness": null,
     "logit": null,
@@ -3875,8 +3714,7 @@
       "Metadata"
     ],
     "stem_clues": [
-      "cryptographic keys and metadata",
-      "recovery, revocation, and destruction"
+      "cryptographic keys and metadata"
     ]
   },
   {
@@ -3889,7 +3727,7 @@
     "format": "single",
     "level": 4,
     "setting": "neutral",
-    "stem": "Four teams keep firewall rules in infrastructure-as-code repositories. If an unauthorized rule reaches production, an internal auditor must find the single edit that added it, see exactly what that edit changed, and name the engineer who made it. Based on the dashboard, which repository's setup lets the auditor do this?",
+    "stem": "An auditor must trace any unauthorized firewall rule to the exact repository edit, changed lines, and individual engineer. Based on the dashboard, which repository's setup supports this?",
     "enemies": [
       "L10045"
     ],

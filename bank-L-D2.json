@@ -366,7 +366,7 @@
     "format": "choose-n",
     "level": 2,
     "setting": "neutral",
-    "stem": "A vulnerability management team relies on vendor-published CVSS v4.0 severity ratings and wants more meaningful local prioritization. Which TWO optional metric groups does FIRST highly recommend assessing? (Choose two.)",
+    "stem": "To tailor vendor-published CVSS v4.0 ratings for more meaningful local prioritization, which TWO optional metric groups does FIRST highly recommend assessing?",
     "enemies": [
       "L20013",
       "T20007"
@@ -412,7 +412,7 @@
       "Local"
     ],
     "stem_clues": [
-      "CVSS v4.0 severity",
+      "CVSS v4.0 ratings",
       "highly recommend assessing"
     ]
   },
@@ -2268,7 +2268,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "An attacker sends a few thousand crafted queries to a hosted image classifier and uses its confidence scores to rebuild recognizable faces from the photos the model learned from. In NIST AI 100-2 E2025, which attacker objective does this serve?",
+    "stem": "An attacker queries a hosted image classifier and uses confidence scores to reconstruct faces from training photos. Under NIST AI 100-2 E2025, which objective is this?",
     "enemies": [
       "L51034"
     ],
@@ -2301,12 +2301,11 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Evasion",
-      "Jailbreaking"
+      "Training"
     ],
     "stem_clues": [
       "confidence scores",
-      "rebuild recognizable faces"
+      "reconstruct faces from training photos"
     ]
   },
   {
@@ -2741,7 +2740,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Virtual Network Computing"
+      "Virtual Network Computing (VNC)"
     ],
     "stem_clues": [
       "platform lets business agents",
@@ -3787,9 +3786,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Virtual Network Computing",
-      "Remote desktop",
       "MITRE ATT&CK",
+      "Remote desktop",
       "Network"
     ],
     "stem_clues": [
@@ -4350,9 +4348,7 @@
     "level": 2,
     "setting": "neutral",
     "stem": "Why does compromising a managed service provider frequently give an adversary wide reach into customer environments?",
-    "enemies": [
-      "T20134"
-    ],
+    "enemies": [],
     "ref_label": "ATT&CK T1199 Trusted Relationship — Technique description",
     "answers": [
       {
@@ -4382,7 +4378,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Managed service providers"
+      "Managed service providers (MSPs)"
     ],
     "stem_clues": [
       "managed service provider"
@@ -5136,8 +5132,7 @@
     "setting": "neutral",
     "stem": "Which short-range wireless attack forces a connection to a nearby mobile device to gain unauthorized access to stored files or contacts?",
     "enemies": [
-      "L20121",
-      "T20031"
+      "L20121"
     ],
     "ref_label": "SP 800-121 Rev. 2 Guide to Bluetooth Security — Section 4.2 Bluetooth threats, bluesnarfing",
     "answers": [
@@ -5518,8 +5513,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Dynamic Host Configuration Protocol (UDP 67/68)",
-      "NTP - UDP 123"
+      "Dynamic Host Configuration Protocol (DHCP) - UDP 67/68",
+      "Network Time Protocol (NTP) - UDP 123"
     ],
     "stem_clues": [
       "transport protocol is assigned to unencrypted",
@@ -6660,7 +6655,6 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Virtual Network Computing",
       "Network"
     ],
     "stem_clues": [
@@ -7094,9 +7088,6 @@
     ],
     "hardness": null,
     "logit": null,
-    "key_terms": [
-      "IMAP - TCP 143"
-    ],
     "stem_clues": [
       "memory buffers or storage blocks",
       "without clearing residual"
@@ -10134,7 +10125,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Adversary-in-the-middle phishing proxy",
+      "Adversary-in-the-middle (AiTM) phishing proxy",
       "Application-layer exhaustion"
     ],
     "stem_clues": [
@@ -11297,7 +11288,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Adversary-in-the-middle phishing proxy",
+      "Adversary-in-the-middle (AiTM) phishing proxy",
       "Password spraying"
     ],
     "stem_clues": [
@@ -12473,7 +12464,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Adversary-in-the-middle phishing proxy",
+      "Adversary-in-the-middle (AiTM) phishing proxy",
       "On-path"
     ],
     "stem_clues": [
@@ -12941,19 +12932,19 @@
     "format": "single",
     "level": 4,
     "setting": "neutral",
-    "stem": "Review the third-party remote access audit dashboard. Each vendor should reach only the equipment it maintains. Which vendor link gives its vendor a path to other core enterprise systems, and why?",
+    "stem": "On the third-party remote access dashboard, each vendor may reach only its maintained equipment. Which link exposes other core enterprise systems, and why?",
     "enemies": [
       "T20024"
     ],
     "exhibit": {
       "kind": "dashboard",
-      "alt": "Third-Party Vendor Remote Access Audit showing four vendor links: Link V-01 TLS VPN into VLAN 40 printer fleet with an allow-any ACL inside 10.40.0.0/24; Link V-02 IPsec tunnel to the core switch with TCP/443 to the badge server 10.10.0.25; Link V-03 TLS VPN to the HVAC controller 10.10.0.20 with an any-to-any ACL inside 10.10.0.0/24; Link V-04 SSH bastion into VLAN 60 with TCP/22 to 10.60.0.0/24 telemetry nodes. Metrics list the core enterprise subnet 10.10.0.0/24 holding Payroll .30 and HR DB .40.",
+      "alt": "Third-Party Vendor Remote Access Audit showing four vendor links: Link V-01 TLS VPN into VLAN 40 printer fleet with TCP/9100 inside 10.40.0.0/24; Link V-02 IPsec tunnel to the core switch with TCP/443 to the badge server 10.10.0.25; Link V-03 SSH bastion into VLAN 60 with TCP/22 to 10.60.0.0/24 telemetry nodes; Link V-04 TLS VPN to the HVAC controller 10.10.0.20 with an any-to-any ACL inside 10.10.0.0/24. Metrics list the core enterprise subnet 10.10.0.0/24 holding Payroll .30 and HR DB .40.",
       "scene": {
         "title": "Third-Party Vendor Remote Access Audit",
         "panels": [
           {
             "title": "Link V-01 (198.51.100.14)",
-            "detail": "TLS VPN -> VLAN 40 (10.40.0.0/24) | Target: Printer Fleet | ACL: Allow any port within 10.40.0.0/24"
+            "detail": "TLS VPN -> VLAN 40 (10.40.0.0/24) | Target: Printer Fleet | ACL: TCP/9100 within 10.40.0.0/24"
           },
           {
             "title": "Link V-02 (203.0.113.22)",
@@ -12961,11 +12952,11 @@
           },
           {
             "title": "Link V-03 (192.0.2.88)",
-            "detail": "TLS VPN -> Core Switch | Target: HVAC (10.10.0.20) | ACL: Any-to-Any within 10.10.0.0/24"
+            "detail": "SSH Bastion -> VLAN 60 (10.60.0.0/24) | Target: Telemetry Nodes | ACL: TCP/22 within 10.60.0.0/24"
           },
           {
             "title": "Link V-04 (198.51.100.61)",
-            "detail": "SSH Bastion -> VLAN 60 (10.60.0.0/24) | Target: Telemetry Nodes | ACL: TCP/22 within 10.60.0.0/24"
+            "detail": "TLS VPN -> Core Switch | Target: HVAC (10.10.0.20) | ACL: Any-to-Any within 10.10.0.0/24"
           }
         ],
         "metrics": [
@@ -12992,37 +12983,35 @@
     "answers": [
       {
         "id": "A",
-        "text": "Link V-03, as its ACL allows just the HVAC host on the core subnet",
-        "rationale": "The V-03 panel shows an any-to-any ACL across 10.10.0.0/24, not a rule limited to the HVAC host."
+        "text": "Link V-01, as its ACL permits any port across the core enterprise subnet",
+        "rationale": "The V-01 panel restricts traffic to TCP/9100 within the isolated VLAN 40 printer subnet 10.40.0.0/24 rather than reaching 10.10.0.0/24."
       },
       {
         "id": "B",
-        "text": "Link V-02, as its ACL allows any host on the core subnet",
-        "rationale": "The V-02 panel shows an ACL that allows TCP/443 to the badge server 10.10.0.25 alone."
+        "text": "Link V-02, as its ACL opens all ports across the core enterprise subnet",
+        "rationale": "The V-02 panel shows an ACL allowing TCP/443 exclusively to the badge server 10.10.0.25, leaving Payroll and HR DB unreachable."
       },
       {
         "id": "C",
-        "text": "Link V-03, as its ACL allows any host on the core subnet",
-        "rationale": "The V-03 panel shows an any-to-any ACL across 10.10.0.0/24, the core subnet that also holds Payroll and HR DB, although the vendor maintains only the HVAC controller. MITRE ATT&CK T1199 warns that access meant for maintained infrastructure may exist on the same network as the rest of the enterprise."
+        "text": "Link V-03, as its bastion bridges directly into the core enterprise subnet",
+        "rationale": "The V-03 panel limits SSH access to TCP/22 inside VLAN 60 telemetry subnet 10.60.0.0/24 with no path to 10.10.0.0/24."
       },
       {
         "id": "D",
-        "text": "Link V-02, as its ACL allows just the badge server on the core subnet",
-        "rationale": "The V-02 facts are right, but an ACL limited to the one server the vendor maintains gives no path to other core systems."
+        "text": "Link V-04, as its ACL allows any host on the core enterprise subnet",
+        "rationale": "The V-04 panel shows an any-to-any ACL across 10.10.0.0/24, the core subnet that also holds Payroll and HR DB, although the vendor maintains only the HVAC controller. MITRE ATT&CK T1199 warns that access meant for maintained infrastructure may exist on the same network as the rest of the enterprise."
       }
     ],
     "key": [
-      "C"
+      "D"
     ],
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Third-party",
-      "Audit"
+      "Third-party"
     ],
     "stem_clues": [
-      "only the equipment it maintains",
-      "Review the third-party"
+      "third-party remote access"
     ]
   },
   {
@@ -13068,6 +13057,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "NIST SP 800-63B",
       "Biometric"
     ],
     "stem_clues": [
@@ -13119,6 +13109,7 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "NIST SP 800-63B",
       "Authentication",
       "Biometric"
     ],
@@ -13686,7 +13677,7 @@
     "format": "single",
     "level": 2,
     "setting": "neutral",
-    "stem": "During a wireless security review referencing NIST SP 800-121 Revision 2, an analyst distinguishes two short-range Bluetooth attacks: one sends unsolicited messages to a user, while the other retrieves data stored on the target device. Which pair matches these behaviors in order?",
+    "stem": "Under NIST SP 800-121 Revision 2, one Bluetooth threat delivers unwanted user messages while another extracts device-resident data. Which pair matches both threats in order?",
     "enemies": [
       "L20121",
       "L20188",
@@ -13726,8 +13717,8 @@
       "User"
     ],
     "stem_clues": [
-      "SP 800-121 Revision 2",
-      "one sends unsolicited"
+      "NIST SP 800-121 Revision 2",
+      "delivers unwanted user messages"
     ]
   },
   {
@@ -14073,7 +14064,7 @@
     "format": "single",
     "level": 4,
     "setting": "neutral",
-    "stem": "Review the network topology. The capture host receives only the frames that the core switch mirrors. Which flow exposes user credentials to passive capture on that host?",
+    "stem": "In this topology, the capture host sees only frames mirrored by the core switch. Which flow exposes user credentials to passive capture?",
     "enemies": [
       "L20231",
       "L20232",
@@ -14218,7 +14209,6 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Network",
       "Passive",
       "User"
     ],
@@ -15705,9 +15695,9 @@
     "term_id": "T2.6-007",
     "point": "T2.6-007.ide",
     "format": "single",
-    "level": 4,
+    "level": 2,
     "setting": "neutral",
-    "stem": "A help desk chatbot that reads the vendor's web site tells a technician that badge reader firmware 4.1 fixes flaw FX-7, and it cites release note 4.1-B. The vendor never issued a note 4.1-B, and later in the same chat the chatbot says that firmware 4.1 does not fix FX-7. Which explanation fits the chatbot's behavior?",
+    "stem": "A help desk chatbot recommends applying patch v9.4.2 from an advisory bulletin that the hardware vendor never published. Which explanation fits this behavior?",
     "enemies": [
       "L20051",
       "T20049"
@@ -15717,22 +15707,22 @@
       {
         "id": "A",
         "text": "The model invented false details that it stated as fact",
-        "rationale": "NIST AI 600-1 Section 5.2.2 describes erroneous or false content by which users may be misled, which can contradict statements made earlier in the same context; the cited note does not exist and the fix claim changed within one chat."
+        "rationale": "NIST AI 600-1 Section 5.2.2 describes confabulation as erroneous or false content, such as a nonexistent advisory bulletin, that can mislead users."
       },
       {
         "id": "B",
         "text": "Tampered training data taught the model a wrong fix version",
-        "rationale": "Tampered training data would teach one wrong answer, but the chatbot gave two opposite answers in one chat and cited a note that does not exist."
+        "rationale": "Data poisoning skews model behavior toward tampered training facts rather than inventing an advisory bulletin on the fly."
       },
       {
         "id": "C",
         "text": "Hidden text on the vendor's site steered the model's answers",
-        "rationale": "Hidden text would push the model toward one planted answer, not toward a note that does not exist and then the opposite claim."
+        "rationale": "Indirect prompt injection steers responses using hidden attacker instructions rather than spontaneously producing an unpublished bulletin."
       },
       {
         "id": "D",
         "text": "The model leaked restricted notes and draft fixes into the chat",
-        "rationale": "The note the chatbot cited was never issued, so the answer exposed no real vendor text."
+        "rationale": "Training data leakage exposes real sensitive records rather than outputting an advisory bulletin that the vendor never issued."
       }
     ],
     "key": [
@@ -15742,6 +15732,9 @@
     "logit": null,
     "key_terms": [
       "Chatbot"
+    ],
+    "stem_clues": [
+      "vendor never published"
     ]
   },
   {
@@ -15799,9 +15792,9 @@
     "term_id": "T2.5-051",
     "point": "T2.5-051.ide",
     "format": "single",
-    "level": 4,
+    "level": 3,
     "setting": "neutral",
-    "stem": "A tester sends failed sign-ins to a staff portal, using one real staff user name and one made-up name, each with a wrong password, in two runs. Which result should the tester report as a weakness?",
+    "stem": "A tester sends wrong passwords for one real staff username and one nonexistent username across multiple portal runs. Which result reveals an observable discrepancy?",
     "enemies": [
       "L20288",
       "T20079"
@@ -15816,7 +15809,7 @@
       {
         "id": "B",
         "text": "Both fail: 'Access refused' for the invented user, 'Bad password' for the real user",
-        "rationale": "MITRE CWE-204 says a difference in failed-login messages could allow an attacker to determine if the username is valid; here the message depends on whether the name exists."
+        "rationale": "MITRE CWE-204 warns that differing failed-login messages can let an attacker determine whether a username is valid."
       },
       {
         "id": "C",
@@ -15836,6 +15829,9 @@
     "logit": null,
     "key_terms": [
       "User enumeration"
+    ],
+    "stem_clues": [
+      "across multiple portal runs"
     ]
   },
   {
