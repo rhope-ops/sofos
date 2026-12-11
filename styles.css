@@ -633,7 +633,7 @@ footer .disclaimer{font-size:var(--t1);max-width:68ch}
 .sofos-scholar-card>.sofos-btn{margin-top:auto;align-self:flex-start}
 .sofos-scholar-section+.sofos-scholar-section,.sofos-guided-card+.sofos-guided-card{margin-top:16px}
 @media (max-width:640px){.type-grid,.type-grid.mode-practice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.type-grid.mode-practice-grid>button:last-child:nth-child(odd){grid-column:1/-1}.sofos-card-grid{grid-template-columns:1fr}.sofos-scholar-card>.sofos-btn{align-self:stretch;width:100%}}
-.type-grid .card{min-height:104px;padding:14px 16px;gap:4px;align-content:start;border-color:var(--tone);border-left-width:4px}
+.type-grid .card{min-height:104px;padding:14px 16px;gap:4px;align-content:start;border-color:var(--rule)}
 .type-grid .card>strong,.mode-ref-tile strong{font-weight:700;font-size:var(--t5);letter-spacing:.02em;text-transform:uppercase;line-height:1.1;color:var(--tone)}
 .mode-ref-tile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px 10px;min-height:auto;padding:16px 18px;border:1px solid var(--rule);border-radius:var(--r3);background:var(--sheet)}
 .mode-ref-cta{grid-column:2;width:100%;min-height:48px;padding:0 16px;border-radius:var(--r2);background:var(--tone);color:var(--tone-ink);font:700 var(--t3)/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
@@ -872,7 +872,7 @@ html[data-pin-question="true"]:not([data-exam="live"]) .q-sheet>.question-focus{
 .srs-pills,.srs-controls,.cards-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .srs-rate-row,.srs-rating-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:stretch}
 .srs-pill,.srs-due-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--rp);border:1px solid var(--tone);background:var(--tone-soft);color:var(--tone);font:700 var(--t1)/1.2 var(--f-display);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.srs-due-count{font-family:var(--f-mono);font-weight:700}
+.srs-due-count{font-family:var(--f-display);font-weight:700;font-variant-numeric:tabular-nums}
 .srs-rate-row>button,.srs-rating-row>button{width:100%;min-height:44px;padding:0 8px;white-space:nowrap}
 @media (max-width:640px){.srs-rate-row,.srs-rating-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .drill-head-row,.drill-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
