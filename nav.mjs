@@ -385,7 +385,9 @@ function bindSettingsControls(doc, bind) {
     if (toggle) toggle.setAttribute('aria-expanded', 'false');
   };
   bind(doc.getElementById?.('settings-btn'), 'click', () => {
-    if (!LIVE_EXAM_SCREENS.has(state.screen) && state.screen !== 'settings') navigate('settings');
+    if (!LIVE_EXAM_SCREENS.has(state.screen)) {
+      import('./screens.mjs').then((m) => m.openSettingsDialog?.()).catch(() => navigate('settings'));
+    }
   });
   bind(toggle, 'click', () => {
     if (!panel) return;

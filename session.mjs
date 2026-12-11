@@ -6,8 +6,8 @@
 import { computeHint, scoreItem } from './engine.mjs';
 import { timeBucket } from './analytics.mjs';
 
-// Times a missed question comes back later in the same session before it stays missed.
-export const RETRY_LIMIT = 2;
+// Times a missed question comes back later in the same session before it stays missed (2 total attempts).
+export const RETRY_LIMIT = 1;
 
 /** True when this session entry is a queued retry of an earlier question. */
 export function isRetry(item) {
