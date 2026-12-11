@@ -1840,34 +1840,6 @@ function buildSettingsBody(onClose = null) {
   );
   wrap.appendChild(prefs);
 
-  const profile = el('section', 'settings-group');
-  profile.setAttribute('aria-label', 'Profile');
-  profile.appendChild(el('p', 'label', 'Profile'));
-  const nickRow = el('div', 'settings-nick-row');
-  const nickInput = document.createElement('input');
-  nickInput.type = 'text';
-  nickInput.id = 'settings-nickname';
-  nickInput.maxLength = 40;
-  nickInput.placeholder = 'Nickname (stored on this device only)';
-  nickInput.setAttribute('aria-label', 'Nickname');
-  nickInput.value = settings.nickname || '';
-  const nickStatus = el('span', 'muted settings-save-status', '');
-  nickStatus.setAttribute('role', 'status');
-  const saveNickBtn = el('button', 'small sofos-btn', 'Save');
-  saveNickBtn.type = 'button';
-  const commitNickname = () => {
-    const trimmed = nickInput.value.trim().slice(0, 40);
-    nickInput.value = trimmed;
-    const updated = saveSettings({ nickname: trimmed });
-    setState({ settings: updated, nickname: trimmed });
-    nickStatus.textContent = 'Saved';
-  };
-  saveNickBtn.addEventListener('click', commitNickname);
-  nickInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); commitNickname(); } });
-  nickRow.append(nickInput, saveNickBtn);
-  profile.append(nickRow, nickStatus);
-  wrap.appendChild(profile);
-
   const toolsGroup = el('section', 'settings-group');
   toolsGroup.setAttribute('aria-label', 'Tools and offline');
   toolsGroup.appendChild(el('p', 'label', 'Tools & Offline'));
@@ -1882,8 +1854,51 @@ function buildSettingsBody(onClose = null) {
   refreshLink.href = './refresh.html';
   refreshLink.textContent = 'Refresh app';
   grid.append(tourBtn, refreshLink);
-  toolsGroup.appendChild(grid);
+
+  const nickRow = el('div', 'settings-offline-row');
+  const nickInput = document.createElement('input');
+  nickInput.type = 'text';
+  nickInput.id = 'settings-nickname';
+  nickInput.maxLength = 40;
+  nickInput.placeholder = 'Nickname (stored on this device)';
+  nickInput.setAttribute('aria-label', 'Nickname');
+  nickInput.value = settings.nickname || '';
+  const saveNickBtn = el('button', 'small', 'Save');
+  saveNickBtn.type = 'button';
+  const commitNickname = () => {
+    const trimmed = nickInput.value.trim().slice(0, 40);
+    nickInput.value = trimmed;
+    const updated = saveSettings({ nickname: trimmed });
+    setState({ settings: updated, nickname: trimmed });
+    saveNickBtn.textContent = 'Saved';
+    setTimeout(() => { saveNickBtn.textContent = 'Save'; }, 1500);
+  };
+  saveNickBtn.addEventListener('click', commitNickname);
+  nickInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); commitNickname(); } });
+  nickRow.append(nickInput, saveNickBtn);
+  toolsGroup.append(grid, nickRow);
   wrap.appendChild(toolsGroup);
+
+  const danger = el('section', 'settings-group settings-danger-zone');
+  danger.setAttribute('aria-label', 'Local data');
+  danger.appendChild(el('p', 'muted settings-danger-note', 'Progress, flags, and SRS history stay on this device.'));
+  const resetBtn = el('button', 'small danger', 'Delete local data');
+  resetBtn.type = 'button';
+  resetBtn.id = 'dlg-reset';
+  resetBtn.addEventListener('click', () => {
+    if (resetBtn.dataset.armed === '1') {
+      try {
+        Object.keys(localStorage).filter((k) => k.startsWith('sofos:')).forEach((k) => localStorage.removeItem(k));
+      } catch {}
+      location.reload();
+      return;
+    }
+    resetBtn.dataset.armed = '1';
+    resetBtn.textContent = 'Confirm delete';
+    setTimeout(() => { resetBtn.dataset.armed = ''; resetBtn.textContent = 'Delete local data'; }, 4000);
+  });
+  danger.appendChild(resetBtn);
+  wrap.appendChild(danger);
 
   return wrap;
 }
