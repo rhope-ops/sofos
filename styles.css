@@ -1087,7 +1087,7 @@ a.scholar-deep-link{display:inline-flex;align-items:center;justify-content:cente
 .settings-group>.label{margin:0}
 .settings-subnote{font-size:var(--t2);margin:-4px 0 0;line-height:1.4}
 .settings-nick-row{display:flex;align-items:center;gap:8px}
-.settings-nick-row input{flex:1 1 auto;min-width:0;min-height:44px}
+.settings-nick-row input{width:auto;flex:1 1 auto;min-width:0;min-height:44px}
 .settings-btn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .settings-btn-grid button,.settings-link-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:0 12px;border-radius:var(--r2);border:1px solid var(--control);background:var(--sheet);color:var(--ink);font:700 var(--t3)/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer}
 .settings-link-btn:hover{border-color:var(--tone)}
