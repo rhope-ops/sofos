@@ -514,12 +514,12 @@ export function renderExamHubScreen(container) {
   container.appendChild(sec);
 }
 
-const ICON_STROKE = 'fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"';
-const SAVE_SVG = `<svg class="flag-ico" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="flag-cloth" d="M3.5 3.5h10l3 3v10h-13Z" ${ICON_STROKE}/><path class="save-slot" d="M6.5 3.5v3.5h6V3.5M6.5 16.5v-4.5h7v4.5" ${ICON_STROKE}/></svg>`;
-const FLAG_SVG = `<svg class="flag-ico" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="flag-cloth" d="M5 3.5 16 7.75 5 12Z" ${ICON_STROKE}/><path d="M5 2.5V17.5" ${ICON_STROKE}/></svg>`;
+const ICON_STROKE = 'fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
+const SAVE_SVG = `<svg class="flag-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="flag-cloth" d="M6.5 4.5A1.5 1.5 0 0 1 8 3h8a1.5 1.5 0 0 1 1.5 1.5V21l-5.5-3.8L6.5 21V4.5Z" ${ICON_STROKE}/></svg>`;
+const FLAG_SVG = `<svg class="flag-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4" ${ICON_STROKE}/><path class="flag-cloth" d="M5 4.5c2.6-1 5.2 1 7.8 0s4.4-1 6.2 0v9.5c-1.8-1-3.6-1-6.2 0s-5.2-1-7.8 0Z" ${ICON_STROKE}/></svg>`;
 
-const ANSWER_MARKER_OK = '<svg class="answer-marker" data-marker="correct" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l4 4L19 8"/></svg>';
-const ANSWER_MARKER_BAD = '<svg class="answer-marker" data-marker="incorrect" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+const ANSWER_MARKER_OK = '<svg class="answer-marker" data-marker="correct" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 12.5l4.2 4.2L18.5 7.5"/></svg>';
+const ANSWER_MARKER_BAD = '<svg class="answer-marker" data-marker="incorrect" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg>';
 
 let lastPositionedQuizKey = null;
 
@@ -1770,8 +1770,10 @@ export function renderResultsScreen(container) {
   container.appendChild(sec);
 }
 
-// Build a unified Settings switch row (pill toggle) with consistent styling and zero dropdown hairline leak.
-function buildSettingsSwitchRow(id, labelText, checked, onChange, extraClass = '') {
+const THEME_KNOB_SVG = '<svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>';
+
+// Build a unified Settings switch row (pill toggle) with consistent styling and optional knob SVG.
+function buildSettingsSwitchRow(id, labelText, checked, onChange, extraClass = '', knobHtml = '') {
   const row = document.createElement('label');
   row.className = `settings-switch-row ${extraClass}`.trim();
   row.htmlFor = id;
@@ -1785,70 +1787,34 @@ function buildSettingsSwitchRow(id, labelText, checked, onChange, extraClass = '
   input.addEventListener('change', () => onChange(input.checked));
   const track = el('span', 'track-sw');
   track.setAttribute('aria-hidden', 'true');
-  track.appendChild(el('span', 'knob'));
+  const knob = el('span', 'knob');
+  if (knobHtml) knob.innerHTML = knobHtml;
+  track.appendChild(knob);
   row.append(textSpan, input, track);
   return row;
 }
 
-// Build the Profile & Guide panel (editable device-local Nickname + Replay Onboarding Tour).
-function buildSettingsProfilePanel(settings) {
-  const profilePanel = el('section', 'panel');
-  profilePanel.dataset.tone = 'blue';
-  profilePanel.appendChild(el('h2', '', 'Profile & Guide'));
-  const nickRow = el('div', 'settings-nick-row');
-  const nickField = el('label', 'field', 'Nickname (stored on this device only)');
-  nickField.htmlFor = 'settings-nickname';
-  const nickInput = document.createElement('input');
-  nickInput.type = 'text';
-  nickInput.id = 'settings-nickname';
-  nickInput.maxLength = 40;
-  nickInput.placeholder = 'Optional display name';
-  nickInput.value = settings.nickname || '';
-  nickField.appendChild(nickInput);
-  const nickStatus = el('span', 'muted settings-save-status', '');
-  nickStatus.setAttribute('role', 'status');
-  const saveNickBtn = el('button', 'small sofos-btn', 'Save');
-  saveNickBtn.type = 'button';
-  // Persist the trimmed nickname locally and update app state.
-  const commitNickname = () => {
-    const trimmed = nickInput.value.trim().slice(0, 40);
-    nickInput.value = trimmed;
-    const updated = saveSettings({ nickname: trimmed });
-    setState({ settings: updated, nickname: trimmed });
-    nickStatus.textContent = 'Saved';
-  };
-  saveNickBtn.addEventListener('click', commitNickname);
-  nickInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); commitNickname(); } });
-  nickRow.append(nickField, saveNickBtn);
-  const tourRow = el('div', 'settings-action-row');
-  const tourBtn = el('button', 'small sofos-btn', 'Replay Onboarding Tour');
-  tourBtn.type = 'button';
-  tourBtn.id = 'settings-replay-tour';
-  tourBtn.addEventListener('click', () => navigate('tutorial'));
-  tourRow.append(tourBtn, nickStatus);
-  profilePanel.append(nickRow, tourRow);
-  return profilePanel;
-}
-
-/**
- * Render the Settings screen (Profile & Guide, Display & Study, Privacy & Telemetry)
- * with unified switch rows, editable Nickname, and Replay Tour control.
- * @param {HTMLElement} container Root screen container.
- */
-export function renderSettingsScreen(container) {
-  clearStudyKeys();
-  container.innerHTML = '';
+// Build the unified Kesseler-style Settings body (Preferences with Theme sun/moon knob, Profile, Tools).
+function buildSettingsBody(onClose = null) {
   const settings = getSettings();
-  const sec = el('section', 'sofos-screen sofos-settings-screen');
+  const isDark = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark';
+  const wrap = el('div', 'settings-modal');
 
-  const head = el('div', 'page-head');
-  head.append(el('p', 'label', 'Device Preferences'), el('h1', 'sofos-h1', 'Settings'));
-  sec.append(head, buildSettingsProfilePanel(settings));
-
-  const displayPanel = el('section', 'panel');
-  displayPanel.dataset.tone = 'blue';
-  displayPanel.append(
-    el('h2', '', 'Display & Study'),
+  const prefs = el('section', 'settings-group');
+  prefs.setAttribute('aria-label', 'Preferences');
+  prefs.append(
+    el('p', 'label', 'Preferences'),
+    buildSettingsSwitchRow(
+      'settings-dark',
+      'Theme',
+      isDark,
+      (on) => {
+        const updated = saveSettings({ theme: on ? 'dark' : 'light' });
+        setState({ settings: updated });
+      },
+      '',
+      THEME_KNOB_SVG,
+    ),
     buildSettingsSwitchRow(
       'settings-pin-question',
       'Pin question while scrolling',
@@ -1860,13 +1826,6 @@ export function renderSettingsScreen(container) {
       },
       'settings-pin-toggle',
     ),
-  );
-  sec.appendChild(displayPanel);
-
-  const privacyPanel = el('section', 'panel');
-  privacyPanel.dataset.tone = 'scholar';
-  privacyPanel.append(
-    el('h2', '', 'Privacy & Telemetry'),
     buildSettingsSwitchRow(
       'settings-telemetry',
       'Share anonymous aggregate question outcomes',
@@ -1877,12 +1836,92 @@ export function renderSettingsScreen(container) {
       },
       'sofos-toggle-row',
     ),
-    el(
-      'p',
-      'muted',
-      'When enabled, Sofos sends anonymous first-try item counters (item ID, mode, score, option or part mask, coarse time bucket, and UTC day) as you answer in Quiz or Adaptive and at Exam end. Zero personal data, cookies, user IDs, or IP logs.',
-    ),
+    el('p', 'muted settings-subnote', 'Anonymous first-try item counters only; zero personal data, cookies, user IDs, or IP logs.'),
   );
-  sec.appendChild(privacyPanel);
+  wrap.appendChild(prefs);
+
+  const profile = el('section', 'settings-group');
+  profile.setAttribute('aria-label', 'Profile');
+  profile.appendChild(el('p', 'label', 'Profile'));
+  const nickRow = el('div', 'settings-nick-row');
+  const nickInput = document.createElement('input');
+  nickInput.type = 'text';
+  nickInput.id = 'settings-nickname';
+  nickInput.maxLength = 40;
+  nickInput.placeholder = 'Nickname (stored on this device only)';
+  nickInput.setAttribute('aria-label', 'Nickname');
+  nickInput.value = settings.nickname || '';
+  const nickStatus = el('span', 'muted settings-save-status', '');
+  nickStatus.setAttribute('role', 'status');
+  const saveNickBtn = el('button', 'small sofos-btn', 'Save');
+  saveNickBtn.type = 'button';
+  const commitNickname = () => {
+    const trimmed = nickInput.value.trim().slice(0, 40);
+    nickInput.value = trimmed;
+    const updated = saveSettings({ nickname: trimmed });
+    setState({ settings: updated, nickname: trimmed });
+    nickStatus.textContent = 'Saved';
+  };
+  saveNickBtn.addEventListener('click', commitNickname);
+  nickInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); commitNickname(); } });
+  nickRow.append(nickInput, saveNickBtn);
+  profile.append(nickRow, nickStatus);
+  wrap.appendChild(profile);
+
+  const toolsGroup = el('section', 'settings-group');
+  toolsGroup.setAttribute('aria-label', 'Tools and offline');
+  toolsGroup.appendChild(el('p', 'label', 'Tools & Offline'));
+  const grid = el('div', 'settings-btn-grid');
+  const tourBtn = el('button', 'small', 'Replay tutorial');
+  tourBtn.type = 'button';
+  tourBtn.id = 'settings-replay-tour';
+  tourBtn.addEventListener('click', () => { if (onClose) onClose(); navigate('tutorial'); });
+  const refreshLink = document.createElement('a');
+  refreshLink.id = 'refresh-app';
+  refreshLink.className = 'settings-link-btn';
+  refreshLink.href = './refresh.html';
+  refreshLink.textContent = 'Refresh app';
+  grid.append(tourBtn, refreshLink);
+  toolsGroup.appendChild(grid);
+  wrap.appendChild(toolsGroup);
+
+  return wrap;
+}
+
+/**
+ * Open the Kesseler-style hybrid Settings <dialog> modal with top-right Close button.
+ */
+export function openSettingsDialog() {
+  const dlg = typeof document !== 'undefined' ? document.getElementById('dialog') : null;
+  if (!dlg || typeof dlg.showModal !== 'function') {
+    navigate('settings');
+    return;
+  }
+  dlg.innerHTML = '';
+  const head = el('div', 'step-head dialog-head');
+  const title = el('h2', '', 'Settings');
+  title.id = 'dialog-title';
+  const closeBtn = el('button', 'small dialog-close', 'Close');
+  closeBtn.type = 'button';
+  closeBtn.id = 'close-dialog';
+  closeBtn.addEventListener('click', () => dlg.close());
+  head.append(title, closeBtn);
+  dlg.append(head, buildSettingsBody(() => dlg.close()));
+  if (!dlg.open) dlg.showModal();
+}
+
+/**
+ * Render the Settings screen fallback (if #settings hash is visited directly).
+ * @param {HTMLElement} container Root screen container.
+ */
+export function renderSettingsScreen(container) {
+  clearStudyKeys();
+  container.innerHTML = '';
+  const sec = el('section', 'sofos-screen sofos-settings-screen');
+  const head = el('div', 'page-head');
+  head.append(el('p', 'label', 'Device Preferences'), el('h1', 'sofos-h1', 'Settings'));
+  const card = el('section', 'panel');
+  card.appendChild(buildSettingsBody());
+  sec.append(head, card);
   container.appendChild(sec);
 }
