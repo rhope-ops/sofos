@@ -228,7 +228,7 @@ button:disabled.primary,button:disabled.sofos-btn-primary,button[aria-disabled="
 .navrow>button{width:100%;min-width:0;white-space:nowrap}
 @media (max-width:480px){.navrow>button{white-space:normal;height:auto;padding:8px 10px;line-height:1.2}.sofos-empty-results .navrow{grid-template-columns:1fr}}
 .tool-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-.tool-row>button{min-width:calc((100% - 10px)/6);min-height:44px;padding:0 14px;font-size:var(--t3)}
+.tool-row>button{min-width:max(calc((100% - 10px)/6),136px);min-height:44px;padding:0 14px;font-size:var(--t3)}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sofos-row-between,.tut-header,.exhibit-header,.exhibit-dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 
