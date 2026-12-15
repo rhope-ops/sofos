@@ -1,8 +1,10 @@
 /**
  * Core scoring, progressive D17 hint computation, and D16 quiz pool builder
- * for Sofos. Supports all 5 SY0-801 item formats (single, choose-n, order,
- * match, place) with integer basis-point scores and canonical telemetry fields.
+ * for Sofos. Supports all 5 Security+ item formats (single, choose-n, order,
+ * match, place) and SY0-801 / SY0-701 exam-version domain weighting.
  */
+
+import { getDomainWeights, isItemEligibleForExamVersion } from './app-state.mjs';
 
 const VALID_SINGLE_PICKS = new Set(['A', 'B', 'C', 'D']);
 
@@ -338,8 +340,6 @@ function itemPriorityScore(item, stats) {
   return [lastMissed, avgBp, rec.lastSeen ?? rec.lastAt ?? 0];
 }
 
-const SY0801_WEIGHTS = { '1': 0.16, '2': 0.24, '3': 0.19, '4': 0.27, '5': 0.14 };
-
 // Shuffle a shallow copy of an array in place (Fisher-Yates).
 function shuffleCopy(list) {
   const arr = list.slice();
@@ -413,43 +413,9 @@ function orderSmartBucket(list, stats) {
   return out;
 }
 
-// Draw up to limit items proportionally across selected domains by SY0-801 exam weights,
-// interleaving domains round-robin so multi-domain quizzes do not clump all D1 before D2.
-function drawDomainWeighted(buckets, limit) {
-  const activeDoms = Object.keys(buckets).filter((d) => buckets[d].length > 0);
-  if (!activeDoms.length) return [];
-  const totalAvail = activeDoms.reduce((s, d) => s + buckets[d].length, 0);
-  const target = limit > 0 ? Math.min(limit, totalAvail) : totalAvail;
-  const weightSum = activeDoms.reduce((s, d) => s + (SY0801_WEIGHTS[d] || 0.2), 0);
-
-  const selectedByDom = {};
-  const cursors = Object.fromEntries(activeDoms.map((d) => [d, 0]));
-  let count = 0;
-  for (const d of activeDoms) {
-    const share = Math.floor((target * (SY0801_WEIGHTS[d] || 0.2)) / weightSum);
-    const take = Math.min(share, buckets[d].length);
-    selectedByDom[d] = buckets[d].slice(0, take);
-    cursors[d] = take;
-    count += take;
-  }
-  while (count < target) {
-    let added = false;
-    for (const d of activeDoms) {
-      if (count >= target) break;
-      if (cursors[d] < buckets[d].length) {
-        selectedByDom[d].push(buckets[d][cursors[d]]);
-        cursors[d] += 1;
-        count += 1;
-        added = true;
-      }
-    }
-    if (!added) break;
-  }
-
-  // Round-robin interleave across selected domains (single-domain order is unchanged).
-  if (activeDoms.length === 1) {
-    return selectedByDom[activeDoms[0]];
-  }
+// Interleave per-domain item arrays round-robin across a shuffled domain order.
+function interleaveDomainBuckets(activeDoms, selectedByDom, count) {
+  if (activeDoms.length === 1) return selectedByDom[activeDoms[0]];
   const out = [];
   const domOrder = shuffleCopy(activeDoms);
   const pos = Object.fromEntries(domOrder.map((d) => [d, 0]));
@@ -467,9 +433,51 @@ function drawDomainWeighted(buckets, limit) {
   return out;
 }
 
+// Draw up to limit items proportionally across active domains using largest-remainder quotas
+// for the selected exam weights, then interleave domains round-robin.
+function drawDomainWeighted(buckets, limit, weights = getDomainWeights('801')) {
+  const activeDoms = Object.keys(buckets).filter((d) => buckets[d].length > 0);
+  if (!activeDoms.length) return [];
+  const totalAvail = activeDoms.reduce((s, d) => s + buckets[d].length, 0);
+  const target = limit > 0 ? Math.min(limit, totalAvail) : totalAvail;
+  const weightSum = activeDoms.reduce((s, d) => s + (weights[d] || 0.2), 0);
+
+  const rawShares = activeDoms.map((d) => {
+    const exact = (target * (weights[d] || 0.2)) / weightSum;
+    const floor = Math.floor(exact);
+    return { d, floor, rem: exact - floor };
+  });
+  const selectedByDom = {};
+  const cursors = {};
+  let count = 0;
+  for (const { d, floor } of rawShares) {
+    const take = Math.min(floor, buckets[d].length);
+    selectedByDom[d] = buckets[d].slice(0, take);
+    cursors[d] = take;
+    count += take;
+  }
+  const remOrder = rawShares
+    .slice()
+    .sort((a, b) => (b.rem - a.rem) || ((weights[b.d] || 0) - (weights[a.d] || 0)) || (Number(a.d) - Number(b.d)));
+  while (count < target) {
+    let added = false;
+    for (const { d } of remOrder) {
+      if (count >= target) break;
+      if (cursors[d] < buckets[d].length) {
+        selectedByDom[d].push(buckets[d][cursors[d]]);
+        cursors[d] += 1;
+        count += 1;
+        added = true;
+      }
+    }
+    if (!added) break;
+  }
+  return interleaveDomainBuckets(activeDoms, selectedByDom, count);
+}
+
 /**
- * Build a filtered and prioritized study quiz pool supporting domain/objective
- * filters, format/PBQ and missed-only filters, poolKind ('weighted' | 'random' | 'smart'),
+ * Build a filtered and prioritized study quiz pool supporting examVersion ('801' | '701'),
+ * domain/objective filters, format/PBQ and missed-only filters, poolKind ('weighted' | 'random' | 'smart'),
  * D16 manual [minLevel, maxLevel], and autoLevel from past stats.
  * @param {Array<object>} items Available learning items.
  * @param {object} stats Local stats map.
@@ -491,6 +499,7 @@ export function buildQuizPool(items, stats = {}, config = {}) {
   const hi = Math.max(minL, maxL);
 
   const base = (items || []).filter((item) => {
+    if (!isItemEligibleForExamVersion(item, config.examVersion)) return false;
     if (domains && !domains.has(String(item.domain))) return false;
     if (objectives && !objectives.has(String(item.objective))) return false;
     if (flaggedSet && !flaggedSet.has(item.id)) return false;
@@ -505,26 +514,14 @@ export function buildQuizPool(items, stats = {}, config = {}) {
     const lvl = Number(item.level) || 2;
     return lvl >= lo && lvl <= hi;
   });
-  if (!filtered.length && config.allowFallback) {
-    filtered = base.slice();
-  }
+  if (!filtered.length && config.allowFallback) filtered = base.slice();
 
   const limit = Number(config.poolSize) || 0;
   const kind = config.poolKind || '';
-
   if (kind === 'random') {
     const mixed = shuffleCopy(filtered);
     return limit > 0 ? mixed.slice(0, limit) : mixed;
   }
-
-  const byPriority = (a, b) => {
-    const pa = itemPriorityScore(a, stats);
-    const pb = itemPriorityScore(b, stats);
-    if (pa[0] !== pb[0]) return pa[0] - pb[0];
-    if (pa[1] !== pb[1]) return pa[1] - pb[1];
-    return pa[2] - pb[2];
-  };
-
   if (kind === 'weighted' || kind === 'smart') {
     const buckets = {};
     for (const item of filtered) {
@@ -533,13 +530,15 @@ export function buildQuizPool(items, stats = {}, config = {}) {
       buckets[d].push(item);
     }
     for (const d of Object.keys(buckets)) {
-      buckets[d] = kind === 'weighted'
-        ? shuffleCopy(buckets[d])
-        : orderSmartBucket(buckets[d], stats);
+      buckets[d] = kind === 'weighted' ? shuffleCopy(buckets[d]) : orderSmartBucket(buckets[d], stats);
     }
-    return drawDomainWeighted(buckets, limit);
+    return drawDomainWeighted(buckets, limit, getDomainWeights(config.examVersion));
   }
-
+  const byPriority = (a, b) => {
+    const pa = itemPriorityScore(a, stats);
+    const pb = itemPriorityScore(b, stats);
+    return (pa[0] - pb[0]) || (pa[1] - pb[1]) || (pa[2] - pb[2]);
+  };
   const sorted = shuffleCopy(filtered).sort(byPriority);
   return limit > 0 ? sorted.slice(0, limit) : sorted;
 }

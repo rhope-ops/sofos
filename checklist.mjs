@@ -5,7 +5,13 @@
  * mastery from `sofos:stats` and 1-click objective quiz drill actions.
  */
 
-import { DOMAIN_NAMES } from './app-state.mjs';
+import {
+  getDomainNames,
+  getExamLabel,
+  isItemEligibleForExamVersion,
+  normalizeExamVersion,
+  SY0801_ONLY_OBJECTIVES,
+} from './app-state.mjs';
 import { loadJson, saveJson, removeKey } from './storage.mjs';
 import { objectiveBreakdown, scoreTone } from './analytics.mjs';
 import { el } from './setup-ui.mjs';
@@ -131,8 +137,8 @@ export function computeExamCountdown(dateStr, remainingItems = 0, nowMs = Date.n
   };
 }
 
-// Resolve canonical 27-objective catalog from manifest (falling back to SY0801_OBJECTIVES).
-function resolveObjectiveCatalog(manifest) {
+// Resolve canonical objective catalog from manifest (excluding 801-only objectives in 701 mode).
+function resolveObjectiveCatalog(manifest, examVersion = '801') {
   const fromManifest = [];
   if (Array.isArray(manifest?.domains)) {
     for (const dom of manifest.domains) {
@@ -144,7 +150,10 @@ function resolveObjectiveCatalog(manifest) {
       }
     }
   }
-  return fromManifest.length >= 27 ? fromManifest : SY0801_OBJECTIVES;
+  const list = fromManifest.length >= 27 ? fromManifest : SY0801_OBJECTIVES;
+  return normalizeExamVersion(examVersion) === '701'
+    ? list.filter((o) => !SY0801_ONLY_OBJECTIVES.has(o.code))
+    : list;
 }
 
 /**
@@ -152,12 +161,13 @@ function resolveObjectiveCatalog(manifest) {
  * @param {object} stats Local stats map.
  * @param {object} manifest Public manifest.
  * @param {object} [checkedMap] Optional checklist map override (defaults to `loadChecklist()`).
+ * @param {string} [examVersion] Active exam version ('801' | '701').
  * @returns {object} Summary `{ total, checkedCount, practicedCount, masteredCount, objectives }`.
  */
-export function getChecklistSummary(stats = {}, manifest = {}, checkedMap = null) {
+export function getChecklistSummary(stats = {}, manifest = {}, checkedMap = null, examVersion = '801') {
   const checked = checkedMap && typeof checkedMap === 'object' ? checkedMap : loadChecklist();
-  const catalog = resolveObjectiveCatalog(manifest);
-  const breakdown = objectiveBreakdown(stats, manifest);
+  const catalog = resolveObjectiveCatalog(manifest, examVersion);
+  const breakdown = objectiveBreakdown(stats, manifest, { examVersion });
   const byCode = new Map(breakdown.map((o) => [o.code, o]));
 
   let checkedCount = 0;
@@ -221,19 +231,24 @@ function formatCountdownStatus(info) {
 /**
  * Build the optional Exam Date Countdown panel (`localStorage['sofos:exam-date']`).
  * Shows days remaining and recommended daily question pace.
- * @param {object} opts `{ stats, manifest, onChange, embedded }`.
+ * @param {object} opts `{ stats, manifest, onChange, embedded, examVersion }`.
  * @returns {HTMLElement} Section panel or embedded block element.
  */
-export function buildExamCountdownWidget({ stats = {}, manifest = {}, onChange, embedded = false } = {}) {
+export function buildExamCountdownWidget({ stats = {}, manifest = {}, onChange, embedded = false, examVersion = '801' } = {}) {
   const panel = el(embedded ? 'div' : 'section', embedded ? 'sofos-countdown-block' : 'panel sofos-countdown-panel');
   if (!embedded) {
     panel.dataset.tone = 'blue';
     const head = el('div', 'step-head');
-    head.append(el('span', 'num', 'Exam Target'), el('h2', 'sofos-h2', 'SY0-801 Exam Countdown'));
+    head.append(el('span', 'num', 'Exam Target'), el('h2', 'sofos-h2', `${getExamLabel(examVersion)} Exam Countdown`));
     panel.appendChild(head);
   }
-  const learningTotal = Object.values(manifest?.items || {}).filter((m) => m?.bank !== 'test').length || 1027;
-  const seenLearning = Object.keys(stats || {}).filter((id) => manifest?.items?.[id]?.bank !== 'test').length;
+  const learningTotal = Object.values(manifest?.items || {})
+    .filter((m) => m?.bank !== 'test' && isItemEligibleForExamVersion(m, examVersion)).length || 1003;
+  const seenLearning = Object.keys(stats || {})
+    .filter((id) => {
+      const m = manifest?.items?.[id];
+      return m?.bank !== 'test' && isItemEligibleForExamVersion(m, examVersion);
+    }).length;
   const remainingItems = Math.max(0, learningTotal - seenLearning);
 
   const controls = el('div', 'sofos-countdown-controls');
@@ -317,26 +332,49 @@ function buildObjectiveRow(obj, list, sumCount, refreshSummaryLine, onDrill, onS
   return row;
 }
 
+// Build one collapsible domain section inside the Objective Checklist panel.
+function buildChecklistDomainDetails(domId, list, domainNames, refreshSummaryLine, onDrill, onScholar) {
+  const domChecked = list.filter((o) => o.checked).length;
+  const details = document.createElement('details');
+  details.className = 'sofos-checklist-domain';
+
+  const sum = document.createElement('summary');
+  const sumTitle = el('span', 'sofos-checklist-domain-title', domainNames[domId] || `Domain ${domId}`);
+  const sumCount = el('span', 'muted mono sofos-checklist-count', `(${domChecked}/${list.length})`);
+  sum.append(el('span', 'unit-number', `D${domId}`), sumTitle, sumCount);
+  details.appendChild(sum);
+
+  const rows = el('div', 'stack sofos-checklist-rows');
+  for (const obj of list) {
+    rows.appendChild(buildObjectiveRow(obj, list, sumCount, refreshSummaryLine, onDrill, onScholar));
+  }
+  details.appendChild(rows);
+  return details;
+}
+
 /**
- * Build the interactive 27-Objective SY0-801 Study Planner panel with optional exam countdown,
+ * Build the interactive Objective Study Planner panel with optional exam countdown,
  * live per-objective mastery, Read Scholar link, and 1-click Quiz button (all 5 domains collapsed by default).
- * @param {object} opts `{ stats, manifest, onDrill, onScholar, includeCountdown }`.
+ * @param {object} opts `{ stats, manifest, onDrill, onScholar, includeCountdown, examVersion }`.
  * @returns {HTMLElement} Section panel element.
  */
-export function buildObjectiveChecklistWidget({ stats = {}, manifest = {}, onDrill, onScholar, includeCountdown = false } = {}) {
+export function buildObjectiveChecklistWidget({
+  stats = {}, manifest = {}, onDrill, onScholar, includeCountdown = false, examVersion = '801',
+} = {}) {
   const panel = el('section', 'panel sofos-checklist-panel');
   panel.dataset.tone = 'blue';
 
-  const summary = getChecklistSummary(stats, manifest);
+  const ver = normalizeExamVersion(examVersion);
+  const domainNames = getDomainNames(ver);
+  const summary = getChecklistSummary(stats, manifest, null, ver);
   const head = el('div', 'step-head');
   head.append(
-    el('span', 'num', includeCountdown ? 'Study Planner · 27 Objectives' : '27 Objectives'),
-    el('h2', 'sofos-h2', includeCountdown ? 'Exam Target & Objective Checklist' : 'SY0-801 Objective Checklist'),
+    el('span', 'num', includeCountdown ? `Study Planner · ${summary.total} Objectives` : `${summary.total} Objectives`),
+    el('h2', 'sofos-h2', includeCountdown ? 'Exam Target & Objective Checklist' : `${getExamLabel(ver)} Objective Checklist`),
   );
   panel.appendChild(head);
-
   if (includeCountdown) {
-    panel.appendChild(buildExamCountdownWidget({ stats, manifest, embedded: true }));
+    panel.appendChild(buildExamCountdownWidget({ stats, manifest, embedded: true, examVersion: ver }));
   }
 
   const metaLine = el(
@@ -345,9 +383,8 @@ export function buildObjectiveChecklistWidget({ stats = {}, manifest = {}, onDri
     `${summary.checkedCount} of ${summary.total} checked · ${summary.practicedCount} practiced · ${summary.masteredCount} mastered (≥80%)`,
   );
   panel.appendChild(metaLine);
-
   const refreshSummaryLine = () => {
-    const latest = getChecklistSummary(stats, manifest);
+    const latest = getChecklistSummary(stats, manifest, null, ver);
     metaLine.textContent = `${latest.checkedCount} of ${latest.total} checked · ${latest.practicedCount} practiced · ${latest.masteredCount} mastered (≥80%)`;
   };
 
@@ -356,27 +393,9 @@ export function buildObjectiveChecklistWidget({ stats = {}, manifest = {}, onDri
     if (!byDomain.has(obj.domain)) byDomain.set(obj.domain, []);
     byDomain.get(obj.domain).push(obj);
   }
-
   for (const domId of ['1', '2', '3', '4', '5']) {
     const list = byDomain.get(domId) || [];
-    if (!list.length) continue;
-    const domChecked = list.filter((o) => o.checked).length;
-    const details = document.createElement('details');
-    details.className = 'sofos-checklist-domain';
-
-    const sum = document.createElement('summary');
-    const sumTitle = el('span', 'sofos-checklist-domain-title', DOMAIN_NAMES[domId] || `Domain ${domId}`);
-    const sumCount = el('span', 'muted mono sofos-checklist-count', `(${domChecked}/${list.length})`);
-    sum.append(el('span', 'unit-number', `D${domId}`), sumTitle, sumCount);
-    details.appendChild(sum);
-
-    const rows = el('div', 'stack sofos-checklist-rows');
-    for (const obj of list) {
-      rows.appendChild(buildObjectiveRow(obj, list, sumCount, refreshSummaryLine, onDrill, onScholar));
-    }
-    details.appendChild(rows);
-    panel.appendChild(details);
+    if (list.length) panel.appendChild(buildChecklistDomainDetails(domId, list, domainNames, refreshSummaryLine, onDrill, onScholar));
   }
-
   return panel;
 }

@@ -1,18 +1,20 @@
 /**
- * Domain-weighted SY0-801 Honest Readiness computation (16/24/19/27/14%) for Sofos.
- * Combines minimum domain coverage across all 5 SY0-801 domains, unassisted attempt
+ * Domain-weighted Security+ Honest Readiness computation (SY0-801 or SY0-701) for Sofos.
+ * Combines minimum domain coverage across all 5 domains, unassisted attempt
  * weighting, and recency decay so short L1 or hint-assisted streaks cannot claim "On track".
  */
 
 import { domainBreakdown } from './analytics.mjs';
+import {
+  DOMAIN_WEIGHTS_701,
+  DOMAIN_WEIGHTS_801,
+  getDomainWeights,
+  isItemEligibleForExamVersion,
+  normalizeExamVersion,
+} from './app-state.mjs';
 
-export const READINESS_WEIGHTS = {
-  '1': 0.16,
-  '2': 0.24,
-  '3': 0.19,
-  '4': 0.27,
-  '5': 0.14
-};
+export const READINESS_WEIGHTS = { ...DOMAIN_WEIGHTS_801 };
+export const READINESS_WEIGHTS_701 = { ...DOMAIN_WEIGHTS_701 };
 
 // Minimum unique questions seen per domain for full domain coverage.
 export const MIN_DOMAIN_UNIQUE = 10;
@@ -82,8 +84,8 @@ function readinessLabel(score, totalAttempts, uniqueSeen, coverage) {
 }
 
 // Compute coverage ratio and coverage-weighted readiness for one domain record.
-function scoreDomainReadiness(dom) {
-  const weight = dom.weight > 0 ? dom.weight : (READINESS_WEIGHTS[dom.id] || 0);
+function scoreDomainReadiness(dom, fallbackWeights = READINESS_WEIGHTS) {
+  const weight = dom.weight > 0 ? dom.weight : (fallbackWeights[dom.id] || 0);
   const minUnique = domainCoverageTarget(dom);
   const covRatio = minUnique > 0 ? Math.min(1, dom.uniqueSeen / minUnique) : 1;
   const effPct = dom.attempts > 0 ? (dom.effectiveScoreBp / 100) : 0;
@@ -97,28 +99,23 @@ function scoreDomainReadiness(dom) {
 }
 
 /**
- * Compute honest domain-weighted SY0-801 readiness score (0..100) from local stats.
+ * Compute honest domain-weighted readiness score (0..100) from local stats.
  * @param {object} stats Local stats map keyed by item ID.
  * @param {object} manifest Public manifest with domains and items index.
- * @param {object} [opts] Optional { nowMs } reference clock for deterministic recency decay.
+ * @param {object} [opts] Optional { nowMs, examVersion } options.
  * @returns {object} Readiness summary with score, label, totalAttempts, uniqueSeen, totalItems,
- *   accuracy (0..1 or null), coverage metrics, targets/fallback, and domains.
+ *   accuracy (0..1 or null), coverage metrics, targets/fallback, domains, and examVersion.
  */
 export function computeReadiness(stats = {}, manifest = {}, opts = {}) {
+  const examVersion = normalizeExamVersion(opts?.examVersion);
+  const fallbackWeights = getDomainWeights(examVersion);
   const domains = domainBreakdown(stats, manifest, opts);
-  let weightedSum = 0;
-  let weightTotal = 0;
-  let totalAttempts = 0;
-  let totalUnassisted = 0;
-  let totalAssisted = 0;
-  let totalStale = 0;
-  let higherLevelSeen = 0;
-  let domainsCovered = 0;
-  let itemsRemainingForCoverage = 0;
+  let weightedSum = 0, weightTotal = 0, totalAttempts = 0, totalUnassisted = 0, totalAssisted = 0;
+  let totalStale = 0, higherLevelSeen = 0, domainsCovered = 0, itemsRemainingForCoverage = 0;
   const uncoveredDomains = [];
 
   for (const dom of domains) {
-    const res = scoreDomainReadiness(dom);
+    const res = scoreDomainReadiness(dom, fallbackWeights);
     if (dom.isCovered) domainsCovered += 1;
     else { itemsRemainingForCoverage += res.remaining; uncoveredDomains.push(dom.code); }
     weightedSum += res.weight * res.domReadiness;
@@ -137,7 +134,8 @@ export function computeReadiness(stats = {}, manifest = {}, opts = {}) {
   const rawAccuracy = totalAttempts > 0 ? scoreSumBp / totalAttempts / 10000 : null;
   const trackedAttempts = totalUnassisted + totalAssisted;
   const unassistedRatio = trackedAttempts > 0 ? totalUnassisted / trackedAttempts : (totalAttempts > 0 ? 1 : null);
-  const higherLevelBankCount = Object.values(manifest?.items || {}).filter((m) => Number(m?.level) >= 2).length;
+  const higherLevelBankCount = Object.values(manifest?.items || {})
+    .filter((m) => isItemEligibleForExamVersion(m, examVersion) && Number(m?.level) >= 2).length;
   const hasHigherLevelBank = higherLevelBankCount > 0;
   const minHigherLevel = Math.min(MIN_HIGHER_LEVEL_SEEN, higherLevelBankCount);
   const readyBlockers = buildReadyBlockers({
@@ -149,10 +147,10 @@ export function computeReadiness(stats = {}, manifest = {}, opts = {}) {
     itemsRemainingForCoverage, uncoveredDomains, unassistedRatio, staleItems: totalStale,
     higherLevelSeen, minHigherLevel, higherLevelBankCount, hasHigherLevelBank, rawAccuracy, readyBlockers,
   };
-
   return {
     score,
     label: readinessLabel(score, totalAttempts, uniqueSeen, coverage),
+    examVersion,
     totalAttempts,
     uniqueSeen,
     totalItems,

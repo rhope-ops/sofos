@@ -4,7 +4,14 @@
  * keyboard shortcuts + telemetry), Quiz Results, and Settings.
  */
 
-import { state, setState } from './app-state.mjs';
+import {
+  state,
+  setState,
+  getExamLabel,
+  formatDomainWeightsPct,
+  isItemEligibleForExamVersion,
+  normalizeExamVersion,
+} from './app-state.mjs';
 import { loadAllBankShards, loadBankShard, loadScholarShard } from './data-load.mjs';
 import { getSettings, saveSettings, applyPinQuestion } from './settings.mjs';
 import { recordStat, loadStats, saveSession, clearSession, saveLastResult, loadLastResult, isCardSaved, toggleSavedCard } from './storage.mjs';
@@ -75,16 +82,23 @@ function figureItem(label, value, tone = '') {
   return wrap;
 }
 
-// Count Learning and Test items from manifest.items for the Home hub figures.
-function countBankTotals(manifest) {
+// Count eligible Learning and Test items from manifest.items for the active exam version.
+function countBankTotals(manifest, examVersion = '801') {
   let learning = 0;
   let test = 0;
   const items = manifest?.items || {};
   for (const meta of Object.values(items)) {
-    if (meta?.bank === 'test') test += 1;
+    if (!meta || !isItemEligibleForExamVersion(meta, examVersion)) continue;
+    if (meta.bank === 'test') test += 1;
     else learning += 1;
   }
   return { learning, test };
+}
+
+// Count flagged item IDs eligible for the active exam version using manifest metadata.
+function countEligibleFlagged(manifest, examVersion = '801') {
+  const items = manifest?.items || {};
+  return getFlaggedIds().filter((id) => !items[id] || isItemEligibleForExamVersion(items[id], examVersion)).length;
 }
 
 /**
@@ -156,9 +170,9 @@ export function renderWelcomeScreen(container) {
   container.appendChild(sec);
 }
 
-// Pick the weakest attempted SY0-801 objective, or the first unattempted objective if none tried.
-function pickWeakestObjective(stats, manifest) {
-  const list = objectiveBreakdown(stats, manifest).filter((o) => o.learningItems > 0 || o.totalItems > 0);
+// Pick the weakest attempted objective for the active exam version, or the first unattempted objective.
+function pickWeakestObjective(stats, manifest, examVersion = '801') {
+  const list = objectiveBreakdown(stats, manifest, { examVersion }).filter((o) => o.learningItems > 0 || o.totalItems > 0);
   if (!list.length) return { code: '1.1', domain: '1', title: 'Security concepts and controls' };
   const attempted = list.filter((o) => o.attempts > 0);
   if (attempted.length) {
@@ -172,10 +186,12 @@ function pickWeakestObjective(stats, manifest) {
 async function launchQuickQuiz({ domains = ['1', '2', '3', '4', '5'], objectives = [], poolSize = 10, source = 'quick', triggerBtn = null } = {}) {
   if (triggerBtn) triggerBtn.disabled = true;
   try {
+    const settings = getSettings();
     const domList = Array.isArray(domains) && domains.length ? domains.map(String) : ['1', '2', '3', '4', '5'];
     const shards = await Promise.all(domList.map((d) => loadBankShard('learning', d).catch(() => [])));
     const items = shards.flat();
     const config = {
+      examVersion: normalizeExamVersion(settings.examVersion),
       domains: domList,
       objectives: Array.isArray(objectives) ? objectives.map(String) : [],
       poolKind: 'smart',
@@ -194,7 +210,7 @@ async function launchQuickQuiz({ domains = ['1', '2', '3', '4', '5'], objectives
       return;
     }
     const priorSeenIds = Object.keys(loadStats());
-    const session = createQuizSession(pool, { ...config, studyMode: getSettings().studyMode });
+    const session = createQuizSession(pool, { ...config, studyMode: settings.studyMode });
     session.priorSeenIds = priorSeenIds;
     saveSession(session);
     setState({ session });
@@ -226,7 +242,7 @@ function recordQuizRunHistory(session, summary, missedOnlyRun) {
 /**
  * Render the Hub dashboard (Command Hub): Overall Honest Readiness with coverage progress,
  * 1-tap Quick 10 / Weakest Objective / Flagged Questions actions, Domain Readiness Breakdown,
- * Score History trend widget, optional Exam Date countdown, and 27-Objective Checklist.
+ * Score History trend widget, optional Exam Date countdown, and Objective Checklist.
  * Stats are read from storage on every render, so answers given since boot show at once.
  * @param {HTMLElement} container Root screen container.
  */
@@ -235,16 +251,19 @@ export function renderHomeScreen(container) {
   container.innerHTML = '';
   const stats = loadStats();
   setState({ stats });
-  const readiness = computeReadiness(stats, state.manifest || {});
-  const counts = countBankTotals(state.manifest);
-  const nickname = state.nickname || getSettings().nickname || '';
+  const settings = getSettings();
+  const examVersion = normalizeExamVersion(settings.examVersion);
+  const examLabel = getExamLabel(examVersion);
+  const readiness = computeReadiness(stats, state.manifest || {}, { examVersion });
+  const counts = countBankTotals(state.manifest, examVersion);
+  const nickname = state.nickname || settings.nickname || '';
   const history = readiness.totalAttempts > 0;
-  const flaggedCount = getFlaggedIds().length;
-  const weakestObj = pickWeakestObjective(stats, state.manifest || {});
+  const flaggedCount = countEligibleFlagged(state.manifest, examVersion);
+  const weakestObj = pickWeakestObjective(stats, state.manifest || {}, examVersion);
   const sec = el('section', 'sofos-screen sofos-home-screen');
 
   const head = el('div', 'page-head');
-  head.appendChild(el('p', 'label', nickname ? `Welcome, ${nickname}` : 'Security+ · SY0-801'));
+  head.appendChild(el('p', 'label', nickname ? `Welcome, ${nickname} · ${examLabel}` : `Security+ · ${examLabel}`));
   head.appendChild(el('h1', 'sofos-h1', 'Home'));
   sec.appendChild(head);
 
@@ -321,7 +340,7 @@ export function renderHomeScreen(container) {
   summaryPanel.appendChild(hubActions);
 
   const domDivider = el('div', 'home-domain-block');
-  domDivider.appendChild(el('p', 'label home-domain-label', 'SY0-801 Domain Readiness · tag = exam weight'));
+  domDivider.appendChild(el('p', 'label home-domain-label', `${examLabel} Domain Readiness · tag = exam weight`));
 
   // One bar row per domain: name, exam-weight tag, honest coverage-weighted readiness bar, score, and SR breakdown.
   const bars = el('div', 'bars');
@@ -368,11 +387,12 @@ export function renderHomeScreen(container) {
   });
   if (historyWidget) sec.appendChild(historyWidget);
 
-  // Section 3: Unified Study Planner (optional Exam Date Countdown + collapsed 27-Objective Checklist).
+  // Section 3: Unified Study Planner (optional Exam Date Countdown + collapsed Objective Checklist).
   sec.appendChild(buildObjectiveChecklistWidget({
     stats,
     manifest: state.manifest || {},
     includeCountdown: true,
+    examVersion,
     onDrill: (obj) => launchQuickQuiz({
       domains: [obj.domain],
       objectives: [obj.code],
@@ -487,12 +507,14 @@ export function renderLearnScreen(container) {
 export function renderExamHubScreen(container) {
   clearStudyKeys();
   container.innerHTML = '';
+  const examVersion = normalizeExamVersion(getSettings().examVersion);
+  const examLabel = getExamLabel(examVersion);
   const openExam = Boolean(state.exam && !state.exam.finished && !state.exam.summary && (state.exam.items?.length || state.exam.itemIds?.length));
   const openAdaptive = Boolean(state.adaptive && !state.adaptive.finished && !state.adaptive.summary && (state.adaptive.currentItem || state.adaptive.currentItemId));
   const sec = el('section', 'sofos-screen sofos-exam-hub-screen');
   const head = el('div', 'page-head');
   head.append(
-    el('p', 'label', 'Timed Assessments · Test Bank'),
+    el('p', 'label', `Timed Assessments · ${examLabel} · Test Bank`),
     el('h1', 'sofos-h1', 'Exam'),
     el('p', 'lede sofos-lead', 'Test readiness on unseen Test Bank items with full exam pacing or adaptive scoring.'),
   );
@@ -501,13 +523,13 @@ export function renderExamHubScreen(container) {
     buildPillarEntryCard({
       id: openExam ? 'exam' : 'exam-setup', studyKey: 'exam', title: 'Practice Exam', tone: 'violet',
       badge: openExam ? 'In Progress' : '90 Q · 90 min', badgeTone: 'violet',
-      desc: 'Official SY0-801 domain weights, 4–5 PBQs first, free navigation, and full post-exam review.',
+      desc: `Official ${examLabel} domain weights (${formatDomainWeightsPct(examVersion)}), 4–5 PBQs first, free navigation, and full post-exam review.`,
       cta: openExam ? 'Resume Exam' : 'Take Exam',
     }),
     buildPillarEntryCard({
       id: openAdaptive ? 'adaptive' : 'adaptive-setup', studyKey: 'adaptive', title: 'Adaptive Exam', tone: 'gold',
       badge: openAdaptive ? 'In Progress' : 'Beta', badgeClass: openAdaptive ? '' : 'sofos-badge-beta', badgeTone: 'gold',
-      desc: 'Computer-adaptive estimate (30–90 items, 100–900 scale) that adjusts difficulty as you answer.',
+      desc: `Computer-adaptive estimate (30–90 items, 100–900 scale) balanced to ${examLabel} domain weights.`,
       cta: openAdaptive ? 'Resume Adaptive' : 'Take Adaptive Exam',
     }),
   );
@@ -1772,6 +1794,13 @@ export function renderResultsScreen(container) {
 
 const THEME_KNOB_SVG = '<svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>';
 
+// Format the live subnote explaining the active Security+ exam version weights and scope.
+function examVersionNoteText(version) {
+  return normalizeExamVersion(version) === '701'
+    ? 'SY0-701 weights (12/22/18/28/20%); excludes SY0-801-only AI and post-quantum items (retires Jun 11, 2027).'
+    : 'SY0-801 weights (16/24/19/27/14%) across all 27 objectives.';
+}
+
 // Build a unified Settings switch row (pill toggle) with consistent styling and optional knob SVG.
 function buildSettingsSwitchRow(id, labelText, checked, onChange, extraClass = '', knobHtml = '') {
   const row = document.createElement('label');
@@ -1794,16 +1823,53 @@ function buildSettingsSwitchRow(id, labelText, checked, onChange, extraClass = '
   return row;
 }
 
-// Build the unified Kesseler-style Settings body (Preferences with Theme sun/moon knob, Profile, Tools).
-function buildSettingsBody(onClose = null) {
-  const settings = getSettings();
-  const isDark = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark';
-  const wrap = el('div', 'settings-modal');
+// Build the SY0-801 / SY0-701 segmented Exam version control and live scope subnote.
+function buildSettingsExamVersionRow(activeVersion) {
+  const current = normalizeExamVersion(activeVersion);
+  const frag = document.createDocumentFragment();
+  const row = el('div', 'settings-seg-row');
+  const label = el('span', 'settings-seg-label', 'Exam version');
+  label.id = 'settings-exam-version-label';
+  const seg = el('div', 'seg');
+  seg.setAttribute('role', 'group');
+  seg.setAttribute('aria-labelledby', 'settings-exam-version-label');
+  const note = el('p', 'muted settings-subnote', examVersionNoteText(current));
+  note.id = 'settings-exam-version-note';
 
+  for (const ver of ['801', '701']) {
+    const isOn = ver === current;
+    const btn = el('button', isOn ? 'active' : '', getExamLabel(ver));
+    btn.type = 'button';
+    btn.id = `settings-exam-${ver}`;
+    btn.dataset.examVersion = ver;
+    btn.setAttribute('aria-pressed', String(isOn));
+    btn.addEventListener('click', () => {
+      seg.querySelectorAll('button').forEach((b) => {
+        const active = b.dataset.examVersion === ver;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      const updated = saveSettings({ examVersion: ver });
+      setState({ settings: updated });
+      note.textContent = examVersionNoteText(ver);
+      if (typeof globalThis.window?.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+        globalThis.window.dispatchEvent(new CustomEvent('sofos:settings-updated', { detail: { examVersion: ver } }));
+      }
+    });
+    seg.appendChild(btn);
+  }
+  row.append(label, seg);
+  frag.append(row, note);
+  return frag;
+}
+
+// Build the Preferences section inside Settings (Exam version, Theme, Pin question, Telemetry).
+function buildSettingsPrefsGroup(settings, isDark) {
   const prefs = el('section', 'settings-group');
   prefs.setAttribute('aria-label', 'Preferences');
   prefs.append(
     el('p', 'label', 'Preferences'),
+    buildSettingsExamVersionRow(settings.examVersion),
     buildSettingsSwitchRow(
       'settings-dark',
       'Theme',
@@ -1838,8 +1904,11 @@ function buildSettingsBody(onClose = null) {
     ),
     el('p', 'muted settings-subnote', 'Anonymous first-try item counters only; zero personal data, cookies, user IDs, or IP logs.'),
   );
-  wrap.appendChild(prefs);
+  return prefs;
+}
 
+// Build the Tools & Offline section inside Settings (Replay tutorial, Refresh app, Nickname).
+function buildSettingsToolsGroup(settings, onClose) {
   const toolsGroup = el('section', 'settings-group');
   toolsGroup.setAttribute('aria-label', 'Tools and offline');
   toolsGroup.appendChild(el('p', 'label', 'Tools & Offline'));
@@ -1865,6 +1934,7 @@ function buildSettingsBody(onClose = null) {
   nickInput.value = settings.nickname || '';
   const saveNickBtn = el('button', 'small', 'Save');
   saveNickBtn.type = 'button';
+  // Persist the trimmed nickname locally and update app state.
   const commitNickname = () => {
     const trimmed = nickInput.value.trim().slice(0, 40);
     nickInput.value = trimmed;
@@ -1877,8 +1947,11 @@ function buildSettingsBody(onClose = null) {
   nickInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); commitNickname(); } });
   nickRow.append(nickInput, saveNickBtn);
   toolsGroup.append(grid, nickRow);
-  wrap.appendChild(toolsGroup);
+  return toolsGroup;
+}
 
+// Build the Local data danger zone inside Settings with two-click armed reset confirmation.
+function buildSettingsDangerGroup() {
   const danger = el('section', 'settings-group settings-danger-zone');
   danger.setAttribute('aria-label', 'Local data');
   danger.appendChild(el('p', 'muted settings-danger-note', 'Progress, flags, and SRS history stay on this device.'));
@@ -1889,7 +1962,9 @@ function buildSettingsBody(onClose = null) {
     if (resetBtn.dataset.armed === '1') {
       try {
         Object.keys(localStorage).filter((k) => k.startsWith('sofos:')).forEach((k) => localStorage.removeItem(k));
-      } catch {}
+      } catch {
+        // Ignore storage errors if unavailable.
+      }
       location.reload();
       return;
     }
@@ -1898,8 +1973,19 @@ function buildSettingsBody(onClose = null) {
     setTimeout(() => { resetBtn.dataset.armed = ''; resetBtn.textContent = 'Delete local data'; }, 4000);
   });
   danger.appendChild(resetBtn);
-  wrap.appendChild(danger);
+  return danger;
+}
 
+// Build the unified Kesseler-style Settings body (Preferences, Tools & Offline, Local data).
+function buildSettingsBody(onClose = null) {
+  const settings = getSettings();
+  const isDark = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark';
+  const wrap = el('div', 'settings-modal');
+  wrap.append(
+    buildSettingsPrefsGroup(settings, isDark),
+    buildSettingsToolsGroup(settings, onClose),
+    buildSettingsDangerGroup(),
+  );
   return wrap;
 }
 

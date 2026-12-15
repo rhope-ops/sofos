@@ -108,9 +108,12 @@ function buildScreenContext(params) {
 }
 
 const CAMERA_PAN_SCREENS = new Set(['quiz', 'exam', 'adaptive']);
+const LIVE_RERENDER_SCREENS = new Set([
+  'home', 'practice', 'mode', 'learn', 'exam-hub', 'quiz-setup', 'exam-setup', 'adaptive-setup', 'flagged',
+]);
 
 /** Resolve and invoke the lazy-loaded renderer for the requested screen name. */
-async function renderRoute(screen, params) {
+async function renderRoute(screen, params, { keepDialog = false } = {}) {
   const main = globalThis.document?.getElementById('main');
   if (!main) return;
   if (typeof activeCleanup === 'function') {
@@ -118,8 +121,10 @@ async function renderRoute(screen, params) {
     activeCleanup = null;
   }
   // A dialog left open (for example Submit exam when the timer ends) must not stay over the next screen.
-  const dlg = globalThis.document.getElementById('dialog');
-  if (dlg?.open) dlg.close();
+  if (!keepDialog) {
+    const dlg = globalThis.document.getElementById('dialog');
+    if (dlg?.open) dlg.close();
+  }
   const ctx = buildScreenContext(params);
   try {
     const cleanup = await dispatchScreen(main, screen, ctx);
@@ -137,10 +142,12 @@ async function renderRoute(screen, params) {
     panel.append(h2, p);
     main.appendChild(panel);
   }
-  if (!CAMERA_PAN_SCREENS.has(screen)) {
+  if (!keepDialog && !CAMERA_PAN_SCREENS.has(screen)) {
     globalThis.scrollTo?.(0, 0);
   }
-  main.focus?.({ preventScroll: true });
+  if (!keepDialog) {
+    main.focus?.({ preventScroll: true });
+  }
 }
 
 /** Dispatch a screen name to its corresponding ES module export per wave contracts. */
@@ -238,6 +245,11 @@ export async function bootApp() {
   globalThis.window?.addEventListener?.('storage', (e) => {
     if (!e?.key || String(e.key).startsWith('sofos:')) {
       rehydrateFromStorage();
+    }
+  });
+  globalThis.window?.addEventListener?.('sofos:settings-updated', () => {
+    if (LIVE_RERENDER_SCREENS.has(state.screen)) {
+      renderRoute(state.screen, state.params, { keepDialog: true });
     }
   });
   onRouteChange((screen, params) => { renderRoute(screen, params); });

@@ -5,7 +5,7 @@
  * live matching question count, and bottom Mode (back) | Study (next) buttons.
  */
 
-import { state, setState } from './app-state.mjs';
+import { state, setState, getExamLabel, isItemEligibleForExamVersion, normalizeExamVersion } from './app-state.mjs';
 import { loadBankShard } from './data-load.mjs';
 import { getFlaggedIds } from './flags.mjs';
 import { getSettings, saveSettings } from './settings.mjs';
@@ -31,8 +31,8 @@ async function loadSelectedShards(domains) {
   return shards.flat();
 }
 
-// Compute per-domain Learning Bank totals and missed count from manifest.items + stats.
-function computeDomainAndFilterCounts(manifest, stats, flaggedIds) {
+// Compute per-domain Learning Bank totals and missed count from manifest.items + stats for active examVersion.
+function computeDomainAndFilterCounts(manifest, stats, flaggedIds, examVersion = '801') {
   const itemsMap = manifest?.items || {};
   const entries = Object.entries(itemsMap);
   if (!entries.length) return { domainCounts: null, missedCount: 0, flaggedCount: flaggedIds.length };
@@ -44,7 +44,7 @@ function computeDomainAndFilterCounts(manifest, stats, flaggedIds) {
   let flaggedInBank = 0;
 
   for (const [id, meta] of entries) {
-    if (!meta || meta.bank === 'test') continue;
+    if (!meta || meta.bank === 'test' || !isItemEligibleForExamVersion(meta, examVersion)) continue;
     const d = String(meta.domain);
     if (d in byDomain) byDomain[d] += 1;
     all += 1;
@@ -66,6 +66,7 @@ export function countMatchingItems(manifest, stats, config, flaggedIds = []) {
   const entries = Object.entries(itemsMap);
   if (!entries.length) return null;
 
+  const examVersion = normalizeExamVersion(config.examVersion);
   const domSet = Array.isArray(config.domains) && config.domains.length
     ? new Set(config.domains.map(String))
     : null;
@@ -83,7 +84,7 @@ export function countMatchingItems(manifest, stats, config, flaggedIds = []) {
 
   let count = 0;
   for (const [id, meta] of entries) {
-    if (!meta || meta.bank === 'test') continue;
+    if (!meta || meta.bank === 'test' || !isItemEligibleForExamVersion(meta, examVersion)) continue;
     if (domSet && !domSet.has(String(meta.domain))) continue;
     if (objSet && !objSet.has(String(meta.objective))) continue;
     if (flagSet && !flagSet.has(id)) continue;
@@ -140,7 +141,10 @@ function buildSetupPoolPanel(config, refreshMatchCount) {
   const poolHead = el('div', 'step-head');
   poolHead.append(el('span', 'num', 'Step 2'), el('h2', '', 'Pool & Format'));
   const kindField = el('div', 'setup-sub-group');
-  kindField.append(el('p', 'label', 'Selection mode'), buildPoolKindPicker(config.poolKind, (k) => { config.poolKind = k; }));
+  kindField.append(
+    el('p', 'label', 'Selection mode'),
+    buildPoolKindPicker(config.poolKind, (k) => { config.poolKind = k; }, config.examVersion),
+  );
   const pairRow = el('div', 'setup-pair');
   const sizeField = el('div', 'setup-sub-group');
   sizeField.append(el('p', 'label', 'Questions'), buildPoolSizePicker(config.poolSize, (sz) => { config.poolSize = sz; refreshMatchCount(); }));
@@ -154,6 +158,7 @@ function buildSetupPoolPanel(config, refreshMatchCount) {
 // Build initial quiz setup config from route params and saved user settings.
 function buildInitialSetupConfig(ctx, settings) {
   return {
+    examVersion: normalizeExamVersion(settings.examVersion),
     studyMode: settings.studyMode === 'Unassisted' ? 'Unassisted' : 'Assisted',
     domains: Array.isArray(ctx?.params?.domains) && ctx.params.domains.length ? ctx.params.domains.map(String) : ['1', '2', '3', '4', '5'],
     objectives: Array.isArray(ctx?.params?.objectives) && ctx.params.objectives.length ? ctx.params.objectives.map(String) : [],
@@ -177,12 +182,12 @@ export function renderQuizSetupScreen(container, ctx = {}) {
   container.innerHTML = '';
   const stats = loadStats();
   const flaggedIds = getFlaggedIds();
-  const counts = computeDomainAndFilterCounts(state.manifest, stats, flaggedIds);
   const config = buildInitialSetupConfig(ctx, getSettings());
+  const counts = computeDomainAndFilterCounts(state.manifest, stats, flaggedIds, config.examVersion);
 
   const sec = el('section', 'sofos-screen sofos-setup-screen');
   const head = el('div', 'page-head');
-  head.append(el('p', 'label', 'Standard Bank · Instant Feedback'), el('h1', 'sofos-h1', 'Quiz'));
+  head.append(el('p', 'label', `${getExamLabel(config.examVersion)} · Standard Bank · Instant Feedback`), el('h1', 'sofos-h1', 'Quiz'));
   sec.appendChild(head);
 
   sec.appendChild(buildStudyModePicker(config.studyMode, (mode) => {
@@ -216,11 +221,11 @@ export function renderQuizSetupScreen(container, ctx = {}) {
     startBtn.disabled = n === 0;
   };
 
-  const objPicker = buildObjectivePicker(state.manifest, config.domains, config.objectives, (nextObjs) => { config.objectives = nextObjs; refreshMatchCount(); });
+  const objPicker = buildObjectivePicker(state.manifest, config.domains, config.objectives, (nextObjs) => { config.objectives = nextObjs; refreshMatchCount(); }, config.examVersion);
   const domPanel = el('section', 'panel');
   const domHead = el('div', 'step-head');
   domHead.append(el('span', 'num', 'Step 1'), el('h2', '', 'Domains & Objectives'));
-  domPanel.append(domHead, buildDomainPicker(config.domains, (next) => { config.domains = next; objPicker.updateDomains(next); refreshMatchCount(); }, counts.domainCounts), objPicker.element);
+  domPanel.append(domHead, buildDomainPicker(config.domains, (next) => { config.domains = next; objPicker.updateDomains(next); refreshMatchCount(); }, counts.domainCounts, config.examVersion), objPicker.element);
 
   const actions = el('div', 'navrow actions sofos-action-row');
   const backBtn = arrowButton('sofos-btn', 'Practice', 'back');

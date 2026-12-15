@@ -3,9 +3,17 @@
  * (0..10000), coarse time buckets (0..3), and per-domain breakdowns.
  */
 
+import {
+  getDomainNames,
+  getDomainWeights,
+  isItemEligibleForExamVersion,
+  normalizeExamVersion,
+  SY0801_ONLY_OBJECTIVES,
+} from './app-state.mjs';
+
 const FALLBACK_DOMAINS = [
   { id: '1', code: 'D1', name: 'General Security Concepts', weight: 0.16 },
-  { id: '2', code: 'D2', name: 'Threats, Vulnerabilities, and Mitigations', weight: 0.24 },
+  { id: '2', code: 'D2', name: 'Threats, Vulnerabilities, and Attacks', weight: 0.24 },
   { id: '3', code: 'D3', name: 'Security Architecture', weight: 0.19 },
   { id: '4', code: 'D4', name: 'Security Operations', weight: 0.27 },
   { id: '5', code: 'D5', name: 'Security Program Management and Oversight', weight: 0.14 }
@@ -103,26 +111,67 @@ function getDomainList(manifest) {
   return FALLBACK_DOMAINS;
 }
 
+// Count eligible manifest items per domain when computing exam-version-scoped totals.
+function countEligibleDomainItems(itemIndex, examVersion) {
+  const counts = {};
+  let foundAny = false;
+  for (const meta of Object.values(itemIndex || {})) {
+    if (!meta || !isItemEligibleForExamVersion(meta, examVersion)) continue;
+    const domId = String(meta.domain || '');
+    if (!domId) continue;
+    counts[domId] = (counts[domId] || 0) + 1;
+    foundAny = true;
+  }
+  return foundAny ? counts : null;
+}
+
+// Accumulate one item's attempt stats into its domain bucket.
+function accumulateDomainStat(bucket, meta, rec, nowMs) {
+  const attempts = Math.max(0, Math.floor(Number(rec?.attempts) || 0));
+  if (attempts <= 0) return;
+  const sumBp = Math.max(0, Math.round(Number(rec?.scoreSumBp) || 0));
+  const assisted = Math.max(0, Math.floor(Number(rec?.assistedAttempts) || 0));
+  const unassisted = Number.isFinite(Number(rec?.unassistedAttempts))
+    ? Math.max(0, Math.floor(Number(rec.unassistedAttempts)))
+    : Math.max(0, attempts - assisted);
+  bucket.attempts += attempts;
+  bucket.unassistedAttempts += unassisted;
+  bucket.assistedAttempts += assisted;
+  bucket.scoreSumBp += sumBp;
+  bucket.effectiveSumBp += sumBp * unassistedFactor(rec) * recencyFactor(rec?.lastSeen, nowMs);
+  bucket.uniqueSeen += 1;
+  if (Number(meta?.level) >= 2) bucket.higherLevelSeen += 1;
+  const ts = Number(rec?.lastSeen);
+  if (Number.isFinite(ts) && ts > 0 && (nowMs - ts) > STALE_THRESHOLD_DAYS * MS_PER_DAY) {
+    bucket.staleItems += 1;
+  }
+}
+
 /**
  * Compute per-domain attempt counts, coverage, integer basis-point scores,
  * and honest-readiness weighted metrics (unassisted weighting + recency decay).
  * @param {object} stats Local stats map keyed by item ID.
  * @param {object} manifest Public manifest with domains and items index.
- * @param {object} [opts] Optional { nowMs } reference clock for deterministic testing.
+ * @param {object} [opts] Optional { nowMs, examVersion } options.
  * @returns {Array<object>} Per-domain analytics entries.
  */
 export function domainBreakdown(stats = {}, manifest = {}, opts = {}) {
   const nowMs = Number.isFinite(Number(opts?.nowMs)) ? Number(opts.nowMs) : Date.now();
+  const examVersion = normalizeExamVersion(opts?.examVersion);
+  const versionWeights = getDomainWeights(examVersion);
+  const versionNames = getDomainNames(examVersion);
   const domains = getDomainList(manifest);
   const itemIndex = manifest?.items || {};
+  const eligibleTotals = examVersion === '701' ? countEligibleDomainItems(itemIndex, examVersion) : null;
   const buckets = {};
   for (const d of domains) {
     const id = String(d.id);
+    const defaultTotal = Number(d.learningCount || 0) + Number(d.testCount || 0);
     buckets[id] = {
       id,
       code: d.code || `D${id}`,
-      name: d.name || `Domain ${id}`,
-      weight: Number(d.weight) || 0,
+      name: examVersion === '701' ? (versionNames[id] || d.name || `Domain ${id}`) : (d.name || versionNames[id] || `Domain ${id}`),
+      weight: examVersion === '701' ? (versionWeights[id] ?? Number(d.weight) ?? 0) : (Number(d.weight) || versionWeights[id] || 0),
       attempts: 0,
       unassistedAttempts: 0,
       assistedAttempts: 0,
@@ -131,39 +180,14 @@ export function domainBreakdown(stats = {}, manifest = {}, opts = {}) {
       uniqueSeen: 0,
       staleItems: 0,
       higherLevelSeen: 0,
-      totalItems: Number(d.learningCount || 0) + Number(d.testCount || 0)
+      totalItems: eligibleTotals ? (eligibleTotals[id] ?? defaultTotal) : defaultTotal
     };
   }
   for (const [itemId, rec] of Object.entries(stats || {})) {
     const meta = itemIndex[itemId];
-    const domId = meta ? String(meta.domain) : null;
-    if (!domId || !buckets[domId]) {
-      continue;
-    }
-    const attempts = Math.max(0, Math.floor(Number(rec?.attempts) || 0));
-    if (attempts > 0) {
-      const b = buckets[domId];
-      const sumBp = Math.max(0, Math.round(Number(rec?.scoreSumBp) || 0));
-      const assisted = Math.max(0, Math.floor(Number(rec?.assistedAttempts) || 0));
-      const unassisted = Number.isFinite(Number(rec?.unassistedAttempts))
-        ? Math.max(0, Math.floor(Number(rec.unassistedAttempts)))
-        : Math.max(0, attempts - assisted);
-      const uFactor = unassistedFactor(rec);
-      const rFactor = recencyFactor(rec?.lastSeen, nowMs);
-      b.attempts += attempts;
-      b.unassistedAttempts += unassisted;
-      b.assistedAttempts += assisted;
-      b.scoreSumBp += sumBp;
-      b.effectiveSumBp += sumBp * uFactor * rFactor;
-      b.uniqueSeen += 1;
-      if (Number(meta?.level) >= 2) {
-        b.higherLevelSeen += 1;
-      }
-      const ts = Number(rec?.lastSeen);
-      if (Number.isFinite(ts) && ts > 0 && (nowMs - ts) > STALE_THRESHOLD_DAYS * MS_PER_DAY) {
-        b.staleItems += 1;
-      }
-    }
+    if (!meta || !isItemEligibleForExamVersion(meta, examVersion)) continue;
+    const domId = String(meta.domain);
+    if (buckets[domId]) accumulateDomainStat(buckets[domId], meta, rec, nowMs);
   }
   return domains.map((d) => {
     const b = buckets[String(d.id)];
@@ -172,19 +196,8 @@ export function domainBreakdown(stats = {}, manifest = {}, opts = {}) {
     const tracked = b.unassistedAttempts + b.assistedAttempts;
     const unassistedRatio = tracked > 0 ? b.unassistedAttempts / tracked : (b.attempts > 0 ? 1 : null);
     return {
-      id: b.id,
-      code: b.code,
-      name: b.name,
-      weight: b.weight,
-      attempts: b.attempts,
-      unassistedAttempts: b.unassistedAttempts,
-      assistedAttempts: b.assistedAttempts,
+      ...b,
       unassistedRatio,
-      scoreSumBp: b.scoreSumBp,
-      uniqueSeen: b.uniqueSeen,
-      staleItems: b.staleItems,
-      higherLevelSeen: b.higherLevelSeen,
-      totalItems: b.totalItems,
       scoreBp,
       effectiveScoreBp,
       accuracyPct: Math.round(scoreBp / 100),
@@ -193,52 +206,37 @@ export function domainBreakdown(stats = {}, manifest = {}, opts = {}) {
   });
 }
 
+// Create an empty objective analytics entry.
+function createObjectiveEntry(code, domain, title) {
+  return { code, domain, title, totalItems: 0, learningItems: 0, uniqueSeen: 0, attempts: 0, scoreSumBp: 0, missedCount: 0 };
+}
+
 /**
  * Compute per-objective attempt counts, coverage, and accuracy from local stats and manifest.
  * @param {object} stats Local stats map keyed by item ID.
  * @param {object} manifest Public manifest with domains[].objectives and items index.
+ * @param {object} [opts] Optional { examVersion } filter.
  * @returns {Array<object>} Ordered per-objective analytics entries.
  */
-export function objectiveBreakdown(stats = {}, manifest = {}) {
+export function objectiveBreakdown(stats = {}, manifest = {}, opts = {}) {
+  const examVersion = normalizeExamVersion(opts?.examVersion);
   const itemIndex = manifest?.items || {};
   const map = new Map();
 
   for (const dom of getDomainList(manifest)) {
     const domId = String(dom.id);
-    const objs = Array.isArray(dom.objectives) ? dom.objectives : [];
-    for (const obj of objs) {
+    for (const obj of (Array.isArray(dom.objectives) ? dom.objectives : [])) {
       const code = String(obj.code || '').trim();
-      if (!code || map.has(code)) continue;
-      map.set(code, {
-        code,
-        domain: domId,
-        title: String(obj.title || `Objective ${code}`),
-        totalItems: 0,
-        learningItems: 0,
-        uniqueSeen: 0,
-        attempts: 0,
-        scoreSumBp: 0,
-        missedCount: 0,
-      });
+      if (!code || map.has(code) || (examVersion === '701' && SY0801_ONLY_OBJECTIVES.has(code))) continue;
+      map.set(code, createObjectiveEntry(code, domId, String(obj.title || `Objective ${code}`)));
     }
   }
 
   for (const [itemId, meta] of Object.entries(itemIndex)) {
+    if (!meta || !isItemEligibleForExamVersion(meta, examVersion)) continue;
     const code = meta?.objective ? String(meta.objective).trim() : '';
     if (!code) continue;
-    if (!map.has(code)) {
-      map.set(code, {
-        code,
-        domain: String(meta.domain || code.split('.')[0] || '1'),
-        title: `Objective ${code}`,
-        totalItems: 0,
-        learningItems: 0,
-        uniqueSeen: 0,
-        attempts: 0,
-        scoreSumBp: 0,
-        missedCount: 0,
-      });
-    }
+    if (!map.has(code)) map.set(code, createObjectiveEntry(code, String(meta.domain || code.split('.')[0] || '1'), `Objective ${code}`));
     const entry = map.get(code);
     entry.totalItems += 1;
     if (meta.bank !== 'test') entry.learningItems += 1;
@@ -257,11 +255,7 @@ export function objectiveBreakdown(stats = {}, manifest = {}) {
     .sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true }))
     .map((e) => {
       const scoreBp = e.attempts > 0 ? Math.min(10000, Math.round(e.scoreSumBp / e.attempts)) : 0;
-      return {
-        ...e,
-        scoreBp,
-        accuracyPct: e.attempts > 0 ? Math.round(scoreBp / 100) : null,
-      };
+      return { ...e, scoreBp, accuracyPct: e.attempts > 0 ? Math.round(scoreBp / 100) : null };
     });
 }
 
