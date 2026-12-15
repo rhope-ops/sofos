@@ -15,11 +15,13 @@ export const DEFAULT_SETTINGS = Object.freeze({
   autoLevel: true,
   pinQuestion: false,
   studyMode: 'Assisted',
+  examVersion: '801',
 });
 
 const VALID_THEMES = new Set(['light', 'dark', 'auto']);
 const VALID_HARDNESS = new Set(['after', 'always', 'off']);
 const VALID_STUDY_MODES = new Set(['Assisted', 'Unassisted']);
+const VALID_EXAM_VERSIONS = new Set(['801', '701']);
 
 let cachedSettings = null;
 
@@ -33,6 +35,8 @@ function sanitizeSettings(raw) {
   const studyMode = VALID_STUDY_MODES.has(src.studyMode)
     ? src.studyMode
     : DEFAULT_SETTINGS.studyMode;
+  const rawExam = String(src.examVersion ?? '').trim().replace(/^SY0-/i, '');
+  const examVersion = VALID_EXAM_VERSIONS.has(rawExam) ? rawExam : DEFAULT_SETTINGS.examVersion;
   const nickname = typeof src.nickname === 'string' ? src.nickname.slice(0, 40) : DEFAULT_SETTINGS.nickname;
   return {
     theme,
@@ -44,6 +48,7 @@ function sanitizeSettings(raw) {
     autoLevel: src.autoLevel === undefined ? DEFAULT_SETTINGS.autoLevel : Boolean(src.autoLevel),
     pinQuestion: Boolean(src.pinQuestion),
     studyMode,
+    examVersion,
   };
 }
 

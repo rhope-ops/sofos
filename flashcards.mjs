@@ -14,7 +14,7 @@ const METRIC_RE = /\b(rto|rpo|mttr|mtbf|mttf|mttd|mtd|ale|sle|aro|ef|av|bia|sla|
 
 const DOMAIN_LABELS = {
   '1': 'Domain 1: General Security Concepts',
-  '2': 'Domain 2: Threats, Vulnerabilities, and Mitigations',
+  '2': 'Domain 2: Threats, Vulnerabilities, and Attacks',
   '3': 'Domain 3: Security Architecture',
   '4': 'Domain 4: Security Operations',
   '5': 'Domain 5: Security Program Management'

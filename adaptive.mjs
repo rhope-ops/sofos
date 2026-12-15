@@ -10,8 +10,17 @@
  * Credentials: none.
  */
 
+import {
+  DOMAIN_WEIGHTS_701,
+  DOMAIN_WEIGHTS_801,
+  getDomainWeights,
+  isItemEligibleForExamVersion,
+  normalizeExamVersion,
+} from './app-state.mjs';
+
 export const STEP = 1.0;
-export const DOMAIN_SHARE = { '1': 0.16, '2': 0.24, '3': 0.19, '4': 0.27, '5': 0.14 };
+export const DOMAIN_SHARE = { ...DOMAIN_WEIGHTS_801 };
+export const DOMAIN_SHARE_701 = { ...DOMAIN_WEIGHTS_701 };
 export const MIX = [0.10, 0.40, 0.40, 0.10];
 export const MIN_ITEMS = 30;
 export const MAX_ITEMS = 90;
@@ -94,11 +103,13 @@ export function itemDifficulty(item, useEmpirical = true) {
  * Initialize a new Adaptive CAT session with Gaussian prior centered at the active passing line.
  * Holds on nominal level logits until manifest.hardnessMeta.catCalibrated is true (or opts.useEmpiricalLogits).
  * @param {Array<object>} items Available test bank items.
- * @param {object} opts Optional { nowMs, lineLogit, seenIds, manifest, useEmpiricalLogits }.
+ * @param {object} opts Optional { nowMs, lineLogit, seenIds, manifest, useEmpiricalLogits, examVersion }.
  * @returns {object} Adaptive session state.
  */
 export function createAdaptiveSession(items = [], opts = {}) {
   const nowMs = opts.nowMs ?? Date.now();
+  const examVersion = normalizeExamVersion(opts.examVersion);
+  const domainShare = { ...getDomainWeights(examVersion) };
   const useEmpiricalLogits = opts.useEmpiricalLogits !== undefined
     ? Boolean(opts.useEmpiricalLogits)
     : Boolean(opts.manifest?.hardnessMeta?.catCalibrated);
@@ -109,9 +120,14 @@ export function createAdaptiveSession(items = [], opts = {}) {
   const line = opts.lineLogit ?? defaultLine;
   const logpost = GRID.map((g) => -0.5 * ((g - line) / PRIOR_SD) ** 2);
   const seenIds = opts.seenIds ? Array.from(new Set(Array.from(opts.seenIds, String))) : [];
+  const eligibleCount = Array.isArray(items)
+    ? items.filter((it) => isItemEligibleForExamVersion(it, examVersion)).length
+    : 0;
   return {
     id: `adaptive-${nowMs}`,
     mode: 'adaptive',
+    examVersion,
+    domainShare,
     beta: true,
     disclaimer: R29_DISCLAIMER,
     useEmpiricalLogits,
@@ -126,7 +142,7 @@ export function createAdaptiveSession(items = [], opts = {}) {
     excludedIds: [],
     seenIds,
     history: [],
-    poolSize: Array.isArray(items) ? items.length : 0,
+    poolSize: eligibleCount,
     startedAt: nowMs,
     itemStartedAt: nowMs,
     durationMs: ADAPTIVE_MINUTES * 60 * 1000,
@@ -135,13 +151,17 @@ export function createAdaptiveSession(items = [], opts = {}) {
   };
 }
 
-// Filter eligible items enforcing usedIds, A3 enemies, and optionally term_id exclusion.
+// Filter eligible items enforcing examVersion, usedIds, A3 enemies, and optionally term_id exclusion.
 function filterAdaptiveEligible(session, items, enforceTerm) {
   const usedSet = new Set(session.usedIds);
   const excludedSet = new Set(session.excludedIds);
   const termSet = enforceTerm ? new Set(session.usedTerms) : null;
+  const examVersion = normalizeExamVersion(session.examVersion);
   return (items || []).filter((item) => {
-    if (!item || usedSet.has(item.id) || excludedSet.has(item.id)) {
+    if (!item || !isItemEligibleForExamVersion(item, examVersion)) {
+      return false;
+    }
+    if (usedSet.has(item.id) || excludedSet.has(item.id)) {
       return false;
     }
     if (Array.isArray(item.enemies) && item.enemies.some((e) => usedSet.has(e))) {
@@ -172,6 +192,7 @@ export function selectNextAdaptiveItem(session, items, rng = Math.random) {
     return null;
   }
   const useEmpirical = Boolean(session.useEmpiricalLogits);
+  const domainShare = session.domainShare || getDomainWeights(session.examVersion);
   const priorSeen = Array.isArray(session.seenIds) && session.seenIds.length
     ? new Set(session.seenIds)
     : null;
@@ -185,7 +206,7 @@ export function selectNextAdaptiveItem(session, items, rng = Math.random) {
   const nextN = session.n + 1;
   const scored = candidates.map((item) => {
     const dom = String(item.domain);
-    const share = DOMAIN_SHARE[dom] ?? 0.2;
+    const share = domainShare[dom] ?? 0.2;
     const deficit = share * nextN - (session.seenDomains[dom] || 0);
     const seenPenalty = priorSeen && priorSeen.has(item.id) ? 0.75 : 0;
     const cost = Math.abs(itemDifficulty(item, useEmpirical) - session.est)

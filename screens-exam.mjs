@@ -4,7 +4,15 @@
  * and telemetry.mjs batch flushing at session completion.
  */
 
-import { state, setState, DOMAIN_NAMES } from './app-state.mjs';
+import {
+  state,
+  setState,
+  getDomainNames,
+  getExamLabel,
+  formatDomainWeightsPct,
+  isItemEligibleForExamVersion,
+  normalizeExamVersion,
+} from './app-state.mjs';
 import { loadAllBankShards } from './data-load.mjs';
 import { saveExam, clearExam, saveAdaptive, clearAdaptive, saveLastResult, loadLastResult, recordStat, loadStats } from './storage.mjs';
 import { getSettings } from './settings.mjs';
@@ -104,50 +112,33 @@ function figureItem(label, value, tone = '') {
   return wrap;
 }
 
-/**
- * Render the 90-question / 90-minute Exam setup screen (D48: no 100Q/2h toggle).
- * @param {HTMLElement} container Root screen container.
- */
-export function renderExamSetupScreen(container) {
-  clearActiveTimer();
-  container.innerHTML = '';
-  const sec = el('section', 'sofos-screen sofos-exam-setup');
+// Build the in-progress Practice Exam resume banner shown on Exam Setup.
+function buildExamResumePanel(exam) {
+  const resumePanel = el('section', 'panel resume-panel');
+  resumePanel.dataset.tone = 'violet';
+  const info = el('div', '');
+  const total = exam.items?.length || exam.itemIds?.length || EXAM_COUNT;
+  const rem = formatCountdown(remainingExamMs(exam, Date.now()));
+  info.append(
+    el('p', 'label', 'In Progress'),
+    el('h2', '', 'Unfinished Practice Exam'),
+    el('p', 'muted', `${total} questions · ${rem} remaining`)
+  );
+  const resumeBtn = arrowButton('primary sofos-btn sofos-btn-primary', 'Resume Exam', 'next');
+  resumeBtn.id = 'resume-exam';
+  resumeBtn.dataset.tone = 'violet';
+  resumeBtn.addEventListener('click', () => navigate('exam'));
+  resumePanel.append(info, resumeBtn);
+  return resumePanel;
+}
 
-  const head = el('div', 'page-head');
-  const lbl = el('p', 'label', 'Shared Test Bank · Timed Assessment');
-  const tag = el('span', 'tag', 'Exam');
-  tag.dataset.tone = 'violet';
-  lbl.appendChild(tag);
-  head.append(lbl, el('h1', 'sofos-h1', 'SY0-801 Practice Exam'), el('p', 'lede sofos-lead', `${EXAM_COUNT} questions · ${EXAM_MINUTES} minutes · 4–5 PBQs placed first.`));
-  sec.appendChild(head);
-
-  const openExam = state.exam && !state.exam.finished && !state.exam.summary
-    && ((state.exam.items?.length > 0) || (state.exam.itemIds?.length > 0));
-  if (openExam) {
-    const resumePanel = el('section', 'panel resume-panel');
-    resumePanel.dataset.tone = 'violet';
-    const info = el('div', '');
-    const total = state.exam.items?.length || state.exam.itemIds?.length || EXAM_COUNT;
-    const rem = formatCountdown(remainingExamMs(state.exam, Date.now()));
-    info.append(
-      el('p', 'label', 'In Progress'),
-      el('h2', '', 'Unfinished Practice Exam'),
-      el('p', 'muted', `${total} questions · ${rem} remaining`)
-    );
-    const resumeBtn = arrowButton('primary sofos-btn sofos-btn-primary', 'Resume Exam', 'next');
-    resumeBtn.id = 'resume-exam';
-    resumeBtn.dataset.tone = 'violet';
-    resumeBtn.addEventListener('click', () => navigate('exam'));
-    resumePanel.append(info, resumeBtn);
-    sec.appendChild(resumePanel);
-  }
-
+// Build the Exam Blueprint panel with official weights and optional unseen Learning L3-L4 toggle.
+function buildExamBlueprintPanel(examVersion, examLabel) {
   const panel = el('section', 'panel exam-setup');
   panel.dataset.tone = 'violet';
   const step = el('div', 'step-head');
   step.append(el('span', 'num', 'Official Pacing'), el('h2', '', 'Exam Blueprint'));
   panel.appendChild(step);
-
   const figs = el('dl', 'block-figures exam-figures');
   figs.append(
     figureItem('Questions', EXAM_COUNT, 'violet'),
@@ -156,57 +147,94 @@ export function renderExamSetupScreen(container) {
     figureItem('Pass mark', `${Math.round(EXAM_PASS_BP / 100)}%`)
   );
   panel.appendChild(figs);
-
   const rules = el('ul', 'exam-rules sofos-list');
-  [
-    'Follows official SY0-801 domain weights (16/24/19/27/14%).',
+  const ruleItems = [
+    `Follows official ${examLabel} domain weights (${formatDomainWeightsPct(examVersion)}).`,
+    ...(examVersion === '701' ? ['Excludes SY0-801-only AI and post-quantum items.'] : []),
     'Prioritizes unseen questions before repeating past items.',
     'Free navigation: skip, flag, and return to any question before submitting.',
     'Partial credit applies to performance-based questions (PBQs).',
     'No hints or answer feedback during the timed exam.'
-  ].forEach((txt) => rules.appendChild(el('li', '', txt)));
+  ];
+  ruleItems.forEach((txt) => rules.appendChild(el('li', '', txt)));
   panel.appendChild(rules);
-
   const extLabel = el('label', 'card row sofos-toggle-row');
   extLabel.dataset.tone = 'violet';
   const extToggle = Object.assign(document.createElement('input'), { type: 'checkbox', id: 'exam-include-learning' });
   const extCopy = el('span', 'setup-toggle-copy');
-  extCopy.append(el('strong', '', 'Include unseen L3–L4 Learning items'), el('em', 'setup-toggle-sub', 'Also draws unseen Level 3–4 scenario questions from the Learning Bank to reduce repeats after multiple exams.'));
+  extCopy.append(
+    el('strong', '', 'Include unseen L3–L4 Learning items'),
+    el('em', 'setup-toggle-sub', 'Also draws unseen Level 3–4 scenario questions from the Learning Bank to reduce repeats after multiple exams.')
+  );
   extLabel.append(extToggle, extCopy);
   panel.appendChild(extLabel);
+  return { panel, extToggle };
+}
+
+// Load test shards (plus optional unseen L3-L4 Learning items), draw an exam, and open it.
+async function launchPracticeExam({ examVersion, includeLearning, startBtn, errMsg }) {
+  startBtn.disabled = true;
+  errMsg.textContent = '';
+  const testItems = await loadAllBankShards('test');
+  const seenIds = Object.keys(loadStats());
+  const seenSet = new Set(seenIds);
+  let pool = testItems;
+  if (includeLearning) {
+    const learningItems = await loadAllBankShards('learning');
+    const unseenL34 = learningItems.filter((it) => Number(it.level) >= 3 && !seenSet.has(it.id));
+    pool = [...testItems, ...unseenL34];
+  }
+  startBtn.disabled = false;
+  if (!pool.length) {
+    errMsg.textContent = 'Test bank shards are not available yet.';
+    return;
+  }
+  const drawn = drawExam(pool, { seenIds, examVersion });
+  const exam = Object.assign(createExamSession(drawn), {
+    examVersion,
+    includeLearningL34: includeLearning,
+    priorSeenIds: seenIds,
+  });
+  saveExam(exam);
+  setState({ exam });
+  navigate('exam');
+}
+
+/**
+ * Render the 90-question / 90-minute Exam setup screen (D48: no 100Q/2h toggle).
+ * @param {HTMLElement} container Root screen container.
+ */
+export function renderExamSetupScreen(container) {
+  clearActiveTimer();
+  container.innerHTML = '';
+  const examVersion = normalizeExamVersion(getSettings().examVersion);
+  const examLabel = getExamLabel(examVersion);
+  const sec = el('section', 'sofos-screen sofos-exam-setup');
+
+  const head = el('div', 'page-head');
+  const lbl = el('p', 'label', 'Shared Test Bank · Timed Assessment');
+  const tag = el('span', 'tag', 'Exam');
+  tag.dataset.tone = 'violet';
+  lbl.appendChild(tag);
+  head.append(lbl, el('h1', 'sofos-h1', `${examLabel} Practice Exam`), el('p', 'lede sofos-lead', `${EXAM_COUNT} questions · ${EXAM_MINUTES} minutes · 4–5 PBQs placed first.`));
+  sec.appendChild(head);
+
+  const openExam = state.exam && !state.exam.finished && !state.exam.summary
+    && ((state.exam.items?.length > 0) || (state.exam.itemIds?.length > 0));
+  if (openExam) sec.appendChild(buildExamResumePanel(state.exam));
+
+  const { panel, extToggle } = buildExamBlueprintPanel(examVersion, examLabel);
   sec.appendChild(panel);
 
   const errMsg = el('p', 'sofos-error', '');
   const actions = el('div', 'navrow actions');
   const backBtn = arrowButton('sofos-btn', 'Exam', 'back');
   backBtn.addEventListener('click', () => navigate('exam-hub'));
-
   const startBtn = arrowButton('primary sofos-btn sofos-btn-primary', 'Start 90-Minute Exam', 'next');
   startBtn.dataset.tone = 'violet';
-  startBtn.addEventListener('click', async () => {
-    startBtn.disabled = true;
-    errMsg.textContent = '';
-    const testItems = await loadAllBankShards('test');
-    const seenIds = Object.keys(loadStats());
-    const seenSet = new Set(seenIds);
-    const includeLearning = Boolean(extToggle.checked);
-    let pool = testItems;
-    if (includeLearning) {
-      const learningItems = await loadAllBankShards('learning');
-      const unseenL34 = learningItems.filter((it) => Number(it.level) >= 3 && !seenSet.has(it.id));
-      pool = [...testItems, ...unseenL34];
-    }
-    startBtn.disabled = false;
-    if (!pool.length) {
-      errMsg.textContent = 'Test bank shards are not available yet.';
-      return;
-    }
-    const drawn = drawExam(pool, { seenIds });
-    const exam = Object.assign(createExamSession(drawn), { includeLearningL34: includeLearning, priorSeenIds: seenIds });
-    saveExam(exam);
-    setState({ exam });
-    navigate('exam');
-  });
+  startBtn.addEventListener('click', () => launchPracticeExam({
+    examVersion, includeLearning: Boolean(extToggle.checked), startBtn, errMsg,
+  }));
 
   actions.append(backBtn, startBtn);
   sec.append(errMsg, actions);
@@ -216,10 +244,11 @@ export function renderExamSetupScreen(container) {
 // Build a full review-run descriptor for a completed Practice Exam.
 function buildExamReviewRun(exam, initialFilter = 'all') {
   if (!exam || !Array.isArray(exam.items) || !exam.items.length) return null;
+  const examLabel = getExamLabel(exam.examVersion || exam.summary?.examVersion);
   return {
     id: exam.id || 'exam',
     mode: 'exam',
-    title: 'SY0-801 Practice Exam Review',
+    title: `${examLabel} Practice Exam Review`,
     backScreen: 'exam-results',
     initialFilter,
     paused: Boolean(exam.paused),
@@ -290,7 +319,7 @@ function completeExamAndFlush(exam, timedOut) {
   const priorSeenIds = Array.isArray(exam.priorSeenIds) ? exam.priorSeenIds : [];
   const summary = finalizeExam(exam, finishedAt, timedOut, { priorSeenIds });
   const paused = Boolean(exam.paused);
-  const finalSummary = { ...summary, paused };
+  const finalSummary = { ...summary, paused, examVersion: normalizeExamVersion(exam.examVersion || getSettings().examVersion) };
   let correct = 0;
   for (const item of exam.items) {
     const res = exam.results[item.id];
@@ -472,6 +501,55 @@ export function renderExamScreen(container) {
   );
 }
 
+// Build the per-domain horizontal bar breakdown panel for Exam Results.
+function buildExamDomainBars(domains, domainNames) {
+  const domPanel = el('section', 'panel unit-bars');
+  domPanel.dataset.tone = 'violet';
+  domPanel.appendChild(el('h2', '', 'Score by Domain'));
+  const bars = el('div', 'bars');
+  for (const d of domains || []) {
+    const pct = Math.round(d.scoreBp / 100);
+    const row = el('div', 'barrow');
+    const nameWrap = el('span', 'bar-name');
+    nameWrap.append(el('span', 'unit-number', `D${d.domain}`), el('span', 'bar-title', domainNames[d.domain] || ''));
+    const tagWrap = el('span', 'bar-tag');
+    tagWrap.appendChild(el('span', 'tag', `${d.total} items`));
+    const track = el('span', 'b');
+    track.setAttribute('aria-hidden', 'true');
+    const fill = document.createElement('i');
+    fill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    track.appendChild(fill);
+    row.append(nameWrap, tagWrap, track, el('span', 'mono', `${pct}%`));
+    bars.appendChild(row);
+  }
+  domPanel.appendChild(bars);
+  return domPanel;
+}
+
+// Build post-exam review buttons (Review all / Review missed) when review entries exist.
+function buildExamReviewActions(reviewRun) {
+  const reviewRow = el('div', 'navrow actions sofos-action-row review-cta-row');
+  const reviewAllBtn = el('button', 'primary sofos-btn sofos-btn-primary', `Review all questions (${reviewRun.entries.length})`);
+  reviewAllBtn.id = 'exam-review-all';
+  reviewAllBtn.type = 'button';
+  reviewAllBtn.dataset.tone = 'violet';
+  reviewAllBtn.addEventListener('click', () => {
+    openSessionReview({ ...reviewRun, initialFilter: 'all' });
+  });
+  reviewRow.appendChild(reviewAllBtn);
+  const reviewMissedCount = reviewRun.entries.filter((e) => !e.result?.correct).length;
+  if (reviewMissedCount > 0) {
+    const reviewMissedBtn = el('button', 'sofos-btn', `Review missed (${reviewMissedCount})`);
+    reviewMissedBtn.id = 'exam-review-missed';
+    reviewMissedBtn.type = 'button';
+    reviewMissedBtn.addEventListener('click', () => {
+      openSessionReview({ ...reviewRun, initialFilter: 'missed' });
+    });
+    reviewRow.appendChild(reviewMissedBtn);
+  }
+  return reviewRow;
+}
+
 /**
  * Render the Exam Results screen with verdict card, score, domain bars, and actions.
  * @param {HTMLElement} container Root screen container.
@@ -486,9 +564,11 @@ export function renderExamResultsScreen(container) {
     return;
   }
 
+  const examVersion = normalizeExamVersion(summary.examVersion || state.exam?.examVersion || getSettings().examVersion);
+  const domainNames = getDomainNames(examVersion);
   const sec = el('section', 'sofos-screen sofos-results-screen');
   const head = el('div', 'page-head');
-  const lbl = el('p', 'label', 'SY0-801 Practice Exam');
+  const lbl = el('p', 'label', `${getExamLabel(examVersion)} Practice Exam`);
   const tag = el('span', 'tag', 'Exam');
   tag.dataset.tone = 'violet';
   lbl.appendChild(tag);
@@ -502,8 +582,7 @@ export function renderExamResultsScreen(container) {
   const vTag = el('span', 'tag verdict-tag', summary.passed ? 'Pass' : 'Not Passing');
   vTag.dataset.tone = summary.passed ? 'good' : 'bad';
   vRow.appendChild(vTag);
-  const wasPaused = Boolean(summary.paused || state.exam?.paused);
-  if (wasPaused) {
+  if (summary.paused || state.exam?.paused) {
     const pBadge = el('span', 'tag exam-paused-badge', 'Paused');
     pBadge.dataset.tone = 'warn';
     vRow.appendChild(pBadge);
@@ -513,57 +592,12 @@ export function renderExamResultsScreen(container) {
   const missedCount = Array.isArray(summary.missed) ? summary.missed.length : (Number(summary.missedCount) || 0);
   const fullCredit = Math.max(0, summary.total - missedCount);
   verdict.appendChild(el('p', 'muted sofos-lead', `${fullCredit} of ${summary.total} correct · pass mark ${Math.round(EXAM_PASS_BP / 100)}%${status}`));
-  sec.appendChild(verdict);
-
-  const domPanel = el('section', 'panel unit-bars');
-  domPanel.dataset.tone = 'violet';
-  domPanel.appendChild(el('h2', '', 'Score by Domain'));
-  const bars = el('div', 'bars');
-  for (const d of summary.domains || []) {
-    const pct = Math.round(d.scoreBp / 100);
-    const row = el('div', 'barrow');
-    const nameWrap = el('span', 'bar-name');
-    nameWrap.append(el('span', 'unit-number', `D${d.domain}`), el('span', 'bar-title', DOMAIN_NAMES[d.domain] || ''));
-    const tagWrap = el('span', 'bar-tag');
-    tagWrap.appendChild(el('span', 'tag', `${d.total} items`));
-    const track = el('span', 'b');
-    track.setAttribute('aria-hidden', 'true');
-    const fill = document.createElement('i');
-    fill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-    track.appendChild(fill);
-    row.append(nameWrap, tagWrap, track, el('span', 'mono', `${pct}%`));
-    bars.appendChild(row);
-  }
-  domPanel.appendChild(bars);
-  sec.appendChild(domPanel);
+  sec.append(verdict, buildExamDomainBars(summary.domains, domainNames));
 
   const reviewRun = (state.reviewRun?.mode === 'exam' && state.reviewRun.entries?.length)
     ? state.reviewRun
     : buildExamReviewRun(state.exam, 'all');
-
-  if (reviewRun && reviewRun.entries.length > 0) {
-    const reviewRow = el('div', 'navrow actions sofos-action-row review-cta-row');
-    const reviewAllBtn = el('button', 'primary sofos-btn sofos-btn-primary', `Review all questions (${reviewRun.entries.length})`);
-    reviewAllBtn.id = 'exam-review-all';
-    reviewAllBtn.type = 'button';
-    reviewAllBtn.dataset.tone = 'violet';
-    reviewAllBtn.addEventListener('click', () => {
-      openSessionReview({ ...reviewRun, initialFilter: 'all' });
-    });
-    reviewRow.appendChild(reviewAllBtn);
-
-    const reviewMissedCount = reviewRun.entries.filter((e) => !e.result?.correct).length;
-    if (reviewMissedCount > 0) {
-      const reviewMissedBtn = el('button', 'sofos-btn', `Review missed (${reviewMissedCount})`);
-      reviewMissedBtn.id = 'exam-review-missed';
-      reviewMissedBtn.type = 'button';
-      reviewMissedBtn.addEventListener('click', () => {
-        openSessionReview({ ...reviewRun, initialFilter: 'missed' });
-      });
-      reviewRow.appendChild(reviewMissedBtn);
-    }
-    sec.appendChild(reviewRow);
-  }
+  if (reviewRun && reviewRun.entries.length > 0) sec.appendChild(buildExamReviewActions(reviewRun));
 
   const actions = el('div', 'navrow actions sofos-action-row');
   const homeBtn = el('button', reviewRun ? 'sofos-btn' : 'primary sofos-btn sofos-btn-primary', 'Return Home');
@@ -597,6 +631,31 @@ function buildAdaptiveResumePanel(adaptive) {
   return resumePanel;
 }
 
+// Load eligible test bank shards, create an Adaptive CAT session, and navigate to it.
+async function launchAdaptiveSession({ examVersion, startBtn, errMsg }) {
+  startBtn.disabled = true;
+  errMsg.textContent = '';
+  const testItems = await loadAllBankShards('test');
+  const eligibleItems = testItems.filter((it) => isItemEligibleForExamVersion(it, examVersion));
+  startBtn.disabled = false;
+  if (!eligibleItems.length) {
+    errMsg.textContent = 'Test bank shards are not available yet.';
+    return;
+  }
+  activeAdaptivePool = eligibleItems;
+  const seenIds = Object.keys(loadStats());
+  const session = Object.assign(
+    createAdaptiveSession(eligibleItems, { seenIds, manifest: state.manifest, examVersion }),
+    { priorSeenIds: seenIds },
+  );
+  const firstItem = selectNextAdaptiveItem(session, eligibleItems);
+  session.currentItem = firstItem;
+  session.currentItemId = firstItem?.id || null;
+  saveAdaptive(session);
+  setState({ adaptive: session });
+  navigate('adaptive');
+}
+
 /**
  * Render the Adaptive CAT (Beta) setup screen with R29 disclaimer.
  * @param {HTMLElement} container Root screen container.
@@ -604,11 +663,17 @@ function buildAdaptiveResumePanel(adaptive) {
 export function renderAdaptiveSetupScreen(container) {
   clearActiveTimer();
   container.innerHTML = '';
+  const examVersion = normalizeExamVersion(getSettings().examVersion);
+  const examLabel = getExamLabel(examVersion);
   const sec = el('section', 'sofos-screen sofos-adaptive-setup');
   const head = el('div', 'page-head');
-  const lbl = el('p', 'label', 'Rasch 1PL Computer-Adaptive Test');
+  const lbl = el('p', 'label', `${examLabel} · Rasch 1PL Computer-Adaptive Test`);
   lbl.appendChild(el('span', 'tag sofos-badge sofos-badge-beta', 'Beta'));
-  head.append(lbl, el('h1', 'sofos-h1', 'Adaptive Practice Exam'), el('p', 'lede sofos-lead', `${MIN_ITEMS}–${MAX_ITEMS} questions · ${ADAPTIVE_MINUTES} minutes · 100–900 scale.`));
+  head.append(
+    lbl,
+    el('h1', 'sofos-h1', 'Adaptive Practice Exam'),
+    el('p', 'lede sofos-lead', `${MIN_ITEMS}–${MAX_ITEMS} questions · ${ADAPTIVE_MINUTES} minutes · 100–900 scale · ${formatDomainWeightsPct(examVersion)}.`),
+  );
   sec.appendChild(head);
 
   const openAdaptive = state.adaptive && !state.adaptive.finished && !state.adaptive.summary
@@ -634,28 +699,9 @@ export function renderAdaptiveSetupScreen(container) {
   const actions = el('div', 'navrow actions');
   const backBtn = arrowButton('sofos-btn', 'Exam', 'back');
   backBtn.addEventListener('click', () => navigate('exam-hub'));
-
   const startBtn = arrowButton('primary sofos-btn sofos-btn-primary', 'Start Adaptive Session', 'next');
   startBtn.dataset.tone = 'gold';
-  startBtn.addEventListener('click', async () => {
-    startBtn.disabled = true;
-    errMsg.textContent = '';
-    const testItems = await loadAllBankShards('test');
-    startBtn.disabled = false;
-    if (!testItems.length) {
-      errMsg.textContent = 'Test bank shards are not available yet.';
-      return;
-    }
-    activeAdaptivePool = testItems;
-    const seenIds = Object.keys(loadStats());
-    const session = Object.assign(createAdaptiveSession(testItems, { seenIds, manifest: state.manifest }), { priorSeenIds: seenIds });
-    const firstItem = selectNextAdaptiveItem(session, testItems);
-    session.currentItem = firstItem;
-    session.currentItemId = firstItem?.id || null;
-    saveAdaptive(session);
-    setState({ adaptive: session });
-    navigate('adaptive');
-  });
+  startBtn.addEventListener('click', () => launchAdaptiveSession({ examVersion, startBtn, errMsg }));
 
   actions.append(backBtn, startBtn);
   sec.append(errMsg, actions);

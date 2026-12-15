@@ -5,7 +5,13 @@
  * and pool size selector pills.
  */
 
-import { DOMAIN_NAMES, DOMAIN_WEIGHTS } from './app-state.mjs';
+import {
+  getDomainNames,
+  getDomainWeights,
+  getExamLabel,
+  normalizeExamVersion,
+  SY0801_ONLY_OBJECTIVES,
+} from './app-state.mjs';
 
 // Create a DOM element with optional className and textContent.
 export function el(tag, className = '', text = '') {
@@ -112,8 +118,8 @@ export function buildStudyModePicker(selectedMode, onChange) {
   return fs;
 }
 
-// Build one domain checkbox row with its D-code, name, item count, and official exam weight.
-function buildDomainRow(id, set, domainCounts, onToggle) {
+// Build one domain checkbox row with its D-code, active exam name, item count, and official weight.
+function buildDomainRow(id, set, domainCounts, onToggle, weights, names) {
   const label = el('label', 'card row sofos-check-card');
   label.dataset.tone = 'blue';
   const cb = document.createElement('input');
@@ -121,10 +127,10 @@ function buildDomainRow(id, set, domainCounts, onToggle) {
   cb.value = id;
   cb.checked = set.has(id);
   cb.addEventListener('change', () => onToggle(id, cb.checked));
-  const pct = Math.round((DOMAIN_WEIGHTS[id] || 0) * 100);
+  const pct = Math.round((weights[id] || 0) * 100);
   const titleWrap = el('span', 'sofos-check-title');
   titleWrap.appendChild(el('span', 'unit-number', `D${id}`));
-  titleWrap.appendChild(document.createTextNode(DOMAIN_NAMES[id]));
+  titleWrap.appendChild(document.createTextNode(names[id]));
   const metaWrap = el('span', 'sofos-domain-meta mono');
   metaWrap.dataset.tone = 'blue';
   const qCount = domainCounts?.byDomain?.[id];
@@ -134,17 +140,20 @@ function buildDomainRow(id, set, domainCounts, onToggle) {
 }
 
 /**
- * Render checkboxes for SY0-801 Domains 1..5 with an All-domains master toggle, exam weights, and optional item counts.
+ * Render checkboxes for Domains 1..5 with an All-domains master toggle, active exam weights, and optional item counts.
  * @param {Array<string>} selectedDomains Currently selected domain IDs.
  * @param {function(Array<string>): void} onChange Callback with updated domain IDs.
  * @param {object|null} [domainCounts] Optional `{ all: number, byDomain: Record<string, number> }`.
+ * @param {string} [examVersion] Active exam version ('801' | '701').
  * @returns {HTMLElement} Fieldset element.
  */
-export function buildDomainPicker(selectedDomains, onChange, domainCounts = null) {
+export function buildDomainPicker(selectedDomains, onChange, domainCounts = null, examVersion = '801') {
   const allIds = ['1', '2', '3', '4', '5'];
   const set = new Set(selectedDomains.map(String));
+  const weights = getDomainWeights(examVersion);
+  const names = getDomainNames(examVersion);
   const fs = el('fieldset', 'sofos-fieldset');
-  fs.appendChild(el('legend', 'sr-only', 'SY0-801 Domains'));
+  fs.appendChild(el('legend', 'sr-only', `${getExamLabel(examVersion)} Domains`));
 
   const allLabel = el('label', 'card row all-row sofos-check-card');
   allLabel.dataset.tone = 'blue';
@@ -178,7 +187,7 @@ export function buildDomainPicker(selectedDomains, onChange, domainCounts = null
       else set.delete(domId);
       syncAllState();
       onChange(Array.from(set));
-    });
+    }, weights, names);
     checkboxes.push(cb);
     grid.appendChild(label);
   }
@@ -253,27 +262,32 @@ function buildLevelSelect(labelText, value) {
   return { wrap, select };
 }
 
-const POOL_KINDS = [
-  { id: 'weighted', label: 'Weighted', help: 'Matches official SY0-801 domain percentages.' },
-  { id: 'random', label: 'Random', help: 'A random mix from the selected domains.' },
-  { id: 'smart', label: 'Smart', help: 'Prioritizes unseen and missed questions, weighted by domain.' },
-];
+// Build pool selection mode options with exam-version-aware copy.
+function getPoolKinds(examVersion = '801') {
+  return [
+    { id: 'weighted', label: 'Weighted', help: `Matches official ${getExamLabel(examVersion)} domain percentages.` },
+    { id: 'random', label: 'Random', help: 'A random mix from the selected domains.' },
+    { id: 'smart', label: 'Smart', help: 'Prioritizes unseen and missed questions, weighted by domain.' },
+  ];
+}
 
 /**
  * Render the connected segmented control for Weighted / Random / Smart pool selection.
  * @param {string} selectedKind Active kind ('weighted' | 'random' | 'smart').
  * @param {function(string): void} onChange Callback on kind change.
+ * @param {string} [examVersion] Active exam version ('801' | '701').
  * @returns {HTMLElement} Container with segmented control and live helper text.
  */
-export function buildPoolKindPicker(selectedKind, onChange) {
+export function buildPoolKindPicker(selectedKind, onChange, examVersion = '801') {
+  const poolKinds = getPoolKinds(examVersion);
   const wrap = el('div', 'stack');
   const seg = el('div', 'seg');
   seg.setAttribute('role', 'group');
   seg.setAttribute('aria-label', 'Question selection mode');
-  const current = POOL_KINDS.find((k) => k.id === selectedKind) || POOL_KINDS[2];
+  const current = poolKinds.find((k) => k.id === selectedKind) || poolKinds[2];
   const help = el('p', 'pool-help', current.help);
 
-  for (const kind of POOL_KINDS) {
+  for (const kind of poolKinds) {
     const isOn = kind.id === current.id;
     const btn = el('button', isOn ? 'active' : '', kind.label);
     btn.type = 'button';
@@ -368,15 +382,52 @@ export function buildFormatPicker(selectedFormat, onChange) {
   return seg;
 }
 
+// Collect manifest objectives across domains, excluding SY0-801-only objectives in SY0-701 mode.
+function collectManifestObjectives(manifest, examVersion = '801') {
+  const is701 = normalizeExamVersion(examVersion) === '701';
+  const out = [];
+  if (!Array.isArray(manifest?.domains)) return out;
+  for (const dom of manifest.domains) {
+    const domId = String(dom.id);
+    for (const obj of (dom.objectives || [])) {
+      const code = obj?.code ? String(obj.code) : '';
+      if (!code || (is701 && SY0801_ONLY_OBJECTIVES.has(code))) continue;
+      out.push({ domain: domId, code, title: String(obj.title || `Objective ${code}`) });
+    }
+  }
+  return out;
+}
+
+// Build the objective checkbox grid for the currently visible objectives.
+function buildObjectiveCheckGrid(visible, selected, onToggle) {
+  const grid = el('div', 'units sofos-objective-grid');
+  for (const obj of visible) {
+    const lbl = el('label', 'card row sofos-check-card');
+    lbl.dataset.tone = 'blue';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.value = obj.code;
+    cb.checked = selected.has(obj.code);
+    cb.addEventListener('change', () => onToggle(obj.code, cb.checked));
+    const wrap = el('span', 'sofos-check-title');
+    wrap.appendChild(el('span', 'unit-number', obj.code));
+    wrap.appendChild(document.createTextNode(obj.title));
+    lbl.append(cb, wrap);
+    grid.appendChild(lbl);
+  }
+  return grid;
+}
+
 /**
- * Render a collapsible objective picker scoped to the currently selected SY0-801 domains.
+ * Render a collapsible objective picker scoped to the currently selected domains and exam version.
  * @param {object} manifest Public manifest with `domains[].objectives`.
  * @param {Array<string>} selectedDomains Active domain IDs.
  * @param {Array<string>} selectedObjectives Initially selected objective codes.
  * @param {function(Array<string>): void} onChange Callback with updated objective codes.
+ * @param {string} [examVersion] Active exam version ('801' | '701').
  * @returns {{ element: HTMLElement, updateDomains: function(Array<string>): void }}
  */
-export function buildObjectivePicker(manifest, selectedDomains, selectedObjectives, onChange) {
+export function buildObjectivePicker(manifest, selectedDomains, selectedObjectives, onChange, examVersion = '801') {
   const selected = new Set((selectedObjectives || []).map(String));
   const details = document.createElement('details');
   details.className = 'sofos-objective-details';
@@ -389,82 +440,41 @@ export function buildObjectivePicker(manifest, selectedDomains, selectedObjectiv
   const body = el('div', 'stack sofos-objective-list');
   details.append(summary, body);
 
-  const allObjectives = [];
-  if (Array.isArray(manifest?.domains)) {
-    for (const dom of manifest.domains) {
-      const domId = String(dom.id);
-      for (const obj of (dom.objectives || [])) {
-        if (obj?.code) {
-          allObjectives.push({ domain: domId, code: String(obj.code), title: String(obj.title || `Objective ${obj.code}`) });
-        }
-      }
-    }
-  }
-
+  const allObjectives = collectManifestObjectives(manifest, examVersion);
   let currentDomains = new Set((selectedDomains || ['1', '2', '3', '4', '5']).map(String));
+  // Sync badge text with active selection count.
   const updateSummary = () => { sumBadge.textContent = selected.size > 0 ? `${selected.size} selected` : 'All'; };
 
+  // Render visible objectives and prune deselected domains.
   const renderList = () => {
     body.innerHTML = '';
     const visible = allObjectives.filter((o) => currentDomains.size === 0 || currentDomains.has(o.domain));
     const visibleCodes = new Set(visible.map((o) => o.code));
     let pruned = false;
     for (const code of Array.from(selected)) {
-      if (!visibleCodes.has(code)) {
-        selected.delete(code);
-        pruned = true;
-      }
+      if (!visibleCodes.has(code)) { selected.delete(code); pruned = true; }
     }
     updateSummary();
     if (pruned) onChange(Array.from(selected));
-
-    if (!visible.length) {
-      body.appendChild(el('p', 'muted', 'Select at least one domain to filter by objective.'));
-      return;
-    }
-
+    if (!visible.length) { body.appendChild(el('p', 'muted', 'Select at least one domain to filter by objective.')); return; }
     if (selected.size > 0) {
       const clearBtn = el('button', 'small sofos-btn', 'Clear objective filter');
       clearBtn.type = 'button';
-      clearBtn.addEventListener('click', () => {
-        selected.clear();
-        renderList();
-        onChange([]);
-      });
+      clearBtn.addEventListener('click', () => { selected.clear(); renderList(); onChange([]); });
       body.appendChild(clearBtn);
     }
-
-    const grid = el('div', 'units sofos-objective-grid');
-    for (const obj of visible) {
-      const lbl = el('label', 'card row sofos-check-card');
-      lbl.dataset.tone = 'blue';
-      const cb = document.createElement('input');
-      cb.type = 'checkbox';
-      cb.value = obj.code;
-      cb.checked = selected.has(obj.code);
-      cb.addEventListener('change', () => {
-        if (cb.checked) selected.add(obj.code);
-        else selected.delete(obj.code);
-        updateSummary();
-        onChange(Array.from(selected));
-      });
-      const wrap = el('span', 'sofos-check-title');
-      wrap.appendChild(el('span', 'unit-number', obj.code));
-      wrap.appendChild(document.createTextNode(obj.title));
-      lbl.append(cb, wrap);
-      grid.appendChild(lbl);
-    }
-    body.appendChild(grid);
+    body.appendChild(buildObjectiveCheckGrid(visible, selected, (code, checked) => {
+      if (checked) selected.add(code);
+      else selected.delete(code);
+      updateSummary();
+      onChange(Array.from(selected));
+    }));
   };
 
   renderList();
-
   return {
     element: details,
-    updateDomains(nextDomains) {
-      currentDomains = new Set((nextDomains || []).map(String));
-      renderList();
-    },
+    updateDomains(nextDomains) { currentDomains = new Set((nextDomains || []).map(String)); renderList(); },
   };
 }
 

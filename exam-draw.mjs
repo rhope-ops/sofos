@@ -6,10 +6,19 @@
  */
 
 import { createRng, shuffleList } from './presentation.mjs';
+import {
+  DOMAIN_WEIGHTS_701,
+  DOMAIN_WEIGHTS_801,
+  getDomainWeights,
+  isItemEligibleForExamVersion,
+  normalizeExamVersion,
+} from './app-state.mjs';
 
 export const EXAM_COUNT = 90;
 export const EXAM_MINUTES = 90;
-export const EXAM_WEIGHTS = { '1': 0.16, '2': 0.24, '3': 0.19, '4': 0.27, '5': 0.14 };
+export const EXAM_WEIGHTS_801 = { ...DOMAIN_WEIGHTS_801 };
+export const EXAM_WEIGHTS_701 = { ...DOMAIN_WEIGHTS_701 };
+export const EXAM_WEIGHTS = EXAM_WEIGHTS_801;
 export const EXAM_LEVEL_MIX = { 1: 0.10, 2: 0.40, 3: 0.40, 4: 0.10 };
 const PBQ_FORMATS = new Set(['order', 'match', 'place']);
 
@@ -401,23 +410,26 @@ function fillMcSlots(mcPool, targetTotal, pbqCount, domQuotas, levelQuotas, stat
 }
 
 /**
- * Draw a 90-question SY0-801 practice exam with 4-5 PBQs placed first,
- * domain weights 16/24/19/27/14%, 2D domain×level allocation targeting 10/40/40/10%
- * (E3 nearest-level fallback), cross-session unseen-first exposure (seenIds),
+ * Draw a 90-question practice exam (SY0-801 or SY0-701) with 4-5 PBQs placed first,
+ * official domain weights (16/24/19/27/14% or 12/22/18/28/20%), 2D domain×level allocation
+ * targeting 10/40/40/10% (E3 nearest-level fallback), cross-session unseen-first exposure,
  * and zero A3 enemy pairs.
  * @param {Array<object>} items Available test bank items.
- * @param {object} opts Optional { seed, count, pbqTarget, seenIds }.
- * @returns {object} { items, pbqCount, domainCounts, levelCounts, reusedCount, bankExhausted }.
+ * @param {object} opts Optional { seed, count, pbqTarget, seenIds, examVersion, weights }.
+ * @returns {object} { items, pbqCount, domainCounts, levelCounts, reusedCount, bankExhausted, examVersion }.
  */
 export function drawExam(items, opts = {}) {
   const rng = opts.seed !== undefined ? createRng(opts.seed) : Math.random;
-  const targetCount = Math.min(opts.count || EXAM_COUNT, (items || []).length);
-  const domQuotas = allocateQuotas(EXAM_WEIGHTS, targetCount);
+  const examVersion = normalizeExamVersion(opts.examVersion);
+  const eligible = (items || []).filter((it) => isItemEligibleForExamVersion(it, examVersion));
+  const targetCount = Math.min(opts.count || EXAM_COUNT, eligible.length);
+  const weights = opts.weights || getDomainWeights(examVersion);
+  const domQuotas = allocateQuotas(weights, targetCount);
   const levelQuotas = allocateQuotas(EXAM_LEVEL_MIX, targetCount);
   const seenSet = opts.seenIds ? new Set(Array.from(opts.seenIds, String)) : null;
 
-  const pbqPool = orderUnseenFirst((items || []).filter(isPbqItem), seenSet, rng);
-  const mcPool = orderUnseenFirst((items || []).filter((it) => !isPbqItem(it)), seenSet, rng);
+  const pbqPool = orderUnseenFirst(eligible.filter(isPbqItem), seenSet, rng);
+  const mcPool = orderUnseenFirst(eligible.filter((it) => !isPbqItem(it)), seenSet, rng);
 
   const desiredPbqs = opts.pbqTarget !== undefined
     ? opts.pbqTarget
@@ -452,6 +464,7 @@ export function drawExam(items, opts = {}) {
     domainCounts: state.domainCounts,
     levelCounts: state.levelCounts,
     reusedCount,
-    bankExhausted
+    bankExhausted,
+    examVersion
   };
 }
