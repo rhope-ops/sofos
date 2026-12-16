@@ -162,7 +162,8 @@ export function domainBreakdown(stats = {}, manifest = {}, opts = {}) {
   const versionNames = getDomainNames(examVersion);
   const domains = getDomainList(manifest);
   const itemIndex = manifest?.items || {};
-  const eligibleTotals = examVersion === '701' ? countEligibleDomainItems(itemIndex, examVersion) : null;
+  const hasExcluded = Object.values(itemIndex).some((m) => m && !isItemEligibleForExamVersion(m, examVersion));
+  const eligibleTotals = hasExcluded ? countEligibleDomainItems(itemIndex, examVersion) : null;
   const buckets = {};
   for (const d of domains) {
     const id = String(d.id);

@@ -504,6 +504,10 @@
     "logit": null,
     "key_terms": [
       "Network"
+    ],
+    "stem_clues": [
+      "facility network diagram",
+      "air-gap isolation"
     ]
   },
   {
@@ -830,6 +834,11 @@
     "logit": null,
     "key_terms": [
       "Physical segmentation"
+    ],
+    "stem_clues": [
+      "chemical plant",
+      "NIST SP 800-82 Revision 3",
+      "safety-system devices"
     ]
   },
   {
@@ -1463,6 +1472,10 @@
     "logit": null,
     "key_terms": [
       "Device placement"
+    ],
+    "stem_clues": [
+      "IDPS monitoring",
+      "NIST SP 800-94"
     ]
   },
   {
@@ -1782,65 +1795,6 @@
     ]
   },
   {
-    "id": "L30033",
-    "bank": "learning",
-    "domain": "3",
-    "objective": "3.2",
-    "term_id": "T3.2-005",
-    "point": "T3.2-005.cho",
-    "format": "choose-n",
-    "level": 2,
-    "setting": "neutral",
-    "stem": "A financial agency must authenticate privileged operators at NIST AAL3 for high-impact administrative portals. Which TWO authenticator properties must the selected solution provide?",
-    "enemies": [
-      "L30034",
-      "T30025"
-    ],
-    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Lifecycle Management — Section 3.3 Authentication Assurance Level 3",
-    "answers": [
-      {
-        "id": "A",
-        "text": "Phishing-resistant credential mechanism",
-        "rationale": "NIST SP 800-63B-4 requires AAL3 authenticators to be phishing-resistant to prevent verifier impersonation."
-      },
-      {
-        "id": "B",
-        "text": "Time-based one-time passcode software token",
-        "rationale": "Software one-time passcodes can be replayed through adversary-in-the-middle proxies and do not satisfy AAL3."
-      },
-      {
-        "id": "C",
-        "text": "Federated single sign-on assertion token",
-        "rationale": "Federation assertions convey identity claims between parties rather than serving as a hardware-bound AAL3 authenticator."
-      },
-      {
-        "id": "D",
-        "text": "Non-exportable cryptographic authentication key",
-        "rationale": "AAL3 requires the authentication key to remain non-exportable within the cryptographic authenticator."
-      },
-      {
-        "id": "E",
-        "text": "Memorized secret checked against breach lists",
-        "rationale": "Hardened passwords strengthen memorized secrets for lower assurance levels but cannot meet AAL3 cryptographic requirements."
-      }
-    ],
-    "n": 2,
-    "key": [
-      "A",
-      "D"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Financial",
-      "Impact"
-    ],
-    "stem_clues": [
-      "privileged operators",
-      "AAL3 for high-impact administrative"
-    ]
-  },
-  {
     "id": "L30034",
     "bank": "learning",
     "domain": "3",
@@ -1852,7 +1806,7 @@
     "setting": "neutral",
     "stem": "Under zero trust architecture tenets, how are authentication and authorization handled before a requester reaches a protected resource?",
     "enemies": [
-      "L30033"
+      "L30221"
     ],
     "ref_label": "NIST SP 800-207 Zero Trust Architecture — Section 2.1 Tenets of Zero Trust, tenet 6",
     "answers": [
@@ -8132,6 +8086,10 @@
       "Operational",
       "Resilience",
       "Audit"
+    ],
+    "stem_clues": [
+      "resilience initiatives",
+      "annual audit"
     ]
   },
   {
@@ -9739,6 +9697,373 @@
     "stem_clues": [
       "internationally recognized certification",
       "information security management system"
+    ]
+  },
+  {
+    "id": "L30215",
+    "bank": "learning",
+    "domain": "3",
+    "objective": "3.1",
+    "term_id": "T3.1-701",
+    "point": "T3.1-701.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "rush",
+    "stem": "MSgt Rush compares cloud service models before migrating an internal web portal. In which service model does the customer patch guest operating systems and configure virtual firewalls?",
+    "enemies": [
+      "L30216",
+      "T30077"
+    ],
+    "only701": true,
+    "ref_label": "Microsoft Learn, Shared responsibility in the cloud — Overview",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Infrastructure as a service",
+        "rationale": "In this model, the customer manages virtual machines, guest operating systems, deployed applications, and virtual network firewall controls."
+      },
+      {
+        "id": "B",
+        "text": "Platform as a service",
+        "rationale": "The cloud provider handles underlying virtual machines, operating system patching, and baseline network security in this model."
+      },
+      {
+        "id": "C",
+        "text": "Software as a service",
+        "rationale": "The cloud provider operates the underlying operating systems, network security, and hosted application stack."
+      },
+      {
+        "id": "D",
+        "text": "Function as a service",
+        "rationale": "Serverless event execution abstracts away guest operating system patching and virtual machine administration."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Deployment models (Hybrid, Private, Public, Community)",
+      "Logical segmentation"
+    ],
+    "stem_clues": [
+      "patch guest operating systems",
+      "configure virtual firewalls"
+    ]
+  },
+  {
+    "id": "L30216",
+    "bank": "learning",
+    "domain": "3",
+    "objective": "3.1",
+    "term_id": "T3.1-701",
+    "point": "T3.1-701.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Under the cloud shared responsibility model, which security duty stays with the customer across on-premises, IaaS, PaaS, and SaaS deployments?",
+    "enemies": [
+      "L30215",
+      "T30077"
+    ],
+    "only701": true,
+    "ref_label": "Microsoft Learn, Shared responsibility in the cloud — Responsibilities you always retain",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Operating system patching controls",
+        "rationale": "Operating system maintenance shifts to the cloud provider in PaaS and SaaS deployments."
+      },
+      {
+        "id": "B",
+        "text": "Network firewall routing controls",
+        "rationale": "Baseline and network-layer security controls shift to the cloud provider in SaaS deployments."
+      },
+      {
+        "id": "C",
+        "text": "Data classification protection controls",
+        "rationale": "Regardless of deployment type, the customer retains responsibility for classifying data, choosing encryption controls, and meeting governance rules."
+      },
+      {
+        "id": "D",
+        "text": "Application middleware runtime controls",
+        "rationale": "Managing the underlying application runtime stack transfers to the provider in PaaS and SaaS."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "SaaS",
+      "Responsibility"
+    ],
+    "stem_clues": [
+      "stays with the customer",
+      "IaaS, PaaS, and SaaS"
+    ]
+  },
+  {
+    "id": "L30217",
+    "bank": "learning",
+    "domain": "3",
+    "objective": "3.1",
+    "term_id": "T3.1-702",
+    "point": "T3.1-702.def",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "Under NIST SP 800-82 Rev. 3, which switch plane does Software-Defined Networking move off individual switches into a centralized controller?",
+    "enemies": [
+      "T30078"
+    ],
+    "only701": true,
+    "ref_label": "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security — Appendix E.1.4, Software-Defined Networking (SDN)",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Data forwarding plane",
+        "rationale": "Packet forwarding remains on the switch hardware rather than moving to the central controller."
+      },
+      {
+        "id": "B",
+        "text": "Physical media plane",
+        "rationale": "Physical transceivers and cabling remain attached to local switch ports."
+      },
+      {
+        "id": "C",
+        "text": "Optical transport plane",
+        "rationale": "Underlying optical link transport stays at the hardware layer rather than moving to software routing control."
+      },
+      {
+        "id": "D",
+        "text": "Routing control plane",
+        "rationale": "NIST SP 800-82 Rev. 3 defines SDN by keeping packet forwarding on the switch while moving the routing control plane to a centralized controller."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Proprietary vs. open source"
+    ],
+    "stem_clues": [
+      "Software-Defined Networking",
+      "centralized controller"
+    ]
+  },
+  {
+    "id": "L30218",
+    "bank": "learning",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-701",
+    "point": "T3.2-701.def",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "In enterprise architecture design, which two layers does SASE combine on a single unified platform?",
+    "enemies": [
+      "L30222",
+      "T30079"
+    ],
+    "only701": true,
+    "ref_label": "Cloudflare Reference Architecture, Evolving to a SASE architecture with Cloudflare — Understanding a SASE architecture",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Wide-area networking with cloud security",
+        "rationale": "This architecture converges WAN connectivity and security controls on a single cloud platform and control plane for consistent enforcement."
+      },
+      {
+        "id": "B",
+        "text": "Local-area switching with port security",
+        "rationale": "Combining campus access switching with port controls describes local NAC rather than cloud-delivered WAN convergence."
+      },
+      {
+        "id": "C",
+        "text": "Perimeter firewalling with subnet routing",
+        "rationale": "Pairing traditional on-premises perimeter firewalls with internal routing reflects legacy hub designs rather than cloud SASE."
+      },
+      {
+        "id": "D",
+        "text": "Virtual tunneling with endpoint filtering",
+        "rationale": "Combining point-to-point client tunnels with local host agents lacks the unified cloud-platform WAN convergence of SASE."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "stem_clues": [
+      "SASE"
+    ]
+  },
+  {
+    "id": "L30220",
+    "bank": "learning",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-702",
+    "point": "T3.2-702.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Which combination of capabilities distinguishes a next-generation firewall from a basic port-and-IP packet filter?",
+    "enemies": [
+      "T30080"
+    ],
+    "only701": true,
+    "ref_label": "Microsoft Learn, Deploy and configure Azure Firewall Premium — Overview",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Dynamic host addressing with MAC table learning",
+        "rationale": "Address leasing and layer-two frame switching are core LAN services rather than advanced firewall inspection."
+      },
+      {
+        "id": "B",
+        "text": "Static routing tables with ICMP echo replies",
+        "rationale": "Basic forwarding entries and diagnostic ping responses exist on standard routers rather than defining advanced security firewalls."
+      },
+      {
+        "id": "C",
+        "text": "Integrated TLS inspection with inline IDPS blocking",
+        "rationale": "Next-generation firewalls combine outbound TLS decryption, intrusion prevention, full-URL inspection, and web category enforcement in one gateway."
+      },
+      {
+        "id": "D",
+        "text": "LACP link aggregation with redundant power supplies",
+        "rationale": "Port bundling and dual power modules improve hardware uptime rather than inspecting encrypted application traffic."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "IP"
+    ],
+    "stem_clues": [
+      "next-generation firewall"
+    ]
+  },
+  {
+    "id": "L30221",
+    "bank": "learning",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-005",
+    "point": "T3.2-005.cho",
+    "format": "choose-n",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An electric utility upgrades sign-in credentials for privileged substation operators who log in from shared control-room terminals across remote WAN links. Threat modeling identifies two active risks: adversary-in-the-middle login proxies that relay captured sign-in responses, and compromised endpoints where intruders attempt to clone private credential material onto unauthorized devices. Which TWO credential properties must the deployment enforce to counter both risks?",
+    "enemies": [
+      "L30034",
+      "T30025"
+    ],
+    "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Lifecycle Management — Section 3.2.5 Phishing Resistance",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Phishing-resistant authenticator mechanism",
+        "rationale": "Under NIST SP 800-63B-4 AAL3, a phishing-resistant authenticator cryptographically binds sign-in to the legitimate verifier, stopping adversary-in-the-middle login proxies."
+      },
+      {
+        "id": "B",
+        "text": "Software TOTP code generator",
+        "rationale": "Time-based one-time passcodes can be relayed through adversary-in-the-middle login proxies and rely on software-stored seeds that can be copied."
+      },
+      {
+        "id": "C",
+        "text": "Non-exportable authentication key",
+        "rationale": "Under NIST SP 800-63B-4 AAL3, storing the private authentication key so it cannot be exported prevents intruders from cloning credential material onto unauthorized devices."
+      },
+      {
+        "id": "D",
+        "text": "Mobile push notification approval",
+        "rationale": "Interactive push prompts remain vulnerable to relay or prompt fatigue and do not enforce a non-exportable hardware authentication key."
+      },
+      {
+        "id": "E",
+        "text": "Federated SSO bearer assertion",
+        "rationale": "A federated bearer token carries a session assertion after login rather than providing a phishing-resistant authenticator or non-exportable private key."
+      }
+    ],
+    "n": 2,
+    "key": [
+      "A",
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Active"
+    ],
+    "stem_clues": [
+      "adversary-in-the-middle login proxies",
+      "clone private credential material"
+    ]
+  },
+  {
+    "id": "L30222",
+    "bank": "learning",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-701",
+    "point": "T3.2-701.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A retail chain with forty regional stores and a traveling audit team needs to route branch office traffic across commodity broadband links while applying consistent cloud web filtering to both store workstations and roaming laptops. Which model satisfies both wide-area transport and distributed cloud enforcement requirements?",
+    "enemies": [
+      "L30218",
+      "T30079"
+    ],
+    "only701": true,
+    "ref_label": "Cloudflare Reference Architecture, Evolving to a SASE architecture with Cloudflare — Understanding a SASE architecture",
+    "answers": [
+      {
+        "id": "A",
+        "text": "SWG cloud proxy",
+        "rationale": "A secure web gateway provides cloud web filtering for office and roaming users, but it does not supply branch wide-area routing across broadband links."
+      },
+      {
+        "id": "B",
+        "text": "SD-WAN branch overlay",
+        "rationale": "SD-WAN routes branch traffic across commodity broadband links, but on its own it does not converge cloud security enforcement for roaming laptops."
+      },
+      {
+        "id": "C",
+        "text": "SASE network framework",
+        "rationale": "SASE unifies wide-area network connectivity and cloud security controls on one control plane for consistent visibility and policy across branches and roaming users."
+      },
+      {
+        "id": "D",
+        "text": "IPsec site-to-site gateway",
+        "rationale": "Site-to-site IPsec tunnels connect branch offices over broadband links, but they do not deliver uniform cloud web filtering to roaming user laptops."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Filtering",
+      "Audit"
+    ],
+    "stem_clues": [
+      "commodity broadband links",
+      "cloud web filtering",
+      "roaming laptops"
     ]
   }
 ]

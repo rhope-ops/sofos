@@ -296,6 +296,9 @@
       "Defensive",
       "Honeynet",
       "Servers"
+    ],
+    "stem_clues": [
+      "separate subnet of servers and workstations"
     ]
   },
   {
@@ -3071,6 +3074,10 @@
     "logit": null,
     "key_terms": [
       "Scanning"
+    ],
+    "stem_clues": [
+      "automated scanning",
+      "security monitoring"
     ]
   },
   {
@@ -9142,7 +9149,6 @@
     "stem": "During live response on a compromised server, an investigator plans to order collection by data volatility, as NIST SP 800-86 advises. Before the investigator sets the acquisition order, place the evidence token that matches each artifact into its slot.",
     "enemies": [
       "L04232",
-      "T40070",
       "T40147"
     ],
     "ref_label": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (August 2006) — Section 3.1.2, Acquiring the Data",
@@ -9652,9 +9658,9 @@
     "term_id": "T4.8-026-M02",
     "point": "T4.8-026-M02.app",
     "format": "single",
-    "level": 1,
+    "level": 2,
     "setting": "neutral",
-    "stem": "An investigator writes a regular expression to extract four-character numeric HTTP status codes and port numbers from an application log. Which character class token matches any single decimal digit?",
+    "stem": "A log parser rule in a .NET monitoring script must capture exact three-character HTTP status codes such as 404 or 503 from raw proxy records. Which regular expression pattern matches those status codes?",
     "enemies": [
       "T40075"
     ],
@@ -9662,23 +9668,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "\\d",
-        "rationale": "In regular expression syntax, \\d matches any single decimal digit."
+        "text": "\\d\\d\\d",
+        "rationale": "Because \\d matches any decimal digit in .NET regular expressions, three consecutive \\d tokens match three-digit status codes such as 404 or 503."
       },
       {
         "id": "B",
-        "text": "\\s",
-        "rationale": "The \\s token matches whitespace characters rather than numeric digits."
+        "text": "\\d\\d",
+        "rationale": "Two consecutive \\d tokens match only two decimal digits rather than a full three-character status code."
       },
       {
         "id": "C",
-        "text": "\\D",
-        "rationale": "The uppercase \\D token matches any character that is not a decimal digit."
+        "text": "\\D\\D\\D",
+        "rationale": "The uppercase \\D token matches non-digit characters, so three in a row do not match numeric status codes."
       },
       {
         "id": "D",
-        "text": "\\b",
-        "rationale": "The \\b token asserts a word boundary instead of matching a numeric character."
+        "text": "\\d\\d\\d\\d",
+        "rationale": "Four consecutive \\d tokens require four decimal digits and therefore do not match a three-character status code."
       }
     ],
     "key": [
@@ -9690,8 +9696,8 @@
       "HTTP"
     ],
     "stem_clues": [
-      "regular expression to extract",
-      "token matches any single decimal digit"
+      "HTTP status codes",
+      "404 or 503"
     ]
   },
   {
@@ -13061,6 +13067,10 @@
       "Testing",
       "Email",
       "User"
+    ],
+    "stem_clues": [
+      "testing thousands of emails",
+      "reset form gives the same replies"
     ]
   },
   {
@@ -13108,6 +13118,10 @@
     "logit": null,
     "key_terms": [
       "HR"
+    ],
+    "stem_clues": [
+      "shared PC in the HR office",
+      "raised on Tuesday"
     ]
   },
   {
@@ -13124,7 +13138,8 @@
     "enemies": [
       "L04208",
       "L04299",
-      "T40063"
+      "T40063",
+      "T40137"
     ],
     "ref_label": "SP 800-92 — Section 2.1.2 Operating Systems",
     "answers": [
@@ -13157,6 +13172,11 @@
     "key_terms": [
       "Communication",
       "Human Resources"
+    ],
+    "stem_clues": [
+      "new account",
+      "administrator rights",
+      "payroll folder"
     ]
   },
   {
@@ -13205,6 +13225,328 @@
       "SOC",
       "Law enforcement",
       "Contractor"
+    ],
+    "stem_clues": [
+      "former contractor copied patient records",
+      "criteria for a police report",
+      "CIO approves the report"
+    ]
+  },
+  {
+    "id": "L04319",
+    "bank": "learning",
+    "domain": "4",
+    "objective": "4.1",
+    "term_id": "T4.1-701",
+    "point": "T4.1-701.dis",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "In enterprise mobility management, which ownership and usage policy defines COPE?",
+    "enemies": [
+      "L04325",
+      "T40156"
+    ],
+    "only701": true,
+    "ref_label": "Microsoft Learn, Android device enrollment guide for Microsoft Intune — Android Enterprise corporate owned work profile",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Employees purchase the handset while corporate apps run in a managed container",
+        "rationale": "Employee-owned handsets running a managed work container describe BYOD rather than organization-owned COPE."
+      },
+      {
+        "id": "B",
+        "text": "The employer owns the handset while restricting usage strictly to work duties",
+        "rationale": "Restricting organization-owned devices exclusively to work tasks with no personal use describes COBO."
+      },
+      {
+        "id": "C",
+        "text": "The employer owns the handset while locking operation to one shared kiosk utility",
+        "rationale": "Dedicated shared kiosk handsets lack an assigned individual user and prohibit personal apps."
+      },
+      {
+        "id": "D",
+        "text": "The employer owns the handset while permitting personal use alongside work duties",
+        "rationale": "COPE devices are organization-owned, assigned to one user for work, and allow personal use."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Ownership"
+    ],
+    "stem_clues": [
+      "COPE"
+    ]
+  },
+  {
+    "id": "L04321",
+    "bank": "learning",
+    "domain": "4",
+    "objective": "4.1",
+    "term_id": "T4.1-702",
+    "point": "T4.1-702.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "At what stage of an outbound client connection does DNS filtering stop a workstation from reaching a known phishing or malware domain?",
+    "enemies": [
+      "L04330",
+      "T40157"
+    ],
+    "only701": true,
+    "ref_label": "Cloudflare One Docs, Set up DNS filtering — Overview",
+    "answers": [
+      {
+        "id": "A",
+        "text": "During initial hostname lookup before contacting the destination",
+        "rationale": "Because connections begin with name resolution, filtering queries stops access to malicious domains before the endpoint connects to the destination."
+      },
+      {
+        "id": "B",
+        "text": "After TLS handshake completion during file download",
+        "rationale": "Inspecting payloads after a TLS session starts occurs at the application proxy layer rather than during name lookup."
+      },
+      {
+        "id": "C",
+        "text": "After the downloaded file executes on the endpoint",
+        "rationale": "Stopping execution on disk is an endpoint detection control rather than a name-resolution safeguard."
+      },
+      {
+        "id": "D",
+        "text": "During periodic vulnerability scanning of internal subnets",
+        "rationale": "Scheduled host scans audit configuration weaknesses rather than blocking live outbound lookups."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "DNS",
+      "Filtering",
+      "Phishing",
+      "Domain"
+    ],
+    "stem_clues": [
+      "outbound client connection",
+      "DNS filtering",
+      "phishing or malware domain"
+    ]
+  },
+  {
+    "id": "L04323",
+    "bank": "learning",
+    "domain": "4",
+    "objective": "4.5",
+    "term_id": "T4.5-701",
+    "point": "T4.5-701.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Which lifecycle property of ephemeral privileged credentials limits the unauthorized access window after an administrative task ends?",
+    "enemies": [
+      "L04327",
+      "T40158"
+    ],
+    "only701": true,
+    "ref_label": "HashiCorp Validated Designs, Dynamic credentials (Boundary and Vault) — Dynamic credentials",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Immutable session keystroke recording",
+        "rationale": "Session recording improves audit visibility rather than limiting post-task credential lifetime."
+      },
+      {
+        "id": "B",
+        "text": "Hardware smart-card bastion binding",
+        "rationale": "Strong hardware authentication verifies user identity rather than expiring issued secrets automatically."
+      },
+      {
+        "id": "C",
+        "text": "Automatic lease expiration on timeout",
+        "rationale": "Dynamic credentials are created just in time and automatically expire after a specified period, minimizing the unauthorized access window."
+      },
+      {
+        "id": "D",
+        "text": "Dual-custody manual vault rotation",
+        "rationale": "Scheduled manual rotation leaves standing secrets valid until an operator rotates them."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Just-in-time",
+      "Account auditing"
+    ],
+    "stem_clues": [
+      "ephemeral privileged credentials",
+      "administrative task ends"
+    ]
+  },
+  {
+    "id": "L04325",
+    "bank": "learning",
+    "domain": "4",
+    "objective": "4.1",
+    "term_id": "T4.1-701",
+    "point": "T4.1-701.def",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "In an enterprise device deployment program, what distinguishes CYOD from a standard BYOD policy?",
+    "enemies": [
+      "L04319",
+      "T40156"
+    ],
+    "only701": true,
+    "ref_label": "Microsoft Learn, Manage Windows devices in your organization — Identity and authentication",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Users select a device from an approved organizational catalog",
+        "rationale": "Under CYOD (choose your own device), staff pick from a curated selection of models made available by the organization rather than bringing any personal handset."
+      },
+      {
+        "id": "B",
+        "text": "Users share a pooled kiosk device across rotating work shifts",
+        "rationale": "Shared shift kiosks represent dedicated single-purpose devices rather than the employee-selected catalog model of CYOD."
+      },
+      {
+        "id": "C",
+        "text": "Users receive one fixed device model assigned with no options",
+        "rationale": "Issuing a single fixed hardware model removes user choice rather than allowing selection from an approved catalog."
+      },
+      {
+        "id": "D",
+        "text": "Users access corporate apps strictly inside a remote desktop",
+        "rationale": "Remote virtual desktops control application execution centrally rather than defining how physical endpoint hardware is selected."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "BYOD"
+    ],
+    "stem_clues": [
+      "CYOD",
+      "standard BYOD policy"
+    ]
+  },
+  {
+    "id": "L04327",
+    "bank": "learning",
+    "domain": "4",
+    "objective": "4.5",
+    "term_id": "T4.5-701",
+    "point": "T4.5-701.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "Database administrators currently rely on persistent shared secrets that remain valid indefinitely, and an audit also shows valid logins succeeding on Sunday nights outside approved Tuesday and Thursday change windows. To minimize exposure after each task while confining sign-ins to scheduled change days, which pair of controls satisfies both requirements?",
+    "enemies": [
+      "L04323",
+      "T40158"
+    ],
+    "only701": true,
+    "ref_label": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations — Control AC-2(11), Account Management | Usage Conditions",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Vaulted static passwords paired with account usage conditions",
+        "rationale": "Account usage conditions restrict logins to approved days and hours, but vaulted static passwords remain long-lived rather than expiring automatically per task."
+      },
+      {
+        "id": "B",
+        "text": "Just-in-time dynamic credentials paired with concurrent session limits",
+        "rationale": "Dynamic credentials minimize per-task exposure through automatic expiration, but concurrent session limits still permit a single login during unapproved weekend hours."
+      },
+      {
+        "id": "C",
+        "text": "Just-in-time dynamic credentials paired with account usage conditions",
+        "rationale": "Dynamic credentials issue short-lived logins that automatically expire after each task, and NIST SP 800-53 AC-2(11) usage conditions confine account sign-ins to approved days and times."
+      },
+      {
+        "id": "D",
+        "text": "Vaulted static passwords paired with concurrent session limits",
+        "rationale": "Static passwords retain long credential lifetimes and concurrent session limits do not restrict which days of the week an account may authenticate."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Audit"
+    ],
+    "stem_clues": [
+      "persistent shared secrets",
+      "Tuesday and Thursday change windows"
+    ]
+  },
+  {
+    "id": "L04330",
+    "bank": "learning",
+    "domain": "4",
+    "objective": "4.1",
+    "term_id": "T4.1-702",
+    "point": "T4.1-702.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A manufacturing plant needs two perimeter safeguards for outbound network traffic: blocking malware and phishing destinations contacted by both workstations and non-browser factory sensors across arbitrary protocols, and allowing corporate browsers to open https://vendor-portal.example/specs while blocking https://vendor-portal.example/submit on the same host. Which pair of safeguards satisfies both requirements?",
+    "enemies": [
+      "L04321",
+      "T40157"
+    ],
+    "only701": true,
+    "ref_label": "Cloudflare One Docs, Set up DNS filtering — Overview",
+    "answers": [
+      {
+        "id": "A",
+        "text": "DNS filtering paired with FQDN filtering",
+        "rationale": "DNS filtering blocks malware hosts before reaching the destination, but FQDN filtering inspects only the hostname and cannot separate /specs from /submit."
+      },
+      {
+        "id": "B",
+        "text": "DNS filtering paired with URL filtering",
+        "rationale": "DNS filtering stops malware domains at lookup before the device reaches the destination, and URL filtering extends FQDN filtering to evaluate the entire URL including the path."
+      },
+      {
+        "id": "C",
+        "text": "Port filtering paired with FQDN filtering",
+        "rationale": "Port filtering operates on TCP or UDP ports rather than halting malware domains before contact, and FQDN filtering cannot distinguish subpaths on the same host."
+      },
+      {
+        "id": "D",
+        "text": "Port filtering paired with URL filtering",
+        "rationale": "URL filtering separates /specs from /submit on the same host, but port filtering acts on Layer 4 ports rather than stopping malware domains before client contact."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Phishing",
+      "Network"
+    ],
+    "stem_clues": [
+      "non-browser factory sensors across arbitrary protocols",
+      "https://vendor-portal.example/specs"
     ]
   }
 ]
