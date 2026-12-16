@@ -243,7 +243,7 @@ export function buildExamCountdownWidget({ stats = {}, manifest = {}, onChange, 
     panel.appendChild(head);
   }
   const learningTotal = Object.values(manifest?.items || {})
-    .filter((m) => m?.bank !== 'test' && isItemEligibleForExamVersion(m, examVersion)).length || 1003;
+    .filter((m) => m?.bank !== 'test' && isItemEligibleForExamVersion(m, examVersion)).length || 1039;
   const seenLearning = Object.keys(stats || {})
     .filter((id) => {
       const m = manifest?.items?.[id];

@@ -817,6 +817,9 @@
     "logit": null,
     "key_terms": [
       "Disaster recovery"
+    ],
+    "stem_clues": [
+      "IT site-recovery contingency plan"
     ]
   },
   {
@@ -3255,6 +3258,11 @@
     "logit": null,
     "key_terms": [
       "Mitigating"
+    ],
+    "stem_clues": [
+      "squadron's maintenance tracking app",
+      "run database commands",
+      "flight safety"
     ]
   },
   {
@@ -3353,6 +3361,111 @@
     "stem_clues": [
       "25% exposure factor",
       "power outages"
+    ]
+  },
+  {
+    "id": "L52046",
+    "bank": "learning",
+    "domain": "5",
+    "objective": "5.2",
+    "term_id": "T5.2-701",
+    "point": "T5.2-701.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "In a cybersecurity risk management program under NISTIR 8286, what primary measurement do Key Risk Indicators (KRIs) track?",
+    "enemies": [
+      "L52047",
+      "T52017"
+    ],
+    "only701": true,
+    "ref_label": "NISTIR 8286, Integrating Cybersecurity and Enterprise Risk Management (ERM) — Section 3.6.2, Key Risk Indicators",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Updates to enterprise risk registers",
+        "rationale": "Maintaining the register records risks and remediation owners rather than serving as a predictive indicator metric."
+      },
+      {
+        "id": "B",
+        "text": "Proximity to defined risk tolerance",
+        "rationale": "NISTIR 8286 explains that these designated metrics gauge probability, impact, and whether enterprise exposure is approaching or exceeding risk tolerance."
+      },
+      {
+        "id": "C",
+        "text": "Coverage of periodic risk assessments",
+        "rationale": "Tracking assessment scope measures review completion rather than gauging whether active risk approaches tolerance."
+      },
+      {
+        "id": "D",
+        "text": "Scope of residual risk transfers",
+        "rationale": "Tracking insurance or contractual risk transfers measures treatment choices rather than predictive tolerance exposure."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Management oversight",
+      "Categorization"
+    ],
+    "stem_clues": [
+      "KRIs",
+      "NISTIR 8286"
+    ]
+  },
+  {
+    "id": "L52047",
+    "bank": "learning",
+    "domain": "5",
+    "objective": "5.2",
+    "term_id": "T5.2-701",
+    "point": "T5.2-701.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Under NISTIR 8286, which enterprise risk management concept defines stakeholders' readiness to bear remaining exposure after applying risk responses to achieve organizational objectives?",
+    "enemies": [
+      "L52046",
+      "T52017"
+    ],
+    "only701": true,
+    "ref_label": "NISTIR 8286, Integrating Cybersecurity and Enterprise Risk Management (ERM) — Section 2.1, Enterprise Risk Management",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Risk appetite",
+        "rationale": "Risk appetite is established by senior leadership as the high-level guidepost for setting strategy and selecting objectives."
+      },
+      {
+        "id": "B",
+        "text": "Risk register",
+        "rationale": "A risk register documents identified risks, assessments, and responses rather than defining stakeholder readiness to bear residual exposure."
+      },
+      {
+        "id": "C",
+        "text": "Risk capacity",
+        "rationale": "Risk capacity refers to the maximum amount of risk an organization can absorb overall rather than the NISTIR 8286 readiness-to-bear definition."
+      },
+      {
+        "id": "D",
+        "text": "Risk tolerance",
+        "rationale": "NISTIR 8286 Section 2.1 defines risk tolerance as the organization or stakeholders' readiness to bear remaining risk after responding to achieve its objectives."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Stakeholders"
+    ],
+    "stem_clues": [
+      "NISTIR 8286",
+      "readiness to bear remaining exposure"
     ]
   },
   {
@@ -4712,6 +4825,11 @@
     "logit": null,
     "key_terms": [
       "Privacy"
+    ],
+    "stem_clues": [
+      "newly assigned staff members",
+      "process resident files",
+      "post privacy notices"
     ]
   },
   {
@@ -5839,6 +5957,11 @@
     "logit": null,
     "key_terms": [
       "Right to be forgotten"
+    ],
+    "stem_clues": [
+      "job seeker in Italy",
+      "hiring round",
+      "withdraws"
     ]
   },
   {
@@ -6377,7 +6500,10 @@
       "4": "Current findings from an outside firm cover every control, so no new or partial assessment is needed; SP 800-37 makes the authorizing official's explicit acceptance of risk the final action before the system is placed into operation."
     },
     "hardness": null,
-    "logit": null
+    "logit": null,
+    "stem_clues": [
+      "senior governance lead"
+    ]
   },
   {
     "id": "L55012",
@@ -6957,6 +7083,10 @@
     "key_terms": [
       "Customers",
       "Public"
+    ],
+    "stem_clues": [
+      "independent assurance report",
+      "public accounting firm"
     ]
   },
   {
@@ -7702,6 +7832,9 @@
     "logit": null,
     "key_terms": [
       "Audit"
+    ],
+    "stem_clues": [
+      "regional bank plans several security activities"
     ]
   },
   {
@@ -7971,6 +8104,10 @@
     "logit": null,
     "key_terms": [
       "Training"
+    ],
+    "stem_clues": [
+      "training schedules",
+      "educational timing or focus"
     ]
   },
   {
@@ -8017,6 +8154,10 @@
     "logit": null,
     "key_terms": [
       "Training"
+    ],
+    "stem_clues": [
+      "mistakes staff make differ from one department to another",
+      "foundational step"
     ]
   },
   {
@@ -8676,6 +8817,11 @@
     "logit": null,
     "key_terms": [
       "Training"
+    ],
+    "stem_clues": [
+      "confirm a password on a linked page",
+      "windows that opened and closed by themselves",
+      "nobody reported either event"
     ]
   },
   {
@@ -9033,6 +9179,11 @@
       "Inventory",
       "Secret",
       "User"
+    ],
+    "stem_clues": [
+      "salted password digests",
+      "GPU guessing rigs",
+      "forces a reset every 90 days"
     ]
   },
   {
@@ -9190,6 +9341,11 @@
     "logit": null,
     "key_terms": [
       "Training"
+    ],
+    "stem_clues": [
+      "reach internal repositories from their own tablets",
+      "signs its firmware",
+      "private APN"
     ]
   },
   {

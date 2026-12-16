@@ -6240,7 +6240,6 @@
     "enemies": [
       "L04299",
       "L04317",
-      "T40138",
       "T40063"
     ],
     "exhibit": {
@@ -6320,8 +6319,7 @@
     "setting": "neutral",
     "stem": "A systems auditor inspects the icacls output below to confirm whether standard users can change the Windows hosts file for DNS redirection. Using the permissions in the exhibit, match each principal entry to its access-control effect.",
     "enemies": [
-      "L04002",
-      "T40099"
+      "L04002"
     ],
     "exhibit": {
       "kind": "terminal",
@@ -7080,6 +7078,148 @@
     "key_terms": [
       "Retention",
       "Local"
+    ]
+  },
+  {
+    "id": "T40156",
+    "bank": "test",
+    "domain": "4",
+    "objective": "4.1",
+    "term_id": "T4.1-701",
+    "point": "T4.1-701.dis",
+    "format": "single",
+    "level": 1,
+    "setting": "neutral",
+    "stem": "Under Microsoft Intune's Android Enterprise fully managed (COBO) profile, what governance boundary applies to an assigned staff tablet?",
+    "enemies": [
+      "L04319",
+      "L04325"
+    ],
+    "only701": true,
+    "ref_label": "Microsoft Learn, Android device enrollment guide for Microsoft Intune — Android Enterprise fully managed",
+    "answers": [
+      {
+        "id": "A",
+        "text": "The employee owns the tablet while corporate data stays inside a managed profile",
+        "rationale": "Employee ownership with a managed work profile describes BYOD rather than a fully managed corporate tablet."
+      },
+      {
+        "id": "B",
+        "text": "The organization owns the tablet while permitting personal apps alongside a work profile",
+        "rationale": "Organization ownership with permitted personal use describes a corporate-owned work profile (COPE)."
+      },
+      {
+        "id": "C",
+        "text": "The organization owns the tablet while dedicating it exclusively to business tasks",
+        "rationale": "Fully managed (COBO) devices are organization-owned, assigned to one user, and dedicated exclusively to work with no personal use."
+      },
+      {
+        "id": "D",
+        "text": "The employee picks the tablet from an IT catalog while retaining personal hardware ownership",
+        "rationale": "Retaining employee ownership does not match an organization-owned fully managed business tablet."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null
+  },
+  {
+    "id": "T40157",
+    "bank": "test",
+    "domain": "4",
+    "objective": "4.1",
+    "term_id": "T4.1-702",
+    "point": "T4.1-702.app",
+    "format": "single",
+    "level": 3,
+    "setting": "rush",
+    "stem": "MSgt Rush configures a perimeter web gateway to allow downloads from a partner's HTTPS documentation path while blocking uploads to another path on the exact same domain. Which gateway capability enables both domain visibility and path-level policy enforcement?",
+    "enemies": [
+      "L04321",
+      "L04330"
+    ],
+    "only701": true,
+    "ref_label": "Microsoft Learn, Azure Firewall Premium features implementation guide — URL filtering and Web categories",
+    "answers": [
+      {
+        "id": "A",
+        "text": "TLS SNI hostname inspection",
+        "rationale": "Inspecting the unencrypted SNI field reveals only the destination hostname, not the encrypted HTTP request path."
+      },
+      {
+        "id": "B",
+        "text": "Recursive DNS domain filtering",
+        "rationale": "Filtering during name resolution blocks or permits an entire domain rather than distinguishing paths on the same hostname."
+      },
+      {
+        "id": "C",
+        "text": "OCSP certificate revocation checking",
+        "rationale": "Revocation checks verify server certificate validity during handshake rather than evaluating encrypted application paths."
+      },
+      {
+        "id": "D",
+        "text": "Outbound TLS traffic inspection",
+        "rationale": "To enforce path-level URL rules on HTTPS requests, the gateway must decrypt outbound TLS traffic, extract the target path, and re-encrypt permitted sessions."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "HTTPS",
+      "Domain"
+    ]
+  },
+  {
+    "id": "T40158",
+    "bank": "test",
+    "domain": "4",
+    "objective": "4.5",
+    "term_id": "T4.5-701",
+    "point": "T4.5-701.pur",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "Database engineers currently share persistent root secrets stored in a vault to administer production clusters, increasing blast radius if a secret leaks. Which privileged access practice minimizes the exposure window of each issued login?",
+    "enemies": [
+      "L04323",
+      "L04327"
+    ],
+    "only701": true,
+    "ref_label": "HashiCorp Validated Designs, Dynamic credentials (Boundary and Vault) — Dynamic credentials",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Dynamic ephemeral credentials",
+        "rationale": "Brokering dynamic credentials just in time with a finite lifetime reduces leakage risk and minimizes the unauthorized access window."
+      },
+      {
+        "id": "B",
+        "text": "Dual-custody vault checkout",
+        "rationale": "Approval gates control who checks out a standing secret but leave the long-lived password valid if leaked."
+      },
+      {
+        "id": "C",
+        "text": "Bastion session recording",
+        "rationale": "Session capture creates an audit trail without automatically expiring issued target credentials."
+      },
+      {
+        "id": "D",
+        "text": "Privileged command allowlisting",
+        "rationale": "Command allowlists restrict permitted actions without reducing the lifetime of a leaked standing secret."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Secret"
     ]
   }
 ]

@@ -3920,5 +3920,102 @@
     "key_terms": [
       "Downtime"
     ]
+  },
+  {
+    "id": "T10086",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-701",
+    "point": "T1.1-701.dis",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "After an endpoint compromise revokes a contractor's clearance, the control plane issues a cutoff directive for an active billing session. Which inline element closes that open connection?",
+    "enemies": [
+      "L10150",
+      "L10151"
+    ],
+    "only701": true,
+    "ref_label": "NIST SP 800-207, Zero Trust Architecture — Section 2.1, Core Zero Trust Logical Components",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Policy enforcement point",
+        "rationale": "Under NIST SP 800-207, the gatekeeper on the communication path enables, monitors, and terminates subject-to-resource connections upon receiving directives."
+      },
+      {
+        "id": "B",
+        "text": "Policy administrator",
+        "rationale": "This control-plane service signals the gateway to close the session rather than terminating the data-plane socket directly."
+      },
+      {
+        "id": "C",
+        "text": "Policy engine",
+        "rationale": "This decision component computes and logs the revocation verdict rather than closing network connections itself."
+      },
+      {
+        "id": "D",
+        "text": "Continuous diagnostics system",
+        "rationale": "Diagnostics tooling feeds host posture telemetry into trust calculations rather than terminating active connections."
+      }
+    ],
+    "key": [
+      "A"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Contractor",
+      "Endpoint",
+      "Active"
+    ]
+  },
+  {
+    "id": "T10087",
+    "bank": "test",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-701",
+    "point": "T1.3-701.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "A supply-chain consortium stores shipment approvals across replicated distributed ledgers so partners detect unauthorized edits to historical records. Which structural property makes modifying an older ledger record tamper evident?",
+    "enemies": [
+      "L10152"
+    ],
+    "only701": true,
+    "ref_label": "NISTIR 8202, Blockchain Technology Overview — Section 1, Introduction",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Asymmetric transaction signatures",
+        "rationale": "Digital signatures authenticate individual transaction senders rather than linking sequential historical blocks together."
+      },
+      {
+        "id": "B",
+        "text": "Cryptographic block chaining",
+        "rationale": "NISTIR 8202 explains that cryptographically linking each validated block to the previous block exposes retroactive tampering across replicas."
+      },
+      {
+        "id": "C",
+        "text": "Distributed consensus voting",
+        "rationale": "Consensus determines which new blocks enter the ledger rather than making earlier accepted blocks tamper evident by itself."
+      },
+      {
+        "id": "D",
+        "text": "Symmetric gossip encryption",
+        "rationale": "Encrypting peer links protects traffic in transit rather than binding sequential historical ledger blocks together."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Record"
+    ]
   }
 ]

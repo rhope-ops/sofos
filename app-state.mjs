@@ -60,6 +60,19 @@ export const SY0801_ONLY_TERM_IDS = Object.freeze(new Set([
   'T5.5-030-M10',
 ]));
 
+export const SY0701_ONLY_TERM_IDS = Object.freeze(new Set([
+  'T1.1-701',
+  'T1.3-701',
+  'T3.1-701',
+  'T3.1-702',
+  'T3.2-701',
+  'T3.2-702',
+  'T4.1-701',
+  'T4.1-702',
+  'T4.5-701',
+  'T5.2-701',
+]));
+
 /** Normalize an exam version input to '701' or '801' (default '801'). */
 export function normalizeExamVersion(version) {
   const s = String(version ?? '').trim().toUpperCase();
@@ -87,18 +100,29 @@ export function formatDomainWeightsPct(version) {
   return `${['1', '2', '3', '4', '5'].map((d) => Math.round((w[d] || 0) * 100)).join('/')}%`;
 }
 
-/** Return true when an item or manifest entry is eligible under the selected exam version. */
-export function isItemEligibleForExamVersion(item, examVersion = DEFAULT_EXAM_VERSION) {
-  if (normalizeExamVersion(examVersion) !== '701') return true;
-  if (!item || typeof item !== 'object') return false;
-  if (item.only801 === true) return false;
-  if (item.objective && SY0801_ONLY_OBJECTIVES.has(String(item.objective))) return false;
-  if (item.term_id && SY0801_ONLY_TERM_IDS.has(String(item.term_id))) return false;
+// Extract the canonical term ID from an item or manifest metadata record.
+function itemBaseTermId(item) {
+  if (item.term_id) return String(item.term_id);
   if (typeof item.point === 'string' && item.point) {
     const dotIdx = item.point.lastIndexOf('.');
-    const baseTerm = dotIdx > 0 ? item.point.slice(0, dotIdx) : item.point;
-    if (SY0801_ONLY_TERM_IDS.has(baseTerm)) return false;
+    return dotIdx > 0 ? item.point.slice(0, dotIdx) : item.point;
   }
+  return '';
+}
+
+/** Return true when an item or manifest entry is eligible under the selected exam version. */
+export function isItemEligibleForExamVersion(item, examVersion = DEFAULT_EXAM_VERSION) {
+  if (!item || typeof item !== 'object') return false;
+  const ver = normalizeExamVersion(examVersion);
+  const baseTerm = itemBaseTermId(item);
+  if (ver === '801') {
+    if (item.only701 === true) return false;
+    if (baseTerm && SY0701_ONLY_TERM_IDS.has(baseTerm)) return false;
+    return true;
+  }
+  if (item.only801 === true) return false;
+  if (item.objective && SY0801_ONLY_OBJECTIVES.has(String(item.objective))) return false;
+  if (baseTerm && SY0801_ONLY_TERM_IDS.has(baseTerm)) return false;
   return true;
 }
 

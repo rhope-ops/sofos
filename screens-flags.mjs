@@ -52,14 +52,16 @@ function inferDomain(entry, item) {
 }
 
 // Build the empty-state panel shown when zero items are flagged for the active exam version.
-function buildEmptyPanel(navFn, hiddenCount = 0) {
+function buildEmptyPanel(navFn, hiddenCount = 0, examVersion = '801') {
   const panel = el('section', 'panel flagged-empty');
   panel.dataset.tone = 'gold';
+  const activeLabel = getExamLabel(examVersion);
+  const otherLabel = normalizeExamVersion(examVersion) === '701' ? 'SY0-801' : 'SY0-701';
   const msg = hiddenCount > 0
-    ? `${hiddenCount} flagged ${hiddenCount === 1 ? 'question is' : 'questions are'} SY0-801-only and hidden while SY0-701 is selected.`
+    ? `${hiddenCount} flagged ${hiddenCount === 1 ? 'question is' : 'questions are'} ${otherLabel}-only and hidden while ${activeLabel} is selected.`
     : 'Flag any question during a Study Quiz or Practice Exam to save it here with your own personal notes.';
   panel.append(
-    el('h2', '', hiddenCount > 0 ? 'No flagged SY0-701 questions' : 'No flagged questions yet'),
+    el('h2', '', hiddenCount > 0 ? `No flagged ${activeLabel} questions` : 'No flagged questions yet'),
     el('p', 'muted', msg),
   );
   const actions = el('div', 'actions sofos-action-row');
@@ -240,7 +242,7 @@ export function renderFlaggedScreen(container, stateArg = defaultState, navArg =
       });
       const enriched = enrichedAll.filter((row) => !row.item || isItemEligibleForExamVersion(row.item, examVersion));
       if (!enriched.length) {
-        bodyHost.appendChild(buildEmptyPanel(navFn, enrichedAll.length));
+        bodyHost.appendChild(buildEmptyPanel(navFn, enrichedAll.length, examVersion));
         return;
       }
       const domainCounts = { all: enriched.length, '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 };

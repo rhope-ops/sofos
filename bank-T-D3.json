@@ -1507,7 +1507,7 @@
     "setting": "neutral",
     "stem": "A defense contractor is upgrading sign-in hardware for cloud root custodians who handle classified build pipelines and require the highest NIST SP 800-63B-4 assurance tier. Which TWO technical traits must the chosen credential enforce?",
     "enemies": [
-      "L30033"
+      "L30221"
     ],
     "ref_label": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Lifecycle Management — Section 3.3 Authentication Assurance Level 3",
     "answers": [
@@ -4210,6 +4210,199 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
+      "Network"
+    ]
+  },
+  {
+    "id": "T30077",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.1",
+    "term_id": "T3.1-701",
+    "point": "T3.1-701.dis",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A software engineering group deploys custom API services in the cloud and tunes app-level traffic rules while the cloud vendor maintains virtual machines, guest kernels, and baseline networking. Which service model reflects this split of duties?",
+    "enemies": [
+      "L30215",
+      "L30216"
+    ],
+    "only701": true,
+    "ref_label": "Microsoft Learn, Shared responsibility in the cloud — Overview",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Hosted IaaS compute instances",
+        "rationale": "This model leaves virtual machine kernel patching and full virtual network firewall setup with the tenant."
+      },
+      {
+        "id": "B",
+        "text": "Managed SaaS business suites",
+        "rationale": "Ready-made hosted applications leave network security management with the provider rather than custom code deployment."
+      },
+      {
+        "id": "C",
+        "text": "Managed PaaS runtime hosting",
+        "rationale": "In this model, tenants deploy application code without managing guest operating systems while configuring application-level network controls over provider baseline security."
+      },
+      {
+        "id": "D",
+        "text": "Private LAN server clusters",
+        "rationale": "Operating a local datacenter requires the organization to manage physical hosts, hypervisors, kernels, and perimeter networking."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Multicloud",
+      "Proprietary vs. open source"
+    ]
+  },
+  {
+    "id": "T30078",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.1",
+    "term_id": "T3.1-702",
+    "point": "T3.1-702.def",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A manufacturing plant uses software-defined networking across forty switches to rapidly isolate a compromised substation host and duplicate its traffic to a monitoring sensor. Which capability enables this swift switch response?",
+    "enemies": [
+      "L30217"
+    ],
+    "only701": true,
+    "ref_label": "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security — Appendix E.1.4, Software-Defined Networking (SDN)",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Static access-plane port pinning",
+        "rationale": "Port admission checks endpoint identity at login rather than dynamically redirecting or mirroring switch forwarding flows."
+      },
+      {
+        "id": "B",
+        "text": "Dynamic data-plane reconfiguration",
+        "rationale": "Under NIST SP 800-82 Rev. 3, separating the control plane into a central controller enables dynamic data-plane reconfiguration to isolate devices and duplicate traffic for capture."
+      },
+      {
+        "id": "C",
+        "text": "Redundant link-plane loop election",
+        "rationale": "Loop-prevention bridge convergence manages redundant layer-two paths rather than isolating hosts or duplicating traffic."
+      },
+      {
+        "id": "D",
+        "text": "Dedicated management-plane trunking",
+        "rationale": "Management trunking separates administrative traffic rather than performing dynamic security traffic redirection."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Scalability"
+    ]
+  },
+  {
+    "id": "T30079",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-701",
+    "point": "T3.2-701.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A multinational freight carrier connects thirty regional warehouses from branch firewalls to a distributed cloud security network so each site's traffic is encrypted in transit and automatically enters the closest active regional facility. Which WAN ingress design satisfies both transport protection and proximity routing?",
+    "enemies": [
+      "L30218",
+      "L30222"
+    ],
+    "only701": true,
+    "ref_label": "Cloudflare Reference Architecture, Evolving to a SASE architecture with Cloudflare — Connecting networks",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Unicast IPsec hub tunnels",
+        "rationale": "Unicast tunnels encrypt site traffic but pin every branch to one fixed hub rather than steering to the closest active regional facility."
+      },
+      {
+        "id": "B",
+        "text": "Anycast MPLS carrier peering",
+        "rationale": "Carrier peering routes traffic without establishing direct encrypted branch-firewall IPsec tunnels to distributed cloud datacenters."
+      },
+      {
+        "id": "C",
+        "text": "Unicast GRE branch tunnels",
+        "rationale": "Point-to-point GRE tunnels lack both built-in IPsec encryption and automatic nearest-datacenter anycast routing."
+      },
+      {
+        "id": "D",
+        "text": "Anycast IPsec edge tunnels",
+        "rationale": "Globally advertised anycast IPsec endpoints encrypt branch firewall traffic and automatically route each site to the nearest active cloud datacenter."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Network",
+      "Active"
+    ]
+  },
+  {
+    "id": "T30080",
+    "bank": "test",
+    "domain": "3",
+    "objective": "3.2",
+    "term_id": "T3.2-702",
+    "point": "T3.2-702.dis",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "A hospital perimeter team needs one edge gateway that decrypts outbound HTTPS sessions, blocks exploit signatures in transit, and evaluates full destination URL paths. Which network security control integrates all three functions?",
+    "enemies": [
+      "L30220"
+    ],
+    "only701": true,
+    "ref_label": "Microsoft Learn, Deploy and configure Azure Firewall Premium — Overview",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Stateful TCP/UDP packet firewall",
+        "rationale": "Traditional stateful gateways track sessions by IP and port without outbound HTTPS decryption, full URL path rules, or inline IDPS."
+      },
+      {
+        "id": "B",
+        "text": "Inline NGFW security appliance",
+        "rationale": "Next-generation firewalls integrate outbound TLS inspection, inline IDPS detection and blocking, and full HTTPS URL validation in one perimeter gateway."
+      },
+      {
+        "id": "C",
+        "text": "Reverse-proxy WAF cluster",
+        "rationale": "A web application firewall protects inbound hosted web servers rather than acting as an outbound enterprise gateway with full network IDPS."
+      },
+      {
+        "id": "D",
+        "text": "Out-of-band IDS tap sensor",
+        "rationale": "Passive monitoring sensors alert on copied traffic out of band rather than decrypting and blocking outbound sessions inline."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "HTTPS",
       "Network"
     ]
   }

@@ -1797,8 +1797,8 @@ const THEME_KNOB_SVG = '<svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="tr
 // Format the live subnote explaining the active Security+ exam version weights and scope.
 function examVersionNoteText(version) {
   return normalizeExamVersion(version) === '701'
-    ? 'SY0-701 weights (12/22/18/28/20%); excludes SY0-801-only AI and post-quantum items (retires Jun 11, 2027).'
-    : 'SY0-801 weights (16/24/19/27/14%) across all 27 objectives.';
+    ? 'SY0-701 weights (12/22/18/28/20%); includes SY0-701-only items and excludes SY0-801-only items (retires Jun 11, 2027).'
+    : 'SY0-801 weights (16/24/19/27/14%) across all 27 objectives; excludes SY0-701-only items.';
 }
 
 // Build a unified Settings switch row (pill toggle) with consistent styling and optional knob SVG.

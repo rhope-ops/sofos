@@ -29,18 +29,18 @@ const apply=()=>{const resolved=choice==='auto'?(media.matches?'dark':'light'):c
 window.sofosTheme={defaultChoice,get choice(){return choice;},set(value){choice=choices.includes(value)?value:defaultChoice;apply();}};
 apply();media.addEventListener('change',()=>{if(choice==='auto')apply();});})();
 </script>
-<meta name="sofos-build" content="28">
+<meta name="sofos-build" content="29">
 <meta name="sofos-updated" content="2026-12-15">
-<script type="application/json" id="release-files">{"adaptive.mjs": "c02931f2d012", "analytics.mjs": "be99084dda2d", "app-state.mjs": "fb565770bb90", "app.mjs": "b8c0b11cccdf", "bank-L-D1.json": "0c1f194010b1", "bank-L-D2.json": "c05203346b54", "bank-L-D3.json": "5fcb36396101", "bank-L-D4.json": "d7c492da7de6", "bank-L-D5.json": "00e6d07c7c98", "bank-T-D1.json": "946e215bb766", "bank-T-D2.json": "9aa78404f36c", "bank-T-D3.json": "2e2e02817097", "bank-T-D4.json": "e7b93acf9843", "bank-T-D5.json": "1e1744dc2ef7", "cards-ui.mjs": "8872f00130fd", "cheatsheets.mjs": "0e18d419a266", "checklist.mjs": "535586789120", "data-load.mjs": "aa4c4e55bbb9", "drill-ui.mjs": "d3416b15edd3", "engine.mjs": "68ef37f93b0f", "exam-draw.mjs": "302b321a096f", "exam-ui.mjs": "63f19bc4af06", "exam.mjs": "22e4218529af", "exhibit.mjs": "172d87ea81de", "facts-data.mjs": "23d89ad69a2f", "flags.mjs": "98efdeaf117e", "flashcards.mjs": "e10ae74643d6", "glossary-ui.mjs": "d5dbad350f95", "glossary.json": "7401c76f8161", "glossary.mjs": "e5534e528852", "hardness.mjs": "93e6f0125034", "history.mjs": "4729098f7ec9", "manifest.json": "e19854d5bd50", "nav.mjs": "b68f753f6cf7", "pagecount.mjs": "1b03b35797ad", "pbq.mjs": "1e40591a5c38", "pictures-svg.mjs": "8eb55ae9fa75", "pictures.mjs": "fc2bb7822273", "presentation.mjs": "1934f80e0d69", "readiness.mjs": "f452b4dfe3ce", "scholar-D1.json": "5578352abfc6", "scholar-D2.json": "26ee5645c358", "scholar-D3.json": "f50b116196a5", "scholar-D4.json": "3d5fdf8e8ffe", "scholar-D5.json": "e33cd12a2b51", "scholar-data.mjs": "72a3710a430c", "scholar-ui.mjs": "830085ab080b", "scholar.mjs": "ebeb5d0f2f7e", "screens-exam.mjs": "ecf6a5d57d85", "screens-flags.mjs": "eb2ed27b1110", "screens-glossary.mjs": "e2e847ba6e33", "screens-review.mjs": "15cdb7289fc6", "screens-scholar.mjs": "574b8f15cc78", "screens-setup.mjs": "ee2604a4f2cd", "screens.mjs": "3cb2c867cd69", "session.mjs": "4365323eb06e", "settings.mjs": "ec2ec0522a78", "setup-ui.mjs": "e74fdc34a796", "srs.mjs": "89d50ba114b8", "storage-migrate.mjs": "0a8353048b67", "storage.mjs": "89fdbb4dae5e", "study-ui.mjs": "6db37f2aad36", "styles.css": "f05ba5dcb026", "sw.js": "40d8a314da99", "telemetry.mjs": "b46913217c2b", "tutorial.mjs": "2825c6df5ac7"}</script>
+<script type="application/json" id="release-files">{"adaptive.mjs": "c02931f2d012", "analytics.mjs": "61c7bf3e82cf", "app-state.mjs": "6fa948d68f83", "app.mjs": "b8c0b11cccdf", "bank-L-D1.json": "93cd803f4a09", "bank-L-D2.json": "1ec7d98ee7bb", "bank-L-D3.json": "8c2d2cbe898c", "bank-L-D4.json": "6596bfb5f143", "bank-L-D5.json": "66ad407d161a", "bank-T-D1.json": "cf2cd7b54b5e", "bank-T-D2.json": "affb4eb6e503", "bank-T-D3.json": "c90eff0c51c3", "bank-T-D4.json": "3668675b4c3e", "bank-T-D5.json": "2d7fc7c26cf7", "cards-ui.mjs": "8872f00130fd", "cheatsheets.mjs": "0e18d419a266", "checklist.mjs": "c46a41c3a41a", "data-load.mjs": "aa4c4e55bbb9", "drill-ui.mjs": "d3416b15edd3", "engine.mjs": "68ef37f93b0f", "exam-draw.mjs": "302b321a096f", "exam-ui.mjs": "63f19bc4af06", "exam.mjs": "22e4218529af", "exhibit.mjs": "172d87ea81de", "facts-data.mjs": "23d89ad69a2f", "flags.mjs": "98efdeaf117e", "flashcards.mjs": "e10ae74643d6", "glossary-ui.mjs": "d5dbad350f95", "glossary.json": "7401c76f8161", "glossary.mjs": "e5534e528852", "hardness.mjs": "93e6f0125034", "history.mjs": "4729098f7ec9", "manifest.json": "fe9998939313", "nav.mjs": "b68f753f6cf7", "pagecount.mjs": "1b03b35797ad", "pbq.mjs": "1e40591a5c38", "pictures-svg.mjs": "8eb55ae9fa75", "pictures.mjs": "fc2bb7822273", "presentation.mjs": "1934f80e0d69", "readiness.mjs": "f452b4dfe3ce", "scholar-D1.json": "5578352abfc6", "scholar-D2.json": "26ee5645c358", "scholar-D3.json": "f50b116196a5", "scholar-D4.json": "3d5fdf8e8ffe", "scholar-D5.json": "e33cd12a2b51", "scholar-data.mjs": "72a3710a430c", "scholar-ui.mjs": "830085ab080b", "scholar.mjs": "ebeb5d0f2f7e", "screens-exam.mjs": "ecf6a5d57d85", "screens-flags.mjs": "591e63fc3242", "screens-glossary.mjs": "e2e847ba6e33", "screens-review.mjs": "15cdb7289fc6", "screens-scholar.mjs": "574b8f15cc78", "screens-setup.mjs": "ee2604a4f2cd", "screens.mjs": "ad2aff08ffb6", "session.mjs": "4365323eb06e", "settings.mjs": "ec2ec0522a78", "setup-ui.mjs": "e74fdc34a796", "srs.mjs": "89d50ba114b8", "storage-migrate.mjs": "0a8353048b67", "storage.mjs": "89fdbb4dae5e", "study-ui.mjs": "6db37f2aad36", "styles.css": "f05ba5dcb026", "sw.js": "40d8a314da99", "telemetry.mjs": "b46913217c2b", "tutorial.mjs": "2825c6df5ac7"}</script>
 <script type="importmap">{
   "imports": {
     "./adaptive.mjs": "./adaptive.mjs?v=c02931f2d012",
-    "./analytics.mjs": "./analytics.mjs?v=be99084dda2d",
-    "./app-state.mjs": "./app-state.mjs?v=fb565770bb90",
+    "./analytics.mjs": "./analytics.mjs?v=61c7bf3e82cf",
+    "./app-state.mjs": "./app-state.mjs?v=6fa948d68f83",
     "./app.mjs": "./app.mjs?v=b8c0b11cccdf",
     "./cards-ui.mjs": "./cards-ui.mjs?v=8872f00130fd",
     "./cheatsheets.mjs": "./cheatsheets.mjs?v=0e18d419a266",
-    "./checklist.mjs": "./checklist.mjs?v=535586789120",
+    "./checklist.mjs": "./checklist.mjs?v=c46a41c3a41a",
     "./data-load.mjs": "./data-load.mjs?v=aa4c4e55bbb9",
     "./drill-ui.mjs": "./drill-ui.mjs?v=d3416b15edd3",
     "./engine.mjs": "./engine.mjs?v=68ef37f93b0f",
@@ -66,12 +66,12 @@ apply();media.addEventListener('change',()=>{if(choice==='auto')apply();});})();
     "./scholar-ui.mjs": "./scholar-ui.mjs?v=830085ab080b",
     "./scholar.mjs": "./scholar.mjs?v=ebeb5d0f2f7e",
     "./screens-exam.mjs": "./screens-exam.mjs?v=ecf6a5d57d85",
-    "./screens-flags.mjs": "./screens-flags.mjs?v=eb2ed27b1110",
+    "./screens-flags.mjs": "./screens-flags.mjs?v=591e63fc3242",
     "./screens-glossary.mjs": "./screens-glossary.mjs?v=e2e847ba6e33",
     "./screens-review.mjs": "./screens-review.mjs?v=15cdb7289fc6",
     "./screens-scholar.mjs": "./screens-scholar.mjs?v=574b8f15cc78",
     "./screens-setup.mjs": "./screens-setup.mjs?v=ee2604a4f2cd",
-    "./screens.mjs": "./screens.mjs?v=3cb2c867cd69",
+    "./screens.mjs": "./screens.mjs?v=ad2aff08ffb6",
     "./session.mjs": "./session.mjs?v=4365323eb06e",
     "./settings.mjs": "./settings.mjs?v=ec2ec0522a78",
     "./setup-ui.mjs": "./setup-ui.mjs?v=e74fdc34a796",
@@ -89,12 +89,12 @@ apply();media.addEventListener('change',()=>{if(choice==='auto')apply();});})();
 <link rel="preload" href="./font-body-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./styles.css?v=f05ba5dcb026">
 <link rel="modulepreload" href="./app.mjs?v=b8c0b11cccdf">
-<link rel="modulepreload" href="./app-state.mjs?v=fb565770bb90">
+<link rel="modulepreload" href="./app-state.mjs?v=6fa948d68f83">
 <link rel="modulepreload" href="./data-load.mjs?v=aa4c4e55bbb9">
 <link rel="modulepreload" href="./nav.mjs?v=b68f753f6cf7">
 <link rel="modulepreload" href="./settings.mjs?v=ec2ec0522a78">
 <link rel="modulepreload" href="./storage.mjs?v=89fdbb4dae5e">
-<link rel="modulepreload" href="./screens.mjs?v=3cb2c867cd69">
+<link rel="modulepreload" href="./screens.mjs?v=ad2aff08ffb6">
 <link rel="modulepreload" href="./setup-ui.mjs?v=e74fdc34a796">
 <link rel="modulepreload" href="./study-ui.mjs?v=6db37f2aad36">
 <link rel="modulepreload" href="./engine.mjs?v=68ef37f93b0f">

@@ -4811,6 +4811,10 @@
     "logit": null,
     "key_terms": [
       "NIST SP 800-53"
+    ],
+    "stem_clues": [
+      "headquarters building",
+      "NIST SP 800-53 PE-5"
     ]
   },
   {
@@ -4929,6 +4933,10 @@
     "key_terms": [
       "NIST SP 800-53",
       "Physical"
+    ],
+    "stem_clues": [
+      "staffing and physical-security events",
+      "NIST SP 800-53"
     ]
   },
   {
@@ -13538,58 +13546,6 @@
     ]
   },
   {
-    "id": "L20315",
-    "bank": "learning",
-    "domain": "2",
-    "objective": "2.4",
-    "term_id": "T2.4-015",
-    "point": "T2.4-015.app",
-    "format": "single",
-    "level": 1,
-    "setting": "neutral",
-    "stem": "During a quarterly access review, an administrator discovers twelve dormant user accounts with no login activity for six months. Which security outcome results from disabling these accounts?",
-    "enemies": [
-      "L20316",
-      "T20039"
-    ],
-    "ref_label": "NIST SP 800-53 Rev. 5 — AC-2(3) Account Management | Disable Accounts",
-    "answers": [
-      {
-        "id": "A",
-        "text": "Increasing encryption strength on stored user home directories",
-        "rationale": "Disabling user accounts does not alter the cryptographic algorithms protecting files at rest."
-      },
-      {
-        "id": "B",
-        "text": "Accelerating patch deployment across domain member workstations",
-        "rationale": "Account lifecycle actions do not change how software updates are distributed to endpoints."
-      },
-      {
-        "id": "C",
-        "text": "Supporting least privilege and reducing the system attack surface",
-        "rationale": "NIST SP 800-53 AC-2(3) notes that disabling expired or inactive accounts supports least privilege and shrinks the attack surface."
-      },
-      {
-        "id": "D",
-        "text": "Preventing hardware failures on the primary directory controller",
-        "rationale": "Removing dormant credentials does not affect the physical reliability of directory servers."
-      }
-    ],
-    "key": [
-      "C"
-    ],
-    "hardness": null,
-    "logit": null,
-    "key_terms": [
-      "Access review",
-      "User"
-    ],
-    "stem_clues": [
-      "no login activity",
-      "results from disabling"
-    ]
-  },
-  {
     "id": "L20316",
     "bank": "learning",
     "domain": "2",
@@ -13601,7 +13557,7 @@
     "setting": "neutral",
     "stem": "Which account category does MITRE ATT&CK T1078 cite as a common target for abuse when left enabled in an enterprise directory?",
     "enemies": [
-      "L20315"
+      "L20354"
     ],
     "ref_label": "MITRE ATT&CK T1078 Valid Accounts — Technique description",
     "answers": [
@@ -15811,6 +15767,11 @@
     "logit": null,
     "key_terms": [
       "Ransomware"
+    ],
+    "stem_clues": [
+      "runs at full load",
+      "file name now ends in .k7q",
+      "random-looking bytes"
     ]
   },
   {
@@ -15932,6 +15893,10 @@
     "key_terms": [
       "Collaboration tools",
       "Mobile devices"
+    ],
+    "stem_clues": [
+      "security office reviews",
+      "SP 800-53"
     ]
   },
   {
@@ -15981,6 +15946,58 @@
     "stem_clues": [
       "protest slogans",
       "pressure lawmakers over a pipeline vote"
+    ]
+  },
+  {
+    "id": "L20354",
+    "bank": "learning",
+    "domain": "2",
+    "objective": "2.4",
+    "term_id": "T2.4-015",
+    "point": "T2.4-015.app",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "An enterprise directory audit uncovers two separate findings: former contractors' logins remain usable four months after contract closure, and current payroll operators are authenticating on Sunday nights outside Monday-through-Friday shifts. Which pair of NIST SP 800-53 controls remedies both findings?",
+    "enemies": [
+      "L20316",
+      "T20039"
+    ],
+    "ref_label": "NIST SP 800-53 Rev. 5 — AC-2(3) Account Management | Disable Accounts",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Account usage conditions paired with password complexity rules",
+        "rationale": "Account usage conditions confine payroll logins to Monday-through-Friday shifts, but password complexity rules leave former contractors' usable logins active."
+      },
+      {
+        "id": "B",
+        "text": "Account usage conditions paired with disabling expired and inactive accounts",
+        "rationale": "NIST SP 800-53 AC-2(11) usage conditions restrict logins to approved days and hours, and AC-2(3) disables expired or inactive accounts to reduce system exposure."
+      },
+      {
+        "id": "C",
+        "text": "Concurrent session limits paired with password complexity rules",
+        "rationale": "Concurrency caps still permit a single Sunday-night login, and password complexity rules do not deactivate former contractors' enabled logins."
+      },
+      {
+        "id": "D",
+        "text": "Concurrent session limits paired with disabling expired and inactive accounts",
+        "rationale": "Disabling stale accounts removes former contractors' logins, but concurrent session limits still allow a payroll operator to open one session on Sunday night."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "NIST SP 800-53",
+      "Audit"
+    ],
+    "stem_clues": [
+      "former contractors' logins",
+      "Monday-through-Friday shifts"
     ]
   }
 ]

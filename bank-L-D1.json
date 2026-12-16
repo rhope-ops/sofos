@@ -3738,6 +3738,10 @@
     "logit": null,
     "key_terms": [
       "Encryption"
+    ],
+    "stem_clues": [
+      "file encryption",
+      "storage medium"
     ]
   },
   {
@@ -3923,6 +3927,9 @@
     "key_terms": [
       "Database",
       "Partition"
+    ],
+    "stem_clues": [
+      "stored-data protection requirement"
     ]
   },
   {
@@ -6663,6 +6670,161 @@
     "stem_clues": [
       "tailgating is prohibited",
       "sign an acceptable-use policy"
+    ]
+  },
+  {
+    "id": "L10150",
+    "bank": "learning",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-701",
+    "point": "T1.1-701.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "In NIST SP 800-207, which logical component evaluates enterprise policy and external telemetry to approve or deny a resource request?",
+    "enemies": [
+      "L10151",
+      "T10086"
+    ],
+    "only701": true,
+    "ref_label": "NIST SP 800-207, Zero Trust Architecture — Section 2.1, Core Zero Trust Logical Components",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Policy administrator (PA)",
+        "rationale": "This component establishes or terminates the session path after an authorization verdict arrives."
+      },
+      {
+        "id": "B",
+        "text": "Policy engine (PE)",
+        "rationale": "NIST SP 800-207 assigns the ultimate decision to grant, deny, or revoke resource access to this component."
+      },
+      {
+        "id": "C",
+        "text": "Policy enforcement point (PEP)",
+        "rationale": "This gateway enables, monitors, and closes data-plane connections based on directives from the control plane."
+      },
+      {
+        "id": "D",
+        "text": "Threat intelligence feed (TI)",
+        "rationale": "External threat data supplies contextual signals rather than issuing binding authorization verdicts."
+      }
+    ],
+    "key": [
+      "B"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Logical"
+    ],
+    "stem_clues": [
+      "NIST SP 800-207",
+      "external telemetry",
+      "approve or deny"
+    ]
+  },
+  {
+    "id": "L10151",
+    "bank": "learning",
+    "domain": "1",
+    "objective": "1.1",
+    "term_id": "T1.1-701",
+    "point": "T1.1-701.pur",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Under NIST SP 800-207, placing the policy enforcement point as close as possible to each protected resource minimizes which architectural area?",
+    "enemies": [
+      "L10150",
+      "T10086"
+    ],
+    "only701": true,
+    "ref_label": "NIST SP 800-207, Zero Trust Architecture — Section 2, Zero Trust Architecture Logical Components",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Control plane boundary",
+        "rationale": "The control plane holds the policy engine and administrator rather than the uninspected area downstream of the gateway."
+      },
+      {
+        "id": "B",
+        "text": "Management enclave boundary",
+        "rationale": "Administrative management networks isolate operator tools rather than defining the area past the policy enforcement point."
+      },
+      {
+        "id": "C",
+        "text": "Implicit trust zone",
+        "rationale": "Because additional policies apply no further downstream than the gateway, placing it beside the resource keeps this uninspected area as small as possible."
+      },
+      {
+        "id": "D",
+        "text": "Perimeter DMZ zone",
+        "rationale": "A perimeter screened subnet hosts public-facing services rather than representing the residual trusted area inside a Zero Trust flow."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "stem_clues": [
+      "NIST SP 800-207",
+      "policy enforcement point",
+      "close as possible"
+    ]
+  },
+  {
+    "id": "L10152",
+    "bank": "learning",
+    "domain": "1",
+    "objective": "1.3",
+    "term_id": "T1.3-701",
+    "point": "T1.3-701.dis",
+    "format": "single",
+    "level": 2,
+    "setting": "neutral",
+    "stem": "Under NISTIR 8202, which participation rule characterizes an open public blockchain network?",
+    "enemies": [
+      "T10087"
+    ],
+    "only701": true,
+    "ref_label": "NISTIR 8202, Blockchain Technology Overview — Section 2, Categorization",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Consortium committees approve every validator identity beforehand",
+        "rationale": "Pre-approving specific organizations or validators describes a restricted permissioned blockchain."
+      },
+      {
+        "id": "B",
+        "text": "Enterprise directory roles govern read access to ledger state",
+        "rationale": "Restricting ledger visibility to authenticated directory groups characterizes a permissioned deployment."
+      },
+      {
+        "id": "C",
+        "text": "Designated auditing nodes hold exclusive transaction-signing rights",
+        "rationale": "Limiting write authority to appointed nodes reflects fine-grained permissioned governance."
+      },
+      {
+        "id": "D",
+        "text": "Unrestricted participants submit transactions without prior authorization",
+        "rationale": "NISTIR 8202 defines permissionless blockchains by unrestricted public read and write participation without prior authorization."
+      }
+    ],
+    "key": [
+      "D"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Network",
+      "Public"
+    ],
+    "stem_clues": [
+      "NISTIR 8202",
+      "open public blockchain"
     ]
   }
 ]

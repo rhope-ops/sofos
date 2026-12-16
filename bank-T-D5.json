@@ -1406,6 +1406,55 @@
     ]
   },
   {
+    "id": "T52017",
+    "bank": "test",
+    "domain": "5",
+    "objective": "5.2",
+    "term_id": "T5.2-701",
+    "point": "T5.2-701.pur",
+    "format": "single",
+    "level": 3,
+    "setting": "neutral",
+    "stem": "Under NISTIR 8286, a board sets an upper threshold for unpatched internet-facing servers and asks the CISO to report a governance metric tracking whether operational exposure may exceed that threshold. Which metric fits this board requirement?",
+    "enemies": [
+      "L52047",
+      "L52046"
+    ],
+    "only701": true,
+    "ref_label": "NISTIR 8286, Integrating Cybersecurity and Enterprise Risk Management (ERM) — Section 3.6.2, Key Risk Indicators",
+    "answers": [
+      {
+        "id": "A",
+        "text": "Key performance indicator",
+        "rationale": "Performance metrics measure operational efficiency rather than tracking proximity to exceeding defined risk tolerance."
+      },
+      {
+        "id": "B",
+        "text": "Annualized loss expectancy",
+        "rationale": "Quantitative financial formulas estimate expected yearly monetary loss rather than tracking live exposure against tolerance."
+      },
+      {
+        "id": "C",
+        "text": "Key risk indicator",
+        "rationale": "NISTIR 8286 defines this designated measurement to gauge probability, impact, or whether enterprise exposure is likely to exceed risk tolerance."
+      },
+      {
+        "id": "D",
+        "text": "Recovery point objective",
+        "rationale": "Backup data-loss ceilings guide disaster recovery schedules rather than signaling escalating pre-incident risk exposure."
+      }
+    ],
+    "key": [
+      "C"
+    ],
+    "hardness": null,
+    "logit": null,
+    "key_terms": [
+      "Operational",
+      "Servers"
+    ]
+  },
+  {
     "id": "T53002",
     "bank": "test",
     "domain": "5",
@@ -2785,9 +2834,9 @@
     "term_id": "T5.5-009",
     "point": "T5.5-009.app",
     "format": "single",
-    "level": 3,
+    "level": 4,
     "setting": "neutral",
-    "stem": "A quarterly hardening audit verifies five Linux bastion packages against mandatory minimums: curl 8.5.0-2ubuntu10.16, gnupg 2.4.4-2ubuntu17.6, openssh-client 1:9.6p1-3ubuntu13.20, openssl 3.0.13-0ubuntu3.18, and sudo 1.9.15p5-3ubuntu5.24.04.4. Based on the inventory export shown, which software component still requires remediation?",
+    "stem": "In a quarterly security assessment, an auditor checks five Linux bastion packages against mandatory baseline minimums: curl 8.5.0-2ubuntu10.16, gnupg 2.4.4-2ubuntu17.6, openssh-client 1:9.6p1-3ubuntu13.20, openssl 3.0.13-0ubuntu3.18, and sudo 1.9.15p5-3ubuntu5.24.04.4. Based on the inventory table below, what does this evidence establish about the extent to which patch controls are implemented correctly?",
     "enemies": [
       "L55007"
     ],
@@ -2800,23 +2849,23 @@
     "answers": [
       {
         "id": "A",
-        "text": "OpenPGP signing package",
-        "rationale": "The installed gnupg build 2.4.4-2ubuntu17.6 already meets the mandatory minimum version."
+        "text": "gnupg trails its minimum while openssl, openssh-client, and sudo meet baseline",
+        "rationale": "The dpkg-query inventory shows gnupg at 2.4.4-2ubuntu17.6, which matches the required minimum."
       },
       {
         "id": "B",
-        "text": "SSH remote-access package",
-        "rationale": "The installed openssh-client build 1:9.6p1-3ubuntu13.20 already satisfies the mandatory minimum version."
+        "text": "openssh-client trails its minimum while openssl, gnupg, and sudo meet baseline",
+        "rationale": "The dpkg-query inventory shows openssh-client at 1:9.6p1-3ubuntu13.20, which satisfies the required minimum."
       },
       {
         "id": "C",
-        "text": "TLS cryptographic package",
-        "rationale": "Installed openssl 3.0.13-0ubuntu3.16 trails the required 3.0.13-0ubuntu3.18 minimum, showing patch controls are not yet implemented correctly."
+        "text": "openssl trails its minimum while gnupg, openssh-client, and sudo meet baseline",
+        "rationale": "NIST SP 800-53 CA-2 assesses controls to determine the extent of correct implementation; the table shows openssl at 3.0.13-0ubuntu3.16 below 3.0.13-0ubuntu3.18 while curl, gnupg, openssh-client, and sudo match their minimums."
       },
       {
         "id": "D",
-        "text": "Privilege delegation package",
-        "rationale": "The installed sudo build 1.9.15p5-3ubuntu5.24.04.4 already matches the mandatory minimum version."
+        "text": "sudo trails its minimum while openssl, gnupg, and openssh-client meet baseline",
+        "rationale": "The dpkg-query inventory shows sudo at 1.9.15p5-3ubuntu5.24.04.4, which equals the required minimum."
       }
     ],
     "key": [
@@ -2825,11 +2874,8 @@
     "hardness": null,
     "logit": null,
     "key_terms": [
-      "Remediation",
       "Inventory",
-      "Hardening",
-      "Mandatory",
-      "Audit"
+      "Mandatory"
     ]
   },
   {
